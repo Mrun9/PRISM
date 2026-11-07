@@ -1,0 +1,72 @@
+{
+  "benchmark_products": [
+    {
+      "id": "prod_laundry_app",
+      "name": "Campus Laundry Real-Time Availability App",
+      "one_liner": "Check dorm washer and dryer vacancy from your phone before heading down.",
+      "description": "An IoT and crowdsourced mobile app for university dormitories allowing students to view live machine statuses, receive completion notifications, and reserve upcoming cycles.",
+      "target_personas": [
+        {
+          "id": "persona_student",
+          "name": "Time-Pressed College Student",
+          "role_or_context": "Undergraduate living in an 8-story dorm with a shared basement laundry room.",
+          "friction_tolerance": 0.35,
+          "behavioral_tendencies": [
+            "Waits until laundry pile is critical",
+            "Extremely sensitive to wasted trips down stairs",
+            "Leaves clothes unattended for hours"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "id": "feat_live_status",
+          "name": "Live Machine Status Display",
+          "description": "Displays 'Available', 'In Use (MM mins left)', or 'Out of Order' for each dorm unit.",
+          "critical_dependencies": ["Vibration sensor pucks", "Basement Wi-Fi gateway"]
+        },
+        {
+          "id": "feat_cycle_alerts",
+          "name": "Cycle Done Push Notification",
+          "description": "Sends high-priority notification 5 minutes before cycle ends.",
+          "critical_dependencies": ["Mobile push notification delivery", "Accurate cycle timing"]
+        }
+      ],
+      "operational_context": "Peak hours Sunday 6 PM - 11 PM; basement has spotty cellular and weak dorm Wi-Fi."
+    },
+    {
+      "id": "prod_smart_backpack",
+      "name": "Smart Belongings-Detecting Backpack",
+      "one_liner": "An intelligent backpack that alerts you if you leave an essential item behind.",
+      "description": "Uses embedded RFID/Bluetooth sensors in pockets to track laptops, keys, passports, and chargers. Buzzes and notifies the user's phone if an essential item is missing when stepping outside.",
+      "target_personas": [
+        {
+          "id": "persona_traveler",
+          "name": "Daily Commuter & Frequent Flyer",
+          "role_or_context": "Travels through subway, airport, and coworking hubs with high-value gear.",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": [
+            "Packs quickly under pressure",
+            "Prone to notification fatigue from false security warnings",
+            "Dislikes recharging backpack batteries"
+          ]
+        }
+      ],
+      "features": [
+        {
+          "id": "feat_proximity_rfid",
+          "name": "Embedded Multi-Pocket RFID Reader",
+          "description": "Scans tagged items every 60 seconds and on bag zip movement.",
+          "critical_dependencies": ["Continuous battery power", "RFID tag adhesion to items"]
+        },
+        {
+          "id": "feat_missing_alert",
+          "name": "Departure Missing Item Alert",
+          "description": "Cross-references GPS/accelerometer departure with inventory and alerts user.",
+          "critical_dependencies": ["Geofence triggering", "Sensor line-of-sight through fabric"]
+        }
+      ],
+      "operational_context": "Users carry metallic water bottles and laptop sleeves that attenuate RF signals; users forget to charge bag."
+    }
+  ]
+}

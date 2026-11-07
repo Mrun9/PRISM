@@ -1,10 +1,10 @@
 # PRISM: Project Roadmap & Task Registry
 
-This registry defines atomic, self-contained units of work designed to alternate smoothly between **OpenAI Codex** and **Antigravity**.
+This registry defines atomic, self-contained units of work designed to alternate smoothly between **OpenAI Codex** and **Antigravity** using **Harness Engineering** and **Agent Skills**.
 
 ---
 
-## Sprint 0: Scaffolding, Contracts, & Invariants
+## Sprint 0: Scaffolding, Contracts, Harness & Agent Skills
 - [x] **TASK-0.1**: Git init, directory tree, `.gitignore`, `pyproject.toml`.
 - [x] **TASK-0.2**: Environment setup (`.venv`, `pytest`, `pydantic`, `ruff`).
 - [x] **TASK-0.3**: Pydantic Domain Contracts (`src/prism/contracts/`):
@@ -14,6 +14,12 @@ This registry defines atomic, self-contained units of work designed to alternate
   - `scenario.py` (`FailureNode`, `FailureTrajectory`, `ScenarioTree`)
   - `report.py` (`ValidationExperiment`, `StressTestReport`)
 - [x] **TASK-0.4**: Contract unit tests in `tests/unit/test_contracts.py`.
+- [x] **TASK-0.5**: Harness Engineering & Agent Skills Setup:
+  - NVIDIA Context Compaction & SSSM Architecture (`docs/HARNESS_ENGINEERING.md`)
+  - 6 Modular Agent Skills (`skills/*/SKILL.md`)
+  - Resources catalog (`resources/tools.yaml`, `resources/sample_products.json`)
+  - Context compactor & benchmark harness (`src/prism/harness/`)
+  - Harness unit tests (`tests/unit/test_harness.py`).
 
 ---
 

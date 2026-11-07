@@ -1,0 +1,59 @@
+# PRISM Declarative Tools Registry
+# Used by investigator agents and test harnesses
+
+version: "1.0"
+
+tools:
+  - id: "web_search"
+    name: "Web Evidence Search"
+    description: "Queries search engines for product complaints, failure reports, and forum discussions."
+    category: "retrieval"
+    mock_mode: true
+    parameters:
+      query:
+        type: "string"
+        description: "Search query containing product domain, failure symptom, or competitor name"
+      num_results:
+        type: "integer"
+        default: 5
+        max: 10
+    output_schema: "list[EvidenceItem]"
+
+  - id: "app_store_reviews"
+    name: "App & Product Reviews Retriever"
+    description: "Fetches negative (1-2 star) reviews for comparable competitor apps or hardware."
+    category: "reviews"
+    mock_mode: true
+    parameters:
+      domain_or_app_name:
+        type: "string"
+        description: "Competitor or domain name (e.g. 'LaundryView', 'Tile Tracker')"
+      min_rating:
+        type: "integer"
+        default: 1
+      max_rating:
+        type: "integer"
+        default: 2
+    output_schema: "list[EvidenceItem]"
+
+  - id: "academic_paper_search"
+    name: "HCI & Behavioral Paper Retriever"
+    description: "Queries academic databases for empirical user trust, notification fatigue, and friction studies."
+    category: "academic"
+    mock_mode: true
+    parameters:
+      topic:
+        type: "string"
+        description: "Behavioral topic (e.g. 'notification habituation', 'automation trust degradation')"
+    output_schema: "list[EvidenceItem]"
+
+  - id: "context_compactor"
+    name: "Semantic State Compactor"
+    description: "Trims conversation traces and formats NVIDIA-style handoff state notes."
+    category: "harness"
+    parameters:
+      raw_trace:
+        type: "string"
+      goal:
+        type: "string"
+    output_schema: "string"
