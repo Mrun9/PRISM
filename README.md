@@ -21,19 +21,9 @@ Pre-launch product brainstorming frequently suffers from two systemic flaws:
 
 ## 2. System Architecture
 
-```mermaid
-flowchart TD
-    A["Product Concept<br/>Specification"] --> B["1. Assumption<br/>Decomposition Engine"]
-    B --> C["Prioritized<br/>Assumption Graph"]
-    C --> D["2. Grounded ReAct<br/>Investigator"]
-    D <-->|"Evidence<br/>Retrieval"| E[("Empirical<br/>Evidence Store")]
-    E --> F["3. Scenario Explorer<br/>(LATS Tree Search)"]
-    F -->|"Failure<br/>Chains"| G["User Persona &<br/>Friction Simulator"]
-    G --> H["4. Reflexion Critic<br/>& Validator"]
-    H -->|"Gaps Found<br/>(Replan)"| D
-    H -->|"Grounded"| I["5. Stress-Test<br/>Synthesis Engine"]
-    I --> J["Executive Report:<br/>Risks to Validate & Pilots"]
-```
+<p align="center">
+  <img src="docs/images/architecture.svg" alt="PRISM System Architecture" width="100%"/>
+</p>
 
 ### Core Pipeline Stages
 
