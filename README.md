@@ -23,16 +23,16 @@ Pre-launch product brainstorming frequently suffers from two systemic flaws:
 
 ```mermaid
 flowchart TD
-    A[Product Concept Specification] --> B[1. Assumption Decomposition Engine]
-    B --> C[Prioritized Assumption Taxonomy]
-    C --> D[2. Grounded ReAct Investigator]
-    D <-->|Evidence Retrieval| E[(Empirical Evidence Store)]
-    E --> F[3. Branching Scenario Explorer - LATS]
-    F -->|Compounding Event Chains| G[User Persona & Friction Simulator]
-    G --> H[4. Reflexion Critic & Validator]
-    H -->|Gaps / Hallucinations Detected| D
-    H -->|Sufficiently Grounded| I[5. Stress-Test Synthesis Engine]
-    I --> J[Executive Report: Risks to Validate + Pilot Matrix]
+    A["Product Concept<br/>Specification"] --> B["1. Assumption<br/>Decomposition Engine"]
+    B --> C["Prioritized<br/>Assumption Graph"]
+    C --> D["2. Grounded ReAct<br/>Investigator"]
+    D <-->|"Evidence<br/>Retrieval"| E[("Empirical<br/>Evidence Store")]
+    E --> F["3. Scenario Explorer<br/>(LATS Tree Search)"]
+    F -->|"Failure<br/>Chains"| G["User Persona &<br/>Friction Simulator"]
+    G --> H["4. Reflexion Critic<br/>& Validator"]
+    H -->|"Gaps Found<br/>(Replan)"| D
+    H -->|"Grounded"| I["5. Stress-Test<br/>Synthesis Engine"]
+    I --> J["Executive Report:<br/>Risks to Validate & Pilots"]
 ```
 
 ### Core Pipeline Stages
