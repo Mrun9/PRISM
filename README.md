@@ -21,9 +21,54 @@ Pre-launch product brainstorming frequently suffers from two systemic flaws:
 
 ## 2. System Architecture
 
-<p align="center">
-  <img src="docs/images/architecture.svg" alt="PRISM System Architecture" width="100%"/>
-</p>
+![PRISM System Architecture](docs/images/architecture.png)
+
+<details>
+<summary>Click to view ASCII Pipeline Diagram</summary>
+
+```
+  ┌────────────────────────────────────────────────────────┐
+  │              Product Concept Specification             │
+  └───────────────────────────┬────────────────────────────┘
+                              │
+                              ▼
+  ┌────────────────────────────────────────────────────────┐
+  │         1. Assumption Extraction Engine                │
+  │     (Decomposes into 6 Risk Taxonomy Dimensions)       │
+  └───────────────────────────┬────────────────────────────┘
+                              │
+               ┌──────────────┴──────────────┐
+               ▼                             ▼
+  ┌───────────────────────────┐    ┌───────────────────────┐
+  │ 2. Grounded ReAct Engine  │◄──►│ Empirical Evidence    │
+  │   (Think-Act-Observe)     │    │ Store (Reviews/Web)   │
+  └────────────┬──────────────┘    └───────────┬───────────┘
+               │                               │
+               ▼                               │
+  ┌───────────────────────────┐                │
+  │ 3. LATS Scenario Explorer │◄───────────────┘
+  │   (Branching Tree Search) │
+  └────────────┬──────────────┘
+               │
+               ▼
+  ┌───────────────────────────┐    Gaps Found (Replan)
+  │ 4. Simulator & Critic     ├──────────────────────────┐
+  │   (Friction & Grounding)  │                          │
+  └────────────┬──────────────┘                          │
+               │ Validated                               │
+               ▼                                         │
+  ┌───────────────────────────┐                          │
+  │ 5. Stress-Test Synthesis  │                          │
+  │   (Risks & Pilot Matrix)  │                          │
+  └────────────┬──────────────┘                          ▼
+               │                            ┌───────────────────────┐
+               ▼                            │ Re-query Investigator │
+  ┌───────────────────────────┐             └───────────────────────┘
+  │ Actionable Deliverable    │
+  │ (Pre-Launch Risk Report)  │
+  └───────────────────────────┘
+```
+</details>
 
 ### Core Pipeline Stages
 
