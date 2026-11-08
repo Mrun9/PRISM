@@ -5,38 +5,35 @@
 > Keep context < 8k tokens. Load only this note + target `skills/<skill>/SKILL.md`.
 
 ## 1. Active Status
-- **Current Milestone**: Sprint 0 - Harness Engineering & Scaffolding
-- **Active Task**: `TASK-0.5` (Agent Skills & Harness Implementation)
-- **Last Active Agent**: Antigravity
-- **Date**: 2026-11-07T13:05:00-05:00
+- **Current Milestone**: Sprint 0 - Scaffolding, Harness & Agent Skills
+- **Active Task**: `TASK-0.5` Completed
+- **Next Task**: `TASK-1.1` (LLM Provider Interface & Deterministic Mock Engine)
+- **Last Updated**: 2026-11-07T21:40:00-05:00
 
 ## 2. Established Ground Truth Facts
-- Strict Pydantic v2 schemas in `src/prism/contracts/` act as immutable data interfaces across all agents.
+- Strict Pydantic v2 schemas in `src/prism/contracts/` act as immutable data interfaces across all modules.
 - Harness engineering structure installed with declarative tools in `resources/tools.yaml`.
 - Benchmark test products established in `resources/sample_products.json` (`prod_laundry_app`, `prod_smart_backpack`).
 - 6 standardized Agent Skills defined in `skills/*/SKILL.md` for progressive context disclosure.
 - NVIDIA-style semantic context compactor implemented in `src/prism/harness/context_compactor.py`.
-- 100% of unit tests pass (9 tests in < 0.8s).
+- 100% of unit tests pass (9 tests in < 0.2s).
 
 ## 3. Modified / Created Files
+- `README.md`: Academic & professional project documentation.
+- `docs/DEVELOPER_GUIDE.md`: Poly-agent developer instructions (Claude, Codex, Antigravity, Cursor).
 - `docs/HARNESS_ENGINEERING.md`: Architecture spec for context compaction and skills.
-- `skills/session-handoff/SKILL.md`: NVIDIA compaction protocol & Codex ↔ Antigravity relay rules.
-- `skills/assumption-extraction/SKILL.md`: Assumption taxonomy & extraction rubrics.
-- `skills/evidence-investigation/SKILL.md`: ReAct patterns & query formulation.
-- `skills/scenario-tree-lats/SKILL.md`: Language Agent Tree Search & compounding failure algorithm.
-- `skills/reflexion-critique/SKILL.md`: Grounding audit against evidence store.
-- `skills/report-synthesis/SKILL.md`: Executive report & pilot experiment design.
-- `resources/tools.yaml`: Declarative tool definitions & mock modes.
-- `resources/sample_products.json`: Canonical reference products for deterministic evals.
+- `skills/session-handoff/SKILL.md`: NVIDIA compaction protocol & agent relay rules.
+- `skills/`: Modular skills for progressive context disclosure.
+- `resources/tools.yaml` & `resources/sample_products.json`: Tools and benchmark fixtures.
 - `src/prism/harness/`: Context compactor and benchmark runner.
 - `tests/unit/test_harness.py`: Unit tests for compaction & benchmark loader.
 
 ## 4. Architectural Notes & Invariants
-- When alternating to Codex or Antigravity, **never load the entire repository into context**.
-- Load **ONLY**: `STATE.md` + `skills/<target>/SKILL.md`. This maintains token overhead < 1,500 tokens instead of 50k+.
-- Before handoff, run the verification command. Both pytest and ruff must be clean.
+- When starting a development session with any AI agent (Claude, Codex, Antigravity), **never load the entire repository into context**.
+- Load **ONLY**: `STATE.md` + `skills/<target>/SKILL.md`. This maintains token overhead < 1,500 tokens.
+- Before committing: run the verification command. Both pytest and ruff must be 100% clean.
 
-## 5. Next Task for Alternating Agent (Codex or Antigravity)
+## 5. Next Task for Incoming Agent (Claude / Codex / Antigravity)
 - **Next Task ID**: `TASK-1.1` - LLM Provider Interface & Deterministic Mock Engine
 - **Target Files**:
   - `src/prism/providers/base.py`: Abstract Base Class for LLMs (`generate_text`, `generate_structured[T]`).

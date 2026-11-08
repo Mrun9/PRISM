@@ -1,6 +1,6 @@
 # PRISM: Project Roadmap & Task Registry
 
-This registry defines atomic, self-contained units of work designed to alternate smoothly between **OpenAI Codex** and **Antigravity** using **Harness Engineering** and **Agent Skills**.
+This registry defines atomic, self-contained units of work designed for modular, test-driven development using **Harness Engineering** and **Agent Skills**.
 
 ---
 
