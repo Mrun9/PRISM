@@ -49,8 +49,8 @@ def evaluate_grounding(
     if len(high_relevance_items) >= 2 or (len(high_relevance_items) >= 1 and avg_relevance >= 0.88):
         grounding_level = GroundingLevel.STRONG_EVIDENCE
         # If strong empirical evidence demonstrates users suffer friction/abandonment,
-        # the assumption is proven fragile/VULNERABLE or REFUTED
-        if friction_ratio >= 0.5:
+        # the assumption is proven fragile and VULNERABLE to post-launch failure
+        if friction_ratio >= 0.40:
             updated_status = ValidationStatus.VULNERABLE
             confidence = min(0.95, 0.75 + (avg_relevance * 0.2))
             default_critique = (

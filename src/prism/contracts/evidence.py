@@ -1,6 +1,6 @@
 """Evidence and Grounding data contracts."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 from enum import Enum
 
 from pydantic import BaseModel, Field
@@ -41,7 +41,7 @@ class EvidenceItem(BaseModel):
         description="Relevance to the target assumption/scenario",
     )
     harvested_at: datetime = Field(
-        default_factory=datetime.utcnow,
+        default_factory=lambda: datetime.now(UTC),
         description="Timestamp when the item was harvested",
     )
 

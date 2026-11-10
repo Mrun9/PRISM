@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -134,9 +135,18 @@ class ReActInvestigator:
                 )
                 break
 
-            # Execute tool action
+            # Execute tool action safely
             tool = self.tools.get(decision.tool_name) or next(iter(self.tools.values()))
-            raw_results = tool.execute(query=decision.query, num_results=3)
+            raw_results: Any = []
+            try:
+                raw_results = tool.execute(query=decision.query, num_results=3)
+            except Exception as err:  # noqa: BLE001
+                logger.warning(
+                    "Tool %s execution failed on query '%s': %s",
+                    decision.tool_name,
+                    decision.query,
+                    err,
+                )
 
             new_items: list[EvidenceItem] = []
             if isinstance(raw_results, list):
@@ -229,7 +239,16 @@ class ReActInvestigator:
                 break
 
             tool = self.tools.get(decision.tool_name) or next(iter(self.tools.values()))
-            raw_results = await tool.execute_async(query=decision.query, num_results=3)
+            raw_results: Any = []
+            try:
+                raw_results = await tool.execute_async(query=decision.query, num_results=3)
+            except Exception as err:  # noqa: BLE001
+                logger.warning(
+                    "Async tool %s execution failed on query '%s': %s",
+                    decision.tool_name,
+                    decision.query,
+                    err,
+                )
 
             new_items: list[EvidenceItem] = []
             if isinstance(raw_results, list):

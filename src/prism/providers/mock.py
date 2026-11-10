@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import Enum
 from typing import Any, TypeVar
 
 from pydantic import BaseModel, ValidationError
@@ -116,17 +117,21 @@ class MockLLMProvider(BaseLLMProvider):
             fields: dict[str, Any] = {}
             for field_name, field_info in response_model.model_fields.items():
                 if field_info.is_required():
-                    annotation = str(field_info.annotation)
-                    if "str" in annotation:
-                        fields[field_name] = f"mock_{field_name}"
-                    elif "float" in annotation:
+                    ann_type = field_info.annotation
+                    if isinstance(ann_type, type) and issubclass(ann_type, Enum):
+                        fields[field_name] = next(iter(ann_type))
+                    elif ann_type is bool or "bool" in str(ann_type):
+                        fields[field_name] = False
+                    elif ann_type is float or "float" in str(ann_type):
                         fields[field_name] = 0.5
-                    elif "int" in annotation:
+                    elif ann_type is int or "int" in str(ann_type):
                         fields[field_name] = 1
-                    elif "list" in annotation:
+                    elif "list" in str(ann_type):
                         fields[field_name] = []
-                    elif "dict" in annotation:
+                    elif "dict" in str(ann_type):
                         fields[field_name] = {}
+                    elif "str" in str(ann_type):
+                        fields[field_name] = f"mock_{field_name}"
                     else:
                         fields[field_name] = None
                 else:
