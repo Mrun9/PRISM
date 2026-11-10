@@ -24,9 +24,9 @@ This registry defines atomic, self-contained units of work designed for modular,
 ---
 
 ## Sprint 1: LLM Gateway & Evidence Memory Store
-- [ ] **TASK-1.1**: LLM Base Provider & Mock Provider (`src/prism/providers/base.py`, `src/prism/providers/mock.py`).
-- [ ] **TASK-1.2**: Evidence Memory Store (`src/prism/memory/evidence_store.py`): SQLite metadata store + basic vector embedding interface.
-- [ ] **TASK-1.3**: Tool System Interface (`src/prism/tools/base.py`) & Mock Search Tool (`src/prism/tools/mock_search.py`).
+- [x] **TASK-1.1**: LLM Base Provider, Deterministic Mock Provider & UF NaviGator Provider (`src/prism/providers/base.py`, `src/prism/providers/mock.py`, `src/prism/providers/navigator.py`).
+- [x] **TASK-1.2**: Evidence Memory Store (`src/prism/memory/evidence_store.py`): SQLite metadata store + Full-Text Search (FTS5).
+- [x] **TASK-1.3**: Tool System Interface (`src/prism/tools/base.py`) & Mock Search Tool (`src/prism/tools/mock_search.py`).
 
 ---
 
