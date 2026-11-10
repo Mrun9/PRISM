@@ -96,6 +96,7 @@ def run_react_investigation(bdd_investigate_context):
     bdd_investigate_context["result"] = investigator.investigate(
         bdd_investigate_context["assumption"], bdd_investigate_context["product"]
     )
+    bdd_investigate_context["assumption"] = bdd_investigate_context["result"].assumption
 
 
 @then("it should harvest empirical evidence of user complaints")

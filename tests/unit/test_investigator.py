@@ -12,7 +12,12 @@ from prism.contracts.assumption import (
     AssumptionPriority,
     ValidationStatus,
 )
-from prism.contracts.evidence import EvidenceItem, EvidenceSourceType, GroundingLevel
+from prism.contracts.evidence import (
+    EvidenceDirection,
+    EvidenceItem,
+    EvidenceSourceType,
+    GroundingLevel,
+)
 from prism.contracts.product import FeatureSpec, Persona, ProductIdea
 from prism.investigator import ReActDecision, ReActInvestigator, evaluate_grounding
 from prism.memory.evidence_store import EvidenceStore
@@ -60,8 +65,89 @@ def test_evaluate_grounding_no_evidence(sample_product_and_assumption):
     _, assumption = sample_product_and_assumption
     assessment, status, conf = evaluate_grounding(assumption, [])
     assert assessment.grounding_level == GroundingLevel.NO_EVIDENCE_FOUND
-    assert status == ValidationStatus.VULNERABLE
+    assert status == ValidationStatus.UNINVESTIGATED
     assert conf < 0.5
+
+
+def test_evaluate_grounding_feasibility(sample_product_and_assumption):
+    _, assumption = sample_product_and_assumption
+    items = [
+        EvidenceItem(
+            id="ev_f1",
+            source_type=EvidenceSourceType.RESEARCH_PAPER,
+            source_reference="ACM Paper",
+            title_or_context="HCI Study",
+            content="Empirical trial demonstrates 98% user satisfaction with automated status.",
+            relevance_score=0.92,
+            direction=EvidenceDirection.SUPPORTS_FEASIBILITY,
+            harvested_at=datetime.now(UTC),
+        ),
+        EvidenceItem(
+            id="ev_f2",
+            source_type=EvidenceSourceType.INDUSTRY_BENCHMARK,
+            source_reference="IoT Benchmark",
+            title_or_context="Smart Campus Report",
+            content="Students consistently adopted the vacancy sensor workflow without complaint.",
+            relevance_score=0.88,
+            direction=EvidenceDirection.SUPPORTS_FEASIBILITY,
+            harvested_at=datetime.now(UTC),
+        ),
+    ]
+    assessment, status, conf = evaluate_grounding(assumption, items)
+    assert assessment.grounding_level == GroundingLevel.STRONG_EVIDENCE
+    assert status == ValidationStatus.GROUNDED
+    assert conf >= 0.85
+
+
+def test_evaluate_grounding_contradictory(sample_product_and_assumption):
+    _, assumption = sample_product_and_assumption
+    items = [
+        EvidenceItem(
+            id="ev_c1",
+            source_type=EvidenceSourceType.APP_REVIEWS,
+            source_reference="Review 1",
+            title_or_context="App Review",
+            content="Sensor drops Wi-Fi constantly.",
+            relevance_score=0.91,
+            direction=EvidenceDirection.SUPPORTS_VULNERABILITY,
+            harvested_at=datetime.now(UTC),
+        ),
+        EvidenceItem(
+            id="ev_c2",
+            source_type=EvidenceSourceType.INDUSTRY_BENCHMARK,
+            source_reference="Benchmark 2",
+            title_or_context="Hardware Benchmark",
+            content="Vibration puck sensors achieved 99.4% uptime in dorm basements.",
+            relevance_score=0.91,
+            direction=EvidenceDirection.SUPPORTS_FEASIBILITY,
+            harvested_at=datetime.now(UTC),
+        ),
+    ]
+    assessment, status, _ = evaluate_grounding(assumption, items)
+    assert assessment.grounding_level == GroundingLevel.CONTRADICTORY
+    assert status == ValidationStatus.CONTRADICTORY
+
+
+def test_react_investigator_rejects_unknown_tools(sample_product_and_assumption):
+    product, assumption = sample_product_and_assumption
+    provider = MockLLMProvider()
+    d1 = ReActDecision(
+        thought="Attempt to use an unregistered tool",
+        tool_name="non_existent_tool",
+        query="test query",
+        is_conclusive=False,
+    )
+    provider.queue_structured(d1)
+    provider.queue_structured(d1)
+    provider.queue_structured(d1)
+
+    investigator = ReActInvestigator(
+        provider=provider,
+        tools={"web_search": MockSearchTool()},
+        max_iterations=4,
+    )
+    result = investigator.investigate(assumption, product)
+    assert any(s.error_message and "Unknown tool" in s.error_message for s in result.steps)
 
 
 def test_evaluate_grounding_strong_friction(sample_product_and_assumption):

@@ -5,7 +5,12 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 from prism.contracts.assumption import Assumption, ValidationStatus
-from prism.contracts.evidence import EvidenceItem, GroundingAssessment, GroundingLevel
+from prism.contracts.evidence import (
+    EvidenceDirection,
+    EvidenceItem,
+    GroundingAssessment,
+    GroundingLevel,
+)
 
 
 def evaluate_grounding(
@@ -15,66 +20,109 @@ def evaluate_grounding(
 ) -> tuple[GroundingAssessment, ValidationStatus, float]:
     """Score empirical evidence strength, assign GroundingLevel, and determine ValidationStatus.
 
+    Uses independent source fingerprints and explicit EvidenceDirection classifications
+    rather than fragile keyword matching.
+
     Returns:
         (GroundingAssessment, updated ValidationStatus, confidence_score)
     """
     if not evidence_items:
         assessment = GroundingAssessment(
             subject_id=assumption.id,
-            evidence_items=[],
+            evidence_items=(),
             grounding_level=GroundingLevel.NO_EVIDENCE_FOUND,
-            critique_notes=critique_notes or "No empirical analog evidence found to corroborate or refute.",
+            critique_notes=critique_notes
+            or "No empirical analog evidence found to corroborate or refute.",
         )
-        return assessment, ValidationStatus.VULNERABLE, 0.2
+        return assessment, ValidationStatus.UNINVESTIGATED, 0.2
 
-    # Filter by relevance threshold
-    high_relevance_items = [e for e in evidence_items if e.relevance_score >= 0.75]
-    avg_relevance = sum(e.relevance_score for e in evidence_items) / len(evidence_items)
+    # Deduplicate by unique source fingerprint
+    unique_by_fingerprint: dict[str, EvidenceItem] = {}
+    for item in evidence_items:
+        # If fingerprint wasn't precomputed, item.source_fingerprint was set in post_init
+        fp = item.source_fingerprint or item.id
+        if fp not in unique_by_fingerprint or item.relevance_score > unique_by_fingerprint[fp].relevance_score:
+            unique_by_fingerprint[fp] = item
 
-    # Analyze textual sentiment/direction from evidence items
-    negative_friction_indicators = [
-        "abandon", "infuriating", "waste", "failed", "broke", "complaint", "false",
-        "deleted", "hated", "unreliable", "drop", "annoy", "stale", "died", "degrade",
+    distinct_evidence = list(unique_by_fingerprint.values())
+    relevant_items = [e for e in distinct_evidence if e.relevance_score >= 0.70]
+    avg_relevance = (
+        sum(e.relevance_score for e in relevant_items) / len(relevant_items)
+        if relevant_items
+        else 0.0
+    )
+
+    # Count directional evidence from independent sources
+    vuln_sources = [
+        e for e in relevant_items if e.direction == EvidenceDirection.SUPPORTS_VULNERABILITY
+    ]
+    feas_sources = [
+        e for e in relevant_items if e.direction == EvidenceDirection.SUPPORTS_FEASIBILITY
+    ]
+    contra_sources = [
+        e for e in relevant_items if e.direction == EvidenceDirection.CONTRADICTORY
     ]
 
-    friction_signals = 0
-    for item in evidence_items:
-        text = f"{item.title_or_context} {item.content}".lower()
-        if any(term in text for term in negative_friction_indicators):
-            friction_signals += 1
-
-    friction_ratio = friction_signals / len(evidence_items)
-
-    # Determine grounding level and status
-    if len(high_relevance_items) >= 2 or (len(high_relevance_items) >= 1 and avg_relevance >= 0.88):
-        grounding_level = GroundingLevel.STRONG_EVIDENCE
-        # If strong empirical evidence demonstrates users suffer friction/abandonment,
-        # the assumption is proven fragile and VULNERABLE to post-launch failure
-        if friction_ratio >= 0.40:
-            updated_status = ValidationStatus.VULNERABLE
-            confidence = min(0.95, 0.75 + (avg_relevance * 0.2))
+    # Evaluate grounding thresholds
+    if len(relevant_items) >= 2 or (len(relevant_items) >= 1 and avg_relevance >= 0.90):
+        # Multiple strong independent sources
+        if len(contra_sources) >= 1 or (len(vuln_sources) >= 1 and len(feas_sources) >= 1):
+            grounding_level = GroundingLevel.CONTRADICTORY
+            updated_status = ValidationStatus.CONTRADICTORY
+            confidence = 0.75
             default_critique = (
-                f"Strong empirical evidence across {len(evidence_items)} sources shows consistent "
-                f"user friction or failure analogs."
+                f"Contradictory findings across {len(relevant_items)} independent sources: "
+                f"some analogs report operational viability while others report severe user friction."
+            )
+        elif len(vuln_sources) >= 2 or (len(vuln_sources) >= 1 and avg_relevance >= 0.88):
+            grounding_level = GroundingLevel.STRONG_EVIDENCE
+            updated_status = ValidationStatus.VULNERABLE
+            confidence = min(0.98, 0.75 + (avg_relevance * 0.2))
+            default_critique = (
+                f"Strong empirical evidence across {len(vuln_sources)} independent sources confirms "
+                f"users consistently encounter friction or failure under this assumption."
+            )
+        elif len(feas_sources) >= 2:
+            grounding_level = GroundingLevel.STRONG_EVIDENCE
+            updated_status = ValidationStatus.GROUNDED
+            confidence = min(0.95, 0.70 + (avg_relevance * 0.2))
+            default_critique = (
+                f"Strong empirical evidence across {len(feas_sources)} independent sources indicates "
+                f"the assumption is viable under tested operational conditions."
             )
         else:
-            updated_status = ValidationStatus.GROUNDED
-            confidence = min(0.90, 0.70 + (avg_relevance * 0.2))
-            default_critique = "Empirical data supports feasibility under tested operational conditions."
-    elif evidence_items:
+            # Mostly neutral context
+            grounding_level = GroundingLevel.ANECDOTAL
+            updated_status = ValidationStatus.UNINVESTIGATED
+            confidence = 0.50
+            default_critique = (
+                "Harvested evidence is largely descriptive or neutral, lacking clear directional signal."
+            )
+
+    elif relevant_items:
+        # Single source or marginal relevance
         grounding_level = GroundingLevel.ANECDOTAL
-        updated_status = ValidationStatus.VULNERABLE if friction_ratio > 0.3 else ValidationStatus.UNINVESTIGATED
-        confidence = 0.50 + (avg_relevance * 0.2)
-        default_critique = "Anecdotal evidence found with limited sample size; warrants live pilot validation."
+        if vuln_sources:
+            updated_status = ValidationStatus.VULNERABLE
+            confidence = 0.60
+            default_critique = "Anecdotal evidence indicates potential user friction; warrants live pilot validation."
+        elif feas_sources:
+            updated_status = ValidationStatus.GROUNDED
+            confidence = 0.60
+            default_critique = "Anecdotal evidence suggests feasibility with limited sample size."
+        else:
+            updated_status = ValidationStatus.UNINVESTIGATED
+            confidence = 0.40
+            default_critique = "Anecdotal evidence lacks definitive directional friction."
     else:
         grounding_level = GroundingLevel.NO_EVIDENCE_FOUND
-        updated_status = ValidationStatus.VULNERABLE
+        updated_status = ValidationStatus.UNINVESTIGATED
         confidence = 0.2
-        default_critique = "No direct empirical evidence found."
+        default_critique = "No sufficiently relevant empirical analog evidence was discovered."
 
     assessment = GroundingAssessment(
         subject_id=assumption.id,
-        evidence_items=list(evidence_items),
+        evidence_items=tuple(distinct_evidence),
         grounding_level=grounding_level,
         critique_notes=critique_notes or default_critique,
     )

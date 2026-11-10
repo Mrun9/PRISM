@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import Field
 
 from prism.contracts.assumption import Assumption
-from prism.contracts.evidence import EvidenceItem, GroundingAssessment
+from prism.contracts.base import PrismContract
+from prism.contracts.evidence import (
+    EvidenceDirection,
+    EvidenceItem,
+    GroundingAssessment,
+)
 from prism.contracts.product import ProductIdea
 from prism.investigator.grounding import evaluate_grounding
 from prism.memory.evidence_store import EvidenceStore
@@ -21,18 +27,25 @@ logger = logging.getLogger(__name__)
 HARD_CEILING_ITERATIONS = 6
 
 
-class ReActDecision(BaseModel):
+class ReActDecision(PrismContract):
     """Next step decision emitted by the investigator LLM."""
 
     thought: str = Field(
-        description="Reasoning on analog products, human behavioral tendencies, and evidence gaps"
+        min_length=1,
+        description="Reasoning on analog products, human behavioral tendencies, and evidence gaps",
     )
     tool_name: str = Field(
         default="web_search",
+        min_length=1,
         description="Tool name to execute",
     )
     query: str = Field(
-        description="Search query focused on consumer reviews, failure reports, or analog friction"
+        min_length=1,
+        description="Search query focused on consumer reviews, failure reports, or analog friction",
+    )
+    direction_intent: EvidenceDirection = Field(
+        default=EvidenceDirection.SUPPORTS_VULNERABILITY,
+        description="Target direction of evidence being sought",
     )
     is_conclusive: bool = Field(
         default=False,
@@ -44,23 +57,24 @@ class ReActDecision(BaseModel):
     )
 
 
-class InvestigationStep(BaseModel):
+class InvestigationStep(PrismContract):
     """Record of a single Think-Act-Observe iteration."""
 
-    iteration: int
+    iteration: int = Field(ge=1)
     thought: str
     tool_name: str
     query: str
-    items_found: int
+    items_found: int = Field(ge=0)
     conclusive: bool
+    error_message: str | None = None
 
 
-class InvestigationResult(BaseModel):
+class InvestigationResult(PrismContract):
     """Comprehensive deliverable produced by the ReAct investigation."""
 
     assumption: Assumption
-    steps: list[InvestigationStep] = Field(default_factory=list)
-    harvested_evidence: list[EvidenceItem] = Field(default_factory=list)
+    steps: tuple[InvestigationStep, ...] = Field(default_factory=tuple)
+    harvested_evidence: tuple[EvidenceItem, ...] = Field(default_factory=tuple)
     assessment: GroundingAssessment
 
 
@@ -85,11 +99,13 @@ class ReActInvestigator:
         tools: dict[str, BaseTool] | None = None,
         evidence_store: EvidenceStore | None = None,
         max_iterations: int = 4,
+        max_concurrency: int = 4,
     ) -> None:
         self.provider = provider or get_provider()
         self.evidence_store = evidence_store
         # Clamp iterations to ensure deep research while respecting hard safety ceilings
         self.max_iterations = max(1, min(max_iterations, HARD_CEILING_ITERATIONS))
+        self.max_concurrency = max(1, max_concurrency)
 
         if tools:
             self.tools = dict(tools)
@@ -97,11 +113,21 @@ class ReActInvestigator:
             default_tool = MockSearchTool()
             self.tools = {default_tool.id: default_tool}
 
+    def _is_evidence_sufficient(self, evidence: list[EvidenceItem]) -> bool:
+        """Evaluate if collected evidence has sufficient independent high-relevance sources."""
+        high_rel_sources = {
+            e.source_fingerprint or e.id
+            for e in evidence
+            if e.relevance_score >= 0.85
+        }
+        return len(high_rel_sources) >= 2
+
     def investigate(self, assumption: Assumption, product: ProductIdea) -> InvestigationResult:
         """Run iterative ReAct investigation loop synchronously."""
         collected_evidence: list[EvidenceItem] = []
         steps: list[InvestigationStep] = []
         critique_summary = ""
+        consecutive_tool_errors = 0
 
         for iteration in range(1, self.max_iterations + 1):
             prompt = self._format_investigation_prompt(
@@ -135,31 +161,77 @@ class ReActInvestigator:
                 )
                 break
 
-            # Execute tool action safely
-            tool = self.tools.get(decision.tool_name) or next(iter(self.tools.values()))
+            # Validate tool existence
+            if decision.tool_name not in self.tools:
+                err_msg = (
+                    f"Unknown tool '{decision.tool_name}'. Available tools: {list(self.tools.keys())}"
+                )
+                logger.warning(err_msg)
+                consecutive_tool_errors += 1
+                steps.append(
+                    InvestigationStep(
+                        iteration=iteration,
+                        thought=decision.thought,
+                        tool_name=decision.tool_name,
+                        query=decision.query,
+                        items_found=0,
+                        conclusive=False,
+                        error_message=err_msg,
+                    )
+                )
+                if consecutive_tool_errors >= 3:
+                    logger.error("Aborting ReAct loop: 3 consecutive tool dispatch failures.")
+                    break
+                continue
+
+            tool = self.tools[decision.tool_name]
             raw_results: Any = []
             try:
                 raw_results = tool.execute(query=decision.query, num_results=3)
+                consecutive_tool_errors = 0
             except Exception as err:  # noqa: BLE001
-                logger.warning(
-                    "Tool %s execution failed on query '%s': %s",
-                    decision.tool_name,
-                    decision.query,
-                    err,
+                err_msg = f"Tool '{decision.tool_name}' failed on query '{decision.query}': {err}"
+                logger.warning(err_msg)
+                consecutive_tool_errors += 1
+                steps.append(
+                    InvestigationStep(
+                        iteration=iteration,
+                        thought=decision.thought,
+                        tool_name=decision.tool_name,
+                        query=decision.query,
+                        items_found=0,
+                        conclusive=False,
+                        error_message=err_msg,
+                    )
                 )
+                if consecutive_tool_errors >= 3:
+                    logger.error("Aborting ReAct loop: 3 consecutive tool execution failures.")
+                    break
+                continue
 
+            # Deduplicate incoming items against existing evidence by ID and fingerprint
             new_items: list[EvidenceItem] = []
             if isinstance(raw_results, list):
                 for res in raw_results:
-                    if isinstance(res, EvidenceItem) and not any(
-                        e.id == res.id for e in collected_evidence
-                    ):
-                        new_items.append(res)
-                        collected_evidence.append(res)
+                    if isinstance(res, EvidenceItem):
+                        already_present = any(
+                            e.id == res.id
+                            or (
+                                bool(res.source_fingerprint)
+                                and e.source_fingerprint == res.source_fingerprint
+                            )
+                            for e in collected_evidence
+                        )
+                        if not already_present:
+                            new_items.append(res)
+                            collected_evidence.append(res)
 
-            # Persist to evidence memory store if present
+            # Persist to SQLite store safely if present
             if self.evidence_store and new_items:
-                self.evidence_store.add_items(new_items)
+                try:
+                    self.evidence_store.add_items(new_items)
+                except Exception as err:  # noqa: BLE001
+                    logger.warning("Failed to persist evidence to store: %s", err)
 
             steps.append(
                 InvestigationStep(
@@ -172,30 +244,36 @@ class ReActInvestigator:
                 )
             )
 
-            # Early exit guardrail: If we have multiple high-relevance items, stop early
-            high_rel_count = sum(1 for e in collected_evidence if e.relevance_score >= 0.85)
-            if high_rel_count >= 2:
+            # If the model requested conclusive stop and we now have evidence, exit
+            if decision.is_conclusive and collected_evidence:
+                break
+
+            # Early stopping guardrail: if sufficient independent high-relevance sources gathered
+            if self._is_evidence_sufficient(collected_evidence):
                 logger.info(
-                    "Early stopping ReAct loop at iteration %d: %d high-relevance evidence items found.",
+                    "Early stopping ReAct loop at iteration %d: sufficient empirical evidence found.",
                     iteration,
-                    high_rel_count,
                 )
                 break
 
-        # Grounding assessment and status update
+        # Grounding assessment and immutable status update
         assessment, updated_status, confidence = evaluate_grounding(
             assumption=assumption,
             evidence_items=collected_evidence,
             critique_notes=critique_summary,
         )
 
-        assumption.status = updated_status
-        assumption.confidence_score = confidence
+        final_assumption = assumption.model_copy(
+            update={
+                "status": updated_status,
+                "confidence_score": confidence,
+            }
+        )
 
         return InvestigationResult(
-            assumption=assumption,
-            steps=steps,
-            harvested_evidence=collected_evidence,
+            assumption=final_assumption,
+            steps=tuple(steps),
+            harvested_evidence=tuple(collected_evidence),
             assessment=assessment,
         )
 
@@ -206,6 +284,7 @@ class ReActInvestigator:
         collected_evidence: list[EvidenceItem] = []
         steps: list[InvestigationStep] = []
         critique_summary = ""
+        consecutive_tool_errors = 0
 
         for iteration in range(1, self.max_iterations + 1):
             prompt = self._format_investigation_prompt(
@@ -238,29 +317,74 @@ class ReActInvestigator:
                 )
                 break
 
-            tool = self.tools.get(decision.tool_name) or next(iter(self.tools.values()))
+            if decision.tool_name not in self.tools:
+                err_msg = (
+                    f"Unknown tool '{decision.tool_name}'. Available tools: {list(self.tools.keys())}"
+                )
+                logger.warning(err_msg)
+                consecutive_tool_errors += 1
+                steps.append(
+                    InvestigationStep(
+                        iteration=iteration,
+                        thought=decision.thought,
+                        tool_name=decision.tool_name,
+                        query=decision.query,
+                        items_found=0,
+                        conclusive=False,
+                        error_message=err_msg,
+                    )
+                )
+                if consecutive_tool_errors >= 3:
+                    logger.error("Aborting ReAct loop: 3 consecutive tool dispatch failures.")
+                    break
+                continue
+
+            tool = self.tools[decision.tool_name]
             raw_results: Any = []
             try:
                 raw_results = await tool.execute_async(query=decision.query, num_results=3)
+                consecutive_tool_errors = 0
             except Exception as err:  # noqa: BLE001
-                logger.warning(
-                    "Async tool %s execution failed on query '%s': %s",
-                    decision.tool_name,
-                    decision.query,
-                    err,
+                err_msg = f"Tool '{decision.tool_name}' failed on query '{decision.query}': {err}"
+                logger.warning(err_msg)
+                consecutive_tool_errors += 1
+                steps.append(
+                    InvestigationStep(
+                        iteration=iteration,
+                        thought=decision.thought,
+                        tool_name=decision.tool_name,
+                        query=decision.query,
+                        items_found=0,
+                        conclusive=False,
+                        error_message=err_msg,
+                    )
                 )
+                if consecutive_tool_errors >= 3:
+                    logger.error("Aborting ReAct loop: 3 consecutive tool execution failures.")
+                    break
+                continue
 
             new_items: list[EvidenceItem] = []
             if isinstance(raw_results, list):
                 for res in raw_results:
-                    if isinstance(res, EvidenceItem) and not any(
-                        e.id == res.id for e in collected_evidence
-                    ):
-                        new_items.append(res)
-                        collected_evidence.append(res)
+                    if isinstance(res, EvidenceItem):
+                        already_present = any(
+                            e.id == res.id
+                            or (
+                                bool(res.source_fingerprint)
+                                and e.source_fingerprint == res.source_fingerprint
+                            )
+                            for e in collected_evidence
+                        )
+                        if not already_present:
+                            new_items.append(res)
+                            collected_evidence.append(res)
 
             if self.evidence_store and new_items:
-                self.evidence_store.add_items(new_items)
+                try:
+                    await self.evidence_store.add_items_async(new_items)
+                except Exception as err:  # noqa: BLE001
+                    logger.warning("Failed to persist evidence to store: %s", err)
 
             steps.append(
                 InvestigationStep(
@@ -273,8 +397,14 @@ class ReActInvestigator:
                 )
             )
 
-            high_rel_count = sum(1 for e in collected_evidence if e.relevance_score >= 0.85)
-            if high_rel_count >= 2:
+            if decision.is_conclusive and collected_evidence:
+                break
+
+            if self._is_evidence_sufficient(collected_evidence):
+                logger.info(
+                    "Early stopping ReAct loop at iteration %d: sufficient empirical evidence found.",
+                    iteration,
+                )
                 break
 
         assessment, updated_status, confidence = evaluate_grounding(
@@ -283,13 +413,17 @@ class ReActInvestigator:
             critique_notes=critique_summary,
         )
 
-        assumption.status = updated_status
-        assumption.confidence_score = confidence
+        final_assumption = assumption.model_copy(
+            update={
+                "status": updated_status,
+                "confidence_score": confidence,
+            }
+        )
 
         return InvestigationResult(
-            assumption=assumption,
-            steps=steps,
-            harvested_evidence=collected_evidence,
+            assumption=final_assumption,
+            steps=tuple(steps),
+            harvested_evidence=tuple(collected_evidence),
             assessment=assessment,
         )
 
@@ -302,11 +436,14 @@ class ReActInvestigator:
     async def investigate_batch_async(
         self, assumptions: list[Assumption], product: ProductIdea
     ) -> list[InvestigationResult]:
-        """Investigate a collection of assumptions asynchronously."""
-        import asyncio
+        """Investigate a collection of assumptions asynchronously with bounded concurrency."""
+        semaphore = asyncio.Semaphore(self.max_concurrency)
 
-        tasks = [self.investigate_async(a, product) for a in assumptions]
-        return await asyncio.gather(*tasks)
+        async def _bounded_investigate(a: Assumption) -> InvestigationResult:
+            async with semaphore:
+                return await self.investigate_async(a, product)
+
+        return list(await asyncio.gather(*[_bounded_investigate(a) for a in assumptions]))
 
     def _format_investigation_prompt(
         self,

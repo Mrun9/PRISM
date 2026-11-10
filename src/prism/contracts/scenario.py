@@ -1,8 +1,12 @@
 """Branching failure scenarios and tree exploration contracts."""
 
+from __future__ import annotations
+
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from prism.contracts.base import PrismContract
 
 
 class TerminalOutcome(str, Enum):
@@ -16,33 +20,34 @@ class TerminalOutcome(str, Enum):
     SAFETY_OR_COMPLIANCE_INCIDENT = "SAFETY_OR_COMPLIANCE_INCIDENT"
 
 
-class FailureStep(BaseModel):
+class FailureStep(PrismContract):
     """An individual transition or event in a compounding failure chain."""
 
     step_number: int = Field(ge=1, description="Order in the compounding sequence")
     event_description: str = Field(
-        description="What occurs (e.g. 'Student arrives at laundry room')"
+        min_length=1, description="What occurs (e.g. 'Student arrives at laundry room')"
     )
-    actor: str = Field(description="Actor initiating or affected by the event")
+    actor: str = Field(min_length=1, description="Actor initiating or affected by the event")
     direct_consequence: str = Field(
-        description="Immediate observable effect (e.g. 'Machine is in use')"
+        min_length=1, description="Immediate observable effect (e.g. 'Machine is in use')"
     )
     emotional_or_friction_impact: str = Field(
-        description="User psychological or operational reaction (e.g. 'User feels frustrated and misled')"
+        min_length=1,
+        description="User psychological or operational reaction (e.g. 'User feels frustrated and misled')",
     )
 
 
-class FailureTrajectory(BaseModel):
+class FailureTrajectory(PrismContract):
     """A multi-step branching pathway showing how an initial flaw compounds into a critical risk."""
 
-    id: str = Field(description="Unique identifier for the trajectory")
+    id: str = Field(min_length=1, description="Unique identifier for the trajectory")
     trigger_assumption_id: str = Field(
-        description="ID of the flawed assumption that triggers this cascade"
+        min_length=1, description="ID of the flawed assumption that triggers this cascade"
     )
     title: str = Field(
-        description="Concise scenario title (e.g. 'Stale Machine Status Trust Cascade')"
+        min_length=1, description="Concise scenario title (e.g. 'Stale Machine Status Trust Cascade')"
     )
-    steps: list[FailureStep] = Field(description="Sequential compounding steps")
+    steps: tuple[FailureStep, ...] = Field(description="Sequential compounding steps")
     terminal_outcome: TerminalOutcome = Field(description="The fatal consequence of the trajectory")
     severity: float = Field(
         ge=0.0,
@@ -54,18 +59,18 @@ class FailureTrajectory(BaseModel):
         le=1.0,
         description="Estimated probability/plausibility based on evidence",
     )
-    supporting_evidence_ids: list[str] = Field(
-        default_factory=list,
+    supporting_evidence_ids: tuple[str, ...] = Field(
+        default_factory=tuple,
         description="IDs of EvidenceItems that validate the realism of this trajectory",
     )
 
 
-class ScenarioTree(BaseModel):
+class ScenarioTree(PrismContract):
     """A container representing the explored tree of failure branches."""
 
-    root_product_id: str = Field(description="ID of the product evaluated")
-    trajectories: list[FailureTrajectory] = Field(
-        default_factory=list,
+    root_product_id: str = Field(min_length=1, description="ID of the product evaluated")
+    trajectories: tuple[FailureTrajectory, ...] = Field(
+        default_factory=tuple,
         description="Discovered and validated failure trajectories",
     )
     total_branches_explored: int = Field(

@@ -52,13 +52,25 @@ def init_product(bdd_context, product_name: str, persona_name: str):
 
 @given(parsers.parse("the student has a friction tolerance threshold of {tolerance:f}"))
 def set_student_tolerance(bdd_context, tolerance: float):
-    bdd_context["persona"].friction_tolerance = tolerance
+    bdd_context["persona"] = bdd_context["persona"].model_copy(
+        update={"friction_tolerance": tolerance}
+    )
+    bdd_context["product"] = bdd_context["product"].model_copy(
+        update={"target_personas": (bdd_context["persona"],)}
+    )
 
 
 @given("the student carries a heavy laundry basket down multiple flights of stairs")
 def add_physical_habit(bdd_context):
-    bdd_context["persona"].behavioral_tendencies.append(
-        "Carries heavy basket down multiple flights of stairs"
+    updated_tendencies = (
+        *bdd_context["persona"].behavioral_tendencies,
+        "Carries heavy basket down multiple flights of stairs",
+    )
+    bdd_context["persona"] = bdd_context["persona"].model_copy(
+        update={"behavioral_tendencies": updated_tendencies}
+    )
+    bdd_context["product"] = bdd_context["product"].model_copy(
+        update={"target_personas": (bdd_context["persona"],)}
     )
 
 

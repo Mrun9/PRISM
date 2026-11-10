@@ -1,9 +1,14 @@
 """Evidence and Grounding data contracts."""
 
+from __future__ import annotations
+
+import hashlib
 from datetime import UTC, datetime
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, Field
+
+from prism.contracts.base import PrismContract
 
 
 class EvidenceSourceType(str, Enum):
@@ -17,6 +22,15 @@ class EvidenceSourceType(str, Enum):
     INDUSTRY_BENCHMARK = "INDUSTRY_BENCHMARK"
 
 
+class EvidenceDirection(str, Enum):
+    """Directional classification of evidence relative to product feasibility or risk."""
+
+    SUPPORTS_VULNERABILITY = "SUPPORTS_VULNERABILITY"
+    SUPPORTS_FEASIBILITY = "SUPPORTS_FEASIBILITY"
+    NEUTRAL = "NEUTRAL"
+    CONTRADICTORY = "CONTRADICTORY"
+
+
 class GroundingLevel(str, Enum):
     """Level of empirical backing found for a claim."""
 
@@ -26,35 +40,59 @@ class GroundingLevel(str, Enum):
     NO_EVIDENCE_FOUND = "NO_EVIDENCE_FOUND"
 
 
-class EvidenceItem(BaseModel):
+def calculate_source_fingerprint(source_reference: str, content: str) -> str:
+    """Compute deterministic SHA-256 fingerprint from canonical source and normalized text."""
+    normalized = f"{source_reference.strip().lower()}|{content.strip().lower()}"
+    return hashlib.sha256(normalized.encode()).hexdigest()
+
+
+class EvidenceItem(PrismContract):
     """A harvested piece of real-world evidence used to ground risk hypotheses."""
 
-    id: str = Field(description="Unique identifier for the evidence snippet")
+    id: str = Field(min_length=1, description="Unique identifier for the evidence snippet")
     source_type: EvidenceSourceType = Field(description="Origin channel of this evidence")
-    source_reference: str = Field(description="URL, paper citation, or dataset identifier")
-    title_or_context: str = Field(description="Context or product domain of the evidence")
-    content: str = Field(description="Extracted textual evidence or quote")
+    source_reference: str = Field(min_length=1, description="URL, paper citation, or dataset identifier")
+    title_or_context: str = Field(min_length=1, description="Context or product domain of the evidence")
+    content: str = Field(min_length=1, description="Extracted textual evidence or quote")
     relevance_score: float = Field(
         default=0.8,
         ge=0.0,
         le=1.0,
         description="Relevance to the target assumption/scenario",
     )
-    harvested_at: datetime = Field(
+    direction: EvidenceDirection = Field(
+        default=EvidenceDirection.SUPPORTS_VULNERABILITY,
+        description="Empirical finding direction",
+    )
+    source_fingerprint: str = Field(
+        default="",
+        description="Deterministic hash to detect duplicate scrape sources",
+    )
+    harvested_at: AwareDatetime = Field(
         default_factory=lambda: datetime.now(UTC),
-        description="Timestamp when the item was harvested",
+        description="Timezone-aware timestamp when the item was harvested",
     )
 
+    def model_post_init(self, context: object, /) -> None:
+        """Automatically populate source_fingerprint if not provided."""
+        if not self.source_fingerprint:
+            object.__setattr__(
+                self,
+                "source_fingerprint",
+                calculate_source_fingerprint(self.source_reference, self.content),
+            )
 
-class GroundingAssessment(BaseModel):
+
+class GroundingAssessment(PrismContract):
     """Audit outcome linking an assumption or failure path to empirical evidence."""
 
-    subject_id: str = Field(description="ID of the assumption or failure trajectory assessed")
-    evidence_items: list[EvidenceItem] = Field(
-        default_factory=list,
+    subject_id: str = Field(min_length=1, description="ID of the assumption or failure trajectory assessed")
+    evidence_items: tuple[EvidenceItem, ...] = Field(
+        default_factory=tuple,
         description="Supporting or refuting evidence items",
     )
     grounding_level: GroundingLevel = Field(description="Confidence rating of empirical grounding")
     critique_notes: str = Field(
-        description="Reflexion notes explaining why this claim is supported or unsubstantiated"
+        min_length=1,
+        description="Reflexion notes explaining why this claim is supported or unsubstantiated",
     )

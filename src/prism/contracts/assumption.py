@@ -1,8 +1,12 @@
 """Assumption taxonomy and data structures."""
 
+from __future__ import annotations
+
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from prism.contracts.base import PrismContract
 
 
 class AssumptionCategory(str, Enum):
@@ -32,16 +36,18 @@ class ValidationStatus(str, Enum):
     GROUNDED = "GROUNDED"
     VULNERABLE = "VULNERABLE"
     REFUTED = "REFUTED"
+    CONTRADICTORY = "CONTRADICTORY"
 
 
-class Assumption(BaseModel):
+class Assumption(PrismContract):
     """An explicit or latent belief required for the product to succeed."""
 
-    id: str = Field(description="Unique identifier for the assumption")
-    product_id: str = Field(description="ID of the parent product concept")
+    id: str = Field(min_length=1, description="Unique identifier for the assumption")
+    product_id: str = Field(min_length=1, description="ID of the parent product concept")
     category: AssumptionCategory = Field(description="Category of the assumption")
     statement: str = Field(
-        description="Clear assertion (e.g. 'Students trust the live machine status')"
+        min_length=5,
+        description="Clear assertion (e.g. 'Students trust the live machine status')",
     )
     criticality: AssumptionPriority = Field(
         default=AssumptionPriority.HIGH,
@@ -51,9 +57,17 @@ class Assumption(BaseModel):
         default=ValidationStatus.UNINVESTIGATED,
         description="Investigation state",
     )
-    related_features: list[str] = Field(
-        default_factory=list,
+    related_features: tuple[str, ...] = Field(
+        default_factory=tuple,
         description="IDs or names of features that hinge on this assumption",
+    )
+    source_assumption_ids: tuple[str, ...] = Field(
+        default_factory=tuple,
+        description="Historical IDs of assumptions merged into this record",
+    )
+    alternate_statements: tuple[str, ...] = Field(
+        default_factory=tuple,
+        description="Synonymous statements merged from duplicate candidates",
     )
     confidence_score: float | None = Field(
         default=None,

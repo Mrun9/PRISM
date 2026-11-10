@@ -5,11 +5,12 @@ from __future__ import annotations
 import os
 
 from prism.providers.base import BaseLLMProvider, clean_json_markdown
-from prism.providers.mock import MockLLMProvider
+from prism.providers.mock import MissingMockResponseError, MockLLMProvider
 from prism.providers.navigator import NavigatorProvider
 
 __all__ = [
     "BaseLLMProvider",
+    "MissingMockResponseError",
     "MockLLMProvider",
     "NavigatorProvider",
     "clean_json_markdown",

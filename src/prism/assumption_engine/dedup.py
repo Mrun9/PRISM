@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 
-from prism.contracts.assumption import Assumption, AssumptionPriority
+from prism.contracts.assumption import Assumption, AssumptionPriority, ValidationStatus
 
 STOP_WORDS = {
     "a", "an", "the", "and", "or", "but", "if", "then", "of", "to", "in", "on", "for",
@@ -42,65 +42,121 @@ def calculate_jaccard_similarity(text_a: str, text_b: str) -> float:
 def are_assumptions_redundant(
     a: Assumption, b: Assumption, similarity_threshold: float = 0.55
 ) -> bool:
-    """Determine whether two assumptions convey effectively the same underlying risk."""
+    """Determine whether two assumptions convey effectively the same underlying risk.
+
+    Guarantees:
+    - Never merges across different products.
+    - Never merges across different risk taxonomy categories.
+    - Requires high lexical similarity and matching dependencies if features are declared.
+    """
+    if a.product_id != b.product_id:
+        return False
+
+    if a.category != b.category:
+        return False
+
     sim = calculate_jaccard_similarity(a.statement, b.statement)
+    if sim < similarity_threshold:
+        return False
 
-    # If the text is nearly identical across any category, they are redundant
-    if sim >= 0.70:
-        return True
+    # If both have declared features and similarity is not very high (< 0.75),
+    # require at least one shared feature
+    if a.related_features and b.related_features and sim < 0.75:
+        shared_features = set(a.related_features).intersection(set(b.related_features))
+        if not shared_features:
+            return False
 
-    # If in the same category and shares high similarity
-    if a.category == b.category and sim >= similarity_threshold:
-        return True
+    return True
 
-    # If they share related features and high similarity
-    shared_features = set(a.related_features).intersection(set(b.related_features))
-    return bool(shared_features and sim >= similarity_threshold)
+
+def _merge_cluster(cluster: list[Assumption]) -> Assumption:
+    """Merge a cluster of redundant assumptions into a single canonical record with provenance."""
+    # Canonical ID: prefer highest priority, then longest statement
+    cluster.sort(
+        key=lambda a: (
+            PRIORITY_WEIGHTS.get(a.criticality, 0),
+            len(a.statement),
+        ),
+        reverse=True,
+    )
+    primary = cluster[0]
+
+    all_features: set[str] = set()
+    all_source_ids: set[str] = set()
+    alternate_statements: set[str] = set()
+
+    for item in cluster:
+        all_features.update(item.related_features)
+        all_source_ids.add(item.id)
+        if item.source_assumption_ids:
+            all_source_ids.update(item.source_assumption_ids)
+        if item.statement != primary.statement:
+            alternate_statements.add(item.statement)
+        if item.alternate_statements:
+            alternate_statements.update(item.alternate_statements)
+
+    # Status priority: VULNERABLE / REFUTED > GROUNDED > UNINVESTIGATED
+    chosen_status = primary.status
+    if any(a.status == ValidationStatus.REFUTED for a in cluster):
+        chosen_status = ValidationStatus.REFUTED
+    elif any(a.status == ValidationStatus.VULNERABLE for a in cluster):
+        chosen_status = ValidationStatus.VULNERABLE
+    elif any(a.status == ValidationStatus.GROUNDED for a in cluster):
+        chosen_status = ValidationStatus.GROUNDED
+
+    # Max confidence score if present
+    scores = [a.confidence_score for a in cluster if a.confidence_score is not None]
+    max_score = max(scores) if scores else primary.confidence_score
+
+    return Assumption(
+        id=primary.id,
+        product_id=primary.product_id,
+        category=primary.category,
+        statement=primary.statement,
+        criticality=primary.criticality,
+        status=chosen_status,
+        related_features=tuple(sorted(all_features)),
+        source_assumption_ids=tuple(sorted(all_source_ids)),
+        alternate_statements=tuple(sorted(alternate_statements)),
+        confidence_score=max_score,
+    )
 
 
 def deduplicate_assumptions(
     assumptions: Sequence[Assumption], similarity_threshold: float = 0.55
 ) -> list[Assumption]:
-    """Filter out semantically redundant assumptions, preserving the highest priority and detail."""
-    unique: list[Assumption] = []
+    """Filter out semantically redundant assumptions using cluster-based component aggregation.
 
-    for candidate in assumptions:
-        matched_idx: int | None = None
-        for i, existing in enumerate(unique):
-            if are_assumptions_redundant(candidate, existing, similarity_threshold):
-                matched_idx = i
-                break
+    Guarantees order-independent merging and complete provenance retention.
+    """
+    if not assumptions:
+        return []
 
-        if matched_idx is None:
-            unique.append(candidate)
-        else:
-            # Merge with existing
-            existing = unique[matched_idx]
-            # Union related features
-            merged_features = sorted(set(existing.related_features + candidate.related_features))
-            # Keep higher criticality
-            higher_priority = (
-                candidate.criticality
-                if PRIORITY_WEIGHTS.get(candidate.criticality, 0)
-                > PRIORITY_WEIGHTS.get(existing.criticality, 0)
-                else existing.criticality
-            )
-            # Choose more descriptive/detailed statement
-            chosen_statement = (
-                candidate.statement
-                if len(candidate.statement) > len(existing.statement)
-                else existing.statement
-            )
+    n = len(assumptions)
+    # Adjacency list for connected components
+    adj: dict[int, list[int]] = {i: [] for i in range(n)}
 
-            unique[matched_idx] = Assumption(
-                id=existing.id,
-                product_id=existing.product_id,
-                category=existing.category,
-                statement=chosen_statement,
-                criticality=higher_priority,
-                status=existing.status,
-                related_features=merged_features,
-                confidence_score=existing.confidence_score,
-            )
+    for i in range(n):
+        for j in range(i + 1, n):
+            if are_assumptions_redundant(assumptions[i], assumptions[j], similarity_threshold):
+                adj[i].append(j)
+                adj[j].append(i)
 
-    return unique
+    visited: set[int] = set()
+    clusters: list[list[Assumption]] = []
+
+    for i in range(n):
+        if i not in visited:
+            component = []
+            queue = [i]
+            visited.add(i)
+            while queue:
+                curr = queue.pop(0)
+                component.append(assumptions[curr])
+                for neighbor in adj[curr]:
+                    if neighbor not in visited:
+                        visited.add(neighbor)
+                        queue.append(neighbor)
+            clusters.append(component)
+
+    return [_merge_cluster(cluster) for cluster in clusters]

@@ -49,7 +49,12 @@ def setup_product(sim_context, product_name: str, persona_name: str):
 
 @given(parsers.parse("the persona has a friction tolerance threshold of {tolerance:f}"))
 def set_tolerance(sim_context, tolerance: float):
-    sim_context["persona"].friction_tolerance = tolerance
+    sim_context["persona"] = sim_context["persona"].model_copy(
+        update={"friction_tolerance": tolerance}
+    )
+    sim_context["product"] = sim_context["product"].model_copy(
+        update={"target_personas": (sim_context["persona"],)}
+    )
 
 
 @given(parsers.parse('the student relies on assumption "{statement}"'))

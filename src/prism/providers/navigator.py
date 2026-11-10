@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
+import random
+import time
 from typing import Any, TypeVar
 
 import httpx
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from prism.providers.base import BaseLLMProvider, clean_json_markdown
 
@@ -20,6 +23,25 @@ DEFAULT_BASE_URL = "https://api.navigator.rc.ufl.edu/v1"
 DEFAULT_MODEL = "meta-llama/Llama-3.3-70B-Instruct"
 
 
+class ChatMessage(BaseModel):
+    """Pydantic representation of an LLM response message."""
+
+    role: str = "assistant"
+    content: str
+
+
+class ChatChoice(BaseModel):
+    """Single completion choice in API envelope."""
+
+    message: ChatMessage
+
+
+class ChatCompletion(BaseModel):
+    """Validated OpenAI-compatible completion response envelope."""
+
+    choices: list[ChatChoice] = Field(min_length=1)
+
+
 class NavigatorProvider(BaseLLMProvider):
     """UF AI NaviGator Provider supporting Llama 3.3, Claude, Gemini, and open models."""
 
@@ -29,6 +51,7 @@ class NavigatorProvider(BaseLLMProvider):
         base_url: str | None = None,
         default_model: str | None = None,
         timeout: float = 60.0,
+        max_network_retries: int = 3,
         client: httpx.Client | None = None,
         async_client: httpx.AsyncClient | None = None,
     ) -> None:
@@ -38,8 +61,12 @@ class NavigatorProvider(BaseLLMProvider):
             default_model or os.getenv("UF_NAVIGATOR_DEFAULT_MODEL", DEFAULT_MODEL)
         )
         self.timeout = timeout
-        self._client = client
-        self._async_client = async_client
+        self.max_network_retries = max_network_retries
+
+        self._client = client or httpx.Client(timeout=self.timeout)
+        self._async_client = async_client or httpx.AsyncClient(timeout=self.timeout)
+        self._owns_client = client is None
+        self._owns_async_client = async_client is None
 
         if not self.api_key:
             logger.warning(
@@ -68,13 +95,116 @@ class NavigatorProvider(BaseLLMProvider):
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": prompt})
 
-        payload = {
+        return {
             "model": model or self.default_model,
             "messages": messages,
             "temperature": temperature,
             **kwargs,
         }
-        return payload
+
+    def _compute_backoff_delay(self, attempt: int, response: httpx.Response | None) -> float:
+        """Calculate retry delay honoring Retry-After or applying exponential backoff with jitter."""
+        if response is not None and "retry-after" in response.headers:
+            try:
+                return float(response.headers["retry-after"])
+            except ValueError:
+                pass
+        base_delay = 2**attempt
+        jitter = random.uniform(0.1, 0.5)
+        return base_delay + jitter
+
+    def _post_with_retry_sync(self, url: str, payload: dict[str, Any]) -> str:
+        """Execute HTTP POST with bounded retries on transient network and server errors."""
+        last_error: Exception | None = None
+
+        for attempt in range(self.max_network_retries + 1):
+            response: httpx.Response | None = None
+            try:
+                response = self._client.post(
+                    url, json=payload, headers=self._get_headers(), timeout=self.timeout
+                )
+                if response.status_code in (429, 502, 503, 504):
+                    response.raise_for_status()
+                response.raise_for_status()
+
+                data = response.json()
+                envelope = ChatCompletion.model_validate(data)
+                return envelope.choices[0].message.content
+
+            except (
+                httpx.TimeoutException,
+                httpx.NetworkError,
+                httpx.HTTPStatusError,
+                json.JSONDecodeError,
+                ValidationError,
+            ) as err:
+                last_error = err
+                # Permanent client errors (400, 401, 403, 404) should not retry
+                if isinstance(err, httpx.HTTPStatusError) and err.response.status_code in (
+                    400,
+                    401,
+                    403,
+                    404,
+                ):
+                    raise
+
+                if attempt < self.max_network_retries:
+                    delay = self._compute_backoff_delay(attempt, response)
+                    logger.warning(
+                        "NaviGator request failed on attempt %d: %s. Retrying in %.2fs...",
+                        attempt + 1,
+                        err,
+                        delay,
+                    )
+                    time.sleep(delay)
+
+        raise last_error or RuntimeError("NaviGator request failed unexpectedly.")
+
+    async def _post_with_retry_async(self, url: str, payload: dict[str, Any]) -> str:
+        """Asynchronously execute HTTP POST with bounded retries on transient errors."""
+        last_error: Exception | None = None
+
+        for attempt in range(self.max_network_retries + 1):
+            response: httpx.Response | None = None
+            try:
+                response = await self._async_client.post(
+                    url, json=payload, headers=self._get_headers(), timeout=self.timeout
+                )
+                if response.status_code in (429, 502, 503, 504):
+                    response.raise_for_status()
+                response.raise_for_status()
+
+                data = response.json()
+                envelope = ChatCompletion.model_validate(data)
+                return envelope.choices[0].message.content
+
+            except (
+                httpx.TimeoutException,
+                httpx.NetworkError,
+                httpx.HTTPStatusError,
+                json.JSONDecodeError,
+                ValidationError,
+            ) as err:
+                last_error = err
+                if isinstance(err, httpx.HTTPStatusError) and err.response.status_code in (
+                    400,
+                    401,
+                    403,
+                    404,
+                ):
+                    raise
+
+                if attempt < self.max_network_retries:
+                    delay = self._compute_backoff_delay(attempt, response)
+                    logger.warning(
+                        "Async NaviGator request failed on attempt %d: %s. Retrying in %.2fs...",
+                        attempt + 1,
+                        err,
+                        delay,
+                    )
+                    await asyncio.sleep(delay)
+
+        raise last_error or RuntimeError("NaviGator async request failed unexpectedly.")
 
     def generate_text(
         self,
@@ -92,18 +222,7 @@ class NavigatorProvider(BaseLLMProvider):
             **kwargs,
         )
         url = f"{self.base_url}/chat/completions"
-
-        if self._client:
-            resp = self._client.post(url, json=payload, headers=self._get_headers(), timeout=self.timeout)
-            resp.raise_for_status()
-            data = resp.json()
-        else:
-            with httpx.Client(timeout=self.timeout) as client:
-                resp = client.post(url, json=payload, headers=self._get_headers())
-                resp.raise_for_status()
-                data = resp.json()
-
-        return str(data["choices"][0]["message"]["content"])
+        return self._post_with_retry_sync(url, payload)
 
     async def generate_text_async(
         self,
@@ -121,20 +240,7 @@ class NavigatorProvider(BaseLLMProvider):
             **kwargs,
         )
         url = f"{self.base_url}/chat/completions"
-
-        if self._async_client:
-            resp = await self._async_client.post(
-                url, json=payload, headers=self._get_headers(), timeout=self.timeout
-            )
-            resp.raise_for_status()
-            data = resp.json()
-        else:
-            async with httpx.AsyncClient(timeout=self.timeout) as client:
-                resp = await client.post(url, json=payload, headers=self._get_headers())
-                resp.raise_for_status()
-                data = resp.json()
-
-        return str(data["choices"][0]["message"]["content"])
+        return await self._post_with_retry_async(url, payload)
 
     def generate_structured(
         self,
@@ -222,3 +328,13 @@ class NavigatorProvider(BaseLLMProvider):
         raise ValueError(
             f"Failed to generate structured data for {response_model.__name__} after {max_retries + 1} attempts: {last_error}"
         )
+
+    def close(self) -> None:
+        """Close synchronous HTTP client if owned."""
+        if self._owns_client and self._client:
+            self._client.close()
+
+    async def aclose(self) -> None:
+        """Close asynchronous HTTP client if owned."""
+        if self._owns_async_client and self._async_client:
+            await self._async_client.aclose()

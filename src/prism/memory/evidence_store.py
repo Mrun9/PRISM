@@ -6,27 +6,37 @@ import sqlite3
 from collections.abc import Sequence
 from datetime import datetime
 from pathlib import Path
+from threading import RLock
 from typing import Self
 
-from prism.contracts.evidence import EvidenceItem, EvidenceSourceType
+import anyio
+
+from prism.contracts.evidence import EvidenceDirection, EvidenceItem, EvidenceSourceType
 
 
 class EvidenceStore:
-    """Stores and retrieves empirical human evidence, reviews, and analog failure cases."""
+    """Thread-safe storage and retrieval of empirical human evidence using SQLite and FTS5."""
 
     def __init__(self, db_path: str | Path = ":memory:") -> None:
         self.db_path = str(db_path)
         if self.db_path != ":memory:":
             Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        self._conn = sqlite3.connect(self.db_path)
+
+        self._lock = RLock()
+        self._conn = sqlite3.connect(
+            self.db_path,
+            check_same_thread=False,
+            timeout=10.0,
+        )
         self._conn.row_factory = sqlite3.Row
         self._init_db()
 
-    def _get_connection(self) -> sqlite3.Connection:
-        return self._conn
-
     def _init_db(self) -> None:
-        with self._get_connection() as conn:
+        with self._lock, self._conn as conn:
+            conn.execute("PRAGMA busy_timeout = 10000")
+            if self.db_path != ":memory:":
+                conn.execute("PRAGMA journal_mode = WAL")
+
             conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS evidence (
@@ -36,11 +46,12 @@ class EvidenceStore:
                     title_or_context TEXT NOT NULL,
                     content TEXT NOT NULL,
                     relevance_score REAL NOT NULL,
+                    direction TEXT NOT NULL DEFAULT 'SUPPORTS_VULNERABILITY',
+                    source_fingerprint TEXT NOT NULL DEFAULT '',
                     harvested_at TEXT NOT NULL
                 )
                 """
             )
-            # Create FTS5 virtual table for keyword and semantic search if available
             try:
                 conn.execute(
                     """
@@ -61,18 +72,18 @@ class EvidenceStore:
         self.add_items([item])
 
     def add_items(self, items: Sequence[EvidenceItem]) -> None:
-        """Batch insert or replace evidence items."""
+        """Batch insert or replace evidence items atomically."""
         if not items:
             return
 
-        with self._get_connection() as conn:
+        with self._lock, self._conn as conn:
             for item in items:
                 conn.execute(
                     """
                     INSERT OR REPLACE INTO evidence (
                         id, source_type, source_reference, title_or_context,
-                        content, relevance_score, harvested_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                        content, relevance_score, direction, source_fingerprint, harvested_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         item.id,
@@ -81,6 +92,8 @@ class EvidenceStore:
                         item.title_or_context,
                         item.content,
                         item.relevance_score,
+                        item.direction.value,
+                        item.source_fingerprint,
                         item.harvested_at.isoformat(),
                     ),
                 )
@@ -94,10 +107,14 @@ class EvidenceStore:
                         (item.id, item.title_or_context, item.content),
                     )
 
+    async def add_items_async(self, items: Sequence[EvidenceItem]) -> None:
+        """Asynchronously insert evidence items via worker thread."""
+        await anyio.to_thread.run_sync(self.add_items, items)
+
     def get_item(self, item_id: str) -> EvidenceItem | None:
         """Retrieve an evidence item by its unique ID."""
-        with self._get_connection() as conn:
-            cursor = conn.execute("SELECT * FROM evidence WHERE id = ?", (item_id,))
+        with self._lock:
+            cursor = self._conn.execute("SELECT * FROM evidence WHERE id = ?", (item_id,))
             row = cursor.fetchone()
             if not row:
                 return None
@@ -110,20 +127,23 @@ class EvidenceStore:
         min_relevance: float = 0.0,
         limit: int = 10,
     ) -> list[EvidenceItem]:
-        """Search evidence by keyword/FTS and optional filters."""
-        with self._get_connection() as conn:
+        """Search evidence with input sanitization, bounds checking, and FTS ranking."""
+        if not 0.0 <= min_relevance <= 1.0:
+            raise ValueError(f"min_relevance must be between 0.0 and 1.0, got {min_relevance}")
+        safe_limit = max(1, min(limit, 100))
+
+        with self._lock:
             params: list[object] = []
-            conditions: list[str] = ["relevance_score >= ?"]
+            conditions: list[str] = ["e.relevance_score >= ?"]
             params.append(min_relevance)
 
             if source_type:
-                conditions.append("source_type = ?")
+                conditions.append("e.source_type = ?")
                 params.append(source_type.value)
 
             where_clause = " AND ".join(conditions)
 
             if query and self._has_fts:
-                # Sanitize FTS5 query terms (keep alphanumeric and spaces)
                 clean_terms = "".join(c if c.isalnum() or c.isspace() else " " for c in query).strip()
                 if clean_terms:
                     fts_query = " OR ".join(f'"{term}"*' for term in clean_terms.split())
@@ -135,58 +155,80 @@ class EvidenceStore:
                         LIMIT ?
                     """
                     try:
-                        cursor = conn.execute(sql, [fts_query, *params, limit])
+                        cursor = self._conn.execute(sql, [fts_query, *params, safe_limit])
                         return [self._row_to_item(row) for row in cursor.fetchall()]
                     except sqlite3.OperationalError:
-                        pass  # Fall back to standard query
+                        pass
 
-            # Fallback SQL LIKE search or non-query filter
+            # Fallback SQL search with escaped LIKE wildcards
             if query:
-                like_term = f"%{query}%"
-                where_clause += " AND (title_or_context LIKE ? OR content LIKE ?)"
+                escaped_query = (
+                    query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+                )
+                like_term = f"%{escaped_query}%"
+                where_clause += (
+                    " AND (e.title_or_context LIKE ? ESCAPE '\\' OR e.content LIKE ? ESCAPE '\\')"
+                )
                 params.extend([like_term, like_term])
 
             sql = f"""
-                SELECT * FROM evidence
+                SELECT e.* FROM evidence e
                 WHERE {where_clause}
-                ORDER BY relevance_score DESC
+                ORDER BY e.relevance_score DESC
                 LIMIT ?
             """
-            cursor = conn.execute(sql, [*params, limit])
+            cursor = self._conn.execute(sql, [*params, safe_limit])
             return [self._row_to_item(row) for row in cursor.fetchall()]
+
+    async def search_async(
+        self,
+        query: str = "",
+        source_type: EvidenceSourceType | None = None,
+        min_relevance: float = 0.0,
+        limit: int = 10,
+    ) -> list[EvidenceItem]:
+        """Asynchronously search evidence via worker thread."""
+        return await anyio.to_thread.run_sync(
+            lambda: self.search(query=query, source_type=source_type, min_relevance=min_relevance, limit=limit)
+        )
 
     def list_all(self) -> list[EvidenceItem]:
         """List all evidence items sorted by harvested date descending."""
-        with self._get_connection() as conn:
-            cursor = conn.execute("SELECT * FROM evidence ORDER BY harvested_at DESC")
+        with self._lock:
+            cursor = self._conn.execute("SELECT * FROM evidence ORDER BY harvested_at DESC")
             return [self._row_to_item(row) for row in cursor.fetchall()]
 
     def count(self) -> int:
         """Count total stored evidence records."""
-        with self._get_connection() as conn:
-            cursor = conn.execute("SELECT COUNT(*) FROM evidence")
+        with self._lock:
+            cursor = self._conn.execute("SELECT COUNT(*) FROM evidence")
             return int(cursor.fetchone()[0])
 
     def clear(self) -> None:
-        """Empty the evidence store."""
-        with self._get_connection() as conn:
+        """Empty the evidence store atomically."""
+        with self._lock, self._conn as conn:
             conn.execute("DELETE FROM evidence")
             if self._has_fts:
                 conn.execute("DELETE FROM evidence_fts")
 
     def close(self) -> None:
         """Close database connection."""
-        if hasattr(self, "_conn") and self._conn:
-            self._conn.close()
+        with self._lock:
+            if hasattr(self, "_conn") and self._conn:
+                self._conn.close()
 
     def __enter__(self) -> Self:
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+    def __exit__(self, exc_type: object, exc_val: object, exc_tb: object) -> None:
         self.close()
 
     @staticmethod
     def _row_to_item(row: sqlite3.Row) -> EvidenceItem:
+        row_keys = set(row.keys())
+        direction_val = row["direction"] if "direction" in row_keys else "SUPPORTS_VULNERABILITY"
+        fingerprint_val = row["source_fingerprint"] if "source_fingerprint" in row_keys else ""
+
         return EvidenceItem(
             id=row["id"],
             source_type=EvidenceSourceType(row["source_type"]),
@@ -194,5 +236,7 @@ class EvidenceStore:
             title_or_context=row["title_or_context"],
             content=row["content"],
             relevance_score=float(row["relevance_score"]),
+            direction=EvidenceDirection(direction_val),
+            source_fingerprint=fingerprint_val,
             harvested_at=datetime.fromisoformat(row["harvested_at"]),
         )

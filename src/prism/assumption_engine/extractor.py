@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import uuid
 from collections.abc import Sequence
 
 from pydantic import BaseModel, Field
@@ -65,12 +66,21 @@ class AssumptionExtractor:
         min_assumptions: int = 4,
         similarity_threshold: float = 0.55,
     ) -> None:
+        if min_assumptions < 0:
+            raise ValueError(f"min_assumptions cannot be negative, got {min_assumptions}")
+        if not 0.0 <= similarity_threshold <= 1.0:
+            raise ValueError(
+                f"similarity_threshold must be between 0.0 and 1.0, got {similarity_threshold}"
+            )
+
         self.provider = provider or get_provider()
         self.min_assumptions = min_assumptions
         self.similarity_threshold = similarity_threshold
 
     def extract(self, product: ProductIdea) -> list[Assumption]:
         """Synchronously extract deduplicated assumptions using adaptive Option A -> Option B."""
+        run_id = uuid.uuid4().hex[:8]
+
         # --- Pass 1: Human-Centered Friction (Option A) ---
         sys_prompt_a = HUMAN_CENTERED_SYSTEM_PROMPT
         user_prompt_a = self._format_human_centered_prompt(product)
@@ -81,7 +91,9 @@ class AssumptionExtractor:
             system_prompt=sys_prompt_a,
         )
 
-        assumptions_a = self._raw_to_assumptions(batch_a.assumptions, product.id, prefix="h")
+        assumptions_a = self._raw_to_assumptions(
+            batch_a.assumptions, product.id, run_id=run_id, prefix="h"
+        )
         deduped = deduplicate_assumptions(assumptions_a, self.similarity_threshold)
 
         # --- Adaptive Check: Is backfill warranted? ---
@@ -104,7 +116,9 @@ class AssumptionExtractor:
                 response_model=AssumptionExtractionBatch,
                 system_prompt=sys_prompt_b,
             )
-            assumptions_b = self._raw_to_assumptions(batch_b.assumptions, product.id, prefix="s")
+            assumptions_b = self._raw_to_assumptions(
+                batch_b.assumptions, product.id, run_id=run_id, prefix="s"
+            )
             combined = deduped + assumptions_b
             deduped = deduplicate_assumptions(combined, self.similarity_threshold)
 
@@ -112,6 +126,7 @@ class AssumptionExtractor:
 
     async def extract_async(self, product: ProductIdea) -> list[Assumption]:
         """Asynchronously extract deduplicated assumptions using adaptive Option A -> Option B."""
+        run_id = uuid.uuid4().hex[:8]
         sys_prompt_a = HUMAN_CENTERED_SYSTEM_PROMPT
         user_prompt_a = self._format_human_centered_prompt(product)
 
@@ -121,7 +136,9 @@ class AssumptionExtractor:
             system_prompt=sys_prompt_a,
         )
 
-        assumptions_a = self._raw_to_assumptions(batch_a.assumptions, product.id, prefix="h")
+        assumptions_a = self._raw_to_assumptions(
+            batch_a.assumptions, product.id, run_id=run_id, prefix="h"
+        )
         deduped = deduplicate_assumptions(assumptions_a, self.similarity_threshold)
 
         needs_backfill = len(deduped) < self.min_assumptions
@@ -138,7 +155,9 @@ class AssumptionExtractor:
                 response_model=AssumptionExtractionBatch,
                 system_prompt=sys_prompt_b,
             )
-            assumptions_b = self._raw_to_assumptions(batch_b.assumptions, product.id, prefix="s")
+            assumptions_b = self._raw_to_assumptions(
+                batch_b.assumptions, product.id, run_id=run_id, prefix="s"
+            )
             combined = deduped + assumptions_b
             deduped = deduplicate_assumptions(combined, self.similarity_threshold)
 
@@ -186,19 +205,25 @@ class AssumptionExtractor:
 
     @staticmethod
     def _raw_to_assumptions(
-        raw_items: Sequence[RawAssumptionItem], product_id: str, prefix: str
+        raw_items: Sequence[RawAssumptionItem],
+        product_id: str,
+        run_id: str,
+        prefix: str,
     ) -> list[Assumption]:
         results: list[Assumption] = []
         for idx, item in enumerate(raw_items, start=1):
+            stmt = item.statement.strip()
+            if len(stmt) < 5:
+                continue
             results.append(
                 Assumption(
-                    id=f"asm_{product_id}_{prefix}_{idx}",
+                    id=f"asm_{product_id}_{run_id}_{prefix}_{idx}",
                     product_id=product_id,
                     category=item.category,
-                    statement=item.statement.strip(),
+                    statement=stmt,
                     criticality=item.criticality,
                     status=ValidationStatus.UNINVESTIGATED,
-                    related_features=item.related_features,
+                    related_features=tuple(item.related_features),
                 )
             )
         return results

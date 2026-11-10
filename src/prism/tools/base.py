@@ -5,6 +5,8 @@ from __future__ import annotations
 import abc
 from typing import Any
 
+import anyio
+
 
 class BaseTool(abc.ABC):
     """Abstract base class for all tools in PRISM."""
@@ -20,5 +22,5 @@ class BaseTool(abc.ABC):
         raise NotImplementedError
 
     async def execute_async(self, **kwargs: Any) -> Any:
-        """Execute the tool asynchronously (defaults to delegating to synchronous execute)."""
-        return self.execute(**kwargs)
+        """Execute the tool asynchronously without blocking the event loop."""
+        return await anyio.to_thread.run_sync(lambda: self.execute(**kwargs))
