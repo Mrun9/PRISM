@@ -274,6 +274,21 @@ class ReActInvestigator:
             assessment=assessment,
         )
 
+    def investigate_batch(
+        self, assumptions: list[Assumption], product: ProductIdea
+    ) -> list[InvestigationResult]:
+        """Investigate a collection of assumptions sequentially."""
+        return [self.investigate(a, product) for a in assumptions]
+
+    async def investigate_batch_async(
+        self, assumptions: list[Assumption], product: ProductIdea
+    ) -> list[InvestigationResult]:
+        """Investigate a collection of assumptions asynchronously."""
+        import asyncio
+
+        tasks = [self.investigate_async(a, product) for a in assumptions]
+        return await asyncio.gather(*tasks)
+
     def _format_investigation_prompt(
         self,
         assumption: Assumption,

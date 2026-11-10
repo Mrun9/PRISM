@@ -41,6 +41,11 @@ class NavigatorProvider(BaseLLMProvider):
         self._client = client
         self._async_client = async_client
 
+        if not self.api_key:
+            logger.warning(
+                "UF_NAVIGATOR_API_KEY is not set. Live requests to UF NaviGator will fail with 401 Unauthorized."
+            )
+
     def _get_headers(self) -> dict[str, str]:
         headers = {
             "Content-Type": "application/json",
