@@ -31,7 +31,7 @@ This registry defines atomic, self-contained units of work designed for modular,
 ---
 
 ## Sprint 2: Assumption Decomposer & ReAct Investigator
-- [ ] **TASK-2.1**: Assumption Extraction Engine (`src/prism/assumption_engine/extractor.py`): Parses product specs into behavioral, trust, operational, scalability, and usability assumptions.
+- [x] **TASK-2.1**: Human-Centered Assumption Extraction Engine (`src/prism/assumption_engine/extractor.py`) with adaptive Option A -> Option B backfill and deduplication.
 - [ ] **TASK-2.2**: ReAct Investigator (`src/prism/investigator/engine.py`): Think-Act-Observe loop that queries evidence tools to validate or refute vulnerable assumptions.
 - [ ] **TASK-2.3**: Grounding & Risk Scorer (`src/prism/investigator/grounding.py`): Scores evidence strength and flags ungrounded vulnerabilities.
 
