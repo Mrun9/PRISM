@@ -45,7 +45,8 @@ class FailureTrajectory(PrismContract):
         min_length=1, description="ID of the flawed assumption that triggers this cascade"
     )
     title: str = Field(
-        min_length=1, description="Concise scenario title (e.g. 'Stale Machine Status Trust Cascade')"
+        min_length=1,
+        description="Concise scenario title (e.g. 'Stale Machine Status Trust Cascade')",
     )
     steps: tuple[FailureStep, ...] = Field(description="Sequential compounding steps")
     terminal_outcome: TerminalOutcome = Field(description="The fatal consequence of the trajectory")

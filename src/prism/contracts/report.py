@@ -34,7 +34,9 @@ class ValidationExperiment(PrismContract):
         min_length=1, description="Concrete instructions on how to run this experiment"
     )
     duration_days: int = Field(ge=1, description="Estimated duration in days")
-    cost_estimate: str = Field(min_length=1, description="Estimated cost/effort (e.g. 'Low (< $100)', 'Zero')")
+    cost_estimate: str = Field(
+        min_length=1, description="Estimated cost/effort (e.g. 'Low (< $100)', 'Zero')"
+    )
     success_threshold: str = Field(
         min_length=1,
         description="Threshold needed to proceed (e.g. '>90% status accuracy over 7 days')",
@@ -50,7 +52,9 @@ class RiskToValidate(PrismContract):
         min_length=1,
         description="Pivotal inquiry (e.g. 'How accurate must machine availability be for students to keep trusting the app?')",
     )
-    associated_trajectory_id: str = Field(min_length=1, description="The underlying failure trajectory")
+    associated_trajectory_id: str = Field(
+        min_length=1, description="The underlying failure trajectory"
+    )
     critical_metric: str = Field(
         min_length=1, description="Key metric to monitor (e.g. 'Availability accuracy delta')"
     )

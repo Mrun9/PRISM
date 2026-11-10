@@ -238,8 +238,46 @@ async def test_react_investigator_async(sample_product_and_assumption):
     )
     provider.queue_structured(d1)
 
-    investigator = ReActInvestigator(provider=provider, tools={"web_search": tool}, max_iterations=3)
+    investigator = ReActInvestigator(
+        provider=provider, tools={"web_search": tool}, max_iterations=3
+    )
     result = await investigator.investigate_async(assumption, product)
 
     assert len(result.steps) >= 1
     assert result.assessment is not None
+
+
+def test_multiple_excerpts_from_same_source_do_not_count_as_independent(
+    sample_product_and_assumption,
+):
+    _, assumption = sample_product_and_assumption
+    same_url = "https://www.reddit.com/r/dorm/comments/xyz123/laundry_failures"
+    item1 = EvidenceItem(
+        id="ev_sub_1",
+        source_type=EvidenceSourceType.FORUM_COMMUNITY,
+        source_reference=same_url,
+        title_or_context="Reddit Thread",
+        content="First excerpt: Walked down 4 flights of stairs and the washer was full of clothes.",
+        relevance_score=0.95,
+        direction=EvidenceDirection.SUPPORTS_VULNERABILITY,
+        harvested_at=datetime.now(UTC),
+    )
+    item2 = EvidenceItem(
+        id="ev_sub_2",
+        source_type=EvidenceSourceType.FORUM_COMMUNITY,
+        source_reference=f"{same_url}/#comment-456",
+        title_or_context="Reddit Thread",
+        content="Second excerpt: App said it was free 2 minutes ago, totally inaccurate.",
+        relevance_score=0.92,
+        direction=EvidenceDirection.SUPPORTS_VULNERABILITY,
+        harvested_at=datetime.now(UTC),
+    )
+
+    # Both items must share the identical canonical source fingerprint
+    assert item1.source_fingerprint == item2.source_fingerprint
+
+    # Grounding evaluation must NOT award STRONG_EVIDENCE because there is only 1 independent source
+    assessment, _, conf = evaluate_grounding(assumption, [item1, item2])
+    assert assessment.grounding_level == GroundingLevel.ANECDOTAL
+    assert assessment.grounding_level != GroundingLevel.STRONG_EVIDENCE
+    assert conf < 0.75

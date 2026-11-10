@@ -116,9 +116,7 @@ class ReActInvestigator:
     def _is_evidence_sufficient(self, evidence: list[EvidenceItem]) -> bool:
         """Evaluate if collected evidence has sufficient independent high-relevance sources."""
         high_rel_sources = {
-            e.source_fingerprint or e.id
-            for e in evidence
-            if e.relevance_score >= 0.85
+            e.source_fingerprint or e.id for e in evidence if e.relevance_score >= 0.85
         }
         return len(high_rel_sources) >= 2
 
@@ -163,9 +161,7 @@ class ReActInvestigator:
 
             # Validate tool existence
             if decision.tool_name not in self.tools:
-                err_msg = (
-                    f"Unknown tool '{decision.tool_name}'. Available tools: {list(self.tools.keys())}"
-                )
+                err_msg = f"Unknown tool '{decision.tool_name}'. Available tools: {list(self.tools.keys())}"
                 logger.warning(err_msg)
                 consecutive_tool_errors += 1
                 steps.append(
@@ -216,10 +212,7 @@ class ReActInvestigator:
                     if isinstance(res, EvidenceItem):
                         already_present = any(
                             e.id == res.id
-                            or (
-                                bool(res.source_fingerprint)
-                                and e.source_fingerprint == res.source_fingerprint
-                            )
+                            or e.content.strip().lower() == res.content.strip().lower()
                             for e in collected_evidence
                         )
                         if not already_present:
@@ -318,9 +311,7 @@ class ReActInvestigator:
                 break
 
             if decision.tool_name not in self.tools:
-                err_msg = (
-                    f"Unknown tool '{decision.tool_name}'. Available tools: {list(self.tools.keys())}"
-                )
+                err_msg = f"Unknown tool '{decision.tool_name}'. Available tools: {list(self.tools.keys())}"
                 logger.warning(err_msg)
                 consecutive_tool_errors += 1
                 steps.append(
@@ -370,10 +361,7 @@ class ReActInvestigator:
                     if isinstance(res, EvidenceItem):
                         already_present = any(
                             e.id == res.id
-                            or (
-                                bool(res.source_fingerprint)
-                                and e.source_fingerprint == res.source_fingerprint
-                            )
+                            or e.content.strip().lower() == res.content.strip().lower()
                             for e in collected_evidence
                         )
                         if not already_present:
@@ -464,7 +452,7 @@ class ReActInvestigator:
 
         evidence_str = (
             "\n".join(
-                f"- [{e.source_type.value}] {e.title_or_context}: \"{e.content[:150]}...\" (Relevance: {e.relevance_score})"
+                f'- [{e.source_type.value}] {e.title_or_context}: "{e.content[:150]}..." (Relevance: {e.relevance_score})'
                 for e in evidence_so_far
             )
             if evidence_so_far
@@ -475,7 +463,7 @@ class ReActInvestigator:
 
         return (
             f"Product: {product.name} (Personas: {personas_str})\n"
-            f"Assumption to Investigate: [{assumption.category.value}] \"{assumption.statement}\"\n"
+            f'Assumption to Investigate: [{assumption.category.value}] "{assumption.statement}"\n'
             f"Current Iteration: {iteration} / {self.max_iterations}\n\n"
             f"Prior Investigation Steps:\n{prior_steps_str}\n\n"
             f"Evidence Harvested So Far:\n{evidence_str}\n\n"

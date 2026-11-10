@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import sqlite3
 from datetime import UTC, datetime
 
 import pytest
 
-from prism.contracts.evidence import EvidenceItem, EvidenceSourceType
+from prism.contracts.evidence import EvidenceDirection, EvidenceItem, EvidenceSourceType
 from prism.memory.evidence_store import EvidenceStore
 
 
@@ -115,3 +116,68 @@ def test_clear_and_persistent_file(tmp_path, sample_items):
     reopened.clear()
     assert reopened.count() == 0
     reopened.close()
+
+
+def test_evidence_store_migration_from_old_schema(tmp_path):
+    old_db_file = tmp_path / "old_schema_test.db"
+    conn = sqlite3.connect(str(old_db_file))
+    conn.execute(
+        """
+        CREATE TABLE evidence (
+            id TEXT PRIMARY KEY,
+            source_type TEXT NOT NULL,
+            source_reference TEXT NOT NULL,
+            title_or_context TEXT NOT NULL,
+            content TEXT NOT NULL,
+            relevance_score REAL NOT NULL,
+            harvested_at TEXT NOT NULL
+        )
+        """
+    )
+    conn.execute(
+        """
+        INSERT INTO evidence VALUES (
+            'ev_legacy_1',
+            'APP_REVIEWS',
+            'https://example.com/legacy_review',
+            'Legacy Context',
+            'App was unreliable and crashed constantly.',
+            0.88,
+            '2026-11-10T00:00:00Z'
+        )
+        """
+    )
+    conn.commit()
+    conn.close()
+
+    # Opening with EvidenceStore must automatically add missing columns
+    store = EvidenceStore(old_db_file)
+    assert store.count() == 1
+
+    legacy_item = store.get_item("ev_legacy_1")
+    assert legacy_item is not None
+    assert legacy_item.id == "ev_legacy_1"
+    assert legacy_item.direction == EvidenceDirection.SUPPORTS_VULNERABILITY
+    # Model post-init calculates the deterministic fingerprint from canonical source
+    assert bool(legacy_item.source_fingerprint)
+
+    # Adding a new item with direction and fingerprint must succeed seamlessly
+    new_item = EvidenceItem(
+        id="ev_new_2",
+        source_type=EvidenceSourceType.FORUM_COMMUNITY,
+        source_reference="https://reddit.com/r/dorm/123",
+        title_or_context="Reddit Review",
+        content="Sensor battery died within 2 weeks.",
+        relevance_score=0.91,
+        direction=EvidenceDirection.SUPPORTS_VULNERABILITY,
+        source_fingerprint="reddit_thread_123",
+        harvested_at=datetime.now(UTC),
+    )
+    store.add_item(new_item)
+    assert store.count() == 2
+
+    retrieved = store.get_item("ev_new_2")
+    assert retrieved is not None
+    assert retrieved.direction == EvidenceDirection.SUPPORTS_VULNERABILITY
+    assert retrieved.source_fingerprint == "reddit_thread_123"
+    store.close()

@@ -8,10 +8,52 @@ from collections.abc import Sequence
 from prism.contracts.assumption import Assumption, AssumptionPriority, ValidationStatus
 
 STOP_WORDS = {
-    "a", "an", "the", "and", "or", "but", "if", "then", "of", "to", "in", "on", "for",
-    "with", "at", "by", "from", "as", "is", "are", "was", "were", "be", "been", "being",
-    "have", "has", "had", "do", "does", "did", "can", "could", "will", "would", "should",
-    "it", "its", "that", "this", "these", "those", "user", "users", "product", "app",
+    "a",
+    "an",
+    "the",
+    "and",
+    "or",
+    "but",
+    "if",
+    "then",
+    "of",
+    "to",
+    "in",
+    "on",
+    "for",
+    "with",
+    "at",
+    "by",
+    "from",
+    "as",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "been",
+    "being",
+    "have",
+    "has",
+    "had",
+    "do",
+    "does",
+    "did",
+    "can",
+    "could",
+    "will",
+    "would",
+    "should",
+    "it",
+    "its",
+    "that",
+    "this",
+    "these",
+    "those",
+    "user",
+    "users",
+    "product",
+    "app",
 }
 
 PRIORITY_WEIGHTS = {
@@ -125,38 +167,51 @@ def _merge_cluster(cluster: list[Assumption]) -> Assumption:
 def deduplicate_assumptions(
     assumptions: Sequence[Assumption], similarity_threshold: float = 0.55
 ) -> list[Assumption]:
-    """Filter out semantically redundant assumptions using cluster-based component aggregation.
+    """Filter out semantically redundant assumptions using complete-linkage clique clustering.
 
-    Guarantees order-independent merging and complete provenance retention.
+    Guarantees:
+    - Never merges across different products or risk taxonomy categories.
+    - Prevents transitive collapse: every pair of items in a merged cluster must be
+      pairwise redundant.
+    - Deterministic and order-independent via canonical priority ordering.
+    - Full provenance and alternate statement retention.
     """
     if not assumptions:
         return []
 
-    n = len(assumptions)
-    # Adjacency list for connected components
-    adj: dict[int, list[int]] = {i: [] for i in range(n)}
+    # Sort deterministically by priority (highest first), statement length, then ID
+    sorted_assumptions = sorted(
+        assumptions,
+        key=lambda a: (
+            PRIORITY_WEIGHTS.get(a.criticality, 0),
+            len(a.statement),
+            a.id,
+        ),
+        reverse=True,
+    )
 
-    for i in range(n):
-        for j in range(i + 1, n):
-            if are_assumptions_redundant(assumptions[i], assumptions[j], similarity_threshold):
-                adj[i].append(j)
-                adj[j].append(i)
-
-    visited: set[int] = set()
     clusters: list[list[Assumption]] = []
 
-    for i in range(n):
-        if i not in visited:
-            component = []
-            queue = [i]
-            visited.add(i)
-            while queue:
-                curr = queue.pop(0)
-                component.append(assumptions[curr])
-                for neighbor in adj[curr]:
-                    if neighbor not in visited:
-                        visited.add(neighbor)
-                        queue.append(neighbor)
-            clusters.append(component)
+    for item in sorted_assumptions:
+        matched_cluster: list[Assumption] | None = None
+        best_avg_sim = -1.0
+
+        for cluster in clusters:
+            # Complete-linkage requirement: the candidate must be redundant with EVERY member
+            if all(
+                are_assumptions_redundant(item, member, similarity_threshold) for member in cluster
+            ):
+                avg_sim = sum(
+                    calculate_jaccard_similarity(item.statement, member.statement)
+                    for member in cluster
+                ) / len(cluster)
+                if avg_sim > best_avg_sim:
+                    best_avg_sim = avg_sim
+                    matched_cluster = cluster
+
+        if matched_cluster is not None:
+            matched_cluster.append(item)
+        else:
+            clusters.append([item])
 
     return [_merge_cluster(cluster) for cluster in clusters]

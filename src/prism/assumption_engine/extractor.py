@@ -98,9 +98,9 @@ class AssumptionExtractor:
 
         # --- Adaptive Check: Is backfill warranted? ---
         needs_backfill = len(deduped) < self.min_assumptions
-        has_hardware_or_ops = any(
-            f.critical_dependencies for f in product.features
-        ) or bool(product.operational_context)
+        has_hardware_or_ops = any(f.critical_dependencies for f in product.features) or bool(
+            product.operational_context
+        )
 
         if needs_backfill and has_hardware_or_ops:
             logger.info(
@@ -142,9 +142,9 @@ class AssumptionExtractor:
         deduped = deduplicate_assumptions(assumptions_a, self.similarity_threshold)
 
         needs_backfill = len(deduped) < self.min_assumptions
-        has_hardware_or_ops = any(
-            f.critical_dependencies for f in product.features
-        ) or bool(product.operational_context)
+        has_hardware_or_ops = any(f.critical_dependencies for f in product.features) or bool(
+            product.operational_context
+        )
 
         if needs_backfill and has_hardware_or_ops:
             sys_prompt_b = SYSTEMIC_GAP_SYSTEM_PROMPT

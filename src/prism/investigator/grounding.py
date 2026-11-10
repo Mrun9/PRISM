@@ -41,7 +41,10 @@ def evaluate_grounding(
     for item in evidence_items:
         # If fingerprint wasn't precomputed, item.source_fingerprint was set in post_init
         fp = item.source_fingerprint or item.id
-        if fp not in unique_by_fingerprint or item.relevance_score > unique_by_fingerprint[fp].relevance_score:
+        if (
+            fp not in unique_by_fingerprint
+            or item.relevance_score > unique_by_fingerprint[fp].relevance_score
+        ):
             unique_by_fingerprint[fp] = item
 
     distinct_evidence = list(unique_by_fingerprint.values())
@@ -59,12 +62,10 @@ def evaluate_grounding(
     feas_sources = [
         e for e in relevant_items if e.direction == EvidenceDirection.SUPPORTS_FEASIBILITY
     ]
-    contra_sources = [
-        e for e in relevant_items if e.direction == EvidenceDirection.CONTRADICTORY
-    ]
+    contra_sources = [e for e in relevant_items if e.direction == EvidenceDirection.CONTRADICTORY]
 
-    # Evaluate grounding thresholds
-    if len(relevant_items) >= 2 or (len(relevant_items) >= 1 and avg_relevance >= 0.90):
+    # Evaluate grounding thresholds: STRONG_EVIDENCE strictly requires >= 2 independent sources
+    if len(relevant_items) >= 2:
         # Multiple strong independent sources
         if len(contra_sources) >= 1 or (len(vuln_sources) >= 1 and len(feas_sources) >= 1):
             grounding_level = GroundingLevel.CONTRADICTORY
@@ -74,7 +75,7 @@ def evaluate_grounding(
                 f"Contradictory findings across {len(relevant_items)} independent sources: "
                 f"some analogs report operational viability while others report severe user friction."
             )
-        elif len(vuln_sources) >= 2 or (len(vuln_sources) >= 1 and avg_relevance >= 0.88):
+        elif len(vuln_sources) >= 2:
             grounding_level = GroundingLevel.STRONG_EVIDENCE
             updated_status = ValidationStatus.VULNERABLE
             confidence = min(0.98, 0.75 + (avg_relevance * 0.2))
@@ -95,9 +96,7 @@ def evaluate_grounding(
             grounding_level = GroundingLevel.ANECDOTAL
             updated_status = ValidationStatus.UNINVESTIGATED
             confidence = 0.50
-            default_critique = (
-                "Harvested evidence is largely descriptive or neutral, lacking clear directional signal."
-            )
+            default_critique = "Harvested evidence is largely descriptive or neutral, lacking clear directional signal."
 
     elif relevant_items:
         # Single source or marginal relevance

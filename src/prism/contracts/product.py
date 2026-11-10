@@ -43,7 +43,9 @@ class ProductIdea(PrismContract):
     id: str = Field(min_length=1, description="Unique identifier for the product concept")
     name: str = Field(min_length=1, description="Name of the product idea")
     one_liner: str = Field(min_length=1, description="High-level pitch or summary")
-    description: str = Field(min_length=1, description="Detailed description of the product concept")
+    description: str = Field(
+        min_length=1, description="Detailed description of the product concept"
+    )
     target_personas: tuple[Persona, ...] = Field(
         default_factory=tuple,
         description="Primary personas targeted by this product",

@@ -52,6 +52,18 @@ class EvidenceStore:
                 )
                 """
             )
+
+            # Schema evolution: upgrade existing tables created under earlier schemas
+            cursor = conn.execute("PRAGMA table_info(evidence)")
+            existing_columns = {row["name"] for row in cursor.fetchall()}
+            if "direction" not in existing_columns:
+                conn.execute(
+                    "ALTER TABLE evidence ADD COLUMN direction TEXT NOT NULL DEFAULT 'SUPPORTS_VULNERABILITY'"
+                )
+            if "source_fingerprint" not in existing_columns:
+                conn.execute(
+                    "ALTER TABLE evidence ADD COLUMN source_fingerprint TEXT NOT NULL DEFAULT ''"
+                )
             try:
                 conn.execute(
                     """
@@ -144,7 +156,9 @@ class EvidenceStore:
             where_clause = " AND ".join(conditions)
 
             if query and self._has_fts:
-                clean_terms = "".join(c if c.isalnum() or c.isspace() else " " for c in query).strip()
+                clean_terms = "".join(
+                    c if c.isalnum() or c.isspace() else " " for c in query
+                ).strip()
                 if clean_terms:
                     fts_query = " OR ".join(f'"{term}"*' for term in clean_terms.split())
                     sql = f"""
@@ -162,9 +176,7 @@ class EvidenceStore:
 
             # Fallback SQL search with escaped LIKE wildcards
             if query:
-                escaped_query = (
-                    query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-                )
+                escaped_query = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
                 like_term = f"%{escaped_query}%"
                 where_clause += (
                     " AND (e.title_or_context LIKE ? ESCAPE '\\' OR e.content LIKE ? ESCAPE '\\')"
@@ -189,7 +201,9 @@ class EvidenceStore:
     ) -> list[EvidenceItem]:
         """Asynchronously search evidence via worker thread."""
         return await anyio.to_thread.run_sync(
-            lambda: self.search(query=query, source_type=source_type, min_relevance=min_relevance, limit=limit)
+            lambda: self.search(
+                query=query, source_type=source_type, min_relevance=min_relevance, limit=limit
+            )
         )
 
     def list_all(self) -> list[EvidenceItem]:

@@ -85,3 +85,40 @@ def test_deduplicate_assumptions_merges_priority_and_features():
     assert merged_trust.criticality == AssumptionPriority.CRITICAL
     assert "feat_live_status" in merged_trust.related_features
     assert "feat_sensors" in merged_trust.related_features
+
+
+def test_deduplicate_assumptions_prevents_transitive_collapse():
+    # A, B have 0.67 similarity; B, C have 0.67 similarity; A, C have 0.43 similarity
+    a1 = Assumption(
+        id="asm_t1",
+        product_id="prod_laundry",
+        category=AssumptionCategory.USER_BEHAVIOR,
+        statement="Dorm resident washes heavy blanket daily.",
+        criticality=AssumptionPriority.HIGH,
+    )
+    a2 = Assumption(
+        id="asm_t2",
+        product_id="prod_laundry",
+        category=AssumptionCategory.USER_BEHAVIOR,
+        statement="Dorm resident washes heavy towel daily.",
+        criticality=AssumptionPriority.MEDIUM,
+    )
+    a3 = Assumption(
+        id="asm_t3",
+        product_id="prod_laundry",
+        category=AssumptionCategory.USER_BEHAVIOR,
+        statement="Dorm resident cleans heavy towel daily.",
+        criticality=AssumptionPriority.LOW,
+    )
+
+    # Verify pairwise Jaccard similarities
+    sim_12 = calculate_jaccard_similarity(a1.statement, a2.statement)
+    sim_23 = calculate_jaccard_similarity(a2.statement, a3.statement)
+    sim_13 = calculate_jaccard_similarity(a1.statement, a3.statement)
+    assert sim_12 >= 0.55
+    assert sim_23 >= 0.55
+    assert sim_13 < 0.55
+
+    # Transitive collapse must NOT occur: A1 and A3 must not collapse into 1 cluster
+    deduped = deduplicate_assumptions([a1, a2, a3], similarity_threshold=0.55)
+    assert len(deduped) == 2

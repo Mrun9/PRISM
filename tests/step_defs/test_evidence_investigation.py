@@ -103,7 +103,10 @@ def run_react_investigation(bdd_investigate_context):
 def verify_harvested_evidence(bdd_investigate_context):
     result = bdd_investigate_context["result"]
     assert len(result.harvested_evidence) >= 1
-    assert any("stairs" in e.content.lower() or "washer" in e.content.lower() for e in result.harvested_evidence)
+    assert any(
+        "stairs" in e.content.lower() or "washer" in e.content.lower()
+        for e in result.harvested_evidence
+    )
 
 
 @then("it should store the evidence in the SQLite memory store")

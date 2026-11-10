@@ -100,7 +100,11 @@ class MockSearchTool(BaseTool):
             term_hits = sum(1 for term in query_terms if term in text_corpus)
 
             # Score is based on hit density and intrinsic relevance
-            score = (term_hits * 0.5) + (item.relevance_score * 0.5) if query_terms else item.relevance_score
+            score = (
+                (term_hits * 0.5) + (item.relevance_score * 0.5)
+                if query_terms
+                else item.relevance_score
+            )
             if not query_terms or term_hits > 0:
                 matches.append((score, item))
 

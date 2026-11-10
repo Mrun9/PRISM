@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from datetime import UTC, datetime
 from enum import Enum
+from urllib.parse import urlparse
 
 from pydantic import AwareDatetime, Field
 
@@ -40,10 +42,31 @@ class GroundingLevel(str, Enum):
     NO_EVIDENCE_FOUND = "NO_EVIDENCE_FOUND"
 
 
-def calculate_source_fingerprint(source_reference: str, content: str) -> str:
-    """Compute deterministic SHA-256 fingerprint from canonical source and normalized text."""
-    normalized = f"{source_reference.strip().lower()}|{content.strip().lower()}"
-    return hashlib.sha256(normalized.encode()).hexdigest()
+def normalize_source_reference(source_reference: str) -> str:
+    """Canonicalize a source reference (URL, paper DOI/title, citation) to an independent source identifier."""
+    ref = source_reference.strip().lower()
+    if "://" in ref or ref.startswith(
+        ("http://", "https://", "synthetic://", "arxiv://", "doi://")
+    ):
+        try:
+            parsed = urlparse(ref)
+            netloc = parsed.netloc.lower().removeprefix("www.")
+            path = parsed.path.rstrip("/")
+            return f"{parsed.scheme}://{netloc}{path}"
+        except (ValueError, AttributeError):
+            pass
+    return re.sub(r"\s+", " ", ref)
+
+
+def calculate_source_fingerprint(source_reference: str, content: str = "") -> str:
+    """Compute deterministic SHA-256 fingerprint for an independent empirical source entity.
+
+    The fingerprint is derived strictly from the canonicalized source reference (e.g. URL,
+    publication, or repository domain) rather than the excerpt content, guaranteeing that multiple
+    quotes from the same source do not artificially inflate independent evidence counts.
+    """
+    canonical_source = normalize_source_reference(source_reference)
+    return hashlib.sha256(canonical_source.encode("utf-8")).hexdigest()[:16]
 
 
 class EvidenceItem(PrismContract):
@@ -51,8 +74,12 @@ class EvidenceItem(PrismContract):
 
     id: str = Field(min_length=1, description="Unique identifier for the evidence snippet")
     source_type: EvidenceSourceType = Field(description="Origin channel of this evidence")
-    source_reference: str = Field(min_length=1, description="URL, paper citation, or dataset identifier")
-    title_or_context: str = Field(min_length=1, description="Context or product domain of the evidence")
+    source_reference: str = Field(
+        min_length=1, description="URL, paper citation, or dataset identifier"
+    )
+    title_or_context: str = Field(
+        min_length=1, description="Context or product domain of the evidence"
+    )
     content: str = Field(min_length=1, description="Extracted textual evidence or quote")
     relevance_score: float = Field(
         default=0.8,
@@ -86,7 +113,9 @@ class EvidenceItem(PrismContract):
 class GroundingAssessment(PrismContract):
     """Audit outcome linking an assumption or failure path to empirical evidence."""
 
-    subject_id: str = Field(min_length=1, description="ID of the assumption or failure trajectory assessed")
+    subject_id: str = Field(
+        min_length=1, description="ID of the assumption or failure trajectory assessed"
+    )
     evidence_items: tuple[EvidenceItem, ...] = Field(
         default_factory=tuple,
         description="Supporting or refuting evidence items",
