@@ -13,7 +13,7 @@
   - `TASK-2.1`: Human-Centered Assumption Extractor with Option A -> Option B adaptive backfill, anti-hallucination honest scarcity, and semantic Jaccard deduplication.
   - `TASK-2.2` & `TASK-2.3`: ReAct Evidence Investigator Engine (`src/prism/investigator/engine.py`) with deep configurable iteration depth, early termination on conclusive signals, SQLite evidence persistence, and Grounding Scorer (`src/prism/investigator/grounding.py`).
   - `TASK-3.1`: Provider-independent LATS tree search with immutable scenario prefixes, UCT selection, bounded expansion/rollout, global risk backpropagation, and seeded randomness.
-  - `TASK-3.2`: Dynamic persona behavioral simulation engine (`src/prism/simulator/user.py`) with compounding cognitive load, tolerance-calibrated physical friction, nonlinear trust decay, justified trust recovery, behavioral disposition escalation, trajectory folding, and `ScenarioState` evaluator adapter for LATS.
+  - `TASK-3.2`: Dynamic persona behavioral simulation engine (`src/prism/simulator/user.py`) with compounding cognitive load, tolerance-calibrated physical friction, nonlinear trust decay, explicit verified trust recovery, terminal-aware trajectory folding, behavioral disposition escalation, and a strict terminal/incomplete `ScenarioState` evaluator adapter for LATS.
 - **Active Task**: `TASK-3.3` (Trajectory Evaluator & Value Function)
 - **Last Updated**: 2026-11-11
 
@@ -34,7 +34,7 @@
 - Terminal and incomplete cutoff paths are scored by the injected evaluator. No `FailureTrajectory` outcome, severity, or plausibility is fabricated.
 - Default cycle identity uses the latest step's normalized event/actor/consequence/friction plus outcome; inject `state_key` for richer world-state identity. Separate branch histories remain distinct.
 - Dynamic persona simulator exposes `UserBehavioralState`, `BehavioralAction`, `StepSimulationResult`, `TrajectorySimulationResult`, `PersonaSimulator`, and `create_trajectory_evaluator` from `prism.simulator`.
-- 139 unit & BDD tests pass, including 68 focused LATS tests and 19 simulator tests; Ruff lint and formatting pass. No type checker is configured.
+- 153 unit & BDD tests pass, including 68 focused LATS tests and 33 simulator tests; Ruff lint and formatting pass. No type checker is configured.
 
 ## 3. Modified / Created Files
 - `src/prism/simulator/user.py`: Persona behavioral simulation engine, step transitions, trajectory simulation, and LATS evaluator adapter.

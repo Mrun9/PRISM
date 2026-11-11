@@ -1,6 +1,7 @@
 """Persona behavioral simulation engine for compounding failure dynamics."""
 
 from prism.simulator.user import (
+    MAX_CONSECUTIVE_FAILURES,
     BehavioralAction,
     PersonaSimulator,
     StepSimulationResult,
@@ -12,6 +13,7 @@ from prism.simulator.user import (
 )
 
 __all__ = [
+    "MAX_CONSECUTIVE_FAILURES",
     "BehavioralAction",
     "PersonaSimulator",
     "StepSimulationResult",

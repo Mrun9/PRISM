@@ -18,6 +18,8 @@ from prism.contracts.product import Persona
 from prism.contracts.scenario import FailureStep, TerminalOutcome
 from prism.explorer.tree import ScenarioState
 
+MAX_CONSECUTIVE_FAILURES = 1_000
+
 
 class BehavioralAction(str, Enum):
     """Discrete user behavioral reactions to friction and failure."""
@@ -54,6 +56,7 @@ class UserBehavioralState(PrismContract):
     consecutive_failures: int = Field(
         default=0,
         ge=0,
+        le=MAX_CONSECUTIVE_FAILURES,
         description="Tracks repeated or compounding friction events.",
     )
     active_outcome: BehavioralAction = Field(
@@ -81,9 +84,9 @@ class StepSimulationResult(PrismContract):
     prior_state: UserBehavioralState
     next_state: UserBehavioralState
     step: FailureStep
-    delta_cognitive_load: float
-    delta_physical_friction: float
-    delta_trust: float
+    delta_cognitive_load: float = Field(allow_inf_nan=False)
+    delta_physical_friction: float = Field(allow_inf_nan=False)
+    delta_trust: float = Field(allow_inf_nan=False)
     action: BehavioralAction
     explanation: str
     breached_outcome: TerminalOutcome | None = None
@@ -194,50 +197,29 @@ def _detect_severity_weight(step: FailureStep) -> float:
     return 1.00
 
 
-def _is_mitigation_step(step: FailureStep) -> bool:
-    text = (
-        f"{step.event_description} {step.direct_consequence} {step.emotional_or_friction_impact}"
-    ).casefold()
-    mitigation_terms = (
-        "successful mitigation",
-        "mitigation applied",
-        "apology provided",
-        "apology accepted",
-        "refund issued",
-        "refund provided",
-        "issue resolved",
-        "problem resolved",
-        "system recovered",
-        "recovery action",
-        "workaround successful",
-        "compensation granted",
-    )
-    return any(term in text for term in mitigation_terms)
-
-
 def _determine_behavioral_action(
     trust: float,
     friction: float,
     load: float,
     consecutive_failures: int,
     tolerance: float,
-    behavioral_tendencies: Sequence[str] = (),
 ) -> BehavioralAction:
     # 1. ESCALATE: complete or near trust collapse, extreme consecutive failures, or critical churn
     if trust <= 0.20 or (trust <= 0.25 and consecutive_failures >= 3):
         return BehavioralAction.ESCALATE
 
-    # 2. SWITCH_CHANNEL: significant physical friction relative to persona tolerance
+    # 2. ABANDON: near collapse or unbearable combined load. This terminal disposition
+    # must dominate intermediate coping actions such as switching channels.
+    if trust <= 0.35 or consecutive_failures >= 3 or (friction + load >= 1.5):
+        return BehavioralAction.ABANDON
+
+    # 3. SWITCH_CHANNEL: significant physical friction relative to persona tolerance
     # User falls back to an analog workaround (e.g. walking down stairs instead of using the app)
     friction_threshold = max(0.30, tolerance)
     if (friction >= friction_threshold and friction >= load and trust <= 0.75) or (
         friction >= 0.50 and friction >= load and trust <= 0.70
     ):
         return BehavioralAction.SWITCH_CHANNEL
-
-    # 3. ABANDON: near collapse or unbearable combined load
-    if trust <= 0.35 or consecutive_failures >= 3 or (friction + load >= 1.5):
-        return BehavioralAction.ABANDON
 
     # 4. SEEK_HELP: elevated cognitive load / confusion / ambiguity
     if load >= 0.50 and load > friction and trust >= 0.35:
@@ -271,6 +253,8 @@ def simulate_step(
         raise TypeError("step must be a FailureStep")
     if not isinstance(persona, Persona):
         raise TypeError("persona must be a Persona")
+    if is_mitigation is not None and not isinstance(is_mitigation, bool):
+        raise TypeError("is_mitigation must be a boolean or None")
 
     for name, val in (
         ("base_complexity", base_complexity),
@@ -286,9 +270,9 @@ def simulate_step(
         ):
             raise ValueError(f"{name} must be a finite non-negative number")
 
-    effective_is_mitigation = (
-        is_mitigation if is_mitigation is not None else _is_mitigation_step(step)
-    )
+    # Recovery is a privileged transition. Free text cannot verify that a mitigation
+    # actually succeeded, so callers must explicitly opt in with is_mitigation=True.
+    effective_is_mitigation = is_mitigation is True
 
     if effective_is_mitigation:
         # Justified Trust Recovery: Allowed only on successful mitigation/apology/recovery
@@ -318,21 +302,33 @@ def simulate_step(
 
         # 1. Cognitive Load Transition:
         # delta_L = base_complexity * (1.0 + 0.25 * consecutive_failures)
-        delta_cognitive_load = eff_complexity * (1.0 + 0.25 * prior_state.consecutive_failures)
+        try:
+            delta_cognitive_load = eff_complexity * (1.0 + 0.25 * prior_state.consecutive_failures)
+        except OverflowError as exc:
+            raise ValueError("cognitive-load transition exceeds supported numeric range") from exc
+        if not math.isfinite(delta_cognitive_load):
+            raise ValueError("cognitive-load transition exceeds supported numeric range")
         new_cognitive_load = _clamp(prior_state.cognitive_load + delta_cognitive_load)
 
         # 2. Physical Friction Transition:
         # delta_F = step_physical_effort / max(0.1, persona.friction_tolerance)
         tolerance_denom = max(0.1, persona.friction_tolerance)
         delta_physical_friction = eff_effort / tolerance_denom
+        if not math.isfinite(delta_physical_friction):
+            raise ValueError("physical-friction transition exceeds supported numeric range")
         new_physical_friction = _clamp(prior_state.physical_friction + delta_physical_friction)
 
         # 3. Trust Decay Transition (Nonlinear compounding):
         # delta_T = -(severity_weight * delta_F + 0.5 * delta_L) * (1.2 ** consecutive_failures)
-        compounding_factor = 1.2 ** min(50, prior_state.consecutive_failures)
-        raw_decay = (
-            eff_severity * delta_physical_friction + 0.5 * delta_cognitive_load
-        ) * compounding_factor
+        try:
+            compounding_factor = 1.2**prior_state.consecutive_failures
+            raw_decay = (
+                eff_severity * delta_physical_friction + 0.5 * delta_cognitive_load
+            ) * compounding_factor
+        except OverflowError as exc:
+            raise ValueError("trust-decay transition exceeds supported numeric range") from exc
+        if not math.isfinite(raw_decay):
+            raise ValueError("trust-decay transition exceeds supported numeric range")
         delta_trust = -raw_decay
 
         # Justified Trust Recovery Rule:
@@ -340,7 +336,9 @@ def simulate_step(
         delta_trust = min(delta_trust, 0.0)
         new_trust = _clamp(min(prior_state.trust_level, prior_state.trust_level + delta_trust))
 
-        new_consecutive_failures = prior_state.consecutive_failures + 1
+        new_consecutive_failures = min(
+            MAX_CONSECUTIVE_FAILURES, prior_state.consecutive_failures + 1
+        )
 
     action = _determine_behavioral_action(
         trust=new_trust,
@@ -348,7 +346,6 @@ def simulate_step(
         load=new_cognitive_load,
         consecutive_failures=new_consecutive_failures,
         tolerance=persona.friction_tolerance,
-        behavioral_tendencies=persona.behavioral_tendencies,
     )
 
     breached_outcome: TerminalOutcome | None = None
@@ -400,7 +397,7 @@ def simulate_trajectory(
     """Sequentially fold simulate_step over a multi-step failure chain."""
     if not isinstance(persona, Persona):
         raise TypeError("persona must be an instance of Persona")
-    if not isinstance(steps, (list, tuple)):
+    if isinstance(steps, (str, bytes)) or not isinstance(steps, Sequence):
         raise TypeError("steps must be a sequence of FailureStep")
 
     state = (
@@ -420,6 +417,7 @@ def simulate_trajectory(
         state = res.next_state
         if res.breached_outcome is not None and terminal_outcome is None:
             terminal_outcome = res.breached_outcome
+            break
 
     wt, wf, wl = _validate_and_normalize_weights(weights)
     base_risk = (
@@ -447,8 +445,8 @@ def _validate_and_normalize_weights(
         if isinstance(w, bool) or not isinstance(w, (int, float)) or not math.isfinite(w) or w < 0:
             raise ValueError("weights must be finite non-negative numbers")
     total = sum(weights)
-    if total <= 0:
-        raise ValueError("sum of weights must be positive")
+    if not math.isfinite(total) or total <= 0:
+        raise ValueError("sum of weights must be finite and positive")
     return (weights[0] / total, weights[1] / total, weights[2] / total)
 
 
@@ -477,12 +475,10 @@ def create_trajectory_evaluator(
         )
         base_risk = _clamp(base_risk)
 
-        is_terminal = (
-            state.terminal_outcome is not None
-            or traj_result.terminal_outcome is not None
-            or final_state.trust_level <= 0.15
-            or final_state.active_outcome == BehavioralAction.ESCALATE
-        )
+        # Only the search state can confirm terminality. Simulator threshold breaches
+        # remain risk signals for an incomplete prefix until the generator commits a
+        # domain TerminalOutcome.
+        is_terminal = state.terminal_outcome is not None
 
         if is_terminal:
             # Confirmed terminal states yield high risk in [0.85, 1.0]

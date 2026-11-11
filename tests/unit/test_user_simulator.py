@@ -13,6 +13,7 @@ from prism.contracts.product import Persona
 from prism.contracts.scenario import FailureStep, TerminalOutcome
 from prism.explorer.tree import LATSSearch, ScenarioState
 from prism.simulator.user import (
+    MAX_CONSECUTIVE_FAILURES,
     BehavioralAction,
     PersonaSimulator,
     StepSimulationResult,
@@ -32,17 +33,6 @@ def student_persona() -> Persona:
         role_or_context="Undergraduate living in an 8-story dorm",
         friction_tolerance=0.35,
         behavioral_tendencies=("Values immediacy", "Carries heavy laundry basket"),
-    )
-
-
-@pytest.fixture
-def tolerant_persona() -> Persona:
-    return Persona(
-        id="persona_patient",
-        name="Patient Tech Enthusiast",
-        role_or_context="Early adopter with high tolerance for bugs",
-        friction_tolerance=0.85,
-        behavioral_tendencies=("Explores workarounds", "Forgiving of glitches"),
     )
 
 
@@ -303,15 +293,12 @@ def test_justified_trust_recovery_on_mitigation(
         emotional_or_friction_impact="Appreciation for swift compensation granted.",
     )
 
-    # 1. Automatic detection via text keywords
-    res = simulate_step(degraded_state, recovery_step, student_persona)
-    assert res.delta_trust > 0.0
-    assert res.next_state.trust_level > degraded_state.trust_level
-    assert res.next_state.consecutive_failures == 0
-    assert res.next_state.cognitive_load < degraded_state.cognitive_load
-    assert res.next_state.physical_friction < degraded_state.physical_friction
+    # Recovery language alone is not verified and must not authorize recovery.
+    unverified = simulate_step(degraded_state, recovery_step, student_persona)
+    assert unverified.delta_trust <= 0.0
+    assert unverified.next_state.consecutive_failures == 4
 
-    # 2. Explicit flag override
+    # Explicit verified mitigation authorizes recovery.
     res_explicit = simulate_step(
         degraded_state,
         baseline_step,
@@ -322,6 +309,40 @@ def test_justified_trust_recovery_on_mitigation(
     assert res_explicit.delta_trust == pytest.approx(0.25)
     assert res_explicit.next_state.trust_level == pytest.approx(0.55)
     assert res_explicit.next_state.consecutive_failures == 0
+
+
+def test_negated_mitigation_language_cannot_recover_trust(student_persona: Persona):
+    degraded_state = UserBehavioralState(
+        cognitive_load=0.5,
+        physical_friction=0.5,
+        trust_level=0.4,
+        consecutive_failures=2,
+    )
+    negated_step = FailureStep(
+        step_number=1,
+        event_description="Refund provided was promised but never delivered.",
+        actor="Support Agent",
+        direct_consequence="Issue unresolved and user receives nothing.",
+        emotional_or_friction_impact="Harm worsened despite the promise.",
+    )
+
+    result = simulate_step(degraded_state, negated_step, student_persona)
+
+    assert result.delta_trust <= 0.0
+    assert result.next_state.trust_level <= degraded_state.trust_level
+    assert result.next_state.consecutive_failures == 3
+
+
+def test_non_boolean_mitigation_flag_is_rejected(
+    student_persona: Persona, baseline_step: FailureStep
+):
+    with pytest.raises(TypeError, match="is_mitigation must be a boolean or None"):
+        simulate_step(
+            UserBehavioralState(),
+            baseline_step,
+            student_persona,
+            is_mitigation="false",  # type: ignore[arg-type]
+        )
 
 
 def test_trust_recovery_capped_at_one(student_persona: Persona, baseline_step: FailureStep):
@@ -365,10 +386,11 @@ def test_behavioral_outcome_escalation_path(student_persona: Persona):
         initial_state,
         step1,
         student_persona,
-        step_physical_effort=0.22,
+        step_physical_effort=0.18,
         base_complexity=0.10,
     )
-    # Friction (0.22 / 0.35 = 0.628) exceeds tolerance (0.35) -> SWITCH_CHANNEL
+    # Friction (0.18 / 0.35 = 0.514) exceeds tolerance while trust remains above
+    # the abandonment threshold -> SWITCH_CHANNEL.
     assert res1.action == BehavioralAction.SWITCH_CHANNEL
     assert res1.next_state.active_outcome == BehavioralAction.SWITCH_CHANNEL
 
@@ -428,15 +450,24 @@ def test_other_behavioral_actions(student_persona: Persona, baseline_step: Failu
     )
     assert res_help.action == BehavioralAction.SEEK_HELP
 
-    # ABANDON: trust drops into abandonment range or 3 consecutive failures
+    # ABANDON: trust drops into abandonment range or 3 consecutive failures.
+    # Exercise the transition instead of trusting a manually supplied label.
     churning_state = UserBehavioralState(
-        cognitive_load=0.4,
-        physical_friction=0.3,
-        trust_level=0.32,
-        consecutive_failures=3,
-        active_outcome=BehavioralAction.ABANDON,
+        cognitive_load=0.1,
+        physical_friction=0.9,
+        trust_level=0.30,
+        consecutive_failures=2,
     )
-    assert churning_state.active_outcome == BehavioralAction.ABANDON
+    churn_result = simulate_step(
+        churning_state,
+        baseline_step,
+        student_persona,
+        base_complexity=0.0,
+        step_physical_effort=0.0,
+        severity_weight=0.0,
+    )
+    assert churn_result.action == BehavioralAction.ABANDON
+    assert churn_result.breached_outcome == TerminalOutcome.USER_CHURN_OR_DISUSE
 
 
 # ---------------------------------------------------------------------------
@@ -496,17 +527,18 @@ def test_trajectory_simulation_folds_correctly(
     steps = [baseline_step, second_step, step3]
     result = simulate_trajectory(student_persona, steps)
 
-    assert len(result.step_results) == 3
+    # The second step breaches trust erosion, so the terminal trajectory must not
+    # process the third step.
+    assert len(result.step_results) == 2
     assert result.initial_state.trust_level == 1.0
     assert result.step_results[0].next_state == result.step_results[1].prior_state
-    assert result.step_results[1].next_state == result.step_results[2].prior_state
-    assert result.final_state == result.step_results[2].next_state
+    assert result.final_state == result.step_results[1].next_state
 
     # Check terminal outcome detection
     assert result.terminal_outcome == TerminalOutcome.TRUST_EROSION
     assert result.is_terminal is True
     assert result.final_action == BehavioralAction.ESCALATE
-    assert len(result.explanations) == 3
+    assert len(result.explanations) == 2
     assert 0.0 <= result.risk_score <= 1.0
 
 
@@ -518,6 +550,30 @@ def test_trajectory_simulation_empty_steps(student_persona: Persona):
     assert result.terminal_outcome is None
     assert result.is_terminal is False
     assert result.risk_score == 0.0
+
+
+def test_trajectory_stops_at_first_terminal_breach(student_persona: Persona):
+    terminal_step = FailureStep(
+        step_number=1,
+        event_description="Critical dangerous physical collapse.",
+        actor="Student",
+        direct_consequence="Manual heavy walk causes severe harm.",
+        emotional_or_friction_impact="Complete loss and trust erosion.",
+    )
+    recovery_after_terminal = FailureStep(
+        step_number=2,
+        event_description="Issue resolved.",
+        actor="Support Agent",
+        direct_consequence="Refund issued.",
+        emotional_or_friction_impact="Apology accepted.",
+    )
+
+    result = simulate_trajectory(student_persona, [terminal_step, recovery_after_terminal])
+
+    assert result.terminal_outcome == TerminalOutcome.TRUST_EROSION
+    assert len(result.step_results) == 1
+    assert result.final_action == BehavioralAction.ESCALATE
+    assert result.final_state.trust_level <= 0.20
 
 
 # ---------------------------------------------------------------------------
@@ -560,6 +616,28 @@ def test_evaluator_adapter_risk_scoring(
     score_terminal = evaluator(terminal_state)
     assert 0.85 <= score_terminal <= 1.0
     assert score_terminal > score_prefix
+
+
+def test_evaluator_keeps_unconfirmed_threshold_breach_in_incomplete_band(
+    student_persona: Persona, sample_assumption: Assumption
+):
+    severe_step = FailureStep(
+        step_number=1,
+        event_description="Critical dangerous physical collapse.",
+        actor="Student",
+        direct_consequence="Manual heavy walk causes severe harm.",
+        emotional_or_friction_impact="Complete loss and trust erosion.",
+    )
+    incomplete_state = ScenarioState(
+        assumption=sample_assumption,
+        persona=student_persona,
+        steps=(severe_step,),
+    )
+
+    score = create_trajectory_evaluator()(incomplete_state)
+
+    assert incomplete_state.terminal_outcome is None
+    assert 0.10 <= score <= 0.60
 
 
 def test_evaluator_adapter_plugs_into_lats_search(
@@ -717,5 +795,56 @@ def test_input_validation_and_errors(student_persona: Persona, baseline_step: Fa
     with pytest.raises(ValueError, match="weights must be finite non-negative numbers"):
         create_trajectory_evaluator(student_persona, weights=(-0.5, 0.3, 0.2))
 
-    with pytest.raises(ValueError, match="sum of weights must be positive"):
+    with pytest.raises(ValueError, match="sum of weights must be finite and positive"):
         create_trajectory_evaluator(student_persona, weights=(0.0, 0.0, 0.0))
+
+    with pytest.raises(ValueError, match="sum of weights must be finite and positive"):
+        create_trajectory_evaluator(student_persona, weights=(1e308, 1e308, 1e308))
+
+
+def test_extreme_failure_counter_is_bounded_and_finite(
+    student_persona: Persona, baseline_step: FailureStep
+):
+    state = UserBehavioralState(consecutive_failures=MAX_CONSECUTIVE_FAILURES)
+    result = simulate_step(
+        state,
+        baseline_step,
+        student_persona,
+        base_complexity=0.1,
+        step_physical_effort=0.1,
+        severity_weight=1.0,
+    )
+
+    assert result.next_state.consecutive_failures == MAX_CONSECUTIVE_FAILURES
+    assert math.isfinite(result.delta_cognitive_load)
+    assert math.isfinite(result.delta_physical_friction)
+    assert math.isfinite(result.delta_trust)
+
+    with pytest.raises(ValidationError):
+        UserBehavioralState(consecutive_failures=MAX_CONSECUTIVE_FAILURES + 1)
+
+
+@pytest.mark.parametrize(
+    "field", ["delta_cognitive_load", "delta_physical_friction", "delta_trust"]
+)
+@pytest.mark.parametrize("value", [math.nan, math.inf, -math.inf])
+def test_step_result_rejects_nonfinite_deltas(
+    field: str,
+    value: float,
+    baseline_step: FailureStep,
+):
+    state = UserBehavioralState()
+    payload = {
+        "prior_state": state,
+        "next_state": state,
+        "step": baseline_step,
+        "delta_cognitive_load": 0.0,
+        "delta_physical_friction": 0.0,
+        "delta_trust": 0.0,
+        "action": BehavioralAction.CONTINUE,
+        "explanation": "Finite transition.",
+    }
+    payload[field] = value
+
+    with pytest.raises(ValidationError):
+        StepSimulationResult(**payload)
