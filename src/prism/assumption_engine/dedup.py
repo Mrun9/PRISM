@@ -137,14 +137,27 @@ def _merge_cluster(cluster: list[Assumption]) -> Assumption:
         if item.alternate_statements:
             alternate_statements.update(item.alternate_statements)
 
-    # Status priority: VULNERABLE / REFUTED > GROUNDED > UNINVESTIGATED
-    chosen_status = primary.status
-    if any(a.status == ValidationStatus.REFUTED for a in cluster):
+    # Status priority and empirical resolution:
+    # 1. Refutation: confirmed fatal flaw or failure
+    # 2. Contradiction: explicit CONTRADICTORY assessment or conflicting empirical evidence (VULNERABLE + GROUNDED)
+    # 3. Vulnerability: confirmed friction
+    # 4. Grounded: confirmed operational viability
+    # 5. Fallback: UNINVESTIGATED
+    has_refuted = any(a.status == ValidationStatus.REFUTED for a in cluster)
+    has_vuln = any(a.status == ValidationStatus.VULNERABLE for a in cluster)
+    has_feas = any(a.status == ValidationStatus.GROUNDED for a in cluster)
+    has_contra = any(a.status == ValidationStatus.CONTRADICTORY for a in cluster)
+
+    if has_refuted:
         chosen_status = ValidationStatus.REFUTED
-    elif any(a.status == ValidationStatus.VULNERABLE for a in cluster):
+    elif has_contra or (has_vuln and has_feas):
+        chosen_status = ValidationStatus.CONTRADICTORY
+    elif has_vuln:
         chosen_status = ValidationStatus.VULNERABLE
-    elif any(a.status == ValidationStatus.GROUNDED for a in cluster):
+    elif has_feas:
         chosen_status = ValidationStatus.GROUNDED
+    else:
+        chosen_status = ValidationStatus.UNINVESTIGATED
 
     # Max confidence score if present
     scores = [a.confidence_score for a in cluster if a.confidence_score is not None]

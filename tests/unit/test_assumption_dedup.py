@@ -122,3 +122,56 @@ def test_deduplicate_assumptions_prevents_transitive_collapse():
     # Transitive collapse must NOT occur: A1 and A3 must not collapse into 1 cluster
     deduped = deduplicate_assumptions([a1, a2, a3], similarity_threshold=0.55)
     assert len(deduped) == 2
+
+
+def test_deduplicate_assumptions_preserves_contradictory_status():
+    a1 = Assumption(
+        id="asm_uninvestigated_high",
+        product_id="prod_laundry",
+        category=AssumptionCategory.TRUST_AND_PERCEPTION,
+        statement="Students trust that a machine shown as vacant in the app is actually empty.",
+        criticality=AssumptionPriority.CRITICAL,
+        status=ValidationStatus.UNINVESTIGATED,
+    )
+    a2 = Assumption(
+        id="asm_contradictory_medium",
+        product_id="prod_laundry",
+        category=AssumptionCategory.TRUST_AND_PERCEPTION,
+        statement="Students completely trust that a machine shown as vacant in the app is empty.",
+        criticality=AssumptionPriority.MEDIUM,
+        status=ValidationStatus.CONTRADICTORY,
+        confidence_score=0.75,
+    )
+
+    deduped = deduplicate_assumptions([a1, a2])
+    assert len(deduped) == 1
+    merged = deduped[0]
+    # Priority escalates to CRITICAL, while status retains the empirical CONTRADICTORY finding
+    assert merged.criticality == AssumptionPriority.CRITICAL
+    assert merged.status == ValidationStatus.CONTRADICTORY
+    assert merged.confidence_score == 0.75
+
+
+def test_deduplicate_assumptions_resolves_conflicting_empirical_statuses():
+    a1 = Assumption(
+        id="asm_vuln",
+        product_id="prod_laundry",
+        category=AssumptionCategory.OPERATIONS_AND_SCALABILITY,
+        statement="Basement sensor puck battery reliably lasts six months.",
+        criticality=AssumptionPriority.HIGH,
+        status=ValidationStatus.VULNERABLE,
+    )
+    a2 = Assumption(
+        id="asm_feas",
+        product_id="prod_laundry",
+        category=AssumptionCategory.OPERATIONS_AND_SCALABILITY,
+        statement="Basement sensor puck battery lasts six months reliably.",
+        criticality=AssumptionPriority.MEDIUM,
+        status=ValidationStatus.GROUNDED,
+    )
+
+    deduped = deduplicate_assumptions([a1, a2])
+    assert len(deduped) == 1
+    merged = deduped[0]
+    # Conflicting empirical evidence (one vulnerable, one grounded) merges to CONTRADICTORY
+    assert merged.status == ValidationStatus.CONTRADICTORY

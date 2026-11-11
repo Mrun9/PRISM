@@ -161,6 +161,11 @@ def test_evidence_store_migration_from_old_schema(tmp_path):
     # Model post-init calculates the deterministic fingerprint from canonical source
     assert bool(legacy_item.source_fingerprint)
 
+    # Full-text search must successfully find the legacy row via backfilled FTS index
+    search_results = store.search("unreliable crashed")
+    assert len(search_results) == 1
+    assert search_results[0].id == "ev_legacy_1"
+
     # Adding a new item with direction and fingerprint must succeed seamlessly
     new_item = EvidenceItem(
         id="ev_new_2",

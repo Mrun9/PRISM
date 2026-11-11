@@ -76,6 +76,14 @@ class EvidenceStore:
                     """
                 )
                 self._has_fts = True
+                # Backfill any legacy or unindexed evidence rows into FTS index
+                conn.execute(
+                    """
+                    INSERT INTO evidence_fts (id, title_or_context, content)
+                    SELECT id, title_or_context, content FROM evidence
+                    WHERE id NOT IN (SELECT id FROM evidence_fts)
+                    """
+                )
             except sqlite3.OperationalError:
                 self._has_fts = False
 
