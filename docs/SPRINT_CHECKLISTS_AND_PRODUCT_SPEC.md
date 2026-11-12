@@ -13,6 +13,6 @@ See full visual specification and checklists in:
 | **Sprint 1** | Nov 10–11 | **UF Navigator Provider & SQLite Evidence Store** | `.venv/bin/pytest tests/unit/test_providers.py tests/unit/test_evidence_store.py` |
 | **Sprint 2** | Nov 12–13 | **Assumption Extractor & ReAct Review Investigator** | `.venv/bin/pytest tests/unit/test_extractor.py tests/unit/test_investigator.py` |
 | **Sprint 3** | Nov 14–15 | **LATS Scenario Tree & Friction Simulation Engine** | `.venv/bin/pytest tests/unit/test_lats_tree.py tests/unit/test_simulator.py` |
-| **Sprint 4** | Nov 16–17 | **Reflexion Critic & Hallucination Auditor** | `.venv/bin/pytest tests/unit/test_critic.py tests/unit/test_replanner.py` |
+| **Sprint 4** | Nov 16–17 | **Reflexion Critic & Hallucination Auditor** | `.venv/bin/pytest tests/unit/test_sprint4.py tests/step_defs/test_reflexion_critique.py` |
 | **Sprint 5** | Nov 18 | **Report Synthesis & Interactive CLI (`prism test`)** | `prism test "Smart Backpack" --export report.md` |
 | **Sprint 6** | Nov 19–20 | **Benchmark Evaluation Suite & Demo Freeze** | `python benchmarks/run_evals.py` |

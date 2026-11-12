@@ -10,13 +10,16 @@ from __future__ import annotations
 import math
 from collections.abc import Callable, Sequence
 from enum import Enum
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
 from prism.contracts.base import PrismContract
 from prism.contracts.product import Persona
 from prism.contracts.scenario import FailureStep, TerminalOutcome
-from prism.explorer.tree import ScenarioState
+
+if TYPE_CHECKING:
+    from prism.explorer.tree import ScenarioState
 
 MAX_CONSECUTIVE_FAILURES = 1_000
 
@@ -456,6 +459,8 @@ def create_trajectory_evaluator(
     weights: tuple[float, float, float] = (0.5, 0.3, 0.2),
 ) -> Callable[[ScenarioState], float]:
     """Create a ScenarioState risk evaluator adapter for LATSSearch."""
+    from prism.explorer.tree import ScenarioState
+
     if persona is not None and not isinstance(persona, Persona):
         raise TypeError("persona must be an instance of Persona or None")
     wt, wf, wl = _validate_and_normalize_weights(weights)

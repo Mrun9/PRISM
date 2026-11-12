@@ -45,8 +45,8 @@ This registry defines atomic, self-contained units of work designed for modular,
 ---
 
 ## Sprint 4: Reflexion Critic & Investigation Replanning
-- [ ] **TASK-4.1**: Reflexion Critic (`src/prism/simulator/critic.py`): Audits failure scenarios against the Evidence Store to detect hallucinations and plausibility gaps.
-- [ ] **TASK-4.2**: Replanning Controller (`src/prism/orchestrator/replanner.py`): Steers investigation into unexplored failure modes when gaps are found.
+- [x] **TASK-4.1**: Reflexion Critic (`src/prism/simulator/critic.py`): Audits citations, evidence direction, structural validity, and optionally claim support against the Evidence Store.
+- [x] **TASK-4.2**: Replanning Controller (`src/prism/orchestrator/replanner.py`): Sends bounded gap-focused directives to an evidence search callback, persists results, and re-audits without auto-citing them.
 
 ---
 
