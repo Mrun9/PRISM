@@ -63,7 +63,7 @@ This registry defines atomic, self-contained units of work designed for modular,
 
 ---
 
-## Phase 2 (Post-Sprint 6): Durable Orchestration & Model Fine-Tuning
+## Sprint 7 / Phase 2 (Post-Sprint 6): Durable Orchestration & Model Fine-Tuning
 > **Sequencing Principle:** Complete Sprint 5 (end-to-end synthesis & CLI) and Sprint 6 (quantitative benchmark baseline) in pure Python first before introducing outer orchestration wrappers or model fine-tuning.
 
 - [ ] **TASK-7.1 — Thin LangGraph Outer Wrapper (Optional Orchestrator)**:
@@ -71,8 +71,12 @@ This registry defines atomic, self-contained units of work designed for modular,
   - Wrap only the 5 top-level pipeline stages (`extract` -> `investigate` -> `explore` -> `critique/replan` -> `synthesize`) in a thin LangGraph `StateGraph` (`src/prism/orchestrator/graph.py`) backed by `SqliteSaver` for crash recovery and `interrupt()` before synthesis for human-in-the-loop citation review and trace visualization.
   - Store only JSON-serializable Pydantic models/IDs in graph state; keep `EvidenceStore` external via `db_path`.
 - [ ] **TASK-7.2 — Curated Dataset Expansion & Trace Logging**:
-  - Expand `resources/sample_products.json` and `resources/datasets/` with broader real-world complaint/review corpora and held-out product evaluation splits.
-  - Log verified teacher-model `(prompt, structured_output)` traces from Sprint 6 runs into JSONL for supervised fine-tuning / preference tuning.
+  - Stream/sample external corpora into local gitignored storage (`data/`) rather than committing raw multi-GB archives, and expand `resources/sample_products.json` with held-out evaluation splits.
+  - Target public datasets (mapped to `EvidenceSourceType`):
+    - **Hardware / Consumer Products (`APP_REVIEWS`, `COMPLAINT_DATASET`):** [McAuley-Lab/Amazon-Reviews-2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) ([Docs](https://amazon-reviews-2023.github.io/)) — stream subsets `raw_review_Electronics`, `raw_review_Cell_Phones_and_Accessories`, `raw_review_Appliances` + `raw_meta_*` (1–2 star vulnerability vs. 4–5 star feasibility/contradictory examples).
+    - **App Store UX Friction & Bug Reports (`APP_REVIEWS`):** Maalej & Panichella labeled app review datasets (MAST / Mendeley Data replication packages), [Amiri/Google-Play-Reviews-for-Sentiment-Analysis](https://huggingface.co/datasets/Amiri/Google-Play-Reviews-for-Sentiment-Analysis), and [Gopalatius/google-play-review](https://huggingface.co/datasets/Gopalatius/google-play-review).
+    - **Workflow, Service & Safety Failure Narratives (`COMPLAINT_DATASET`):** [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/) ([API](https://cfpb.github.io/api/ccdb/api.html), HF mirror [claritystorm/cfpb-consumer-complaints](https://huggingface.co/datasets/claritystorm/cfpb-consumer-complaints)), [determined-ai/customers-complaints](https://huggingface.co/datasets/determined-ai/customers-complaints), and [emperor-mew/nhtsa-complaints](https://huggingface.co/datasets/emperor-mew/nhtsa-complaints).
+  - Log verified teacher-model `(prompt, structured_output)` traces from Sprint 6 runs into JSONL for supervised fine-tuning / preference tuning (targeting assumption extraction, LATS step generation, and critic claim verification — not deterministic `PersonaSimulator` math).
 - [ ] **TASK-7.3 — Open-Model Fine-Tuning & Benchmark Comparison**:
   - Fine-tune a smaller open model (e.g., Llama 3.1 8B / Qwen via LoRA on GPU) using the curated trace dataset and serve via an OpenAI-compatible endpoint (`NavigatorProvider(base_url=...)`).
   - Benchmark against the Sprint 6 baseline (`benchmarks/run_evals.py`) on grounding rate, diversity, structured-output validity, and hallucination rate.
