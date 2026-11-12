@@ -1,5 +1,45 @@
-"""Provider-independent cascading-failure tree search."""
+"""Provider-independent cascading-failure tree search and trajectory value evaluation."""
 
 from prism.explorer.tree import LATSSearch, ScenarioState, SearchNode
+from prism.explorer.value import (
+    DEFAULT_POLICY_VERSION,
+    BehavioralActionRiskConfig,
+    CriticalityWeightConfig,
+    EvidenceEvaluation,
+    EvidenceSupportStatus,
+    ScenarioTreeEvaluation,
+    TerminalOutcomeSeverityConfig,
+    TrajectoryEvaluation,
+    TrajectoryEvaluator,
+    TrajectoryEvaluatorConfig,
+    TrajectoryScoreBreakdown,
+    ValidationStatusPriorConfig,
+    build_trajectory_id,
+    build_trajectory_title,
+    collect_search_endpoints,
+    compute_branch_diversity,
+    compute_pairwise_diversity,
+)
 
-__all__ = ["LATSSearch", "ScenarioState", "SearchNode"]
+__all__ = [
+    "DEFAULT_POLICY_VERSION",
+    "BehavioralActionRiskConfig",
+    "CriticalityWeightConfig",
+    "EvidenceEvaluation",
+    "EvidenceSupportStatus",
+    "LATSSearch",
+    "ScenarioState",
+    "ScenarioTreeEvaluation",
+    "SearchNode",
+    "TerminalOutcomeSeverityConfig",
+    "TrajectoryEvaluation",
+    "TrajectoryEvaluator",
+    "TrajectoryEvaluatorConfig",
+    "TrajectoryScoreBreakdown",
+    "ValidationStatusPriorConfig",
+    "build_trajectory_id",
+    "build_trajectory_title",
+    "collect_search_endpoints",
+    "compute_branch_diversity",
+    "compute_pairwise_diversity",
+]

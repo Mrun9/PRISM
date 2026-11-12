@@ -26,7 +26,7 @@ def get_provider(provider_type: str | None = None, **kwargs) -> BaseLLMProvider:
     2. PRISM_LLM_PROVIDER environment variable
     3. Default to "navigator"
     """
-    selected = (provider_type or os.getenv("PRISM_LLM_PROVIDER", "navigator")).lower()
+    selected = (provider_type or os.getenv("PRISM_LLM_PROVIDER") or "navigator").lower()
 
     if selected == "mock":
         return MockLLMProvider(**kwargs)

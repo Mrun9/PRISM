@@ -40,13 +40,13 @@ This registry defines atomic, self-contained units of work designed for modular,
 ## Sprint 3: LATS Scenario Tree & Simulation Engine
 - [x] **TASK-3.1**: Scenario Tree Structure & Monte Carlo / LATS Node Expansion (`src/prism/explorer/tree.py`).
 - [x] **TASK-3.2**: Persona-based Simulation Engine (`src/prism/simulator/user.py`): Simulates cascading failure dynamics under friction and edge cases.
-- [ ] **TASK-3.3**: Trajectory Evaluator & Value Function (`src/prism/explorer/value.py`): Scores failure likelihood, severity, and branch diversity.
+- [x] **TASK-3.3**: Trajectory Evaluator & Value Function (`src/prism/explorer/value.py`): Scores failure likelihood, severity, and branch diversity.
 
 ---
 
 ## Sprint 4: Reflexion Critic & Investigation Replanning
-- [ ] **TASK-4.1**: Reflexion Critic (`src/prism/simulator/critic.py`): Audits failure scenarios against the Evidence Store to detect hallucinations and plausibility gaps.
-- [ ] **TASK-4.2**: Replanning Controller (`src/prism/orchestrator/replanner.py`): Steers investigation into unexplored failure modes when gaps are found.
+- [x] **TASK-4.1**: Reflexion Critic (`src/prism/simulator/critic.py`): Audits citations, evidence direction, structural validity, and optionally claim support against the Evidence Store.
+- [x] **TASK-4.2**: Replanning Controller (`src/prism/orchestrator/replanner.py`): Sends bounded gap-focused directives to an evidence search callback, persists results, and re-audits without auto-citing them.
 
 ---
 

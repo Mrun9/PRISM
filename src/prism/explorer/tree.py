@@ -111,6 +111,7 @@ class SearchNode:
         self._children: list[SearchNode] = []
         self._depth = 0
         self._visits = 0
+        self._evaluations = 0
         self._total_value = 0.0
         self._expanded = False
 
@@ -138,6 +139,11 @@ class SearchNode:
     @property
     def visits(self) -> int:
         return self._visits
+
+    @property
+    def evaluations(self) -> int:
+        """Number of evaluations performed at this node, excluding descendant backups."""
+        return self._evaluations
 
     @property
     def total_value(self) -> float:
@@ -203,6 +209,7 @@ class SearchNode:
             raise TypeError("evaluation value must be a finite number in [0, 1]")
         if not 0.0 <= value <= 1.0 or not math.isfinite(value):
             raise ValueError("evaluation value must be a finite number in [0, 1]")
+        self._evaluations += 1
         node: SearchNode | None = self
         while node is not None:
             node._visits += 1

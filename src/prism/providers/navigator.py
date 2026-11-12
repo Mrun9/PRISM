@@ -56,10 +56,12 @@ class NavigatorProvider(BaseLLMProvider):
         async_client: httpx.AsyncClient | None = None,
     ) -> None:
         self.api_key = api_key or os.getenv("UF_NAVIGATOR_API_KEY", "")
-        self.base_url = (base_url or os.getenv("UF_NAVIGATOR_BASE_URL", DEFAULT_BASE_URL)).rstrip(
+        self.base_url = (base_url or os.getenv("UF_NAVIGATOR_BASE_URL") or DEFAULT_BASE_URL).rstrip(
             "/"
         )
-        self.default_model = default_model or os.getenv("UF_NAVIGATOR_DEFAULT_MODEL", DEFAULT_MODEL)
+        self.default_model = (
+            default_model or os.getenv("UF_NAVIGATOR_DEFAULT_MODEL") or DEFAULT_MODEL
+        )
         self.timeout = timeout
         self.max_network_retries = max_network_retries
 
