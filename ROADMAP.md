@@ -60,3 +60,19 @@ This registry defines atomic, self-contained units of work designed for modular,
 ## Sprint 6: Benchmark & Evaluation Suite
 - [ ] **TASK-6.1**: Benchmark Dataset Runner (`benchmarks/run_evals.py`): Runs PRISM and baseline LLM prompts against standard product profiles (Smart Backpack, Campus Laundry App, etc.).
 - [ ] **TASK-6.2**: Quantitative Metrics (`benchmarks/metrics.py`): Calculates relevance, diversity, evidence grounding %, and hallucination rate.
+
+---
+
+## Phase 2 (Post-Sprint 6): Durable Orchestration & Model Fine-Tuning
+> **Sequencing Principle:** Complete Sprint 5 (end-to-end synthesis & CLI) and Sprint 6 (quantitative benchmark baseline) in pure Python first before introducing outer orchestration wrappers or model fine-tuning.
+
+- [ ] **TASK-7.1 — Thin LangGraph Outer Wrapper (Optional Orchestrator)**:
+  - Keep core PRISM modules (`assumption_engine`, `investigator`, `explorer`, `simulator`, `orchestrator`, `synthesizer`) pure Python/Pydantic without rewriting domain algorithms.
+  - Wrap only the 5 top-level pipeline stages (`extract` -> `investigate` -> `explore` -> `critique/replan` -> `synthesize`) in a thin LangGraph `StateGraph` (`src/prism/orchestrator/graph.py`) backed by `SqliteSaver` for crash recovery and `interrupt()` before synthesis for human-in-the-loop citation review and trace visualization.
+  - Store only JSON-serializable Pydantic models/IDs in graph state; keep `EvidenceStore` external via `db_path`.
+- [ ] **TASK-7.2 — Curated Dataset Expansion & Trace Logging**:
+  - Expand `resources/sample_products.json` and `resources/datasets/` with broader real-world complaint/review corpora and held-out product evaluation splits.
+  - Log verified teacher-model `(prompt, structured_output)` traces from Sprint 6 runs into JSONL for supervised fine-tuning / preference tuning.
+- [ ] **TASK-7.3 — Open-Model Fine-Tuning & Benchmark Comparison**:
+  - Fine-tune a smaller open model (e.g., Llama 3.1 8B / Qwen via LoRA on GPU) using the curated trace dataset and serve via an OpenAI-compatible endpoint (`NavigatorProvider(base_url=...)`).
+  - Benchmark against the Sprint 6 baseline (`benchmarks/run_evals.py`) on grounding rate, diversity, structured-output validity, and hallucination rate.

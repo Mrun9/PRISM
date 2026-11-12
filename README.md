@@ -142,6 +142,13 @@ PRISM/
 │       ├── providers/           # Model-agnostic LLM providers
 │       ├── investigator/        # ReAct search & grounding engine
 │       ├── explorer/            # LATS branching scenario generator
+│       ├── orchestrator/        # Bounded replanning controller
 │       └── simulator/           # User persona simulator & Reflexion critic
 └── tests/                       # Unit and integration test suites
 ```
+
+---
+
+## 6. Roadmap & Phase 2 Plan
+
+Active sprints (Sprints 1–6) and post-Sprint 6 extensions—including the **thin LangGraph outer wrapper** (`SqliteSaver` checkpointing + `interrupt()` HITL review without modifying core Python modules) and **dataset expansion / open-model fine-tuning** benchmarked against Sprint 6 baselines—are tracked in [`ROADMAP.md`](ROADMAP.md).
