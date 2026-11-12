@@ -5,7 +5,7 @@
 > Keep context < 8k tokens. Load only this note + target `skills/<skill>/SKILL.md`.
 
 ## 1. Active Status
-- **Current Milestone**: Sprint 3 in progress; LATS tree search and dynamic persona behavioral simulation engine implemented
+- **Current Milestone**: Sprint 3 complete (LATS tree search, persona simulator, and trajectory value evaluator implemented); ready for Sprint 4
 - **Completed Tasks**:
   - `TASK-1.1`: Base LLM Provider, Mock Provider, and UF NaviGator Provider (`httpx`-based REST client).
   - `TASK-1.2`: SQLite Evidence Memory Store with FTS5 keyword indexing.
@@ -14,7 +14,8 @@
   - `TASK-2.2` & `TASK-2.3`: ReAct Evidence Investigator Engine (`src/prism/investigator/engine.py`) with deep configurable iteration depth, early termination on conclusive signals, SQLite evidence persistence, and Grounding Scorer (`src/prism/investigator/grounding.py`).
   - `TASK-3.1`: Provider-independent LATS tree search with immutable scenario prefixes, UCT selection, bounded expansion/rollout, global risk backpropagation, and seeded randomness.
   - `TASK-3.2`: Dynamic persona behavioral simulation engine (`src/prism/simulator/user.py`) with compounding cognitive load, tolerance-calibrated physical friction, nonlinear trust decay, explicit verified trust recovery, terminal-aware trajectory folding, behavioral disposition escalation, and a strict terminal/incomplete `ScenarioState` evaluator adapter for LATS.
-- **Active Task**: `TASK-3.3` (Trajectory Evaluator & Value Function)
+  - `TASK-3.3`: Deterministic, explainable trajectory evaluator and value function (`src/prism/explorer/value.py`) with immutable `PrismContract` config/result breakdown models, evidence-store/fingerprint grounding, TASK-3.2 behavioral risk integration, peer-level branch diversity, deterministic SHA-256 trajectory IDs/titles, and grounded `FailureTrajectory`/`ScenarioTree` aggregation.
+- **Active Task**: `TASK-4.1` (Reflexion Critic)
 - **Last Updated**: 2026-11-11
 
 ## 2. Established Ground Truth Facts
@@ -34,27 +35,35 @@
 - Terminal and incomplete cutoff paths are scored by the injected evaluator. No `FailureTrajectory` outcome, severity, or plausibility is fabricated.
 - Default cycle identity uses the latest step's normalized event/actor/consequence/friction plus outcome; inject `state_key` for richer world-state identity. Separate branch histories remain distinct.
 - Dynamic persona simulator exposes `UserBehavioralState`, `BehavioralAction`, `StepSimulationResult`, `TrajectorySimulationResult`, `PersonaSimulator`, and `create_trajectory_evaluator` from `prism.simulator`.
-- 153 unit & BDD tests pass, including 68 focused LATS tests and 33 simulator tests; Ruff lint and formatting pass. No type checker is configured.
+- Trajectory evaluator (`prism.explorer`) additionally exports:
+  - Config & status contracts: `DEFAULT_POLICY_VERSION`, `EvidenceSupportStatus`, `TerminalOutcomeSeverityConfig`, `CriticalityWeightConfig`, `ValidationStatusPriorConfig`, `BehavioralActionRiskConfig`, `TrajectoryEvaluatorConfig`.
+  - Evaluation & tree contracts: `EvidenceEvaluation`, `TrajectoryScoreBreakdown`, `TrajectoryEvaluation`, `ScenarioTreeEvaluation`.
+  - Evaluator & helpers: `TrajectoryEvaluator`, `build_trajectory_id`, `build_trajectory_title`, `compute_pairwise_diversity`, `compute_branch_diversity`, `collect_search_endpoints`.
+- Key TASK-3.3 invariants:
+  - All config/result models inherit `PrismContract` (`frozen=True`, `extra="forbid"`), reject `bool`, `NaN`, `Inf`, and overflow ints, and clamp all scores to finite `[0.0, 1.0]`.
+  - State-level evaluation keeps `branch_diversity_score=None`; `as_lats_evaluator()` depends only on the evaluated state; diversity is computed strictly with explicit peer trajectories or at the `ScenarioTree` boundary (duplicate branches get `0.0`).
+  - Evidence scoring deduplicates IDs and collapses same-source excerpts via canonical `source_fingerprint` (`evaluate_grounding`); missing or unverified evidence scores `0.0` and stays explicitly marked (`MISSING`/`UNVERIFIED`/`PARTIAL`).
+  - Only confirmed terminal states with `>= 1` step become `FailureTrajectory` objects, preserving assumption ID, steps, terminal outcome, and evidence IDs verbatim; `ScenarioTree.total_branches_explored` always requires explicit search metadata.
+- 191 unit & BDD tests pass, including 37 focused trajectory-value unit tests and 1 end-to-end LATS -> simulator -> evaluator -> ScenarioTree BDD scenario; Ruff lint and formatting pass. No type checker is configured.
 
 ## 3. Modified / Created Files
-- `src/prism/simulator/user.py`: Persona behavioral simulation engine, step transitions, trajectory simulation, and LATS evaluator adapter.
-- `src/prism/simulator/__init__.py`: Public package exports for simulator module.
-- `tests/unit/test_user_simulator.py`: Deterministic tests covering initialization, transition math, friction tolerance sensitivity, nonlinear compounding, justified recovery, behavioral escalation, bounded clamping, trajectory folding, and LATS integration.
-- `src/prism/explorer/tree.py`: Scenario prefix, search node, and LATS engine.
-- `src/prism/explorer/__init__.py`: Public package exports.
-- `tests/unit/test_lats_tree.py`: Deterministic search, math, invariants, bounds, and error tests.
-- `ROADMAP.md`: Updated task registry marking TASK-3.2 complete.
-- `STATE.md`: Current handoff and collaborator conventions.
+- `src/prism/explorer/value.py`: Trajectory evaluator, config/breakdown/tree contracts, evidence audit, diversity metrics, and `FailureTrajectory`/`ScenarioTree` builders.
+- `src/prism/explorer/__init__.py`: Updated public exports for TASK-3.1 and TASK-3.3.
+- `tests/unit/test_trajectory_value.py`: 37 deterministic unit and adversarial tests for TASK-3.3.
+- `tests/features/trajectory_evaluation.feature`: BDD scenario covering LATS -> simulator -> value evaluator -> `ScenarioTree`.
+- `tests/step_defs/test_trajectory_evaluation.py`: Step definitions for trajectory evaluation BDD scenario.
+- `ROADMAP.md`: Marked TASK-3.3 complete.
+- `STATE.md`: Updated status, public API, invariants, test count, and next task (`TASK-4.1`).
 
 ## 4. Architectural Notes & Invariants
 - When testing human behavior and product failure dynamics, prefer Gherkin BDD scenarios in `tests/features/`.
 - Fast mechanical logic, schemas, and math belong in `tests/unit/`.
-- All tests must pass: `.venv/bin/pytest && .venv/bin/ruff check src tests`.
+- All tests and lint/format checks must pass: `.venv/bin/pytest -v && .venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests`.
 
 ## 5. Next Task
-- **Next Task ID**: `TASK-3.3` - Trajectory Evaluator & Value Function (`src/prism/explorer/value.py`)
-- **Focus**: Scores failure likelihood, severity, and branch diversity to construct grounded `FailureTrajectory` and `ScenarioTree` deliverables from LATS search endpoints.
+- **Next Task ID**: `TASK-4.1` - Reflexion Critic (`src/prism/simulator/critic.py`)
+- **Focus**: Audits generated `FailureTrajectory` and `ScenarioTree` deliverables against the `EvidenceStore` to flag ungrounded/implausible claims and feed gaps to replanning (`TASK-4.2`).
 - **Verification Command**:
   ```bash
-  .venv/bin/pytest && .venv/bin/ruff check src tests
+  .venv/bin/pytest -v && .venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests
   ```
