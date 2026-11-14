@@ -37,6 +37,9 @@ class Persona(PrismContract):
     )
 
 
+MAX_TARGET_PERSONAS: int = 10
+
+
 class ProductIdea(PrismContract):
     """The root input product concept to be stress-tested."""
 
@@ -48,7 +51,8 @@ class ProductIdea(PrismContract):
     )
     target_personas: tuple[Persona, ...] = Field(
         default_factory=tuple,
-        description="Primary personas targeted by this product",
+        max_length=MAX_TARGET_PERSONAS,
+        description=f"Primary personas targeted by this product (maximum {MAX_TARGET_PERSONAS})",
     )
     features: tuple[FeatureSpec, ...] = Field(
         default_factory=tuple,

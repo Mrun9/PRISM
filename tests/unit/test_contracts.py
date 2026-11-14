@@ -13,7 +13,7 @@ from prism.contracts.evidence import (
     EvidenceItem,
     EvidenceSourceType,
 )
-from prism.contracts.product import FeatureSpec, Persona, ProductIdea
+from prism.contracts.product import MAX_TARGET_PERSONAS, FeatureSpec, Persona, ProductIdea
 from prism.contracts.report import (
     CitationAuditResult,
     ExperimentType,
@@ -184,3 +184,46 @@ def test_report_and_experiment_contract():
     assert len(report.risks_to_validate) == 1
     assert report.risks_to_validate[0].recommended_experiment is not None
     assert report.grounding_rate == 1.0
+
+
+def test_product_idea_max_personas_boundary():
+    """Verify that ProductIdea accepts up to MAX_TARGET_PERSONAS (10) and rejects > 10."""
+    assert MAX_TARGET_PERSONAS == 10
+
+    personas_10 = [
+        Persona(
+            id=f"p_{i}",
+            name=f"Persona {i}",
+            role_or_context=f"Context {i}",
+            friction_tolerance=0.5,
+        )
+        for i in range(10)
+    ]
+
+    product = ProductIdea(
+        id="prod_multi_persona",
+        name="Multi-Persona App",
+        one_liner="App for diverse user groups.",
+        description="A multi-persona platform supporting up to 10 distinct user profiles.",
+        target_personas=personas_10,
+    )
+    assert len(product.target_personas) == 10
+
+    # 11th persona should violate max_length constraint
+    personas_11 = personas_10 + [
+        Persona(
+            id="p_11",
+            name="Persona 11",
+            role_or_context="Extra persona",
+            friction_tolerance=0.5,
+        )
+    ]
+    with pytest.raises(ValidationError) as exc_info:
+        ProductIdea(
+            id="prod_too_many_personas",
+            name="Overloaded App",
+            one_liner="App with too many personas.",
+            description="Exceeds maximum allowed personas.",
+            target_personas=personas_11,
+        )
+    assert "target_personas" in str(exc_info.value)

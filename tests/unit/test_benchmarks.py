@@ -730,3 +730,45 @@ def test_run_evals_cli_main(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     payload = json.loads(capsys.readouterr().out)
     assert payload["evaluation_mode"] == "fixture_smoke"
     assert len(payload["products_evaluated"]) == 2
+
+
+def test_run_benchmark_product_with_max_ten_personas():
+    """Verify that benchmark runner successfully processes a product with exactly 10 personas."""
+    personas = [
+        Persona(
+            id=f"persona_{i}",
+            name=f"User Role {i}",
+            role_or_context=f"Operating role {i}",
+            friction_tolerance=0.1 * (i + 1),
+            behavioral_tendencies=(f"Habit {i}",),
+        )
+        for i in range(10)
+    ]
+    product = ProductIdea(
+        id="prod_ten_personas",
+        name="Enterprise Multi-Role Portal",
+        one_liner="Portal for 10 distinct organizational roles.",
+        description="Complex enterprise system with 10 distinct persona types.",
+        features=(
+            FeatureSpec(
+                id="f1",
+                name="Role Switcher",
+                description="Switches context between organizational roles",
+                critical_dependencies=("SSO directory sync",),
+            ),
+        ),
+        target_personas=personas,
+        operational_context="High security compliance environment.",
+    )
+    assert len(product.target_personas) == 10
+
+    provider = MockLLMProvider()
+    store = EvidenceStore(":memory:")
+    search_tool = MockSearchTool([])
+    scorecard = run_benchmark_product(product, provider, store, search_tool, set())
+
+    assert scorecard.product_name == "Enterprise Multi-Role Portal"
+    assert scorecard.prism_scores.total_trajectories_or_scenarios >= 1
+    assert scorecard.baseline_scores.total_trajectories_or_scenarios >= 1
+    # Check that PRISM trace has trajectories and assumptions reflecting multi-persona risks
+    assert len(scorecard.prism_scores.trace["assumptions"]) >= 10

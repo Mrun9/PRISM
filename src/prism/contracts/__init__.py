@@ -19,7 +19,7 @@ from prism.contracts.evidence import (
     GroundingLevel,
     calculate_source_fingerprint,
 )
-from prism.contracts.product import FeatureSpec, Persona, ProductIdea
+from prism.contracts.product import MAX_TARGET_PERSONAS, FeatureSpec, Persona, ProductIdea
 from prism.contracts.report import (
     CitationAuditResult,
     RiskToValidate,
@@ -29,6 +29,7 @@ from prism.contracts.report import (
 from prism.contracts.scenario import FailureStep, FailureTrajectory, ScenarioTree, TerminalOutcome
 
 __all__ = [
+    "MAX_TARGET_PERSONAS",
     "Assumption",
     "AssumptionCategory",
     "AssumptionPriority",

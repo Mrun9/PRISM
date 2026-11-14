@@ -45,7 +45,7 @@ from prism.contracts.evidence import (
     EvidenceItem,
     EvidenceSourceType,
 )
-from prism.contracts.product import Persona, ProductIdea
+from prism.contracts.product import MAX_TARGET_PERSONAS, Persona, ProductIdea
 from prism.contracts.report import StressTestReport
 from prism.contracts.scenario import (
     FailureStep,
@@ -169,7 +169,8 @@ def _evidence_context(evidence_items: Sequence[EvidenceItem]) -> str:
 
 def _mock_risks(product: ProductIdea) -> RiskBatch:
     """Exercise arbitrary product statements without pretending a model discovered them."""
-    statements: list[tuple[str, AssumptionCategory]] = []
+    statements: list[tuple[str, AssumptionCategory, str]] = []
+    default_actor = product.target_personas[0].name if product.target_personas else "Product user"
     for feature in product.features:
         if feature.critical_dependencies:
             for dependency in feature.critical_dependencies:
@@ -177,19 +178,30 @@ def _mock_risks(product: ProductIdea) -> RiskBatch:
                     (
                         f"{feature.name} depends on {dependency}",
                         AssumptionCategory.OPERATIONS_AND_SCALABILITY,
+                        default_actor,
                     )
                 )
         else:
-            statements.append((feature.description, AssumptionCategory.FUNCTIONALITY_EDGE_CASES))
-    for persona in product.target_personas:
+            statements.append(
+                (feature.description, AssumptionCategory.FUNCTIONALITY_EDGE_CASES, default_actor)
+            )
+    for persona in product.target_personas[:MAX_TARGET_PERSONAS]:
         for tendency in persona.behavioral_tendencies:
-            statements.append((f"{persona.name}: {tendency}", AssumptionCategory.USER_BEHAVIOR))
+            statements.append(
+                (f"{persona.name}: {tendency}", AssumptionCategory.USER_BEHAVIOR, persona.name)
+            )
     if product.operational_context:
         statements.append(
-            (product.operational_context, AssumptionCategory.OPERATIONS_AND_SCALABILITY)
+            (
+                product.operational_context,
+                AssumptionCategory.OPERATIONS_AND_SCALABILITY,
+                default_actor,
+            )
         )
     if not statements:
-        statements.append((product.description, AssumptionCategory.FUNCTIONALITY_EDGE_CASES))
+        statements.append(
+            (product.description, AssumptionCategory.FUNCTIONALITY_EDGE_CASES, default_actor)
+        )
     return RiskBatch(
         risks=[
             RiskDraft(
@@ -197,16 +209,14 @@ def _mock_risks(product: ProductIdea) -> RiskBatch:
                 category=category,
                 steps=[
                     RiskStepDraft(
-                        actor=product.target_personas[0].name
-                        if product.target_personas
-                        else "Product user",
+                        actor=actor,
                         event=f"The assumption may fail: {statement}",
                         consequence=f"The promised outcome of {product.name} may be disrupted.",
                         impact="Hypothesis requiring a product-specific test.",
                     )
                 ],
             )
-            for statement, category in statements
+            for statement, category, actor in statements
         ]
     )
 
@@ -246,15 +256,27 @@ def _make_report(
         )
         cited_ids = tuple(dict.fromkeys(risk.evidence_ids))
         if track == "prism":
-            persona = (
-                product.target_personas[0]
-                if product.target_personas
-                else Persona(
+            if product.target_personas:
+                first_actor = steps[0].actor if steps else ""
+                matched_persona = next(
+                    (
+                        p
+                        for p in product.target_personas
+                        if p.name.lower() in first_actor.lower()
+                        or first_actor.lower() in p.name.lower()
+                    ),
+                    None,
+                )
+                persona = (
+                    matched_persona
+                    or product.target_personas[(index - 1) % len(product.target_personas)]
+                )
+            else:
+                persona = Persona(
                     id=f"{product.id}_generic_user",
                     name="Product user",
                     role_or_context=product.description,
                 )
-            )
             initial = ScenarioState(
                 assumption=assumption, persona=persona, supporting_evidence_ids=cited_ids
             )
