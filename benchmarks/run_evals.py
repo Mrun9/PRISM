@@ -1,12 +1,7 @@
-"""Benchmark Dataset Runner and Evaluation CLI (TASK-6.1).
+"""Product-agnostic Sprint 6 evaluation runner.
 
-Executes head-to-head quantitative evaluations contrasting the PRISM Multi-Stage
-Pipeline against standard Zero-Shot Baseline LLMs across benchmark product profiles:
-- Campus Laundry Real-Time Availability App (prod_laundry_app)
-- Smart Belongings-Detecting Backpack (prod_smart_backpack)
-
-Usage:
-    python benchmarks/run_evals.py [--provider mock|navigator] [--format table|markdown|json]
+Mock mode is a deterministic pipeline smoke test, not an empirical model comparison.
+Live mode records the structured outputs scored by the same audit rules for both tracks.
 """
 
 from __future__ import annotations
@@ -14,18 +9,19 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import random
 import sys
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
-# Ensure repository root and src directory are on sys.path
+from pydantic import BaseModel, Field
+
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-_SRC_DIR = _REPO_ROOT / "src"
-if str(_SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(_SRC_DIR))
-if str(_REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(_REPO_ROOT))
+for _path in (_REPO_ROOT / "src", _REPO_ROOT):
+    if str(_path) not in sys.path:
+        sys.path.insert(0, str(_path))
 
 from benchmarks.metrics import (
     ComparativeScorecard,
@@ -38,18 +34,18 @@ from benchmarks.metrics import (
     compute_taxonomy_diversity,
     create_system_scorecard,
 )
+from prism.assumption_engine.extractor import AssumptionExtractor
 from prism.contracts.assumption import (
     Assumption,
     AssumptionCategory,
     AssumptionPriority,
-    ValidationStatus,
 )
 from prism.contracts.evidence import (
     EvidenceDirection,
     EvidenceItem,
     EvidenceSourceType,
 )
-from prism.contracts.product import ProductIdea
+from prism.contracts.product import Persona, ProductIdea
 from prism.contracts.report import StressTestReport
 from prism.contracts.scenario import (
     FailureStep,
@@ -60,313 +56,326 @@ from prism.contracts.scenario import (
 from prism.explorer.tree import LATSSearch, ScenarioState
 from prism.explorer.value import TrajectoryEvaluator
 from prism.harness.eval_runner import BenchmarkHarness
+from prism.investigator.engine import ReActInvestigator
 from prism.memory.evidence_store import EvidenceStore
 from prism.providers import BaseLLMProvider, MockLLMProvider, NavigatorProvider
 from prism.simulator.critic import ReflexionCritic, TreeCritique
 from prism.synthesizer import build_report
-from prism.tools.mock_search import DEFAULT_SEEDED_EVIDENCE, MockSearchTool
+from prism.tools.mock_search import MockSearchTool
 
 logger = logging.getLogger("prism.benchmarks")
 
 
+class RiskStepDraft(BaseModel):
+    actor: str = Field(min_length=1)
+    event: str = Field(min_length=1)
+    consequence: str = Field(min_length=1)
+    impact: str = Field(min_length=1)
+
+
+class RiskDraft(BaseModel):
+    statement: str = Field(min_length=1)
+    category: AssumptionCategory
+    steps: list[RiskStepDraft] = Field(min_length=1)
+    evidence_ids: list[str] = Field(default_factory=list)
+    terminal_outcome: TerminalOutcome = TerminalOutcome.PRODUCT_BACKFIRE
+
+
+class RiskBatch(BaseModel):
+    risks: list[RiskDraft] = Field(default_factory=list)
+
+
+def _dataset_path(dataset_path: Path | None) -> Path:
+    return dataset_path or _REPO_ROOT / "resources" / "datasets" / "analog_evidence.json"
+
+
+def _read_evidence_dataset(dataset_path: Path | None = None) -> list[dict[str, Any]]:
+    path = _dataset_path(dataset_path)
+    if not path.exists():
+        if dataset_path is not None:
+            raise FileNotFoundError(path)
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("items", []), list):
+        raise TypeError(f"Invalid evidence dataset: {path}")
+    if any(
+        not isinstance(item, dict) or not item.get("id") or not item.get("text")
+        for item in data["items"]
+    ):
+        raise ValueError(f"Evidence items require id and text: {path}")
+    return data["items"]
+
+
+def load_verified_evidence_ids(dataset_path: Path | None = None) -> set[str]:
+    """Only explicitly reviewed, item-level HTTPS source links qualify as empirical sources."""
+    return {
+        str(item["id"])
+        for item in _read_evidence_dataset(dataset_path)
+        if item.get("source_verified") is True
+        and isinstance(item.get("source_url"), str)
+        and item["source_url"].startswith("https://")
+        and item.get("id")
+    }
+
+
 def load_curated_analog_evidence(dataset_path: Path | None = None) -> list[EvidenceItem]:
-    """Load curated empirical evidence items from resources/datasets/analog_evidence.json."""
-    if dataset_path is None:
-        dataset_path = _REPO_ROOT / "resources" / "datasets" / "analog_evidence.json"
-
-    items: list[EvidenceItem] = list(DEFAULT_SEEDED_EVIDENCE)
-    if not dataset_path.exists():
-        return items
-
-    try:
-        data = json.loads(dataset_path.read_text(encoding="utf-8"))
-        raw_list = data.get("items", [])
-        for entry in raw_list:
-            source_raw = str(entry.get("source", "")).lower()
-            if "app store" in source_raw or "review" in source_raw:
-                stype = EvidenceSourceType.APP_REVIEWS
-            elif "complaint" in source_raw:
-                stype = EvidenceSourceType.COMPLAINT_DATASET
-            elif "reddit" in source_raw or "forum" in source_raw:
-                stype = EvidenceSourceType.FORUM_COMMUNITY
-            elif "paper" in source_raw or "chi" in source_raw:
-                stype = EvidenceSourceType.RESEARCH_PAPER
-            else:
-                stype = EvidenceSourceType.WEB_SEARCH
-
-            item = EvidenceItem(
-                id=entry["id"],
-                source_type=stype,
-                source_reference=entry.get("analog_product", "analog://evidence"),
+    """Load synthetic analog examples and any manually source-verified records."""
+    items: list[EvidenceItem] = []
+    for entry in _read_evidence_dataset(dataset_path):
+        source_raw = str(entry.get("source", "")).lower()
+        if "review" in source_raw or "app store" in source_raw:
+            source_type = EvidenceSourceType.APP_REVIEWS
+        elif "complaint" in source_raw:
+            source_type = EvidenceSourceType.COMPLAINT_DATASET
+        elif "forum" in source_raw or "reddit" in source_raw:
+            source_type = EvidenceSourceType.FORUM_COMMUNITY
+        elif "paper" in source_raw or "chi" in source_raw:
+            source_type = EvidenceSourceType.RESEARCH_PAPER
+        else:
+            source_type = EvidenceSourceType.WEB_SEARCH
+        items.append(
+            EvidenceItem(
+                id=str(entry["id"]),
+                source_type=source_type,
+                source_reference=entry.get("source_url") or f"synthetic://benchmark/{entry['id']}",
                 title_or_context=f"{entry.get('analog_product', 'Analog')} - {entry.get('category', 'friction')}",
-                content=entry.get("text", ""),
+                content=entry["text"],
                 relevance_score=0.92,
                 direction=EvidenceDirection.SUPPORTS_VULNERABILITY,
-                harvested_at=datetime.now(UTC),
             )
-            items.append(item)
-    except (OSError, json.JSONDecodeError, KeyError, ValueError) as exc:
-        logger.warning("Could not load analog evidence dataset: %s", exc)
-
+        )
     return items
 
 
 def create_benchmark_evidence_store(evidence_items: list[EvidenceItem]) -> EvidenceStore:
-    """Populate an in-memory SQLite EvidenceStore with full-text search indexing."""
     store = EvidenceStore(":memory:")
-    for item in evidence_items:
-        store.add_item(item)
+    store.add_items(evidence_items)
     return store
 
 
-# ---------------------------------------------------------------------------
-# Track A: PRISM Multi-Stage Execution
-# ---------------------------------------------------------------------------
+def _product_context(product: ProductIdea) -> str:
+    return json.dumps(product.model_dump(mode="json"), ensure_ascii=False)
 
 
-def _build_mock_prism_artifacts(
-    product: ProductIdea,
-    evidence_store: EvidenceStore,
-) -> tuple[list[Assumption], ScenarioTree, TreeCritique, StressTestReport]:
-    """Build deterministic, audited PRISM artifacts for benchmark evaluation in mock mode."""
-    # 1. Multi-category extracted assumptions across >= 4 dimensions
-    assumptions: list[Assumption] = []
-    if "laundry" in product.id.lower() or "laundry" in product.name.lower():
-        assumptions = [
-            Assumption(
-                id=f"{product.id}_asm_trust_status",
-                product_id=product.id,
-                category=AssumptionCategory.TRUST_AND_PERCEPTION,
-                statement="Students trust that the displayed machine availability is accurate without latency.",
-                criticality=AssumptionPriority.CRITICAL,
-                status=ValidationStatus.VULNERABLE,
-            ),
-            Assumption(
-                id=f"{product.id}_asm_network_reliability",
-                product_id=product.id,
-                category=AssumptionCategory.OPERATIONS_AND_SCALABILITY,
-                statement="Basement vibration sensor pucks maintain stable packet delivery over weak Wi-Fi.",
-                criticality=AssumptionPriority.HIGH,
-                status=ValidationStatus.VULNERABLE,
-            ),
-            Assumption(
-                id=f"{product.id}_asm_timely_retrieval",
-                product_id=product.id,
-                category=AssumptionCategory.USER_BEHAVIOR,
-                statement="Students immediately retrieve clothes upon cycle completion without delay.",
-                criticality=AssumptionPriority.HIGH,
-                status=ValidationStatus.VULNERABLE,
-            ),
-            Assumption(
-                id=f"{product.id}_asm_check_before_walking",
-                product_id=product.id,
-                category=AssumptionCategory.USABILITY_AND_ACCESSIBILITY,
-                statement="Students consistently check the mobile app prior to carrying laundry downstairs.",
-                criticality=AssumptionPriority.MEDIUM,
-                status=ValidationStatus.GROUNDED,
-            ),
-            Assumption(
-                id=f"{product.id}_asm_sensor_accuracy",
-                product_id=product.id,
-                category=AssumptionCategory.FUNCTIONALITY_EDGE_CASES,
-                statement="Vibration sensors distinguish active washing cycles from accidental basket bumps.",
-                criticality=AssumptionPriority.HIGH,
-                status=ValidationStatus.VULNERABLE,
-            ),
-        ]
-        # Multi-step cascading failure trajectories (steps >= 2)
-        step1 = FailureStep(
-            step_number=1,
-            actor="Basement IoT Gateway",
-            event_description="Gateway drops vibration packets; app displays washer #4 as vacant.",
-            direct_consequence="Student trusts the vacant indicator and carries laundry down 4 flights.",
-            emotional_or_friction_impact="Initial effort expended (+0.25 physical friction).",
-        )
-        step2 = FailureStep(
-            step_number=2,
-            actor="Student",
-            event_description="Arrives in basement laundry room and discovers washer #4 full of wet clothes.",
-            direct_consequence="Wasted trip down stairs; no alternate machine is available.",
-            emotional_or_friction_impact="Friction exceeds tolerance (+0.45); severe annoyance.",
-        )
-        step3 = FailureStep(
-            step_number=3,
-            actor="Student",
-            event_description="Carries heavy basket back upstairs without washing clothes.",
-            direct_consequence="Student ceases relying on app vacancy status and reverts to in-person checks.",
-            emotional_or_friction_impact="Total trust erosion and app abandonment.",
-        )
-        traj1 = FailureTrajectory(
-            id=f"{product.id}_traj_stale_status",
-            trigger_assumption_id=assumptions[0].id,
-            title="Stale Availability Status Cascades to Trust Collapse",
-            steps=(step1, step2, step3),
-            terminal_outcome=TerminalOutcome.TRUST_EROSION,
-            severity=0.85,
-            plausibility_score=0.90,
-            supporting_evidence_ids=("seed_laundry_1", "ev_laundry_stale_1"),
-        )
-
-        step_n1 = FailureStep(
-            step_number=1,
-            actor="Notification Service",
-            event_description="Push notification delivered 25 minutes late due to cellular sleep queuing.",
-            direct_consequence="Student unaware washer cycle has completed.",
-            emotional_or_friction_impact="Unintentional machine blocking.",
-        )
-        step_n2 = FailureStep(
-            step_number=2,
-            actor="Impatient Resident",
-            event_description="Resident dumps wet laundry onto communal folding counter.",
-            direct_consequence="Hygiene hazard and interpersonal dormitory dispute.",
-            emotional_or_friction_impact="Social confrontation; user deletes app.",
-        )
-        traj2 = FailureTrajectory(
-            id=f"{product.id}_traj_delayed_alert",
-            trigger_assumption_id=assumptions[2].id,
-            title="Delayed Push Notification Causes Laundry Displacement",
-            steps=(step_n1, step_n2),
-            terminal_outcome=TerminalOutcome.USER_CHURN_OR_DISUSE,
-            severity=0.80,
-            plausibility_score=0.85,
-            supporting_evidence_ids=("seed_laundry_2", "ev_laundry_notif_2"),
-        )
-        trajectories = (traj1, traj2)
-
-    else:
-        # Smart Backpack product
-        assumptions = [
-            Assumption(
-                id=f"{product.id}_asm_rfid_attenuation",
-                product_id=product.id,
-                category=AssumptionCategory.FUNCTIONALITY_EDGE_CASES,
-                statement="Embedded RFID reader reliably penetrates fabric and detects tags despite metallic objects.",
-                criticality=AssumptionPriority.CRITICAL,
-                status=ValidationStatus.VULNERABLE,
-            ),
-            Assumption(
-                id=f"{product.id}_asm_charging_discipline",
-                product_id=product.id,
-                category=AssumptionCategory.USER_BEHAVIOR,
-                statement="Users consistently recharge backpack battery every 48-72 hours without maintenance fatigue.",
-                criticality=AssumptionPriority.HIGH,
-                status=ValidationStatus.VULNERABLE,
-            ),
-            Assumption(
-                id=f"{product.id}_asm_false_alarm_tolerance",
-                product_id=product.id,
-                category=AssumptionCategory.TRUST_AND_PERCEPTION,
-                statement="Users tolerate false-positive departure alerts without muting safety notifications.",
-                criticality=AssumptionPriority.CRITICAL,
-                status=ValidationStatus.VULNERABLE,
-            ),
-            Assumption(
-                id=f"{product.id}_asm_bluetooth_connectivity",
-                product_id=product.id,
-                category=AssumptionCategory.OPERATIONS_AND_SCALABILITY,
-                statement="BLE connection between phone and bag remains stable across dense RF transit hubs.",
-                criticality=AssumptionPriority.HIGH,
-                status=ValidationStatus.GROUNDED,
-            ),
-            Assumption(
-                id=f"{product.id}_asm_pricing_premium",
-                product_id=product.id,
-                category=AssumptionCategory.PRICING_AND_COMPETITION,
-                statement="Commuters are willing to pay a 150% price premium over non-smart backpacks.",
-                criticality=AssumptionPriority.MEDIUM,
-                status=ValidationStatus.VULNERABLE,
-            ),
-        ]
-        # Multi-step cascading failure trajectories (steps >= 2)
-        step_b1 = FailureStep(
-            step_number=1,
-            actor="Laptop Sleeve",
-            event_description="Aluminum laptop case attenuates RFID signal to keys in bottom pocket.",
-            direct_consequence="Backpack triggers loud buzzer and vibrates during airport boarding.",
-            emotional_or_friction_impact="Acute public embarrassment and false alarm annoyance (+0.4 friction).",
-        )
-        step_b2 = FailureStep(
-            step_number=2,
-            actor="Commuter",
-            event_description="User disables sound alerts and mutes notifications to avoid future disruptions.",
-            direct_consequence="Safety notification system rendered silent.",
-            emotional_or_friction_impact="Alert habituation; user assumes all future warnings are glitches.",
-        )
-        step_b3 = FailureStep(
-            step_number=3,
-            actor="Commuter",
-            event_description="User genuinely drops passport at cafe; silent notification is ignored.",
-            direct_consequence="Severe property loss due to false-alarm habituation (Cry Wolf effect).",
-            emotional_or_friction_impact="Catastrophic trust collapse and permanent product abandonment.",
-        )
-        traj1 = FailureTrajectory(
-            id=f"{product.id}_traj_rf_attenuation_cascade",
-            trigger_assumption_id=assumptions[0].id,
-            title="RF Shielding False Alarms Lead to Catastrophic Loss",
-            steps=(step_b1, step_b2, step_b3),
-            terminal_outcome=TerminalOutcome.SAFETY_OR_COMPLIANCE_INCIDENT,
-            severity=0.95,
-            plausibility_score=0.90,
-            supporting_evidence_ids=(
-                "seed_backpack_1",
-                "ev_smart_bag_rfid_1",
-                "ev_smart_tracker_false_alarm_3",
-            ),
-        )
-
-        step_bat1 = FailureStep(
-            step_number=1,
-            actor="Commuter",
-            event_description="User forgets to charge backpack battery after long travel week.",
-            direct_consequence="Internal battery depletes to 0% with no charge indicator.",
-            emotional_or_friction_impact="Maintenance burden exceeds convenience threshold.",
-        )
-        step_bat2 = FailureStep(
-            step_number=2,
-            actor="Commuter",
-            event_description="Bag ceases all sensor tracking and becomes dead weight.",
-            direct_consequence="User abandons smart tracking feature entirely.",
-            emotional_or_friction_impact="User treats bag as an overpriced standard backpack.",
-        )
-        traj2 = FailureTrajectory(
-            id=f"{product.id}_traj_battery_fatigue",
-            trigger_assumption_id=assumptions[1].id,
-            title="Charging Maintenance Overhead Induces Permanent Feature Disuse",
-            steps=(step_bat1, step_bat2),
-            terminal_outcome=TerminalOutcome.USER_CHURN_OR_DISUSE,
-            severity=0.75,
-            plausibility_score=0.85,
-            supporting_evidence_ids=("seed_backpack_2", "ev_smart_bag_battery_2"),
-        )
-        trajectories = (traj1, traj2)
-
-    tree = ScenarioTree(
-        root_product_id=product.id,
-        trajectories=trajectories,
-        total_branches_explored=6,
+def _evidence_context(evidence_items: Sequence[EvidenceItem]) -> str:
+    return json.dumps(
+        [
+            {"id": item.id, "content": item.content, "source": item.source_reference}
+            for item in evidence_items
+        ],
+        ensure_ascii=False,
     )
 
-    critic = ReflexionCritic(evidence_store=evidence_store)
-    critique = critic.audit_tree(tree)
 
-    # Harvest all cited evidence objects for synthesis
-    cited_eids = {eid for t in trajectories for eid in t.supporting_evidence_ids}
-    evidence_items = [
-        evidence_store.get_item(eid)
-        for eid in cited_eids
-        if evidence_store.get_item(eid) is not None
+def _mock_risks(product: ProductIdea) -> RiskBatch:
+    """Exercise arbitrary product statements without pretending a model discovered them."""
+    statements: list[tuple[str, AssumptionCategory]] = []
+    for feature in product.features:
+        if feature.critical_dependencies:
+            for dependency in feature.critical_dependencies:
+                statements.append(
+                    (
+                        f"{feature.name} depends on {dependency}",
+                        AssumptionCategory.OPERATIONS_AND_SCALABILITY,
+                    )
+                )
+        else:
+            statements.append((feature.description, AssumptionCategory.FUNCTIONALITY_EDGE_CASES))
+    for persona in product.target_personas:
+        for tendency in persona.behavioral_tendencies:
+            statements.append((f"{persona.name}: {tendency}", AssumptionCategory.USER_BEHAVIOR))
+    if product.operational_context:
+        statements.append(
+            (product.operational_context, AssumptionCategory.OPERATIONS_AND_SCALABILITY)
+        )
+    if not statements:
+        statements.append((product.description, AssumptionCategory.FUNCTIONALITY_EDGE_CASES))
+    return RiskBatch(
+        risks=[
+            RiskDraft(
+                statement=statement,
+                category=category,
+                steps=[
+                    RiskStepDraft(
+                        actor=product.target_personas[0].name
+                        if product.target_personas
+                        else "Product user",
+                        event=f"The assumption may fail: {statement}",
+                        consequence=f"The promised outcome of {product.name} may be disrupted.",
+                        impact="Hypothesis requiring a product-specific test.",
+                    )
+                ],
+            )
+            for statement, category in statements
+        ]
+    )
+
+
+def _assumptions_from_risks(product: ProductIdea, risks: RiskBatch, track: str) -> list[Assumption]:
+    return [
+        Assumption(
+            id=f"{product.id}_{track}_assumption_{index}",
+            product_id=product.id,
+            category=risk.category,
+            statement=risk.statement,
+            criticality=AssumptionPriority.HIGH,
+        )
+        for index, risk in enumerate(risks.risks, 1)
     ]
-    verified_items = [ev for ev in evidence_items if ev is not None]
 
+
+def _make_report(
+    product: ProductIdea,
+    assumptions: Sequence[Assumption],
+    risk_pairs: Sequence[tuple[Assumption, RiskDraft]],
+    evidence_store: EvidenceStore,
+    track: str,
+) -> tuple[StressTestReport, TreeCritique]:
+    trajectories: list[FailureTrajectory] = []
+    evaluator = TrajectoryEvaluator(evidence_store=evidence_store)
+    for index, (assumption, risk) in enumerate(risk_pairs, 1):
+        steps = tuple(
+            FailureStep(
+                step_number=number,
+                actor=step.actor,
+                event_description=step.event,
+                direct_consequence=step.consequence,
+                emotional_or_friction_impact=step.impact,
+            )
+            for number, step in enumerate(risk.steps, 1)
+        )
+        cited_ids = tuple(dict.fromkeys(risk.evidence_ids))
+        if track == "prism":
+            persona = (
+                product.target_personas[0]
+                if product.target_personas
+                else Persona(
+                    id=f"{product.id}_generic_user",
+                    name="Product user",
+                    role_or_context=product.description,
+                )
+            )
+            initial = ScenarioState(
+                assumption=assumption, persona=persona, supporting_evidence_ids=cited_ids
+            )
+
+            def generate(
+                state: ScenarioState,
+                draft_steps: tuple[FailureStep, ...] = steps,
+                outcome: TerminalOutcome = risk.terminal_outcome,
+            ) -> list[ScenarioState]:
+                depth = len(state.steps)
+                if depth >= len(draft_steps):
+                    return []
+                return [
+                    state.model_copy(
+                        update={
+                            "steps": state.steps + (draft_steps[depth],),
+                            "terminal_outcome": outcome if depth + 1 == len(draft_steps) else None,
+                        }
+                    )
+                ]
+
+            search = LATSSearch(
+                generate=generate,
+                evaluate=evaluator.as_lats_evaluator(),
+                max_iterations=1,
+                max_depth=len(steps),
+                rng=random.Random(0),
+            )
+            endpoint = search.search(initial).state
+            if endpoint.terminal_outcome is None:
+                raise ValueError(f"Scenario search did not finish risk: {risk.statement}")
+            trajectory = evaluator.to_failure_trajectory(endpoint, title=risk.statement[:120])
+            trajectory = FailureTrajectory.model_validate(
+                {**trajectory.model_dump(), "id": f"{product.id}_{track}_trajectory_{index}"}
+            )
+        else:
+            trajectory = FailureTrajectory(
+                id=f"{product.id}_{track}_trajectory_{index}",
+                trigger_assumption_id=assumption.id,
+                title=risk.statement[:120],
+                steps=steps,
+                terminal_outcome=risk.terminal_outcome,
+                severity=0.5,
+                plausibility_score=0.5,
+                supporting_evidence_ids=cited_ids,
+            )
+        trajectories.append(trajectory)
+    tree = ScenarioTree(
+        root_product_id=product.id,
+        trajectories=tuple(trajectories),
+        total_branches_explored=len(trajectories),
+    )
+    critique = ReflexionCritic(evidence_store).audit_tree(tree)
+    all_cited_ids = {
+        eid for trajectory in trajectories for eid in trajectory.supporting_evidence_ids
+    }
+    evidence = [item for eid in all_cited_ids if (item := evidence_store.get_item(eid)) is not None]
     report = build_report(
         tree=tree,
         critique=critique,
         assumptions=assumptions,
-        evidence=verified_items,
+        evidence=evidence,
         product_name=product.name,
     )
+    return report, critique
 
-    return assumptions, tree, critique, report
+
+def _score_track(
+    system_name: str,
+    mode: str,
+    assumptions: Sequence[Assumption],
+    report: StressTestReport,
+    critique: TreeCritique,
+    store: EvidenceStore,
+    verified_ids: set[str],
+    risks: Sequence[RiskDraft],
+) -> SystemEvaluationScorecard:
+    empirical_rate = compute_evidence_grounding_rate(
+        report.failure_trajectories,
+        evidence_store=store,
+        critique=critique,
+        verified_evidence_ids=verified_ids,
+    )
+    total = len(report.failure_trajectories)
+    unverified = total - sum(
+        1
+        for trajectory in report.failure_trajectories
+        if trajectory.supporting_evidence_ids
+        and set(trajectory.supporting_evidence_ids) <= verified_ids
+        and all(
+            (item := store.get_item(eid)) is not None
+            and item.source_reference.startswith("https://")
+            for eid in trajectory.supporting_evidence_ids
+        )
+        and next(
+            (
+                audit.grounded
+                for audit in critique.trajectories
+                if audit.trajectory_id == trajectory.id
+            ),
+            False,
+        )
+        and ReflexionCritic(store).audit(trajectory).grounded
+    )
+    return create_system_scorecard(
+        system_name=system_name,
+        grounding_rate=empirical_rate,
+        diversity=compute_taxonomy_diversity(assumptions),
+        depth=compute_compounding_depth(report.failure_trajectories),
+        hallucination_rate=compute_hallucination_rate(total, unverified),
+        total_assumptions_or_risks=len(assumptions),
+        total_trajectories=total,
+        evaluation_mode=mode,
+        trace={
+            "assumptions": [item.model_dump(mode="json") for item in assumptions],
+            "risk_drafts": [item.model_dump(mode="json") for item in risks],
+            "trajectories": [item.model_dump(mode="json") for item in report.failure_trajectories],
+            "audit_findings": [item.model_dump(mode="json") for item in critique.trajectories],
+            "verified_evidence_ids": sorted(verified_ids),
+        },
+    )
 
 
 def run_prism_track(
@@ -374,224 +383,104 @@ def run_prism_track(
     provider: BaseLLMProvider,
     evidence_store: EvidenceStore,
     search_tool: MockSearchTool,
+    verified_evidence_ids: set[str] | None = None,
 ) -> SystemEvaluationScorecard:
-    """Execute Track A: PRISM Multi-Stage Architecture and return evaluation scores."""
+    verified_ids = verified_evidence_ids or set()
     if isinstance(provider, MockLLMProvider):
-        assumptions, tree, critique, report = _build_mock_prism_artifacts(product, evidence_store)
+        batch = _mock_risks(product)
+        assumptions = _assumptions_from_risks(product, batch, "prism")
+        risk_pairs = list(zip(assumptions, batch.risks, strict=True))
+        mode = "fixture_smoke"
     else:
-        # Live LLM execution with NavigatorProvider
-        from prism.assumption_engine.extractor import AssumptionExtractor
-        from prism.investigator.engine import ReActInvestigator
-
-        extractor = AssumptionExtractor(provider=provider, min_assumptions=4)
-        assumptions = extractor.extract(product)
-
-        investigator = ReActInvestigator(
-            provider=provider,
-            tools={search_tool.id: search_tool},
-            evidence_store=evidence_store,
-            max_iterations=3,
-        )
-
-        all_evidence: list[EvidenceItem] = []
-        for asm in assumptions[:2]:
-            inv_res = investigator.investigate(asm, product)
-            all_evidence.extend(inv_res.harvested_evidence)
-
-        # Build evaluator and run scenario simulation
-        evaluator = TrajectoryEvaluator()
-        persona = product.target_personas[0]
-
-        # Construct scenario search state
-        trajectories_list: list[FailureTrajectory] = []
-        for asm in assumptions[:2]:
-            cited_ids = tuple(e.id for e in all_evidence[:2])
-            init_state = ScenarioState(
-                assumption=asm,
-                persona=persona,
-                supporting_evidence_ids=cited_ids,
-            )
-
-            def lats_generator(
-                state: ScenarioState,
-                target_statement: str = asm.statement,
-            ) -> list[ScenarioState]:
-                d = len(state.steps)
-                if d == 0:
-                    s1 = FailureStep(
-                        step_number=1,
-                        actor=persona.name,
-                        event_description=f"Encountered friction in {target_statement}",
-                        direct_consequence="Initial disruption observed",
-                        emotional_or_friction_impact="Friction increases (+0.3)",
-                    )
-                    return [state.model_copy(update={"steps": (s1,)})]
-                elif d == 1:
-                    s2 = FailureStep(
-                        step_number=2,
-                        actor=persona.name,
-                        event_description=f"Secondary failure propagates from {target_statement}",
-                        direct_consequence="Workaround fails; tolerance exceeded",
-                        emotional_or_friction_impact="User frustration and trust decay (+0.5)",
-                    )
-                    return [
-                        state.model_copy(
-                            update={
-                                "steps": state.steps + (s2,),
-                                "terminal_outcome": TerminalOutcome.TRUST_EROSION,
-                            }
-                        )
-                    ]
-                return []
-
-            search = LATSSearch(
-                generate=lats_generator,
-                evaluate=evaluator.as_lats_evaluator(),
+        assumptions = AssumptionExtractor(provider=provider, min_assumptions=4).extract(product)
+        verified_pool = [
+            item
+            for item in search_tool.evidence_pool
+            if item.id in verified_ids and item.source_reference.startswith("https://")
+        ]
+        investigator = (
+            ReActInvestigator(
+                provider=provider,
+                tools={search_tool.id: MockSearchTool(verified_pool)},
+                evidence_store=evidence_store,
                 max_iterations=3,
             )
-            search.search(init_state)
-            tree_eval = evaluator.build_scenario_tree_from_search(product.id, search)
-            trajectories_list.extend(tree_eval.tree.trajectories)
-
-        tree = ScenarioTree(
-            root_product_id=product.id,
-            trajectories=tuple(trajectories_list),
-            total_branches_explored=len(trajectories_list) + 2,
+            if verified_pool
+            else None
         )
-        critic = ReflexionCritic(evidence_store=evidence_store)
-        critique = critic.audit_tree(tree)
-
-        cited_eids = {eid for t in trajectories_list for eid in t.supporting_evidence_ids}
-        report_evidence = [
-            evidence_store.get_item(eid)
-            for eid in cited_eids
-            if evidence_store.get_item(eid) is not None
-        ]
-        valid_report_evidence = [ev for ev in report_evidence if ev is not None]
-
-        report = build_report(
-            tree=tree,
-            critique=critique,
-            assumptions=assumptions,
-            evidence=valid_report_evidence,
-            product_name=product.name,
-        )
-
-    # Compute quantitative metrics for PRISM
-    grounding_rate = compute_evidence_grounding_rate(
-        report.failure_trajectories,
-        evidence_store=evidence_store,
-        critique=critique,
+        risk_pairs = []
+        for assumption in assumptions:
+            harvested = (
+                investigator.investigate(assumption, product).harvested_evidence
+                if investigator is not None
+                else ()
+            )
+            prompt = (
+                "Develop concrete failure scenarios for this assumption. Return risks with actual "
+                "causal steps; do not pad to a fixed depth. Cite only relevant evidence IDs from "
+                "the supplied items. If none are supplied, leave evidence_ids empty. "
+                "An empty risk list is valid if no credible risk is found.\n"
+                f"Product: {_product_context(product)}\n"
+                f"Assumption: {assumption.statement}\n"
+                f"Evidence: {_evidence_context(harvested)}"
+            )
+            batch = provider.generate_structured(prompt=prompt, response_model=RiskBatch)
+            risk_pairs.extend((assumption, risk) for risk in batch.risks)
+        mode = "live"
+    report, critique = _make_report(product, assumptions, risk_pairs, evidence_store, "prism")
+    return _score_track(
+        "PRISM Multi-Stage",
+        mode,
+        assumptions,
+        report,
+        critique,
+        evidence_store,
+        verified_ids,
+        [risk for _, risk in risk_pairs],
     )
-    diversity = compute_taxonomy_diversity(assumptions)
-    depth = compute_compounding_depth(report.failure_trajectories)
-    hallucination_rate = compute_hallucination_rate(
-        total_claims=len(report.failure_trajectories),
-        ungrounded_or_flagged_claims=sum(
-            1 for t in report.failure_trajectories if not t.supporting_evidence_ids
-        ),
-    )
-
-    return create_system_scorecard(
-        system_name="PRISM Multi-Stage",
-        grounding_rate=grounding_rate,
-        diversity=diversity,
-        depth=depth,
-        hallucination_rate=hallucination_rate,
-        total_assumptions_or_risks=len(assumptions),
-        total_trajectories=len(report.failure_trajectories),
-    )
-
-
-# ---------------------------------------------------------------------------
-# Track B: Baseline LLM Zero-Shot Execution
-# ---------------------------------------------------------------------------
 
 
 def run_baseline_track(
     product: ProductIdea,
     provider: BaseLLMProvider,
+    evidence_store: EvidenceStore | None = None,
+    evidence_items: Sequence[EvidenceItem] = (),
+    verified_evidence_ids: set[str] | None = None,
 ) -> SystemEvaluationScorecard:
-    """Execute Track B: Baseline LLM Zero-Shot Risk Evaluation and compute scores."""
-    prompt = (
-        f"You are a senior product risk analyst. Identify all potential pre-launch failure risks, "
-        f"user behavioral failure assumptions, and failure scenarios for the following product idea:\n"
-        f"Product: {product.name}\n"
-        f"One-Liner: {product.one_liner}\n"
-        f"Description: {product.description}\n"
-        f"Features: {[f.name for f in product.features]}\n"
-        f"Operational Context: {product.operational_context}\n"
-        f"List all failure risks."
-    )
-
+    store = evidence_store or EvidenceStore(":memory:")
     if isinstance(provider, MockLLMProvider):
-        # Realistic industry zero-shot baseline output: 1-step bullet points clustered in 1-2 categories
-        if "laundry" in product.id.lower() or "laundry" in product.name.lower():
-            baseline_categories = [
-                AssumptionCategory.USABILITY_AND_ACCESSIBILITY,
-                AssumptionCategory.OPERATIONS_AND_SCALABILITY,
-                AssumptionCategory.OPERATIONS_AND_SCALABILITY,
-            ]
-            baseline_steps = [1, 1, 1]  # Shallow 1-step statements
-        else:
-            baseline_categories = [
-                AssumptionCategory.FUNCTIONALITY_EDGE_CASES,
-                AssumptionCategory.USABILITY_AND_ACCESSIBILITY,
-                AssumptionCategory.FUNCTIONALITY_EDGE_CASES,
-            ]
-            baseline_steps = [1, 1, 1]
+        batch = _mock_risks(product)
+        mode = "fixture_smoke"
     else:
-        # Live query
-        response_text = provider.generate_text(prompt=prompt)
-        # Classify baseline lines into categories
-        lines = [
-            line.strip("- *0123456789.") for line in response_text.splitlines() if line.strip()
+        verified_ids = verified_evidence_ids or set()
+        visible_evidence = [
+            item
+            for item in evidence_items
+            if item.id in verified_ids and item.source_reference.startswith("https://")
         ]
-        baseline_categories = []
-        for line in lines[:5]:
-            lower = line.lower()
-            if "behavior" in lower or "habit" in lower or "forget" in lower:
-                baseline_categories.append(AssumptionCategory.USER_BEHAVIOR)
-            elif "trust" in lower or "confidence" in lower:
-                baseline_categories.append(AssumptionCategory.TRUST_AND_PERCEPTION)
-            elif "server" in lower or "wifi" in lower or "battery" in lower or "network" in lower:
-                baseline_categories.append(AssumptionCategory.OPERATIONS_AND_SCALABILITY)
-            elif "price" in lower or "cost" in lower or "expensive" in lower:
-                baseline_categories.append(AssumptionCategory.PRICING_AND_COMPETITION)
-            elif "ui" in lower or "ux" in lower or "app" in lower or "interface" in lower:
-                baseline_categories.append(AssumptionCategory.USABILITY_AND_ACCESSIBILITY)
-            else:
-                baseline_categories.append(AssumptionCategory.FUNCTIONALITY_EDGE_CASES)
-
-        baseline_steps = [1] * max(1, len(baseline_categories))
-
-    # Baseline calculations:
-    # 1. Grounding rate = 0.0% (Zero-shot LLMs cite no verified empirical evidence records from an evidence store)
-    grounding_rate = 0.0
-
-    # 2. Taxonomy diversity
-    diversity = compute_taxonomy_diversity(baseline_categories)
-
-    # 3. Compounding depth (standard LLMs generate single-step claims; depth = 1.0, cascading ratio = 0.0%)
-    depth = compute_compounding_depth(baseline_steps)
-
-    # 4. Hallucination rate = 1.0 (100% of claims lack empirical evidence citations)
-    hallucination_rate = 1.0
-
-    return create_system_scorecard(
-        system_name="Baseline LLM (Zero-Shot)",
-        grounding_rate=grounding_rate,
-        diversity=diversity,
-        depth=depth,
-        hallucination_rate=hallucination_rate,
-        total_assumptions_or_risks=len(baseline_categories),
-        total_trajectories=len(baseline_steps),
+        prompt = (
+            "You are a product risk analyst. Identify credible pre-launch risk statements for "
+            "this product. For each risk provide its category, the actual causal steps, and only "
+            "evidence IDs relevant to that risk. Do not pad the number of risks or steps. "
+            "If no evidence is supplied, leave evidence_ids empty. An empty risk list is valid.\n"
+            f"Product: {_product_context(product)}\n"
+            f"Available evidence: {_evidence_context(visible_evidence)}"
+        )
+        batch = provider.generate_structured(prompt=prompt, response_model=RiskBatch)
+        mode = "live"
+    assumptions = _assumptions_from_risks(product, batch, "baseline")
+    pairs = list(zip(assumptions, batch.risks, strict=True))
+    report, critique = _make_report(product, assumptions, pairs, store, "baseline")
+    return _score_track(
+        "Baseline LLM (Zero-Shot)",
+        mode,
+        assumptions,
+        report,
+        critique,
+        store,
+        verified_evidence_ids or set(),
+        batch.risks,
     )
-
-
-# ---------------------------------------------------------------------------
-# Full Benchmark Orchestration
-# ---------------------------------------------------------------------------
 
 
 def run_benchmark_product(
@@ -599,17 +488,14 @@ def run_benchmark_product(
     provider: BaseLLMProvider,
     evidence_store: EvidenceStore,
     search_tool: MockSearchTool,
+    verified_evidence_ids: set[str] | None = None,
 ) -> ComparativeScorecard:
-    """Run Track A (PRISM) and Track B (Baseline) for a single product and return ComparativeScorecard."""
-    logger.info("Evaluating product: %s (%s)", product.name, product.id)
-    prism_scores = run_prism_track(product, provider, evidence_store, search_tool)
-    baseline_scores = run_baseline_track(product, provider)
-    return compare_systems(
-        product_id=product.id,
-        product_name=product.name,
-        prism_scores=prism_scores,
-        baseline_scores=baseline_scores,
+    verified_ids = verified_evidence_ids or set()
+    prism = run_prism_track(product, provider, evidence_store, search_tool, verified_ids)
+    baseline = run_baseline_track(
+        product, provider, evidence_store, search_tool.evidence_pool, verified_ids
     )
+    return compare_systems(product.id, product.name, prism, baseline)
 
 
 def run_benchmarks(
@@ -617,142 +503,108 @@ def run_benchmarks(
     provider_type: str = "mock",
     output_dir: Path | None = None,
     output_format: str = "table",
+    evidence_path: Path | None = None,
 ) -> tuple[list[ComparativeScorecard], ComparativeScorecard]:
-    """Execute complete benchmark suite across all reference products."""
-    harness = BenchmarkHarness(products_path)
-    products = harness.load_benchmark_products()
+    products = BenchmarkHarness(products_path).load_benchmark_products()
     if not products:
         raise ValueError(f"No benchmark products found at {products_path}")
-
-    # Set up provider
-    provider: BaseLLMProvider
-    if provider_type == "navigator":
+    if provider_type == "mock":
+        provider: BaseLLMProvider = MockLLMProvider()
+    elif provider_type == "navigator":
         provider = NavigatorProvider()
-        print(f"[PRISM Benchmark] Connected to live UF NaviGator ({provider.default_model})")
     else:
-        provider = MockLLMProvider()
-        print("[PRISM Benchmark] Running in deterministic offline mock mode")
-
-    # Set up evidence pool and store
-    evidence_items = load_curated_analog_evidence()
+        raise ValueError(f"Unknown provider: {provider_type}")
+    if output_format not in {"table", "markdown", "json"}:
+        raise ValueError(f"Unknown output format: {output_format}")
+    evidence_items = load_curated_analog_evidence(evidence_path)
+    verified_ids = load_verified_evidence_ids(evidence_path)
     search_tool = MockSearchTool(seeded_items=evidence_items)
-    evidence_store = create_benchmark_evidence_store(evidence_items)
-
-    scorecards: list[ComparativeScorecard] = []
-    for product in products:
-        scorecard = run_benchmark_product(product, provider, evidence_store, search_tool)
-        scorecards.append(scorecard)
-
+    store = create_benchmark_evidence_store(evidence_items)
+    scorecards = [
+        run_benchmark_product(product, provider, store, search_tool, verified_ids)
+        for product in products
+    ]
     aggregate = aggregate_comparative_scorecards(scorecards)
-
-    # Save artifacts if output_dir specified
     if output_dir is not None:
-        output_dir = Path(output_dir)
-        output_dir.mkdir(parents=True, exist_ok=True)
-        timestamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
-        json_path = output_dir / f"benchmark_scorecard_{timestamp}.json"
-        md_path = output_dir / f"benchmark_scorecard_{timestamp}.md"
-
-        full_payload = {
-            "timestamp": datetime.now(UTC).isoformat(),
-            "provider": provider_type,
-            "products_evaluated": [s.to_dict() for s in scorecards],
-            "aggregate": aggregate.to_dict(),
-        }
-        json_path.write_text(json.dumps(full_payload, indent=2), encoding="utf-8")
-
-        md_content = [
-            "# PRISM vs Baseline LLM: Quantitative Benchmark Scorecard",
-            f"**Execution Timestamp:** {datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S UTC')}",
-            f"**Provider:** `{provider_type}`",
+        destination = Path(output_dir)
+        destination.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S_%f")
+        payload = _payload(scorecards, aggregate, provider_type)
+        (destination / f"benchmark_scorecard_{stamp}.json").write_text(
+            json.dumps(payload, indent=2), encoding="utf-8"
+        )
+        markdown = [
+            "# PRISM vs Baseline LLM: Benchmark Scorecard",
             "",
-            "## Aggregate Benchmark Summary",
+            f"Mode: {payload['evaluation_mode']}",
+            "",
+            "Grounding requires an explicitly verified source and a passing citation audit.",
+            "Unverified rate is an audit proxy, not a measured hallucination rate.",
+            "",
             aggregate.format_markdown_table(),
-            "",
-            "## Individual Product Scorecards",
+            *(card.format_markdown_table() for card in scorecards),
         ]
-        for s in scorecards:
-            md_content.append(s.format_markdown_table())
-        md_path.write_text("\n".join(md_content), encoding="utf-8")
-        print(f"[PRISM Benchmark] Saved results to {json_path} and {md_path}")
-
+        (destination / f"benchmark_scorecard_{stamp}.md").write_text(
+            "\n".join(markdown), encoding="utf-8"
+        )
     return scorecards, aggregate
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    """CLI entrypoint for benchmarks/run_evals.py."""
-    parser = argparse.ArgumentParser(
-        prog="run_evals",
-        description="PRISM Quantitative Benchmark & Evaluation Runner",
-    )
-    parser.add_argument(
-        "--provider",
-        choices=["mock", "navigator"],
-        default="mock",
-        help="LLM provider backend ('mock' for fast offline tests, 'navigator' for live UF cluster)",
-    )
-    parser.add_argument(
-        "--live",
-        action="store_true",
-        help="Shorthand switch for --provider navigator",
-    )
-    parser.add_argument(
-        "--products-path",
-        type=Path,
-        default=None,
-        help="Path to sample products JSON (defaults to resources/sample_products.json)",
-    )
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        default=_REPO_ROOT / "benchmarks" / "results",
-        help="Directory to save evaluation reports and scorecards (default: benchmarks/results/)",
-    )
-    parser.add_argument(
-        "--format",
-        choices=["table", "markdown", "json"],
-        default="table",
-        help="Stdout display format (default: table)",
-    )
+def _payload(
+    scorecards: Sequence[ComparativeScorecard],
+    aggregate: ComparativeScorecard,
+    provider_type: str,
+) -> dict[str, Any]:
+    return {
+        "timestamp": datetime.now(UTC).isoformat(),
+        "provider": provider_type,
+        "evaluation_mode": "fixture_smoke" if provider_type == "mock" else "live",
+        "metric_definitions": {
+            "grounding_rate": "Share of scenarios with audited citations to explicitly verified sources.",
+            "hallucination_rate": "Legacy key: share of unverified or flagged scenarios; not semantic hallucination prevalence.",
+            "taxonomy_entropy": "Normalized entropy of assigned assumption categories.",
+            "compounding_depth": "Number of generated causal steps; no fixed-depth assumption.",
+        },
+        "products_evaluated": [card.to_dict() for card in scorecards],
+        "aggregate": aggregate.to_dict(),
+    }
 
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="PRISM Sprint 6 evaluation runner")
+    parser.add_argument("--provider", choices=["mock", "navigator"], default="mock")
+    parser.add_argument("--live", action="store_true", help="Use NaviGator provider")
+    parser.add_argument("--products-path", type=Path)
+    parser.add_argument("--evidence-path", type=Path)
+    parser.add_argument("--output-dir", type=Path, default=_REPO_ROOT / "benchmarks" / "results")
+    parser.add_argument("--format", choices=["table", "markdown", "json"], default="table")
     args = parser.parse_args(argv)
     provider_type = "navigator" if args.live else args.provider
-
     try:
         scorecards, aggregate = run_benchmarks(
             products_path=args.products_path,
             provider_type=provider_type,
             output_dir=args.output_dir,
             output_format=args.format,
+            evidence_path=args.evidence_path,
         )
-
-        print("\n" + "=" * 80)
-        print("PRISM vs BASELINE LLM: HEAD-TO-HEAD BENCHMARK EVALUATION")
-        print("=" * 80 + "\n")
-
-        for s in scorecards:
-            if args.format == "markdown":
-                print(s.format_markdown_table())
-            elif args.format == "json":
-                print(json.dumps(s.to_dict(), indent=2))
-            else:
-                print(s.format_cli_table())
-                print()
-
-        print("\n" + "=" * 80)
-        print("OVERALL AGGREGATE BENCHMARK SCORECARD")
-        print("=" * 80 + "\n")
-        if args.format == "markdown":
+        if args.format == "json":
+            print(json.dumps(_payload(scorecards, aggregate, provider_type), indent=2))
+        elif args.format == "markdown":
+            print(f"# PRISM benchmark ({provider_type})\n")
             print(aggregate.format_markdown_table())
-        elif args.format == "json":
-            print(json.dumps(aggregate.to_dict(), indent=2))
+            for card in scorecards:
+                print(card.format_markdown_table())
         else:
+            print(f"PRISM benchmark: {provider_type} mode")
+            if provider_type == "mock":
+                print("Fixture smoke test; scores are not empirical model comparisons.\n")
+            for card in scorecards:
+                print(card.format_cli_table(), end="\n\n")
             print(aggregate.format_cli_table())
-
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, TypeError, RuntimeError) as exc:
         print(f"Error during benchmark execution: {exc}", file=sys.stderr)
         return 1
-
     return 0
 
 

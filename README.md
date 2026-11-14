@@ -84,12 +84,12 @@ Pre-launch product brainstorming frequently suffers from two systemic flaws:
 
 ## 3. Evaluation & Research Criteria
 
-PRISM is evaluated on its ability to produce superior risk discovery compared to general-purpose conversational models:
+The Sprint 6 runner compares structured outputs from PRISM and a baseline with the same audit rules. Offline mock runs check plumbing only; they cannot establish that one system performs better:
 
-- **Scenario Grounding Rate**: Percentage of failure claims directly backed by verifiable empirical sources.
+- **Scenario Grounding Rate**: Share of generated scenarios with citations that pass a fresh audit and explicit item-level source verification.
 - **Scenario Diversity**: Breadth of failure modes uncovered across all six taxonomy dimensions.
 - **Compounding Depth**: Ability to model realistic cascading failures rather than isolated point errors.
-- **Hallucination / False Alarm Rate**: Rate of unsubstantiated or implausible failure assertions.
+- **Unverified / Flagged Scenario Rate**: Share lacking verified sources or failing a citation audit. This is not a semantic hallucination rate.
 
 ---
 
@@ -158,6 +158,26 @@ that these decisions, the grounding rate, and the risk/experiment coverage agree
 Reports saved before this field was added need to be synthesized again before export.
 Duplicate identical records collapse; conflicting IDs, foreign products, missing
 assumptions, incomplete audits, invalid steps, and changed evidence snapshots are rejected.
+
+### Run the Sprint 6 benchmark
+
+```bash
+.venv/bin/python benchmarks/run_evals.py --provider mock --format json > /tmp/prism-smoke.json
+.venv/bin/python benchmarks/run_evals.py --provider navigator --products-path products.json --evidence-path evidence.json --format json > /tmp/prism-live.json
+```
+
+`products.json` uses the `benchmark_products` list of `ProductIdea` records; there is no
+product-name special case. Both tracks retain their parsed assumptions, risk drafts,
+scenarios, and audit findings in the JSON trace. The mock provider derives smoke-test
+statements from each product's features, dependencies, personas, and operating context;
+it does not measure model quality. The included analog evidence is synthetic. For an
+item to qualify for empirical grounding, an evidence record must have an item-level
+`source_url` beginning with `https://` and `source_verified: true` after manual source
+review. A passing citation audit is also required. The legacy JSON key
+`hallucination_rate` now denotes the unverified/flagged scenario proxy; it is not an
+independent semantic hallucination judgment. JSON stdout is a single document, and
+aggregate rates are pooled by scenario count. Live prompts receive only records marked
+source-verified; the bundled synthetic examples are excluded.
 
 Re-audit after changing scenario text: `TreeCritique` does not store a trajectory digest
 or semantic-verifier provenance, so synthesis cannot detect text edits retaining the same

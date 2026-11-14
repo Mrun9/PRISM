@@ -5,7 +5,7 @@
 > Keep context < 8k tokens. Load only this note + target `skills/<skill>/SKILL.md`.
 
 ## 1. Active Status
-- **Current Milestone**: Sprint 6 complete (Benchmark & Evaluation Suite with Head-to-Head Scorecards); ready for Sprint 7
+- **Current Milestone**: Sprint 6 benchmark audit fixes implemented; ready for Sprint 7 after a source-verified live evaluation
 - **Completed Tasks**:
   - `TASK-1.1`: Base LLM Provider, Mock Provider, and UF NaviGator Provider (`httpx`-based REST client).
   - `TASK-1.2`: SQLite Evidence Memory Store with FTS5 keyword indexing.
@@ -22,8 +22,8 @@
   - `TASK-5.3`: Markdown/JSON/terminal exporters and offline `prism synthesize` / `prism export` commands with console entry point.
   - `TASK-6.1`: Benchmark Dataset Runner (`benchmarks/run_evals.py`) executing Track A (PRISM multi-stage) and Track B (Baseline Zero-Shot LLM) on benchmark reference profiles (`prod_laundry_app`, `prod_smart_backpack`).
   - `TASK-6.2`: Quantitative Metrics Suite (`benchmarks/metrics.py`) computing evidence grounding %, taxonomy Shannon entropy across 6 dimensions, compounding failure depth, and hallucination / false-alarm rate with comparative scorecards.
-- **Active Task**: `TASK-7.1` (Thin LangGraph Outer Wrapper / StateGraph)
-- **Working Branch**: `feature/sprint-6-benchmarks` (created from `main`)
+- **Active Task**: Sprint 6 benchmark review and generalized runner hardening
+- **Working Branch**: `main` (local uncommitted changes)
 - **Last Updated**: 2026-11-14
 
 ## 2. Established Ground Truth Facts
@@ -64,15 +64,15 @@
   - Reports persist one citation audit decision per trajectory; export checks exact coverage, one risk and experiment per trajectory, and a grounding rate derived from those decisions. Older reports lacking citation audit decisions require re-synthesis.
   - Renderers are pure; JSON round-trips the report, Markdown escapes input text while preserving apostrophes, and terminal output removes control characters. CLI validates input before writing output and returns 2 on errors.
 - Sprint 6 Benchmark & Evaluation Suite:
-  - Benchmark CLI runner (`benchmarks/run_evals.py`) executes Track A (PRISM multi-stage pipeline) and Track B (Baseline Zero-Shot LLM) on benchmark product profiles (`prod_laundry_app`, `prod_smart_backpack`).
+  - Benchmark CLI runner (`benchmarks/run_evals.py`) executes Track A (PRISM extraction, investigation, provider-generated scenarios, LATS, critique, synthesis) and Track B (structured baseline prompt) on arbitrary `ProductIdea` profiles; no product-name special cases.
   - Quantitative metrics (`benchmarks/metrics.py`) evaluate:
-    - Evidence Grounding Rate (%): Verified empirical citations resolving in EvidenceStore without contradictory/missing findings.
+    - Evidence Grounding Rate (%): Citations passing a fresh audit and an explicit manual source-verification gate; the bundled synthetic dataset has no verified source URLs, so its empirical grounding score is zero.
     - Taxonomy Diversity: Shannon entropy and dimension coverage across the 6 `AssumptionCategory` enums.
-    - Compounding Failure Depth: Distribution and cascading ratio (steps >= 2).
-    - Hallucination / False-Alarm Rate: Unverified or ungrounded claims ratio.
-  - Formats comparative scorecards (Markdown, CLI ASCII, and JSON) with deltas and percentage gains.
-  - Supports offline `--provider mock` mode for fast sub-second CI and live `--provider navigator` mode for UF cluster runs.
-- 301 unit & BDD tests pass; standalone imports, Ruff lint/formatting, and `mypy` (`src`, `benchmarks`, 42 files) pass.
+    - Compounding Failure Depth: Actual generated step distribution and cascading ratio (steps >= 2), with no fixed baseline depth.
+    - Legacy `hallucination_rate` JSON key: Unverified/flagged scenario proxy, not semantic hallucination prevalence.
+  - Both tracks retain parsed outputs and audit findings in the scorecard trace. JSON stdout is one document. Aggregate rates pool scenario counts.
+  - Offline `--provider mock` is explicitly a deterministic fixture smoke test. Live `--provider navigator` uses the UF cluster and excludes the bundled synthetic examples from prompts; a corrected three-product live run was completed on 2026-11-14 with no source-verified records.
+- 306 unit & BDD tests, Ruff lint/formatting, and `mypy` (`src`, `benchmarks`) pass after Sprint 6 changes.
 - Wheel packaging guard and clean wheel build workflow (`setup.py`, `scripts/build_wheel.py`, `scripts/clean_workspace.py`) exclude macOS AppleDouble `._*` artifacts on exFAT mounts.
 - Safe CLI file replacement implemented via `Path.samefile()` detection (catching identical paths, symlinks, and hard links) and atomic temp-file replacement (`_atomic_write_text`).
 - Strict cross-field validation added to `StressTestReport` via `@model_validator(mode="after")` enforcing unique IDs, complete risk/experiment coverage, product scoping, and grounding-rate agreement with persisted citation decisions.
@@ -109,8 +109,8 @@
 - All tests, type checks, and lint/format checks must pass: `.venv/bin/pytest -v && .venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests && .venv/bin/mypy src`.
 
 ## 5. Next Task
-- **Next Task ID**: `TASK-6.1` - Benchmark Dataset Runner (`benchmarks/run_evals.py`)
-- **Focus**: Run PRISM and baseline LLM prompts against standard product profiles, preserving citation/semantic-verification distinctions in evaluation. Use the Sprint 5 synthesis API for final reports.
+- **Next Task ID**: `TASK-7.1` - Thin LangGraph Outer Wrapper (`src/prism/orchestrator/graph.py`)
+- **Focus**: Preserve pure Python stage implementations while adding durable orchestration. Before making performance claims, collect item-level source-verified evidence and run the live Sprint 6 evaluation.
 - **Verification Command**:
   ```bash
   PYTHONPATH=src .venv/bin/python -c "import prism.synthesizer, prism.cli"

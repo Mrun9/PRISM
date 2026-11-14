@@ -58,15 +58,17 @@ DEFAULT_SEEDED_EVIDENCE = [
 
 
 class MockSearchTool(BaseTool):
-    """Retrieval tool populated with real-world user review and empirical evidence analogs."""
+    """Offline retrieval fixture populated with synthetic analog examples."""
 
     id = "web_search"
     name = "Mock Evidence & Review Search Tool"
-    description = "Searches empirical user reviews, community forums, and behavioral research."
+    description = "Searches offline analog examples for deterministic tests."
     category = "retrieval"
 
     def __init__(self, seeded_items: list[EvidenceItem] | None = None) -> None:
-        self.evidence_pool: list[EvidenceItem] = list(seeded_items or DEFAULT_SEEDED_EVIDENCE)
+        self.evidence_pool: list[EvidenceItem] = list(
+            DEFAULT_SEEDED_EVIDENCE if seeded_items is None else seeded_items
+        )
         self.call_history: list[dict[str, Any]] = []
 
     def add_evidence(self, item: EvidenceItem) -> None:

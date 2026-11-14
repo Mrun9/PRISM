@@ -62,8 +62,8 @@ See `STATE.md` for modified files and verification. Next: **TASK-7.1**.
 ---
 
 ## Sprint 6: Benchmark & Evaluation Suite
-- [x] **TASK-6.1**: Benchmark Dataset Runner (`benchmarks/run_evals.py`): Runs PRISM and baseline LLM prompts against standard product profiles (Smart Backpack, Campus Laundry App, etc.).
-- [x] **TASK-6.2**: Quantitative Metrics (`benchmarks/metrics.py`): Calculates relevance, diversity, evidence grounding %, and hallucination rate.
+- [x] **TASK-6.1**: Benchmark Dataset Runner (`benchmarks/run_evals.py`): Runs both tracks on arbitrary `ProductIdea` profiles, with structured risk outputs and saved audit traces. Mock mode is a smoke test, not an empirical comparison.
+- [x] **TASK-6.2**: Quantitative Metrics (`benchmarks/metrics.py`): Calculates source-verified citation grounding, category diversity, causal depth, and unverified/flagged scenario rate. Rates pool scenario counts across products; semantic hallucination prevalence still requires an independent claim-level judge.
 
 ---
 
@@ -83,7 +83,7 @@ See `STATE.md` for modified files and verification. Next: **TASK-7.1**.
   - Log verified teacher-model `(prompt, structured_output)` traces from Sprint 6 runs into JSONL for supervised fine-tuning / preference tuning (targeting assumption extraction, LATS step generation, and critic claim verification — not deterministic `PersonaSimulator` math).
 - [ ] **TASK-7.3 — Open-Model Fine-Tuning & Benchmark Comparison**:
   - Fine-tune a smaller open model (e.g., Llama 3.1 8B / Qwen via LoRA on GPU) using the curated trace dataset and serve via an OpenAI-compatible endpoint (`NavigatorProvider(base_url=...)`).
-  - Benchmark against the Sprint 6 baseline (`benchmarks/run_evals.py`) on grounding rate, diversity, structured-output validity, and hallucination rate.
+  - Benchmark against the Sprint 6 baseline (`benchmarks/run_evals.py`) on source-verified grounding, diversity, structured-output validity, and the unverified/flagged scenario proxy; add an independent claim-level judge before reporting semantic hallucination rates.
 - [ ] **TASK-7.4 — Interactive Peer Evaluation Dashboard (FastAPI + React)**:
   - Build a decoupled client-server web interface for seamless peer evaluation without script re-execution crashes:
     - **Backend (`src/prism/api/`)**: Lightweight FastAPI server consuming `ProductIdea`, running the pipeline asynchronously, and streaming live stage updates (Assumptions $\to$ Reviews $\to$ LATS Tree $\to$ Critique $\to$ Report) via Server-Sent Events (SSE).

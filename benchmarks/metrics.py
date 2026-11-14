@@ -1,10 +1,10 @@
 """Quantitative Metrics Suite for PRISM Benchmarking and Evaluation (TASK-6.2).
 
 Computes:
-1. Evidence Grounding Rate (%): Proportion of failure claims supported by verified empirical evidence.
+1. Evidence Grounding Rate (%): Proportion of scenarios with audited, source-verified citations.
 2. Taxonomy Diversity: Shannon entropy and dimension coverage across the 6 PRISM AssumptionCategory dimensions.
 3. Compounding Failure Depth: Distribution and cascading ratio of multi-step failure trajectories (N >= 2).
-4. Hallucination / False-Alarm Rate: Proportion of ungrounded or contradictory failure claims.
+4. Unverified / Flagged Scenario Rate: Audit proxy; not semantic hallucination prevalence.
 5. Comparative Scorecard: Structured comparison between Baseline LLM and PRISM with formatted tables.
 """
 
@@ -21,7 +21,7 @@ from prism.contracts.base import PrismContract
 from prism.contracts.report import StressTestReport
 from prism.contracts.scenario import FailureTrajectory
 from prism.memory.evidence_store import EvidenceStore
-from prism.simulator.critic import CritiqueCode, TreeCritique
+from prism.simulator.critic import ReflexionCritic, TreeCritique
 
 ALL_CATEGORIES: tuple[AssumptionCategory, ...] = tuple(AssumptionCategory)
 NUM_CATEGORIES: int = len(ALL_CATEGORIES)
@@ -100,6 +100,9 @@ class SystemEvaluationScorecard(PrismContract):
     hallucination_rate: float = Field(ge=0.0, le=1.0)
     total_assumptions_or_risks: int = Field(ge=0)
     total_trajectories_or_scenarios: int = Field(ge=0)
+    category_counts: dict[str, int] = Field(default_factory=dict)
+    evaluation_mode: str = "live"
+    trace: dict[str, Any] = Field(default_factory=dict)
 
 
 class ComparativeScorecard(PrismContract):
@@ -144,7 +147,7 @@ class ComparativeScorecard(PrismContract):
 
     @property
     def hallucination_reduction(self) -> float:
-        """Reduction in ungrounded / hallucinated risk claims (Baseline - PRISM; positive is better)."""
+        """Reduction in unverified or flagged scenarios (Baseline - PRISM)."""
         return self.baseline_scores.hallucination_rate - self.prism_scores.hallucination_rate
 
     def to_dict(self) -> dict[str, Any]:
@@ -194,7 +197,7 @@ class ComparativeScorecard(PrismContract):
             f"| **Dimension Coverage** | {base.covered_categories_count}/{NUM_CATEGORIES} ({fmt_pct(base.category_coverage_ratio)}) | {prism.covered_categories_count}/{NUM_CATEGORIES} ({fmt_pct(prism.category_coverage_ratio)}) | {fmt_delta_pct(self.category_coverage_delta)} |",
             f"| **Compounding Failure Depth** | {base.average_compounding_depth:.2f} steps | {prism.average_compounding_depth:.2f} steps | {fmt_delta_num(self.compounding_depth_delta)} steps |",
             f"| **Cascading Failure Ratio (>=2 steps)** | {fmt_pct(base.cascading_failure_ratio)} | {fmt_pct(prism.cascading_failure_ratio)} | {fmt_delta_pct(self.cascading_ratio_delta)} |",
-            f"| **Hallucination / False-Alarm Rate** | {fmt_pct(base.hallucination_rate)} | {fmt_pct(prism.hallucination_rate)} | {fmt_delta_pct(-self.hallucination_reduction, positive_is_good=False)} |",
+            f"| **Unverified / Flagged Scenario Rate** | {fmt_pct(base.hallucination_rate)} | {fmt_pct(prism.hallucination_rate)} | {fmt_delta_pct(-self.hallucination_reduction, positive_is_good=False)} |",
             "",
         ]
         return "\n".join(lines)
@@ -255,7 +258,7 @@ class ComparativeScorecard(PrismContract):
                 else f"{self.cascading_ratio_delta * 100:.1f}%",
             ),
             (
-                "Hallucination / False-Alarm Rate",
+                "Unverified / Flagged Scenario Rate",
                 f"{base.hallucination_rate * 100:.1f}%",
                 f"{prism.hallucination_rate * 100:.1f}%",
                 f"-{self.hallucination_reduction * 100:.1f}% (Better)"
@@ -286,42 +289,35 @@ def compute_evidence_grounding_rate(
     trajectories: Sequence[FailureTrajectory] | StressTestReport,
     evidence_store: EvidenceStore | None = None,
     critique: TreeCritique | None = None,
+    verified_evidence_ids: set[str] | None = None,
 ) -> float:
-    """Calculate the fraction of failure trajectories supported by verified empirical evidence.
+    """Fraction passing a fresh citation audit and an explicit source-verification gate.
 
-    Returns a float in [0.0, 1.0]. Returns 0.0 if trajectories is empty.
+    Without verified source IDs, no empirical grounding can be claimed.
     """
     if isinstance(trajectories, StressTestReport):
-        return float(trajectories.grounding_rate)
+        trajectories = trajectories.failure_trajectories
 
-    if not trajectories:
+    if not trajectories or evidence_store is None or not verified_evidence_ids:
         return 0.0
-
-    flagged_ids: set[str] = set()
-    if critique is not None:
-        for t_critique in critique.trajectories:
-            for finding in t_critique.findings:
-                if finding.code in {
-                    CritiqueCode.MISSING_CITATION,
-                    CritiqueCode.UNRESOLVED_CITATION,
-                    CritiqueCode.CONTRADICTORY_EVIDENCE,
-                    CritiqueCode.UNSUPPORTED_CLAIM,
-                }:
-                    flagged_ids.add(t_critique.trajectory_id)
-                    break
-
+    audits = {item.trajectory_id: item for item in critique.trajectories} if critique else {}
+    critic = ReflexionCritic(evidence_store)
     grounded_count = 0
     for traj in trajectories:
-        if not traj.supporting_evidence_ids:
-            continue
-        if traj.id in flagged_ids:
-            continue
-        if evidence_store is not None:
-            # Check if all cited evidence items resolve in store
-            resolved = [evidence_store.get_item(eid) for eid in traj.supporting_evidence_ids]
-            if not all(r is not None for r in resolved):
-                continue
-        grounded_count += 1
+        cited = set(traj.supporting_evidence_ids)
+        supplied_audit = audits.get(traj.id)
+        if (
+            cited
+            and cited <= verified_evidence_ids
+            and all(
+                (item := evidence_store.get_item(eid)) is not None
+                and item.source_reference.startswith("https://")
+                for eid in cited
+            )
+            and (supplied_audit is None or supplied_audit.grounded)
+            and critic.audit(traj).grounded
+        ):
+            grounded_count += 1
 
     return min(1.0, max(0.0, grounded_count / len(trajectories)))
 
@@ -426,7 +422,7 @@ def compute_hallucination_rate(
     total_claims: int,
     ungrounded_or_flagged_claims: int,
 ) -> float:
-    """Compute the fraction of failure claims that are ungrounded or refuted upon audit."""
+    """Compute an unverified/flagged scenario fraction, not a semantic hallucination rate."""
     if total_claims <= 0:
         return 0.0
     rate = ungrounded_or_flagged_claims / float(total_claims)
@@ -441,6 +437,8 @@ def create_system_scorecard(
     hallucination_rate: float,
     total_assumptions_or_risks: int | None = None,
     total_trajectories: int | None = None,
+    evaluation_mode: str = "live",
+    trace: dict[str, Any] | None = None,
 ) -> SystemEvaluationScorecard:
     """Assemble a SystemEvaluationScorecard from component metric results."""
     return SystemEvaluationScorecard(
@@ -459,6 +457,9 @@ def create_system_scorecard(
         total_trajectories_or_scenarios=total_trajectories
         if total_trajectories is not None
         else depth.total_trajectories,
+        category_counts=diversity.category_counts,
+        evaluation_mode=evaluation_mode,
+        trace=trace or {},
     )
 
 
@@ -517,52 +518,63 @@ def aggregate_comparative_scorecards(
             baseline_scores=empty_base,
         )
 
-    n = float(len(scorecards))
+    def pooled(attr: str, track: str) -> float:
+        scores = [getattr(s, track) for s in scorecards]
+        total = sum(s.total_trajectories_or_scenarios for s in scores)
+        if total == 0:
+            return 0.0
+        return sum(getattr(s, attr) * s.total_trajectories_or_scenarios for s in scores) / total
 
-    def mean_prism(attr: str) -> float:
-        return sum(getattr(s.prism_scores, attr) for s in scorecards) / n
+    def pooled_diversity(track: str) -> TaxonomyDiversityResult:
+        categories = [
+            category
+            for card in scorecards
+            for category, count in getattr(card, track).category_counts.items()
+            for _ in range(count)
+        ]
+        return compute_taxonomy_diversity(categories)
 
-    def mean_base(attr: str) -> float:
-        return sum(getattr(s.baseline_scores, attr) for s in scorecards) / n
+    prism_diversity = pooled_diversity("prism_scores")
+    base_diversity = pooled_diversity("baseline_scores")
 
     agg_prism = SystemEvaluationScorecard(
         system_name="PRISM Multi-Stage",
-        grounding_rate=round(mean_prism("grounding_rate"), 4),
-        taxonomy_entropy=round(mean_prism("taxonomy_entropy"), 4),
-        category_coverage_ratio=round(mean_prism("category_coverage_ratio"), 4),
-        covered_categories_count=round(
-            sum(s.prism_scores.covered_categories_count for s in scorecards) / n
-        ),
-        average_compounding_depth=round(mean_prism("average_compounding_depth"), 2),
+        grounding_rate=round(pooled("grounding_rate", "prism_scores"), 4),
+        taxonomy_entropy=prism_diversity.normalized_entropy,
+        category_coverage_ratio=prism_diversity.coverage_ratio,
+        covered_categories_count=prism_diversity.covered_categories,
+        average_compounding_depth=round(pooled("average_compounding_depth", "prism_scores"), 2),
         max_compounding_depth=max(s.prism_scores.max_compounding_depth for s in scorecards),
-        cascading_failure_ratio=round(mean_prism("cascading_failure_ratio"), 4),
-        hallucination_rate=round(mean_prism("hallucination_rate"), 4),
+        cascading_failure_ratio=round(pooled("cascading_failure_ratio", "prism_scores"), 4),
+        hallucination_rate=round(pooled("hallucination_rate", "prism_scores"), 4),
         total_assumptions_or_risks=sum(
             s.prism_scores.total_assumptions_or_risks for s in scorecards
         ),
         total_trajectories_or_scenarios=sum(
             s.prism_scores.total_trajectories_or_scenarios for s in scorecards
         ),
+        category_counts=prism_diversity.category_counts,
+        evaluation_mode=scorecards[0].prism_scores.evaluation_mode,
     )
 
     agg_base = SystemEvaluationScorecard(
         system_name="Baseline LLM (Zero-Shot)",
-        grounding_rate=round(mean_base("grounding_rate"), 4),
-        taxonomy_entropy=round(mean_base("taxonomy_entropy"), 4),
-        category_coverage_ratio=round(mean_base("category_coverage_ratio"), 4),
-        covered_categories_count=round(
-            sum(s.baseline_scores.covered_categories_count for s in scorecards) / n
-        ),
-        average_compounding_depth=round(mean_base("average_compounding_depth"), 2),
+        grounding_rate=round(pooled("grounding_rate", "baseline_scores"), 4),
+        taxonomy_entropy=base_diversity.normalized_entropy,
+        category_coverage_ratio=base_diversity.coverage_ratio,
+        covered_categories_count=base_diversity.covered_categories,
+        average_compounding_depth=round(pooled("average_compounding_depth", "baseline_scores"), 2),
         max_compounding_depth=max(s.baseline_scores.max_compounding_depth for s in scorecards),
-        cascading_failure_ratio=round(mean_base("cascading_failure_ratio"), 4),
-        hallucination_rate=round(mean_base("hallucination_rate"), 4),
+        cascading_failure_ratio=round(pooled("cascading_failure_ratio", "baseline_scores"), 4),
+        hallucination_rate=round(pooled("hallucination_rate", "baseline_scores"), 4),
         total_assumptions_or_risks=sum(
             s.baseline_scores.total_assumptions_or_risks for s in scorecards
         ),
         total_trajectories_or_scenarios=sum(
             s.baseline_scores.total_trajectories_or_scenarios for s in scorecards
         ),
+        category_counts=base_diversity.category_counts,
+        evaluation_mode=scorecards[0].baseline_scores.evaluation_mode,
     )
 
     return ComparativeScorecard(
