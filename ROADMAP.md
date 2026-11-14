@@ -84,3 +84,7 @@ See `STATE.md` for modified files and verification. Next: **TASK-6.1**.
 - [ ] **TASK-7.3 — Open-Model Fine-Tuning & Benchmark Comparison**:
   - Fine-tune a smaller open model (e.g., Llama 3.1 8B / Qwen via LoRA on GPU) using the curated trace dataset and serve via an OpenAI-compatible endpoint (`NavigatorProvider(base_url=...)`).
   - Benchmark against the Sprint 6 baseline (`benchmarks/run_evals.py`) on grounding rate, diversity, structured-output validity, and hallucination rate.
+- [ ] **TASK-7.4 — Interactive Peer Evaluation Dashboard (FastAPI + React)**:
+  - Build a decoupled client-server web interface for seamless peer evaluation without script re-execution crashes:
+    - **Backend (`src/prism/api/`)**: Lightweight FastAPI server consuming `ProductIdea`, running the pipeline asynchronously, and streaming live stage updates (Assumptions $\to$ Reviews $\to$ LATS Tree $\to$ Critique $\to$ Report) via Server-Sent Events (SSE).
+    - **Frontend (`frontend/`)**: React (Vite + Tailwind) dashboard allowing peers to input novel product ideas, inspect live branching trees, explore cited analog evidence, and interact with the final Stress-Test Report (risk radar, cascading failure flowcharts, and pilot experiment matrix).

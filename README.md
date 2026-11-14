@@ -194,6 +194,17 @@ PRISM/
 
 ---
 
-## 6. Roadmap & Phase 2 Plan
+## 6. Roadmap & Sprint Overview
 
-Active sprints (Sprints 1–6) and post-Sprint 6 extensions—including the **thin LangGraph outer wrapper** (`SqliteSaver` checkpointing + `interrupt()` HITL review without modifying core Python modules) and **dataset expansion / open-model fine-tuning** benchmarked against Sprint 6 baselines—are tracked in [`ROADMAP.md`](ROADMAP.md).
+| Sprint | Milestone / Working Deliverable | Key Outcomes | Status |
+| :--- | :--- | :--- | :---: |
+| **Sprint 0** | **Foundations & Contracts** | Strict Pydantic contracts, NVIDIA SSSM context compactor, BDD cucumber tests. | Complete |
+| **Sprint 1** | **LLM Gateway & Memory** | Model-agnostic LLM providers (Mock & UF NaviGator) and SQLite Evidence Store with FTS5 search. | Complete |
+| **Sprint 2** | **Assumptions & Investigation** | Option A/B assumption decomposition, ReAct Think-Act-Observe review harvester, and grounding scorer. | Complete |
+| **Sprint 3** | **LATS & Persona Simulation** | UCT Language Agent Tree Search, persona friction/trust decay simulation, and branch diversity scoring. | Complete |
+| **Sprint 4** | **Reflexion Critic & Replanning** | Citation & claim verification auditor and bounded investigation replanner (persisting new analog evidence). | Complete |
+| **Sprint 5** | **Synthesis, Pilots & Hardened CLI** | Deterministic report synthesis, screening experiment proposals, offline CLI (`prism synthesize`/`export`). | Complete |
+| **Sprint 6** | **Benchmark & Evaluation Suite** | Head-to-head quantitative benchmark runner (`benchmarks/run_evals.py`) and metrics (`benchmarks/metrics.py`). | **Next** |
+| **Sprint 7** | **Orchestration, Fine-Tuning & UI** | LangGraph wrapper, Amazon/Play review trace curation, open 8B model LoRA fine-tuning, and **FastAPI + React Peer Evaluation Dashboard**. | Planned |
+
+For the detailed task backlog, dataset catalogs, and implementation specifications, see [`ROADMAP.md`](ROADMAP.md) and [`STATE.md`](STATE.md).

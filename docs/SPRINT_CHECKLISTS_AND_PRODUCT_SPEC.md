@@ -16,3 +16,4 @@ See full visual specification and checklists in:
 | **Sprint 4** | Nov 16–17 | **Reflexion Critic & Hallucination Auditor** | `.venv/bin/pytest tests/unit/test_sprint4.py tests/step_defs/test_reflexion_critique.py` |
 | **Sprint 5** | Nov 18 | **Report Synthesis & Offline CLI (`prism synthesize`)** | `PYTHONPATH=src .venv/bin/python -m prism.cli synthesize resources/sample_synthesis.json --output /tmp/prism-report.md` |
 | **Sprint 6** | Nov 19–20 | **Benchmark Evaluation Suite & Demo Freeze** | `python benchmarks/run_evals.py` |
+| **Sprint 7** | Post-Nov 20 | **Orchestration, Fine-Tuning & Peer-Evaluation UI** | `uvicorn src.prism.api.server:app` / `npm run test` (Frontend) |
