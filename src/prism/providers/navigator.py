@@ -8,6 +8,7 @@ import logging
 import os
 import random
 import time
+from pathlib import Path
 from typing import Any, TypeVar
 
 import httpx
@@ -21,6 +22,27 @@ T = TypeVar("T", bound=BaseModel)
 
 DEFAULT_BASE_URL = "https://api.navigator.rc.ufl.edu/v1"
 DEFAULT_MODEL = "meta-llama/Llama-3.3-70B-Instruct"
+
+
+def _load_env_fallback() -> None:
+    """Load environment variables from project root .env if present."""
+    root = Path(__file__).resolve().parents[3]
+    for candidate in (root / ".env", Path.cwd() / ".env"):
+        if candidate.is_file():
+            try:
+                with open(candidate, encoding="utf-8") as f:
+                    for line in f:
+                        stripped = line.strip()
+                        if not stripped or stripped.startswith("#") or "=" not in stripped:
+                            continue
+                        key, _, val = stripped.partition("=")
+                        key = key.strip()
+                        val = val.strip().strip("'\"")
+                        if key and key not in os.environ:
+                            os.environ[key] = val
+                break
+            except OSError:
+                pass
 
 
 class ChatMessage(BaseModel):
@@ -55,7 +77,10 @@ class NavigatorProvider(BaseLLMProvider):
         client: httpx.Client | None = None,
         async_client: httpx.AsyncClient | None = None,
     ) -> None:
-        self.api_key = api_key or os.getenv("UF_NAVIGATOR_API_KEY", "")
+        if api_key is None:
+            _load_env_fallback()
+        raw_key = api_key or os.getenv("UF_NAVIGATOR_API_KEY") or ""
+        self.api_key = raw_key.strip().strip("'\"")
         self.base_url = (base_url or os.getenv("UF_NAVIGATOR_BASE_URL") or DEFAULT_BASE_URL).rstrip(
             "/"
         )

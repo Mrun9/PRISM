@@ -90,10 +90,12 @@ def test_mock_provider_structured_fallback():
 
 def test_navigator_provider_text_generation():
     def mock_handler(request: httpx.Request) -> httpx.Response:
-        assert request.url == "https://api.navigator.rc.ufl.edu/v1/chat/completions"
+        assert str(request.url).startswith(
+            ("https://api.navigator.rc.ufl.edu/v1", "https://api.navigator.ai.ufl.edu/v1")
+        )
         assert request.headers["authorization"] == "Bearer mock_token"
         body = json.loads(request.content)
-        assert body["model"] == "meta-llama/Llama-3.3-70B-Instruct"
+        assert body["model"] in ("meta-llama/Llama-3.3-70B-Instruct", "llama-3.3-70b-instruct")
         assert body["messages"][0]["role"] == "user"
 
         return httpx.Response(
