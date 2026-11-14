@@ -57,13 +57,13 @@ This registry defines atomic, self-contained units of work designed for modular,
 
 Sprint 5 public API (`prism.synthesizer`): `SynthesisInput`, `build_report`,
 `critical_metric`, `generate_experiment`, `to_markdown`, `to_json`, `to_cli`.
-See `STATE.md` for modified files and verification. Next: **TASK-6.1**.
+See `STATE.md` for modified files and verification. Next: **TASK-7.1**.
 
 ---
 
 ## Sprint 6: Benchmark & Evaluation Suite
-- [ ] **TASK-6.1**: Benchmark Dataset Runner (`benchmarks/run_evals.py`): Runs PRISM and baseline LLM prompts against standard product profiles (Smart Backpack, Campus Laundry App, etc.).
-- [ ] **TASK-6.2**: Quantitative Metrics (`benchmarks/metrics.py`): Calculates relevance, diversity, evidence grounding %, and hallucination rate.
+- [x] **TASK-6.1**: Benchmark Dataset Runner (`benchmarks/run_evals.py`): Runs PRISM and baseline LLM prompts against standard product profiles (Smart Backpack, Campus Laundry App, etc.).
+- [x] **TASK-6.2**: Quantitative Metrics (`benchmarks/metrics.py`): Calculates relevance, diversity, evidence grounding %, and hallucination rate.
 
 ---
 
