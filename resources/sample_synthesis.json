@@ -1,0 +1,131 @@
+{
+  "product_name": "Campus Laundry (synthetic demo)",
+  "tree": {
+    "root_product_id": "laundry",
+    "trajectories": [
+      {
+        "id": "t-status",
+        "trigger_assumption_id": "a-status",
+        "title": "Stale status wastes a trip",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Student follows a vacant status",
+            "actor": "Student",
+            "direct_consequence": "Student arrives at an occupied washer",
+            "emotional_or_friction_impact": "Trust declines after the wasted trip"
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8,
+        "plausibility_score": 0.6,
+        "supporting_evidence_ids": [
+          "e-status"
+        ]
+      },
+      {
+        "id": "t-uncited",
+        "trigger_assumption_id": "a-status",
+        "title": "Unverified repeat of the status scenario",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Student follows a vacant status",
+            "actor": "Student",
+            "direct_consequence": "Student arrives at an occupied washer",
+            "emotional_or_friction_impact": "Trust declines after the wasted trip"
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8,
+        "plausibility_score": 0.6,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "total_branches_explored": 4
+  },
+  "critique": {
+    "product_id": "laundry",
+    "trajectories": [
+      {
+        "trajectory_id": "t-status",
+        "assessment": {
+          "subject_id": "t-status",
+          "evidence_items": [
+            {
+              "id": "e-status",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "synthetic://laundry-review",
+              "title_or_context": "Synthetic laundry review",
+              "content": "The app displayed vacant but the washer was occupied.",
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "88fa4163509bba68",
+              "harvested_at": "2026-11-12T00:00:00Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "e-status"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": []
+      },
+      {
+        "trajectory_id": "t-uncited",
+        "assessment": {
+          "subject_id": "t-uncited",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "t-uncited",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "t-uncited",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          }
+        ]
+      }
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "a-status",
+      "product_id": "laundry",
+      "category": "TRUST_AND_PERCEPTION",
+      "statement": "Students trust the displayed washer availability",
+      "criticality": "HIGH",
+      "status": "UNINVESTIGATED",
+      "related_features": [],
+      "source_assumption_ids": [],
+      "alternate_statements": [],
+      "confidence_score": null
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e-status",
+      "source_type": "APP_REVIEWS",
+      "source_reference": "synthetic://laundry-review",
+      "title_or_context": "Synthetic laundry review",
+      "content": "The app displayed vacant but the washer was occupied.",
+      "relevance_score": 0.8,
+      "direction": "SUPPORTS_VULNERABILITY",
+      "source_fingerprint": "88fa4163509bba68",
+      "harvested_at": "2026-11-12T00:00:00Z"
+    }
+  ],
+  "generated_at": "2026-11-12T00:00:00Z"
+}

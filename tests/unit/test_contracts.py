@@ -15,6 +15,7 @@ from prism.contracts.evidence import (
 )
 from prism.contracts.product import FeatureSpec, Persona, ProductIdea
 from prism.contracts.report import (
+    CitationAuditResult,
     ExperimentType,
     RiskToValidate,
     StressTestReport,
@@ -125,6 +126,29 @@ def test_failure_trajectory_contract():
 
 
 def test_report_and_experiment_contract():
+    assumption = Assumption(
+        id="asm_1",
+        product_id="prod_laundry_1",
+        category=AssumptionCategory.TRUST_AND_PERCEPTION,
+        statement="Students trust displayed washer status",
+    )
+    trajectory = FailureTrajectory(
+        id="traj_1",
+        trigger_assumption_id="asm_1",
+        title="Stale status wastes trip",
+        steps=(
+            FailureStep(
+                step_number=1,
+                actor="Student",
+                event_description="Student walks to laundry room",
+                direct_consequence="Machine is in use",
+                emotional_or_friction_impact="Frustration",
+            ),
+        ),
+        terminal_outcome=TerminalOutcome.TRUST_EROSION,
+        severity=0.8,
+        plausibility_score=0.7,
+    )
     experiment = ValidationExperiment(
         id="exp_1",
         target_assumption_id="asm_1",
@@ -149,11 +173,14 @@ def test_report_and_experiment_contract():
         product_id="prod_laundry_1",
         product_name="Campus Laundry App",
         executive_summary="Identified high vulnerability in real-time trust due to sensor latency.",
+        assumptions_evaluated=[assumption],
+        failure_trajectories=[trajectory],
         risks_to_validate=[risk],
-        grounding_rate=0.88,
+        citation_audits=[CitationAuditResult(trajectory_id="traj_1", citation_supported=True)],
+        grounding_rate=1.0,
     )
 
     assert report.product_name == "Campus Laundry App"
     assert len(report.risks_to_validate) == 1
     assert report.risks_to_validate[0].recommended_experiment is not None
-    assert report.grounding_rate == 0.88
+    assert report.grounding_rate == 1.0

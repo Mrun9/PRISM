@@ -20,13 +20,19 @@ from prism.contracts.evidence import (
     calculate_source_fingerprint,
 )
 from prism.contracts.product import FeatureSpec, Persona, ProductIdea
-from prism.contracts.report import RiskToValidate, StressTestReport, ValidationExperiment
+from prism.contracts.report import (
+    CitationAuditResult,
+    RiskToValidate,
+    StressTestReport,
+    ValidationExperiment,
+)
 from prism.contracts.scenario import FailureStep, FailureTrajectory, ScenarioTree, TerminalOutcome
 
 __all__ = [
     "Assumption",
     "AssumptionCategory",
     "AssumptionPriority",
+    "CitationAuditResult",
     "EvidenceDirection",
     "EvidenceItem",
     "EvidenceSourceType",

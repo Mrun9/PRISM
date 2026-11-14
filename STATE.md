@@ -5,7 +5,7 @@
 > Keep context < 8k tokens. Load only this note + target `skills/<skill>/SKILL.md`.
 
 ## 1. Active Status
-- **Current Milestone**: Sprint 4 complete (evidence critic and bounded replanning implemented); ready for Sprint 5
+- **Current Milestone**: Sprint 5 complete (audited synthesis, validation experiments, and offline CLI/exporters); ready for Sprint 6
 - **Completed Tasks**:
   - `TASK-1.1`: Base LLM Provider, Mock Provider, and UF NaviGator Provider (`httpx`-based REST client).
   - `TASK-1.2`: SQLite Evidence Memory Store with FTS5 keyword indexing.
@@ -17,8 +17,12 @@
   - `TASK-3.3`: Deterministic, explainable trajectory evaluator and value function (`src/prism/explorer/value.py`) with immutable `PrismContract` config/result breakdown models, evidence-store/fingerprint grounding, TASK-3.2 behavioral risk integration, peer-level branch diversity, deterministic SHA-256 trajectory IDs/titles, and grounded `FailureTrajectory`/`ScenarioTree` aggregation.
   - `TASK-4.1`: Evidence-backed trajectory/tree critic with explicit findings for missing, unresolved, weak, contradictory, unsupported, and structurally invalid claims.
   - `TASK-4.2`: Bounded evidence replanner with targeted directives, persistence, and re-audit; new evidence is never silently cited.
-- **Active Task**: `TASK-5.1` (Synthesis Engine)
-- **Last Updated**: 2026-11-11
+  - `TASK-5.1`: Deterministic report synthesis with exact audit coverage, reference/snapshot validation, hypothesis labeling, and citation-based grounding rate.
+  - `TASK-5.2`: Concrete low-cost screening experiments paired with every risk; proposed thresholds, sample sizes, budgets, and durations are explicitly not empirical findings.
+  - `TASK-5.3`: Markdown/JSON/terminal exporters and offline `prism synthesize` / `prism export` commands with console entry point.
+- **Active Task**: `TASK-6.1` (Benchmark Dataset Runner)
+- **Working Branch**: `feature/sprint-5-synthesis` (created from `main`)
+- **Last Updated**: 2026-11-13
 
 ## 2. Established Ground Truth Facts
 - Strict Pydantic v2 schemas in `src/prism/contracts/` act as immutable data interfaces across all modules.
@@ -48,22 +52,39 @@
   - Only confirmed terminal states with `>= 1` step become `FailureTrajectory` objects, preserving assumption ID, steps, terminal outcome, and evidence IDs verbatim; `ScenarioTree.total_branches_explored` always requires explicit search metadata.
 - Sprint 4 critic (`prism.simulator` exports `CritiqueCode`, `CritiqueFinding`, `TrajectoryCritique`, `TreeCritique`, `ReflexionCritic`) verifies citation IDs and evidence direction; semantic claims require an injected verifier and are otherwise left unverified rather than judged from keyword overlap.
 - Replanner (`prism.orchestrator` exports `ReplanningController`, `ReplanningResult`, `SearchDirective`) searches once per flagged trajectory (up to `max_queries`), persists returned evidence, and re-audits. Newly found evidence remains uncited until reviewed and attached to a trajectory.
-- 203 unit & BDD tests pass; Ruff lint/formatting and `mypy` (`src`) pass.
+- Synthesis public API (`prism.synthesizer`): `SynthesisInput`, `build_report`, `critical_metric`, `generate_experiment`, `to_markdown`, `to_json`, `to_cli`. CLI entry point: `prism.cli:main`.
+- Sprint 5 invariants:
+  - Retain original assumptions, evidence, trajectories, and citation IDs; all scenarios remain hypotheses. Every unique trajectory gets one measurable risk and one proposed experiment. Multi-step decision metrics measure the final observable consequence and log earlier steps as diagnostics.
+  - Identical duplicate IDs collapse; conflicting IDs, cross-product records, missing assumptions, incomplete/extraneous audits, invalid steps, and changed resolved evidence snapshots raise `ValueError`.
+  - Grounding rate is the number of unique trajectories passing both the supplied audit and a fresh citation audit divided by all unique supplied trajectories (zero for empty input). Unsupported, contradictory, missing, and uncited evidence never silently improves grounding.
+  - Audit findings remain visible in the executive summary and every export. No market failure probability or semantic-certification claim is generated. Experiment defaults are screening proposals, not launch criteria.
+  - `TreeCritique` lacks a trajectory content digest and semantic-verifier provenance: callers must re-audit after scenario text changes. Synthesis checks evidence snapshots but cannot detect changed text retaining the same IDs/citations.
+  - Reports persist one citation audit decision per trajectory; export checks exact coverage, one risk and experiment per trajectory, and a grounding rate derived from those decisions. Older reports lacking citation audit decisions require re-synthesis.
+  - Renderers are pure; JSON round-trips the report, Markdown escapes input text while preserving apostrophes, and terminal output removes control characters. CLI validates input before writing output and returns 2 on errors.
+- 286 unit & BDD tests pass; standalone imports, Ruff lint/formatting, and `mypy` (`src`, 39 files) pass.
+- Wheel packaging guard and clean wheel build workflow (`setup.py`, `scripts/build_wheel.py`, `scripts/clean_workspace.py`) exclude macOS AppleDouble `._*` artifacts on exFAT mounts.
+- Safe CLI file replacement implemented via `Path.samefile()` detection (catching identical paths, symlinks, and hard links) and atomic temp-file replacement (`_atomic_write_text`).
+- Strict cross-field validation added to `StressTestReport` via `@model_validator(mode="after")` enforcing unique IDs, complete risk/experiment coverage, product scoping, and grounding-rate agreement with persisted citation decisions.
+- Isolated virtual environment installation and the installed `prism` console script were verified: synthetic bundle -> JSON report -> Markdown and terminal exports.
 
 ## 3. Modified / Created Files
-- `src/prism/simulator/critic.py`: Evidence-backed trajectory and tree audits.
-- `src/prism/simulator/__init__.py`: Public exports for critic contracts and `ReflexionCritic`.
-- `src/prism/simulator/user.py`: Deferred `ScenarioState` runtime import to break the `prism.simulator` <-> `prism.explorer` circular import.
-- `src/prism/orchestrator/__init__.py`: Public exports for replanning controller and contracts.
-- `src/prism/orchestrator/replanner.py`: Bounded search directives and re-audits.
-- `src/prism/providers/__init__.py`, `src/prism/providers/navigator.py`: Tightened env-var fallback typing for `mypy`.
-- `pyproject.toml`: Added `mypy` to dev dependencies and `[tool.mypy]` configuration.
-- `tests/unit/test_sprint4.py`: 11 unit and integration tests for critic and replanner behavior, validation, and edge cases.
-- `tests/features/reflexion_critique.feature`: BDD scenario covering tree critique, bounded replanning, and non-auto-citation.
-- `tests/step_defs/test_reflexion_critique.py`: Step definitions for Sprint 4 reflexion critique BDD scenario.
-- `docs/SPRINT_CHECKLISTS_AND_PRODUCT_SPEC.md`: Updated Sprint 4 verification command paths.
-- `ROADMAP.md`: Marked TASK-4.1 and TASK-4.2 complete.
-- `STATE.md`: Updated status, public API, modified files, test count, and next task (`TASK-5.1`).
+- `src/prism/synthesizer/report_builder.py`: `SynthesisInput`, report aggregation, identity/snapshot checks, audit disclosure, and risk pairing.
+- `src/prism/synthesizer/experiments.py`: Stable IDs, observable metrics, and category-specific low-cost screening proposals; tabletop-only proposals for safety/compliance scenarios.
+- `src/prism/synthesizer/exporters.py`: Pure Markdown, JSON, and readable terminal exporters with provenance and audit gaps.
+- `src/prism/synthesizer/__init__.py`: Public synthesis API exports.
+- `src/prism/cli.py`: Offline synthesis/export commands, samefile/hardlink collision detection, atomic destination replacement, and input/output error handling.
+- `src/prism/contracts/report.py`: Cross-field validation enforcing ID uniqueness, relational consistency, product scoping, and grounding-rate honesty.
+- `setup.py`: Packaging guard patching setuptools `_file_with_extension` and `WheelFile` to exclude macOS AppleDouble artifacts during wheel builds on exFAT.
+- `scripts/build_wheel.py`, `scripts/clean_workspace.py`: Standalone utilities for building clean wheels and purging AppleDouble files.
+- `pyproject.toml`: `[project.scripts]` entry `prism = "prism.cli:main"`.
+- `tests/unit/test_synthesis.py`: Aggregation, evidence honesty, identity/snapshot errors, immutability, and experiment tests.
+- `tests/unit/test_report_cli.py`: Export content/escaping, CLI success/error paths, JSON round trips, and fresh-process imports.
+- `tests/synthesis_fixtures.py`: Shared synthetic pipeline snapshot for unit and behavioral tests.
+- `tests/features/report_synthesis.feature`, `tests/step_defs/test_report_synthesis.py`: Laundry report BDD scenario with cited and uncited hypotheses.
+- `resources/sample_synthesis.json`: Explicitly synthetic, reproducible CLI demonstration bundle.
+- `README.md`: Installation, public API, CLI usage, schema expectations, and grounding limitations.
+- `docs/SPRINT_CHECKLISTS_AND_PRODUCT_SPEC.md`: Executable offline Sprint 5 verification command.
+- `ROADMAP.md`, `STATE.md`: Sprint 5 completion, public exports, modified files, verification, and TASK-6.1 handoff.
 
 ## 4. Architectural Notes & Invariants
 - When testing human behavior and product failure dynamics, prefer Gherkin BDD scenarios in `tests/features/`.
@@ -71,9 +92,10 @@
 - All tests, type checks, and lint/format checks must pass: `.venv/bin/pytest -v && .venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests && .venv/bin/mypy src`.
 
 ## 5. Next Task
-- **Next Task ID**: `TASK-5.1` - Synthesis Engine (`src/prism/synthesizer/report_builder.py`)
-- **Focus**: Aggregates audited failure trajectories into an executive stress-test report.
+- **Next Task ID**: `TASK-6.1` - Benchmark Dataset Runner (`benchmarks/run_evals.py`)
+- **Focus**: Run PRISM and baseline LLM prompts against standard product profiles, preserving citation/semantic-verification distinctions in evaluation. Use the Sprint 5 synthesis API for final reports.
 - **Verification Command**:
   ```bash
+  PYTHONPATH=src .venv/bin/python -c "import prism.synthesizer, prism.cli"
   .venv/bin/pytest -v && .venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests && .venv/bin/mypy src
   ```

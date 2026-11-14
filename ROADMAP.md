@@ -51,9 +51,13 @@ This registry defines atomic, self-contained units of work designed for modular,
 ---
 
 ## Sprint 5: Stress-Test Synthesis & Validation Report
-- [ ] **TASK-5.1**: Synthesis Engine (`src/prism/synthesizer/report_builder.py`): Aggregates grounded failure paths into an executive stress-test report.
-- [ ] **TASK-5.2**: Experiment Generator (`src/prism/synthesizer/experiments.py`): Formulates low-cost pilot validation experiments ("What to test next").
-- [ ] **TASK-5.3**: Exporters (Markdown, JSON, Pretty CLI output in `src/prism/cli.py`).
+- [x] **TASK-5.1**: Synthesis Engine (`src/prism/synthesizer/report_builder.py`): Aggregates audited trajectories, assumptions, and evidence into reports; preserves unverified hypotheses and audit findings, validates reference/snapshot consistency, and measures citation support without predicting market outcomes.
+- [x] **TASK-5.2**: Experiment Generator (`src/prism/synthesizer/experiments.py`): Pairs every risk with a concrete low-cost screening proposal, observable metric, and explicitly proposed decision rule ("What to test next").
+- [x] **TASK-5.3**: Markdown, JSON, and readable CLI exporters (`src/prism/synthesizer/exporters.py`); offline `prism synthesize` / `prism export` commands (`src/prism/cli.py`) and `[project.scripts]` entry point. Synthetic example: `resources/sample_synthesis.json`.
+
+Sprint 5 public API (`prism.synthesizer`): `SynthesisInput`, `build_report`,
+`critical_metric`, `generate_experiment`, `to_markdown`, `to_json`, `to_cli`.
+See `STATE.md` for modified files and verification. Next: **TASK-6.1**.
 
 ---
 
