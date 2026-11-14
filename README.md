@@ -78,7 +78,7 @@ Pre-launch product brainstorming frequently suffers from two systemic flaws:
 | **2. ReAct Investigation** | `src/prism/investigator/` | Queries consumer reviews, complaint databases, and domain analogs to gather empirical evidence. |
 | **3. LATS Scenario Search** | `src/prism/explorer/` | Explores compounding, multi-step failure branches ($s_0 \to a_0 \to s_1 \dots \to s_{terminal}$) using Monte Carlo / Language Agent Tree Search. |
 | **4. Reflexion Critic** | `src/prism/simulator/critic.py` | Audits failure trajectories against harvested evidence, filtering out hallucinations and implausible edge cases. |
-| **5. Synthesis & Report** | `src/prism/contracts/report.py` | Formulates **"Risks to Validate"** (boundary threshold questions) and paired **Validation Experiments** (Pilots, Wizard of Oz tests). |
+| **5. Synthesis & Report** | `src/prism/synthesizer/` | Formulates **"Risks to Validate"** (boundary threshold questions) and paired **Validation Experiments** (Pilots, Wizard of Oz tests). |
 
 ---
 
@@ -111,7 +111,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # Install dependencies and dev tools
-pip install pydantic pytest ruff
+pip install -e '.[dev]'
 
 # Run the test suite
 pytest
@@ -119,7 +119,50 @@ pytest
 # Run linter and formatter checks
 ruff check src tests
 ruff format --check src tests
+mypy src
 ```
+
+### Synthesize and export a report (Sprint 5)
+
+The CLI consumes saved, audited pipeline results without making network or LLM calls.
+The included bundle is **synthetic demo data**, not empirical product evidence:
+
+```bash
+prism synthesize resources/sample_synthesis.json
+prism synthesize resources/sample_synthesis.json --output report.json
+prism export report.json --output report.md
+```
+
+Without installing the console entry point, use
+`PYTHONPATH=src .venv/bin/python -m prism.cli` in place of `prism`.
+`--format markdown|json|cli` selects a renderer; otherwise `.md`, `.json`, and `.txt`
+output extensions select the format, with readable terminal output as the stdout default.
+Invalid input or output errors return exit code 2. The input cannot also be the output.
+
+Construct a real input bundle with `prism.synthesizer.SynthesisInput`: `product_name`,
+`tree` (`ScenarioTree`), `critique` (`TreeCritique`), `assumptions`, `evidence`, and an
+optional timezone-aware `generated_at`. Serialize it with `model_dump_json()`.
+The Python API is `build_report(tree, critique, assumptions, evidence, *, product_name,
+generated_at=None)`. It returns the immutable `StressTestReport`; `to_markdown`,
+`to_json`, and `to_cli` render that contract without changing it.
+
+Every unique trajectory gets a measurable risk question and a proposed low-cost test.
+For multi-step scenarios, the decision metric targets the final observable consequence;
+earlier steps are logged as diagnostic observations.
+Unverified and contradictory scenarios remain labeled hypotheses, with audit findings
+in the executive summary. Grounding rate is the fraction of unique trajectories that
+pass both the supplied audit and a fresh citation check; it is neither a market failure
+probability nor certification of semantic claims. Uncited evidence remains context.
+JSON reports include one `citation_audits` decision per trajectory. Export validates
+that these decisions, the grounding rate, and the risk/experiment coverage agree.
+Reports saved before this field was added need to be synthesized again before export.
+Duplicate identical records collapse; conflicting IDs, foreign products, missing
+assumptions, incomplete audits, invalid steps, and changed evidence snapshots are rejected.
+
+Re-audit after changing scenario text: `TreeCritique` does not store a trajectory digest
+or semantic-verifier provenance, so synthesis cannot detect text edits retaining the same
+IDs and citations. Sample sizes, budgets, durations, and zero-recurrence screening criteria
+are explicit planning proposals, not evidence-derived thresholds or launch approval.
 
 ---
 
@@ -143,12 +186,25 @@ PRISM/
 │       ├── investigator/        # ReAct search & grounding engine
 │       ├── explorer/            # LATS branching scenario generator
 │       ├── orchestrator/        # Bounded replanning controller
-│       └── simulator/           # User persona simulator & Reflexion critic
+│       ├── simulator/           # User persona simulator & Reflexion critic
+│       ├── synthesizer/         # Reports, validation proposals, and exporters
+│       └── cli.py               # Offline synthesis and export commands
 └── tests/                       # Unit and integration test suites
 ```
 
 ---
 
-## 6. Roadmap & Phase 2 Plan
+## 6. Roadmap & Sprint Overview
 
-Active sprints (Sprints 1–6) and post-Sprint 6 extensions—including the **thin LangGraph outer wrapper** (`SqliteSaver` checkpointing + `interrupt()` HITL review without modifying core Python modules) and **dataset expansion / open-model fine-tuning** benchmarked against Sprint 6 baselines—are tracked in [`ROADMAP.md`](ROADMAP.md).
+| Sprint | Milestone / Working Deliverable | Key Outcomes | Status |
+| :--- | :--- | :--- | :---: |
+| **Sprint 0** | **Foundations & Contracts** | Strict Pydantic contracts, NVIDIA SSSM context compactor, BDD cucumber tests. | Complete |
+| **Sprint 1** | **LLM Gateway & Memory** | Model-agnostic LLM providers (Mock & UF NaviGator) and SQLite Evidence Store with FTS5 search. | Complete |
+| **Sprint 2** | **Assumptions & Investigation** | Option A/B assumption decomposition, ReAct Think-Act-Observe review harvester, and grounding scorer. | Complete |
+| **Sprint 3** | **LATS & Persona Simulation** | UCT Language Agent Tree Search, persona friction/trust decay simulation, and branch diversity scoring. | Complete |
+| **Sprint 4** | **Reflexion Critic & Replanning** | Citation & claim verification auditor and bounded investigation replanner (persisting new analog evidence). | Complete |
+| **Sprint 5** | **Synthesis, Pilots & Hardened CLI** | Deterministic report synthesis, screening experiment proposals, offline CLI (`prism synthesize`/`export`). | Complete |
+| **Sprint 6** | **Benchmark & Evaluation Suite** | Head-to-head quantitative benchmark runner (`benchmarks/run_evals.py`) and metrics (`benchmarks/metrics.py`). | **Next** |
+| **Sprint 7** | **Orchestration, Fine-Tuning & UI** | LangGraph wrapper, Amazon/Play review trace curation, open 8B model LoRA fine-tuning, and **FastAPI + React Peer Evaluation Dashboard**. | Planned |
+
+For the detailed task backlog, dataset catalogs, and implementation specifications, see [`ROADMAP.md`](ROADMAP.md) and [`STATE.md`](STATE.md).
