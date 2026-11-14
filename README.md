@@ -204,7 +204,7 @@ PRISM/
 | **Sprint 3** | **LATS & Persona Simulation** | UCT Language Agent Tree Search, persona friction/trust decay simulation, and branch diversity scoring. | Complete |
 | **Sprint 4** | **Reflexion Critic & Replanning** | Citation & claim verification auditor and bounded investigation replanner (persisting new analog evidence). | Complete |
 | **Sprint 5** | **Synthesis, Pilots & Hardened CLI** | Deterministic report synthesis, screening experiment proposals, offline CLI (`prism synthesize`/`export`). | Complete |
-| **Sprint 6** | **Benchmark & Evaluation Suite** | Head-to-head quantitative benchmark runner (`benchmarks/run_evals.py`) and metrics (`benchmarks/metrics.py`). | **Next** |
-| **Sprint 7** | **Orchestration, Fine-Tuning & UI** | LangGraph wrapper, Amazon/Play review trace curation, open 8B model LoRA fine-tuning, and **FastAPI + React Peer Evaluation Dashboard**. | Planned |
+| **Sprint 6** | **Benchmark & Evaluation Suite** | Head-to-head quantitative benchmark runner (`benchmarks/run_evals.py`) and metrics (`benchmarks/metrics.py`). | Complete |
+| **Sprint 7** | **Orchestration, Fine-Tuning & UI** | LangGraph wrapper, Amazon/Play review trace curation, open 8B model LoRA fine-tuning, and **FastAPI + React Peer Evaluation Dashboard**. | **Next** |
 
 For the detailed task backlog, dataset catalogs, and implementation specifications, see [`ROADMAP.md`](ROADMAP.md) and [`STATE.md`](STATE.md).
