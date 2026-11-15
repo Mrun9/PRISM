@@ -29,9 +29,17 @@
     - Step-level citations (`FailureStep.supporting_passage_ids`, `RiskStepDraft.supporting_passage_ids`) validated in `ReflexionCritic` and benchmark runner.
     - Bounded batched claim verification (`verify_claims_batched`) with stop-word filtered lexical verification and LLM auditing.
     - 8 comprehensive regression tests in `tests/unit/test_passage_selection.py`.
-- **Active Task**: Evidence-selection pipeline complete; ready for Sprint 7 durable orchestration.
+  - `TASK-6.4`: Execution Resilience, Atomic Checkpointing & Live Review Audit:
+    - Error recovery preserving completed scenarios on model timeouts or budget exhaustion.
+    - Screening hypothesis fallback when generation fails without crashing execution.
+    - Atomic product checkpointing writing to `benchmark_checkpoint.json`.
+    - Live web search review conducted on November 15, 2026 across 3 product domains with published audit traces (`benchmarks/results/review_2026_11_15/`).
+    - Comprehensive architecture document created at `docs/ARCHITECTURE.md`.
+    - Sprint checklists & DoD fully expanded in `docs/SPRINT_CHECKLISTS_AND_PRODUCT_SPEC.md`.
+    - Regression test suites in `tests/unit/test_resilience.py` and `tests/unit/test_review_fixes.py` (351 total tests passing).
+- **Active Task**: Sprints 0–6 complete; ready for Sprint 7 durable orchestration, fine-tuning & UI dashboard.
 - **Working Branch**: `main`
-- **Last Updated**: 2026-11-14
+- **Last Updated**: 2026-11-15
 
 ## 2. Established Ground Truth Facts
 - Strict Pydantic v2 schemas in `src/prism/contracts/` act as immutable data interfaces across all modules.

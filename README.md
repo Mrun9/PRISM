@@ -21,7 +21,42 @@ Pre-launch product brainstorming frequently suffers from two systemic flaws:
 
 ## 2. System Architecture
 
-![PRISM System Architecture](docs/images/architecture.png)
+```mermaid
+flowchart TD
+    classDef input fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef stage fill:#0f172a,stroke:#64748b,stroke-width:1.5px,color:#f8fafc;
+    classDef store fill:#1e1b4b,stroke:#818cf8,stroke-width:1.5px,color:#f8fafc;
+    classDef gate fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#f8fafc;
+    classDef output fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#f8fafc;
+
+    Input["Product Concept Specification<br/>(ProductIdea: Features, Personas, Context)"]:::input --> Extractor["1. Assumption Extractor<br/>(Option A Friction + Option B Probes & Jaccard Dedup)"]:::stage
+
+    Extractor --> Gate["Budget & Admission Controller<br/>(RunBudget: Request, Token, & Context Hard Caps)"]:::gate
+
+    Gate --> Investigator["2. Budgeted ReAct Investigator<br/>(Think-Act-Observe with Query Reformulation)"]:::stage
+
+    subgraph Retrieval ["Evidence & Passage Selection"]
+        WebTool["WebSearchTool<br/>(DuckDuckGo / Brave + SSRF Guard)"]:::store
+        Selector["PassageSelector<br/>(Mechanism Cues & Dual Caches)"]:::store
+        Store[("SQLite EvidenceStore<br/>(FTS5 Inverted Index)")]:::store
+    end
+
+    Investigator <--> WebTool
+    WebTool --> Selector
+    Selector --> Store
+    Store -. Grounding Passages .-> Investigator
+
+    Investigator --> LATS["3. LATS Scenario Explorer<br/>(MCTS Tree Search + Behavioral User Simulator)"]:::stage
+    Store -. Step-Level Citations .-> LATS
+
+    LATS --> Critic["4. Reflexion Critic & Batched Claim Verifier<br/>(Citation Audit, Verbatim Quotes, & Replanner)"]:::stage
+    Store -. Audit Verification .-> Critic
+
+    Critic -- Gaps Found: Replanning Directives --> Investigator
+    Critic -- Validated Trajectories --> Synthesizer["5. Stress-Test Synthesis Engine<br/>(Boundary Risks & Low-Cost Pilot Experiments)"]:::stage
+
+    Synthesizer --> Report["Actionable Pre-Launch Risk Report<br/>(Markdown, JSON, CLI & Benchmark Scorecards)"]:::output
+```
 
 <details>
 <summary>Click to view ASCII Pipeline Diagram</summary>
@@ -29,37 +64,51 @@ Pre-launch product brainstorming frequently suffers from two systemic flaws:
 ```
   ┌────────────────────────────────────────────────────────┐
   │              Product Concept Specification             │
+  │      (ProductIdea: Name, Features, Personas, Context)  │
   └───────────────────────────┬────────────────────────────┘
                               │
                               ▼
   ┌────────────────────────────────────────────────────────┐
   │         1. Assumption Extraction Engine                │
-  │     (Decomposes into 6 Risk Taxonomy Dimensions)       │
+  │   - 6 Risk Taxonomy Dimensions                         │
+  │   - Dual-path: Option A Friction -> Option B Probes    │
+  │   - Semantic Jaccard Deduplication                     │
+  └───────────────────────────┬────────────────────────────┘
+                              │
+                              ▼
+  ┌────────────────────────────────────────────────────────┐
+  │         Budget & Resource Admission Controller         │
+  │   (RunBudget: Request, Token & Evidence Caps)          │
   └───────────────────────────┬────────────────────────────┘
                               │
                ┌──────────────┴──────────────┐
                ▼                             ▼
   ┌───────────────────────────┐    ┌───────────────────────┐
-  │ 2. Grounded ReAct Engine  │◄──►│ Empirical Evidence    │
-  │   (Think-Act-Observe)     │    │ Store (Reviews/Web)   │
+  │ 2. Budgeted ReAct Engine  │◄──►│ WebSearch & Passages  │
+  │   - Think-Act-Observe     │    │ - DuckDuckGo / Brave  │
+  │   - Query Reformulation   │    │ - SSRF & DNS Pinning  │
+  │   - SQLite FTS5 Storage   │    │ - PassageSelector Cues│
   └────────────┬──────────────┘    └───────────┬───────────┘
                │                               │
                ▼                               │
   ┌───────────────────────────┐                │
   │ 3. LATS Scenario Explorer │◄───────────────┘
-  │   (Branching Tree Search) │
+  │   - MCTS / UCT Search     │   Passage IDs per Step
+  │   - Behavioral Simulation │   (supporting_passage_ids)
   └────────────┬──────────────┘
                │
                ▼
-  ┌───────────────────────────┐    Gaps Found (Replan)
+  ┌───────────────────────────┐    Gaps / Unresolved Passages
   │ 4. Simulator & Critic     ├──────────────────────────┐
-  │   (Friction & Grounding)  │                          │
+  │   - Citation & Halluc.    │                          │
+  │   - Batched Claim Verifier│                          │
   └────────────┬──────────────┘                          │
                │ Validated                               │
                ▼                                         │
   ┌───────────────────────────┐                          │
   │ 5. Stress-Test Synthesis  │                          │
-  │   (Risks & Pilot Matrix)  │                          │
+  │   - Boundary-Test Risks   │                          │
+  │   - Paired Pilot Matrix   │                          │
   └────────────┬──────────────┘                          ▼
                │                            ┌───────────────────────┐
                ▼                            │ Re-query Investigator │
@@ -70,15 +119,18 @@ Pre-launch product brainstorming frequently suffers from two systemic flaws:
 ```
 </details>
 
+> [!NOTE]
+> For formal algorithmic formulations, mathematical proofs, sequence diagrams, and detailed subsystem specifications, see [**`docs/ARCHITECTURE.md`**](docs/ARCHITECTURE.md).
+
 ### Core Pipeline Stages
 
 | Stage | Module | Methodology |
 | :--- | :--- | :--- |
-| **1. Assumption Extraction** | `src/prism/contracts/assumption.py` | Decomposes concepts into 6 risk domains: *User Behavior, Trust & Perception, Operations & Scalability, Functionality Edge Cases, Pricing & Competition, Usability & Accessibility*. |
-| **2. ReAct Investigation** | `src/prism/investigator/` | Queries consumer reviews, complaint databases, and domain analogs to gather empirical evidence. |
-| **3. LATS Scenario Search** | `src/prism/explorer/` | Explores compounding, multi-step failure branches ($s_0 \to a_0 \to s_1 \dots \to s_{terminal}$) using Monte Carlo / Language Agent Tree Search. |
-| **4. Reflexion Critic** | `src/prism/simulator/critic.py` | Audits failure trajectories against harvested evidence, filtering out hallucinations and implausible edge cases. |
-| **5. Synthesis & Report** | `src/prism/synthesizer/` | Formulates **"Risks to Validate"** (boundary threshold questions) and paired **Validation Experiments** (Pilots, Wizard of Oz tests). |
+| **1. Assumption Extraction** | `src/prism/assumption_engine/`<br/>`src/prism/contracts/assumption.py` | Decomposes concepts into 6 risk domains (*User Behavior, Trust & Perception, Operations & Scalability, Functionality Edge Cases, Pricing & Competition, Usability & Accessibility*) with Option A $\to$ B backfill and Jaccard deduplication. |
+| **2. Budgeted Investigation & Passage Selection** | `src/prism/investigator/`<br/>`src/prism/contracts/budget.py`<br/>`src/prism/contracts/passage.py`<br/>`src/prism/tools/web_search.py` | Resource-capped ReAct loop (`RunBudget`, `BudgetedProvider`) querying live search (DuckDuckGo/Brave with SSRF guard). Filters noise via `PassageSelector` (mechanism cues, dual caches) and indexes in SQLite FTS5. |
+| **3. LATS Scenario Search** | `src/prism/explorer/`<br/>`src/prism/simulator/user.py` | Explores compounding failure branches ($s_0 \to a_0 \to s_1 \dots \to s_{terminal}$) via UCT tree search with dynamic behavioral simulation (cognitive load, friction calibration, trust decay) and step-level passage citations. |
+| **4. Reflexion Critic & Batched Verifier** | `src/prism/simulator/critic.py`<br/>`src/prism/orchestrator/replanner.py` | Audits trajectories for missing/unresolved/hallucinated citations and executes token-bounded batched claim verification against verbatim source quotes, triggering targeted replanning on gaps. |
+| **5. Synthesis & Report** | `src/prism/synthesizer/` | Formulates **"Risks to Validate"** (boundary threshold questions) and paired **Validation Experiments** (Pilots, Wizard of Oz, Shadow Runs, Smoke Tests) exported to Markdown, JSON, and CLI. |
 
 ---
 
@@ -216,25 +268,29 @@ are explicit planning proposals, not evidence-derived thresholds or launch appro
 ```text
 PRISM/
 ├── docs/                        # Architecture specs and schema contracts
-│   ├── ARCHITECTURE.md          # Algorithmic formulations
+│   ├── ARCHITECTURE.md          # Comprehensive architecture & algorithmic formulations
 │   ├── CONTRACTS.md             # Strict Pydantic v2 data models
-│   └── HARNESS_ENGINEERING.md   # Context-compaction & state design
+│   ├── DEVELOPER_GUIDE.md       # Multi-agent workflow and invariants
+│   ├── HARNESS_ENGINEERING.md   # Context-compaction & state design
+│   └── SPRINT_CHECKLISTS_AND_PRODUCT_SPEC.md # Sprint DoD and verification specs
 ├── skills/                      # Modular agent skills for progressive execution
 ├── resources/                   # Declarative tool schemas and benchmark datasets
 │   ├── tools.yaml               # Tool registry (search, review scrapers)
 │   └── sample_products.json     # Benchmark reference products
 ├── src/
 │   └── prism/
-│       ├── contracts/           # Immutable domain data models
+│       ├── assumption_engine/   # Option A/B extraction & semantic Jaccard deduplication
+│       ├── contracts/           # Immutable domain schemas (budget, passage, scenario, etc.)
 │       ├── harness/             # Context compactor and benchmark runner
-│       ├── providers/           # Model-agnostic LLM providers
-│       ├── investigator/        # ReAct search & grounding engine
+│       ├── providers/           # Model-agnostic LLM providers & BudgetedProvider
+│       ├── investigator/        # ReAct search, PassageSelector, caching, grounding
 │       ├── explorer/            # LATS branching scenario generator
 │       ├── orchestrator/        # Bounded replanning controller
 │       ├── simulator/           # User persona simulator & Reflexion critic
 │       ├── synthesizer/         # Reports, validation proposals, and exporters
+│       ├── tools/               # Tool contracts, MockSearch, and WebSearchTool
 │       └── cli.py               # Offline synthesis and export commands
-└── tests/                       # Unit and integration test suites
+└── tests/                       # Unit and integration test suites (351 passing tests)
 ```
 
 ---
@@ -249,7 +305,9 @@ PRISM/
 | **Sprint 3** | **LATS & Persona Simulation** | UCT Language Agent Tree Search, persona friction/trust decay simulation, and branch diversity scoring. | Complete |
 | **Sprint 4** | **Reflexion Critic & Replanning** | Citation & claim verification auditor and bounded investigation replanner (persisting new analog evidence). | Complete |
 | **Sprint 5** | **Synthesis, Pilots & Hardened CLI** | Deterministic report synthesis, screening experiment proposals, offline CLI (`prism synthesize`/`export`). | Complete |
-| **Sprint 6** | **Benchmark & Evaluation Suite** | Head-to-head quantitative benchmark runner (`benchmarks/run_evals.py`) and metrics (`benchmarks/metrics.py`). | Complete |
+| **Sprint 6.1–6.2** | **Benchmark & Quantitative Metrics** | Head-to-head benchmark runner (`benchmarks/run_evals.py`), Shannon entropy, compounding depth, and grounding metrics (`benchmarks/metrics.py`). | Complete |
+| **Sprint 6.3** | **Budgeted Evidence Selection** | `RunBudget` resource caps, `PassageSelector` mechanism cues & caching, `WebSearchTool` (DDG/Brave + SSRF guard), step-level citations, batched claim verifier. | Complete |
+| **Sprint 6.4** | **Resilience & Checkpointing** | Graceful degradation under provider/search blocks, atomic checkpointing (`benchmark_checkpoint.json`), screening hypothesis fallbacks, 351 passing tests. | Complete |
 | **Sprint 7** | **Orchestration, Fine-Tuning & UI** | LangGraph wrapper, Amazon/Play review trace curation, open 8B model LoRA fine-tuning, and **FastAPI + React Peer Evaluation Dashboard**. | **Next** |
 
 For the detailed task backlog, dataset catalogs, and implementation specifications, see [`ROADMAP.md`](ROADMAP.md) and [`STATE.md`](STATE.md).

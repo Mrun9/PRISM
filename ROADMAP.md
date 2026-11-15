@@ -64,6 +64,18 @@ See `STATE.md` for modified files and verification. Next: **TASK-7.1**.
 ## Sprint 6: Benchmark & Evaluation Suite
 - [x] **TASK-6.1**: Benchmark Dataset Runner (`benchmarks/run_evals.py`): Runs both tracks on arbitrary `ProductIdea` profiles, with structured risk outputs and saved audit traces. Mock mode is a smoke test, not an empirical comparison.
 - [x] **TASK-6.2**: Quantitative Metrics (`benchmarks/metrics.py`): Calculates source-verified citation grounding, category diversity, causal depth, and unverified/flagged scenario rate. Rates pool scenario counts across products; semantic hallucination prevalence still requires an independent claim-level judge.
+- [x] **TASK-6.3**: Budgeted Evidence Selection Architecture:
+  - Shared `RunBudget` (`src/prism/contracts/budget.py`) with configurable limits, pre-call reservation, and hard-stops.
+  - Passage-level evidence contracts (`src/prism/contracts/passage.py`): `SelectedPassage`, `EvidenceRelationship` (`Direct`, `Analogous`, `Background`, `Irrelevant`), `ClaimVerificationItem`, `ClaimVerificationBatch`.
+  - Assumption-specific `PassageSelector` (`src/prism/investigator/selector.py`) with mechanism cues, negative transactional noise filtering, content caching (`ContentCache`), relevance caching (`RelevanceCache`), and context token budgeting.
+  - Step-level citations (`FailureStep.supporting_passage_ids`, `RiskStepDraft.supporting_passage_ids`) validated in `ReflexionCritic` and benchmark runner.
+  - Bounded batched claim verification (`verify_claims_batched`) with stop-word filtered lexical verification and LLM auditing.
+  - Unit tests in `tests/unit/test_passage_selection.py` and `tests/unit/test_web_search.py`.
+- [x] **TASK-6.4**: Execution Resilience, Atomic Checkpointing & Live Review Audit:
+  - Error recovery preserving completed scenarios on model timeouts or budget exhaustion.
+  - Screening hypothesis fallback when generation fails without crashing execution.
+  - Atomic product checkpointing writing to `benchmark_checkpoint.json`.
+  - Regression test suites in `tests/unit/test_resilience.py` and `tests/unit/test_review_fixes.py` (351 passing tests).
 
 ---
 
