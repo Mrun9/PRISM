@@ -11,6 +11,7 @@ from prism.contracts.assumption import (
     ValidationStatus,
 )
 from prism.contracts.base import PrismContract
+from prism.contracts.budget import BudgetLimits, BudgetUsage, RunBudget
 from prism.contracts.evidence import (
     EvidenceDirection,
     EvidenceItem,
@@ -18,6 +19,14 @@ from prism.contracts.evidence import (
     GroundingAssessment,
     GroundingLevel,
     calculate_source_fingerprint,
+)
+from prism.contracts.passage import (
+    ClaimVerificationBatch,
+    ClaimVerificationItem,
+    ClaimVerificationVerdict,
+    EvidenceRelationship,
+    SelectedPassage,
+    create_passage_id,
 )
 from prism.contracts.product import MAX_TARGET_PERSONAS, FeatureSpec, Persona, ProductIdea
 from prism.contracts.report import (
@@ -33,9 +42,15 @@ __all__ = [
     "Assumption",
     "AssumptionCategory",
     "AssumptionPriority",
+    "BudgetLimits",
+    "BudgetUsage",
     "CitationAuditResult",
+    "ClaimVerificationBatch",
+    "ClaimVerificationItem",
+    "ClaimVerificationVerdict",
     "EvidenceDirection",
     "EvidenceItem",
+    "EvidenceRelationship",
     "EvidenceSourceType",
     "FailureStep",
     "FailureTrajectory",
@@ -46,10 +61,13 @@ __all__ = [
     "PrismContract",
     "ProductIdea",
     "RiskToValidate",
+    "RunBudget",
     "ScenarioTree",
+    "SelectedPassage",
     "StressTestReport",
     "TerminalOutcome",
     "ValidationExperiment",
     "ValidationStatus",
     "calculate_source_fingerprint",
+    "create_passage_id",
 ]

@@ -8,7 +8,10 @@ tools:
     name: "Web Evidence Search"
     description: "Queries search engines for product complaints, failure reports, and forum discussions."
     category: "retrieval"
-    mock_mode: true
+    mock_mode: false
+    implementation: "prism.tools.WebSearchTool"
+    backends: ["duckduckgo", "brave"]
+    activation: "benchmarks/run_evals.py --provider navigator --web-search duckduckgo"
     parameters:
       query:
         type: "string"

@@ -5,7 +5,7 @@
 > Keep context < 8k tokens. Load only this note + target `skills/<skill>/SKILL.md`.
 
 ## 1. Active Status
-- **Current Milestone**: Sprint 6 benchmark audit fixes implemented; ready for Sprint 7 after a source-verified live evaluation
+- **Current Milestone**: Sprint 6 benchmark audit and budgeted evidence-selection architecture implemented (351 tests passing).
 - **Completed Tasks**:
   - `TASK-1.1`: Base LLM Provider, Mock Provider, and UF NaviGator Provider (`httpx`-based REST client).
   - `TASK-1.2`: SQLite Evidence Memory Store with FTS5 keyword indexing.
@@ -15,15 +15,22 @@
   - `TASK-3.1`: Provider-independent LATS tree search with immutable scenario prefixes, UCT selection, bounded expansion/rollout, global risk backpropagation, and seeded randomness.
   - `TASK-3.2`: Dynamic persona behavioral simulation engine (`src/prism/simulator/user.py`) with compounding cognitive load, tolerance-calibrated physical friction, nonlinear trust decay, explicit verified trust recovery, terminal-aware trajectory folding, behavioral disposition escalation, and a strict terminal/incomplete `ScenarioState` evaluator adapter for LATS.
   - `TASK-3.3`: Deterministic, explainable trajectory evaluator and value function (`src/prism/explorer/value.py`) with immutable `PrismContract` config/result breakdown models, evidence-store/fingerprint grounding, TASK-3.2 behavioral risk integration, peer-level branch diversity, deterministic SHA-256 trajectory IDs/titles, and grounded `FailureTrajectory`/`ScenarioTree` aggregation.
-  - `TASK-4.1`: Evidence-backed trajectory/tree critic with explicit findings for missing, unresolved, weak, contradictory, unsupported, and structurally invalid claims.
+  - `TASK-4.1`: Evidence-backed trajectory/tree critic with explicit findings for missing, unresolved, weak, contradictory, unsupported, and structurally invalid claims, plus step-level `supporting_passage_ids` validation and bounded batched claim verification (`verify_claims_batched`).
   - `TASK-4.2`: Bounded evidence replanner with targeted directives, persistence, and re-audit; new evidence is never silently cited.
   - `TASK-5.1`: Deterministic report synthesis with exact audit coverage, reference/snapshot validation, hypothesis labeling, and citation-based grounding rate.
   - `TASK-5.2`: Concrete low-cost screening experiments paired with every risk; proposed thresholds, sample sizes, budgets, and durations are explicitly not empirical findings.
   - `TASK-5.3`: Markdown/JSON/terminal exporters and offline `prism synthesize` / `prism export` commands with console entry point.
-  - `TASK-6.1`: Benchmark Dataset Runner (`benchmarks/run_evals.py`) executing Track A (PRISM multi-stage) and Track B (Baseline Zero-Shot LLM) on benchmark reference profiles (`prod_laundry_app`, `prod_smart_backpack`).
+  - `TASK-6.1`: Benchmark Dataset Runner (`benchmarks/run_evals.py`) executing Track A (PRISM multi-stage) and Track B (Baseline Zero-Shot LLM) on benchmark reference profiles (`prod_laundry_app`, `prod_smart_backpack`), with live web search, DuckDuckGo-to-Brave fallback, and passage citation tracking.
   - `TASK-6.2`: Quantitative Metrics Suite (`benchmarks/metrics.py`) computing evidence grounding %, taxonomy Shannon entropy across 6 dimensions, compounding failure depth, and hallucination / false-alarm rate with comparative scorecards.
-- **Active Task**: Sprint 6 benchmark review and generalized runner hardening
-- **Working Branch**: `main` (local uncommitted changes)
+  - `TASK-6.3`: Budgeted Evidence Selection Architecture:
+    - Shared `RunBudget` (`src/prism/contracts/budget.py`) with configurable limits, pre-call reservation, and hard-stops.
+    - Passage-level evidence contracts (`src/prism/contracts/passage.py`): `SelectedPassage`, `EvidenceRelationship` (`Direct`, `Analogous`, `Background`, `Irrelevant`), `ClaimVerificationItem`, `ClaimVerificationBatch`.
+    - Assumption-specific `PassageSelector` (`src/prism/investigator/selector.py`) with mechanism cues, negative transactional noise filtering, content caching (`ContentCache`), relevance caching (`RelevanceCache`), and context token budgeting.
+    - Step-level citations (`FailureStep.supporting_passage_ids`, `RiskStepDraft.supporting_passage_ids`) validated in `ReflexionCritic` and benchmark runner.
+    - Bounded batched claim verification (`verify_claims_batched`) with stop-word filtered lexical verification and LLM auditing.
+    - 8 comprehensive regression tests in `tests/unit/test_passage_selection.py`.
+- **Active Task**: Evidence-selection pipeline complete; ready for Sprint 7 durable orchestration.
+- **Working Branch**: `main`
 - **Last Updated**: 2026-11-14
 
 ## 2. Established Ground Truth Facts
@@ -72,13 +79,19 @@
     - Legacy `hallucination_rate` JSON key: Unverified/flagged scenario proxy, not semantic hallucination prevalence.
   - Both tracks retain parsed outputs and audit findings in the scorecard trace. JSON stdout is one document. Aggregate rates pool scenario counts.
   - Offline `--provider mock` is explicitly a deterministic fixture smoke test. Live `--provider navigator` uses the UF cluster and excludes the bundled synthetic examples from prompts; a corrected three-product live run was completed on 2026-11-14 with no source-verified records.
-- 306 unit & BDD tests, Ruff lint/formatting, and `mypy` (`src`, `benchmarks`) pass after Sprint 6 changes.
+  - Opt-in `--web-search duckduckgo|brave` connects real search and page fetching to the investigator. Records retain final URLs, excerpts, fetch timestamps, and text hashes in `trace.web_sources`. Fetched pages remain neutral candidates, and retrieval failures stay visible. A keyless search fetched a hotel mobile-key page; a separate bounded NaviGator investigation encountered DuckDuckGo's automated-request challenge. Brave requires `BRAVE_SEARCH_API_KEY`; its API wiring is tested with mocked HTTP, not a live key.
+- 351 unit & BDD tests, Ruff lint/formatting, and `mypy` (`src`, `benchmarks`, 47 files) pass after review fixes.
 - Wheel packaging guard and clean wheel build workflow (`setup.py`, `scripts/build_wheel.py`, `scripts/clean_workspace.py`) exclude macOS AppleDouble `._*` artifacts on exFAT mounts.
 - Safe CLI file replacement implemented via `Path.samefile()` detection (catching identical paths, symlinks, and hard links) and atomic temp-file replacement (`_atomic_write_text`).
 - Strict cross-field validation added to `StressTestReport` via `@model_validator(mode="after")` enforcing unique IDs, complete risk/experiment coverage, product scoping, and grounding-rate agreement with persisted citation decisions.
 - Isolated virtual environment installation and the installed `prism` console script were verified: synthetic bundle -> JSON report -> Markdown and terminal exports.
 
 ## 3. Modified / Created Files
+- `src/prism/tools/web_search.py`: Live search tool supporting DuckDuckGo and Brave with SSRF protection, address pinning, and inspectable provenance.
+- `src/prism/tools/__init__.py`: Public tool export including `WebSearchTool` and `WebSearchError`.
+- `tests/unit/test_web_search.py`: Unit tests for web search boundaries, SSRF prevention, redirects, and excerpts.
+- `resources/tools.yaml`: Declarative tool registry updated with live web search metadata.
+- `.env.example`: Added `BRAVE_SEARCH_API_KEY` configuration.
 - `benchmarks/__init__.py`: Benchmark suite package initialization.
 - `benchmarks/metrics.py`: Quantitative metrics suite (entropy, depth, grounding, hallucination, scorecards).
 - `benchmarks/run_evals.py`: CLI dataset runner executing PRISM and baseline tracks.
@@ -116,3 +129,18 @@
   PYTHONPATH=src .venv/bin/python -c "import prism.synthesizer, prism.cli"
   .venv/bin/pytest -v && .venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests && .venv/bin/mypy src
   ```
+
+## Review fixes — 2026-11-15
+- Request admission counts extraction, baseline, network retries and structured retries before network activity; both tracks share a product budget. Completion reservations are conservative estimates, not invoice usage.
+- Live passage traces serialize with JSON mode. Audited reports and claim verdicts are retained in traces.
+- Passage relevance does not imply vulnerability support; direction defaults to neutral.
+- Verification batches contain only cited passages, enforce target identity and quote membership, preserve trajectory IDs and feed Unknown/Contradicted findings back into synthesis.
+- Search/fetch failures persist on the actual investigator path; page cache reuse avoids refetching unchanged public pages for five minutes.
+- Transaction filters respect the product/assumption; relevance cache keys include source and product/assumption content.
+- No paid live batch was rerun for these fixes; deterministic HTTP fixtures cover request admission, retry boundaries and failure paths.
+
+- Post-fix test pass: 346 tests pass. A live smoke test exposed mismatched tool/run query limits; investigator early stopping now checks the tool limits before spending another planning call, with a regression test.
+
+- Service resilience: timeout/budget/invalid-output recovery preserves completed risks, supplies labeled screening hypotheses, isolates baseline outages, and checkpoints each completed product. All-model-outage and mid-run failure tests pass (348 tests total).
+
+- Recovery delivery is wired through CLI: terminal/Markdown show the analysis; standalone JSON/Markdown reports are saved per product; missing optional Brave configuration degrades to an explicitly partial report. End-to-end injected HTTP 503 and unconfigured-search tests pass in all three CLI formats (351 tests total).

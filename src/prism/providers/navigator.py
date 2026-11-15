@@ -87,6 +87,8 @@ class NavigatorProvider(BaseLLMProvider):
         self.default_model = (
             default_model or os.getenv("UF_NAVIGATOR_DEFAULT_MODEL") or DEFAULT_MODEL
         )
+        self.budget: Any = None
+        self.evidence_tokens = 0
         self.timeout = timeout
         self.max_network_retries = max_network_retries
 
@@ -143,9 +145,20 @@ class NavigatorProvider(BaseLLMProvider):
     def _post_with_retry_sync(self, url: str, payload: dict[str, Any]) -> str:
         """Execute HTTP POST with bounded retries on transient network and server errors."""
         last_error: Exception | None = None
+        payload = dict(payload)
+        structured_retry = bool(payload.pop("_budget_retry", False))
 
         for attempt in range(self.max_network_retries + 1):
             response: httpx.Response | None = None
+            if self.budget is not None:
+                from prism.providers.budgeted import reserve_request
+
+                reserve_request(
+                    self.budget,
+                    json.dumps(payload),
+                    self.evidence_tokens,
+                    retry=attempt > 0 or structured_retry,
+                )
             try:
                 response = self._client.post(
                     url, json=payload, headers=self._get_headers(), timeout=self.timeout
@@ -190,9 +203,20 @@ class NavigatorProvider(BaseLLMProvider):
     async def _post_with_retry_async(self, url: str, payload: dict[str, Any]) -> str:
         """Asynchronously execute HTTP POST with bounded retries on transient errors."""
         last_error: Exception | None = None
+        payload = dict(payload)
+        structured_retry = bool(payload.pop("_budget_retry", False))
 
         for attempt in range(self.max_network_retries + 1):
             response: httpx.Response | None = None
+            if self.budget is not None:
+                from prism.providers.budgeted import reserve_request
+
+                reserve_request(
+                    self.budget,
+                    json.dumps(payload),
+                    self.evidence_tokens,
+                    retry=attempt > 0 or structured_retry,
+                )
             try:
                 response = await self._async_client.post(
                     url, json=payload, headers=self._get_headers(), timeout=self.timeout
@@ -284,6 +308,8 @@ class NavigatorProvider(BaseLLMProvider):
         last_error: Exception | None = None
 
         for attempt in range(max_retries + 1):
+            if self.budget is not None:
+                kwargs["_budget_retry"] = attempt > 0
             raw_text = self.generate_text(
                 prompt=current_prompt,
                 system_prompt=system_prompt,
@@ -328,6 +354,8 @@ class NavigatorProvider(BaseLLMProvider):
         last_error: Exception | None = None
 
         for attempt in range(max_retries + 1):
+            if self.budget is not None:
+                kwargs["_budget_retry"] = attempt > 0
             raw_text = await self.generate_text_async(
                 prompt=current_prompt,
                 system_prompt=system_prompt,

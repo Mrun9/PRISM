@@ -7,6 +7,7 @@ import math
 from datetime import UTC, datetime
 from pathlib import Path
 
+import httpx
 import pytest
 
 from benchmarks.metrics import (
@@ -24,6 +25,7 @@ from benchmarks.run_evals import (
     RiskBatch,
     RiskDraft,
     RiskStepDraft,
+    _source_links,
     load_curated_analog_evidence,
     load_verified_evidence_ids,
     main,
@@ -60,6 +62,7 @@ from prism.simulator.critic import (
     TreeCritique,
 )
 from prism.tools.mock_search import MockSearchTool
+from prism.tools.web_search import WebSearchTool
 
 # ---------------------------------------------------------------------------
 # Metrics Suite Unit Tests (TASK-6.2)
@@ -692,11 +695,42 @@ def test_live_tracks_score_generated_steps_and_verified_citations():
     baseline = run_baseline_track(product, provider, store, [evidence, unrelated], {"review_1"})
     assert prism.average_compounding_depth == 2
     assert baseline.average_compounding_depth == 2
-    assert prism.grounding_rate == 1.0
-    assert baseline.grounding_rate == 1.0
-    assert prism.hallucination_rate == 0.0
+    assert prism.grounding_rate == 0.0  # Uncited steps remain unverified.
+    assert baseline.grounding_rate == 0.0  # Step support is unknown.
+    assert prism.hallucination_rate == 1.0
+    assert "UNSUPPORTED_CLAIM" in prism.trace["audited_report"]["executive_summary"]
+    assert "UNSUPPORTED_CLAIM" in baseline.trace["audited_report"]["executive_summary"]
     assert "Motor jam leads to missed meal" in prism.trace["risk_drafts"][0]["statement"]
     assert all("backpack" not in prompt.lower() for prompt in provider.prompts)
+
+    def web_response(request):
+        if request.url.host == "html.duckduckgo.com":
+            return httpx.Response(
+                200,
+                text='<a class="result__a" href="https://docs.example.org/feeder">Motor issue</a>',
+            )
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/html"},
+            text=(
+                "<title>Feeder motor issue</title><p>The feeder motor jammed and missed a meal. "
+                "The owner had to feed the pet manually and inspect the dispenser for obstructions.</p>"
+            ),
+        )
+
+    web = WebSearchTool(
+        client=httpx.Client(transport=httpx.MockTransport(web_response)),
+        resolver=lambda host, port: "93.184.216.34",
+    )
+    provider = LocalProvider()
+    live_card = run_benchmark_product(product, provider, store, web)
+    json.dumps(live_card.to_dict())  # Real selected-passage traces must survive CLI JSON export.
+    sources = live_card.prism_scores.trace["web_sources"]
+    assert len(sources) == 1
+    assert sources[0]["url"] == "https://docs.example.org/feeder"
+    assert sources[0]["claim_support"] == "unassessed"
+    assert sources[0]["url"] in provider.prompts[-1]  # Baseline receives the same fetched source.
+    assert live_card.prism_scores.grounding_rate == 0.0
 
 
 def test_run_benchmarks_end_to_end(tmp_path: Path):
@@ -772,3 +806,68 @@ def test_run_benchmark_product_with_max_ten_personas():
     assert scorecard.baseline_scores.total_trajectories_or_scenarios >= 1
     # Check that PRISM trace has trajectories and assumptions reflecting multi-persona risks
     assert len(scorecard.prism_scores.trace["assumptions"]) >= 10
+
+
+def test_source_links_formatting():
+    prism_score = create_system_scorecard(
+        system_name="PRISM Multi-Stage",
+        grounding_rate=0.0,
+        diversity=compute_taxonomy_diversity([]),
+        depth=compute_compounding_depth([]),
+        hallucination_rate=0.0,
+        total_assumptions_or_risks=0,
+        total_trajectories=0,
+        evaluation_mode="live",
+        trace={
+            "web_sources": [
+                {
+                    "evidence_id": "web_12345",
+                    "url": "https://example.com/item (v1)?q=test&a=1",
+                }
+            ]
+        },
+    )
+    base_score = create_system_scorecard(
+        system_name="Baseline LLM",
+        grounding_rate=0.0,
+        diversity=compute_taxonomy_diversity([]),
+        depth=compute_compounding_depth([]),
+        hallucination_rate=0.0,
+        total_assumptions_or_risks=0,
+        total_trajectories=0,
+        evaluation_mode="live",
+    )
+    card = compare_systems("p1", "Product 1", prism_score, base_score)
+    links = _source_links(card)
+    assert "[web_12345](https://example.com/item%20%28v1%29?q=test&a=1)" in links
+
+
+def test_run_evals_cli_rejects_mock_with_web_search(capsys: pytest.CaptureFixture[str]):
+    exit_code = main(["--provider", "mock", "--web-search", "duckduckgo"])
+    assert exit_code == 1
+    assert "Live web search requires --provider navigator" in capsys.readouterr().err
+
+
+def test_run_baseline_track_standalone_without_store():
+    product = ProductIdea(
+        id="p_test",
+        name="Test",
+        one_liner="Test one liner",
+        description="Test description",
+        features=(),
+        target_personas=(),
+    )
+    item = EvidenceItem(
+        id="item_1",
+        source_type=EvidenceSourceType.WEB_SEARCH,
+        source_reference="https://docs.example.org/item",
+        title_or_context="Item 1",
+        content="Evidence content text",
+    )
+    scorecard = run_baseline_track(
+        product=product,
+        provider=MockLLMProvider(),
+        evidence_store=None,
+        evidence_items=[item],
+    )
+    assert scorecard.system_name == "Baseline LLM (Zero-Shot)"

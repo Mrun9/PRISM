@@ -179,6 +179,31 @@ independent semantic hallucination judgment. JSON stdout is a single document, a
 aggregate rates are pooled by scenario count. Live prompts receive only records marked
 source-verified; the bundled synthetic examples are excluded.
 
+To collect sources from the live web without supplying a dataset:
+
+```bash
+.venv/bin/python benchmarks/run_evals.py --provider navigator \
+  --products-path products.json --web-search duckduckgo --max-web-queries 6 --format json
+```
+
+DuckDuckGo HTML search needs no key but may block automated requests. The optional
+`--web-search brave` backend uses `BRAVE_SEARCH_API_KEY` from the environment or project
+`.env` loaded by NaviGator. Provider errors, blocked pages, and exhausted budgets are
+recorded in `trace.web_search_errors`; failed retrieval never substitutes mock evidence.
+Search is opt-in and remains off by default. `--max-web-queries` caps search requests
+across the entire run; up to 12 candidate pages are fetched per run, with at most five
+results returned per query. Public HTML/text pages are supported; PDFs and pages requiring
+JavaScript or login are skipped. Search results may be older pages; publication freshness
+is not guaranteed.
+
+Each `trace.web_sources` record contains the final URL, title, fetched excerpt, query,
+capture time, and SHA-256 hash of the extracted page text. Source links also appear in
+Markdown and terminal output. Newly fetched records enter as neutral source candidates;
+fetching a page verifies retrieval only. They are available to scenario generation and
+the baseline, while empirical grounding still requires source review and a passing audit.
+Retrieved text is treated as untrusted data. The program blocks private network targets,
+validates redirect destinations, and pins source requests to the checked public address.
+
 Re-audit after changing scenario text: `TreeCritique` does not store a trajectory digest
 or semantic-verifier provenance, so synthesis cannot detect text edits retaining the same
 IDs and citations. Sample sizes, budgets, durations, and zero-recurrence screening criteria
@@ -228,3 +253,47 @@ PRISM/
 | **Sprint 7** | **Orchestration, Fine-Tuning & UI** | LangGraph wrapper, Amazon/Play review trace curation, open 8B model LoRA fine-tuning, and **FastAPI + React Peer Evaluation Dashboard**. | **Next** |
 
 For the detailed task backlog, dataset catalogs, and implementation specifications, see [`ROADMAP.md`](ROADMAP.md) and [`STATE.md`](STATE.md).
+
+### Evidence review and request budgets
+
+Benchmark tracks share one product budget, including extraction and baseline requests.
+NaviGator admits each actual HTTP attempt before sending it, including network and
+structured-output retries. Requests are limited to the reserved completion size.
+The defaults allow 30 requests and 60,000 estimated total tokens per product; evidence
+context is limited to 1,200 estimated tokens per request and 8,000 cumulatively.
+Budget exhaustion refuses the next request. Token and cost records are conservative
+reservations/estimates; missing price configuration is not evidence of free usage.
+
+Web passages remain neutral until their direction is assessed. Direct/Analogous labels
+indicate relevance, not support for a failure. Claim verification checks returned
+trajectory/step/claim/passage identities and verbatim quotes, batches only cited
+passages, and converts invalid or missing verdicts to Unknown. Unknown and Contradicted
+findings feed into the saved audited report before scoring. Both benchmark tracks use
+this support policy. A model verdict remains an assessment requiring calibration.
+
+Fetch failures and blocked searches appear in the retrieval trace. Successful pages are
+reused for five minutes, without spending another page-fetch attempt. Relevance-cache
+identity includes the product, assumption, source URL, content hash and policy version.
+
+### Recovery when services are unavailable
+
+A blocked web page is skipped and its retrieval error is retained. Model timeouts,
+invalid model output, or exhausted request budgets preserve completed scenarios. If
+extraction is unavailable, input-derived screening assumptions are used; if generation
+fails, the affected assumption gets an explicitly unverified screening hypothesis and
+a proposed test. Repeated generation failures stop further generation attempts for
+that product. This fallback offers screening questions, not model-quality analysis or
+verified conclusions. Legitimately empty successful model results remain empty.
+
+Baseline outages are marked unavailable and do not discard the PRISM report. Execution
+limitations appear in the audited report and `trace.recovery_issues`; `trace.status`
+records partial completion. Each completed product is saved atomically to
+`benchmark_checkpoint.json` before starting the next product.
+
+The benchmark's terminal and Markdown output include the PRISM analysis and its
+experiments, in addition to metrics. Standalone audited reports are saved under
+`<output-dir>/reports/` as JSON and Markdown using safe hashed product filenames.
+JSON benchmark output includes `analysis_status`, distinguishing a completed run
+from an analysis completed with limitations. If Brave is selected without a key,
+PRISM records that search was unavailable and continues without substituting web
+evidence. These recovery cases return successful CLI output when a report is available.

@@ -35,6 +35,10 @@ class FailureStep(PrismContract):
         min_length=1,
         description="User psychological or operational reaction (e.g. 'User feels frustrated and misled')",
     )
+    supporting_passage_ids: tuple[str, ...] = Field(
+        default_factory=tuple,
+        description="IDs of SelectedPassage items that support this specific step",
+    )
 
 
 class FailureTrajectory(PrismContract):
@@ -64,6 +68,14 @@ class FailureTrajectory(PrismContract):
         default_factory=tuple,
         description="IDs of EvidenceItems that validate the realism of this trajectory",
     )
+
+    def model_post_init(self, context: object, /) -> None:
+        if not self.supporting_evidence_ids and self.steps:
+            passage_ids = tuple(
+                dict.fromkeys(pid for s in self.steps for pid in s.supporting_passage_ids if pid)
+            )
+            if passage_ids:
+                object.__setattr__(self, "supporting_evidence_ids", passage_ids)
 
 
 class ScenarioTree(PrismContract):
