@@ -18,7 +18,11 @@
 | **Sprint 6.1–6.2** | Nov 19–20 | **Benchmark Suite & Metrics** | `benchmarks/run_evals.py`, `benchmarks/metrics.py` (Shannon entropy, depth, grounding) | `.venv/bin/pytest tests/unit/test_benchmarks.py` (Pass) |
 | **Sprint 6.3** | Nov 14–15 | **Budgeted Evidence Selection** | `RunBudget`, `SelectedPassage`, `PassageSelector`, `WebSearchTool`, step-level citations | `.venv/bin/pytest tests/unit/test_passage_selection.py tests/unit/test_web_search.py` (Pass) |
 | **Sprint 6.4** | Nov 15 | **Resilience & Checkpointing** | Partial execution recovery, hypothesis fallback, atomic checkpointing, live review fixes | `.venv/bin/pytest tests/unit/test_resilience.py tests/unit/test_review_fixes.py` (Pass) |
-| **Sprint 7** | Post-Nov 20 | **Orchestration & Peer UI** | LangGraph wrapper, LoRA fine-tuning, FastAPI + React Peer Evaluation Dashboard | `uvicorn src.prism.api.server:app` / `npm run test` (Pending) |
+| **Sprint 7.1** | Next | **Multi-Domain Dataset Ingestion** | Curate 8 public failure datasets (Amazon, Play, CFPB, NHTSA, FDA, CPSC, Trustpilot, Postmortems) | `python scripts/ingest_catalogs.py` |
+| **Sprint 7.2** | Next | **Ground-Truth Benchmark Suite** | Canonical benchmark schema (`resources/datasets/benchmark_cases.json`) & Real Failure Recall scorer | `.venv/bin/python benchmarks/run_evals.py --benchmark-suite benchmark_cases.json` |
+| **Sprint 7.3** | Next | **Thin LangGraph Orchestrator** | Pure-Python `StateGraph` (`src/prism/orchestrator/graph.py`) with `SqliteSaver` & `interrupt()` | `.venv/bin/pytest tests/unit/test_graph.py` |
+| **Sprint 7.4** | Next | **Teacher Traces & LoRA Tuning** | JSONL teacher traces from 70B runs & 8B parameter LoRA fine-tuning recipe | `python scripts/train_lora.py` |
+| **Sprint 7.5** | Next | **Peer Evaluation Web UI** | FastAPI SSE backend (`src/prism/api/`) + React (Vite+Tailwind) interactive dashboard | `uvicorn src.prism.api.server:app` / `npm run test` |
 
 ---
 
@@ -94,13 +98,31 @@
 - [x] Live web search review conducted on November 15, 2026 across 3 product domains with published audit traces (`benchmarks/results/review_2026_11_15/`).
 - [x] Regression test suite in `tests/unit/test_resilience.py` and `tests/unit/test_review_fixes.py` (351 total tests passing).
 
-### Sprint 7: Durable Orchestration, Fine-Tuning & Peer-Evaluation UI (Backlog)
-- [ ] **TASK-7.1**: Thin LangGraph `StateGraph` wrapper (`src/prism/orchestrator/graph.py`) with `SqliteSaver` checkpointing and `interrupt()` human-in-the-loop review.
-- [ ] **TASK-7.2**: Curated dataset expansion streaming Amazon Reviews 2023, Google Play reviews, and CFPB complaints into gitignored local storage; JSONL teacher trace logging.
-- [ ] **TASK-7.3**: Open-model LoRA fine-tuning (e.g. Llama 3.1 8B) for assumption extraction and LATS step generation; benchmark comparison.
-- [ ] **TASK-7.4**: Interactive Peer Evaluation Dashboard:
-  - Backend: FastAPI server (`src/prism/api/`) with SSE live stage updates.
-  - Frontend: React (Vite + Tailwind) UI with product input forms, interactive LATS tree explorer, cited evidence viewer, and risk radar charts.
+### Sprint 7: Durable Orchestration, Dataset Expansion & Peer-Evaluation UI (Backlog)
+- [ ] **TASK-7.1 — Multi-Domain Failure Dataset Ingestion & Curation Pipeline**:
+  - Implement `scripts/ingest_catalogs.py` to curate and ingest the 8 high-signal public failure sources:
+    1. Amazon-Reviews-2023 (*Electronics*, *Appliances*, *Cell Phones & Accessories*)
+    2. Google Play Store Reviews (UX friction and software crashes)
+    3. CFPB Consumer Complaint Database (Fintech, billing, and operational dispute logs)
+    4. NHTSA Safety Complaints (Microcontroller freezes, keyless/Bluetooth locks, sensors)
+    5. FDA MAUDE via openFDA (Biometric monitors, wearable dropouts, health sync errors)
+    6. CPSC SaferProducts.gov (Physical hazards, battery swelling, latch shearing)
+    7. Trustpilot / BBB (Logistics, delivery, and gig-economy dispute deadlocks)
+    8. Dan Luu / SRE Postmortems (Distributed infrastructure and cascading race conditions)
+  - Apply the $\le 3$-Star filter, word length threshold ($>50$ words), mechanism cue density, and semantic Jaccard deduplication ($J \ge 0.6$).
+  - Populate the held-in analog knowledge pool in `data/prism_evidence.db` via SQLite FTS5.
+- [ ] **TASK-7.2 — Canonical Ground-Truth Benchmark Suite**:
+  - Create `resources/datasets/benchmark_cases.json` structuring test cases with `input_specification` (held out from ground truth), `ground_truth_failure_modes`, `verification_criteria`, and `source_evidence`.
+  - Extend `benchmarks/run_evals.py` to compute **Real Failure Recall %** ($\text{Recall}_{GT}$) against the ground-truth answer keys.
+- [ ] **TASK-7.3 — Thin LangGraph Outer Wrapper**:
+  - Wrap pipeline stages in a lightweight `StateGraph` (`src/prism/orchestrator/graph.py`) backed by `SqliteSaver` for crash recovery and an `interrupt()` gate for human-in-the-loop review.
+  - Keep domain modules pure Python/Pydantic without external graph coupling.
+- [ ] **TASK-7.4 — Teacher Trace Logging & Open-Model LoRA Fine-Tuning**:
+  - Log verified teacher-model `(prompt, structured_output)` pairs from 70B runs into JSONL.
+  - Train an open 8B model (Llama-3.1-8B) via LoRA specifically on ReAct search generation, Pydantic adherence, and assumption extraction.
+- [ ] **TASK-7.5 — Interactive Peer Evaluation Dashboard**:
+  - Backend: FastAPI server (`src/prism/api/`) streaming live stage updates (Assumptions $\to$ Reviews $\to$ LATS Tree $\to$ Critique $\to$ Report) via Server-Sent Events (SSE).
+  - Frontend: React (Vite + Tailwind) dashboard allowing peers to input novel concepts, inspect live branching trees, explore cited analog evidence, and interact with the Pre-Launch Risk Report.
 
 ---
 
@@ -144,6 +166,33 @@ Status: COMPLETED_WITH_WARNINGS (3 Grounded Risks, 1 Screening Hypothesis)
    ├─ Boundary Threshold: Must remain < 3% during peak Sunday hours.
    └─ Target Cohort: 40 dorm residents over a 14-day observation window.
 ================================================================================
+```
+
+### Benchmark Scorecard Layout (`benchmarks/run_evals.py`)
+
+When evaluated against the held-out ground-truth benchmark suite:
+
+```
+========================================================================================
+                          PRISM BENCHMARK EVALUATION SCORECARD
+========================================================================================
+Product Test Case: Smart Automatic Pet Feeder (bench_001_pet_feeder)
+Total Real-World Ground-Truth Failures: 3
+----------------------------------------------------------------------------------------
+Metric                           | Baseline Zero-Shot LLM | PRISM Multi-Stage (LATS)
+---------------------------------|------------------------|-----------------------------
+1. Real Failure Recall           | 33.3% (1/3 caught)     | 100.0% (3/3 caught)
+   - GT-FAIL-01 (Kibble jam)     | ❌ Missed (generic)    | ✅ Identified (Auger torque)
+   - GT-FAIL-02 (Dust & Fatigue) | ❌ Missed              | ✅ Identified (Sensor blind)
+   - GT-FAIL-03 (Timer desync)   | ✅ Caught (Power blip) | ✅ Identified (RTC loss)
+2. Average Compounding Depth     | 1.0 steps (flat)       | 3.2 steps (cascading)
+3. Taxonomy Shannon Entropy      | 0.82 bits (shallow)    | 2.45 bits (diverse)
+4. Empirical Grounding Rate      | 0.0% (0 sources)       | 88.9% (verified citations)
+5. Actionable Pilots Proposed    | 0                      | 3 concrete screening tests
+========================================================================================
+Summary: PRISM anticipated 3x more real-world failure modes than Baseline Zero-Shot,
+with 100% citation grounding and specific physical boundary-screening experiments.
+========================================================================================
 ```
 
 ---

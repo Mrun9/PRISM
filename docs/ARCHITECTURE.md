@@ -248,7 +248,118 @@ Compares PRISM multi-stage execution (Track A) against a zero-shot baseline (Tra
 
 ---
 
-## 4. Module Directory Structure
+## 4. Empirical Ground-Truth Benchmark Architecture & Dataset Ingestion Protocol
+
+```mermaid
+flowchart TD
+    classDef raw fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
+    classDef proc fill:#0f172a,stroke:#64748b,stroke-width:1.5px,color:#f8fafc;
+    classDef pool fill:#1e1b4b,stroke:#818cf8,stroke-width:1.5px,color:#f8fafc;
+    classDef eval fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#f8fafc;
+
+    subgraph RawSources ["8 Multi-Domain Public Failure Datasets"]
+        R1["Amazon-Reviews-2023 (Hardware/IoT)"]:::raw
+        R2["Google Play Reviews (Mobile UX/Bugs)"]:::raw
+        R3["CFPB Consumer Complaints (Fintech/Ops)"]:::raw
+        R4["NHTSA Safety Complaints (Sensors/Vehicle)"]:::raw
+        R5["FDA MAUDE (Wearables/Digital Health)"]:::raw
+        R6["CPSC SaferProducts (Hardware Hazards)"]:::raw
+        R7["Trustpilot / BBB (Logistics/Marketplaces)"]:::raw
+        R8["SRE Postmortems (Distributed Software)"]:::raw
+    end
+
+    RawSources --> Filter["Curation Pipeline<br/>• Rating <= 3 Stars<br/>• Text > 50 words with mechanism cues<br/>• Semantic Jaccard Deduplication"]:::proc
+
+    Filter --> Split{"Dataset Partitioning"}:::proc
+
+    Split -->|Domain-Agnostic Analogs| HeldIn[("Held-In Analog Evidence Pool<br/>(data/prism_evidence.db: SQLite FTS5)<br/>Available to ReAct during runtime")]:::pool
+
+    Split -->|Target Test Products| HeldOut[("Held-Out Evaluation Suite<br/>(resources/datasets/benchmark_cases.json)<br/>Withheld from PRISM & Baseline")]:::eval
+
+    HeldIn -. Runtime Analog Retrieval .-> PRISM["PRISM Execution Engine<br/>(ReAct + WebSearch + LATS)"]:::proc
+    PRISM --> Output["Generated Failure Trajectories"]:::proc
+
+    Output & HeldOut --> Scorer["Benchmark Evaluator<br/>• Real Failure Recall %<br/>• Compounding Depth<br/>• Citation Grounding %"]:::eval
+```
+
+### 1. The 8 Multi-Domain High-Signal Public Sources
+To ensure comprehensive coverage without domain blindness, PRISM draws from eight curated public corpora:
+1. **Hardware & IoT**: [Amazon-Reviews-2023](https://amazon-reviews-2023.github.io/) (*Electronics*, *Appliances*, *Cell Phones & Accessories*).
+2. **Mobile UX & App Friction**: Google Play Reviews (e.g. [Amiri/Google-Play-Reviews](https://huggingface.co/datasets/Amiri/Google-Play-Reviews-for-Sentiment-Analysis)).
+3. **Fintech & Service Operations**: [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/).
+4. **Physical Safety & Connected Vehicles**: [NHTSA Safety Complaints](https://www.nhtsa.gov/nhtsa-datasets-and-apis).
+5. **Wearables & Digital Health**: [FDA MAUDE Database via openFDA](https://open.fda.gov/apis/device/event/).
+6. **Consumer Product Safety & Recalls**: [CPSC SaferProducts.gov](https://www.saferproducts.gov/).
+7. **Logistics & Multi-Sided Marketplaces**: Trustpilot / Better Business Bureau public 1–2 star review ingests.
+8. **Cloud Infrastructure & API Failures**: [Dan Luu / SRE Public Postmortems Archive](https://github.com/danluu/post-mortems).
+
+### 2. The $\le 3$-Star Ingestion & Curation Pipeline
+Raw review datasets are heavily biased toward shipping complaints or empty ratings. The curation pipeline applies three filters:
+1. **Rating Bound ($\le 3$ Stars)**:
+   - **1-Star**: Catastrophic structural breakdowns and hardware burns.
+   - **2-Star**: Severe user friction, UX confusion, and churn triggers.
+   - **3-Star**: Subtle conditional boundary failures and user-invented workarounds (*"Great product BUT jams if kibble exceeds 12mm"*).
+2. **Mechanism Cue Density**: Paragraphs must contain at least one causal failure verb (*jammed*, *disconnected*, *timed out*, *stripped*, *sheared*, *rebooted*, *desync*, *workaround*, *muted*).
+3. **Semantic Jaccard Deduplication**: Reviews with $J(A, B) \ge 0.6$ are grouped, retaining the highest-information exemplar to maximize taxonomy diversity.
+
+### 3. Canonical Benchmark Dataset Schema (`benchmark_cases.json`)
+Every benchmark evaluation case defines an input pitch, ground-truth failure modes, and automated verification criteria:
+
+```json
+{
+  "benchmark_id": "bench_001_pet_feeder",
+  "domain": "CONNECTED_HARDWARE_IOT",
+  "input_specification": {
+    "name": "Smart Automatic Pet Feeder",
+    "one_liner": "Scheduled pet food dispenser with Wi-Fi, optical sensor, and companion app.",
+    "description": "Dispenses programmable portions of dry kibble. Features optical anti-jamming and battery backup.",
+    "target_personas": [
+      {
+        "role": "Working Pet Parent",
+        "pain_points": "Long hospital shifts; anxious about dog missing dinner",
+        "friction_tolerance": 0.3
+      }
+    ],
+    "features": [
+      {"name": "Rotary Auger Dispenser", "critical_dependencies": ["Motor torque", "Kibble size"]},
+      {"name": "Optical Anti-Jam Sensor", "critical_dependencies": ["Clean optical lens"]}
+    ],
+    "operational_context": "Kitchen; temperature 60-85°F, ambient humidity 40-80%."
+  },
+  "ground_truth_failure_modes": [
+    {
+      "failure_id": "GT-FAIL-01",
+      "taxonomy_dimension": "OPERATIONS_AND_SCALABILITY",
+      "canonical_title": "Kibble clumping and motor stall under ambient humidity",
+      "underlying_mechanism": "Oily kibble absorbs ambient humidity, clumps at the funnel neck, and stalls the 5V DC motor.",
+      "severity": "CRITICAL",
+      "verification_criteria": [
+        "must identify kibble moisture or oil clumping",
+        "must identify motor torque stall or gear shearing"
+      ],
+      "source_evidence": [
+        {
+          "source_dataset": "Amazon-Reviews-2023",
+          "product_ref": "B08PETLIBRO",
+          "star_rating": 2,
+          "verbatim_quote": "In the summer, kibble absorbed moisture and stuck together. Plastic gears stripped trying to turn.",
+          "source_url": "https://amazon.com/dp/B08PETLIBRO"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### 4. Ground-Truth Evaluation Metrics
+When evaluated against the benchmark:
+1. **Real Failure Recall ($\text{Recall}_{GT}$)**:
+   $$\text{Recall}_{GT} = \frac{\sum_{j=1}^K \mathbb{I}(\text{GT Failure}_j \text{ satisfied by at least 1 generated scenario})}{K}$$
+2. **False Alarm / Generic Fluff Rate**: Percentage of generated scenarios that fail both the empirical citation audit and ground-truth alignment.
+
+---
+
+## 5. Module Directory Structure
 
 ```
 PRISM/

@@ -79,24 +79,37 @@ See `STATE.md` for modified files and verification. Next: **TASK-7.1**.
 
 ---
 
-## Sprint 7 / Phase 2 (Post-Sprint 6): Durable Orchestration & Model Fine-Tuning
-> **Sequencing Principle:** Complete Sprint 5 (end-to-end synthesis & CLI) and Sprint 6 (quantitative benchmark baseline) in pure Python first before introducing outer orchestration wrappers or model fine-tuning.
+## Sprint 7 / Phase 2 (Post-Sprint 6): Durable Orchestration, Dataset Expansion & Peer Evaluation
+> **Sequencing Principle:** Complete Sprints 0–6 (pure Python multi-stage pipeline, budgeted web search, and quantitative baseline) before introducing outer graph wrappers, LoRA tuning, or web dashboards.
 
-- [ ] **TASK-7.1 — Thin LangGraph Outer Wrapper (Optional Orchestrator)**:
+- [ ] **TASK-7.1 — Multi-Domain Failure Dataset Curation & Ingestion Pipeline**:
+  - Ingest and curate the 8 high-signal public failure corpora:
+    1. **Hardware / IoT:** [McAuley-Lab/Amazon-Reviews-2023](https://amazon-reviews-2023.github.io/) (*Electronics*, *Appliances*, *Cell Phones & Accessories*).
+    2. **Mobile UX / Software Friction:** Google Play Reviews ([Amiri/Google-Play-Reviews](https://huggingface.co/datasets/Amiri/Google-Play-Reviews-for-Sentiment-Analysis)).
+    3. **Financial / Service Operations:** [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/).
+    4. **Safety & Connected Vehicles:** [NHTSA Safety Complaints](https://www.nhtsa.gov/nhtsa-datasets-and-apis).
+    5. **Medical Devices & Wearables:** [FDA MAUDE Adverse Events via openFDA](https://open.fda.gov/apis/device/event/).
+    6. **Product Safety & Hazards:** [CPSC SaferProducts.gov](https://www.saferproducts.gov/).
+    7. **Logistics & Marketplace Disputes:** Trustpilot / Better Business Bureau 1–2 star public ingests.
+    8. **Distributed Infrastructure Outages:** [Dan Luu / SRE Public Postmortems](https://github.com/danluu/post-mortems).
+  - Apply the $\le 3$-star filter, word length cutoff ($>50$ words), mechanism keyword scoring, and semantic Jaccard deduplication ($J \ge 0.6$).
+  - Populate the held-in analog knowledge pool in `data/prism_evidence.db` (SQLite FTS5).
+
+- [ ] **TASK-7.2 — Canonical Ground-Truth Benchmark Suite & Recall Evaluator**:
+  - Author canonical benchmark cases in `resources/datasets/benchmark_cases.json` structuring test cases with `input_specification` (held out from ground truth), `ground_truth_failure_modes`, `verification_criteria`, and `source_evidence`.
+  - Extend `benchmarks/run_evals.py` to automatically compute **Real Failure Recall %** ($\text{Recall}_{GT}$) against ground-truth failure modes, comparing PRISM against Baseline Zero-Shot.
+
+- [ ] **TASK-7.3 — Thin LangGraph Outer Wrapper (Optional Orchestrator)**:
   - Keep core PRISM modules (`assumption_engine`, `investigator`, `explorer`, `simulator`, `orchestrator`, `synthesizer`) pure Python/Pydantic without rewriting domain algorithms.
   - Wrap only the 5 top-level pipeline stages (`extract` -> `investigate` -> `explore` -> `critique/replan` -> `synthesize`) in a thin LangGraph `StateGraph` (`src/prism/orchestrator/graph.py`) backed by `SqliteSaver` for crash recovery and `interrupt()` before synthesis for human-in-the-loop citation review and trace visualization.
   - Store only JSON-serializable Pydantic models/IDs in graph state; keep `EvidenceStore` external via `db_path`.
-- [ ] **TASK-7.2 — Curated Dataset Expansion & Trace Logging**:
-  - Stream/sample external corpora into local gitignored storage (`data/`) rather than committing raw multi-GB archives, and expand `resources/sample_products.json` with held-out evaluation splits.
-  - Target public datasets (mapped to `EvidenceSourceType`):
-    - **Hardware / Consumer Products (`APP_REVIEWS`, `COMPLAINT_DATASET`):** [McAuley-Lab/Amazon-Reviews-2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) ([Docs](https://amazon-reviews-2023.github.io/)) — stream subsets `raw_review_Electronics`, `raw_review_Cell_Phones_and_Accessories`, `raw_review_Appliances` + `raw_meta_*` (1–2 star vulnerability vs. 4–5 star feasibility/contradictory examples).
-    - **App Store UX Friction & Bug Reports (`APP_REVIEWS`):** Maalej & Panichella labeled app review datasets (MAST / Mendeley Data replication packages), [Amiri/Google-Play-Reviews-for-Sentiment-Analysis](https://huggingface.co/datasets/Amiri/Google-Play-Reviews-for-Sentiment-Analysis), and [Gopalatius/google-play-review](https://huggingface.co/datasets/Gopalatius/google-play-review).
-    - **Workflow, Service & Safety Failure Narratives (`COMPLAINT_DATASET`):** [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/) ([API](https://cfpb.github.io/api/ccdb/api.html), HF mirror [claritystorm/cfpb-consumer-complaints](https://huggingface.co/datasets/claritystorm/cfpb-consumer-complaints)), [determined-ai/customers-complaints](https://huggingface.co/datasets/determined-ai/customers-complaints), and [emperor-mew/nhtsa-complaints](https://huggingface.co/datasets/emperor-mew/nhtsa-complaints).
-  - Log verified teacher-model `(prompt, structured_output)` traces from Sprint 6 runs into JSONL for supervised fine-tuning / preference tuning (targeting assumption extraction, LATS step generation, and critic claim verification — not deterministic `PersonaSimulator` math).
-- [ ] **TASK-7.3 — Open-Model Fine-Tuning & Benchmark Comparison**:
-  - Fine-tune a smaller open model (e.g., Llama 3.1 8B / Qwen via LoRA on GPU) using the curated trace dataset and serve via an OpenAI-compatible endpoint (`NavigatorProvider(base_url=...)`).
-  - Benchmark against the Sprint 6 baseline (`benchmarks/run_evals.py`) on source-verified grounding, diversity, structured-output validity, and the unverified/flagged scenario proxy; add an independent claim-level judge before reporting semantic hallucination rates.
-- [ ] **TASK-7.4 — Interactive Peer Evaluation Dashboard (FastAPI + React)**:
-  - Build a decoupled client-server web interface for seamless peer evaluation without script re-execution crashes:
+
+- [ ] **TASK-7.4 — Teacher Trace Logging & Open-Model LoRA Fine-Tuning**:
+  - Log verified teacher-model `(prompt, structured_output)` traces from live 70B runs into JSONL.
+  - Fine-tune a smaller open model (e.g., Llama 3.1 8B via LoRA on GPU) targeting ReAct query generation, Pydantic schema adherence, and assumption extraction (not deterministic simulator math).
+  - Benchmark against the Sprint 6 baseline (`benchmarks/run_evals.py`) on source-verified grounding, diversity, and structured validity.
+
+- [ ] **TASK-7.5 — Interactive Peer Evaluation Dashboard (FastAPI + React)**:
+  - Build a decoupled client-server web interface for seamless peer evaluation:
     - **Backend (`src/prism/api/`)**: Lightweight FastAPI server consuming `ProductIdea`, running the pipeline asynchronously, and streaming live stage updates (Assumptions $\to$ Reviews $\to$ LATS Tree $\to$ Critique $\to$ Report) via Server-Sent Events (SSE).
     - **Frontend (`frontend/`)**: React (Vite + Tailwind) dashboard allowing peers to input novel product ideas, inspect live branching trees, explore cited analog evidence, and interact with the final Stress-Test Report (risk radar, cascading failure flowcharts, and pilot experiment matrix).

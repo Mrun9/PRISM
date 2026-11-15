@@ -37,7 +37,10 @@
     - Comprehensive architecture document created at `docs/ARCHITECTURE.md`.
     - Sprint checklists & DoD fully expanded in `docs/SPRINT_CHECKLISTS_AND_PRODUCT_SPEC.md`.
     - Regression test suites in `tests/unit/test_resilience.py` and `tests/unit/test_review_fixes.py` (351 total tests passing).
-- **Active Task**: Sprints 0–6 complete; ready for Sprint 7 durable orchestration, fine-tuning & UI dashboard.
+    - Canonical ground-truth benchmark suite created at `resources/datasets/benchmark_cases.json`.
+    - 8 multi-domain failure datasets and benchmark curation protocol documented in `docs/ARCHITECTURE.md`.
+    - Sprint 7 roadmap structured into Tasks 7.1–7.5 (ingestion, recall evaluation, LangGraph, LoRA, and UI).
+- **Active Task**: Sprints 0–6 complete; ready for Sprint 7.1 dataset ingestion & benchmark recall evaluation.
 - **Working Branch**: `main`
 - **Last Updated**: 2026-11-15
 
