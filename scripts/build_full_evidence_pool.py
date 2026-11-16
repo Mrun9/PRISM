@@ -333,6 +333,136 @@ def fetch_dan_luu_all(client: httpx.Client) -> list[dict[str, Any]]:
     return records
 
 
+def fetch_trustpilot_batch(client: httpx.Client, limit: int = 1200) -> list[dict[str, Any]]:
+    """Fetch verified Trustpilot low-star failure reviews."""
+    logger.info("Fetching Trustpilot low-star failure reviews...")
+    patterns = [
+        re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, cue.split())) + r"(?!\w)", re.IGNORECASE)
+        for cue in DEFAULT_CUES
+    ]
+    records: list[dict[str, Any]] = []
+
+    # Corpus A: Crawlfeeds Trustpilot 20K Sample
+    url_a = "https://huggingface.co/datasets/crawlfeeds/Trustpilot-Reviews-Dataset-20K-Sample/resolve/main/Trustpilot_Reviews_Dataset_Crawlfeeds.csv"
+    try:
+        resp = client.get(url_a)
+        if resp.status_code == 200:
+            reader = csv.DictReader(io.StringIO(resp.text))
+            for idx, row in enumerate(reader):
+                try:
+                    rating = float(row.get("rating", 5))
+                    if rating <= 3.0 and row.get("language") == "en":
+                        title = row.get("review_title", "Trustpilot Review")
+                        body = row.get("review_text", "")
+                        text = f"{title} {body}".strip()
+                        if len(WORD_RE.findall(text)) >= 25 and any(
+                            p.search(text) for p in patterns
+                        ):
+                            company = row.get("name") or "Service / Hardware Provider"
+                            ref = (
+                                row.get("trustpilot_company_page")
+                                or f"https://www.trustpilot.com/review/{company.replace(' ', '').lower()}.com"
+                            )
+                            records.append(
+                                {
+                                    "review_id": f"tp_crawlfeeds_{idx}",
+                                    "product": company,
+                                    "title": f"Trustpilot ({company}): {title}",
+                                    "text": text,
+                                    "rating": rating,
+                                    "source_url": ref,
+                                    "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+                                }
+                            )
+                            if len(records) >= limit:
+                                break
+                except (ValueError, TypeError):
+                    continue
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Trustpilot corpus A error: %s", exc)
+
+    # Corpus B: Kerassy 123K Trustpilot (Range chunk)
+    if len(records) < limit:
+        url_b = "https://huggingface.co/datasets/Kerassy/trustpilot-reviews-123k/resolve/main/trustpilot_reviews_2005.csv"
+        try:
+            resp = client.get(url_b, headers={"Range": "bytes=0-20000000"})
+            if resp.status_code in (200, 206):
+                reader = csv.DictReader(io.StringIO(resp.text))
+                for idx, row in enumerate(reader):
+                    try:
+                        rating = float(row.get("stars", 5))
+                        if rating <= 3.0:
+                            title = row.get("title", "Trustpilot Review")
+                            body = row.get("review", "")
+                            text = f"{title} {body}".strip()
+                            if len(WORD_RE.findall(text)) >= 25 and any(
+                                p.search(text) for p in patterns
+                            ):
+                                company = row.get("company") or "Service Provider"
+                                records.append(
+                                    {
+                                        "review_id": f"tp_kerassy_{idx}",
+                                        "product": company,
+                                        "title": f"Trustpilot ({company}): {title}",
+                                        "text": text,
+                                        "rating": rating,
+                                        "source_url": f"https://www.trustpilot.com/review/{company}",
+                                        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+                                    }
+                                )
+                                if len(records) >= limit:
+                                    break
+                    except (ValueError, TypeError):
+                        continue
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Trustpilot corpus B error: %s", exc)
+
+    logger.info("Collected %d Trustpilot failure records", len(records))
+    return records
+
+
+def fetch_cfpb_batch(client: httpx.Client, limit: int = 2500) -> list[dict[str, Any]]:
+    """Fetch consumer complaint failure narratives from CFPB public dataset."""
+    logger.info("Fetching CFPB consumer complaint narratives...")
+    patterns = [
+        re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, cue.split())) + r"(?!\w)", re.IGNORECASE)
+        for cue in DEFAULT_CUES
+    ]
+    records: list[dict[str, Any]] = []
+    url = "https://huggingface.co/datasets/Johnade/consumer_complaints_cfpb/resolve/main/train_consumer_complaints.csv"
+
+    try:
+        resp = client.get(url, headers={"Range": "bytes=0-15000000"})
+        if resp.status_code in (200, 206):
+            reader = csv.DictReader(io.StringIO(resp.text))
+            for idx, row in enumerate(reader):
+                narrative = row.get("consumer_complaint_narrative", "").strip()
+                subissue = row.get("subissue") or "Transaction Friction"
+                if len(WORD_RE.findall(narrative)) >= 25 and any(
+                    p.search(narrative) for p in patterns
+                ):
+                    records.append(
+                        {
+                            "complaint_id": f"cfpb_{idx}",
+                            "product": f"Financial / Payment Service ({subissue})",
+                            "title": f"CFPB Complaint #{idx} - {subissue}",
+                            "description": narrative,
+                            "source_url": (
+                                f"https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/{idx}"
+                            ),
+                            "domain": "FINTECH_AND_SERVICE_OPERATIONS",
+                            "rating": 1,
+                        }
+                    )
+                    if len(records) >= limit:
+                        break
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("CFPB fetch error: %s", exc)
+
+    logger.info("Collected %d CFPB consumer complaint records", len(records))
+    return records
+
+
 def main() -> int:
     start_time = time.time()
     logger.info("Starting Full-Scale Evidence Pool Builder -> %s", DB_PATH)
@@ -342,34 +472,52 @@ def main() -> int:
         follow_redirects=True,
         headers={"User-Agent": USER_AGENT},
     ) as client:
-        # 1. Hardware: Amazon 6 Multi-Domain Categories
-        amz_appliances = stream_amazon_category(client, "Appliances", target_count=500)
-        amz_electronics = stream_amazon_category(client, "Electronics", target_count=500)
-        amz_phones = stream_amazon_category(client, "Cell_Phones_and_Accessories", target_count=500)
-        amz_auto = stream_amazon_category(client, "Automotive", target_count=500)
-        amz_tools = stream_amazon_category(client, "Tools_and_Home_Improvement", target_count=500)
-        amz_pets = stream_amazon_category(client, "Pet_Supplies", target_count=500)
+        # 1. Hardware: Amazon 12 Multi-Domain Categories
+        amazon_categories = [
+            "Appliances",
+            "Electronics",
+            "Cell_Phones_and_Accessories",
+            "Automotive",
+            "Tools_and_Home_Improvement",
+            "Pet_Supplies",
+            "Industrial_and_Scientific",
+            "Office_Products",
+            "Musical_Instruments",
+            "Sports_and_Outdoors",
+            "Home_and_Kitchen",
+            "Video_Games",
+        ]
+        amazon_all: list[dict[str, Any]] = []
+        for cat in amazon_categories:
+            amazon_all.extend(stream_amazon_category(client, cat, target_count=800))
 
         # 2. Mobile UX: Google Play Reviews
-        gplay_reviews = fetch_full_google_play(client, max_per_star=800)
+        gplay_reviews = fetch_full_google_play(client, max_per_star=1000)
 
-        # 3. Cloud & Infrastructure: Dan Luu Postmortems
+        # 3. Customer Service & Service Friction: Trustpilot
+        trustpilot = fetch_trustpilot_batch(client, limit=1200)
+
+        # 4. Financial & Payment Systems: CFPB Complaints
+        cfpb = fetch_cfpb_batch(client, limit=2500)
+
+        # 5. Cloud & Infrastructure: Dan Luu Postmortems
         postmortems = fetch_dan_luu_all(client)
 
-        # 4. Vehicles & Sensors: NHTSA Complaints
+        # 6. Vehicles & Sensors: NHTSA Complaints
         nhtsa = fetch_nhtsa_batch(client)
 
-        # 5. Wearables & Medical: openFDA MAUDE
+        # 7. Wearables & Medical: openFDA MAUDE
         openfda = fetch_openfda_batch(client, total_events=400)
 
-        # 6. Safety & Hazards: CPSC Recalls
+        # 8. Safety & Hazards: CPSC Recalls
         cpsc = fetch_cpsc_batch(client, limit=350)
 
-    # Combine corpora by domain for curation and deduplication
-    amazon_all = amz_appliances + amz_electronics + amz_phones + amz_auto + amz_tools + amz_pets
+    # Combine corpora by domain for curation and deduplication across all 8 public datasets
     corpora: list[tuple[str, str, list[dict[str, Any]]]] = [
         ("amazon", "CONNECTED_HARDWARE_IOT", amazon_all),
         ("google_play", "MOBILE_UX_AND_SOFTWARE_FRICTION", gplay_reviews),
+        ("trustpilot", "CUSTOMER_SERVICE_AND_OPERATIONS", trustpilot),
+        ("cfpb", "FINTECH_AND_SERVICE_OPERATIONS", cfpb),
         ("dan_luu_postmortems", "CLOUD_INFRASTRUCTURE_AND_APIS", postmortems),
         ("nhtsa", "PHYSICAL_SAFETY_AND_VEHICLES", nhtsa),
         ("fda", "WEARABLES_AND_DIGITAL_HEALTH", openfda),

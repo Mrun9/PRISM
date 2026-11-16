@@ -467,6 +467,8 @@ def _source_type(value: str) -> EvidenceSourceType:
         "amazon_reviews_2023": EvidenceSourceType.APP_REVIEWS,
         "google_play": EvidenceSourceType.APP_REVIEWS,
         "google_play_reviews": EvidenceSourceType.APP_REVIEWS,
+        "trustpilot": EvidenceSourceType.APP_REVIEWS,
+        "trustpilot_reviews": EvidenceSourceType.APP_REVIEWS,
         "reviews": EvidenceSourceType.APP_REVIEWS,
         "cfpb": EvidenceSourceType.COMPLAINT_DATASET,
         "nhtsa": EvidenceSourceType.COMPLAINT_DATASET,
