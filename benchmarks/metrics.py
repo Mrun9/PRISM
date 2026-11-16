@@ -358,13 +358,20 @@ def _scenario_text(scenario: Any) -> str:
 def _matches_criterion(scenario_tokens: tuple[str, ...], criterion: str) -> bool:
     text = _CRITERION_PREFIX_RE.sub("", criterion.strip())
     alternatives = re.split(r"\s*,\s*|\s+or\s+", text, flags=re.IGNORECASE)
+    scenario_set = set(scenario_tokens)
     for alternative in alternatives:
         phrase = _recall_tokens(alternative)
-        if phrase and any(
+        if not phrase:
+            continue
+        if any(
             scenario_tokens[index : index + len(phrase)] == phrase
             for index in range(len(scenario_tokens) - len(phrase) + 1)
         ):
             return True
+        if len(phrase) >= 2 and set(phrase).issubset(scenario_set):
+            positions = [i for i, tok in enumerate(scenario_tokens) if tok in phrase]
+            if positions and (max(positions) - min(positions) <= len(phrase) + 6):
+                return True
     return False
 
 

@@ -120,6 +120,18 @@ def _read_evidence_dataset(dataset_path: Path | None = None) -> list[dict[str, A
 
 def load_verified_evidence_ids(dataset_path: Path | None = None) -> set[str]:
     """Only explicitly reviewed, item-level HTTPS source links qualify as empirical sources."""
+    path = _dataset_path(dataset_path)
+    if path.suffix in {".db", ".sqlite", ".sqlite3"}:
+        if not path.exists():
+            return set()
+        with EvidenceStore(path) as store:
+            return {
+                item.id
+                for item in store.list_all()
+                if item.verified
+                and isinstance(item.source_reference, str)
+                and item.source_reference.startswith("https://")
+            }
     return {
         str(item["id"])
         for item in _read_evidence_dataset(dataset_path)
@@ -132,6 +144,12 @@ def load_verified_evidence_ids(dataset_path: Path | None = None) -> set[str]:
 
 def load_curated_analog_evidence(dataset_path: Path | None = None) -> list[EvidenceItem]:
     """Load synthetic analog examples and any manually source-verified records."""
+    path = _dataset_path(dataset_path)
+    if path.suffix in {".db", ".sqlite", ".sqlite3"}:
+        if not path.exists():
+            return []
+        with EvidenceStore(path) as store:
+            return store.list_all()
     items: list[EvidenceItem] = []
     for entry in _read_evidence_dataset(dataset_path):
         source_raw = str(entry.get("source", "")).lower()
@@ -673,8 +691,21 @@ def run_prism_track(
 
     # Run batched claim verification on generated trajectories
     critic = ReflexionCritic(evidence_store=evidence_store)
+    passages_for_verification = list(all_selected_passages)
+    if not passages_for_verification and report.evidence_gathered:
+        passages_for_verification = [
+            SelectedPassage(
+                passage_id=item.id,
+                source_url=item.source_reference,
+                title=item.title_or_context,
+                exact_text=item.content,
+                content_hash=item.source_fingerprint,
+                evidence_relationship=EvidenceRelationship.DIRECT,
+            )
+            for item in report.evidence_gathered
+        ]
     all_verifications = critic.verify_trajectories_batched(
-        report.failure_trajectories, all_selected_passages, provider, track_budget
+        report.failure_trajectories, passages_for_verification, provider, track_budget
     ).verifications
 
     from prism.simulator.critic import CritiqueCode, CritiqueFinding
