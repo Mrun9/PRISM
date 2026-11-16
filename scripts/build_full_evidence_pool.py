@@ -158,13 +158,18 @@ def fetch_nhtsa_batch(client: httpx.Client) -> list[dict[str, Any]]:
     vehicles = [
         ("Tesla", "Model 3", "2022"),
         ("Tesla", "Model Y", "2023"),
+        ("Tesla", "Model S", "2022"),
         ("Ford", "Mach-E", "2023"),
+        ("Ford", "F-150 Lightning", "2023"),
         ("Hyundai", "Ioniq 5", "2023"),
         ("Kia", "EV6", "2023"),
         ("Chevrolet", "Bolt EV", "2022"),
         ("Rivian", "R1T", "2023"),
         ("Toyota", "RAV4 Prime", "2022"),
         ("Honda", "CR-V", "2023"),
+        ("Nissan", "Leaf", "2022"),
+        ("Volkswagen", "ID.4", "2023"),
+        ("BMW", "i4", "2023"),
     ]
     records: list[dict[str, Any]] = []
     for make, model, year in vehicles:
@@ -174,7 +179,7 @@ def fetch_nhtsa_batch(client: httpx.Client) -> list[dict[str, Any]]:
             if resp.status_code != 200:
                 continue
             data = resp.json()
-            for item in data.get("results", [])[:35]:
+            for item in data.get("results", [])[:40]:
                 odi = item.get("odiNumber", "")
                 summary = item.get("summary", "")
                 components = item.get("components", "Vehicle Subsystem")
@@ -199,7 +204,7 @@ def fetch_nhtsa_batch(client: httpx.Client) -> list[dict[str, Any]]:
     return records
 
 
-def fetch_openfda_batch(client: httpx.Client, total_events: int = 250) -> list[dict[str, Any]]:
+def fetch_openfda_batch(client: httpx.Client, total_events: int = 400) -> list[dict[str, Any]]:
     """Fetch medical and wearable device failure events from openFDA with pagination."""
     records: list[dict[str, Any]] = []
     limit = 100
@@ -245,14 +250,14 @@ def fetch_openfda_batch(client: httpx.Client, total_events: int = 250) -> list[d
     return records
 
 
-def fetch_cpsc_batch(client: httpx.Client, limit: int = 200) -> list[dict[str, Any]]:
+def fetch_cpsc_batch(client: httpx.Client, limit: int = 350) -> list[dict[str, Any]]:
     """Fetch CPSC product recalls and safety hazards."""
     url = "https://www.saferproducts.gov/RestWebServices/Recall?format=json"
     logger.info("Fetching CPSC product recalls...")
     records: list[dict[str, Any]] = []
     try:
-        # Range request for 500KB
-        resp = client.get(url, headers={"Range": "bytes=0-500000"})
+        # Range request for 1.5MB
+        resp = client.get(url, headers={"Range": "bytes=0-1500000"})
         if resp.status_code in (200, 206):
             text = resp.text
             end_idx = text.rfind("},")
@@ -337,12 +342,16 @@ def main() -> int:
         follow_redirects=True,
         headers={"User-Agent": USER_AGENT},
     ) as client:
-        # 1. Hardware: Amazon Appliances & Electronics
-        amz_appliances = stream_amazon_category(client, "Appliances", target_count=350)
-        amz_electronics = stream_amazon_category(client, "Electronics", target_count=350)
+        # 1. Hardware: Amazon 6 Multi-Domain Categories
+        amz_appliances = stream_amazon_category(client, "Appliances", target_count=500)
+        amz_electronics = stream_amazon_category(client, "Electronics", target_count=500)
+        amz_phones = stream_amazon_category(client, "Cell_Phones_and_Accessories", target_count=500)
+        amz_auto = stream_amazon_category(client, "Automotive", target_count=500)
+        amz_tools = stream_amazon_category(client, "Tools_and_Home_Improvement", target_count=500)
+        amz_pets = stream_amazon_category(client, "Pet_Supplies", target_count=500)
 
         # 2. Mobile UX: Google Play Reviews
-        gplay_reviews = fetch_full_google_play(client, max_per_star=300)
+        gplay_reviews = fetch_full_google_play(client, max_per_star=800)
 
         # 3. Cloud & Infrastructure: Dan Luu Postmortems
         postmortems = fetch_dan_luu_all(client)
@@ -351,14 +360,15 @@ def main() -> int:
         nhtsa = fetch_nhtsa_batch(client)
 
         # 5. Wearables & Medical: openFDA MAUDE
-        openfda = fetch_openfda_batch(client, total_events=200)
+        openfda = fetch_openfda_batch(client, total_events=400)
 
         # 6. Safety & Hazards: CPSC Recalls
-        cpsc = fetch_cpsc_batch(client, limit=150)
+        cpsc = fetch_cpsc_batch(client, limit=350)
 
     # Combine corpora by domain for curation and deduplication
+    amazon_all = amz_appliances + amz_electronics + amz_phones + amz_auto + amz_tools + amz_pets
     corpora: list[tuple[str, str, list[dict[str, Any]]]] = [
-        ("amazon", "CONNECTED_HARDWARE_IOT", amz_appliances + amz_electronics),
+        ("amazon", "CONNECTED_HARDWARE_IOT", amazon_all),
         ("google_play", "MOBILE_UX_AND_SOFTWARE_FRICTION", gplay_reviews),
         ("dan_luu_postmortems", "CLOUD_INFRASTRUCTURE_AND_APIS", postmortems),
         ("nhtsa", "PHYSICAL_SAFETY_AND_VEHICLES", nhtsa),
