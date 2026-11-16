@@ -463,6 +463,182 @@ def fetch_cfpb_batch(client: httpx.Client, limit: int = 2500) -> list[dict[str, 
     return records
 
 
+def fetch_nist_cve_batch(client: httpx.Client, limit: int = 4000) -> list[dict[str, Any]]:
+    """Fetch hardware, firmware, and protocol defect vulnerabilities from NIST NVD / CVE."""
+    logger.info("Fetching NIST CVE firmware & security defect records...")
+    patterns = [
+        re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, cue.split())) + r"(?!\w)", re.IGNORECASE)
+        for cue in DEFAULT_CUES
+    ]
+    records: list[dict[str, Any]] = []
+    url = "https://huggingface.co/datasets/stasvinokur/cve-and-cwe-dataset-1999-2025/resolve/main/CVE_CWE_2025.csv"
+
+    try:
+        resp = client.get(url, headers={"Range": "bytes=0-6000000"})
+        if resp.status_code in (200, 206):
+            reader = csv.DictReader(io.StringIO(resp.text))
+            for row in reader:
+                cve_id = row.get("CVE-ID", "")
+                desc = row.get("DESCRIPTION", "").strip()
+                severity = row.get("SEVERITY", "MEDIUM")
+                cwe_id = row.get("CWE-ID", "")
+                if (
+                    cve_id
+                    and len(WORD_RE.findall(desc)) >= 20
+                    and any(p.search(desc) for p in patterns)
+                ):
+                    records.append(
+                        {
+                            "complaint_id": cve_id,
+                            "product": f"Firmware / Protocol Component ({cwe_id or 'Defect'})",
+                            "title": f"NIST Vulnerability {cve_id} ({severity})",
+                            "description": desc,
+                            "source_url": f"https://nvd.nist.gov/vuln/detail/{cve_id}",
+                            "domain": "CYBERSECURITY_AND_FIRMWARE_DEFECTS",
+                            "rating": 1,
+                        }
+                    )
+                    if len(records) >= limit:
+                        break
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("NIST CVE fetch error: %s", exc)
+
+    logger.info("Collected %d NIST CVE vulnerability records", len(records))
+    return records
+
+
+def fetch_support_tickets_batch(client: httpx.Client, limit: int = 2000) -> list[dict[str, Any]]:
+    """Fetch customer support escalation and service incident tickets."""
+    logger.info("Fetching customer support escalation incident tickets...")
+    patterns = [
+        re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, cue.split())) + r"(?!\w)", re.IGNORECASE)
+        for cue in DEFAULT_CUES
+    ]
+    records: list[dict[str, Any]] = []
+    url = "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets/resolve/main/dataset-tickets-multi-lang-4-20k.csv"
+
+    try:
+        resp = client.get(url, headers={"Range": "bytes=0-10000000"})
+        if resp.status_code in (200, 206):
+            reader = csv.DictReader(io.StringIO(resp.text))
+            for idx, row in enumerate(reader):
+                if row.get("language") == "en":
+                    subject = row.get("subject", "Incident")
+                    body = row.get("body", "").strip()
+                    text = f"{subject} {body}".strip()
+                    ticket_type = row.get("type", "Incident")
+                    priority = row.get("priority", "medium")
+                    if len(WORD_RE.findall(text)) >= 25 and any(p.search(text) for p in patterns):
+                        records.append(
+                            {
+                                "review_id": f"ticket_{idx}",
+                                "product": f"SaaS / Service Component ({ticket_type})",
+                                "title": f"Support Ticket #{idx}: {subject} ({priority})",
+                                "text": text,
+                                "rating": 1 if priority in {"high", "critical"} else 2,
+                                "source_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+                                "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+                            }
+                        )
+                        if len(records) >= limit:
+                            break
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Support tickets fetch error: %s", exc)
+
+    logger.info("Collected %d Customer Support Ticket records", len(records))
+    return records
+
+
+def fetch_steam_batch(client: httpx.Client, limit: int = 500) -> list[dict[str, Any]]:
+    """Fetch desktop software, rendering, and GPU failure reports from Steam."""
+    logger.info("Fetching Steam desktop software & rendering failure reviews...")
+    patterns = [
+        re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, cue.split())) + r"(?!\w)", re.IGNORECASE)
+        for cue in DEFAULT_CUES
+    ]
+    records: list[dict[str, Any]] = []
+    url = "https://huggingface.co/datasets/ksang/steamreviews/resolve/main/dataset.csv"
+
+    try:
+        resp = client.get(url, headers={"Range": "bytes=0-8000000"})
+        if resp.status_code in (200, 206):
+            reader = csv.DictReader(io.StringIO(resp.text))
+            for idx, row in enumerate(reader):
+                score = str(row.get("review_score") or "")
+                text = (row.get("review_text") or "").strip()
+                app_id = row.get("app_id") or "0"
+                app_name = row.get("app_name") or "Desktop Application"
+                if (
+                    score == "-1"
+                    and len(WORD_RE.findall(text)) >= 25
+                    and any(p.search(text) for p in patterns)
+                ):
+                    records.append(
+                        {
+                            "review_id": f"steam_{app_id}_{idx}",
+                            "product": f"Desktop Software ({app_name})",
+                            "title": f"Steam Review: {app_name} (App #{app_id})",
+                            "text": text,
+                            "rating": 1,
+                            "source_url": f"https://store.steampowered.com/app/{app_id}",
+                            "domain": "DESKTOP_SOFTWARE_AND_GRAPHICS_DRIVERS",
+                        }
+                    )
+                    if len(records) >= limit:
+                        break
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Steam reviews fetch error: %s", exc)
+
+    logger.info("Collected %d Steam software failure records", len(records))
+    return records
+
+
+def fetch_yelp_batch(client: httpx.Client, limit: int = 500) -> list[dict[str, Any]]:
+    """Fetch physical location and point-of-sale operational failure reviews from Yelp."""
+    logger.info("Fetching Yelp physical service operations failure reviews...")
+    patterns = [
+        re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, cue.split())) + r"(?!\w)", re.IGNORECASE)
+        for cue in DEFAULT_CUES
+    ]
+    records: list[dict[str, Any]] = []
+    url = "https://huggingface.co/datasets/codyburker/yelp_review_sampled/resolve/main/x_train_sampled_yelp_data.csv"
+
+    try:
+        resp = client.get(url, headers={"Range": "bytes=0-6000000"})
+        if resp.status_code in (200, 206):
+            reader = csv.DictReader(io.StringIO(resp.text))
+            for idx, row in enumerate(reader):
+                try:
+                    stars = float(row.get("stars") or 5)
+                    text = (row.get("text") or "").strip()
+                    date = row.get("date") or "2023"
+                    if (
+                        stars <= 2.0
+                        and len(WORD_RE.findall(text)) >= 25
+                        and any(p.search(text) for p in patterns)
+                    ):
+                        records.append(
+                            {
+                                "review_id": f"yelp_{idx}",
+                                "product": "Retail / Service Facility",
+                                "title": f"Yelp Review #{idx} ({date})",
+                                "text": text,
+                                "rating": stars,
+                                "source_url": "https://www.yelp.com",
+                                "domain": "PHYSICAL_SERVICE_OPERATIONS",
+                            }
+                        )
+                        if len(records) >= limit:
+                            break
+                except (ValueError, TypeError):
+                    continue
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Yelp fetch error: %s", exc)
+
+    logger.info("Collected %d Yelp operational failure records", len(records))
+    return records
+
+
 def main() -> int:
     start_time = time.time()
     logger.info("Starting Full-Scale Evidence Pool Builder -> %s", DB_PATH)
@@ -512,7 +688,19 @@ def main() -> int:
         # 8. Safety & Hazards: CPSC Recalls
         cpsc = fetch_cpsc_batch(client, limit=350)
 
-    # Combine corpora by domain for curation and deduplication across all 8 public datasets
+        # 9. Cybersecurity & Firmware Defects: NIST NVD / CVE
+        cve_records = fetch_nist_cve_batch(client, limit=4000)
+
+        # 10. Service & Support Escalations: Customer Support Tickets
+        support_tickets = fetch_support_tickets_batch(client, limit=2000)
+
+        # 11. Desktop Software & GPU Drivers: Steam Reviews
+        steam_reviews = fetch_steam_batch(client, limit=500)
+
+        # 12. Physical Service & POS Operations: Yelp
+        yelp_reviews = fetch_yelp_batch(client, limit=500)
+
+    # Combine corpora by domain for curation and deduplication across all 12 public datasets
     corpora: list[tuple[str, str, list[dict[str, Any]]]] = [
         ("amazon", "CONNECTED_HARDWARE_IOT", amazon_all),
         ("google_play", "MOBILE_UX_AND_SOFTWARE_FRICTION", gplay_reviews),
@@ -522,6 +710,10 @@ def main() -> int:
         ("nhtsa", "PHYSICAL_SAFETY_AND_VEHICLES", nhtsa),
         ("fda", "WEARABLES_AND_DIGITAL_HEALTH", openfda),
         ("cpsc", "CONSUMER_PRODUCT_SAFETY", cpsc),
+        ("nist_cve", "CYBERSECURITY_AND_FIRMWARE_DEFECTS", cve_records),
+        ("customer_support", "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION", support_tickets),
+        ("steam", "DESKTOP_SOFTWARE_AND_GRAPHICS_DRIVERS", steam_reviews),
+        ("yelp", "PHYSICAL_SERVICE_OPERATIONS", yelp_reviews),
     ]
 
     total_curated = 0
