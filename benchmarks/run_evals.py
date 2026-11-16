@@ -32,6 +32,7 @@ from benchmarks.metrics import (
     compare_systems,
     compute_compounding_depth,
     compute_evidence_grounding_rate,
+    compute_ground_truth_recall,
     compute_hallucination_rate,
     compute_taxonomy_diversity,
     create_system_scorecard,
@@ -152,6 +153,7 @@ def load_curated_analog_evidence(dataset_path: Path | None = None) -> list[Evide
                 title_or_context=f"{entry.get('analog_product', 'Analog')} - {entry.get('category', 'friction')}",
                 content=entry["text"],
                 relevance_score=0.92,
+                verified=entry.get("source_verified") is True,
                 direction=EvidenceDirection.SUPPORTS_VULNERABILITY,
             )
         )
@@ -953,6 +955,49 @@ def run_benchmark_product(
     return compare_systems(product.id, product.name, prism, baseline)
 
 
+def _load_benchmark_suite(path: Path) -> list[tuple[ProductIdea, list[dict[str, Any]]]]:
+    """Separate model inputs from answer keys before invoking either track."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("benchmark_cases"), list):
+        raise TypeError(f"Invalid benchmark suite: {path}")
+    cases: list[tuple[ProductIdea, list[dict[str, Any]]]] = []
+    for index, case in enumerate(payload["benchmark_cases"], 1):
+        if not isinstance(case, dict):
+            raise TypeError(f"Benchmark case {index} must be an object")
+        specification = case.get("input_specification")
+        failures = case.get("ground_truth_failure_modes")
+        if not isinstance(specification, dict) or not isinstance(failures, list):
+            raise TypeError(
+                f"Benchmark case {index} needs input_specification and ground_truth_failure_modes"
+            )
+        if not all(isinstance(failure, dict) for failure in failures):
+            raise TypeError(f"Benchmark case {index} has an invalid failure mode")
+        cases.append((ProductIdea.model_validate(specification), failures))
+    return cases
+
+
+def _score_ground_truth(
+    card: ComparativeScorecard, failures: list[dict[str, Any]]
+) -> ComparativeScorecard:
+    """Attach answer-key scores only after both tracks have finished generation."""
+
+    def score_track(score: SystemEvaluationScorecard) -> SystemEvaluationScorecard:
+        result = compute_ground_truth_recall(score.trace.get("trajectories", []), failures)
+        return score.model_copy(
+            update={
+                "real_failure_recall": result["recall_rate"],
+                "trace": {**score.trace, "ground_truth_recall": result},
+            }
+        )
+
+    return card.model_copy(
+        update={
+            "prism_scores": score_track(card.prism_scores),
+            "baseline_scores": score_track(card.baseline_scores),
+        }
+    )
+
+
 def run_benchmarks(
     products_path: Path | None = None,
     provider_type: str = "mock",
@@ -962,10 +1007,18 @@ def run_benchmarks(
     web_search: str = "off",
     max_web_queries: int = 6,
     max_web_pages: int = 12,
+    benchmark_suite: Path | None = None,
 ) -> tuple[list[ComparativeScorecard], ComparativeScorecard]:
-    products = BenchmarkHarness(products_path).load_benchmark_products()
+    if benchmark_suite is not None and products_path is not None:
+        raise ValueError("--benchmark-suite and --products-path cannot be used together")
+    suite_cases = _load_benchmark_suite(benchmark_suite) if benchmark_suite is not None else None
+    products = (
+        [product for product, _ in suite_cases]
+        if suite_cases is not None
+        else BenchmarkHarness(products_path).load_benchmark_products()
+    )
     if not products:
-        raise ValueError(f"No benchmark products found at {products_path}")
+        raise ValueError(f"No benchmark products found at {benchmark_suite or products_path}")
     if web_search not in {"off", "duckduckgo", "brave"}:
         raise ValueError(f"Unknown web search backend: {web_search}")
     if provider_type == "mock" and web_search != "off":
@@ -1002,8 +1055,10 @@ def run_benchmarks(
     store = create_benchmark_evidence_store(evidence_items)
     try:
         scorecards = []
-        for product in products:
+        for index, product in enumerate(products):
             card = run_benchmark_product(product, provider, store, search_tool, verified_ids)
+            if suite_cases is not None:
+                card = _score_ground_truth(card, suite_cases[index][1])
             if setup_issues:
                 trace = dict(card.prism_scores.trace)
                 trace["recovery_issues"] = [*trace.get("recovery_issues", []), *setup_issues]
@@ -1085,6 +1140,7 @@ def _payload(
         )
         else "complete",
         "metric_definitions": {
+            "real_failure_recall": "Share of held-out failure modes whose verification criteria match a generated scenario.",
             "grounding_rate": "Share of scenarios with audited citations to explicitly verified sources.",
             "hallucination_rate": "Legacy key: share of unverified or flagged scenarios; not semantic hallucination prevalence.",
             "taxonomy_entropy": "Normalized entropy of assigned assumption categories.",
@@ -1132,6 +1188,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--provider", choices=["mock", "navigator"], default="mock")
     parser.add_argument("--live", action="store_true", help="Use NaviGator provider")
     parser.add_argument("--products-path", type=Path)
+    parser.add_argument(
+        "--benchmark-suite", type=Path, help="JSON benchmark cases with held-out failure modes"
+    )
     parser.add_argument("--evidence-path", type=Path)
     parser.add_argument("--web-search", choices=["off", "duckduckgo", "brave"], default="off")
     parser.add_argument(
@@ -1154,6 +1213,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             web_search=args.web_search,
             max_web_queries=args.max_web_queries,
             max_web_pages=args.max_web_pages,
+            benchmark_suite=args.benchmark_suite,
         )
         if args.web_search != "off":
             for card in scorecards:

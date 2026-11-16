@@ -81,6 +81,9 @@ class EvidenceItem(PrismContract):
         min_length=1, description="Context or product domain of the evidence"
     )
     content: str = Field(min_length=1, description="Extracted textual evidence or quote")
+    domain: str = Field(default="", description="Product domain of the source record")
+    taxonomy_category: str = Field(default="", description="Failure taxonomy category")
+    verified: bool = Field(default=False, description="Whether source provenance was verified")
     relevance_score: float = Field(
         default=0.8,
         ge=0.0,

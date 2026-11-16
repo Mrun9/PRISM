@@ -185,4 +185,85 @@ def test_evidence_store_migration_from_old_schema(tmp_path):
     assert retrieved is not None
     assert retrieved.direction == EvidenceDirection.SUPPORTS_VULNERABILITY
     assert retrieved.source_fingerprint == "reddit_thread_123"
+    assert retrieved.domain == ""
+    assert retrieved.taxonomy_category == ""
+    assert retrieved.verified is False
+    store.close()
+
+
+def test_migration_adds_domain_taxonomy_and_verified_columns(tmp_path):
+    """Verify automatic schema migration for databases created before TASK-7.1."""
+    legacy_db_file = tmp_path / "pre_sprint7_evidence.db"
+    conn = sqlite3.connect(legacy_db_file)
+    conn.execute(
+        """
+        CREATE TABLE evidence (
+            id TEXT PRIMARY KEY,
+            source_type TEXT NOT NULL,
+            source_reference TEXT NOT NULL,
+            title_or_context TEXT NOT NULL,
+            content TEXT NOT NULL,
+            relevance_score REAL NOT NULL,
+            direction TEXT NOT NULL DEFAULT 'SUPPORTS_VULNERABILITY',
+            source_fingerprint TEXT NOT NULL DEFAULT '',
+            harvested_at TEXT NOT NULL
+        )
+        """
+    )
+    conn.execute(
+        """
+        INSERT INTO evidence VALUES (
+            'ev_pre7_1',
+            'APP_REVIEWS',
+            'https://example.com/feeder',
+            'Pet Feeder Review',
+            'Motor jammed on large pellets.',
+            0.92,
+            'SUPPORTS_VULNERABILITY',
+            'source_hash_123',
+            '2026-11-12T00:00:00Z'
+        )
+        """
+    )
+    conn.commit()
+    conn.close()
+
+    # Opening must automatically execute ALTER TABLE for domain, taxonomy_category, verified
+    store = EvidenceStore(legacy_db_file)
+    assert store.count() == 1
+
+    # Check that legacy record has safe default values for new columns
+    legacy_item = store.get_item("ev_pre7_1")
+    assert legacy_item is not None
+    assert legacy_item.domain == ""
+    assert legacy_item.taxonomy_category == ""
+    assert legacy_item.verified is False
+
+    # Insert a new record leveraging the newly added columns
+    new_catalog_item = EvidenceItem(
+        id="catalog_curated_001",
+        source_type=EvidenceSourceType.APP_REVIEWS,
+        source_reference="https://amazon.com/dp/B08PETLIBRO",
+        title_or_context="Amazon Feeder Review",
+        content="Gear stripped due to humidity kibble moisture clumping.",
+        domain="Connected Hardware",
+        taxonomy_category="OPERATIONS_AND_SCALABILITY",
+        verified=True,
+        relevance_score=0.95,
+        direction=EvidenceDirection.SUPPORTS_VULNERABILITY,
+    )
+    store.add_item(new_catalog_item)
+    assert store.count() == 2
+
+    # Verify new item retrieves with all new attributes preserved
+    retrieved = store.get_item("catalog_curated_001")
+    assert retrieved is not None
+    assert retrieved.domain == "Connected Hardware"
+    assert retrieved.taxonomy_category == "OPERATIONS_AND_SCALABILITY"
+    assert retrieved.verified is True
+
+    # Search must find both legacy and newly added items
+    assert len(store.search("jammed")) >= 1
+    assert len(store.search("humidity")) >= 1
+
     store.close()

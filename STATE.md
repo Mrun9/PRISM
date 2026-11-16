@@ -40,7 +40,16 @@
     - Canonical ground-truth benchmark suite created at `resources/datasets/benchmark_cases.json`.
     - 8 multi-domain failure datasets and benchmark curation protocol documented in `docs/ARCHITECTURE.md`.
     - Sprint 7 roadmap structured into Tasks 7.1–7.5 (ingestion, recall evaluation, LangGraph, LoRA, and UI).
-- **Active Task**: Sprints 0–6 complete; ready for Sprint 7.1 dataset ingestion & benchmark recall evaluation.
+  - `TASK-7.1`: Multi-Domain Failure Curation & Ingestion Pipeline:
+    - Implemented `scripts/ingest_catalogs.py` with multi-format reading (`.json`, `.jsonl`, `.csv`, `.md`, `.txt`, `.gz`), rating filter ($\le 3$ stars), mechanism cue filter ($>50$ words), Jaccard deduplication ($J \ge 0.6$), and `EvidenceStore` persistence.
+    - Updated `EvidenceStore` with automatic SQLite schema migration (`ALTER TABLE`) for `domain`, `taxonomy_category`, and `verified` columns.
+    - 17 unit tests in `tests/unit/test_catalog_ingestion.py` and migration tests in `tests/unit/test_evidence_store.py`.
+  - `TASK-7.2`: Ground-Truth Benchmark Recall Scorer:
+    - Implemented `compute_ground_truth_recall()` in `benchmarks/metrics.py` with inflection normalization, criteria prefix stripping, phrase matching, and multi-criteria conjunction checks.
+    - Added `--benchmark-suite` CLI option and input/answer-key isolation in `benchmarks/run_evals.py`.
+    - Integrated `real_failure_recall` across `SystemEvaluationScorecard`, `ComparativeScorecard` (Markdown/CLI tables), and aggregate pooling.
+    - 14 unit tests in `tests/unit/test_ground_truth_recall.py` verifying recall precision and rejection of unrelated scenarios.
+- **Active Task**: Tasks 7.1 and 7.2 complete (383 tests passing); ready for TASK-7.3 (Thin LangGraph Outer Wrapper).
 - **Working Branch**: `main`
 - **Last Updated**: 2026-11-15
 

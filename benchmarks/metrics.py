@@ -11,6 +11,7 @@ Computes:
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Sequence
 from typing import Any
 
@@ -98,6 +99,7 @@ class SystemEvaluationScorecard(PrismContract):
     max_compounding_depth: int = Field(ge=0)
     cascading_failure_ratio: float = Field(ge=0.0, le=1.0)
     hallucination_rate: float = Field(ge=0.0, le=1.0)
+    real_failure_recall: float | None = Field(default=None, ge=0.0, le=1.0)
     total_assumptions_or_risks: int = Field(ge=0)
     total_trajectories_or_scenarios: int = Field(ge=0)
     category_counts: dict[str, int] = Field(default_factory=dict)
@@ -150,6 +152,12 @@ class ComparativeScorecard(PrismContract):
         """Reduction in unverified or flagged scenarios (Baseline - PRISM)."""
         return self.baseline_scores.hallucination_rate - self.prism_scores.hallucination_rate
 
+    @property
+    def real_failure_recall_delta(self) -> float | None:
+        prism = self.prism_scores.real_failure_recall
+        baseline = self.baseline_scores.real_failure_recall
+        return prism - baseline if prism is not None and baseline is not None else None
+
     def to_dict(self) -> dict[str, Any]:
         """Convert scorecard to JSON-serializable dictionary."""
         return {
@@ -164,6 +172,7 @@ class ComparativeScorecard(PrismContract):
                 "compounding_depth_delta": round(self.compounding_depth_delta, 4),
                 "cascading_ratio_delta": round(self.cascading_ratio_delta, 4),
                 "hallucination_reduction": round(self.hallucination_reduction, 4),
+                "real_failure_recall_delta": self.real_failure_recall_delta,
             },
         }
 
@@ -198,8 +207,14 @@ class ComparativeScorecard(PrismContract):
             f"| **Compounding Failure Depth** | {base.average_compounding_depth:.2f} steps | {prism.average_compounding_depth:.2f} steps | {fmt_delta_num(self.compounding_depth_delta)} steps |",
             f"| **Cascading Failure Ratio (>=2 steps)** | {fmt_pct(base.cascading_failure_ratio)} | {fmt_pct(prism.cascading_failure_ratio)} | {fmt_delta_pct(self.cascading_ratio_delta)} |",
             f"| **Unverified / Flagged Scenario Rate** | {fmt_pct(base.hallucination_rate)} | {fmt_pct(prism.hallucination_rate)} | {fmt_delta_pct(-self.hallucination_reduction, positive_is_good=False)} |",
-            "",
         ]
+        if self.real_failure_recall_delta is not None:
+            lines.append(
+                f"| **Real Failure Recall** | {fmt_pct(base.real_failure_recall or 0.0)} | "
+                f"{fmt_pct(prism.real_failure_recall or 0.0)} | "
+                f"{fmt_delta_pct(self.real_failure_recall_delta)} |"
+            )
+        lines.append("")
         return "\n".join(lines)
 
     def format_cli_table(self) -> str:
@@ -266,6 +281,15 @@ class ComparativeScorecard(PrismContract):
                 else f"+{-self.hallucination_reduction * 100:.1f}%",
             ),
         ]
+        if self.real_failure_recall_delta is not None:
+            rows.append(
+                (
+                    "Real Failure Recall",
+                    f"{(base.real_failure_recall or 0.0) * 100:.1f}%",
+                    f"{(prism.real_failure_recall or 0.0) * 100:.1f}%",
+                    f"{self.real_failure_recall_delta * 100:+.1f}%",
+                )
+            )
 
         lines = [
             f"=== Benchmark Scorecard: {self.product_name} ({self.product_id}) ===",
@@ -283,6 +307,108 @@ class ComparativeScorecard(PrismContract):
 # ---------------------------------------------------------------------------
 # Metric Calculation Utilities
 # ---------------------------------------------------------------------------
+
+
+_RECALL_WORD_RE = re.compile(r"[a-z0-9]+")
+_CRITERION_PREFIX_RE = re.compile(
+    r"^(?:must|should)\s+(?:identify|model|mention|describe|include)\s+", re.IGNORECASE
+)
+
+
+def _recall_tokens(text: str) -> tuple[str, ...]:
+    """Normalize small inflection differences without matching arbitrary substrings."""
+    words = _RECALL_WORD_RE.findall(text.casefold())
+    normalized: list[str] = []
+    for word in words:
+        if word.endswith("ies") and len(word) > 4:
+            word = word[:-3] + "y"
+        elif word.endswith("ing") and len(word) > 5:
+            word = word[:-3]
+        elif word.endswith("ed") and len(word) > 4:
+            word = word[:-2]
+        elif word.endswith("s") and not word.endswith("ss") and len(word) > 3:
+            word = word[:-1]
+        normalized.append(word)
+    return tuple(normalized)
+
+
+def _scenario_text(scenario: Any) -> str:
+    if hasattr(scenario, "model_dump"):
+        scenario = scenario.model_dump()
+    if not isinstance(scenario, dict):
+        return ""
+    fields = [
+        "description",
+        "statement",
+        "title",
+        "event",
+        "consequence",
+        "impact",
+        "event_description",
+        "direct_consequence",
+        "emotional_or_friction_impact",
+    ]
+    parts = [scenario[key] for key in fields if isinstance(scenario.get(key), str)]
+    steps = scenario.get("steps", ())
+    if isinstance(steps, (list, tuple)):
+        parts.extend(_scenario_text(step) for step in steps)
+    return " ".join(parts)
+
+
+def _matches_criterion(scenario_tokens: tuple[str, ...], criterion: str) -> bool:
+    text = _CRITERION_PREFIX_RE.sub("", criterion.strip())
+    alternatives = re.split(r"\s*,\s*|\s+or\s+", text, flags=re.IGNORECASE)
+    for alternative in alternatives:
+        phrase = _recall_tokens(alternative)
+        if phrase and any(
+            scenario_tokens[index : index + len(phrase)] == phrase
+            for index in range(len(scenario_tokens) - len(phrase) + 1)
+        ):
+            return True
+    return False
+
+
+def compute_ground_truth_recall(
+    scenarios: list[dict] | tuple[Any, ...],
+    ground_truth_failures: list[dict] | tuple[Any, ...],
+) -> dict[str, Any]:
+    """Score failures whose every verification criterion matches one scenario.
+
+    Each criterion may contain comma or ``or`` separated alternatives. Matching is
+    deterministic phrase matching on normalized scenario descriptions and steps.
+    """
+    scenario_tokens = [_recall_tokens(_scenario_text(scenario)) for scenario in scenarios]
+    matched: list[str] = []
+    missed: list[str] = []
+    for index, failure in enumerate(ground_truth_failures):
+        if hasattr(failure, "model_dump"):
+            failure = failure.model_dump()
+        if not isinstance(failure, dict):
+            raise TypeError("ground_truth_failures must contain dictionaries")
+        failure_id = str(failure.get("failure_id") or f"failure_{index + 1}")
+        criteria = failure.get("verification_criteria")
+        if isinstance(criteria, str):
+            criteria = [criteria]
+        if not isinstance(criteria, (list, tuple)):
+            criteria = []
+        valid_criteria = [
+            criterion for criterion in criteria if isinstance(criterion, str) and criterion.strip()
+        ]
+        if valid_criteria and any(
+            all(_matches_criterion(tokens, criterion) for criterion in valid_criteria)
+            for tokens in scenario_tokens
+        ):
+            matched.append(failure_id)
+        else:
+            missed.append(failure_id)
+    total = len(ground_truth_failures)
+    return {
+        "recall_rate": len(matched) / total if total else 0.0,
+        "matched_count": len(matched),
+        "total_count": total,
+        "matched_failure_ids": matched,
+        "missed_failure_ids": missed,
+    }
 
 
 def compute_evidence_grounding_rate(
@@ -439,6 +565,7 @@ def create_system_scorecard(
     total_trajectories: int | None = None,
     evaluation_mode: str = "live",
     trace: dict[str, Any] | None = None,
+    real_failure_recall: float | None = None,
 ) -> SystemEvaluationScorecard:
     """Assemble a SystemEvaluationScorecard from component metric results."""
     return SystemEvaluationScorecard(
@@ -451,6 +578,7 @@ def create_system_scorecard(
         max_compounding_depth=depth.max_depth,
         cascading_failure_ratio=depth.cascading_ratio,
         hallucination_rate=min(1.0, max(0.0, round(hallucination_rate, 4))),
+        real_failure_recall=real_failure_recall,
         total_assumptions_or_risks=total_assumptions_or_risks
         if total_assumptions_or_risks is not None
         else diversity.total_assumptions,
@@ -534,6 +662,14 @@ def aggregate_comparative_scorecards(
         ]
         return compute_taxonomy_diversity(categories)
 
+    def pooled_recall(track: str) -> float | None:
+        results = [getattr(card, track).trace.get("ground_truth_recall") for card in scorecards]
+        valid = [result for result in results if isinstance(result, dict)]
+        if not valid:
+            return None
+        total = sum(int(result["total_count"]) for result in valid)
+        return sum(int(result["matched_count"]) for result in valid) / total if total else 0.0
+
     prism_diversity = pooled_diversity("prism_scores")
     base_diversity = pooled_diversity("baseline_scores")
 
@@ -547,6 +683,7 @@ def aggregate_comparative_scorecards(
         max_compounding_depth=max(s.prism_scores.max_compounding_depth for s in scorecards),
         cascading_failure_ratio=round(pooled("cascading_failure_ratio", "prism_scores"), 4),
         hallucination_rate=round(pooled("hallucination_rate", "prism_scores"), 4),
+        real_failure_recall=pooled_recall("prism_scores"),
         total_assumptions_or_risks=sum(
             s.prism_scores.total_assumptions_or_risks for s in scorecards
         ),
@@ -567,6 +704,7 @@ def aggregate_comparative_scorecards(
         max_compounding_depth=max(s.baseline_scores.max_compounding_depth for s in scorecards),
         cascading_failure_ratio=round(pooled("cascading_failure_ratio", "baseline_scores"), 4),
         hallucination_rate=round(pooled("hallucination_rate", "baseline_scores"), 4),
+        real_failure_recall=pooled_recall("baseline_scores"),
         total_assumptions_or_risks=sum(
             s.baseline_scores.total_assumptions_or_risks for s in scorecards
         ),

@@ -45,6 +45,9 @@ class EvidenceStore:
                     source_reference TEXT NOT NULL,
                     title_or_context TEXT NOT NULL,
                     content TEXT NOT NULL,
+                    domain TEXT NOT NULL DEFAULT '',
+                    taxonomy_category TEXT NOT NULL DEFAULT '',
+                    verified INTEGER NOT NULL DEFAULT 0,
                     relevance_score REAL NOT NULL,
                     direction TEXT NOT NULL DEFAULT 'SUPPORTS_VULNERABILITY',
                     source_fingerprint TEXT NOT NULL DEFAULT '',
@@ -64,6 +67,13 @@ class EvidenceStore:
                 conn.execute(
                     "ALTER TABLE evidence ADD COLUMN source_fingerprint TEXT NOT NULL DEFAULT ''"
                 )
+            for column, definition in (
+                ("domain", "TEXT NOT NULL DEFAULT ''"),
+                ("taxonomy_category", "TEXT NOT NULL DEFAULT ''"),
+                ("verified", "INTEGER NOT NULL DEFAULT 0"),
+            ):
+                if column not in existing_columns:
+                    conn.execute(f"ALTER TABLE evidence ADD COLUMN {column} {definition}")
             try:
                 conn.execute(
                     """
@@ -102,8 +112,9 @@ class EvidenceStore:
                     """
                     INSERT OR REPLACE INTO evidence (
                         id, source_type, source_reference, title_or_context,
-                        content, relevance_score, direction, source_fingerprint, harvested_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        content, domain, taxonomy_category, verified,
+                        relevance_score, direction, source_fingerprint, harvested_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         item.id,
@@ -111,6 +122,9 @@ class EvidenceStore:
                         item.source_reference,
                         item.title_or_context,
                         item.content,
+                        item.domain,
+                        item.taxonomy_category,
+                        int(item.verified),
                         item.relevance_score,
                         item.direction.value,
                         item.source_fingerprint,
@@ -257,6 +271,9 @@ class EvidenceStore:
             source_reference=row["source_reference"],
             title_or_context=row["title_or_context"],
             content=row["content"],
+            domain=row["domain"] if "domain" in row_keys else "",
+            taxonomy_category=row["taxonomy_category"] if "taxonomy_category" in row_keys else "",
+            verified=bool(row["verified"]) if "verified" in row_keys else False,
             relevance_score=float(row["relevance_score"]),
             direction=EvidenceDirection(direction_val),
             source_fingerprint=fingerprint_val,
