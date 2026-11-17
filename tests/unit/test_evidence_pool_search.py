@@ -48,3 +48,28 @@ def test_pool_search_returns_relevant_independent_leads():
         assert all(item.id != "noise" for item in results)
         assert len(tool.evidence_pool) == 2
         assert tool.execute(query="", num_results=3) == []
+
+
+def test_pool_snapshot_does_not_absorb_live_web_passages():
+    with EvidenceStore(":memory:") as working:
+        working.add_item(
+            EvidenceItem(
+                id="catalog_feeder",
+                source_type=EvidenceSourceType.APP_REVIEWS,
+                source_reference="https://example.com/feeder",
+                title_or_context="Feeder review",
+                content="The feeder motor jammed.",
+            )
+        )
+        with working.snapshot() as held_in:
+            tool = EvidencePoolSearchTool(held_in)
+            working.add_item(
+                EvidenceItem(
+                    id="psg_live",
+                    source_type=EvidenceSourceType.WEB_SEARCH,
+                    source_reference="https://example.com/live",
+                    title_or_context="Live feeder page",
+                    content="The feeder motor jammed again.",
+                )
+            )
+            assert [item.id for item in tool.execute(query="feeder motor")] == ["catalog_feeder"]

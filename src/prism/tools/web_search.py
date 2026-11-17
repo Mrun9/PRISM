@@ -150,16 +150,25 @@ class WebSearchTool(BaseTool):
         budget: RunBudget | None = None,
         content_cache: ContentCache | None = None,
     ) -> None:
-        if backend not in {"duckduckgo", "brave"}:
-            raise ValueError("Search backend must be duckduckgo or brave")
+        if backend not in {"duckduckgo", "brave", "serper"}:
+            raise ValueError("Search backend must be duckduckgo, brave, or serper")
         if min(max_queries, max_pages, max_bytes) < 1 or timeout <= 0:
             raise ValueError("Search limits and timeout must be positive")
         self.backend = backend
         if api_key is None:
             _load_env_fallback()
-        self._api_key = api_key or os.getenv("BRAVE_SEARCH_API_KEY") or ""
-        if backend == "brave" and not self._api_key:
-            raise ValueError("BRAVE_SEARCH_API_KEY is required for Brave search")
+        if backend == "brave":
+            self._api_key = api_key or os.getenv("BRAVE_SEARCH_API_KEY") or ""
+            if not self._api_key:
+                raise ValueError("BRAVE_SEARCH_API_KEY is required for Brave search")
+        elif backend == "serper":
+            self._api_key = api_key or os.getenv("SERPER_API_KEY") or ""
+            if not self._api_key:
+                raise ValueError("SERPER_API_KEY is required for Serper search")
+        else:
+            self._api_key = (
+                api_key or os.getenv("SERPER_API_KEY") or os.getenv("BRAVE_SEARCH_API_KEY") or ""
+            )
         self._client = client or httpx.Client(timeout=timeout, trust_env=False)
         self._owns_client = client is None
         self._resolver = resolver
@@ -245,11 +254,32 @@ class WebSearchTool(BaseTool):
         results = json.loads(body).get("web", {}).get("results", [])
         return [(r["url"], r.get("title", r["url"])) for r in results if r.get("url")]
 
+    def _search_serper(self, query: str, count: int) -> list[tuple[str, str]]:
+        url = "https://google.serper.dev/search"
+        headers = {
+            "X-API-KEY": self._api_key,
+            "Content-Type": "application/json",
+            "User-Agent": "PRISM/0.1 (product risk research)",
+        }
+        payload = json.dumps({"q": query, "num": count})
+        response = self._client.post(
+            url,
+            headers=headers,
+            content=payload,
+            timeout=self.timeout,
+        )
+        response.raise_for_status()
+        data = response.json()
+        results = data.get("organic", [])
+        return [(r["link"], r.get("title", r["link"])) for r in results if r.get("link")]
+
     def _search(self, query: str, count: int) -> list[tuple[str, str]]:
+        if self.backend == "serper":
+            return self._search_serper(query, count)
         if self.backend == "brave":
             return self._search_brave(query, count)
 
-        # DuckDuckGo HTML search with automatic fallback to Brave if challenged
+        # DuckDuckGo HTML search with automatic fallback to Serper or Brave if challenged
         url = httpx.URL("https://html.duckduckgo.com/html/", params={"q": query})
         try:
             _, body, _ = self._read(str(url))
@@ -258,7 +288,7 @@ class WebSearchTool(BaseTool):
                 for marker in ("anomaly.js", "bots use duckduckgo", "challenge-form")
             ):
                 raise WebSearchError(
-                    "DuckDuckGo blocked automated search; retry later or use --web-search brave"
+                    "DuckDuckGo blocked automated search; retry later or use --web-search serper"
                 )
             parser = _SearchParser()
             parser.feed(body)
@@ -266,12 +296,25 @@ class WebSearchTool(BaseTool):
                 raise WebSearchError("Search returned an unrecognized page, not search results")
             return parser.hits[:count]
         except (WebSearchError, httpx.HTTPError) as err:
-            if self._api_key:
+            serper_key = os.getenv("SERPER_API_KEY")
+            brave_key = os.getenv("BRAVE_SEARCH_API_KEY")
+            if self.backend == "serper" or serper_key:
+                fallback_key = self._api_key or serper_key or ""
+                if fallback_key:
+                    logger.warning(
+                        "DuckDuckGo search encountered error (%s); automatically falling back to Serper",
+                        err,
+                    )
+                    self.call_history[-1]["fallback_backend"] = "serper"
+                    self._api_key = fallback_key
+                    return self._search_serper(query, count)
+            if self._api_key or brave_key:
                 logger.warning(
                     "DuckDuckGo search encountered error (%s); automatically falling back to Brave",
                     err,
                 )
                 self.call_history[-1]["fallback_backend"] = "brave"
+                self._api_key = self._api_key or (brave_key or "")
                 return self._search_brave(query, count)
             raise
 

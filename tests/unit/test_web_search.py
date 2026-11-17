@@ -83,6 +83,36 @@ def test_brave_auth_stays_on_search_endpoint():
     assert len(tool.execute(query="mobile room keys")) == 1
 
 
+def test_serper_auth_and_search_endpoint():
+    import json
+
+    def handler(request):
+        if request.url.host == "google.serper.dev":
+            assert request.method == "POST"
+            assert request.headers["x-api-key"] == "test-serper-key"
+            payload = json.loads(request.content)
+            assert "query" in payload["q"] or "room" in payload["q"]
+            return httpx.Response(
+                200,
+                json={
+                    "organic": [
+                        {
+                            "title": "Room keys failure report",
+                            "link": "https://docs.example.org/keys",
+                            "snippet": "Lock jammed",
+                        }
+                    ]
+                },
+            )
+        assert "x-api-key" not in request.headers
+        return httpx.Response(200, headers={"content-type": "text/html"}, text=PAGE)
+
+    tool = make_tool(handler, backend="serper", api_key="test-serper-key")
+    items = tool.execute(query="mobile room keys")
+    assert len(items) == 1
+    assert items[0].source_reference == "https://docs.example.org/keys"
+
+
 def test_challenge_is_an_error_not_zero_results():
     tool = make_tool(
         lambda request: httpx.Response(

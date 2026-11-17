@@ -233,11 +233,12 @@ excluded from live prompts; unverified catalog leads are labeled as such.
 
 ### Held-in analog evidence pool
 
-When `data/prism_evidence.db` is present, a live NaviGator benchmark with web search off
-uses its SQLite FTS5 index automatically. You can select another database with
+When `data/prism_evidence.db` is present, a live NaviGator benchmark uses its SQLite
+FTS5 index automatically, including when live web search is enabled. You can select another database with
 `--evidence-path /path/to/evidence.db`. The investigator retrieves a small set of
-source-diverse analog leads for each assumption; the baseline receives the same
-retrieved leads. The bundled synthetic JSON remains the default for mock smoke tests.
+source-diverse analog leads for each assumption alongside web passages; the baseline
+receives the same retrieved leads and web passages. The bundled synthetic JSON remains
+the default for mock smoke tests.
 
 Corpus ingestion alone does not verify a source. Imported records default to
 `verified=false`; only an explicit, manually reviewed `source_verified: true` input

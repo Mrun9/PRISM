@@ -1152,7 +1152,10 @@ def run_benchmarks(
         )
     if is_database and web_search == "off":
         search_tool = EvidencePoolSearchTool(store)
-    pool_tool = EvidencePoolSearchTool(store) if is_database and web_search != "off" else None
+    # Keep the held-in corpus fixed while live web passages are added to the
+    # run's working store. Otherwise later pool queries can return web rows.
+    pool_store = store.snapshot() if is_database and web_search != "off" else None
+    pool_tool = EvidencePoolSearchTool(pool_store) if pool_store is not None else None
     try:
         scorecards = []
         for index, product in enumerate(products):
@@ -1190,6 +1193,8 @@ def run_benchmarks(
 
     finally:
         store.close()
+        if pool_store is not None:
+            pool_store.close()
         if isinstance(search_tool, WebSearchTool):
             search_tool.close()
         if isinstance(provider, NavigatorProvider):
@@ -1294,7 +1299,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--benchmark-suite", type=Path, help="JSON benchmark cases with held-out failure modes"
     )
     parser.add_argument("--evidence-path", type=Path)
-    parser.add_argument("--web-search", choices=["off", "duckduckgo", "brave"], default="off")
+    parser.add_argument(
+        "--web-search", choices=["off", "duckduckgo", "brave", "serper"], default="off"
+    )
     parser.add_argument(
         "--max-web-queries", type=int, default=6, help="Search query budget for the entire run"
     )

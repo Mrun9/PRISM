@@ -61,6 +61,7 @@ from prism.simulator.critic import (
     TrajectoryCritique,
     TreeCritique,
 )
+from prism.tools.evidence_pool_search import EvidencePoolSearchTool
 from prism.tools.mock_search import MockSearchTool
 from prism.tools.web_search import WebSearchTool
 
@@ -731,6 +732,25 @@ def test_live_tracks_score_generated_steps_and_verified_citations():
     assert sources[0]["claim_support"] == "unassessed"
     assert sources[0]["url"] in provider.prompts[-1]  # Baseline receives the same fetched source.
     assert live_card.prism_scores.grounding_rate == 0.0
+
+    pool_item = EvidenceItem(
+        id="pool_feeder_1",
+        source_type=EvidenceSourceType.APP_REVIEWS,
+        source_reference="https://example.com/feeder/analog",
+        title_or_context="Automatic feeder motor review",
+        content="The pet feeder motor jammed during a scheduled meal.",
+        verified=False,
+    )
+    store.add_item(pool_item)
+    pool = EvidencePoolSearchTool(store)
+    provider = LocalProvider()
+    combined = run_benchmark_product(product, provider, store, web, pool_tool=pool)
+    trace = combined.prism_scores.trace
+    assert trace["web_sources"]
+    assert [item["id"] for item in trace["pool_sources"]] == ["pool_feeder_1"]
+    assert trace["pool_queries"]
+    assert any("pool_feeder_1" in prompt for prompt in provider.prompts)
+    assert any("Source verified: False" in prompt for prompt in provider.prompts)
 
 
 def test_run_benchmarks_end_to_end(tmp_path: Path):
