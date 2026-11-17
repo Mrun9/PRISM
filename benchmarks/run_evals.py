@@ -43,7 +43,7 @@ from prism.contracts.assumption import (
     AssumptionCategory,
     AssumptionPriority,
 )
-from prism.contracts.budget import BudgetExceeded, RunBudget
+from prism.contracts.budget import BudgetExceeded, BudgetLimits, RunBudget
 from prism.contracts.evidence import (
     EvidenceDirection,
     EvidenceItem,
@@ -1002,13 +1002,14 @@ def run_benchmark_product(
     search_tool: MockSearchTool | WebSearchTool | EvidencePoolSearchTool,
     verified_evidence_ids: set[str] | None = None,
     pool_tool: EvidencePoolSearchTool | None = None,
+    budget: RunBudget | None = None,
 ) -> ComparativeScorecard:
     verified_ids = verified_evidence_ids or set()
     if isinstance(search_tool, EvidencePoolSearchTool):
         search_tool.evidence_pool.clear()
     if pool_tool is not None:
         pool_tool.evidence_pool.clear()
-    shared_budget = RunBudget()
+    shared_budget = budget or RunBudget()
     prism = run_prism_track(
         product,
         provider,
@@ -1088,6 +1089,9 @@ def run_benchmarks(
     max_web_queries: int = 6,
     max_web_pages: int = 12,
     benchmark_suite: Path | None = None,
+    product_id: str | None = None,
+    max_model_calls: int = 60,
+    max_total_tokens: int = 150000,
 ) -> tuple[list[ComparativeScorecard], ComparativeScorecard]:
     if benchmark_suite is not None and products_path is not None:
         raise ValueError("--benchmark-suite and --products-path cannot be used together")
@@ -1097,9 +1101,18 @@ def run_benchmarks(
         if suite_cases is not None
         else BenchmarkHarness(products_path).load_benchmark_products()
     )
+    if product_id is not None:
+        filtered = [
+            p
+            for p in products
+            if p.id.lower() == product_id.lower() or product_id.lower() in p.name.lower()
+        ]
+        if not filtered:
+            raise ValueError(f"Product '{product_id}' not found in loaded benchmark products")
+        products = filtered
     if not products:
         raise ValueError(f"No benchmark products found at {benchmark_suite or products_path}")
-    if web_search not in {"off", "duckduckgo", "brave"}:
+    if web_search not in {"off", "duckduckgo", "brave", "serper"}:
         raise ValueError(f"Unknown web search backend: {web_search}")
     if provider_type == "mock" and web_search != "off":
         raise ValueError("Live web search requires --provider navigator; mock mode stays offline")
@@ -1159,8 +1172,20 @@ def run_benchmarks(
     try:
         scorecards = []
         for index, product in enumerate(products):
+            product_budget = RunBudget(
+                limits=BudgetLimits(
+                    max_model_calls=max_model_calls,
+                    max_total_model_tokens=max_total_tokens,
+                )
+            )
             card = run_benchmark_product(
-                product, provider, store, search_tool, verified_ids, pool_tool=pool_tool
+                product,
+                provider,
+                store,
+                search_tool,
+                verified_ids,
+                pool_tool=pool_tool,
+                budget=product_budget,
             )
             if suite_cases is not None:
                 card = _score_ground_truth(card, suite_cases[index][1])
@@ -1308,6 +1333,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--max-web-pages", type=int, default=12, help="Page fetch budget for the entire run"
     )
+    parser.add_argument(
+        "--product",
+        type=str,
+        help="Run evaluation on a single product by ID or name (e.g. prod_pet_feeder)",
+    )
+    parser.add_argument(
+        "--max-model-calls",
+        type=int,
+        default=60,
+        help="Maximum model calls per product evaluation (default: 60)",
+    )
+    parser.add_argument(
+        "--max-total-tokens",
+        type=int,
+        default=150000,
+        help="Maximum total tokens per product evaluation (default: 150000)",
+    )
     parser.add_argument("--output-dir", type=Path, default=_REPO_ROOT / "benchmarks" / "results")
     parser.add_argument("--format", choices=["table", "markdown", "json"], default="table")
     args = parser.parse_args(argv)
@@ -1323,6 +1365,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             max_web_queries=args.max_web_queries,
             max_web_pages=args.max_web_pages,
             benchmark_suite=args.benchmark_suite,
+            product_id=args.product,
+            max_model_calls=args.max_model_calls,
+            max_total_tokens=args.max_total_tokens,
         )
         if args.web_search != "off":
             for card in scorecards:
