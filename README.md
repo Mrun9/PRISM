@@ -325,7 +325,9 @@ PRISM/
 | **Sprint 6.1–6.2** | **Benchmark & Quantitative Metrics** | Head-to-head benchmark runner (`benchmarks/run_evals.py`), Shannon entropy, compounding depth, and grounding metrics (`benchmarks/metrics.py`). | Complete |
 | **Sprint 6.3** | **Budgeted Evidence Selection** | `RunBudget` resource caps, `PassageSelector` mechanism cues & caching, `WebSearchTool` (DDG/Brave + SSRF guard), step-level citations, batched claim verifier. | Complete |
 | **Sprint 6.4** | **Resilience & Checkpointing** | Graceful degradation under provider/search blocks, atomic checkpointing (`benchmark_checkpoint.json`), screening hypothesis fallbacks, 351 passing tests. | Complete |
-| **Sprint 7** | **Orchestration, Fine-Tuning & UI** | LangGraph wrapper, Amazon/Play review trace curation, open 8B model LoRA fine-tuning, and **FastAPI + React Peer Evaluation Dashboard**. | **Next** |
+| **Sprint 7.1–7.2** | **Catalog Scale & Ground Truth** | Ingested 21,691 empirical failure cases across 12 datasets; Canonical benchmark suite (`benchmark_cases.json`) and Real Failure Recall scorer. | Complete |
+| **Sprint 7.3** | **Human-in-the-Loop Orchestrator** | SQLite-backed `PrismSessionManager` with human assumption control center (add/edit/delete/targeted AI generation) and paused execution. | Complete |
+| **Sprint 7.4–7.5** | **Teacher Traces & Peer UI** | Open 8B model LoRA fine-tuning recipe and **FastAPI + React Peer Evaluation Dashboard**. | **Next** |
 
 For the detailed task backlog, dataset catalogs, and implementation specifications, see [`ROADMAP.md`](ROADMAP.md) and [`STATE.md`](STATE.md).
 

@@ -18,9 +18,9 @@
 | **Sprint 6.1–6.2** | Nov 19–20 | **Benchmark Suite & Metrics** | `benchmarks/run_evals.py`, `benchmarks/metrics.py` (Shannon entropy, depth, grounding) | `.venv/bin/pytest tests/unit/test_benchmarks.py` (Pass) |
 | **Sprint 6.3** | Nov 14–15 | **Budgeted Evidence Selection** | `RunBudget`, `SelectedPassage`, `PassageSelector`, `WebSearchTool`, step-level citations | `.venv/bin/pytest tests/unit/test_passage_selection.py tests/unit/test_web_search.py` (Pass) |
 | **Sprint 6.4** | Nov 15 | **Resilience & Checkpointing** | Partial execution recovery, hypothesis fallback, atomic checkpointing, live review fixes | `.venv/bin/pytest tests/unit/test_resilience.py tests/unit/test_review_fixes.py` (Pass) |
-| **Sprint 7.1** | Next | **Multi-Domain Dataset Ingestion** | Curate 8 public failure datasets (Amazon, Play, CFPB, NHTSA, FDA, CPSC, Trustpilot, Postmortems) | `python scripts/ingest_catalogs.py` |
-| **Sprint 7.2** | Next | **Ground-Truth Benchmark Suite** | Canonical benchmark schema (`resources/datasets/benchmark_cases.json`) & Real Failure Recall scorer | `.venv/bin/python benchmarks/run_evals.py --benchmark-suite benchmark_cases.json` |
-| **Sprint 7.3** | Next | **Thin LangGraph Orchestrator** | Pure-Python `StateGraph` (`src/prism/orchestrator/graph.py`) with `SqliteSaver` & `interrupt()` | `.venv/bin/pytest tests/unit/test_graph.py` |
+| **Sprint 7.1** | Nov 16 | **Multi-Domain Dataset Ingestion** | Curate 12 public failure datasets (21,691 empirical records in `data/prism_evidence.db`) | `python scripts/inspect_evidence_pool.py --summary` (Pass) |
+| **Sprint 7.2** | Nov 16 | **Ground-Truth Benchmark Suite** | Canonical benchmark schema (`resources/datasets/benchmark_cases.json`) & Real Failure Recall scorer | `.venv/bin/python benchmarks/run_evals.py --benchmark-suite benchmark_cases.json` (Pass) |
+| **Sprint 7.3** | Nov 16 | **Human-in-the-Loop Session Orchestrator** | `PrismSessionManager` & SQLite `SessionStore` (`src/prism/orchestrator/session.py`), HITL assumption editor (add/edit/delete/targeted-gen), pause/resume execution | `.venv/bin/pytest tests/unit/test_session.py tests/step_defs/test_human_in_the_loop.py` (Pass) |
 | **Sprint 7.4** | Next | **Teacher Traces & LoRA Tuning** | JSONL teacher traces from 70B runs & 8B parameter LoRA fine-tuning recipe | `python scripts/train_lora.py` |
 | **Sprint 7.5** | Next | **Peer Evaluation Web UI** | FastAPI SSE backend (`src/prism/api/`) + React (Vite+Tailwind) interactive dashboard | `uvicorn src.prism.api.server:app` / `npm run test` |
 
@@ -98,25 +98,24 @@
 - [x] Live web search review conducted on November 15, 2026 across 3 product domains with published audit traces (`benchmarks/results/review_2026_11_15/`).
 - [x] Regression test suite in `tests/unit/test_resilience.py` and `tests/unit/test_review_fixes.py` (351 total tests passing).
 
-### Sprint 7: Durable Orchestration, Dataset Expansion & Peer-Evaluation UI (Backlog)
-- [ ] **TASK-7.1 — Multi-Domain Failure Dataset Ingestion & Curation Pipeline**:
-  - Implement `scripts/ingest_catalogs.py` to curate and ingest the 8 high-signal public failure sources:
-    1. Amazon-Reviews-2023 (*Electronics*, *Appliances*, *Cell Phones & Accessories*)
-    2. Google Play Store Reviews (UX friction and software crashes)
-    3. CFPB Consumer Complaint Database (Fintech, billing, and operational dispute logs)
-    4. NHTSA Safety Complaints (Microcontroller freezes, keyless/Bluetooth locks, sensors)
-    5. FDA MAUDE via openFDA (Biometric monitors, wearable dropouts, health sync errors)
-    6. CPSC SaferProducts.gov (Physical hazards, battery swelling, latch shearing)
-    7. Trustpilot / BBB (Logistics, delivery, and gig-economy dispute deadlocks)
-    8. Dan Luu / SRE Postmortems (Distributed infrastructure and cascading race conditions)
-  - Apply the $\le 3$-Star filter, word length threshold ($>50$ words), mechanism cue density, and semantic Jaccard deduplication ($J \ge 0.6$).
-  - Populate the held-in analog knowledge pool in `data/prism_evidence.db` via SQLite FTS5.
-- [ ] **TASK-7.2 — Canonical Ground-Truth Benchmark Suite**:
-  - Create `resources/datasets/benchmark_cases.json` structuring test cases with `input_specification` (held out from ground truth), `ground_truth_failure_modes`, `verification_criteria`, and `source_evidence`.
-  - Extend `benchmarks/run_evals.py` to compute **Real Failure Recall %** ($\text{Recall}_{GT}$) against the ground-truth answer keys.
-- [ ] **TASK-7.3 — Thin LangGraph Outer Wrapper**:
-  - Wrap pipeline stages in a lightweight `StateGraph` (`src/prism/orchestrator/graph.py`) backed by `SqliteSaver` for crash recovery and an `interrupt()` gate for human-in-the-loop review.
-  - Keep domain modules pure Python/Pydantic without external graph coupling.
+### Sprint 7: Durable Orchestration, Dataset Expansion & Peer-Evaluation UI
+- [x] **TASK-7.1 — Multi-Domain Failure Dataset Ingestion & Curation Pipeline**:
+  - Implemented `scripts/ingest_catalogs.py` and `scripts/build_full_evidence_pool.py` curating 12 public failure sources (Amazon Reviews 2023, Google Play 1-3 star, CFPB Complaints, NHTSA EV defects, FDA MAUDE devices, CPSC SaferProducts, Trustpilot, SRE postmortems, Yelp, Steam, NIST CVEs).
+  - Scaled `data/prism_evidence.db` to **21,691 empirical failure records** indexed in SQLite FTS5.
+  - Built `scripts/inspect_evidence_pool.py` and verified source audit boundaries.
+- [x] **TASK-7.2 — Canonical Ground-Truth Benchmark Suite**:
+  - Created `resources/datasets/benchmark_cases.json` structuring test cases with `input_specification`, `ground_truth_failure_modes`, and held-out evaluation targets.
+  - Implemented **Real Failure Recall %** ($\text{Recall}_{GT}$) in `benchmarks/run_evals.py` and `benchmarks/metrics.py`.
+- [x] **TASK-7.3 — Human-in-the-Loop Session Orchestrator & Assumption Editor**:
+  - Implement direct session management (`src/prism/orchestrator/session.py`) and SQLite `SessionStore` without graph wrapper bloat.
+  - Support multi-stage session states: `DRAFT_ASSUMPTIONS` (paused for human review), `INVESTIGATING`, `SIMULATING`, `COMPLETED`, `FAILED`.
+  - Provide human-in-the-loop mutation operations:
+    - `add_assumption(statement, category, priority)`: inject custom manual concerns.
+    - `update_assumption(id, statement, priority)`: edit wording or adjust risk priorities.
+    - `delete_assumption(id)`: prune irrelevant or generic assumptions.
+    - `generate_targeted_assumptions(focus_topic)`: prompt AI to extract specialized assumptions around a specific human concern.
+  - Provide `run_pipeline(session_id)` to resume and run live research (Serper Google search + 21k evidence pool), LATS tree simulation, semantic citation audit, and report synthesis on the approved assumptions.
+  - Implement full BDD Cucumber feature `tests/features/human_in_the_loop.feature` and step definitions `tests/step_defs/test_human_in_the_loop.py`.
 - [ ] **TASK-7.4 — Teacher Trace Logging & Open-Model LoRA Fine-Tuning**:
   - Log verified teacher-model `(prompt, structured_output)` pairs from 70B runs into JSONL.
   - Train an open 8B model (Llama-3.1-8B) via LoRA specifically on ReAct search generation, Pydantic adherence, and assumption extraction.

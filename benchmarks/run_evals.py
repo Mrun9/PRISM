@@ -1334,7 +1334,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--benchmark-suite",
         type=Path,
-        default=default_suite if default_suite.exists() else None,
+        default=None,
         help="JSON benchmark cases with held-out failure modes",
     )
     parser.add_argument("--evidence-path", type=Path)
@@ -1368,6 +1368,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--format", choices=["table", "markdown", "json"], default="table")
     args = parser.parse_args(argv)
     provider_type = "navigator" if args.live else args.provider
+    benchmark_suite = args.benchmark_suite
+    if benchmark_suite is None and args.products_path is None and default_suite.exists():
+        benchmark_suite = default_suite
     try:
         scorecards, aggregate = run_benchmarks(
             products_path=args.products_path,
@@ -1378,7 +1381,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             web_search=args.web_search,
             max_web_queries=args.max_web_queries,
             max_web_pages=args.max_web_pages,
-            benchmark_suite=args.benchmark_suite,
+            benchmark_suite=benchmark_suite,
             product_id=args.product,
             max_model_calls=args.max_model_calls,
             max_total_tokens=args.max_total_tokens,

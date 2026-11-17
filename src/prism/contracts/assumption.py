@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from enum import Enum
+from typing import Any
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from prism.contracts.base import PrismContract
 
@@ -75,3 +76,15 @@ class Assumption(PrismContract):
         le=1.0,
         description="Model confidence in the assumption validity after investigation",
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _remap_priority(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "priority" in data and "criticality" not in data:
+            data["criticality"] = data.pop("priority")
+        return data
+
+    @property
+    def priority(self) -> AssumptionPriority:
+        """Alias for criticality to support intuitive prioritization language."""
+        return self.criticality

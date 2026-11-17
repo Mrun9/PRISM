@@ -140,6 +140,37 @@ class MockLLMProvider(BaseLLMProvider):
         except ImportError:
             pass
 
+        try:
+            from prism.assumption_engine.extractor import (
+                AssumptionExtractionBatch,
+                RawAssumptionItem,
+            )
+
+            self.register_factory(
+                AssumptionExtractionBatch,
+                lambda: AssumptionExtractionBatch(
+                    assumptions=[
+                        RawAssumptionItem(
+                            category=AssumptionCategory.USER_BEHAVIOR,
+                            statement="Users will clean and maintain the device regularly without supervision.",
+                            criticality=AssumptionPriority.HIGH,
+                        ),
+                        RawAssumptionItem(
+                            category=AssumptionCategory.FUNCTIONALITY_EDGE_CASES,
+                            statement="The hardware mechanism will not jam under typical dust or moisture conditions.",
+                            criticality=AssumptionPriority.HIGH,
+                        ),
+                        RawAssumptionItem(
+                            category=AssumptionCategory.TRUST_AND_PERCEPTION,
+                            statement="Users will trust automated alerts without needing physical confirmation.",
+                            criticality=AssumptionPriority.MEDIUM,
+                        ),
+                    ]
+                ),
+            )
+        except ImportError:
+            pass
+
     def register_factory(self, model_cls: type[T], factory: Callable[[], T]) -> None:
         """Register a factory for a given response model type."""
         self._factories[model_cls] = factory

@@ -36,10 +36,18 @@ from prism.contracts.report import (
     ValidationExperiment,
 )
 from prism.contracts.scenario import FailureStep, FailureTrajectory, ScenarioTree, TerminalOutcome
+from prism.contracts.session import (
+    AssumptionAction,
+    AssumptionAuditEntry,
+    PrismSession,
+    SessionStatus,
+)
 
 __all__ = [
     "MAX_TARGET_PERSONAS",
     "Assumption",
+    "AssumptionAction",
+    "AssumptionAuditEntry",
     "AssumptionCategory",
     "AssumptionPriority",
     "BudgetLimits",
@@ -59,11 +67,13 @@ __all__ = [
     "GroundingLevel",
     "Persona",
     "PrismContract",
+    "PrismSession",
     "ProductIdea",
     "RiskToValidate",
     "RunBudget",
     "ScenarioTree",
     "SelectedPassage",
+    "SessionStatus",
     "StressTestReport",
     "TerminalOutcome",
     "ValidationExperiment",

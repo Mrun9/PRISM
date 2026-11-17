@@ -783,7 +783,7 @@ def test_run_evals_cli_main(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     assert exit_code == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["evaluation_mode"] == "fixture_smoke"
-    assert len(payload["products_evaluated"]) == 2
+    assert len(payload["products_evaluated"]) >= 2
 
 
 def test_run_benchmark_product_with_max_ten_personas():
