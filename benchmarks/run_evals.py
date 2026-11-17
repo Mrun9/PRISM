@@ -1102,14 +1102,24 @@ def run_benchmarks(
         else BenchmarkHarness(products_path).load_benchmark_products()
     )
     if product_id is not None:
-        filtered = [
-            p
-            for p in products
-            if p.id.lower() == product_id.lower() or product_id.lower() in p.name.lower()
-        ]
-        if not filtered:
-            raise ValueError(f"Product '{product_id}' not found in loaded benchmark products")
-        products = filtered
+        if suite_cases is not None:
+            suite_cases = [
+                (p, gt)
+                for p, gt in suite_cases
+                if p.id.lower() == product_id.lower() or product_id.lower() in p.name.lower()
+            ]
+            if not suite_cases:
+                raise ValueError(f"Product '{product_id}' not found in loaded benchmark suite")
+            products = [p for p, _ in suite_cases]
+        else:
+            filtered = [
+                p
+                for p in products
+                if p.id.lower() == product_id.lower() or product_id.lower() in p.name.lower()
+            ]
+            if not filtered:
+                raise ValueError(f"Product '{product_id}' not found in loaded benchmark products")
+            products = filtered
     if not products:
         raise ValueError(f"No benchmark products found at {benchmark_suite or products_path}")
     if web_search not in {"off", "duckduckgo", "brave", "serper"}:
@@ -1320,8 +1330,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--provider", choices=["mock", "navigator"], default="mock")
     parser.add_argument("--live", action="store_true", help="Use NaviGator provider")
     parser.add_argument("--products-path", type=Path)
+    default_suite = _REPO_ROOT / "resources" / "datasets" / "benchmark_cases.json"
     parser.add_argument(
-        "--benchmark-suite", type=Path, help="JSON benchmark cases with held-out failure modes"
+        "--benchmark-suite",
+        type=Path,
+        default=default_suite if default_suite.exists() else None,
+        help="JSON benchmark cases with held-out failure modes",
     )
     parser.add_argument("--evidence-path", type=Path)
     parser.add_argument(
