@@ -22,6 +22,7 @@ from prism.contracts.product import FeatureSpec, Persona, ProductIdea
 from prism.investigator import ReActDecision, ReActInvestigator, evaluate_grounding
 from prism.memory.evidence_store import EvidenceStore
 from prism.providers.mock import MockLLMProvider
+from prism.tools.evidence_pool_search import EvidencePoolSearchTool
 from prism.tools.mock_search import MockSearchTool
 
 
@@ -216,6 +217,39 @@ def test_react_investigator_reaches_deep_limit_or_stops_early(sample_product_and
     assert result.assumption.confidence_score is not None
     # Stored in evidence memory store
     assert store.count() >= 1
+
+
+def test_pool_leads_do_not_ground_unverified_assumption(sample_product_and_assumption):
+    product, assumption = sample_product_and_assumption
+    provider = MockLLMProvider()
+    provider.queue_structured(
+        ReActDecision(
+            thought="Look for a similar sensor failure",
+            query="laundry sensor",
+            is_conclusive=True,
+        )
+    )
+    with EvidenceStore(":memory:") as store:
+        store.add_item(
+            EvidenceItem(
+                id="analog_1",
+                source_type=EvidenceSourceType.APP_REVIEWS,
+                source_reference="https://example.com/product/washer",
+                title_or_context="Laundry sensor review",
+                content="The laundry sensor reported a vacant washer when it was full.",
+                verified=False,
+            )
+        )
+        investigator = ReActInvestigator(
+            provider=provider,
+            tools={"web_search": EvidencePoolSearchTool(store)},
+            evidence_store=store,
+            max_iterations=1,
+        )
+        result = investigator.investigate(assumption, product)
+        assert [item.id for item in result.harvested_evidence] == ["analog_1"]
+        assert result.assessment.grounding_level == GroundingLevel.NO_EVIDENCE_FOUND
+        assert result.assumption.status == ValidationStatus.UNINVESTIGATED
 
 
 def test_react_investigator_hard_ceiling_clamping():

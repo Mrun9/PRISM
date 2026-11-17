@@ -31,12 +31,14 @@ def print_summary(conn: sqlite3.Connection) -> None:
     cur = conn.cursor()
     total = cur.execute("SELECT COUNT(*) FROM evidence").fetchone()[0]
     fts_count = cur.execute("SELECT COUNT(*) FROM evidence_fts").fetchone()[0]
+    verified = cur.execute("SELECT COUNT(*) FROM evidence WHERE verified = 1").fetchone()[0]
 
     print("=" * 72)
     print(" PRISM HELD-IN ANALOG EVIDENCE POOL SUMMARY")
     print(f" Location: {DB_PATH}")
     print(f" Total Empirical Failure Records: {total:,}")
     print(f" FTS5 Full-Text Indexed Records:  {fts_count:,}")
+    print(f" Item-Level Source-Verified:      {verified:,}")
     print("=" * 72)
 
     print("\n[Breakdown by Domain]")

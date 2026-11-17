@@ -25,6 +25,7 @@ from prism.providers import BaseLLMProvider, get_provider
 from prism.providers.budgeted import BudgetedProvider
 from prism.providers.mock import MockLLMProvider
 from prism.tools.base import BaseTool
+from prism.tools.evidence_pool_search import EvidencePoolSearchTool
 from prism.tools.mock_search import MockSearchTool
 from prism.tools.web_search import WebSearchTool
 
@@ -387,10 +388,21 @@ class ReActInvestigator:
             )
 
         # Grounding assessment and immutable status update
+        pool_leads = any(isinstance(tool, EvidencePoolSearchTool) for tool in self.tools.values())
+        assessment_items = (
+            [item for item in collected_evidence if item.verified]
+            if pool_leads
+            else collected_evidence
+        )
+        assessment_notes = critique_summary
+        if pool_leads and len(assessment_items) < len(collected_evidence):
+            assessment_notes += (
+                " Unverified analog leads require item-level source review before grounding."
+            )
         assessment, updated_status, confidence = evaluate_grounding(
             assumption=assumption,
-            evidence_items=collected_evidence,
-            critique_notes=critique_summary,
+            evidence_items=assessment_items,
+            critique_notes=assessment_notes.strip(),
         )
 
         final_assumption = assumption.model_copy(
@@ -656,10 +668,21 @@ class ReActInvestigator:
                 "This scenario is a hypothesis. Test it using the proposed experiment."
             )
 
+        pool_leads = any(isinstance(tool, EvidencePoolSearchTool) for tool in self.tools.values())
+        assessment_items = (
+            [item for item in collected_evidence if item.verified]
+            if pool_leads
+            else collected_evidence
+        )
+        assessment_notes = critique_summary
+        if pool_leads and len(assessment_items) < len(collected_evidence):
+            assessment_notes += (
+                " Unverified analog leads require item-level source review before grounding."
+            )
         assessment, updated_status, confidence = evaluate_grounding(
             assumption=assumption,
-            evidence_items=collected_evidence,
-            critique_notes=critique_summary,
+            evidence_items=assessment_items,
+            critique_notes=assessment_notes.strip(),
         )
 
         final_assumption = assumption.model_copy(

@@ -160,6 +160,7 @@ class EvidenceStore:
         source_type: EvidenceSourceType | None = None,
         min_relevance: float = 0.0,
         limit: int = 10,
+        match_all: bool = False,
     ) -> list[EvidenceItem]:
         """Search evidence with input sanitization, bounds checking, and FTS ranking."""
         if not 0.0 <= min_relevance <= 1.0:
@@ -182,7 +183,8 @@ class EvidenceStore:
                     c if c.isalnum() or c.isspace() else " " for c in query
                 ).strip()
                 if clean_terms:
-                    fts_query = " OR ".join(f'"{term}"*' for term in clean_terms.split())
+                    joiner = " AND " if match_all else " OR "
+                    fts_query = joiner.join(f'"{term}"*' for term in clean_terms.split())
                     sql = f"""
                         SELECT e.* FROM evidence e
                         JOIN evidence_fts f ON e.id = f.id
@@ -239,6 +241,26 @@ class EvidenceStore:
         with self._lock:
             cursor = self._conn.execute("SELECT COUNT(*) FROM evidence")
             return int(cursor.fetchone()[0])
+
+    def verified_source_ids(self) -> set[str]:
+        """Return IDs with explicitly verified HTTPS source references."""
+        with self._lock:
+            cursor = self._conn.execute(
+                "SELECT id FROM evidence WHERE verified = 1 AND source_reference LIKE 'https://%'"
+            )
+            return {str(row[0]) for row in cursor.fetchall()}
+
+    def snapshot(self) -> EvidenceStore:
+        """Copy this store to memory using SQLite backup, including its FTS index."""
+        copy = EvidenceStore(":memory:")
+        try:
+            with self._lock, copy._lock:
+                self._conn.backup(copy._conn)
+                copy._has_fts = self._has_fts
+            return copy
+        except BaseException:
+            copy.close()
+            raise
 
     def clear(self) -> None:
         """Empty the evidence store atomically."""

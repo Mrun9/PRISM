@@ -71,6 +71,7 @@ from prism.providers import BaseLLMProvider, MockLLMProvider, NavigatorProvider
 from prism.providers.budgeted import BudgetedProvider
 from prism.simulator.critic import ReflexionCritic, TreeCritique
 from prism.synthesizer import build_report, to_cli, to_markdown
+from prism.tools.evidence_pool_search import EvidencePoolSearchTool
 from prism.tools.mock_search import MockSearchTool
 from prism.tools.web_search import WebSearchTool
 
@@ -125,13 +126,7 @@ def load_verified_evidence_ids(dataset_path: Path | None = None) -> set[str]:
         if not path.exists():
             return set()
         with EvidenceStore(path) as store:
-            return {
-                item.id
-                for item in store.list_all()
-                if item.verified
-                and isinstance(item.source_reference, str)
-                and item.source_reference.startswith("https://")
-            }
+            return store.verified_source_ids()
     return {
         str(item["id"])
         for item in _read_evidence_dataset(dataset_path)
@@ -191,7 +186,12 @@ def _product_context(product: ProductIdea) -> str:
 def _evidence_context(evidence_items: Sequence[EvidenceItem]) -> str:
     return json.dumps(
         [
-            {"id": item.id, "content": item.content, "source": item.source_reference}
+            {
+                "id": item.id,
+                "content": item.content,
+                "source": item.source_reference,
+                "source_verified": item.verified,
+            }
             for item in evidence_items
         ],
         ensure_ascii=False,
@@ -493,12 +493,14 @@ def run_prism_track(
     product: ProductIdea,
     provider: BaseLLMProvider,
     evidence_store: EvidenceStore,
-    search_tool: MockSearchTool | WebSearchTool,
+    search_tool: MockSearchTool | WebSearchTool | EvidencePoolSearchTool,
     verified_evidence_ids: set[str] | None = None,
     budget: RunBudget | None = None,
+    pool_tool: EvidencePoolSearchTool | None = None,
 ) -> SystemEvaluationScorecard:
     verified_ids = verified_evidence_ids or set()
     query_start = len(search_tool.call_history)
+    pool_query_start = len(pool_tool.call_history) if pool_tool else 0
     error_start = len(search_tool.errors) if isinstance(search_tool, WebSearchTool) else 0
     fetched_ids: set[str] = set()
     track_budget = budget or RunBudget()
@@ -534,28 +536,37 @@ def run_prism_track(
                     "action": "Using input-derived screening hypotheses; model extraction was unavailable.",
                 }
             )
-        verified_pool = [
-            item
-            for item in search_tool.evidence_pool
-            if item.id in verified_ids and item.source_reference.startswith("https://")
-        ]
+        verified_pool = (
+            [
+                item
+                for item in search_tool.evidence_pool
+                if item.id in verified_ids and item.source_reference.startswith("https://")
+            ]
+            if isinstance(search_tool, MockSearchTool)
+            else []
+        )
         investigator = (
             ReActInvestigator(
                 provider=provider,
                 tools={
-                    search_tool.id: search_tool
-                    if isinstance(search_tool, WebSearchTool)
-                    else MockSearchTool(verified_pool)
+                    search_tool.id: MockSearchTool(verified_pool)
+                    if isinstance(search_tool, MockSearchTool)
+                    else search_tool
                 },
                 evidence_store=evidence_store,
                 max_iterations=3,
                 budget=track_budget,
             )
-            if verified_pool or isinstance(search_tool, WebSearchTool)
+            if verified_pool or isinstance(search_tool, (WebSearchTool, EvidencePoolSearchTool))
             else None
         )
         risk_pairs = []
         for assumption in assumptions:
+            pool_items = (
+                pool_tool.execute(query=f"{product.name} {assumption.statement}", num_results=1)
+                if pool_tool is not None
+                else []
+            )
             if investigator is not None:
                 inv_res = investigator.investigate(assumption, product)
                 harvested = inv_res.harvested_evidence
@@ -575,15 +586,32 @@ def run_prism_track(
                 selected = []
                 rejected = []
 
+            fetched_ids.update(item.id for item in harvested)
+            pool_passages = [
+                SelectedPassage(
+                    passage_id=item.id,
+                    source_url=item.source_reference,
+                    title=item.title_or_context,
+                    exact_text=item.content,
+                    content_hash=hashlib.sha256(item.content.encode()).hexdigest(),
+                    relevance_score=item.relevance_score,
+                    evidence_relationship=EvidenceRelationship.ANALOGOUS,
+                    evidence_direction=item.direction,
+                )
+                for item in pool_items
+            ]
+            selected = [*pool_passages, *selected]
+            harvested = (*pool_items, *harvested)
+
             all_selected_passages.extend(selected)
             all_rejected_passages.extend(rejected)
-            fetched_ids.update(item.id for item in harvested)
 
             # Limit passages sent per assumption and format with passage IDs
             capped_passages = selected[: track_budget.limits.max_passages_sent_per_assumption]
             while capped_passages:
                 candidate_context = "\n\n".join(
-                    f"Passage ID: {p.passage_id}\nRelationship: {p.evidence_relationship.value}\nSource: {p.source_url}\nQuote: {p.exact_text}"
+                    f"Passage ID: {p.passage_id}\nRelationship: {p.evidence_relationship.value}\n"
+                    f"Source verified: {p.passage_id in verified_ids}\nSource: {p.source_url}\nQuote: {p.exact_text}"
                     for p in capped_passages
                 )
                 tokens = track_budget.estimate_tokens(candidate_context)
@@ -617,6 +645,7 @@ def run_prism_track(
                 "causal steps; do not pad to a fixed depth. In each step, provide 'supporting_passage_ids' "
                 "citing only specific passage IDs from the supplied items that directly support that step's event or consequence. "
                 "If a step is an ungrounded hypothesis or no evidence is supplied, leave supporting_passage_ids empty. "
+                "A source_verified=false analog is a lead, not a confirmed source; distinguish it from verified evidence. "
                 "An empty risk list is valid if no credible risk is found.\n"
                 f"Product: {_product_context(product)}\n"
                 f"Assumption: {assumption.statement}\n"
@@ -794,6 +823,11 @@ def run_prism_track(
             if p.evidence_relationship == EvidenceRelationship.ANALOGOUS
         ),
     }
+    if pool_tool is not None:
+        trace_updates["pool_queries"] = list(pool_tool.call_history[pool_query_start:])
+        trace_updates["pool_sources"] = [
+            item.model_dump(mode="json") for item in pool_tool.evidence_pool
+        ]
     if isinstance(search_tool, WebSearchTool):
         trace_updates.update(
             {
@@ -861,6 +895,7 @@ def run_baseline_track(
             "You are a product risk analyst. Identify credible pre-launch risk statements for "
             "this product. For each risk provide its category, the actual causal steps, and only "
             "evidence IDs relevant to that risk. Every step must cite its supporting_passage_ids from the supplied evidence IDs; uncited steps remain hypotheses. Do not pad the number of risks or steps. "
+            "A source_verified=false analog is a lead, not a confirmed source. "
             "If no evidence is supplied, leave evidence_ids empty. An empty risk list is valid.\n"
             f"Product: {_product_context(product)}\n"
             f"Available evidence: {evidence_str}"
@@ -964,23 +999,37 @@ def run_benchmark_product(
     product: ProductIdea,
     provider: BaseLLMProvider,
     evidence_store: EvidenceStore,
-    search_tool: MockSearchTool | WebSearchTool,
+    search_tool: MockSearchTool | WebSearchTool | EvidencePoolSearchTool,
     verified_evidence_ids: set[str] | None = None,
+    pool_tool: EvidencePoolSearchTool | None = None,
 ) -> ComparativeScorecard:
     verified_ids = verified_evidence_ids or set()
+    if isinstance(search_tool, EvidencePoolSearchTool):
+        search_tool.evidence_pool.clear()
+    if pool_tool is not None:
+        pool_tool.evidence_pool.clear()
     shared_budget = RunBudget()
     prism = run_prism_track(
-        product, provider, evidence_store, search_tool, verified_ids, budget=shared_budget
+        product,
+        provider,
+        evidence_store,
+        search_tool,
+        verified_ids,
+        budget=shared_budget,
+        pool_tool=pool_tool,
     )
     baseline = run_baseline_track(
         product,
         provider,
         evidence_store,
-        search_tool.evidence_pool,
+        [*search_tool.evidence_pool, *(pool_tool.evidence_pool if pool_tool else [])],
         verified_ids,
-        {source["evidence_id"] for source in prism.trace.get("web_sources", [])}
-        if isinstance(search_tool, WebSearchTool)
-        else None,
+        (
+            {source["evidence_id"] for source in prism.trace.get("web_sources", [])}
+            if isinstance(search_tool, WebSearchTool)
+            else {item.id for item in search_tool.evidence_pool}
+        )
+        | ({item.id for item in pool_tool.evidence_pool} if pool_tool else set()),
         budget=shared_budget,
     )
     return compare_systems(product.id, product.name, prism, baseline)
@@ -1062,10 +1111,28 @@ def run_benchmarks(
         raise ValueError(f"Unknown provider: {provider_type}")
     if output_format not in {"table", "markdown", "json"}:
         raise ValueError(f"Unknown output format: {output_format}")
-    evidence_items = load_curated_analog_evidence(evidence_path)
-    verified_ids = load_verified_evidence_ids(evidence_path)
+    if evidence_path is None and provider_type == "navigator":
+        local_pool = _REPO_ROOT / "data" / "prism_evidence.db"
+        if local_pool.exists():
+            evidence_path = local_pool
+    is_database = evidence_path is not None and evidence_path.suffix in {
+        ".db",
+        ".sqlite",
+        ".sqlite3",
+    }
+    if is_database:
+        if not evidence_path.exists():
+            raise ValueError(f"Evidence database not found: {evidence_path}")
+        with EvidenceStore(evidence_path) as source_store:
+            store = source_store.snapshot()
+            verified_ids = source_store.verified_source_ids()
+        evidence_items: list[EvidenceItem] = []
+    else:
+        evidence_items = load_curated_analog_evidence(evidence_path)
+        verified_ids = load_verified_evidence_ids(evidence_path)
+        store = create_benchmark_evidence_store(evidence_items)
     setup_issues: list[dict[str, str]] = []
-    search_tool: MockSearchTool | WebSearchTool
+    search_tool: MockSearchTool | WebSearchTool | EvidencePoolSearchTool
     try:
         search_tool = (
             WebSearchTool(backend=web_search, max_queries=max_web_queries, max_pages=max_web_pages)
@@ -1083,11 +1150,15 @@ def run_benchmarks(
                 "action": "Continued with hypotheses; no web evidence was substituted.",
             }
         )
-    store = create_benchmark_evidence_store(evidence_items)
+    if is_database and web_search == "off":
+        search_tool = EvidencePoolSearchTool(store)
+    pool_tool = EvidencePoolSearchTool(store) if is_database and web_search != "off" else None
     try:
         scorecards = []
         for index, product in enumerate(products):
-            card = run_benchmark_product(product, provider, store, search_tool, verified_ids)
+            card = run_benchmark_product(
+                product, provider, store, search_tool, verified_ids, pool_tool=pool_tool
+            )
             if suite_cases is not None:
                 card = _score_ground_truth(card, suite_cases[index][1])
             if setup_issues:

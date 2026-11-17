@@ -74,6 +74,17 @@ def test_batch_add_and_count(store, sample_items):
     assert store.count() == 3
 
 
+def test_snapshot_preserves_index_and_is_independent(store, sample_items):
+    store.add_items(sample_items)
+    with store.snapshot() as snapshot:
+        assert snapshot.count() == 3
+        assert snapshot.search("laundry")
+        assert snapshot.verified_source_ids() == set()
+        snapshot.clear()
+        assert snapshot.count() == 0
+    assert store.count() == 3
+
+
 def test_search_by_query_fts(store, sample_items):
     store.add_items(sample_items)
 

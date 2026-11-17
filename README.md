@@ -228,8 +228,24 @@ item to qualify for empirical grounding, an evidence record must have an item-le
 review. A passing citation audit is also required. The legacy JSON key
 `hallucination_rate` now denotes the unverified/flagged scenario proxy; it is not an
 independent semantic hallucination judgment. JSON stdout is a single document, and
-aggregate rates are pooled by scenario count. Live prompts receive only records marked
-source-verified; the bundled synthetic examples are excluded.
+aggregate rates are pooled by scenario count. The bundled synthetic examples are
+excluded from live prompts; unverified catalog leads are labeled as such.
+
+### Held-in analog evidence pool
+
+When `data/prism_evidence.db` is present, a live NaviGator benchmark with web search off
+uses its SQLite FTS5 index automatically. You can select another database with
+`--evidence-path /path/to/evidence.db`. The investigator retrieves a small set of
+source-diverse analog leads for each assumption; the baseline receives the same
+retrieved leads. The bundled synthetic JSON remains the default for mock smoke tests.
+
+Corpus ingestion alone does not verify a source. Imported records default to
+`verified=false`; only an explicit, manually reviewed `source_verified: true` input
+sets the flag. The existing 21,691-record catalog was reset to unverified because its
+builder previously marked every imported row verified, including rows with product-page
+or dataset-level links. These records can suggest failure mechanisms, but they do not
+count toward source-verified grounding until individual source links and claims are
+reviewed. Check the counts with `python scripts/inspect_evidence_pool.py --summary`.
 
 To collect sources from the live web without supplying a dataset:
 

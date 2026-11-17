@@ -301,7 +301,7 @@ def test_ingest_records_to_store_populates_sqlite(tmp_path: Path):
     results = store.search("stripped gears")
     assert len(results) >= 1
     assert results[0].domain == "Connected Hardware"
-    assert results[0].verified is True
+    assert results[0].verified is False
     assert results[0].taxonomy_category == "OPERATIONS_AND_SCALABILITY"
     assert results[0].source_type == EvidenceSourceType.APP_REVIEWS
 
@@ -344,5 +344,24 @@ def test_cli_ingest_catalogs(tmp_path: Path):
     with EvidenceStore(db_path) as store:
         assert store.count() == 1
         item = store.search("grinding noise")[0]
-        assert item.verified is True
+        assert item.verified is False
         assert item.domain == "Connected Hardware"
+
+
+def test_ingestion_requires_explicit_source_verification():
+    with EvidenceStore(":memory:") as store:
+        ingest_records_to_store(
+            [
+                {"text": "Motor stalled", "source_url": "https://example.com/product"},
+                {
+                    "text": "Sensor failed",
+                    "source_url": "https://example.com/review/123",
+                    "source_verified": True,
+                },
+            ],
+            store,
+            domain="hardware",
+            source_type="amazon",
+        )
+        assert store.search("motor")[0].verified is False
+        assert store.search("sensor")[0].verified is True

@@ -533,7 +533,9 @@ def ingest_records_to_store(
                 taxonomy_category=category,
                 title_or_context=title or product or domain,
                 content=content,
-                verified=True,
+                # Corpus ingestion proves only that a record was obtained. Source
+                # verification requires an explicit item-level review upstream.
+                verified=record.get("source_verified") is True,
             )
         )
     evidence_store.add_items(items)
