@@ -166,9 +166,7 @@ class WebSearchTool(BaseTool):
             if not self._api_key:
                 raise ValueError("SERPER_API_KEY is required for Serper search")
         else:
-            self._api_key = (
-                api_key or os.getenv("SERPER_API_KEY") or os.getenv("BRAVE_SEARCH_API_KEY") or ""
-            )
+            self._api_key = api_key or ""
         self._client = client or httpx.Client(timeout=timeout, trust_env=False)
         self._owns_client = client is None
         self._resolver = resolver
@@ -269,7 +267,10 @@ class WebSearchTool(BaseTool):
             timeout=self.timeout,
         )
         response.raise_for_status()
-        data = response.json()
+        try:
+            data = response.json()
+        except (ValueError, json.JSONDecodeError):
+            raise WebSearchError("Serper search returned an invalid non-JSON response") from None
         results = data.get("organic", [])
         return [(r["link"], r.get("title", r["link"])) for r in results if r.get("link")]
 
@@ -279,7 +280,7 @@ class WebSearchTool(BaseTool):
         if self.backend == "brave":
             return self._search_brave(query, count)
 
-        # DuckDuckGo HTML search with automatic fallback to Serper or Brave if challenged
+        # DuckDuckGo HTML search with automatic fallback to Serper if configured with an API key
         url = httpx.URL("https://html.duckduckgo.com/html/", params={"q": query})
         try:
             _, body, _ = self._read(str(url))
@@ -296,26 +297,13 @@ class WebSearchTool(BaseTool):
                 raise WebSearchError("Search returned an unrecognized page, not search results")
             return parser.hits[:count]
         except (WebSearchError, httpx.HTTPError) as err:
-            serper_key = os.getenv("SERPER_API_KEY")
-            brave_key = os.getenv("BRAVE_SEARCH_API_KEY")
-            if self.backend == "serper" or serper_key:
-                fallback_key = self._api_key or serper_key or ""
-                if fallback_key:
-                    logger.warning(
-                        "DuckDuckGo search encountered error (%s); automatically falling back to Serper",
-                        err,
-                    )
-                    self.call_history[-1]["fallback_backend"] = "serper"
-                    self._api_key = fallback_key
-                    return self._search_serper(query, count)
-            if self._api_key or brave_key:
+            if self._api_key:
                 logger.warning(
-                    "DuckDuckGo search encountered error (%s); automatically falling back to Brave",
+                    "DuckDuckGo search encountered error (%s); automatically falling back to Serper",
                     err,
                 )
-                self.call_history[-1]["fallback_backend"] = "brave"
-                self._api_key = self._api_key or (brave_key or "")
-                return self._search_brave(query, count)
+                self.call_history[-1]["fallback_backend"] = "serper"
+                return self._search_serper(query, count)
             raise
 
     def search_available(self) -> bool:
