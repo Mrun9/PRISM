@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-radius="soft">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRISM — Product Stress-Testing Studio</title>
+
+  <!-- Typography: Instrument Sans (Display & Body) + DM Mono (Code & Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- taste-skill core system CSS -->
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/base.css">
+  <link rel="stylesheet" href="assets/ui/cards.css">
+
+  <style>
+    :root {
+      --p-bg: #f9f9fb;
+      --p-surface: #ffffff;
+      --p-card: #ffffff;
+      --p-ink: #111111;
+      --p-muted: #6b6b6b;
+      --p-border: #e6e6ea;
+      --p-accent: #0f4c81;       /* Classic deep indigo/navy accent */
+      --p-action: #111111;       /* Matte black primary button */
+      --p-action-ink: #ffffff;
+      --p-danger: #c92a2a;
+      --p-warning: #d97706;
+      --p-success: #15803d;
+      --font-display: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-text: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+      --display-weight: 600;
+      --display-tracking: -0.025em;
+    }
+
+    body {
+      background-color: var(--p-bg);
+      color: var(--p-ink);
+      font-family: var(--font-text);
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Clean, tactile top bar */
+    .top-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--p-border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-gate {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: #f1f1f4;
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .nav-tab {
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      color: var(--p-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--p-ink);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    /* Container */
+    .wrap-main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Studio Header */
+    .studio-head {
+      margin-bottom: 32px;
+    }
+
+    .studio-head h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: var(--display-tracking);
+      margin: 0 0 6px 0;
+      color: var(--p-ink);
+    }
+
+    .studio-head p {
+      font-size: 14px;
+      color: var(--p-muted);
+      margin: 0;
+    }
+
+    /* Meta ribbon */
+    .meta-ribbon {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .meta-tile {
+      background: #ffffff;
+      border: 1px solid var(--p-border);
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .meta-tile .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--p-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+
+    .meta-tile .value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--p-ink);
+    }
+
+    /* Prompt angle input box */
+    .angle-bar {
+      background: #ffffff;
+      border: 1px solid var(--p-border);
+      border-radius: 8px;
+      padding: 6px 8px 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .angle-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      font-family: var(--font-text);
+      color: var(--p-ink);
+    }
+
+    .angle-bar input::placeholder {
+      color: #9ca3af;
+    }
+
+    .btn-action {
+      background: #111111;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: #222222;
+    }
+
+    /* Assumption list */
+    .assumptions-card {
+      background: #ffffff;
+      border: 1px solid var(--p-border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .card-header-bar {
+      padding: 14px 20px;
+      background: #fafafc;
+      border-bottom: 1px solid var(--p-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .asm-row {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--p-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: background 0.1s ease;
+    }
+
+    .asm-row:last-child {
+      border-bottom: none;
+    }
+
+    .asm-row:hover {
+      background: #fbfbfc;
+    }
+
+    .asm-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
+    .tag-critical {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .tag-high {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .tag-medium {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .tag-user {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .asm-body {
+      flex: 1;
+    }
+
+    .asm-statement {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--p-ink);
+      margin: 0 0 4px 0;
+      line-height: 1.45;
+    }
+
+    .asm-meta {
+      font-size: 12px;
+      color: var(--p-muted);
+    }
+
+    .asm-actions {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .asm-actions button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--p-muted);
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .asm-actions button:hover {
+      color: var(--p-ink);
+    }
+
+    .asm-actions button.btn-del:hover {
+      color: var(--p-danger);
+    }
+
+    /* Add custom row button */
+    .btn-add-row {
+      width: 100%;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px dashed var(--p-border);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--p-muted);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-add-row:hover {
+      border-color: #9ca3af;
+      color: var(--p-ink);
+      background: #fbfbfc;
+    }
+
+    /* Bottom sticky approval dock */
+    .dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--p-border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+    }
+
+    .dock-stats {
+      font-size: 13px;
+      color: var(--p-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dock-stats b {
+      color: var(--p-ink);
+    }
+
+    .btn-run {
+      background: #0f4c81;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 22px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-run:hover {
+      background: #0a365c;
+    }
+
+    /* ======================================================== */
+    /* REPORT TAB STYLING (The anti-slop executive dossier)     */
+    /* ======================================================== */
+    .report-dossier {
+      display: none;
+    }
+
+    .report-header-block {
+      background: #ffffff;
+      border: 1px solid var(--p-border);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--p-border);
+    }
+
+    .score-box .num {
+      font-size: 24px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: -0.03em;
+    }
+
+    .score-box .desc {
+      font-size: 12px;
+      color: var(--p-muted);
+      margin-top: 2px;
+    }
+
+    .verdict-box {
+      background: #fef2f2;
+      border: 1px solid #fee2e2;
+      border-left: 4px solid var(--p-danger);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+
+    .verdict-box h3 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #991b1b;
+      margin: 0 0 6px 0;
+    }
+
+    .verdict-box p {
+      font-size: 13px;
+      color: #450a0a;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .cascade-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px 0;
+      background: #ffffff;
+      border: 1px solid var(--p-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .cascade-step {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--p-border);
+      display: flex;
+      gap: 16px;
+    }
+
+    .cascade-step:last-child {
+      border-bottom: none;
+      background: #fff5f5;
+    }
+
+    .step-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--p-muted);
+      width: 20px;
+      shrink: 0;
+    }
+
+    .step-content h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0 0 4px 0;
+      color: var(--p-ink);
+    }
+
+    .step-content p {
+      font-size: 13px;
+      color: var(--p-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .evidence-card {
+      background: #ffffff;
+      border: 1px solid var(--p-border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .evidence-card .src {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #15803d;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .evidence-card blockquote {
+      font-size: 12px;
+      color: #374151;
+      font-style: italic;
+      border-left: 2px solid #d1d5db;
+      padding-left: 10px;
+      margin: 8px 0;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="brand">
+      <span>PRISM</span>
+      <span class="badge-gate">Draft Gate Paused</span>
+    </div>
+
+    <!-- Mode Selector: Switch between Studio and Report -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tab-studio" onclick="showTab('studio')">1. Assumption Studio</button>
+      <button class="nav-tab" id="tab-report" onclick="showTab('report')">2. Stress-Test Report</button>
+    </div>
+
+    <div style="font-family: var(--font-mono); font-size: 12px; color: var(--p-muted);">
+      Session: <span style="color: var(--p-ink); font-weight: 500;">feeder_live_01</span>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- TAB 1: ASSUMPTION STUDIO (Human-in-the-Loop)             -->
+  <!-- ======================================================== -->
+  <main class="wrap-main" id="view-studio">
+
+    <!-- Header Description -->
+    <div class="studio-head">
+      <h1>Smart Automatic Pet Feeder</h1>
+      <p>WiFi portion dispenser with rotary auger, optical anti-jam beam sensor, and backup battery power.</p>
+    </div>
+
+    <!-- Metadata Ribbon -->
+    <div class="meta-ribbon">
+      <div class="meta-tile">
+        <div class="label">Ground Truth Knowledge Pool</div>
+        <div class="value">21,691 empirical failure cases</div>
+      </div>
+      <div class="meta-tile">
+        <div class="label">Web Search Provider</div>
+        <div class="value" style="color: #15803d;">Serper Google Live</div>
+      </div>
+      <div class="meta-tile">
+        <div class="label">Critic Model</div>
+        <div class="value">Reflexion Semantic Audit</div>
+      </div>
+    </div>
+
+    <!-- Prompt Bar: Targeted AI Angle Generation -->
+    <div class="angle-bar">
+      <input type="text" id="angle-input" placeholder="Prompt a specific failure angle (e.g. sub-zero chute freezing, pet tipping device over)...">
+      <button class="btn-action" onclick="generateAngle()">+ Generate Angle</button>
+    </div>
+
+    <!-- Assumptions Card Table -->
+    <div class="assumptions-card">
+      <div class="card-header-bar">
+        <span>Curated Assumptions (<span id="asm-count">3</span>)</span>
+        <span style="font-size: 11px; font-weight: normal; color: var(--p-muted);">Review before running LATS simulation</span>
+      </div>
+
+      <div id="asm-list">
+        <!-- Row 1 -->
+        <div class="asm-row">
+          <span class="asm-tag tag-critical">CRITICAL · HARDWARE</span>
+          <div class="asm-body">
+            <p class="asm-statement">Rotary auger motor torque can rotate irregular 20-25mm kibble pellets without stalling or stripping internal plastic gears.</p>
+            <div class="asm-meta">Dependency: Motor gear train & kibble geometry tolerance</div>
+          </div>
+          <div class="asm-actions">
+            <button onclick="editStatement(this)">Edit</button>
+            <button class="btn-del" onclick="deleteRow(this)">Remove</button>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="asm-row">
+          <span class="asm-tag tag-high">HIGH · USER HABIT</span>
+          <div class="asm-body">
+            <p class="asm-statement">Users will regularly clean kibble dust and grease from the internal optical beam sensor lens weekly without prompting.</p>
+            <div class="asm-meta">Dependency: User hygiene habit & sensor visibility</div>
+          </div>
+          <div class="asm-actions">
+            <button onclick="editStatement(this)">Edit</button>
+            <button class="btn-del" onclick="deleteRow(this)">Remove</button>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="asm-row">
+          <span class="asm-tag tag-medium">MEDIUM · TRUST</span>
+          <div class="asm-body">
+            <p class="asm-statement">Users will trust smartphone push alerts confirming scheduled meal delivery without physically inspecting the feeding bowl daily.</p>
+            <div class="asm-meta">Dependency: Alert reliability & user verification complacency</div>
+          </div>
+          <div class="asm-actions">
+            <button onclick="editStatement(this)">Edit</button>
+            <button class="btn-del" onclick="deleteRow(this)">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Custom Assumption -->
+    <button class="btn-add-row" onclick="addCustomAssumption()">+ Add Custom Assumption Manually</button>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- TAB 2: EXECUTIVE REPORT (Anti-Slop Dossier)               -->
+  <!-- ======================================================== -->
+  <main class="wrap-main report-dossier" id="view-report">
+
+    <!-- Report Header Card -->
+    <div class="report-header-block">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--p-muted);">Executive Stress-Test Dossier</div>
+          <h2 style="font-size: 24px; font-weight: 700; margin: 4px 0 0 0; letter-spacing: -0.02em;">Smart Automatic Pet Feeder</h2>
+        </div>
+        <button class="btn-action" onclick="window.print()">Export Report</button>
+      </div>
+
+      <!-- Scorecards -->
+      <div class="score-grid">
+        <div class="score-box">
+          <div class="num" style="color: var(--p-danger);">78 / 100</div>
+          <div class="desc">Post-launch recall risk posture</div>
+        </div>
+        <div class="score-box">
+          <div class="num" style="color: var(--p-success);">100%</div>
+          <div class="desc">Empirical evidence grounding</div>
+        </div>
+        <div class="score-box">
+          <div class="num" style="color: #0f4c81;">4 Steps</div>
+          <div class="desc">Compounding failure cascade depth</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verdict -->
+    <div class="verdict-box">
+      <h3>Executive Summary</h3>
+      <p>
+        The product faces a severe latent failure vulnerability: high-protein dry kibble deposits microscopic grease and dust onto the internal optical sensor lens within 14 days of use. Once blinded, the sensor fails to detect an auger jam, completely halting food delivery while the mobile application continues reporting normal operation to the pet owner.
+      </p>
+    </div>
+
+    <!-- Failure Cascade -->
+    <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Compounding Failure Sequence</h3>
+    <ol class="cascade-list">
+      <li class="cascade-step">
+        <span class="step-idx">1</span>
+        <div class="step-content">
+          <h4>User Loads Popular High-Protein Kibble</h4>
+          <p>Hopper is filled with standard triangular dry kibble (18–22mm diameter, coated with animal fats).</p>
+        </div>
+      </li>
+      <li class="cascade-step">
+        <span class="step-idx">2</span>
+        <div class="step-content">
+          <h4>Kibble Dust Blinds Optical Sensor</h4>
+          <p>Normal dispenser vibration creates fine crumb residue that adheres to the infrared lens within 10–14 days.</p>
+        </div>
+      </li>
+      <li class="cascade-step">
+        <span class="step-idx">3</span>
+        <div class="step-content">
+          <h4>Silent Auger Jam Occurs</h4>
+          <p>Pellet wedges in the rotary silicone paddle. Blinded sensor fails to trigger the anti-jam reverse torque cycle.</p>
+        </div>
+      </li>
+      <li class="cascade-step">
+        <span class="step-idx" style="color: var(--p-danger);">4</span>
+        <div class="step-content">
+          <h4 style="color: #991b1b;">Terminal Failure: Pet Starves for 48 Hours Unnoticed</h4>
+          <p style="color: #7f1d1d;">Companion app reports scheduled feeding as successful. Pet owner returns from weekend travel to find hungry pet and jammed feeder.</p>
+        </div>
+      </li>
+    </ol>
+
+    <!-- Evidence Citations -->
+    <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Empirical Grounding Citations</h3>
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <div class="src">✓ SERPER LIVE GOOGLE AUDIT</div>
+        <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">Reviewed.com Lab Test (PawSync)</div>
+        <blockquote>
+          "During testing with 18mm triangular kibble, the internal auger experienced repeated jams that failed to register on the companion smartphone app."
+        </blockquote>
+        <div style="font-size: 11px; color: var(--p-muted);">Published Lab Review · Grounded Analog</div>
+      </div>
+      <div class="evidence-card">
+        <div class="src">✓ CPSC CATALOG INCIDENT #49102</div>
+        <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">Consumer Safety Incident Report</div>
+        <blockquote>
+          "Feeder stopped dispensing food for 3 days while owner was traveling. App continued to report meals dispensed successfully without error alert."
+        </blockquote>
+        <div style="font-size: 11px; color: var(--p-muted);">Government Safety Log · Real Hazard</div>
+      </div>
+    </div>
+
+    <!-- Pre-launch action plan -->
+    <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px;">Recommended Pre-Launch Experiments</h3>
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">14-Day Dust Blindness Shadow Test</div>
+        <p style="font-size: 12px; color: var(--p-muted); line-height: 1.45; margin: 6px 0;">
+          Run 10 prototype units continuously in a dry room with dusty kibble. Measure optical sensor phototransistor voltage drop every 48 hours without cleaning.
+        </p>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: #15803d; font-weight: 500;">
+          Cost: &lt; $100 · Threshold: Zero false-clear readings
+        </div>
+      </div>
+      <div class="evidence-card">
+        <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">Auger Torque & Pellet Geometry Benchmark</div>
+        <p style="font-size: 12px; color: var(--p-muted); line-height: 1.45; margin: 6px 0;">
+          Test auger motor against 5 distinct kibble geometries (round, flat, triangular, 15–25mm). Verify whether motor stalls or reverses under load.
+        </p>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: #15803d; font-weight: 500;">
+          Cost: $0 · Threshold: 100% jam clearance with reverse torque
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Sticky Approval Dock (Studio View) -->
+  <footer class="dock" id="studio-dock">
+    <div class="dock-stats">
+      <span>Curated: <b id="dock-count">3</b> assumptions</span>
+      <span style="color: #d1d5db;">|</span>
+      <span>Status: <b style="color: #15803d;">Ready for LATS Tree Simulation</b></span>
+    </div>
+    <button class="btn-run" onclick="runPipeline()">Approve & Run Stress-Test →</button>
+  </footer>
+
+  <script>
+    function showTab(tab) {
+      const studioView = document.getElementById('view-studio');
+      const reportView = document.getElementById('view-report');
+      const studioDock = document.getElementById('studio-dock');
+      const btnStudio = document.getElementById('tab-studio');
+      const btnReport = document.getElementById('tab-report');
+
+      if (tab === 'studio') {
+        studioView.style.display = 'block';
+        reportView.style.display = 'none';
+        studioDock.style.display = 'flex';
+        btnStudio.classList.add('active');
+        btnReport.classList.remove('active');
+      } else {
+        studioView.style.display = 'none';
+        reportView.style.display = 'block';
+        studioDock.style.display = 'none';
+        btnStudio.classList.remove('active');
+        btnReport.classList.add('active');
+      }
+    }
+
+    function editStatement(btn) {
+      const row = btn.closest('.asm-row');
+      const p = row.querySelector('.asm-statement');
+      const current = p.innerText.trim();
+      const updated = prompt('Edit assumption statement:', current);
+      if (updated && updated.trim()) {
+        p.innerText = updated.trim();
+      }
+    }
+
+    function deleteRow(btn) {
+      const row = btn.closest('.asm-row');
+      row.style.opacity = '0';
+      row.style.transform = 'translateX(10px)';
+      row.style.transition = 'all 0.15s ease';
+      setTimeout(() => {
+        row.remove();
+        updateCount();
+      }, 150);
+    }
+
+    function generateAngle() {
+      const input = document.getElementById('angle-input');
+      const val = input.value.trim();
+      if (!val) {
+        alert('Please type a specific failure concern (e.g., sub-zero temperatures, battery degradation)');
+        return;
+      }
+      const list = document.getElementById('asm-list');
+      const newRow = document.createElement('div');
+      newRow.className = 'asm-row';
+      newRow.innerHTML = `
+        <span class="asm-tag tag-critical">TARGETED · CRITICAL</span>
+        <div class="asm-body">
+          <p class="asm-statement">${val}: Environmental sub-zero freezing may cause internal chute moisture frost-lock and cold battery voltage collapse.</p>
+          <div class="asm-meta">Generated via targeted failure mode angle · Requires empirical screening</div>
+        </div>
+        <div class="asm-actions">
+          <button onclick="editStatement(this)">Edit</button>
+          <button class="btn-del" onclick="deleteRow(this)">Remove</button>
+        </div>
+      `;
+      list.prepend(newRow);
+      input.value = '';
+      updateCount();
+    }
+
+    function addCustomAssumption() {
+      const statement = prompt('Enter your custom product assumption to stress-test:');
+      if (!statement || !statement.trim()) return;
+      const list = document.getElementById('asm-list');
+      const newRow = document.createElement('div');
+      newRow.className = 'asm-row';
+      newRow.innerHTML = `
+        <span class="asm-tag tag-user">CUSTOM · HIGH</span>
+        <div class="asm-body">
+          <p class="asm-statement">${statement.trim()}</p>
+          <div class="asm-meta">User injected assumption · Will be tested in simulation</div>
+        </div>
+        <div class="asm-actions">
+          <button onclick="editStatement(this)">Edit</button>
+          <button class="btn-del" onclick="deleteRow(this)">Remove</button>
+        </div>
+      `;
+      list.prepend(newRow);
+      updateCount();
+    }
+
+    function updateCount() {
+      const count = document.querySelectorAll('#asm-list .asm-row').length;
+      document.getElementById('asm-count').innerText = count;
+      document.getElementById('dock-count').innerText = count;
+    }
+
+    function runPipeline() {
+      alert('Resuming PRISM session with Serper Google Search + 21,691 empirical evidence records...');
+      showTab('report');
+    }
+  </script>
+</body>
+</html>

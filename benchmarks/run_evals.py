@@ -12,7 +12,7 @@ import json
 import logging
 import random
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -497,7 +497,14 @@ def run_prism_track(
     verified_evidence_ids: set[str] | None = None,
     budget: RunBudget | None = None,
     pool_tool: EvidencePoolSearchTool | None = None,
+    progress: Callable[[str, str], None] | None = None,
 ) -> SystemEvaluationScorecard:
+    # Optional observation hook for the local workspace; execution and scoring are unchanged.
+    def notify(stage: str, detail: str) -> None:
+        if progress is not None:
+            progress(stage, detail)
+
+    notify("assumptions", "Extracting assumptions from the product specification")
     verified_ids = verified_evidence_ids or set()
     query_start = len(search_tool.call_history)
     pool_query_start = len(pool_tool.call_history) if pool_tool else 0
@@ -562,6 +569,7 @@ def run_prism_track(
         )
         risk_pairs = []
         for assumption in assumptions:
+            notify("evidence", f"Investigating: {assumption.statement}")
             pool_items = (
                 pool_tool.execute(query=f"{product.name} {assumption.statement}", num_results=1)
                 if pool_tool is not None
@@ -651,6 +659,7 @@ def run_prism_track(
                 f"Assumption: {assumption.statement}\n"
                 f"Evidence:\n{passages_context}"
             )
+            notify("risk_chain", f"Exploring consequences: {assumption.statement}")
             try:
                 if generation_failures >= 2:
                     raise BudgetExceeded("Generation suspended after repeated model failures")
@@ -716,6 +725,7 @@ def run_prism_track(
                 risk_pairs.append((assumption, cleaned))
         mode = "live"
 
+    notify("risk_chain", "Constructing failure trajectories and auditing citations")
     report, critique = _make_report(product, assumptions, risk_pairs, evidence_store, "prism")
 
     # Run batched claim verification on generated trajectories
@@ -733,6 +743,7 @@ def run_prism_track(
             )
             for item in report.evidence_gathered
         ]
+    notify("verification", "Checking claims against retrieved passages")
     all_verifications = critic.verify_trajectories_batched(
         report.failure_trajectories, passages_for_verification, provider, track_budget
     ).verifications
@@ -759,6 +770,7 @@ def run_prism_track(
                 )
         audits.append(audit.model_copy(update={"findings": tuple(findings)}))
     critique = critique.model_copy(update={"trajectories": tuple(audits)})
+    notify("test_plans", "Synthesizing proposed validation experiments")
     report = build_report(
         tree=ScenarioTree(
             root_product_id=product.id,
@@ -1144,6 +1156,7 @@ def run_benchmarks(
         ".sqlite3",
     }
     if is_database:
+        assert evidence_path is not None
         if not evidence_path.exists():
             raise ValueError(f"Evidence database not found: {evidence_path}")
         with EvidenceStore(evidence_path) as source_store:
