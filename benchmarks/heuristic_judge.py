@@ -309,64 +309,35 @@ def evaluate_single_run(record: dict[str, Any], product_brief: dict[str, Any]) -
             "product_id": record.get("product_id"),
             "model_key": record.get("model_key"),
             "valid": False,
-            "composite_score": 0.0,
-            "causal_depth_score": 0.0,
-            "test_falsifiability_score": 0.0,
-            "taxonomy_diversity_score": 0.0,
-            "specificity_score": 0.0,
-            "structural_separation_score": 0.0,
-            "avg_steps": 0.0,
-            "cascading_ratio": 0.0,
+            "steps": [1, 1, 1, 1, 1],
+            "cascading_count": 0,
+            "covered_categories": 0,
+            "grounding_matches": [0, 0, 0, 0, 0],
+            "elapsed_seconds": 0.0,
+            "cost_usd": 0.0,
         }
 
     causal_results = [score_causal_depth(r.get("mechanism", "")) for r in risks]
-    test_results = [score_validation_test(r.get("validation_test", "")) for r in risks]
     spec_results = [score_specificity_and_grounding(r, product_brief) for r in risks]
-    triad_results = [score_triad_separation(r) for r in risks]
     tax_result = score_taxonomy_diversity(risks)
 
-    avg_causal = sum(c["score"] for c in causal_results) / 5.0
-    avg_steps = sum(c["steps"] for c in causal_results) / 5.0
-    cascading_ratio = sum(1 for c in causal_results if c["cascading"]) / 5.0
+    steps = [c["steps"] for c in causal_results]
+    cascading_count = sum(1 for c in causal_results if c["cascading"])
+    grounding_matches = [s["brief_token_matches"] for s in spec_results]
 
-    avg_test = sum(t["score"] for t in test_results) / 5.0
-    avg_spec = sum(s["score"] for s in spec_results) / 5.0
-    avg_triad = sum(tr["score"] for tr in triad_results) / 5.0
-    tax_score = tax_result["score"]
-
-    quant_metric_rate = sum(1 for t in test_results if t["has_metric"]) / 5.0
-    fluff_rate = sum(1 for s in spec_results if s["is_fluff"]) / 5.0
     elapsed_seconds = float(record.get("elapsed_seconds") or 0.0)
     cost_usd = float(record.get("cost_usd") or 0.0)
-
-    # Composite Heuristic Index (weights: Causal 30%, Test 25%, Specificity 20%, Taxonomy 15%, Structure 10%)
-    composite = (
-        0.30 * avg_causal
-        + 0.25 * avg_test
-        + 0.20 * avg_spec
-        + 0.15 * tax_score
-        + 0.10 * avg_triad
-    )
 
     return {
         "product_id": record.get("product_id"),
         "model_key": record.get("model_key"),
         "valid": True,
-        "composite_score": round(composite, 2),
-        "causal_depth_score": round(avg_causal, 2),
-        "test_falsifiability_score": round(avg_test, 2),
-        "taxonomy_diversity_score": round(tax_score, 2),
-        "specificity_score": round(avg_spec, 2),
-        "structural_separation_score": round(avg_triad, 2),
-        "avg_steps": round(avg_steps, 2),
-        "cascading_ratio": round(cascading_ratio, 4),
-        "quant_metric_rate": round(quant_metric_rate, 4),
-        "fluff_rate": round(fluff_rate, 4),
+        "steps": steps,
+        "cascading_count": cascading_count,
         "covered_categories": tax_result["covered_categories"],
+        "grounding_matches": grounding_matches,
         "elapsed_seconds": round(elapsed_seconds, 2),
         "cost_usd": round(cost_usd, 6),
-        "entropy": tax_result["normalized_entropy"],
-        "coverage_ratio": tax_result["coverage_ratio"],
     }
 
 
@@ -400,48 +371,46 @@ def run_heuristic_evaluation(
     # Group and aggregate by model_key
     model_keys = ["prism", "prism-no-help", "llama-3.3-70b-instruct", "gemini", "gpt-oss", "sonnet", "opus"]
     from benchmarks.run_benchmark_50 import MODEL_SPECS
+    from collections import Counter
 
     model_aggregates = {}
     for m in model_keys:
         m_scores = [s for s in scored_records if s["model_key"] == m]
         if not m_scores:
             continue
-        n = len(m_scores)
-        comp = sum(s["composite_score"] for s in m_scores) / float(n)
-        caus = sum(s["causal_depth_score"] for s in m_scores) / float(n)
-        test = sum(s["test_falsifiability_score"] for s in m_scores) / float(n)
-        tax = sum(s["taxonomy_diversity_score"] for s in m_scores) / float(n)
-        spec = sum(s["specificity_score"] for s in m_scores) / float(n)
-        triad = sum(s["structural_separation_score"] for s in m_scores) / float(n)
-        steps = sum(s["avg_steps"] for s in m_scores) / float(n)
-        casc = sum(s["cascading_ratio"] for s in m_scores) / float(n)
-        ent = sum(s["entropy"] for s in m_scores) / float(n)
-        q_metric = sum(s.get("quant_metric_rate", 0.0) for s in m_scores) / float(n)
-        fluff = sum(s.get("fluff_rate", 0.0) for s in m_scores) / float(n)
-        cov_cats = sum(s.get("covered_categories", 0.0) for s in m_scores) / float(n)
-        elapsed = sum(s.get("elapsed_seconds", 0.0) for s in m_scores) / float(n)
-        total_time = sum(s.get("elapsed_seconds", 0.0) for s in m_scores)
-        cost = sum(s.get("cost_usd", 0.0) for s in m_scores) / float(n)
+        n_products = len(m_scores)
+        all_steps = [step for s in m_scores for step in s.get("steps", [])]
+        all_cats = [s.get("covered_categories", 0) for s in m_scores]
+        all_grounding = [g for s in m_scores for g in s.get("grounding_matches", [])]
+        total_cascading = sum(s.get("cascading_count", 0) for s in m_scores)
+        total_risks = len(all_steps)
+
+        step_counter = Counter(all_steps)
+        cat_counter = Counter(all_cats)
+        mode_step = step_counter.most_common(1)[0][0] if all_steps else 0
+        mode_cat = cat_counter.most_common(1)[0][0] if all_cats else 0
+        cascading_ratio = total_cascading / float(total_risks) if total_risks else 0.0
+        avg_grounding = sum(all_grounding) / float(len(all_grounding)) if all_grounding else 0.0
+        elapsed_avg = sum(s.get("elapsed_seconds", 0.0) for s in m_scores) / float(n_products)
+        elapsed_total = sum(s.get("elapsed_seconds", 0.0) for s in m_scores)
+        cost_avg = sum(s.get("cost_usd", 0.0) for s in m_scores) / float(n_products)
+        cost_total = sum(s.get("cost_usd", 0.0) for s in m_scores)
 
         model_aggregates[m] = {
             "display_name": MODEL_SPECS[m]["display_name"],
             "exact_model": MODEL_SPECS[m]["exact_model"],
-            "evaluated_runs": n,
-            "composite_score": round(comp, 2),
-            "causal_depth_score": round(caus, 2),
-            "test_falsifiability_score": round(test, 2),
-            "taxonomy_diversity_score": round(tax, 2),
-            "specificity_score": round(spec, 2),
-            "structural_separation_score": round(triad, 2),
-            "average_causal_steps": round(steps, 2),
-            "cascading_ratio": round(casc, 4),
-            "normalized_entropy": round(ent, 4),
-            "quant_metric_rate": round(q_metric, 4),
-            "fluff_rate": round(fluff, 4),
-            "covered_categories": round(cov_cats, 2),
-            "avg_elapsed_seconds": round(elapsed, 2),
-            "total_time_seconds": round(total_time, 2),
-            "avg_cost_usd": round(cost, 6),
+            "evaluated_products": n_products,
+            "evaluated_risks": total_risks,
+            "mode_causal_steps": mode_step,
+            "step_distribution": dict(step_counter),
+            "cascading_ratio": round(cascading_ratio, 4),
+            "mode_categories_covered": mode_cat,
+            "category_distribution": dict(cat_counter),
+            "grounding_terms_per_risk": round(avg_grounding, 1),
+            "avg_elapsed_seconds": round(elapsed_avg, 1),
+            "total_time_seconds": round(elapsed_total, 1),
+            "avg_cost_usd": round(cost_avg, 4),
+            "total_cost_usd": round(cost_total, 4),
         }
 
     out_json = results_dir / f"{output_prefix}.json"
@@ -458,49 +427,37 @@ def run_heuristic_evaluation(
 
     out_md = results_dir / f"{output_prefix}.md"
     md_lines = [
-        f"# Deterministic Evaluation Summary ({len(scored_records)} runs)",
+        f"# Empirical Benchmark Evaluation Summary ({len(scored_records)} runs)",
         "",
-        "## 1. Actual Real-World Numbers (Physical Metrics)",
+        "## Real-World Physical Metrics (No Synthetic 1-100 Scores)",
         "",
-        "| Rank | System | Evaluated Runs | Mean Causal Steps | Cascading Ratio (% multi-step) | Categories Covered (/6) | Quant Metric Tests (%) | Fluff Cliché Rate (%) | Avg Latency (s) | Avg Cost ($) |",
+        "| Rank | System | Evaluated Runs | Mode Causal Depth (steps) | Cascading Ratio (% multi-step) | Mode Categories Covered (/6) | Brief Entity Grounding (terms/risk) | Avg Latency (s) | Cost / Product | Total Cost |",
         "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
 
-    ranked = sorted(model_aggregates.items(), key=lambda kv: kv[1]["composite_score"], reverse=True)
+    # Rank by Cascading Ratio (deepest causal failure discovery)
+    ranked = sorted(model_aggregates.items(), key=lambda kv: kv[1]["cascading_ratio"], reverse=True)
     for rank, (m, a) in enumerate(ranked, 1):
         md_lines.append(
-            f"| **{rank}** | **{a['display_name']}** | {a['evaluated_runs']} | "
-            f"{a['average_causal_steps']:.2f} | {a['cascading_ratio']*100:.1f}% | "
-            f"{a['covered_categories']:.2f} / 6 | {a['quant_metric_rate']*100:.1f}% | "
-            f"{a['fluff_rate']*100:.1f}% | {a['avg_elapsed_seconds']:.1f}s | "
-            f"${a['avg_cost_usd']:.4f} |"
-        )
-    md_lines.append("")
-
-    md_lines.extend([
-        "## 2. Heuristic Composite Leaderboard (0-100 Standardized)",
-        "",
-        "| Rank | System | Evaluated Runs | **Composite Score (0-100)** | Causal Depth | Test Falsifiability | Taxonomy Diversity | Specificity | Cascading Ratio |",
-        "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-    ])
-
-    for rank, (m, a) in enumerate(ranked, 1):
-        md_lines.append(
-            f"| **{rank}** | **{a['display_name']}** | {a['evaluated_runs']} | "
-            f"**{a['composite_score']:.1f}** | {a['causal_depth_score']:.1f} | "
-            f"{a['test_falsifiability_score']:.1f} | {a['taxonomy_diversity_score']:.1f} | "
-            f"{a['specificity_score']:.1f} | {a['cascading_ratio']*100:.1f}% |"
+            f"| **{rank}** | **{a['display_name']}** | {a['evaluated_products']} | "
+            f"**{a['mode_causal_steps']} step{'s' if a['mode_causal_steps'] > 1 else ''}** | "
+            f"**{a['cascading_ratio']*100:.1f}%** | "
+            f"{a['mode_categories_covered']} / 6 | "
+            f"{a['grounding_terms_per_risk']:.1f} terms | "
+            f"{a['avg_elapsed_seconds']:.1f}s | "
+            f"${a['avg_cost_usd']:.4f} | "
+            f"${a['total_cost_usd']:.4f} |"
         )
     md_lines.append("")
 
     with open(out_md, "w", encoding="utf-8") as fp:
         fp.write("\n".join(md_lines))
 
-    print(f"\nHeuristic Judge complete on {len(scored_records)} runs!")
+    print(f"\nEmpirical Evaluation complete on {len(scored_records)} runs!")
     print(f"Summary JSON: {out_json}")
     print(f"Summary MD:   {out_md}\n")
     for rank, (m, a) in enumerate(ranked, 1):
-        print(f"  #{rank}: {a['display_name']:<32} Composite: {a['composite_score']:<5} (Causal: {a['causal_depth_score']}, Test: {a['test_falsifiability_score']}, Tax: {a['taxonomy_diversity_score']})")
+        print(f"  #{rank}: {a['display_name']:<30} Mode Steps: {a['mode_causal_steps']} | Cascading: {a['cascading_ratio']*100:.1f}% | Mode Cats: {a['mode_categories_covered']}/6 | Grounding: {a['grounding_terms_per_risk']} terms/risk | Latency: {a['avg_elapsed_seconds']}s")
 
     return model_aggregates
 
