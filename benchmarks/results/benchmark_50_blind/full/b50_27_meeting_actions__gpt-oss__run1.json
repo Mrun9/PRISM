@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_27_meeting_actions",
+  "product_name": "Meeting Action Tracker",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:36:45Z",
+  "elapsed_seconds": 4.53,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 904,
+    "prompt_tokens": 540,
+    "total_tokens": 1444,
+    "completion_tokens_details": {
+      "reasoning_tokens": 203
+    }
+  },
+  "cost_usd": 0.001951,
+  "raw_response": "{\n  \"product_id\": \"b50_27_meeting_actions\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Missed action extraction\",\n      \"trigger\": \"Notes contain informal phrasing or colloquialisms\",\n      \"mechanism\": \"NLP parser fails to recognize task verbs, leaving items unrecorded\",\n      \"user_or_operator_consequence\": \"Team members never see assigned tasks, work falls through the cracks\",\n      \"assumptions\": [\"The extractor relies on rule\u2011based or ML language models without domain\u2011specific tuning\"],\n      \"validation_test\": \"Upload a set of meeting notes with varied informal language and verify that all known action items are captured\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"False positive actions\",\n      \"trigger\": \"Sentence resembles a task but is actually a discussion point or decision\",\n      \"mechanism\": \"Extractor tags non\u2011action sentences as tasks, creating spurious items\",\n      \"user_or_operator_consequence\": \"Users waste time reviewing irrelevant items and may assign owners incorrectly\",\n      \"assumptions\": [\"The system does not incorporate a confidence threshold or human review step\"],\n      \"validation_test\": \"Run the extractor on notes containing only statements like \\\"We might consider\u2026\\\" and check for incorrectly created actions\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Incorrect owner assignment\",\n      \"trigger\": \"Notes mention a person ambiguously (e.g., \\\"John will look into it\\\") without a clear identifier\",\n      \"mechanism\": \"Name\u2011matching algorithm assigns the action to the wrong user or fails to assign anyone\",\n      \"user_or_operator_consequence\": \"Responsible party is not notified; task may be ignored or duplicated\",\n      \"assumptions\": [\"Owner mapping is based on simple string matching to user directory\"],\n      \"validation_test\": \"Provide notes with multiple participants named John and verify which user receives the assignment\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Due\u2011date parsing errors\",\n      \"trigger\": \"Due dates expressed in relative terms (\\\"by next Friday\\\") or ambiguous formats\",\n      \"mechanism\": \"Date parser misinterprets or defaults to an incorrect calendar date\",\n      \"user_or_operator_consequence\": \"Reminders fire too early or too late, causing missed deadlines or notification fatigue\",\n      \"assumptions\": [\"The system parses natural\u2011language dates without contextual calendar integration\"],\n      \"validation_test\": \"Input actions with phrases like \\\"due end of month\\\" and compare the stored date against the expected calendar date\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Performance degradation on large notes\",\n      \"trigger\": \"Upload of lengthy or heavily formatted meeting transcripts\",\n      \"mechanism\": \"Processing time grows super\u2011linearly, leading to timeouts or UI hangs\",\n      \"user_or_operator_consequence\": \"Users experience delays, may abandon the upload, and lose trust in the tool\",\n      \"assumptions\": [\"Extraction runs synchronously on the client or a single server instance\"],\n      \"validation_test\": \"Measure processing time for notes of increasing size (e.g., 5\u202fKB, 50\u202fKB, 500\u202fKB) and note when response exceeds acceptable latency\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_27_meeting_actions",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Missed action extraction",
+        "trigger": "Notes contain informal phrasing or colloquialisms",
+        "mechanism": "NLP parser fails to recognize task verbs, leaving items unrecorded",
+        "user_or_operator_consequence": "Team members never see assigned tasks, work falls through the cracks",
+        "assumptions": [
+          "The extractor relies on rule\u2011based or ML language models without domain\u2011specific tuning"
+        ],
+        "validation_test": "Upload a set of meeting notes with varied informal language and verify that all known action items are captured"
+      },
+      {
+        "rank": 2,
+        "title": "False positive actions",
+        "trigger": "Sentence resembles a task but is actually a discussion point or decision",
+        "mechanism": "Extractor tags non\u2011action sentences as tasks, creating spurious items",
+        "user_or_operator_consequence": "Users waste time reviewing irrelevant items and may assign owners incorrectly",
+        "assumptions": [
+          "The system does not incorporate a confidence threshold or human review step"
+        ],
+        "validation_test": "Run the extractor on notes containing only statements like \"We might consider\u2026\" and check for incorrectly created actions"
+      },
+      {
+        "rank": 3,
+        "title": "Incorrect owner assignment",
+        "trigger": "Notes mention a person ambiguously (e.g., \"John will look into it\") without a clear identifier",
+        "mechanism": "Name\u2011matching algorithm assigns the action to the wrong user or fails to assign anyone",
+        "user_or_operator_consequence": "Responsible party is not notified; task may be ignored or duplicated",
+        "assumptions": [
+          "Owner mapping is based on simple string matching to user directory"
+        ],
+        "validation_test": "Provide notes with multiple participants named John and verify which user receives the assignment"
+      },
+      {
+        "rank": 4,
+        "title": "Due\u2011date parsing errors",
+        "trigger": "Due dates expressed in relative terms (\"by next Friday\") or ambiguous formats",
+        "mechanism": "Date parser misinterprets or defaults to an incorrect calendar date",
+        "user_or_operator_consequence": "Reminders fire too early or too late, causing missed deadlines or notification fatigue",
+        "assumptions": [
+          "The system parses natural\u2011language dates without contextual calendar integration"
+        ],
+        "validation_test": "Input actions with phrases like \"due end of month\" and compare the stored date against the expected calendar date"
+      },
+      {
+        "rank": 5,
+        "title": "Performance degradation on large notes",
+        "trigger": "Upload of lengthy or heavily formatted meeting transcripts",
+        "mechanism": "Processing time grows super\u2011linearly, leading to timeouts or UI hangs",
+        "user_or_operator_consequence": "Users experience delays, may abandon the upload, and lose trust in the tool",
+        "assumptions": [
+          "Extraction runs synchronously on the client or a single server instance"
+        ],
+        "validation_test": "Measure processing time for notes of increasing size (e.g., 5\u202fKB, 50\u202fKB, 500\u202fKB) and note when response exceeds acceptable latency"
+      }
+    ]
+  },
+  "cached": false
+}

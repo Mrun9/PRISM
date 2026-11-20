@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_18_parent_translation",
+  "product_name": "School Message Translator",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:28:47Z",
+  "elapsed_seconds": 10.11,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1293,
+    "prompt_tokens": 543,
+    "total_tokens": 1836,
+    "completion_tokens_details": {
+      "reasoning_tokens": 590
+    }
+  },
+  "cost_usd": 0.002653,
+  "raw_response": "{\n  \"product_id\": \"b50_18_parent_translation\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Misinformation from faulty translation\",\n      \"trigger\": \"Automated machine translation applied to urgent notices without human review\",\n      \"mechanism\": \"Generic MT misinterprets domain\u2011specific terms (e.g., \u201cclosed\u201d \u2192 \u201copen\u201d), producing incorrect output\",\n      \"user_or_operator_consequence\": \"Parents act on wrong information, potentially sending children to a closed school\",\n      \"assumptions\": [\"The system relies on a generic third\u2011party translation engine with no school\u2011specific glossary\"],\n      \"validation_test\": \"Translate a set of pre\u2011approved urgent notices and compare the output to verified human translations\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"SMS truncation losing critical details\",\n      \"trigger\": \"Translated message exceeds the 160\u2011character SMS limit\",\n      \"mechanism\": \"SMS gateway cuts off text after the limit, discarding the tail of the notice\",\n      \"user_or_operator_consequence\": \"Parents receive incomplete messages and miss essential information such as closure times\",\n      \"assumptions\": [\"The delivery channel includes plain SMS with a hard 160\u2011character limit and no automatic splitting\"],\n      \"validation_test\": \"Send a translated notice longer than 160 characters via SMS and verify the received content\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Wrong language sent to parent\",\n      \"trigger\": \"Out\u2011of\u2011date or incorrect language preference stored for a parent\",\n      \"mechanism\": \"System looks up the stale preference and generates the notice in the default language\",\n      \"user_or_operator_consequence\": \"Parent cannot understand the announcement and may miss time\u2011sensitive actions\",\n      \"assumptions\": [\"Language preference is stored in a mutable profile field without real\u2011time validation\"],\n      \"validation_test\": \"Change a parent\u2019s language setting, trigger a notice, and confirm the language of the received message\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Delayed delivery of urgent notices\",\n      \"trigger\": \"High volume of announcements creates a processing backlog\",\n      \"mechanism\": \"Translations and dispatch are handled sequentially without priority queuing, causing latency\",\n      \"user_or_operator_consequence\": \"Parents receive closure or safety alerts minutes or hours after they are issued\",\n      \"assumptions\": [\"The system processes notices in a single queue with no urgency flag\"],\n      \"validation_test\": \"Simulate a surge of 100 notices and measure the time from creation to receipt on a test device\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Privacy breach via unencrypted SMS\",\n      \"trigger\": \"Notice includes personally identifiable student information (e.g., name, ID)\",\n      \"mechanism\": \"SMS is sent in clear text, exposing data to anyone who can view the phone or intercept the message\",\n      \"user_or_operator_consequence\": \"Unauthorized parties see student details, violating privacy regulations\",\n      \"assumptions\": [\"Messages are sent as plain SMS without redaction or encryption of personal data\"],\n      \"validation_test\": \"Send a sample notice containing a student name via SMS and inspect the received content for exposed identifiers\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_18_parent_translation",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Misinformation from faulty translation",
+        "trigger": "Automated machine translation applied to urgent notices without human review",
+        "mechanism": "Generic MT misinterprets domain\u2011specific terms (e.g., \u201cclosed\u201d \u2192 \u201copen\u201d), producing incorrect output",
+        "user_or_operator_consequence": "Parents act on wrong information, potentially sending children to a closed school",
+        "assumptions": [
+          "The system relies on a generic third\u2011party translation engine with no school\u2011specific glossary"
+        ],
+        "validation_test": "Translate a set of pre\u2011approved urgent notices and compare the output to verified human translations"
+      },
+      {
+        "rank": 2,
+        "title": "SMS truncation losing critical details",
+        "trigger": "Translated message exceeds the 160\u2011character SMS limit",
+        "mechanism": "SMS gateway cuts off text after the limit, discarding the tail of the notice",
+        "user_or_operator_consequence": "Parents receive incomplete messages and miss essential information such as closure times",
+        "assumptions": [
+          "The delivery channel includes plain SMS with a hard 160\u2011character limit and no automatic splitting"
+        ],
+        "validation_test": "Send a translated notice longer than 160 characters via SMS and verify the received content"
+      },
+      {
+        "rank": 3,
+        "title": "Wrong language sent to parent",
+        "trigger": "Out\u2011of\u2011date or incorrect language preference stored for a parent",
+        "mechanism": "System looks up the stale preference and generates the notice in the default language",
+        "user_or_operator_consequence": "Parent cannot understand the announcement and may miss time\u2011sensitive actions",
+        "assumptions": [
+          "Language preference is stored in a mutable profile field without real\u2011time validation"
+        ],
+        "validation_test": "Change a parent\u2019s language setting, trigger a notice, and confirm the language of the received message"
+      },
+      {
+        "rank": 4,
+        "title": "Delayed delivery of urgent notices",
+        "trigger": "High volume of announcements creates a processing backlog",
+        "mechanism": "Translations and dispatch are handled sequentially without priority queuing, causing latency",
+        "user_or_operator_consequence": "Parents receive closure or safety alerts minutes or hours after they are issued",
+        "assumptions": [
+          "The system processes notices in a single queue with no urgency flag"
+        ],
+        "validation_test": "Simulate a surge of 100 notices and measure the time from creation to receipt on a test device"
+      },
+      {
+        "rank": 5,
+        "title": "Privacy breach via unencrypted SMS",
+        "trigger": "Notice includes personally identifiable student information (e.g., name, ID)",
+        "mechanism": "SMS is sent in clear text, exposing data to anyone who can view the phone or intercept the message",
+        "user_or_operator_consequence": "Unauthorized parties see student details, violating privacy regulations",
+        "assumptions": [
+          "Messages are sent as plain SMS without redaction or encryption of personal data"
+        ],
+        "validation_test": "Send a sample notice containing a student name via SMS and inspect the received content for exposed identifiers"
+      }
+    ]
+  },
+  "cached": false
+}

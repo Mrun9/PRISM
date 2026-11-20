@@ -1,0 +1,89 @@
+{
+  "product_id": "b50_29_qa_triage",
+  "product_name": "Customer Bug Triage Assistant",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:38:28Z",
+  "elapsed_seconds": 8.56,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1426,
+    "prompt_tokens": 693,
+    "total_tokens": 2119,
+    "completion_tokens_details": {
+      "reasoning_tokens": 680
+    }
+  },
+  "cost_usd": 0.002983,
+  "raw_response": "{\n  \"product_id\": \"b50_29_qa_triage\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Multilingual mis\u2011clustering\",\n      \"trigger\": \"A surge of tickets written in languages not supported by the NLP model\",\n      \"mechanism\": \"Language detection fails, embeddings are inaccurate, and unrelated reports are merged into the same cluster\",\n      \"user_or_operator_consequence\": \"Support agents waste time reviewing irrelevant tickets; engineers miss true duplicates\",\n      \"assumptions\": [\n        \"The clustering model is trained primarily on English text\",\n        \"Language detection is not robust to low\u2011resource languages\"\n      ],\n      \"validation_test\": \"Feed a mixed\u2011language ticket set and measure cluster purity versus a human\u2011labeled baseline\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Severity mis\u2011ranking\",\n      \"trigger\": \"Ticket text lacks clear impact keywords or uses ambiguous phrasing\",\n      \"mechanism\": \"The severity engine relies on keyword/signal matching and defaults to a median level when signals are missing\",\n      \"user_or_operator_consequence\": \"Critical bugs are not flagged as urgent, causing delayed engineering response\",\n      \"assumptions\": [\n        \"Severity suggestion depends on explicit impact signals rather than contextual inference\"\n      ],\n      \"validation_test\": \"Submit tickets with subtle impact statements (e.g., \\\"crashes occasionally\\\") and verify the suggested severity\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Stale owner routing\",\n      \"trigger\": \"Team ownership map is not updated after a reorganization or product boundary change\",\n      \"mechanism\": \"Routing logic looks up the outdated map and assigns tickets to the wrong engineering team\",\n      \"user_or_operator_consequence\": \"Tickets sit idle or are sent to irrelevant engineers, increasing resolution time\",\n      \"assumptions\": [\n        \"Ownership map is maintained manually and not synchronized automatically\"\n      ],\n      \"validation_test\": \"Simulate a team change in the ownership map and confirm that new tickets are routed to the correct team\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Performance degradation under release spikes\",\n      \"trigger\": \"Ticket volume exceeds the system\u2019s processing capacity during post\u2011release surges\",\n      \"mechanism\": \"Clustering and severity pipelines queue up, causing response times to exceed acceptable thresholds\",\n      \"user_or_operator_consequence\": \"Support agents experience noticeable latency, reducing real\u2011time usefulness of suggestions\",\n      \"assumptions\": [\n        \"The service scales linearly and lacks auto\u2011scaling or load\u2011shedding mechanisms\"\n      ],\n      \"validation_test\": \"Run a load test at 2\u00d7 typical peak volume and measure end\u2011to\u2011end latency for clustering and severity output\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Failure on low\u2011quality ticket text\",\n      \"trigger\": \"Tickets contain only attachments, screenshots, or extremely short descriptions\",\n      \"mechanism\": \"Text extraction yields insufficient data, causing clustering and severity algorithms to fall back to generic defaults\",\n      \"user_or_operator_consequence\": \"Generated groups are noisy and unhelpful; agents must manually triage each ticket\",\n      \"assumptions\": [\n        \"The system processes only raw text and does not analyze image or attachment content\"\n      ],\n      \"validation_test\": \"Create tickets with only an image or a one\u2011word description and verify that clustering and severity suggestions are generic or absent\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_29_qa_triage",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Multilingual mis\u2011clustering",
+        "trigger": "A surge of tickets written in languages not supported by the NLP model",
+        "mechanism": "Language detection fails, embeddings are inaccurate, and unrelated reports are merged into the same cluster",
+        "user_or_operator_consequence": "Support agents waste time reviewing irrelevant tickets; engineers miss true duplicates",
+        "assumptions": [
+          "The clustering model is trained primarily on English text",
+          "Language detection is not robust to low\u2011resource languages"
+        ],
+        "validation_test": "Feed a mixed\u2011language ticket set and measure cluster purity versus a human\u2011labeled baseline"
+      },
+      {
+        "rank": 2,
+        "title": "Severity mis\u2011ranking",
+        "trigger": "Ticket text lacks clear impact keywords or uses ambiguous phrasing",
+        "mechanism": "The severity engine relies on keyword/signal matching and defaults to a median level when signals are missing",
+        "user_or_operator_consequence": "Critical bugs are not flagged as urgent, causing delayed engineering response",
+        "assumptions": [
+          "Severity suggestion depends on explicit impact signals rather than contextual inference"
+        ],
+        "validation_test": "Submit tickets with subtle impact statements (e.g., \"crashes occasionally\") and verify the suggested severity"
+      },
+      {
+        "rank": 3,
+        "title": "Stale owner routing",
+        "trigger": "Team ownership map is not updated after a reorganization or product boundary change",
+        "mechanism": "Routing logic looks up the outdated map and assigns tickets to the wrong engineering team",
+        "user_or_operator_consequence": "Tickets sit idle or are sent to irrelevant engineers, increasing resolution time",
+        "assumptions": [
+          "Ownership map is maintained manually and not synchronized automatically"
+        ],
+        "validation_test": "Simulate a team change in the ownership map and confirm that new tickets are routed to the correct team"
+      },
+      {
+        "rank": 4,
+        "title": "Performance degradation under release spikes",
+        "trigger": "Ticket volume exceeds the system\u2019s processing capacity during post\u2011release surges",
+        "mechanism": "Clustering and severity pipelines queue up, causing response times to exceed acceptable thresholds",
+        "user_or_operator_consequence": "Support agents experience noticeable latency, reducing real\u2011time usefulness of suggestions",
+        "assumptions": [
+          "The service scales linearly and lacks auto\u2011scaling or load\u2011shedding mechanisms"
+        ],
+        "validation_test": "Run a load test at 2\u00d7 typical peak volume and measure end\u2011to\u2011end latency for clustering and severity output"
+      },
+      {
+        "rank": 5,
+        "title": "Failure on low\u2011quality ticket text",
+        "trigger": "Tickets contain only attachments, screenshots, or extremely short descriptions",
+        "mechanism": "Text extraction yields insufficient data, causing clustering and severity algorithms to fall back to generic defaults",
+        "user_or_operator_consequence": "Generated groups are noisy and unhelpful; agents must manually triage each ticket",
+        "assumptions": [
+          "The system processes only raw text and does not analyze image or attachment content"
+        ],
+        "validation_test": "Create tickets with only an image or a one\u2011word description and verify that clustering and severity suggestions are generic or absent"
+      }
+    ]
+  },
+  "cached": false
+}

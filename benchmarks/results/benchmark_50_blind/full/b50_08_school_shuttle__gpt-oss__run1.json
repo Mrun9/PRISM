@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_08_school_shuttle",
+  "product_name": "School Shuttle ETA",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:20:16Z",
+  "elapsed_seconds": 7.22,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1305,
+    "prompt_tokens": 544,
+    "total_tokens": 1849,
+    "completion_tokens_details": {
+      "reasoning_tokens": 592
+    }
+  },
+  "cost_usd": 0.002675,
+  "raw_response": "{\n  \"product_id\": \"b50_08_school_shuttle\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Stale GPS data in coverage gaps\",\n      \"trigger\": \"Shuttle enters area with poor cellular or GPS reception\",\n      \"mechanism\": \"Device cannot transmit updated position; server continues to calculate ETA from last known location\",\n      \"user_or_operator_consequence\": \"Parents receive ETA that is minutes early or late, causing missed pickups or unnecessary waiting\",\n      \"assumptions\": [\n        \"Tracking relies on real\u2011time cellular data with no offline buffering\"\n      ],\n      \"validation_test\": \"Drive a shuttle through a known dead\u2011zone and compare displayed ETA to actual arrival time\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Delay alerts not delivered\",\n      \"trigger\": \"Push\u2011notification service or cellular network outage at the moment ETA changes\",\n      \"mechanism\": \"Server attempts to send a push message, receives no acknowledgement, and does not retry or fall back to another channel\",\n      \"user_or_operator_consequence\": \"Parents remain unaware of a delay and arrive at the wrong time\",\n      \"assumptions\": [\n        \"App uses only standard push notifications without SMS or email fallback\"\n      ],\n      \"validation_test\": \"Disable internet on a test device, trigger an ETA change, and verify that no alert is received\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Inaccurate positioning from GPS drift\",\n      \"trigger\": \"Shuttle travels through suburban streets with multipath reflections or weak satellite view\",\n      \"mechanism\": \"Consumer\u2011grade GPS reports location errors of several meters, leading to mis\u2011computed travel time\",\n      \"user_or_operator_consequence\": \"ETA deviates by several minutes, causing parents to arrive too early or too late\",\n      \"assumptions\": [\n        \"Shuttle device uses unaugmented consumer GPS hardware\"\n      ],\n      \"validation_test\": \"Compare logged GPS coordinates against a high\u2011precision reference in a known challenging area\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Backend latency under load\",\n      \"trigger\": \"Simultaneous tracking of many shuttles and high user query volume (e.g., morning rush)\",\n      \"mechanism\": \"Server processing queue backs up, delaying ETA recomputation and alert dispatch\",\n      \"user_or_operator_consequence\": \"Users see outdated ETAs and may assume the shuttle is on schedule when it is not\",\n      \"assumptions\": [\n        \"Infrastructure is not auto\u2011scaled for peak demand\"\n      ],\n      \"validation_test\": \"Generate N concurrent shuttle streams and M user requests; measure time from position update to ETA broadcast\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Unauthorized access to live location data\",\n      \"trigger\": \"API endpoint exposing GPS coordinates lacks proper authentication or rate limiting\",\n      \"mechanism\": \"Anyone can query the endpoint and retrieve current shuttle positions\",\n      \"user_or_operator_consequence\": \"Student movements can be tracked by malicious actors, violating privacy and safety policies\",\n      \"assumptions\": [\n        \"API does not require auth tokens for location queries\"\n      ],\n      \"validation_test\": \"Attempt to request live GPS data from the public API without credentials and observe response\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_08_school_shuttle",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Stale GPS data in coverage gaps",
+        "trigger": "Shuttle enters area with poor cellular or GPS reception",
+        "mechanism": "Device cannot transmit updated position; server continues to calculate ETA from last known location",
+        "user_or_operator_consequence": "Parents receive ETA that is minutes early or late, causing missed pickups or unnecessary waiting",
+        "assumptions": [
+          "Tracking relies on real\u2011time cellular data with no offline buffering"
+        ],
+        "validation_test": "Drive a shuttle through a known dead\u2011zone and compare displayed ETA to actual arrival time"
+      },
+      {
+        "rank": 2,
+        "title": "Delay alerts not delivered",
+        "trigger": "Push\u2011notification service or cellular network outage at the moment ETA changes",
+        "mechanism": "Server attempts to send a push message, receives no acknowledgement, and does not retry or fall back to another channel",
+        "user_or_operator_consequence": "Parents remain unaware of a delay and arrive at the wrong time",
+        "assumptions": [
+          "App uses only standard push notifications without SMS or email fallback"
+        ],
+        "validation_test": "Disable internet on a test device, trigger an ETA change, and verify that no alert is received"
+      },
+      {
+        "rank": 3,
+        "title": "Inaccurate positioning from GPS drift",
+        "trigger": "Shuttle travels through suburban streets with multipath reflections or weak satellite view",
+        "mechanism": "Consumer\u2011grade GPS reports location errors of several meters, leading to mis\u2011computed travel time",
+        "user_or_operator_consequence": "ETA deviates by several minutes, causing parents to arrive too early or too late",
+        "assumptions": [
+          "Shuttle device uses unaugmented consumer GPS hardware"
+        ],
+        "validation_test": "Compare logged GPS coordinates against a high\u2011precision reference in a known challenging area"
+      },
+      {
+        "rank": 4,
+        "title": "Backend latency under load",
+        "trigger": "Simultaneous tracking of many shuttles and high user query volume (e.g., morning rush)",
+        "mechanism": "Server processing queue backs up, delaying ETA recomputation and alert dispatch",
+        "user_or_operator_consequence": "Users see outdated ETAs and may assume the shuttle is on schedule when it is not",
+        "assumptions": [
+          "Infrastructure is not auto\u2011scaled for peak demand"
+        ],
+        "validation_test": "Generate N concurrent shuttle streams and M user requests; measure time from position update to ETA broadcast"
+      },
+      {
+        "rank": 5,
+        "title": "Unauthorized access to live location data",
+        "trigger": "API endpoint exposing GPS coordinates lacks proper authentication or rate limiting",
+        "mechanism": "Anyone can query the endpoint and retrieve current shuttle positions",
+        "user_or_operator_consequence": "Student movements can be tracked by malicious actors, violating privacy and safety policies",
+        "assumptions": [
+          "API does not require auth tokens for location queries"
+        ],
+        "validation_test": "Attempt to request live GPS data from the public API without credentials and observe response"
+      }
+    ]
+  },
+  "cached": false
+}

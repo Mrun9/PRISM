@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_04_leak_valve",
+  "product_name": "Automatic Leak Shutoff",
+  "model_key": "opus",
+  "exact_model_name": "claude-opus-4-6-thinking",
+  "display_name": "Claude Opus 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:16:44Z",
+  "elapsed_seconds": 50.17,
+  "status": "success",
+  "format_valid": false,
+  "validation_errors": [
+    "Risk 3 missing field 'assumptions'",
+    "Risk 3 'assumptions' is not a list"
+  ],
+  "token_usage": {
+    "input_tokens": 33947,
+    "output_tokens": 1278,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 35225
+  },
+  "cost_usd": 0.605055,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_04_leak_valve\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"False-positive shutoff while away\",\n      \"trigger\": \"Condensation, pet spill, or high humidity triggers a moisture sensor reading above the detection threshold.\",\n      \"mechanism\": \"The hub receives a moisture alert and closes the main-water valve automatically. Because the homeowner is away during weekdays (friction_tolerance 0.2), they either do not see the notification or dismiss it as a nuisance alert, leaving the entire house without water for hours.\",\n      \"user_or_operator_consequence\": \"Household loses all water supply (drinking, toilets, HVAC humidifier) until someone physically performs the manual override. Repeated false positives train the homeowner to ignore all alerts, defeating the system's purpose.\",\n      \"assumptions\": [\"The system has no configurable confirmation delay or secondary-sensor corroboration before closing the valve.\"],\n      \"validation_test\": \"Place a sensor near a dishwasher during a normal cycle and near an HVAC condensate line for 30 days; measure the false-positive shutoff rate.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Sensor battery dies silently\",\n      \"trigger\": \"One or more floor sensor batteries deplete over months of use.\",\n      \"mechanism\": \"A dead sensor stops reporting moisture to the hub. If the hub does not distinguish 'no leak detected' from 'sensor offline,' the zone becomes unmonitored without any alert to the homeowner. A real leak in that zone goes undetected.\",\n      \"user_or_operator_consequence\": \"Water damage occurs in the exact scenario the product was purchased to prevent, eroding user trust and creating potential liability.\",\n      \"assumptions\": [\"The brief lists 'Battery power' as a critical dependency but does not describe a low-battery or sensor-heartbeat monitoring feature.\"],\n      \"validation_test\": \"Remove batteries from a sensor and verify within what time window, if any, the hub alerts the user that the sensor is offline.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Motor cannot close a stiff or corroded valve\",\n      \"trigger\": \"The product is installed on an older house's main shutoff valve that has not been exercised in years, causing mineral buildup or corrosion on the valve stem.\",\n      \"mechanism\": \"When a leak is detected, the motor lacks sufficient torque to rotate the stiff valve to the closed position. The valve either stalls partway (still leaking) or the motor stalls and overheats. The brief explicitly notes 'Older houses may have stiff valves' and lists 'Motor torque' and 'Valve compatibility' as critical dependencies.\",\n      \"user_or_operator_consequence\": \"The system detects the leak correctly but fails to stop water flow, resulting in full water damage despite the product being installed. The plumber faces a callback and potential blame.\",\n      \"validation_test\": \"Measure required closing torque across a sample of valves aged 10+ years and compare against the motor's stall torque; record pass/fail rate.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Hub loses connectivity during a leak event\",\n      \"trigger\": \"A power outage (which often accompanies storms that cause flooding) or Wi-Fi router failure occurs simultaneously with or just before a water leak.\",\n      \"mechanism\": \"The hub depends on mains power and household Wi-Fi. Without mains power, the hub cannot receive sensor reports or command the valve motor. Without Wi-Fi, remote notifications to the away homeowner cannot be sent. The sensor may detect the leak but the signal chain is broken at the hub.\",\n      \"user_or_operator_consequence\": \"Leak goes unmitigated and the homeowner receives no notification, creating a worst-case scenario during exactly the conditions (storms, infrastructure failures) when leaks are most likely.\",\n      \"assumptions\": [\"The hub has no battery backup or local-only fallback mode, as the brief states it uses 'mains power' without mentioning backup.\"],\n      \"validation_test\": \"Disconnect mains power and Wi-Fi from the hub, then trigger a sensor; observe whether the valve closes and whether any alert is delivered.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Manual override left open after a false alarm\",\n      \"trigger\": \"After a false-positive shutoff, the homeowner uses the manual override to restore water and leaves the system in an overridden or bypassed state.\",\n      \"mechanism\": \"The brief describes manual override with no listed critical dependencies or described safeguards. If the override disables automatic shutoff until explicitly re-armed, the homeowner\u2014who already ignores nuisance alerts (behavioral tendency)\u2014may forget to re-enable protection. The system then sits in a permanently open state.\",\n      \"user_or_operator_consequence\": \"The next real leak is not stopped because the valve controller is bypassed. The homeowner believes they are protected when they are not.\",\n      \"assumptions\": [\"The manual override does not auto-rearm after a timeout or require explicit confirmation to stay in override mode.\"],\n      \"validation_test\": \"Activate manual override, wait 24 hours without user interaction, then trigger a sensor; observe whether the valve closes automatically or remains overridden.\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_04_leak_valve",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "False-positive shutoff while away",
+        "trigger": "Condensation, pet spill, or high humidity triggers a moisture sensor reading above the detection threshold.",
+        "mechanism": "The hub receives a moisture alert and closes the main-water valve automatically. Because the homeowner is away during weekdays (friction_tolerance 0.2), they either do not see the notification or dismiss it as a nuisance alert, leaving the entire house without water for hours.",
+        "user_or_operator_consequence": "Household loses all water supply (drinking, toilets, HVAC humidifier) until someone physically performs the manual override. Repeated false positives train the homeowner to ignore all alerts, defeating the system's purpose.",
+        "assumptions": [
+          "The system has no configurable confirmation delay or secondary-sensor corroboration before closing the valve."
+        ],
+        "validation_test": "Place a sensor near a dishwasher during a normal cycle and near an HVAC condensate line for 30 days; measure the false-positive shutoff rate."
+      },
+      {
+        "rank": 2,
+        "title": "Sensor battery dies silently",
+        "trigger": "One or more floor sensor batteries deplete over months of use.",
+        "mechanism": "A dead sensor stops reporting moisture to the hub. If the hub does not distinguish 'no leak detected' from 'sensor offline,' the zone becomes unmonitored without any alert to the homeowner. A real leak in that zone goes undetected.",
+        "user_or_operator_consequence": "Water damage occurs in the exact scenario the product was purchased to prevent, eroding user trust and creating potential liability.",
+        "assumptions": [
+          "The brief lists 'Battery power' as a critical dependency but does not describe a low-battery or sensor-heartbeat monitoring feature."
+        ],
+        "validation_test": "Remove batteries from a sensor and verify within what time window, if any, the hub alerts the user that the sensor is offline."
+      },
+      {
+        "rank": 3,
+        "title": "Motor cannot close a stiff or corroded valve",
+        "trigger": "The product is installed on an older house's main shutoff valve that has not been exercised in years, causing mineral buildup or corrosion on the valve stem.",
+        "mechanism": "When a leak is detected, the motor lacks sufficient torque to rotate the stiff valve to the closed position. The valve either stalls partway (still leaking) or the motor stalls and overheats. The brief explicitly notes 'Older houses may have stiff valves' and lists 'Motor torque' and 'Valve compatibility' as critical dependencies.",
+        "user_or_operator_consequence": "The system detects the leak correctly but fails to stop water flow, resulting in full water damage despite the product being installed. The plumber faces a callback and potential blame.",
+        "validation_test": "Measure required closing torque across a sample of valves aged 10+ years and compare against the motor's stall torque; record pass/fail rate."
+      },
+      {
+        "rank": 4,
+        "title": "Hub loses connectivity during a leak event",
+        "trigger": "A power outage (which often accompanies storms that cause flooding) or Wi-Fi router failure occurs simultaneously with or just before a water leak.",
+        "mechanism": "The hub depends on mains power and household Wi-Fi. Without mains power, the hub cannot receive sensor reports or command the valve motor. Without Wi-Fi, remote notifications to the away homeowner cannot be sent. The sensor may detect the leak but the signal chain is broken at the hub.",
+        "user_or_operator_consequence": "Leak goes unmitigated and the homeowner receives no notification, creating a worst-case scenario during exactly the conditions (storms, infrastructure failures) when leaks are most likely.",
+        "assumptions": [
+          "The hub has no battery backup or local-only fallback mode, as the brief states it uses 'mains power' without mentioning backup."
+        ],
+        "validation_test": "Disconnect mains power and Wi-Fi from the hub, then trigger a sensor; observe whether the valve closes and whether any alert is delivered."
+      },
+      {
+        "rank": 5,
+        "title": "Manual override left open after a false alarm",
+        "trigger": "After a false-positive shutoff, the homeowner uses the manual override to restore water and leaves the system in an overridden or bypassed state.",
+        "mechanism": "The brief describes manual override with no listed critical dependencies or described safeguards. If the override disables automatic shutoff until explicitly re-armed, the homeowner\u2014who already ignores nuisance alerts (behavioral tendency)\u2014may forget to re-enable protection. The system then sits in a permanently open state.",
+        "user_or_operator_consequence": "The next real leak is not stopped because the valve controller is bypassed. The homeowner believes they are protected when they are not.",
+        "assumptions": [
+          "The manual override does not auto-rearm after a timeout or require explicit confirmation to stay in override mode."
+        ],
+        "validation_test": "Activate manual override, wait 24 hours without user interaction, then trigger a sensor; observe whether the valve closes automatically or remains overridden."
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_38_cold_room",
+  "product_name": "Produce Cold-Room Monitor",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:46:45Z",
+  "elapsed_seconds": 56.35,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25630,
+    "output_tokens": 4116,
+    "thinking_tokens": 3240,
+    "cache_read_tokens": 0,
+    "total_tokens": 29746
+  },
+  "cost_usd": 0.003157,
+  "raw_response": "{\n  \"product_id\": \"b50_38_cold_room\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Nuisance alerts from routine loading doors\",\n      \"trigger\": \"Cold-room doors are opened frequently during routine produce loading cycles.\",\n      \"mechanism\": \"Transient warm air enters the room and elevates ambient temperature above limits, triggering escalation alerts immediately without duration-based filtering.\",\n      \"user_or_operator_consequence\": \"Operator receives frequent false alarms during normal shifts, rapidly exhausting low friction tolerance and causing alerts to be ignored.\",\n      \"assumptions\": [\n        \"Temperature limits are evaluated instantly without requiring a sustained duration above threshold.\"\n      ],\n      \"validation_test\": \"Open the cold-room door for three minutes during a simulated loading event and observe if an escalation alert triggers.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Undelivered alerts in weak-coverage rooms\",\n      \"trigger\": \"A cold room warms up while the sensor experiences an area of poor or lost network coverage.\",\n      \"mechanism\": \"Sensor cannot transmit temperature telemetry or breach notifications to the central alert service.\",\n      \"user_or_operator_consequence\": \"Operator is not alerted to a critical warming event, resulting in undetected produce spoilage until the next physical shift check.\",\n      \"assumptions\": [\n        \"Alert evaluation and dispatch rely on uplink connectivity to an external service rather than a local room alarm.\"\n      ],\n      \"validation_test\": \"Disable network connectivity to a sensor placed in an above-limit environment and check whether an on-call operator is notified.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Logging gaps during network dropouts\",\n      \"trigger\": \"A sensor loses network connectivity inside a cold room with intermittent signal coverage.\",\n      \"mechanism\": \"Sensor fails to buffer readings locally during the outage and drops telemetry rather than backfilling upon reconnecting.\",\n      \"user_or_operator_consequence\": \"Logged history displays missing data periods, leaving operators unable to verify cold-chain compliance or pinpoint when warming started.\",\n      \"assumptions\": [\n        \"Sensors stream data in real time and lack persistent on-device storage for offline buffering.\"\n      ],\n      \"validation_test\": \"Disconnect sensor network access for one hour while running, restore connectivity, and inspect the logged timeline for gaps.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Unacknowledged alert drop while operator is in transit\",\n      \"trigger\": \"An escalation alert is triggered while the on-call operator is inside another cold room lacking network coverage.\",\n      \"mechanism\": \"Alert message is sent once to the designated operator without delivery confirmation, retry intervals, or multi-person failover.\",\n      \"user_or_operator_consequence\": \"No staff member receives or acts on the escalation, allowing the room to continue warming unaddressed.\",\n      \"assumptions\": [\n        \"Escalation alerting contacts only a single recipient without acknowledgment tracking or fallback routing.\"\n      ],\n      \"validation_test\": \"Trigger an alert while the primary on-call device is offline and check if a secondary notification or alternate staff contact is activated.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"False alarms from doorway thermal stratification\",\n      \"trigger\": \"Sensor is installed near doorways where outside air rushes in during produce transfer.\",\n      \"mechanism\": \"Sensor measures rapid localized air heating that does not reflect actual produce pulp temperature.\",\n      \"user_or_operator_consequence\": \"Operator is repeatedly dispatched to manually inspect rooms whose produce core temperature remains completely safe.\",\n      \"assumptions\": [\n        \"Sensors capture rapid unbuffered ambient air temperature rather than simulated product thermal mass.\"\n      ],\n      \"validation_test\": \"Log readings from a doorway sensor alongside a probe embedded in produce during multiple door openings to assess temperature divergence.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_38_cold_room",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Nuisance alerts from routine loading doors",
+        "trigger": "Cold-room doors are opened frequently during routine produce loading cycles.",
+        "mechanism": "Transient warm air enters the room and elevates ambient temperature above limits, triggering escalation alerts immediately without duration-based filtering.",
+        "user_or_operator_consequence": "Operator receives frequent false alarms during normal shifts, rapidly exhausting low friction tolerance and causing alerts to be ignored.",
+        "assumptions": [
+          "Temperature limits are evaluated instantly without requiring a sustained duration above threshold."
+        ],
+        "validation_test": "Open the cold-room door for three minutes during a simulated loading event and observe if an escalation alert triggers."
+      },
+      {
+        "rank": 2,
+        "title": "Undelivered alerts in weak-coverage rooms",
+        "trigger": "A cold room warms up while the sensor experiences an area of poor or lost network coverage.",
+        "mechanism": "Sensor cannot transmit temperature telemetry or breach notifications to the central alert service.",
+        "user_or_operator_consequence": "Operator is not alerted to a critical warming event, resulting in undetected produce spoilage until the next physical shift check.",
+        "assumptions": [
+          "Alert evaluation and dispatch rely on uplink connectivity to an external service rather than a local room alarm."
+        ],
+        "validation_test": "Disable network connectivity to a sensor placed in an above-limit environment and check whether an on-call operator is notified."
+      },
+      {
+        "rank": 3,
+        "title": "Logging gaps during network dropouts",
+        "trigger": "A sensor loses network connectivity inside a cold room with intermittent signal coverage.",
+        "mechanism": "Sensor fails to buffer readings locally during the outage and drops telemetry rather than backfilling upon reconnecting.",
+        "user_or_operator_consequence": "Logged history displays missing data periods, leaving operators unable to verify cold-chain compliance or pinpoint when warming started.",
+        "assumptions": [
+          "Sensors stream data in real time and lack persistent on-device storage for offline buffering."
+        ],
+        "validation_test": "Disconnect sensor network access for one hour while running, restore connectivity, and inspect the logged timeline for gaps."
+      },
+      {
+        "rank": 4,
+        "title": "Unacknowledged alert drop while operator is in transit",
+        "trigger": "An escalation alert is triggered while the on-call operator is inside another cold room lacking network coverage.",
+        "mechanism": "Alert message is sent once to the designated operator without delivery confirmation, retry intervals, or multi-person failover.",
+        "user_or_operator_consequence": "No staff member receives or acts on the escalation, allowing the room to continue warming unaddressed.",
+        "assumptions": [
+          "Escalation alerting contacts only a single recipient without acknowledgment tracking or fallback routing."
+        ],
+        "validation_test": "Trigger an alert while the primary on-call device is offline and check if a secondary notification or alternate staff contact is activated."
+      },
+      {
+        "rank": 5,
+        "title": "False alarms from doorway thermal stratification",
+        "trigger": "Sensor is installed near doorways where outside air rushes in during produce transfer.",
+        "mechanism": "Sensor measures rapid localized air heating that does not reflect actual produce pulp temperature.",
+        "user_or_operator_consequence": "Operator is repeatedly dispatched to manually inspect rooms whose produce core temperature remains completely safe.",
+        "assumptions": [
+          "Sensors capture rapid unbuffered ambient air temperature rather than simulated product thermal mass."
+        ],
+        "validation_test": "Log readings from a doorway sensor alongside a probe embedded in produce during multiple door openings to assess temperature divergence."
+      }
+    ]
+  },
+  "cached": false
+}

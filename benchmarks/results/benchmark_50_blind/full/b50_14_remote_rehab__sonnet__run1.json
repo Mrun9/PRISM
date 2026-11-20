@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_14_remote_rehab",
+  "product_name": "Remote Rehab Coach",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T11:32:11Z",
+  "elapsed_seconds": 52.77,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 22687,
+    "output_tokens": 1462,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 24149
+  },
+  "cost_usd": 0.089991,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_14_remote_rehab\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Silent Under-Reporting of Pain Hides Deterioration\",\n      \"trigger\": \"Patient skips or under-rates painful movements to avoid being told to stop exercising or to appear compliant\",\n      \"mechanism\": \"Because pain and repetition data are self-reported with no clinician present, the Progress Alert feature receives falsified inputs; worsening pain is never flagged, so the threshold for triggering an alert is never crossed even as the patient's condition degrades\",\n      \"user_or_operator_consequence\": \"Physiotherapist sees a clean progress summary and does not intervene; patient sustains a complication (re-injury, implant stress, wound dehiscence) that a timely visit would have caught\",\n      \"assumptions\": [\"Pain rating is a manually entered free-field or scale, not inferred from motion data\"],\n      \"validation_test\": \"Run a shadowed pilot where a clinician observes the patient in person while the patient simultaneously self-reports; compare reported pain scores and skipped sessions against clinician observations to measure under-reporting rate\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Motion Counter Miscounts Due to Environmental Variability\",\n      \"trigger\": \"Patient exercises in a room with poor lighting, a cluttered background, or cannot position the phone at the prescribed angle due to limited mobility or small living space\",\n      \"mechanism\": \"Camera-based rep counting fails silently\u2014either overcounting (patient stops early, believing the session complete) or undercounting (patient over-exercises trying to satisfy the counter); there is no fallback verification mechanism described\",\n      \"user_or_operator_consequence\": \"Patient receives systematically incorrect exercise doses; physiotherapist's summary data is corrupted, making clinical decisions unreliable; over-exercise risk is especially dangerous post-orthopedic surgery\",\n      \"assumptions\": [\"The app accepts the camera count as ground truth without prompting the patient to manually confirm the number\"],\n      \"validation_test\": \"Recruit 10 patients with varied home environments; have each complete a fixed 3-set session while a second observer manually counts reps; compute error rate and directionality of the camera counter across lighting and space conditions\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Clinician Setup Errors Propagate an Incorrect Exercise Plan\",\n      \"trigger\": \"Physiotherapist makes a data-entry error during plan setup (wrong exercise, wrong rep count, wrong post-op stage) because the brief lists 'Clinician setup' as the sole critical dependency with no described verification step\",\n      \"mechanism\": \"The patient, unsupervised and lacking clinical knowledge, follows the incorrect plan faithfully; no in-app check compares the plan against surgical procedure type or recovery timeline; Progress Alerts measure adherence to the wrong plan and report it as good compliance\",\n      \"user_or_operator_consequence\": \"Patient performs contraindicated movements or inadequate loading, risking re-injury or delayed recovery; operator faces liability exposure; the error may not surface until the next scheduled visit\",\n      \"assumptions\": [\"There is no structured plan template or automated sanity check that validates prescribed exercises against procedure type or post-op day\"],\n      \"validation_test\": \"Intentionally introduce a known error (e.g., full weight-bearing exercise on day 2 post knee replacement) into a test plan setup and determine whether any system component\u2014app, alert, or clinician dashboard\u2014flags it before or during the first patient session\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Alert Fatigue Causes Physiotherapist to Miss Critical Flags\",\n      \"trigger\": \"Physiotherapist reviews many patient summaries between visits (stated in the brief) and receives a high volume of Progress Alerts across their patient panel\",\n      \"mechanism\": \"Because alert thresholds and sensitivity are not described, the system may generate frequent low-severity alerts (e.g., one missed session); clinicians habituate to dismissing alerts without reading them; a genuinely critical flag (sharp pain spike, multiple missed sessions) is dismissed along with routine noise\",\n      \"user_or_operator_consequence\": \"High-risk patient deterioration goes unresponded to between visits; clinician workload increases without proportional clinical value; operator faces adverse outcome and regulatory scrutiny\",\n      \"assumptions\": [\"All alerts appear in a single undifferentiated queue with no severity tiering or escalation path\"],\n      \"validation_test\": \"Simulate a one-month patient panel with planted critical events (e.g., three consecutive missed sessions plus escalating pain scores) among a background of low-severity alerts; measure time-to-response and missed-critical-alert rate across a sample of physiotherapists\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Low Friction Tolerance Causes Early Patient Drop-Off\",\n      \"trigger\": \"Patient (friction tolerance: 0.25) encounters any setup hurdle\u2014app onboarding, phone positioning, repeated motion-counter failures\u2014especially in the early post-operative period when pain and fatigue are highest\",\n      \"mechanism\": \"The patient stops using the app rather than troubleshooting; because sessions are not completed, Progress Alerts fire for missed sessions, but the patient, now disengaged, does not respond to notifications; the physiotherapist has no escalation path beyond the alert\",\n      \"user_or_operator_consequence\": \"Patient performs no structured rehabilitation, increasing risk of poor surgical outcome; physiotherapist loses visibility and cannot intervene remotely; operator's core value proposition (home-based adherence) fails for the population that needs it most\",\n      \"assumptions\": [\"There is no human follow-up protocol (e.g., phone call) triggered when alerts go unacknowledged for N days\"],\n      \"validation_test\": \"Instrument the app to log session-start abandonment and time-to-first-completed-session; track 30-day retention rate against friction events (camera setup failures, onboarding steps) to identify the specific drop-off triggers\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_14_remote_rehab",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Silent Under-Reporting of Pain Hides Deterioration",
+        "trigger": "Patient skips or under-rates painful movements to avoid being told to stop exercising or to appear compliant",
+        "mechanism": "Because pain and repetition data are self-reported with no clinician present, the Progress Alert feature receives falsified inputs; worsening pain is never flagged, so the threshold for triggering an alert is never crossed even as the patient's condition degrades",
+        "user_or_operator_consequence": "Physiotherapist sees a clean progress summary and does not intervene; patient sustains a complication (re-injury, implant stress, wound dehiscence) that a timely visit would have caught",
+        "assumptions": [
+          "Pain rating is a manually entered free-field or scale, not inferred from motion data"
+        ],
+        "validation_test": "Run a shadowed pilot where a clinician observes the patient in person while the patient simultaneously self-reports; compare reported pain scores and skipped sessions against clinician observations to measure under-reporting rate"
+      },
+      {
+        "rank": 2,
+        "title": "Motion Counter Miscounts Due to Environmental Variability",
+        "trigger": "Patient exercises in a room with poor lighting, a cluttered background, or cannot position the phone at the prescribed angle due to limited mobility or small living space",
+        "mechanism": "Camera-based rep counting fails silently\u2014either overcounting (patient stops early, believing the session complete) or undercounting (patient over-exercises trying to satisfy the counter); there is no fallback verification mechanism described",
+        "user_or_operator_consequence": "Patient receives systematically incorrect exercise doses; physiotherapist's summary data is corrupted, making clinical decisions unreliable; over-exercise risk is especially dangerous post-orthopedic surgery",
+        "assumptions": [
+          "The app accepts the camera count as ground truth without prompting the patient to manually confirm the number"
+        ],
+        "validation_test": "Recruit 10 patients with varied home environments; have each complete a fixed 3-set session while a second observer manually counts reps; compute error rate and directionality of the camera counter across lighting and space conditions"
+      },
+      {
+        "rank": 3,
+        "title": "Clinician Setup Errors Propagate an Incorrect Exercise Plan",
+        "trigger": "Physiotherapist makes a data-entry error during plan setup (wrong exercise, wrong rep count, wrong post-op stage) because the brief lists 'Clinician setup' as the sole critical dependency with no described verification step",
+        "mechanism": "The patient, unsupervised and lacking clinical knowledge, follows the incorrect plan faithfully; no in-app check compares the plan against surgical procedure type or recovery timeline; Progress Alerts measure adherence to the wrong plan and report it as good compliance",
+        "user_or_operator_consequence": "Patient performs contraindicated movements or inadequate loading, risking re-injury or delayed recovery; operator faces liability exposure; the error may not surface until the next scheduled visit",
+        "assumptions": [
+          "There is no structured plan template or automated sanity check that validates prescribed exercises against procedure type or post-op day"
+        ],
+        "validation_test": "Intentionally introduce a known error (e.g., full weight-bearing exercise on day 2 post knee replacement) into a test plan setup and determine whether any system component\u2014app, alert, or clinician dashboard\u2014flags it before or during the first patient session"
+      },
+      {
+        "rank": 4,
+        "title": "Alert Fatigue Causes Physiotherapist to Miss Critical Flags",
+        "trigger": "Physiotherapist reviews many patient summaries between visits (stated in the brief) and receives a high volume of Progress Alerts across their patient panel",
+        "mechanism": "Because alert thresholds and sensitivity are not described, the system may generate frequent low-severity alerts (e.g., one missed session); clinicians habituate to dismissing alerts without reading them; a genuinely critical flag (sharp pain spike, multiple missed sessions) is dismissed along with routine noise",
+        "user_or_operator_consequence": "High-risk patient deterioration goes unresponded to between visits; clinician workload increases without proportional clinical value; operator faces adverse outcome and regulatory scrutiny",
+        "assumptions": [
+          "All alerts appear in a single undifferentiated queue with no severity tiering or escalation path"
+        ],
+        "validation_test": "Simulate a one-month patient panel with planted critical events (e.g., three consecutive missed sessions plus escalating pain scores) among a background of low-severity alerts; measure time-to-response and missed-critical-alert rate across a sample of physiotherapists"
+      },
+      {
+        "rank": 5,
+        "title": "Low Friction Tolerance Causes Early Patient Drop-Off",
+        "trigger": "Patient (friction tolerance: 0.25) encounters any setup hurdle\u2014app onboarding, phone positioning, repeated motion-counter failures\u2014especially in the early post-operative period when pain and fatigue are highest",
+        "mechanism": "The patient stops using the app rather than troubleshooting; because sessions are not completed, Progress Alerts fire for missed sessions, but the patient, now disengaged, does not respond to notifications; the physiotherapist has no escalation path beyond the alert",
+        "user_or_operator_consequence": "Patient performs no structured rehabilitation, increasing risk of poor surgical outcome; physiotherapist loses visibility and cannot intervene remotely; operator's core value proposition (home-based adherence) fails for the population that needs it most",
+        "assumptions": [
+          "There is no human follow-up protocol (e.g., phone call) triggered when alerts go unacknowledged for N days"
+        ],
+        "validation_test": "Instrument the app to log session-start abandonment and time-to-first-completed-session; track 30-day retention rate against friction events (camera setup failures, onboarding steps) to identify the specific drop-off triggers"
+      }
+    ]
+  },
+  "cached": false
+}

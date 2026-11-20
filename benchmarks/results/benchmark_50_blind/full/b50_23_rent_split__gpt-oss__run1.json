@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_23_rent_split",
+  "product_name": "Shared Rent Splitter",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:33:10Z",
+  "elapsed_seconds": 6.25,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1270,
+    "prompt_tokens": 550,
+    "total_tokens": 1820,
+    "completion_tokens_details": {
+      "reasoning_tokens": 600
+    }
+  },
+  "cost_usd": 0.002616,
+  "raw_response": "{\n  \"product_id\": \"b50_23_rent_split\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Misallocation after tenancy change\",\n      \"trigger\": \"A housemate moves in or out mid\u2011billing cycle\",\n      \"mechanism\": \"App recalculates shares using the original full\u2011cycle roster, not prorating for occupancy dates\",\n      \"user_or_operator_consequence\": \"Over\u2011 or under\u2011payment leading to disputes and possible late fees\",\n      \"assumptions\": [\"The app does not automatically prorate based on move\u2011in/out dates\"],\n      \"validation_test\": \"Add/remove a tenant halfway through a simulated month and compare the app\u2019s split to a manually prorated calculation\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Reminder notification failure\",\n      \"trigger\": \"Push\u2011notification token becomes invalid or user disables notifications\",\n      \"mechanism\": \"Reminder service cannot deliver the due\u2011date alert\",\n      \"user_or_operator_consequence\": \"Housemate misses payment deadline, incurring late penalties\",\n      \"assumptions\": [\"The app relies solely on push notifications for reminders\"],\n      \"validation_test\": \"Block notifications on a test device, trigger a reminder, and verify no alert is received\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Incorrect utility split on variable bills\",\n      \"trigger\": \"Monthly utility total changes significantly from the previous month\",\n      \"mechanism\": \"App uses a static or previous\u2011month amount instead of the new total when calculating shares\",\n      \"user_or_operator_consequence\": \"Displayed shares are wrong, causing overpayment or underpayment\",\n      \"assumptions\": [\"The app does not auto\u2011import or validate the current utility amount\"],\n      \"validation_test\": \"Enter differing utility totals for consecutive months and confirm the split matches manual calculations each time\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Data loss on housemate list edits\",\n      \"trigger\": \"App crashes or sync fails while editing the tenant roster\",\n      \"mechanism\": \"Changes are not persisted and the previous list is reloaded on restart\",\n      \"user_or_operator_consequence\": \"Outdated split calculations are shown, leading to payment errors\",\n      \"assumptions\": [\"Data is stored locally without robust backup or transaction handling\"],\n      \"validation_test\": \"Edit the housemate list, force a crash (e.g., kill the process), relaunch the app, and verify whether edits were saved\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"User entry errors from ambiguous UI\",\n      \"trigger\": \"User inputs total rent and individual utilities in unclear fields\",\n      \"mechanism\": \"UI lacks clear labeling and validation, allowing double\u2011counting or omission of amounts\",\n      \"user_or_operator_consequence\": \"Calculated shares are inaccurate, causing confusion and disputes\",\n      \"assumptions\": [\"The interface does not enforce field formats or provide contextual help\"],\n      \"validation_test\": \"Conduct a usability test where participants enter typical bill data and measure the frequency of input mistakes\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_23_rent_split",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Misallocation after tenancy change",
+        "trigger": "A housemate moves in or out mid\u2011billing cycle",
+        "mechanism": "App recalculates shares using the original full\u2011cycle roster, not prorating for occupancy dates",
+        "user_or_operator_consequence": "Over\u2011 or under\u2011payment leading to disputes and possible late fees",
+        "assumptions": [
+          "The app does not automatically prorate based on move\u2011in/out dates"
+        ],
+        "validation_test": "Add/remove a tenant halfway through a simulated month and compare the app\u2019s split to a manually prorated calculation"
+      },
+      {
+        "rank": 2,
+        "title": "Reminder notification failure",
+        "trigger": "Push\u2011notification token becomes invalid or user disables notifications",
+        "mechanism": "Reminder service cannot deliver the due\u2011date alert",
+        "user_or_operator_consequence": "Housemate misses payment deadline, incurring late penalties",
+        "assumptions": [
+          "The app relies solely on push notifications for reminders"
+        ],
+        "validation_test": "Block notifications on a test device, trigger a reminder, and verify no alert is received"
+      },
+      {
+        "rank": 3,
+        "title": "Incorrect utility split on variable bills",
+        "trigger": "Monthly utility total changes significantly from the previous month",
+        "mechanism": "App uses a static or previous\u2011month amount instead of the new total when calculating shares",
+        "user_or_operator_consequence": "Displayed shares are wrong, causing overpayment or underpayment",
+        "assumptions": [
+          "The app does not auto\u2011import or validate the current utility amount"
+        ],
+        "validation_test": "Enter differing utility totals for consecutive months and confirm the split matches manual calculations each time"
+      },
+      {
+        "rank": 4,
+        "title": "Data loss on housemate list edits",
+        "trigger": "App crashes or sync fails while editing the tenant roster",
+        "mechanism": "Changes are not persisted and the previous list is reloaded on restart",
+        "user_or_operator_consequence": "Outdated split calculations are shown, leading to payment errors",
+        "assumptions": [
+          "Data is stored locally without robust backup or transaction handling"
+        ],
+        "validation_test": "Edit the housemate list, force a crash (e.g., kill the process), relaunch the app, and verify whether edits were saved"
+      },
+      {
+        "rank": 5,
+        "title": "User entry errors from ambiguous UI",
+        "trigger": "User inputs total rent and individual utilities in unclear fields",
+        "mechanism": "UI lacks clear labeling and validation, allowing double\u2011counting or omission of amounts",
+        "user_or_operator_consequence": "Calculated shares are inaccurate, causing confusion and disputes",
+        "assumptions": [
+          "The interface does not enforce field formats or provide contextual help"
+        ],
+        "validation_test": "Conduct a usability test where participants enter typical bill data and measure the frequency of input mistakes"
+      }
+    ]
+  },
+  "cached": false
+}

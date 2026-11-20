@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_26_shift_swap",
+  "product_name": "Shift Swap Board",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:36:19Z",
+  "elapsed_seconds": 52.77,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25391,
+    "output_tokens": 3444,
+    "thinking_tokens": 2518,
+    "cache_read_tokens": 0,
+    "total_tokens": 28835
+  },
+  "cost_usd": 0.002938,
+  "raw_response": "{\n  \"product_id\": \"b50_26_shift_swap\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Unfilled shift abandonment\",\n      \"trigger\": \"An employee posts an upcoming shift, but no coworker requests to take it before the shift begins.\",\n      \"mechanism\": \"The poster assumes that listing a shift transfers or pauses their responsibility, while the board lacks explicit accountability rules or escalation alerts.\",\n      \"user_or_operator_consequence\": \"The original employee does not report to work, resulting in an unstaffed shift and operational disruption.\",\n      \"assumptions\": [\n        \"Employees may assume posting a shift relieves them of attendance responsibility.\",\n        \"The board does not explicitly enforce or remind who retains final accountability for unclaimed shifts.\"\n      ],\n      \"validation_test\": \"Simulate an unrequested shift posting in a pilot group and measure whether the original poster attends or treats it as an excused absence.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Uncontrolled overtime and labor compliance breaches\",\n      \"trigger\": \"An employee approaching maximum legal or policy hour limits requests an additional shift.\",\n      \"mechanism\": \"The board enables shift transfers without evaluating accumulated weekly hours, mandatory rest intervals, or fatigue rules.\",\n      \"user_or_operator_consequence\": \"Operators incur unexpected overtime labor expenses and risk legal fines for labor law non-compliance.\",\n      \"assumptions\": [\n        \"Employees are hourly workers subject to statutory overtime and minimum rest regulations.\",\n        \"The shift board operates without automatic validation against timesheet or scheduling policy limits.\"\n      ],\n      \"validation_test\": \"Attempt to claim an open shift using an employee profile with 39 existing weekly hours and verify whether the system permits the transaction.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Unqualified role assignment\",\n      \"trigger\": \"A coworker without required skills, certifications, or clearance requests a posted specialized shift.\",\n      \"mechanism\": \"The board treats shifts as generic exchangeable items without matching shift prerequisites against coworker qualifications.\",\n      \"user_or_operator_consequence\": \"An unqualified worker fills the post, causing service degradation, safety hazards, or regulatory compliance failures.\",\n      \"assumptions\": [\n        \"Shifts differ in required qualifications, duties, or clearance levels.\",\n        \"The board permits any coworker to view and request any posted shift.\"\n      ],\n      \"validation_test\": \"Create a shift requiring a specific credential and test whether a user profile lacking that credential can submit and complete a request to take it.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Master schedule desynchronization\",\n      \"trigger\": \"Two employees agree to a shift transfer on the board.\",\n      \"mechanism\": \"The swap is tracked only on the board without synchronization to the primary manager roster or payroll system.\",\n      \"user_or_operator_consequence\": \"Shift managers conduct roll calls using obsolete rosters, leading to payroll misattributions and managerial confusion.\",\n      \"assumptions\": [\n        \"Operators maintain a separate official scheduling or time-tracking system.\",\n        \"The board lacks automated bi-directional integration with external workforce management tools.\"\n      ],\n      \"validation_test\": \"Complete a shift swap on the board and inspect whether the official administrative schedule updates simultaneously.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Concurrent request race condition\",\n      \"trigger\": \"Multiple coworkers simultaneously submit requests to take the same posted shift.\",\n      \"mechanism\": \"The application lacks atomic locking or deterministic resolution rules, leaving shift ownership ambiguous or duplicated.\",\n      \"user_or_operator_consequence\": \"Multiple employees arrive to work the same shift, or confusion causes both to stay home, leaving the shift uncovered.\",\n      \"assumptions\": [\n        \"Multiple coworkers can view and request open shifts concurrently.\",\n        \"The platform does not define clear acceptance priority (e.g., poster approval vs instant first-come locking).\"\n      ],\n      \"validation_test\": \"Execute two automated concurrent pickup requests for a single open shift within milliseconds and inspect the resulting assignment state.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_26_shift_swap",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Unfilled shift abandonment",
+        "trigger": "An employee posts an upcoming shift, but no coworker requests to take it before the shift begins.",
+        "mechanism": "The poster assumes that listing a shift transfers or pauses their responsibility, while the board lacks explicit accountability rules or escalation alerts.",
+        "user_or_operator_consequence": "The original employee does not report to work, resulting in an unstaffed shift and operational disruption.",
+        "assumptions": [
+          "Employees may assume posting a shift relieves them of attendance responsibility.",
+          "The board does not explicitly enforce or remind who retains final accountability for unclaimed shifts."
+        ],
+        "validation_test": "Simulate an unrequested shift posting in a pilot group and measure whether the original poster attends or treats it as an excused absence."
+      },
+      {
+        "rank": 2,
+        "title": "Uncontrolled overtime and labor compliance breaches",
+        "trigger": "An employee approaching maximum legal or policy hour limits requests an additional shift.",
+        "mechanism": "The board enables shift transfers without evaluating accumulated weekly hours, mandatory rest intervals, or fatigue rules.",
+        "user_or_operator_consequence": "Operators incur unexpected overtime labor expenses and risk legal fines for labor law non-compliance.",
+        "assumptions": [
+          "Employees are hourly workers subject to statutory overtime and minimum rest regulations.",
+          "The shift board operates without automatic validation against timesheet or scheduling policy limits."
+        ],
+        "validation_test": "Attempt to claim an open shift using an employee profile with 39 existing weekly hours and verify whether the system permits the transaction."
+      },
+      {
+        "rank": 3,
+        "title": "Unqualified role assignment",
+        "trigger": "A coworker without required skills, certifications, or clearance requests a posted specialized shift.",
+        "mechanism": "The board treats shifts as generic exchangeable items without matching shift prerequisites against coworker qualifications.",
+        "user_or_operator_consequence": "An unqualified worker fills the post, causing service degradation, safety hazards, or regulatory compliance failures.",
+        "assumptions": [
+          "Shifts differ in required qualifications, duties, or clearance levels.",
+          "The board permits any coworker to view and request any posted shift."
+        ],
+        "validation_test": "Create a shift requiring a specific credential and test whether a user profile lacking that credential can submit and complete a request to take it."
+      },
+      {
+        "rank": 4,
+        "title": "Master schedule desynchronization",
+        "trigger": "Two employees agree to a shift transfer on the board.",
+        "mechanism": "The swap is tracked only on the board without synchronization to the primary manager roster or payroll system.",
+        "user_or_operator_consequence": "Shift managers conduct roll calls using obsolete rosters, leading to payroll misattributions and managerial confusion.",
+        "assumptions": [
+          "Operators maintain a separate official scheduling or time-tracking system.",
+          "The board lacks automated bi-directional integration with external workforce management tools."
+        ],
+        "validation_test": "Complete a shift swap on the board and inspect whether the official administrative schedule updates simultaneously."
+      },
+      {
+        "rank": 5,
+        "title": "Concurrent request race condition",
+        "trigger": "Multiple coworkers simultaneously submit requests to take the same posted shift.",
+        "mechanism": "The application lacks atomic locking or deterministic resolution rules, leaving shift ownership ambiguous or duplicated.",
+        "user_or_operator_consequence": "Multiple employees arrive to work the same shift, or confusion causes both to stay home, leaving the shift uncovered.",
+        "assumptions": [
+          "Multiple coworkers can view and request open shifts concurrently.",
+          "The platform does not define clear acceptance priority (e.g., poster approval vs instant first-come locking)."
+        ],
+        "validation_test": "Execute two automated concurrent pickup requests for a single open shift within milliseconds and inspect the resulting assignment state."
+      }
+    ]
+  },
+  "cached": false
+}

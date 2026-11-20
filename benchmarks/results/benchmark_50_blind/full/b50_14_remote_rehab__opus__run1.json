@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_14_remote_rehab",
+  "product_name": "Remote Rehab Coach",
+  "model_key": "opus",
+  "exact_model_name": "claude-opus-4-6-thinking",
+  "display_name": "Claude Opus 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T11:32:27Z",
+  "elapsed_seconds": 54.34,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 22682,
+    "output_tokens": 1331,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 24013
+  },
+  "cost_usd": 0.440055,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_14_remote_rehab\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Inaccurate repetition counting\",\n      \"trigger\": \"Patient cannot position phone camera at a stable, well-lit angle due to limited mobility or small living space\",\n      \"mechanism\": \"The motion-count feature depends on camera placement and lighting; a post-surgical patient with restricted movement is unlikely to reliably set up the phone, causing the camera to miss limbs, clip frames, or misjudge depth, producing wrong rep counts\",\n      \"user_or_operator_consequence\": \"Progress summaries sent to the physiotherapist contain incorrect exercise volumes, leading the clinician to either advance the plan too fast (re-injury risk) or hold it back unnecessarily; patient loses trust in the app and stops logging\",\n      \"assumptions\": [\"Motion counting uses on-device pose estimation from a single phone camera rather than a wearable sensor\"],\n      \"validation_test\": \"Have 20 post-op patients of varying mobility perform a standard set of exercises in their own homes; compare app-reported rep counts against a human observer's count and measure agreement rate\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Patients silently skip painful exercises\",\n      \"trigger\": \"A prescribed movement causes significant pain and the patient omits it without recording the skip or the pain level\",\n      \"mechanism\": \"The brief notes patients may skip painful movements; if pain and session logging are voluntary, the patient simply does not open the app for that exercise. The progress alert may flag a missed session but cannot distinguish deliberate avoidance of a specific painful movement from a full rest day\",\n      \"user_or_operator_consequence\": \"The physiotherapist sees a generic missed-session alert but lacks the clinical detail to know which movement was avoided and why, delaying necessary plan adjustments; the patient's recovery stalls on the avoided movement\",\n      \"assumptions\": [\"Pain logging is patient-initiated rather than a mandatory gate before marking a session complete\"],\n      \"validation_test\": \"Instrument a pilot group's exercise plans with per-exercise completion tracking and compare completion rates of high-pain vs. low-pain movements; interview patients who show selective skipping to confirm the cause\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Clinician summary overload\",\n      \"trigger\": \"A physiotherapist's caseload grows beyond a handful of remote patients\",\n      \"mechanism\": \"The physiotherapist reviews many patient summaries between visits; each summary requires interpreting rep counts, pain trends, and alerts. Without aggregation, ranking, or triage, the clinician must open each patient's data individually. At the stated friction tolerance of 0.5, the review workload can quickly exceed the time available between in-person appointments\",\n      \"user_or_operator_consequence\": \"Clinician falls behind on reviews, misses a worsening-pain alert, or begins ignoring summaries altogether, negating the product's clinical feedback loop\",\n      \"assumptions\": [\"The product does not provide a dashboard that prioritizes patients by severity or deviation from expected progress\"],\n      \"validation_test\": \"Measure average clinician review time per patient summary at caseloads of 10, 30, and 50 patients; track the percentage of alerts acknowledged within 24 hours at each caseload level\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Incorrect or stale exercise plan from setup errors\",\n      \"trigger\": \"Clinician makes an error during initial plan setup or forgets to update the plan after a follow-up visit\",\n      \"mechanism\": \"The exercise plan feature has a critical dependency on clinician setup, meaning the plan is manually configured. A wrong exercise, wrong number of sets, or a plan that is not updated post-visit delivers contraindicated or outdated movements to a patient exercising unsupervised\",\n      \"user_or_operator_consequence\": \"Patient performs a movement that is too aggressive for their healing stage, risking re-injury; or performs an outdated, too-easy plan and under-recovers. Liability exposure for the clinician and the product operator\",\n      \"assumptions\": [\"There is no secondary clinical review or versioning safeguard before a plan reaches the patient\"],\n      \"validation_test\": \"Audit plan-creation logs for a pilot cohort: measure the rate of same-day edits or corrections by clinicians as a proxy for initial setup error frequency\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"False-negative progress alerts mask deterioration\",\n      \"trigger\": \"Patient reports low pain scores (under-reporting) while still completing sessions, but actual recovery is worsening\",\n      \"mechanism\": \"The progress alert flags missed sessions or worsening pain, so it relies on two self-reported signals. A patient who attends sessions and under-reports pain\u2014whether from optimism, misunderstanding the scale, or desire to appear compliant\u2014will not trigger an alert. The system has no independent clinical measure to cross-check\",\n      \"user_or_operator_consequence\": \"The physiotherapist receives no flag and assumes the patient is on track; a complication such as swelling, reduced range of motion, or infection progresses undetected until the next in-person visit\",\n      \"assumptions\": [\"The alert logic has no input beyond session attendance and patient-reported pain scores\"],\n      \"validation_test\": \"Compare app-reported pain trajectories against clinician-assessed outcomes at scheduled follow-up visits; measure the rate at which clinicians discover issues that the alert system did not flag\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_14_remote_rehab",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Inaccurate repetition counting",
+        "trigger": "Patient cannot position phone camera at a stable, well-lit angle due to limited mobility or small living space",
+        "mechanism": "The motion-count feature depends on camera placement and lighting; a post-surgical patient with restricted movement is unlikely to reliably set up the phone, causing the camera to miss limbs, clip frames, or misjudge depth, producing wrong rep counts",
+        "user_or_operator_consequence": "Progress summaries sent to the physiotherapist contain incorrect exercise volumes, leading the clinician to either advance the plan too fast (re-injury risk) or hold it back unnecessarily; patient loses trust in the app and stops logging",
+        "assumptions": [
+          "Motion counting uses on-device pose estimation from a single phone camera rather than a wearable sensor"
+        ],
+        "validation_test": "Have 20 post-op patients of varying mobility perform a standard set of exercises in their own homes; compare app-reported rep counts against a human observer's count and measure agreement rate"
+      },
+      {
+        "rank": 2,
+        "title": "Patients silently skip painful exercises",
+        "trigger": "A prescribed movement causes significant pain and the patient omits it without recording the skip or the pain level",
+        "mechanism": "The brief notes patients may skip painful movements; if pain and session logging are voluntary, the patient simply does not open the app for that exercise. The progress alert may flag a missed session but cannot distinguish deliberate avoidance of a specific painful movement from a full rest day",
+        "user_or_operator_consequence": "The physiotherapist sees a generic missed-session alert but lacks the clinical detail to know which movement was avoided and why, delaying necessary plan adjustments; the patient's recovery stalls on the avoided movement",
+        "assumptions": [
+          "Pain logging is patient-initiated rather than a mandatory gate before marking a session complete"
+        ],
+        "validation_test": "Instrument a pilot group's exercise plans with per-exercise completion tracking and compare completion rates of high-pain vs. low-pain movements; interview patients who show selective skipping to confirm the cause"
+      },
+      {
+        "rank": 3,
+        "title": "Clinician summary overload",
+        "trigger": "A physiotherapist's caseload grows beyond a handful of remote patients",
+        "mechanism": "The physiotherapist reviews many patient summaries between visits; each summary requires interpreting rep counts, pain trends, and alerts. Without aggregation, ranking, or triage, the clinician must open each patient's data individually. At the stated friction tolerance of 0.5, the review workload can quickly exceed the time available between in-person appointments",
+        "user_or_operator_consequence": "Clinician falls behind on reviews, misses a worsening-pain alert, or begins ignoring summaries altogether, negating the product's clinical feedback loop",
+        "assumptions": [
+          "The product does not provide a dashboard that prioritizes patients by severity or deviation from expected progress"
+        ],
+        "validation_test": "Measure average clinician review time per patient summary at caseloads of 10, 30, and 50 patients; track the percentage of alerts acknowledged within 24 hours at each caseload level"
+      },
+      {
+        "rank": 4,
+        "title": "Incorrect or stale exercise plan from setup errors",
+        "trigger": "Clinician makes an error during initial plan setup or forgets to update the plan after a follow-up visit",
+        "mechanism": "The exercise plan feature has a critical dependency on clinician setup, meaning the plan is manually configured. A wrong exercise, wrong number of sets, or a plan that is not updated post-visit delivers contraindicated or outdated movements to a patient exercising unsupervised",
+        "user_or_operator_consequence": "Patient performs a movement that is too aggressive for their healing stage, risking re-injury; or performs an outdated, too-easy plan and under-recovers. Liability exposure for the clinician and the product operator",
+        "assumptions": [
+          "There is no secondary clinical review or versioning safeguard before a plan reaches the patient"
+        ],
+        "validation_test": "Audit plan-creation logs for a pilot cohort: measure the rate of same-day edits or corrections by clinicians as a proxy for initial setup error frequency"
+      },
+      {
+        "rank": 5,
+        "title": "False-negative progress alerts mask deterioration",
+        "trigger": "Patient reports low pain scores (under-reporting) while still completing sessions, but actual recovery is worsening",
+        "mechanism": "The progress alert flags missed sessions or worsening pain, so it relies on two self-reported signals. A patient who attends sessions and under-reports pain\u2014whether from optimism, misunderstanding the scale, or desire to appear compliant\u2014will not trigger an alert. The system has no independent clinical measure to cross-check",
+        "user_or_operator_consequence": "The physiotherapist receives no flag and assumes the patient is on track; a complication such as swelling, reduced range of motion, or infection progresses undetected until the next in-person visit",
+        "assumptions": [
+          "The alert logic has no input beyond session attendance and patient-reported pain scores"
+        ],
+        "validation_test": "Compare app-reported pain trajectories against clinician-assessed outcomes at scheduled follow-up visits; measure the rate at which clinicians discover issues that the alert system did not flag"
+      }
+    ]
+  },
+  "cached": false
+}

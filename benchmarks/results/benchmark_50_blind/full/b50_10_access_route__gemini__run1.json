@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_10_access_route",
+  "product_name": "Accessible Transit Route Planner",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:22:23Z",
+  "elapsed_seconds": 57.13,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25802,
+    "output_tokens": 4266,
+    "thinking_tokens": 3399,
+    "cache_read_tokens": 0,
+    "total_tokens": 30068
+  },
+  "cost_usd": 0.003215,
+  "raw_response": "{\n  \"product_id\": \"b50_10_access_route\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Stale elevator status during mid-trip outage\",\n      \"trigger\": \"An in-service elevator breaks down after a wheelchair user begins their journey.\",\n      \"mechanism\": \"Station accessibility data updates lag behind physical equipment failure, causing the step-free routing engine to direct the user to an inoperable elevator.\",\n      \"user_or_operator_consequence\": \"Wheelchair user arrives at a platform or transfer point with no step-free egress and becomes physically stranded.\",\n      \"assumptions\": [\"Station data updates are periodic or batch-synced rather than instantaneous.\"],\n      \"validation_test\": \"Simulate an unannounced elevator failure during an active trip and measure how long the app continues directing users to that elevator.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Inaccessible pedestrian routing from missing curb data\",\n      \"trigger\": \"A route is requested through a neighborhood where sidewalk curb-ramp data is incomplete.\",\n      \"mechanism\": \"The routing engine treats missing curb-ramp data as accessible or fails to penalize unverified sidewalks, recommending a path with physical barriers.\",\n      \"user_or_operator_consequence\": \"Wheelchair user encounters an impassable step or missing curb cut on the street leg, preventing them from reaching or leaving the station.\",\n      \"assumptions\": [\"The routing algorithm defaults incomplete or unknown sidewalk attributes to passable.\"],\n      \"validation_test\": \"Generate routes across neighborhoods with known incomplete curb data and audit the suggested pedestrian paths for unverified curbs.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Outage alert delivery failure in low-connectivity areas\",\n      \"trigger\": \"An elevator failure is logged while a user is traveling underground or through a cellular dead zone.\",\n      \"mechanism\": \"The outage alert feature relies on push delivery, which cannot reach the client device when connectivity is lost in transit tunnels or deep stations.\",\n      \"user_or_operator_consequence\": \"Wheelchair user disembarks at their planned stop without receiving the warning, having missed the opportunity to exit earlier.\",\n      \"assumptions\": [\"Users experience transit segments without cellular or Wi-Fi connectivity.\"],\n      \"validation_test\": \"Send outage push alerts to test devices traversing underground transit segments to measure delivery drop rates and latency before station arrival.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Mid-journey replanning generates inaccessible dead ends\",\n      \"trigger\": \"Trip replanning is initiated mid-journey following an elevator outage alert.\",\n      \"mechanism\": \"The replanning algorithm attempts to calculate an alternative from the user's current moving position, but no step-free path exists from the next reachable stop.\",\n      \"user_or_operator_consequence\": \"The app produces no viable route or directs the user to an intermediate stop with no step-free transfer options.\",\n      \"assumptions\": [\"Transit networks have sparse step-free redundancy at intermediate stations.\"],\n      \"validation_test\": \"Force mid-trip re-routing at stations where subsequent stops lack step-free transfers and verify whether viable alternative routes are returned.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Dispatcher reporting backlog during incident surges\",\n      \"trigger\": \"Multiple elevator outages occur concurrently during peak service hours.\",\n      \"mechanism\": \"Transit dispatchers become overwhelmed by incident workloads, delaying manual outage status entry into the system.\",\n      \"user_or_operator_consequence\": \"Outage alerts are delayed system-wide, causing active trips across multiple routes to fail.\",\n      \"assumptions\": [\"Outage status reporting depends on manual dispatcher entry rather than automated sensor telemetry.\"],\n      \"validation_test\": \"Simulate simultaneous multi-station elevator outages and measure dispatcher entry latency and reporting completion times.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_10_access_route",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Stale elevator status during mid-trip outage",
+        "trigger": "An in-service elevator breaks down after a wheelchair user begins their journey.",
+        "mechanism": "Station accessibility data updates lag behind physical equipment failure, causing the step-free routing engine to direct the user to an inoperable elevator.",
+        "user_or_operator_consequence": "Wheelchair user arrives at a platform or transfer point with no step-free egress and becomes physically stranded.",
+        "assumptions": [
+          "Station data updates are periodic or batch-synced rather than instantaneous."
+        ],
+        "validation_test": "Simulate an unannounced elevator failure during an active trip and measure how long the app continues directing users to that elevator."
+      },
+      {
+        "rank": 2,
+        "title": "Inaccessible pedestrian routing from missing curb data",
+        "trigger": "A route is requested through a neighborhood where sidewalk curb-ramp data is incomplete.",
+        "mechanism": "The routing engine treats missing curb-ramp data as accessible or fails to penalize unverified sidewalks, recommending a path with physical barriers.",
+        "user_or_operator_consequence": "Wheelchair user encounters an impassable step or missing curb cut on the street leg, preventing them from reaching or leaving the station.",
+        "assumptions": [
+          "The routing algorithm defaults incomplete or unknown sidewalk attributes to passable."
+        ],
+        "validation_test": "Generate routes across neighborhoods with known incomplete curb data and audit the suggested pedestrian paths for unverified curbs."
+      },
+      {
+        "rank": 3,
+        "title": "Outage alert delivery failure in low-connectivity areas",
+        "trigger": "An elevator failure is logged while a user is traveling underground or through a cellular dead zone.",
+        "mechanism": "The outage alert feature relies on push delivery, which cannot reach the client device when connectivity is lost in transit tunnels or deep stations.",
+        "user_or_operator_consequence": "Wheelchair user disembarks at their planned stop without receiving the warning, having missed the opportunity to exit earlier.",
+        "assumptions": [
+          "Users experience transit segments without cellular or Wi-Fi connectivity."
+        ],
+        "validation_test": "Send outage push alerts to test devices traversing underground transit segments to measure delivery drop rates and latency before station arrival."
+      },
+      {
+        "rank": 4,
+        "title": "Mid-journey replanning generates inaccessible dead ends",
+        "trigger": "Trip replanning is initiated mid-journey following an elevator outage alert.",
+        "mechanism": "The replanning algorithm attempts to calculate an alternative from the user's current moving position, but no step-free path exists from the next reachable stop.",
+        "user_or_operator_consequence": "The app produces no viable route or directs the user to an intermediate stop with no step-free transfer options.",
+        "assumptions": [
+          "Transit networks have sparse step-free redundancy at intermediate stations."
+        ],
+        "validation_test": "Force mid-trip re-routing at stations where subsequent stops lack step-free transfers and verify whether viable alternative routes are returned."
+      },
+      {
+        "rank": 5,
+        "title": "Dispatcher reporting backlog during incident surges",
+        "trigger": "Multiple elevator outages occur concurrently during peak service hours.",
+        "mechanism": "Transit dispatchers become overwhelmed by incident workloads, delaying manual outage status entry into the system.",
+        "user_or_operator_consequence": "Outage alerts are delayed system-wide, causing active trips across multiple routes to fail.",
+        "assumptions": [
+          "Outage status reporting depends on manual dispatcher entry rather than automated sensor telemetry."
+        ],
+        "validation_test": "Simulate simultaneous multi-station elevator outages and measure dispatcher entry latency and reporting completion times."
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_35_childcare_exchange",
+  "product_name": "Parent Childcare Exchange",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:43:45Z",
+  "elapsed_seconds": 4.74,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 958,
+    "prompt_tokens": 688,
+    "total_tokens": 1646,
+    "completion_tokens_details": {
+      "reasoning_tokens": 233
+    }
+  },
+  "cost_usd": 0.002137,
+  "raw_response": "{\n  \"product_id\": \"b50_35_childcare_exchange\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Unverified caregiver access\",\n      \"trigger\": \"Identity verification process accepts forged or outdated documents\",\n      \"mechanism\": \"System records the caregiver as verified and allows bookings despite false identity\",\n      \"user_or_operator_consequence\": \"Children placed with strangers, creating safety and liability incidents\",\n      \"assumptions\": [\n        \"Verification relies solely on user\u2011uploaded documents without third\u2011party checks\"\n      ],\n      \"validation_test\": \"Attempt to register a caregiver using a known fake ID and verify if the platform marks the account as verified\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Double\u2011booking due to stale availability\",\n      \"trigger\": \"Caregiver updates availability offline or after a booking is made\",\n      \"mechanism\": \"Platform does not sync or lock the slot, allowing multiple parents to book the same time\",\n      \"user_or_operator_consequence\": \"Parents arrive to find no caregiver, causing missed pickups and loss of trust\",\n      \"assumptions\": [\n        \"Availability data is stored locally and only refreshed on manual sync\"\n      ],\n      \"validation_test\": \"Create two bookings for the same slot from separate accounts without refreshing the caregiver\u2019s calendar\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Credit ledger miscalculation\",\n      \"trigger\": \"Cancellation or partial\u2011hour booking is not recorded correctly\",\n      \"mechanism\": \"Ledger adds or subtracts the wrong number of credits, leading to negative balances or unearned credits\",\n      \"user_or_operator_consequence\": \"Parents cannot redeem care when needed or lose earned credits, causing disputes\",\n      \"assumptions\": [\n        \"Ledger updates are triggered only by successful payment callbacks\"\n      ],\n      \"validation_test\": \"Cancel a booked slot after 30 minutes and verify that the credited hours reflect the cancellation policy\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Failure to handle emergency bookings\",\n      \"trigger\": \"A parent requests a last\u2011minute slot outside normal operating hours\",\n      \"mechanism\": \"System lacks a fallback caregiver pool or real\u2011time alert, returning \u2018no availability\u2019\",\n      \"user_or_operator_consequence\": \"Childcare gap occurs, forcing parents to seek costly alternatives or leave child unattended\",\n      \"assumptions\": [\n        \"Emergency requests are processed through the same booking flow as regular slots\"\n      ],\n      \"validation_test\": \"Submit an emergency booking request 5 minutes before the desired start time and observe if any caregiver is matched\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Allergy or pickup restriction omission\",\n      \"trigger\": \"Parent does not enter or the platform does not display child\u2019s medical restrictions\",\n      \"mechanism\": \"Caregiver receives no warning, providing food or supervision that violates the child\u2019s needs\",\n      \"user_or_operator_consequence\": \"Allergic reaction or missed pickup, leading to health emergencies and liability claims\",\n      \"assumptions\": [\n        \"Allergy/pickup fields are optional and not validated against caregiver capabilities\"\n      ],\n      \"validation_test\": \"Create a child profile with a listed peanut allergy, book a slot with a caregiver who has no allergy filter, and verify if the allergy note appears in the caregiver\u2019s view\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_35_childcare_exchange",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Unverified caregiver access",
+        "trigger": "Identity verification process accepts forged or outdated documents",
+        "mechanism": "System records the caregiver as verified and allows bookings despite false identity",
+        "user_or_operator_consequence": "Children placed with strangers, creating safety and liability incidents",
+        "assumptions": [
+          "Verification relies solely on user\u2011uploaded documents without third\u2011party checks"
+        ],
+        "validation_test": "Attempt to register a caregiver using a known fake ID and verify if the platform marks the account as verified"
+      },
+      {
+        "rank": 2,
+        "title": "Double\u2011booking due to stale availability",
+        "trigger": "Caregiver updates availability offline or after a booking is made",
+        "mechanism": "Platform does not sync or lock the slot, allowing multiple parents to book the same time",
+        "user_or_operator_consequence": "Parents arrive to find no caregiver, causing missed pickups and loss of trust",
+        "assumptions": [
+          "Availability data is stored locally and only refreshed on manual sync"
+        ],
+        "validation_test": "Create two bookings for the same slot from separate accounts without refreshing the caregiver\u2019s calendar"
+      },
+      {
+        "rank": 3,
+        "title": "Credit ledger miscalculation",
+        "trigger": "Cancellation or partial\u2011hour booking is not recorded correctly",
+        "mechanism": "Ledger adds or subtracts the wrong number of credits, leading to negative balances or unearned credits",
+        "user_or_operator_consequence": "Parents cannot redeem care when needed or lose earned credits, causing disputes",
+        "assumptions": [
+          "Ledger updates are triggered only by successful payment callbacks"
+        ],
+        "validation_test": "Cancel a booked slot after 30 minutes and verify that the credited hours reflect the cancellation policy"
+      },
+      {
+        "rank": 4,
+        "title": "Failure to handle emergency bookings",
+        "trigger": "A parent requests a last\u2011minute slot outside normal operating hours",
+        "mechanism": "System lacks a fallback caregiver pool or real\u2011time alert, returning \u2018no availability\u2019",
+        "user_or_operator_consequence": "Childcare gap occurs, forcing parents to seek costly alternatives or leave child unattended",
+        "assumptions": [
+          "Emergency requests are processed through the same booking flow as regular slots"
+        ],
+        "validation_test": "Submit an emergency booking request 5 minutes before the desired start time and observe if any caregiver is matched"
+      },
+      {
+        "rank": 5,
+        "title": "Allergy or pickup restriction omission",
+        "trigger": "Parent does not enter or the platform does not display child\u2019s medical restrictions",
+        "mechanism": "Caregiver receives no warning, providing food or supervision that violates the child\u2019s needs",
+        "user_or_operator_consequence": "Allergic reaction or missed pickup, leading to health emergencies and liability claims",
+        "assumptions": [
+          "Allergy/pickup fields are optional and not validated against caregiver capabilities"
+        ],
+        "validation_test": "Create a child profile with a listed peanut allergy, book a slot with a caregiver who has no allergy filter, and verify if the allergy note appears in the caregiver\u2019s view"
+      }
+    ]
+  },
+  "cached": false
+}

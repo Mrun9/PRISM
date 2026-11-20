@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_07_bike_dock",
+  "product_name": "Bike-Share Dock Map",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:19:47Z",
+  "elapsed_seconds": 48.29,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25629,
+    "output_tokens": 3046,
+    "thinking_tokens": 2063,
+    "cache_read_tokens": 0,
+    "total_tokens": 28675
+  },
+  "cost_usd": 0.002836,
+  "raw_response": "{\n  \"product_id\": \"b50_07_bike_dock\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"In-transit inventory exhaustion\",\n      \"trigger\": \"A commuter walks to a station showing marginal bike or dock availability during peak hours.\",\n      \"mechanism\": \"High commuter turnover claims the last remaining bikes or docks while the user is in transit, as the app displays availability but provides no reservation lock.\",\n      \"user_or_operator_consequence\": \"Commuters arrive at empty stations or full docks, missing commute schedules and exceeding their low friction tolerance.\",\n      \"assumptions\": [\n        \"Walking to stations takes several minutes\",\n        \"The app does not support bike or dock holds or reservations\"\n      ],\n      \"validation_test\": \"Track peak-hour inventory delta over 5- to 10-minute intervals to measure the frequency of stations dropping from low availability to zero.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Stale status display from cellular gateway latency\",\n      \"trigger\": \"Cellular signal attenuation, network congestion, or batch reporting intervals delay station telemetry.\",\n      \"mechanism\": \"The app displays cached bike and dock counts as live data, failing to reflect transactions that occurred during the transmission lag.\",\n      \"user_or_operator_consequence\": \"Users make travel and routing decisions based on phantom availability, arriving to find contradictory physical dock states.\",\n      \"assumptions\": [\n        \"Cellular gateways sync periodically or suffer latency during peak network traffic\",\n        \"The app UI does not display data freshness or staleness indicators\"\n      ],\n      \"validation_test\": \"Measure end-to-end latency between physical bike latch/unlatch events at the dock and the corresponding state change rendered in the app UI.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Destination dock saturation from concentrated route suggestions\",\n      \"trigger\": \"Multiple commuters traveling toward the same destination zone request route suggestions during morning peak.\",\n      \"mechanism\": \"The recommendation algorithm directs multiple independent users to the same optimal destination station without factoring in concurrent inbound traffic.\",\n      \"user_or_operator_consequence\": \"The first arrivals fill remaining capacity, forcing subsequent guided users to divert to secondary stations and arrive late.\",\n      \"assumptions\": [\n        \"Route suggestion optimizes for distance without coordination across active concurrent user routes\",\n        \"Commuter destinations concentrate in specific employment hubs\"\n      ],\n      \"validation_test\": \"Simulate concurrent route suggestions for a cluster of commuters heading to the same hub to observe the saturation rate of suggested stations.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Silent gateway outage masking station downtime\",\n      \"trigger\": \"A station cellular gateway loses power or network connectivity.\",\n      \"mechanism\": \"The backend stops receiving heartbeats but continues serving the station's last-known counts rather than failing over to an offline warning state.\",\n      \"user_or_operator_consequence\": \"Commuters walk to dead stations that cannot unlock bikes or register returns; operators receive no immediate alarm until manual complaints occur.\",\n      \"assumptions\": [\n        \"Station gateways rely solely on cellular connectivity without offline caching of rental actions\",\n        \"System backend lacks an immediate heartbeat timeout to mark uncommunicative stations offline\"\n      ],\n      \"validation_test\": \"Sever the network link to a test station gateway and record elapsed time before the station is flagged offline in the consumer app and operator dashboard.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Tidal capacity collapse during peak commuting hours\",\n      \"trigger\": \"Asymmetrical commuter flow drains residential origin stations and fills commercial destination stations.\",\n      \"mechanism\": \"Unidirectional demand overwhelms physical dock capacity faster than manual van rebalancing can redistribute bikes; the app only passively reflects zero availability.\",\n      \"user_or_operator_consequence\": \"Broad swaths of origin stations remain empty while destination docks remain 100% full, rendering the service unusable across entire neighborhoods.\",\n      \"assumptions\": [\n        \"Commuters travel in uniform directions during morning and evening rush hours\",\n        \"Operator rebalancing operations cannot match the velocity of peak commuter demand\"\n      ],\n      \"validation_test\": \"Analyze historical peak-hour trip generation rates to calculate the duration residential and commercial stations sit at 0% or 100% capacity.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_07_bike_dock",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "In-transit inventory exhaustion",
+        "trigger": "A commuter walks to a station showing marginal bike or dock availability during peak hours.",
+        "mechanism": "High commuter turnover claims the last remaining bikes or docks while the user is in transit, as the app displays availability but provides no reservation lock.",
+        "user_or_operator_consequence": "Commuters arrive at empty stations or full docks, missing commute schedules and exceeding their low friction tolerance.",
+        "assumptions": [
+          "Walking to stations takes several minutes",
+          "The app does not support bike or dock holds or reservations"
+        ],
+        "validation_test": "Track peak-hour inventory delta over 5- to 10-minute intervals to measure the frequency of stations dropping from low availability to zero."
+      },
+      {
+        "rank": 2,
+        "title": "Stale status display from cellular gateway latency",
+        "trigger": "Cellular signal attenuation, network congestion, or batch reporting intervals delay station telemetry.",
+        "mechanism": "The app displays cached bike and dock counts as live data, failing to reflect transactions that occurred during the transmission lag.",
+        "user_or_operator_consequence": "Users make travel and routing decisions based on phantom availability, arriving to find contradictory physical dock states.",
+        "assumptions": [
+          "Cellular gateways sync periodically or suffer latency during peak network traffic",
+          "The app UI does not display data freshness or staleness indicators"
+        ],
+        "validation_test": "Measure end-to-end latency between physical bike latch/unlatch events at the dock and the corresponding state change rendered in the app UI."
+      },
+      {
+        "rank": 3,
+        "title": "Destination dock saturation from concentrated route suggestions",
+        "trigger": "Multiple commuters traveling toward the same destination zone request route suggestions during morning peak.",
+        "mechanism": "The recommendation algorithm directs multiple independent users to the same optimal destination station without factoring in concurrent inbound traffic.",
+        "user_or_operator_consequence": "The first arrivals fill remaining capacity, forcing subsequent guided users to divert to secondary stations and arrive late.",
+        "assumptions": [
+          "Route suggestion optimizes for distance without coordination across active concurrent user routes",
+          "Commuter destinations concentrate in specific employment hubs"
+        ],
+        "validation_test": "Simulate concurrent route suggestions for a cluster of commuters heading to the same hub to observe the saturation rate of suggested stations."
+      },
+      {
+        "rank": 4,
+        "title": "Silent gateway outage masking station downtime",
+        "trigger": "A station cellular gateway loses power or network connectivity.",
+        "mechanism": "The backend stops receiving heartbeats but continues serving the station's last-known counts rather than failing over to an offline warning state.",
+        "user_or_operator_consequence": "Commuters walk to dead stations that cannot unlock bikes or register returns; operators receive no immediate alarm until manual complaints occur.",
+        "assumptions": [
+          "Station gateways rely solely on cellular connectivity without offline caching of rental actions",
+          "System backend lacks an immediate heartbeat timeout to mark uncommunicative stations offline"
+        ],
+        "validation_test": "Sever the network link to a test station gateway and record elapsed time before the station is flagged offline in the consumer app and operator dashboard."
+      },
+      {
+        "rank": 5,
+        "title": "Tidal capacity collapse during peak commuting hours",
+        "trigger": "Asymmetrical commuter flow drains residential origin stations and fills commercial destination stations.",
+        "mechanism": "Unidirectional demand overwhelms physical dock capacity faster than manual van rebalancing can redistribute bikes; the app only passively reflects zero availability.",
+        "user_or_operator_consequence": "Broad swaths of origin stations remain empty while destination docks remain 100% full, rendering the service unusable across entire neighborhoods.",
+        "assumptions": [
+          "Commuters travel in uniform directions during morning and evening rush hours",
+          "Operator rebalancing operations cannot match the velocity of peak commuter demand"
+        ],
+        "validation_test": "Analyze historical peak-hour trip generation rates to calculate the duration residential and commercial stations sit at 0% or 100% capacity."
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_32_food_rescue",
+  "product_name": "Surplus Meal Pickup",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:41:12Z",
+  "elapsed_seconds": 49.9,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25623,
+    "output_tokens": 3424,
+    "thinking_tokens": 2517,
+    "cache_read_tokens": 0,
+    "total_tokens": 29047
+  },
+  "cost_usd": 0.002949,
+  "raw_response": "{\n  \"product_id\": \"b50_32_food_rescue\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Phantom inventory stockout\",\n      \"trigger\": \"Regular dining customers purchase remaining food items before the app pickup window begins.\",\n      \"mechanism\": \"Surplus meals are listed or purchased before service ends, but late walk-in demand exhausts supply before pickup code redemption.\",\n      \"user_or_operator_consequence\": \"Customer completes travel only to find zero food remaining, resulting in an unfulfilled order and counter confrontation.\",\n      \"assumptions\": [\n        \"Surplus meals are listed or purchased prior to the complete end of service\",\n        \"Restaurants prioritize regular full-price customers over app orders\"\n      ],\n      \"validation_test\": \"Run a 50-order pilot tracking the proportion of pre-purchased surprise meals that cannot be fulfilled due to regular sales.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Closing-time pickup lockout\",\n      \"trigger\": \"Customer arrives to collect food during or immediately after the official store closing time.\",\n      \"mechanism\": \"Closing staff follow standard end-of-shift procedures by locking doors and shutting down registers, preventing counter access.\",\n      \"user_or_operator_consequence\": \"Customer is locked out after traveling; closing staff face interruptions and security risks from patrons knocking after hours.\",\n      \"assumptions\": [\n        \"Store closing protocol requires locking doors promptly at the posted closing hour\",\n        \"Travel times to collect food near closing lead to arrivals at the tail end of the window\"\n      ],\n      \"validation_test\": \"Measure customer arrival times relative to door-locking times across 50 partner locations to quantify locked-out attempts.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Counter code verification breakdown\",\n      \"trigger\": \"Customer presents the pickup code to front-of-house staff busy with closing duties.\",\n      \"mechanism\": \"Closing-shift staff lack access, training, or an operational device to validate the code against the app inventory system.\",\n      \"user_or_operator_consequence\": \"Staff refuse meal handover or cause extended counter delays, exceeding the customer's low friction tolerance (0.3).\",\n      \"assumptions\": [\n        \"Counter staff are not fully trained or equipped with POS-integrated code verification systems\"\n      ],\n      \"validation_test\": \"Send mystery shoppers with valid pickup codes to 20 partner locations during closing to measure staff refusal rate and handover delay.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Unusable dietary mismatch\",\n      \"trigger\": \"Customer with dietary restrictions or food allergies receives an uninspected surprise meal.\",\n      \"mechanism\": \"The inventory listing sells surprise meals without itemized contents or allergen filters due to leftover composition uncertainty.\",\n      \"user_or_operator_consequence\": \"Customer receives food they cannot safely or ethically consume, leading to immediate product disposal and refund demands.\",\n      \"assumptions\": [\n        \"Surprise meal packages contain arbitrary leftovers without prior dietary categorization or ingredient disclosure\"\n      ],\n      \"validation_test\": \"Inspect 100 fulfilled surprise meal packages and survey recipient dietary constraints to calculate the rate of unusable meals.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"End-of-shift listing neglect\",\n      \"trigger\": \"Restaurant staff become occupied with mandatory end-of-night cleanup and register balancing.\",\n      \"mechanism\": \"Because leftovers remain uncertain until service ends, staff must manually calculate and list surplus during peak closing workload, causing them to skip app updates.\",\n      \"user_or_operator_consequence\": \"The app shows zero inventory despite physical surplus existing, suppressing transactions and leaving meals unsold.\",\n      \"assumptions\": [\n        \"Inventory listing requires manual operator assessment and data entry during closing procedures\"\n      ],\n      \"validation_test\": \"Compare actual physical food waste against app listing logs across 14 consecutive nights to measure operator listing compliance.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_32_food_rescue",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Phantom inventory stockout",
+        "trigger": "Regular dining customers purchase remaining food items before the app pickup window begins.",
+        "mechanism": "Surplus meals are listed or purchased before service ends, but late walk-in demand exhausts supply before pickup code redemption.",
+        "user_or_operator_consequence": "Customer completes travel only to find zero food remaining, resulting in an unfulfilled order and counter confrontation.",
+        "assumptions": [
+          "Surplus meals are listed or purchased prior to the complete end of service",
+          "Restaurants prioritize regular full-price customers over app orders"
+        ],
+        "validation_test": "Run a 50-order pilot tracking the proportion of pre-purchased surprise meals that cannot be fulfilled due to regular sales."
+      },
+      {
+        "rank": 2,
+        "title": "Closing-time pickup lockout",
+        "trigger": "Customer arrives to collect food during or immediately after the official store closing time.",
+        "mechanism": "Closing staff follow standard end-of-shift procedures by locking doors and shutting down registers, preventing counter access.",
+        "user_or_operator_consequence": "Customer is locked out after traveling; closing staff face interruptions and security risks from patrons knocking after hours.",
+        "assumptions": [
+          "Store closing protocol requires locking doors promptly at the posted closing hour",
+          "Travel times to collect food near closing lead to arrivals at the tail end of the window"
+        ],
+        "validation_test": "Measure customer arrival times relative to door-locking times across 50 partner locations to quantify locked-out attempts."
+      },
+      {
+        "rank": 3,
+        "title": "Counter code verification breakdown",
+        "trigger": "Customer presents the pickup code to front-of-house staff busy with closing duties.",
+        "mechanism": "Closing-shift staff lack access, training, or an operational device to validate the code against the app inventory system.",
+        "user_or_operator_consequence": "Staff refuse meal handover or cause extended counter delays, exceeding the customer's low friction tolerance (0.3).",
+        "assumptions": [
+          "Counter staff are not fully trained or equipped with POS-integrated code verification systems"
+        ],
+        "validation_test": "Send mystery shoppers with valid pickup codes to 20 partner locations during closing to measure staff refusal rate and handover delay."
+      },
+      {
+        "rank": 4,
+        "title": "Unusable dietary mismatch",
+        "trigger": "Customer with dietary restrictions or food allergies receives an uninspected surprise meal.",
+        "mechanism": "The inventory listing sells surprise meals without itemized contents or allergen filters due to leftover composition uncertainty.",
+        "user_or_operator_consequence": "Customer receives food they cannot safely or ethically consume, leading to immediate product disposal and refund demands.",
+        "assumptions": [
+          "Surprise meal packages contain arbitrary leftovers without prior dietary categorization or ingredient disclosure"
+        ],
+        "validation_test": "Inspect 100 fulfilled surprise meal packages and survey recipient dietary constraints to calculate the rate of unusable meals."
+      },
+      {
+        "rank": 5,
+        "title": "End-of-shift listing neglect",
+        "trigger": "Restaurant staff become occupied with mandatory end-of-night cleanup and register balancing.",
+        "mechanism": "Because leftovers remain uncertain until service ends, staff must manually calculate and list surplus during peak closing workload, causing them to skip app updates.",
+        "user_or_operator_consequence": "The app shows zero inventory despite physical surplus existing, suppressing transactions and leaving meals unsold.",
+        "assumptions": [
+          "Inventory listing requires manual operator assessment and data entry during closing procedures"
+        ],
+        "validation_test": "Compare actual physical food waste against app listing logs across 14 consecutive nights to measure operator listing compliance."
+      }
+    ]
+  },
+  "cached": false
+}

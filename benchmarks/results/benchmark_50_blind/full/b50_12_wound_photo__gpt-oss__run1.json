@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_12_wound_photo",
+  "product_name": "Wound Photo Follow-Up",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:23:42Z",
+  "elapsed_seconds": 3.55,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 856,
+    "prompt_tokens": 548,
+    "total_tokens": 1404,
+    "completion_tokens_details": {
+      "reasoning_tokens": 177
+    }
+  },
+  "cost_usd": 0.00187,
+  "raw_response": "{\n  \"product_id\": \"b50_12_wound_photo\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Upload Failure\",\n      \"trigger\": \"Patient attempts to send a photo with poor or no network connectivity\",\n      \"mechanism\": \"The app cannot transmit the image and returns no error, leaving the photo unsent\",\n      \"user_or_operator_consequence\": \"Patient believes the wound was submitted but clinicians never receive it\",\n      \"assumptions\": [\"The app does not enforce a successful\u2011send confirmation before exiting\"],\n      \"validation_test\": \"Simulate a loss of internet during upload and verify whether the app reports success or retries\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Inbox Routing Loss\",\n      \"trigger\": \"Backend service crashes or queue misconfiguration\",\n      \"mechanism\": \"Submitted images are dropped or stuck in a dead\u2011letter queue, never appearing in the clinician inbox\",\n      \"user_or_operator_consequence\": \"Clinicians see no new photos and cannot assess wound status\",\n      \"assumptions\": [\"Clinician inbox relies on a single message queue without redundancy\"],\n      \"validation_test\": \"Inject a fault into the message queue while uploading a test photo and check inbox visibility\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Inadequate Image Quality\",\n      \"trigger\": \"Patient captures a blurry, poorly lit, or partially obscured wound photo\",\n      \"mechanism\": \"The image lacks sufficient detail for clinical assessment, leading to ambiguous or incorrect judgments\",\n      \"user_or_operator_consequence\": \"Clinician may request repeat photos or make a wrong care decision, delaying healing\",\n      \"assumptions\": [\"The app does not enforce minimum resolution or provide real\u2011time quality feedback\"],\n      \"validation_test\": \"Upload a series of deliberately low\u2011quality images and measure clinician request\u2011back rate\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Response Delay Outside Staffed Hours\",\n      \"trigger\": \"Patient submits a photo outside the defined staffed review window\",\n      \"mechanism\": \"The system queues the image but no clinician reads it until the next shift, leaving the patient without timely feedback\",\n      \"user_or_operator_consequence\": \"Patient experiences anxiety or may miss early signs of infection\",\n      \"assumptions\": [\"No automated triage or alert is sent for urgent\u2011looking images\"],\n      \"validation_test\": \"Submit a photo at a time outside staffed hours and track elapsed time until clinician acknowledgment\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Privacy / Data Leakage\",\n      \"trigger\": \"Improper handling of stored images or insecure transmission\",\n      \"mechanism\": \"PHI (protected health information) is exposed to unauthorized parties via unencrypted storage or API endpoints\",\n      \"user_or_operator_consequence\": \"Patients' medical images become publicly accessible, violating HIPAA and eroding trust\",\n      \"assumptions\": [\"The brief does not specify encryption or access controls for images\"],\n      \"validation_test\": \"Attempt to retrieve a stored image via an unauthenticated API call or inspect network traffic for plaintext transmission\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_12_wound_photo",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Upload Failure",
+        "trigger": "Patient attempts to send a photo with poor or no network connectivity",
+        "mechanism": "The app cannot transmit the image and returns no error, leaving the photo unsent",
+        "user_or_operator_consequence": "Patient believes the wound was submitted but clinicians never receive it",
+        "assumptions": [
+          "The app does not enforce a successful\u2011send confirmation before exiting"
+        ],
+        "validation_test": "Simulate a loss of internet during upload and verify whether the app reports success or retries"
+      },
+      {
+        "rank": 2,
+        "title": "Inbox Routing Loss",
+        "trigger": "Backend service crashes or queue misconfiguration",
+        "mechanism": "Submitted images are dropped or stuck in a dead\u2011letter queue, never appearing in the clinician inbox",
+        "user_or_operator_consequence": "Clinicians see no new photos and cannot assess wound status",
+        "assumptions": [
+          "Clinician inbox relies on a single message queue without redundancy"
+        ],
+        "validation_test": "Inject a fault into the message queue while uploading a test photo and check inbox visibility"
+      },
+      {
+        "rank": 3,
+        "title": "Inadequate Image Quality",
+        "trigger": "Patient captures a blurry, poorly lit, or partially obscured wound photo",
+        "mechanism": "The image lacks sufficient detail for clinical assessment, leading to ambiguous or incorrect judgments",
+        "user_or_operator_consequence": "Clinician may request repeat photos or make a wrong care decision, delaying healing",
+        "assumptions": [
+          "The app does not enforce minimum resolution or provide real\u2011time quality feedback"
+        ],
+        "validation_test": "Upload a series of deliberately low\u2011quality images and measure clinician request\u2011back rate"
+      },
+      {
+        "rank": 4,
+        "title": "Response Delay Outside Staffed Hours",
+        "trigger": "Patient submits a photo outside the defined staffed review window",
+        "mechanism": "The system queues the image but no clinician reads it until the next shift, leaving the patient without timely feedback",
+        "user_or_operator_consequence": "Patient experiences anxiety or may miss early signs of infection",
+        "assumptions": [
+          "No automated triage or alert is sent for urgent\u2011looking images"
+        ],
+        "validation_test": "Submit a photo at a time outside staffed hours and track elapsed time until clinician acknowledgment"
+      },
+      {
+        "rank": 5,
+        "title": "Privacy / Data Leakage",
+        "trigger": "Improper handling of stored images or insecure transmission",
+        "mechanism": "PHI (protected health information) is exposed to unauthorized parties via unencrypted storage or API endpoints",
+        "user_or_operator_consequence": "Patients' medical images become publicly accessible, violating HIPAA and eroding trust",
+        "assumptions": [
+          "The brief does not specify encryption or access controls for images"
+        ],
+        "validation_test": "Attempt to retrieve a stored image via an unauthenticated API call or inspect network traffic for plaintext transmission"
+      }
+    ]
+  },
+  "cached": false
+}

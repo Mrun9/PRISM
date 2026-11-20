@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_43_flood_text",
+  "product_name": "Neighborhood Flood Text Alerts",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:50:16Z",
+  "elapsed_seconds": 4.46,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1169,
+    "prompt_tokens": 544,
+    "total_tokens": 1713,
+    "completion_tokens_details": {
+      "reasoning_tokens": 566
+    }
+  },
+  "cost_usd": 0.002431,
+  "raw_response": "{\n  \"product_id\": \"b50_43_flood_text\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Sensor false negative\",\n      \"trigger\": \"Sensor loses power or drifts out of calibration during rain\",\n      \"mechanism\": \"No high\u2011water reading is sent to the alert engine\",\n      \"user_or_operator_consequence\": \"Residents receive no warning and may drive into flooded streets\",\n      \"assumptions\": [\"Sensors are battery\u2011powered with no backup\", \"No redundant sensor array\"],\n      \"validation_test\": \"Power\u2011down a sensor while water rises and verify no SMS is sent\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"SMS delivery failure\",\n      \"trigger\": \"Cellular tower outage caused by heavy rain\",\n      \"mechanism\": \"Alert system cannot reach the carrier\u2019s SMS gateway\",\n      \"user_or_operator_consequence\": \"Subscribed residents never receive flood warnings\",\n      \"assumptions\": [\"SMS is the sole notification channel\", \"No fallback to email or push\"],\n      \"validation_test\": \"Simulate loss of cellular connectivity and confirm alerts are not delivered\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Sensor power loss\",\n      \"trigger\": \"Extended outage of local power to the sensor site\",\n      \"mechanism\": \"Sensor goes offline and stops reporting water levels\",\n      \"user_or_operator_consequence\": \"No alerts are generated; residents remain uninformed\",\n      \"assumptions\": [\"Sensors lack UPS or solar backup\", \"System does not flag offline sensors\"],\n      \"validation_test\": \"Disconnect power to a sensor during a controlled water rise and check for missing alerts\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"False positive alerts\",\n      \"trigger\": \"Debris or electrical noise causes spurious high\u2011water reading\",\n      \"mechanism\": \"System interprets noise as flood and sends SMS\",\n      \"user_or_operator_consequence\": \"Residents avoid roads unnecessarily, leading to annoyance and loss of trust\",\n      \"assumptions\": [\"No filtering or validation algorithm on sensor data\"],\n      \"validation_test\": \"Introduce artificial noise to a sensor and verify an alert is sent\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Subscription management error\",\n      \"trigger\": \"Database write failure or duplicate entry during opt\u2011in/out\",\n      \"mechanism\": \"System sends alerts to unsubscribed numbers or repeats messages\",\n      \"user_or_operator_consequence\": \"Residents receive unwanted or duplicate texts, increasing churn and potential compliance issues\",\n      \"assumptions\": [\"Subscription list stored in a simple, non\u2011transactional DB\"],\n      \"validation_test\": \"Unsubscribe a test phone, trigger an alert, and confirm no SMS is received\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_43_flood_text",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Sensor false negative",
+        "trigger": "Sensor loses power or drifts out of calibration during rain",
+        "mechanism": "No high\u2011water reading is sent to the alert engine",
+        "user_or_operator_consequence": "Residents receive no warning and may drive into flooded streets",
+        "assumptions": [
+          "Sensors are battery\u2011powered with no backup",
+          "No redundant sensor array"
+        ],
+        "validation_test": "Power\u2011down a sensor while water rises and verify no SMS is sent"
+      },
+      {
+        "rank": 2,
+        "title": "SMS delivery failure",
+        "trigger": "Cellular tower outage caused by heavy rain",
+        "mechanism": "Alert system cannot reach the carrier\u2019s SMS gateway",
+        "user_or_operator_consequence": "Subscribed residents never receive flood warnings",
+        "assumptions": [
+          "SMS is the sole notification channel",
+          "No fallback to email or push"
+        ],
+        "validation_test": "Simulate loss of cellular connectivity and confirm alerts are not delivered"
+      },
+      {
+        "rank": 3,
+        "title": "Sensor power loss",
+        "trigger": "Extended outage of local power to the sensor site",
+        "mechanism": "Sensor goes offline and stops reporting water levels",
+        "user_or_operator_consequence": "No alerts are generated; residents remain uninformed",
+        "assumptions": [
+          "Sensors lack UPS or solar backup",
+          "System does not flag offline sensors"
+        ],
+        "validation_test": "Disconnect power to a sensor during a controlled water rise and check for missing alerts"
+      },
+      {
+        "rank": 4,
+        "title": "False positive alerts",
+        "trigger": "Debris or electrical noise causes spurious high\u2011water reading",
+        "mechanism": "System interprets noise as flood and sends SMS",
+        "user_or_operator_consequence": "Residents avoid roads unnecessarily, leading to annoyance and loss of trust",
+        "assumptions": [
+          "No filtering or validation algorithm on sensor data"
+        ],
+        "validation_test": "Introduce artificial noise to a sensor and verify an alert is sent"
+      },
+      {
+        "rank": 5,
+        "title": "Subscription management error",
+        "trigger": "Database write failure or duplicate entry during opt\u2011in/out",
+        "mechanism": "System sends alerts to unsubscribed numbers or repeats messages",
+        "user_or_operator_consequence": "Residents receive unwanted or duplicate texts, increasing churn and potential compliance issues",
+        "assumptions": [
+          "Subscription list stored in a simple, non\u2011transactional DB"
+        ],
+        "validation_test": "Unsubscribe a test phone, trigger an alert, and confirm no SMS is received"
+      }
+    ]
+  },
+  "cached": false
+}

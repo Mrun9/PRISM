@@ -1,0 +1,87 @@
+{
+  "product_id": "b50_24_prepaid_family",
+  "product_name": "Family Prepaid Card",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:34:08Z",
+  "elapsed_seconds": 54.03,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25799,
+    "output_tokens": 3993,
+    "thinking_tokens": 3005,
+    "cache_read_tokens": 0,
+    "total_tokens": 29792
+  },
+  "cost_usd": 0.003133,
+  "raw_response": "{\n  \"product_id\": \"b50_24_prepaid_family\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Offline Transit Forced Overdraft\",\n      \"trigger\": \"A teen uses the card at an offline transit terminal with insufficient balance.\",\n      \"mechanism\": \"Offline transit readers accept taps without real-time ledger authorization; delayed merchant capture subsequently posts against the account, driving the prepaid balance negative.\",\n      \"user_or_operator_consequence\": \"The card account incurs a negative balance, creating unrecoverable debt for the operator or unexpected collection liability for the guardian.\",\n      \"assumptions\": [\n        \"Offline transit terminals permit store-and-forward transactions without real-time balance checks.\",\n        \"The prepaid card processor allows delayed settlement captures to force balances below zero.\"\n      ],\n      \"validation_test\": \"Simulate an offline transit tap using a test card with a zero balance, then submit the capture batch to confirm whether the ledger accepts a negative balance.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Delayed Top-Up Settlement Stranding Teen\",\n      \"trigger\": \"A guardian initiates a card top-up to cover an immediate transit or small purchase need.\",\n      \"mechanism\": \"The top-up feature depends on bank transfer settlement clearing times rather than instant ledger credit, keeping available balance at zero until settlement finishes.\",\n      \"user_or_operator_consequence\": \"The teen's card is declined at point of sale, stranding the teen or causing immediate user drop-off due to low friction tolerance.\",\n      \"assumptions\": [\n        \"Top-up funds are not provisionally credited before underlying bank transfer settlement completes.\"\n      ],\n      \"validation_test\": \"Trigger an in-app top-up and measure the elapsed time before the funds are authorized and spendable on the teen's card.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Merchant Misclassification Rule Failure\",\n      \"trigger\": \"A teen attempts a purchase at a venue where the assigned merchant category code differs from the items sold.\",\n      \"mechanism\": \"The spending rules feature relies strictly on merchant category classification without item-level visibility, failing to detect restricted purchases at mixed retailers or blocking permitted transit purchases categorized under general retail.\",\n      \"user_or_operator_consequence\": \"Teens experience unexpected checkout declines for necessary items, or guardians discover unblocked purchases in disallowed categories, undermining trust in the product.\",\n      \"assumptions\": [\n        \"Spending rules evaluate solely against payment terminal merchant category codes rather than SKU data.\"\n      ],\n      \"validation_test\": \"Simulate card authorizations across a matrix of typical convenience, retail, and transit merchant category codes against configured category restrictions to record false-positive and false-negative block rates.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Stale Balance Sync Due to Delayed Capture\",\n      \"trigger\": \"A merchant delays transaction capture or processes offline batches after an authorized purchase.\",\n      \"mechanism\": \"Balance sync depends on card processor updates; delayed capture causes the card ledger and app interfaces to reflect an outdated, inflated available balance.\",\n      \"user_or_operator_consequence\": \"The teen and guardian view an inaccurate remaining balance, leading to subsequent unexpected declines when later purchases exceed actual available funds.\",\n      \"assumptions\": [\n        \"Card processor updates to the balance sync service do not reflect pending authorizations instantaneously before capture.\"\n      ],\n      \"validation_test\": \"Execute a delayed-capture transaction and verify whether both teen and guardian apps display the updated balance immediately upon authorization or only post-capture.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Concurrent Multi-Guardian Rule Conflict\",\n      \"trigger\": \"Two guardians attempt to update spending rules or manage card settings simultaneously.\",\n      \"mechanism\": \"The product lacks concurrency locking or mutual conflict resolution between guardians, causing race conditions where one guardian's rule silently overwrites the other's.\",\n      \"user_or_operator_consequence\": \"Card controls behave unpredictably relative to guardian intentions, leading to conflicting parental expectations and preventable support escalations.\",\n      \"assumptions\": [\n        \"Multiple guardians possess equal, uncoordinated administrative write access to the same card profile.\"\n      ],\n      \"validation_test\": \"Send concurrent conflicting spending category rule updates from two separate guardian accounts and inspect the final applied rule state and synchronization status across both apps.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_24_prepaid_family",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Offline Transit Forced Overdraft",
+        "trigger": "A teen uses the card at an offline transit terminal with insufficient balance.",
+        "mechanism": "Offline transit readers accept taps without real-time ledger authorization; delayed merchant capture subsequently posts against the account, driving the prepaid balance negative.",
+        "user_or_operator_consequence": "The card account incurs a negative balance, creating unrecoverable debt for the operator or unexpected collection liability for the guardian.",
+        "assumptions": [
+          "Offline transit terminals permit store-and-forward transactions without real-time balance checks.",
+          "The prepaid card processor allows delayed settlement captures to force balances below zero."
+        ],
+        "validation_test": "Simulate an offline transit tap using a test card with a zero balance, then submit the capture batch to confirm whether the ledger accepts a negative balance."
+      },
+      {
+        "rank": 2,
+        "title": "Delayed Top-Up Settlement Stranding Teen",
+        "trigger": "A guardian initiates a card top-up to cover an immediate transit or small purchase need.",
+        "mechanism": "The top-up feature depends on bank transfer settlement clearing times rather than instant ledger credit, keeping available balance at zero until settlement finishes.",
+        "user_or_operator_consequence": "The teen's card is declined at point of sale, stranding the teen or causing immediate user drop-off due to low friction tolerance.",
+        "assumptions": [
+          "Top-up funds are not provisionally credited before underlying bank transfer settlement completes."
+        ],
+        "validation_test": "Trigger an in-app top-up and measure the elapsed time before the funds are authorized and spendable on the teen's card."
+      },
+      {
+        "rank": 3,
+        "title": "Merchant Misclassification Rule Failure",
+        "trigger": "A teen attempts a purchase at a venue where the assigned merchant category code differs from the items sold.",
+        "mechanism": "The spending rules feature relies strictly on merchant category classification without item-level visibility, failing to detect restricted purchases at mixed retailers or blocking permitted transit purchases categorized under general retail.",
+        "user_or_operator_consequence": "Teens experience unexpected checkout declines for necessary items, or guardians discover unblocked purchases in disallowed categories, undermining trust in the product.",
+        "assumptions": [
+          "Spending rules evaluate solely against payment terminal merchant category codes rather than SKU data."
+        ],
+        "validation_test": "Simulate card authorizations across a matrix of typical convenience, retail, and transit merchant category codes against configured category restrictions to record false-positive and false-negative block rates."
+      },
+      {
+        "rank": 4,
+        "title": "Stale Balance Sync Due to Delayed Capture",
+        "trigger": "A merchant delays transaction capture or processes offline batches after an authorized purchase.",
+        "mechanism": "Balance sync depends on card processor updates; delayed capture causes the card ledger and app interfaces to reflect an outdated, inflated available balance.",
+        "user_or_operator_consequence": "The teen and guardian view an inaccurate remaining balance, leading to subsequent unexpected declines when later purchases exceed actual available funds.",
+        "assumptions": [
+          "Card processor updates to the balance sync service do not reflect pending authorizations instantaneously before capture."
+        ],
+        "validation_test": "Execute a delayed-capture transaction and verify whether both teen and guardian apps display the updated balance immediately upon authorization or only post-capture."
+      },
+      {
+        "rank": 5,
+        "title": "Concurrent Multi-Guardian Rule Conflict",
+        "trigger": "Two guardians attempt to update spending rules or manage card settings simultaneously.",
+        "mechanism": "The product lacks concurrency locking or mutual conflict resolution between guardians, causing race conditions where one guardian's rule silently overwrites the other's.",
+        "user_or_operator_consequence": "Card controls behave unpredictably relative to guardian intentions, leading to conflicting parental expectations and preventable support escalations.",
+        "assumptions": [
+          "Multiple guardians possess equal, uncoordinated administrative write access to the same card profile."
+        ],
+        "validation_test": "Send concurrent conflicting spending category rule updates from two separate guardian accounts and inspect the final applied rule state and synchronization status across both apps."
+      }
+    ]
+  },
+  "cached": false
+}

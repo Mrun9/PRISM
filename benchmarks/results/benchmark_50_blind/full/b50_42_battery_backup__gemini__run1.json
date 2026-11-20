@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_42_battery_backup",
+  "product_name": "Home Battery Outage App",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:49:51Z",
+  "elapsed_seconds": 45.3,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25615,
+    "output_tokens": 2928,
+    "thinking_tokens": 2011,
+    "cache_read_tokens": 0,
+    "total_tokens": 28543
+  },
+  "cost_usd": 0.0028,
+  "raw_response": "{\n  \"product_id\": \"b50_42_battery_backup\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Runtime estimate collapse from appliance load surges\",\n      \"trigger\": \"Household turns on high-draw cooking or heating appliances during a grid outage\",\n      \"mechanism\": \"The runtime calculation uses historical baseline or instantaneous low-draw load rates, causing the displayed remaining backup duration to drastically overestimate real capacity under surge loads\",\n      \"user_or_operator_consequence\": \"Battery shuts down unexpectedly hours before the displayed estimate, dropping power to essential loads without warning\",\n      \"assumptions\": [\n        \"Runtime estimation algorithm does not dynamically account for peak intermittent appliance loads\"\n      ],\n      \"validation_test\": \"Simulate typical heating/cooking load cycles during battery discharge and compare predicted duration against actual time to depletion\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Reserve setting inadequate for actual outage duration\",\n      \"trigger\": \"Homeowner sets a low reserve percentage without calculating household consumption needs\",\n      \"mechanism\": \"The app accepts arbitrary reserve percentages without contextual guidance on minimum critical load requirements, allowing the user to preserve too little energy\",\n      \"user_or_operator_consequence\": \"The backup power drains almost immediately upon grid loss, failing the homeowner's core expectation of outage protection\",\n      \"assumptions\": [\n        \"The app allows freeform reserve selection without enforcing minimum safe reserves based on household load profile\"\n      ],\n      \"validation_test\": \"Set reserve to the app's lowest allowed threshold, initiate a simulated grid cutoff under standard idle home load, and measure time to total blackout\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Loss of monitoring and reserve control during network blackout\",\n      \"trigger\": \"Grid outage disables home Wi-Fi router and local internet connection\",\n      \"mechanism\": \"App relies on internet or local Wi-Fi connectivity to transmit reserve setting adjustments and receive battery status telemetry\",\n      \"user_or_operator_consequence\": \"User cannot view real-time battery status or adjust reserve allocations during the active outage event\",\n      \"assumptions\": [\n        \"The app relies on internet or local network connectivity to communicate with the physical battery system\"\n      ],\n      \"validation_test\": \"Disconnect external internet and local router power, then attempt to view battery status and adjust reserve settings in the app\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Inverter trip from sudden appliance inrush current\",\n      \"trigger\": \"A high-draw heating or motorized appliance cycles on while running on backup power\",\n      \"mechanism\": \"Sudden current inrush exceeds the battery inverter's maximum instantaneous output rating while within nominal capacity limits, triggering a safety trip\",\n      \"user_or_operator_consequence\": \"Complete power cut occurs instantly despite the app showing ample reserve percentage and runtime remaining\",\n      \"assumptions\": [\n        \"The battery system has peak discharge limits that the app does not actively warn against or mitigate\"\n      ],\n      \"validation_test\": \"Initiate simultaneous activation of heating and refrigeration appliances while on battery backup and monitor for inverter trip shutdowns\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Reserve depletion from daily cycling and standby draw\",\n      \"trigger\": \"Prolonged normal grid operation with daily household energy cycling or battery self-discharge\",\n      \"mechanism\": \"Background parasitic loads or daily optimization algorithms fail to prioritize the reserve buffer, allowing state-of-charge to drift below the configured reserve limit\",\n      \"user_or_operator_consequence\": \"When an outage occurs, available battery charge is lower than the set reserve level indicated in the app\",\n      \"assumptions\": [\n        \"The battery performs daily self-consumption or time-of-use cycling alongside maintaining reserve capacity\"\n      ],\n      \"validation_test\": \"Set reserve to 40%, run normal grid-connected daily cycles for 7 days, trigger an unexpected grid disconnect, and verify starting state-of-charge matches the set reserve\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_42_battery_backup",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Runtime estimate collapse from appliance load surges",
+        "trigger": "Household turns on high-draw cooking or heating appliances during a grid outage",
+        "mechanism": "The runtime calculation uses historical baseline or instantaneous low-draw load rates, causing the displayed remaining backup duration to drastically overestimate real capacity under surge loads",
+        "user_or_operator_consequence": "Battery shuts down unexpectedly hours before the displayed estimate, dropping power to essential loads without warning",
+        "assumptions": [
+          "Runtime estimation algorithm does not dynamically account for peak intermittent appliance loads"
+        ],
+        "validation_test": "Simulate typical heating/cooking load cycles during battery discharge and compare predicted duration against actual time to depletion"
+      },
+      {
+        "rank": 2,
+        "title": "Reserve setting inadequate for actual outage duration",
+        "trigger": "Homeowner sets a low reserve percentage without calculating household consumption needs",
+        "mechanism": "The app accepts arbitrary reserve percentages without contextual guidance on minimum critical load requirements, allowing the user to preserve too little energy",
+        "user_or_operator_consequence": "The backup power drains almost immediately upon grid loss, failing the homeowner's core expectation of outage protection",
+        "assumptions": [
+          "The app allows freeform reserve selection without enforcing minimum safe reserves based on household load profile"
+        ],
+        "validation_test": "Set reserve to the app's lowest allowed threshold, initiate a simulated grid cutoff under standard idle home load, and measure time to total blackout"
+      },
+      {
+        "rank": 3,
+        "title": "Loss of monitoring and reserve control during network blackout",
+        "trigger": "Grid outage disables home Wi-Fi router and local internet connection",
+        "mechanism": "App relies on internet or local Wi-Fi connectivity to transmit reserve setting adjustments and receive battery status telemetry",
+        "user_or_operator_consequence": "User cannot view real-time battery status or adjust reserve allocations during the active outage event",
+        "assumptions": [
+          "The app relies on internet or local network connectivity to communicate with the physical battery system"
+        ],
+        "validation_test": "Disconnect external internet and local router power, then attempt to view battery status and adjust reserve settings in the app"
+      },
+      {
+        "rank": 4,
+        "title": "Inverter trip from sudden appliance inrush current",
+        "trigger": "A high-draw heating or motorized appliance cycles on while running on backup power",
+        "mechanism": "Sudden current inrush exceeds the battery inverter's maximum instantaneous output rating while within nominal capacity limits, triggering a safety trip",
+        "user_or_operator_consequence": "Complete power cut occurs instantly despite the app showing ample reserve percentage and runtime remaining",
+        "assumptions": [
+          "The battery system has peak discharge limits that the app does not actively warn against or mitigate"
+        ],
+        "validation_test": "Initiate simultaneous activation of heating and refrigeration appliances while on battery backup and monitor for inverter trip shutdowns"
+      },
+      {
+        "rank": 5,
+        "title": "Reserve depletion from daily cycling and standby draw",
+        "trigger": "Prolonged normal grid operation with daily household energy cycling or battery self-discharge",
+        "mechanism": "Background parasitic loads or daily optimization algorithms fail to prioritize the reserve buffer, allowing state-of-charge to drift below the configured reserve limit",
+        "user_or_operator_consequence": "When an outage occurs, available battery charge is lower than the set reserve level indicated in the app",
+        "assumptions": [
+          "The battery performs daily self-consumption or time-of-use cycling alongside maintaining reserve capacity"
+        ],
+        "validation_test": "Set reserve to 40%, run normal grid-connected daily cycles for 7 days, trigger an unexpected grid disconnect, and verify starting state-of-charge matches the set reserve"
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,83 @@
+{
+  "product_id": "b50_08_school_shuttle",
+  "product_name": "School Shuttle ETA",
+  "model_key": "prism",
+  "exact_model_name": "llama-3.3-70b-instruct",
+  "display_name": "PRISM (Llama 3.3 70B Direct)",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:20:44Z",
+  "elapsed_seconds": 27.8,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 537,
+    "prompt_tokens": 511,
+    "total_tokens": 1048
+  },
+  "cost_usd": 0.000726,
+  "raw_response": "```\n{\n  \"product_id\": \"b50_08_school_shuttle\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"GPS Signal Loss\",\n      \"trigger\": \"Shuttle enters area with poor cellular coverage\",\n      \"mechanism\": \"GPS positions not transmitted, ETA not updated\",\n      \"user_or_operator_consequence\": \"Parents and students receive inaccurate or outdated ETA\",\n      \"assumptions\": [\"GPS relies on cellular network for data transmission\"],\n      \"validation_test\": \"Test app in areas with known poor cellular coverage\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Delayed Alert\",\n      \"trigger\": \"ETA change occurs during period of poor cellular coverage\",\n      \"mechanism\": \"Delay alert not sent in a timely manner\",\n      \"user_or_operator_consequence\": \"Parents and students not notified of changes to pickup time\",\n      \"assumptions\": [],\n      \"validation_test\": \"Simulate ETA change during poor cellular coverage and measure alert delay\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Inaccurate ETA\",\n      \"trigger\": \"Shuttle encounters unexpected traffic or road conditions\",\n      \"mechanism\": \"GPS positions do not account for traffic or road conditions\",\n      \"user_or_operator_consequence\": \"Parents and students receive inaccurate pickup time\",\n      \"assumptions\": [\"GPS positions only account for shuttle location, not traffic or road conditions\"],\n      \"validation_test\": \"Test app during periods of heavy traffic or road construction\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"App Overload\",\n      \"trigger\": \"Large number of parents and students access app simultaneously\",\n      \"mechanism\": \"App becomes unresponsive or crashes due to high traffic\",\n      \"user_or_operator_consequence\": \"Parents and students unable to access ETA or delay alerts\",\n      \"assumptions\": [\"App has limited server capacity\"],\n      \"validation_test\": \"Conduct load testing to simulate high traffic scenarios\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Shuttle Tracking Error\",\n      \"trigger\": \"Shuttle GPS device malfunction or incorrect installation\",\n      \"mechanism\": \"Incorrect GPS positions transmitted, affecting ETA calculations\",\n      \"user_or_operator_consequence\": \"Parents and students receive inaccurate pickup time\",\n      \"assumptions\": [\"Shuttle GPS device requires proper installation and maintenance\"],\n      \"validation_test\": \"Inspect and test shuttle GPS devices for proper function and installation\"\n    }\n  ]\n}\n```",
+  "parsed_json": {
+    "product_id": "b50_08_school_shuttle",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "GPS Signal Loss",
+        "trigger": "Shuttle enters area with poor cellular coverage",
+        "mechanism": "GPS positions not transmitted, ETA not updated",
+        "user_or_operator_consequence": "Parents and students receive inaccurate or outdated ETA",
+        "assumptions": [
+          "GPS relies on cellular network for data transmission"
+        ],
+        "validation_test": "Test app in areas with known poor cellular coverage"
+      },
+      {
+        "rank": 2,
+        "title": "Delayed Alert",
+        "trigger": "ETA change occurs during period of poor cellular coverage",
+        "mechanism": "Delay alert not sent in a timely manner",
+        "user_or_operator_consequence": "Parents and students not notified of changes to pickup time",
+        "assumptions": [],
+        "validation_test": "Simulate ETA change during poor cellular coverage and measure alert delay"
+      },
+      {
+        "rank": 3,
+        "title": "Inaccurate ETA",
+        "trigger": "Shuttle encounters unexpected traffic or road conditions",
+        "mechanism": "GPS positions do not account for traffic or road conditions",
+        "user_or_operator_consequence": "Parents and students receive inaccurate pickup time",
+        "assumptions": [
+          "GPS positions only account for shuttle location, not traffic or road conditions"
+        ],
+        "validation_test": "Test app during periods of heavy traffic or road construction"
+      },
+      {
+        "rank": 4,
+        "title": "App Overload",
+        "trigger": "Large number of parents and students access app simultaneously",
+        "mechanism": "App becomes unresponsive or crashes due to high traffic",
+        "user_or_operator_consequence": "Parents and students unable to access ETA or delay alerts",
+        "assumptions": [
+          "App has limited server capacity"
+        ],
+        "validation_test": "Conduct load testing to simulate high traffic scenarios"
+      },
+      {
+        "rank": 5,
+        "title": "Shuttle Tracking Error",
+        "trigger": "Shuttle GPS device malfunction or incorrect installation",
+        "mechanism": "Incorrect GPS positions transmitted, affecting ETA calculations",
+        "user_or_operator_consequence": "Parents and students receive inaccurate pickup time",
+        "assumptions": [
+          "Shuttle GPS device requires proper installation and maintenance"
+        ],
+        "validation_test": "Inspect and test shuttle GPS devices for proper function and installation"
+      }
+    ]
+  },
+  "cached": false
+}

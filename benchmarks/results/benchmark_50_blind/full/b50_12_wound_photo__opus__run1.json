@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_12_wound_photo",
+  "product_name": "Wound Photo Follow-Up",
+  "model_key": "opus",
+  "exact_model_name": "claude-opus-4-6-thinking",
+  "display_name": "Claude Opus 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T11:30:33Z",
+  "elapsed_seconds": 53.81,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 22505,
+    "output_tokens": 1345,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 23850
+  },
+  "cost_usd": 0.43845,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_12_wound_photo\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Dangerous delay outside staffed hours\",\n      \"trigger\": \"A patient uploads a photo showing signs of acute infection (e.g., dehiscence, spreading erythema) outside staffed review hours.\",\n      \"mechanism\": \"The clinician inbox queues the image but no one triages it until the next staffed window. The product lacks any described escalation path, automated triage, or alert mechanism for urgent findings.\",\n      \"user_or_operator_consequence\": \"The patient waits hours or overnight without clinical guidance, potentially delaying emergency treatment. The care team bears liability for a submission they received but did not act on.\",\n      \"assumptions\": [\"No automated urgency detection or after-hours escalation exists, since neither is described in the brief.\"],\n      \"validation_test\": \"Submit a simulated high-acuity wound photo 30 minutes after staffed hours end and measure time-to-first-clinical-response; confirm whether any alert or fallback pathway fires.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Unusable photos from untrained patients\",\n      \"trigger\": \"A patient with low friction tolerance (0.25) photographs their wound in poor lighting, at the wrong angle, or at the wrong distance.\",\n      \"mechanism\": \"The product describes photo capture but no described guidance (overlay, lighting check, focus validation, or example reference). Patients recovering at home lack clinical photography training, producing images that are too blurry, too dark, or poorly framed for clinical assessment.\",\n      \"user_or_operator_consequence\": \"Clinicians cannot assess wound status and must request a retake, adding a round-trip delay of hours to days. Repeated retake requests erode patient engagement given their low friction tolerance.\",\n      \"assumptions\": [\"No image-quality validation or in-app capture guidance exists, since the feature description says only 'captures and sends a wound image.'\"],\n      \"validation_test\": \"Have 20 non-clinical participants photograph a simulated wound on various body sites using only the app's capture flow; have clinicians rate each image as clinically assessable or not, and measure the reject rate.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Patient drops out of scheduled submissions\",\n      \"trigger\": \"The patient misses one or more scheduled photo uploads due to pain, fatigue, forgetfulness, or frustration with the tool.\",\n      \"mechanism\": \"The brief specifies 'scheduled photos' but describes no reminders, no missed-submission alerts to the care team, and no re-engagement mechanism. A recovering patient with 0.25 friction tolerance abandons the workflow after even minor obstacles.\",\n      \"user_or_operator_consequence\": \"The care team loses visibility into wound progression during the critical post-discharge window. A complication develops unmonitored, surfacing only at an ER visit or a delayed follow-up appointment.\",\n      \"assumptions\": [\"No reminder notifications or missed-upload alerts are implemented, since the brief lists no such feature.\"],\n      \"validation_test\": \"Track the completion rate of the full scheduled photo series across a pilot cohort; measure the drop-off curve and identify at which submission number and for what self-reported reasons patients stop uploading.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Inbox overload buries critical submissions\",\n      \"trigger\": \"The clinician inbox accumulates a volume of submissions that exceeds the care team's capacity to review during staffed hours.\",\n      \"mechanism\": \"The inbox queues images but the brief describes no prioritization, sorting, or workload-management logic. As patient enrollment grows, all photos are treated equally. Clinically urgent submissions sit behind routine ones in a FIFO queue.\",\n      \"user_or_operator_consequence\": \"Review latency increases across the board; clinicians experience alert fatigue and may skim or batch-dismiss photos, missing a deteriorating wound. Operators face staffing pressure they cannot predict or manage.\",\n      \"assumptions\": [\"The inbox has no severity-based prioritization or volume-cap controls, since the feature description says only 'queues images for review.'\"],\n      \"validation_test\": \"Simulate progressively increasing daily submission volumes (e.g., 10, 50, 200) during a fixed staffed window and measure per-image review time and whether any submission goes unreviewed by end of shift.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Patient misinterprets lack of response as clearance\",\n      \"trigger\": \"A patient submits a photo and receives no timely reply\u2014either because review is pending, the image was adequate and required no action, or it was lost in the queue.\",\n      \"mechanism\": \"The brief describes no acknowledgment, status indicator, or expected-response-time communication to the patient. Silence is ambiguous: the patient cannot distinguish 'reviewed and fine' from 'not yet seen.'\",\n      \"user_or_operator_consequence\": \"The patient assumes no news is good news and ignores worsening symptoms, or conversely becomes anxious and calls the clinic, defeating the efficiency goal of the tool. Either outcome undermines trust in the product.\",\n      \"assumptions\": [\"No read-receipt, automated acknowledgment, or SLA communication is provided to the patient, since the brief describes no patient-facing feedback loop.\"],\n      \"validation_test\": \"After submission, survey patients at 4-hour and 24-hour marks on what they believe the status of their submission is and what action they plan to take; compare their beliefs to actual review status.\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_12_wound_photo",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Dangerous delay outside staffed hours",
+        "trigger": "A patient uploads a photo showing signs of acute infection (e.g., dehiscence, spreading erythema) outside staffed review hours.",
+        "mechanism": "The clinician inbox queues the image but no one triages it until the next staffed window. The product lacks any described escalation path, automated triage, or alert mechanism for urgent findings.",
+        "user_or_operator_consequence": "The patient waits hours or overnight without clinical guidance, potentially delaying emergency treatment. The care team bears liability for a submission they received but did not act on.",
+        "assumptions": [
+          "No automated urgency detection or after-hours escalation exists, since neither is described in the brief."
+        ],
+        "validation_test": "Submit a simulated high-acuity wound photo 30 minutes after staffed hours end and measure time-to-first-clinical-response; confirm whether any alert or fallback pathway fires."
+      },
+      {
+        "rank": 2,
+        "title": "Unusable photos from untrained patients",
+        "trigger": "A patient with low friction tolerance (0.25) photographs their wound in poor lighting, at the wrong angle, or at the wrong distance.",
+        "mechanism": "The product describes photo capture but no described guidance (overlay, lighting check, focus validation, or example reference). Patients recovering at home lack clinical photography training, producing images that are too blurry, too dark, or poorly framed for clinical assessment.",
+        "user_or_operator_consequence": "Clinicians cannot assess wound status and must request a retake, adding a round-trip delay of hours to days. Repeated retake requests erode patient engagement given their low friction tolerance.",
+        "assumptions": [
+          "No image-quality validation or in-app capture guidance exists, since the feature description says only 'captures and sends a wound image.'"
+        ],
+        "validation_test": "Have 20 non-clinical participants photograph a simulated wound on various body sites using only the app's capture flow; have clinicians rate each image as clinically assessable or not, and measure the reject rate."
+      },
+      {
+        "rank": 3,
+        "title": "Patient drops out of scheduled submissions",
+        "trigger": "The patient misses one or more scheduled photo uploads due to pain, fatigue, forgetfulness, or frustration with the tool.",
+        "mechanism": "The brief specifies 'scheduled photos' but describes no reminders, no missed-submission alerts to the care team, and no re-engagement mechanism. A recovering patient with 0.25 friction tolerance abandons the workflow after even minor obstacles.",
+        "user_or_operator_consequence": "The care team loses visibility into wound progression during the critical post-discharge window. A complication develops unmonitored, surfacing only at an ER visit or a delayed follow-up appointment.",
+        "assumptions": [
+          "No reminder notifications or missed-upload alerts are implemented, since the brief lists no such feature."
+        ],
+        "validation_test": "Track the completion rate of the full scheduled photo series across a pilot cohort; measure the drop-off curve and identify at which submission number and for what self-reported reasons patients stop uploading."
+      },
+      {
+        "rank": 4,
+        "title": "Inbox overload buries critical submissions",
+        "trigger": "The clinician inbox accumulates a volume of submissions that exceeds the care team's capacity to review during staffed hours.",
+        "mechanism": "The inbox queues images but the brief describes no prioritization, sorting, or workload-management logic. As patient enrollment grows, all photos are treated equally. Clinically urgent submissions sit behind routine ones in a FIFO queue.",
+        "user_or_operator_consequence": "Review latency increases across the board; clinicians experience alert fatigue and may skim or batch-dismiss photos, missing a deteriorating wound. Operators face staffing pressure they cannot predict or manage.",
+        "assumptions": [
+          "The inbox has no severity-based prioritization or volume-cap controls, since the feature description says only 'queues images for review.'"
+        ],
+        "validation_test": "Simulate progressively increasing daily submission volumes (e.g., 10, 50, 200) during a fixed staffed window and measure per-image review time and whether any submission goes unreviewed by end of shift."
+      },
+      {
+        "rank": 5,
+        "title": "Patient misinterprets lack of response as clearance",
+        "trigger": "A patient submits a photo and receives no timely reply\u2014either because review is pending, the image was adequate and required no action, or it was lost in the queue.",
+        "mechanism": "The brief describes no acknowledgment, status indicator, or expected-response-time communication to the patient. Silence is ambiguous: the patient cannot distinguish 'reviewed and fine' from 'not yet seen.'",
+        "user_or_operator_consequence": "The patient assumes no news is good news and ignores worsening symptoms, or conversely becomes anxious and calls the clinic, defeating the efficiency goal of the tool. Either outcome undermines trust in the product.",
+        "assumptions": [
+          "No read-receipt, automated acknowledgment, or SLA communication is provided to the patient, since the brief describes no patient-facing feedback loop."
+        ],
+        "validation_test": "After submission, survey patients at 4-hour and 24-hour marks on what they believe the status of their submission is and what action they plan to take; compare their beliefs to actual review status."
+      }
+    ]
+  },
+  "cached": false
+}

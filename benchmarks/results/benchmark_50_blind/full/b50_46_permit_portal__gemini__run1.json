@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_46_permit_portal",
+  "product_name": "Small Permit Portal",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:53:24Z",
+  "elapsed_seconds": 49.01,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25387,
+    "output_tokens": 3312,
+    "thinking_tokens": 2437,
+    "cache_read_tokens": 0,
+    "total_tokens": 28699
+  },
+  "cost_usd": 0.002898,
+  "raw_response": "{\n  \"product_id\": \"b50_46_permit_portal\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Incomplete submission intake\",\n      \"trigger\": \"Resident submits a permit request lacking required plans, contractor details, or property specifications.\",\n      \"mechanism\": \"The portal accepts submissions without upfront document completeness or validation checks, routing unreviewable files to staff.\",\n      \"user_or_operator_consequence\": \"Operators spend review capacity manually requesting missing documents or rejecting requests; residents experience unexpected delays.\",\n      \"assumptions\": [\"Municipal permit evaluation requires specific supporting documentation not validated at initial data entry.\"],\n      \"validation_test\": \"Submit five incomplete applications with missing standard attachments during a user test to verify if the portal stops them or sends them to the review queue.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Out-of-scope application intake\",\n      \"trigger\": \"Resident submits a request for a major or specialized construction project that exceeds standard small permit rules.\",\n      \"mechanism\": \"The portal lacks pre-screening questions to filter eligibility, allowing non-qualifying requests to enter the queue.\",\n      \"user_or_operator_consequence\": \"Operators must manually triage and reject ineligible requests; residents lose time before learning they must apply through a different process.\",\n      \"assumptions\": [\"The portal is intended solely for minor residential projects and cannot process complex structural or commercial permits.\"],\n      \"validation_test\": \"Provide 10 non-standard project scenarios to test users and measure how many mistakenly submit them through the portal.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Static review status causing support offload\",\n      \"trigger\": \"A permit application enters a prolonged internal review or multi-department inspection hold.\",\n      \"mechanism\": \"The portal displays only high-level, static status values (e.g., 'Under Review') without explanation, estimated completion dates, or required user actions.\",\n      \"user_or_operator_consequence\": \"Residents call or email municipal offices directly to ask for progress updates, increasing manual support overhead for operators.\",\n      \"assumptions\": [\"Permit review involves multi-day, internal multi-step evaluations that cannot resolve instantaneously.\"],\n      \"validation_test\": \"Leave a sample application in 'Under Review' status for seven days during a pilot and track the frequency of external inquiries initiated by the applicant.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Disconnected fee collection stalling issuance\",\n      \"trigger\": \"An application is reviewed and approved, but statutory municipal permit fees remain unpaid.\",\n      \"mechanism\": \"The portal handles request submission and status updates but lacks integrated fee calculation and payment processing.\",\n      \"user_or_operator_consequence\": \"Operators cannot issue final permits digitally and must manually contact applicants via mail, phone, or in-person counters to collect fees.\",\n      \"assumptions\": [\"Permits legally require fee settlement before final authorization and release.\"],\n      \"validation_test\": \"Run an end-to-end simulation from submission to approval with municipal reviewers to identify whether the permit can be released without out-of-band payment intervention.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Missing verifiable permit artifact delivery\",\n      \"trigger\": \"Operator marks an application review as completed or approved.\",\n      \"mechanism\": \"The portal updates the displayed status to approved but does not generate an official, downloadable, or printable permit placard/credential.\",\n      \"user_or_operator_consequence\": \"Residents cannot display physical proof of authorization at the job site, risking project citations or stop-work orders from municipal field inspectors.\",\n      \"assumptions\": [\"Local building regulations mandate physical or verifiable authorization documents to be posted on-site during active work.\"],\n      \"validation_test\": \"Inspect the applicant dashboard upon approval to confirm whether a legally sufficient, printable permit document is generated and accessible.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_46_permit_portal",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Incomplete submission intake",
+        "trigger": "Resident submits a permit request lacking required plans, contractor details, or property specifications.",
+        "mechanism": "The portal accepts submissions without upfront document completeness or validation checks, routing unreviewable files to staff.",
+        "user_or_operator_consequence": "Operators spend review capacity manually requesting missing documents or rejecting requests; residents experience unexpected delays.",
+        "assumptions": [
+          "Municipal permit evaluation requires specific supporting documentation not validated at initial data entry."
+        ],
+        "validation_test": "Submit five incomplete applications with missing standard attachments during a user test to verify if the portal stops them or sends them to the review queue."
+      },
+      {
+        "rank": 2,
+        "title": "Out-of-scope application intake",
+        "trigger": "Resident submits a request for a major or specialized construction project that exceeds standard small permit rules.",
+        "mechanism": "The portal lacks pre-screening questions to filter eligibility, allowing non-qualifying requests to enter the queue.",
+        "user_or_operator_consequence": "Operators must manually triage and reject ineligible requests; residents lose time before learning they must apply through a different process.",
+        "assumptions": [
+          "The portal is intended solely for minor residential projects and cannot process complex structural or commercial permits."
+        ],
+        "validation_test": "Provide 10 non-standard project scenarios to test users and measure how many mistakenly submit them through the portal."
+      },
+      {
+        "rank": 3,
+        "title": "Static review status causing support offload",
+        "trigger": "A permit application enters a prolonged internal review or multi-department inspection hold.",
+        "mechanism": "The portal displays only high-level, static status values (e.g., 'Under Review') without explanation, estimated completion dates, or required user actions.",
+        "user_or_operator_consequence": "Residents call or email municipal offices directly to ask for progress updates, increasing manual support overhead for operators.",
+        "assumptions": [
+          "Permit review involves multi-day, internal multi-step evaluations that cannot resolve instantaneously."
+        ],
+        "validation_test": "Leave a sample application in 'Under Review' status for seven days during a pilot and track the frequency of external inquiries initiated by the applicant."
+      },
+      {
+        "rank": 4,
+        "title": "Disconnected fee collection stalling issuance",
+        "trigger": "An application is reviewed and approved, but statutory municipal permit fees remain unpaid.",
+        "mechanism": "The portal handles request submission and status updates but lacks integrated fee calculation and payment processing.",
+        "user_or_operator_consequence": "Operators cannot issue final permits digitally and must manually contact applicants via mail, phone, or in-person counters to collect fees.",
+        "assumptions": [
+          "Permits legally require fee settlement before final authorization and release."
+        ],
+        "validation_test": "Run an end-to-end simulation from submission to approval with municipal reviewers to identify whether the permit can be released without out-of-band payment intervention."
+      },
+      {
+        "rank": 5,
+        "title": "Missing verifiable permit artifact delivery",
+        "trigger": "Operator marks an application review as completed or approved.",
+        "mechanism": "The portal updates the displayed status to approved but does not generate an official, downloadable, or printable permit placard/credential.",
+        "user_or_operator_consequence": "Residents cannot display physical proof of authorization at the job site, risking project citations or stop-work orders from municipal field inspectors.",
+        "assumptions": [
+          "Local building regulations mandate physical or verifiable authorization documents to be posted on-site during active work."
+        ],
+        "validation_test": "Inspect the applicant dashboard upon approval to confirm whether a legally sufficient, printable permit document is generated and accessible."
+      }
+    ]
+  },
+  "cached": false
+}

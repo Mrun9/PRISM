@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_09_tire_camera",
+  "product_name": "Drive-Through Tire Scanner",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:21:41Z",
+  "elapsed_seconds": 54.66,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25794,
+    "output_tokens": 3839,
+    "thinking_tokens": 2890,
+    "cache_read_tokens": 0,
+    "total_tokens": 29633
+  },
+  "cost_usd": 0.003086,
+  "raw_response": "{\n  \"product_id\": \"b50_09_tire_camera\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Lens fouling from road spray and salt\",\n      \"trigger\": \"Rainwater, slush, or road salt residue splashes onto outdoor scanner lenses.\",\n      \"mechanism\": \"Salt crust and grime occlude the optical path, degrading image contrast and sharpness below the threshold needed for wear estimation.\",\n      \"user_or_operator_consequence\": \"Scan fails or generates flawed recommendations; service adviser must halt lane operations to clean lenses.\",\n      \"assumptions\": [\n        \"Camera lenses are positioned near ground level without an automated self-cleaning or washing mechanism.\"\n      ],\n      \"validation_test\": \"Drive 25 vehicles through wet, salt-treated slush and measure lens transmittance loss and failed scan rates.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Debris-packed tread grooves masking wear\",\n      \"trigger\": \"A vehicle arrives with snow, slush, or road grit packed into tire tread sipes.\",\n      \"mechanism\": \"Cameras photograph the surface plane of compacted debris rather than actual groove depth, misleading the wear estimator.\",\n      \"user_or_operator_consequence\": \"Customer receives a false-positive replacement call or a false-negative clean bill of health, eroding trust in the service center.\",\n      \"assumptions\": [\n        \"The drive-through lane does not include a pre-cleaning tire wash or high-pressure air stage to clear grooves.\"\n      ],\n      \"validation_test\": \"Scan 15 tires containing packed snow or mud, compare system wear outputs against manual gauge depth readings taken after cleaning.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Motion blur from speed variance\",\n      \"trigger\": \"Driver traverses the scan lane faster than the required slow drive-through speed.\",\n      \"mechanism\": \"Exposure duration is insufficient to freeze tire rotation, producing motion-blurred frames that prevent tread depth estimation.\",\n      \"user_or_operator_consequence\": \"System fails to generate a wear estimate, forcing the service adviser to manually measure tires or request a re-drive.\",\n      \"assumptions\": [\n        \"The scanner lane lacks physical speed controls (e.g., speed bumps or barrier gates) to enforce vehicle velocity.\"\n      ],\n      \"validation_test\": \"Run test vehicles through the lane at varying speeds from 3 mph to 15 mph to determine the exact speed at which wear estimation fails.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Optical misframing on non-standard tire sizes\",\n      \"trigger\": \"A vehicle with extreme tire dimensions (e.g., low-profile sports car or oversized truck tire) enters the lane.\",\n      \"mechanism\": \"Fixed camera angles and depth of field fail to capture the full tread surface or place the tread outside the focal plane.\",\n      \"user_or_operator_consequence\": \"Report outputs cropped or out-of-focus imagery with missing or unreliable recommendations, requiring manual adviser override.\",\n      \"assumptions\": [\n        \"Camera optics have fixed focus and static mounting geometry that cannot dynamically adjust to extreme track widths and wheel diameters.\"\n      ],\n      \"validation_test\": \"Scan a fleet of vehicles spanning compact cars, low-profile sports wheels, and lifted trucks to verify tread coverage and focal clarity.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"False replacement recommendation eroding customer trust\",\n      \"trigger\": \"Optical artifacts, uneven outdoor shadows, or surface stains on a healthy tire cause a borderline tread reading.\",\n      \"mechanism\": \"The wear estimation algorithm misinterprets surface image artifacts as severe tread depletion and triggers a replacement recommendation.\",\n      \"user_or_operator_consequence\": \"Low-friction-tolerance driver assumes the recommendation is an illegitimate upsell attempt, putting the service adviser into conflict.\",\n      \"assumptions\": [\n        \"Printed reports are handed to customers without mandatory pre-screening or approval by the service adviser.\"\n      ],\n      \"validation_test\": \"Scan 50 vehicles with verified safe tread depth (e.g., >6/32\\\") across variable sunny and overcast lighting to measure false-positive recommendation rates.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_09_tire_camera",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Lens fouling from road spray and salt",
+        "trigger": "Rainwater, slush, or road salt residue splashes onto outdoor scanner lenses.",
+        "mechanism": "Salt crust and grime occlude the optical path, degrading image contrast and sharpness below the threshold needed for wear estimation.",
+        "user_or_operator_consequence": "Scan fails or generates flawed recommendations; service adviser must halt lane operations to clean lenses.",
+        "assumptions": [
+          "Camera lenses are positioned near ground level without an automated self-cleaning or washing mechanism."
+        ],
+        "validation_test": "Drive 25 vehicles through wet, salt-treated slush and measure lens transmittance loss and failed scan rates."
+      },
+      {
+        "rank": 2,
+        "title": "Debris-packed tread grooves masking wear",
+        "trigger": "A vehicle arrives with snow, slush, or road grit packed into tire tread sipes.",
+        "mechanism": "Cameras photograph the surface plane of compacted debris rather than actual groove depth, misleading the wear estimator.",
+        "user_or_operator_consequence": "Customer receives a false-positive replacement call or a false-negative clean bill of health, eroding trust in the service center.",
+        "assumptions": [
+          "The drive-through lane does not include a pre-cleaning tire wash or high-pressure air stage to clear grooves."
+        ],
+        "validation_test": "Scan 15 tires containing packed snow or mud, compare system wear outputs against manual gauge depth readings taken after cleaning."
+      },
+      {
+        "rank": 3,
+        "title": "Motion blur from speed variance",
+        "trigger": "Driver traverses the scan lane faster than the required slow drive-through speed.",
+        "mechanism": "Exposure duration is insufficient to freeze tire rotation, producing motion-blurred frames that prevent tread depth estimation.",
+        "user_or_operator_consequence": "System fails to generate a wear estimate, forcing the service adviser to manually measure tires or request a re-drive.",
+        "assumptions": [
+          "The scanner lane lacks physical speed controls (e.g., speed bumps or barrier gates) to enforce vehicle velocity."
+        ],
+        "validation_test": "Run test vehicles through the lane at varying speeds from 3 mph to 15 mph to determine the exact speed at which wear estimation fails."
+      },
+      {
+        "rank": 4,
+        "title": "Optical misframing on non-standard tire sizes",
+        "trigger": "A vehicle with extreme tire dimensions (e.g., low-profile sports car or oversized truck tire) enters the lane.",
+        "mechanism": "Fixed camera angles and depth of field fail to capture the full tread surface or place the tread outside the focal plane.",
+        "user_or_operator_consequence": "Report outputs cropped or out-of-focus imagery with missing or unreliable recommendations, requiring manual adviser override.",
+        "assumptions": [
+          "Camera optics have fixed focus and static mounting geometry that cannot dynamically adjust to extreme track widths and wheel diameters."
+        ],
+        "validation_test": "Scan a fleet of vehicles spanning compact cars, low-profile sports wheels, and lifted trucks to verify tread coverage and focal clarity."
+      },
+      {
+        "rank": 5,
+        "title": "False replacement recommendation eroding customer trust",
+        "trigger": "Optical artifacts, uneven outdoor shadows, or surface stains on a healthy tire cause a borderline tread reading.",
+        "mechanism": "The wear estimation algorithm misinterprets surface image artifacts as severe tread depletion and triggers a replacement recommendation.",
+        "user_or_operator_consequence": "Low-friction-tolerance driver assumes the recommendation is an illegitimate upsell attempt, putting the service adviser into conflict.",
+        "assumptions": [
+          "Printed reports are handed to customers without mandatory pre-screening or approval by the service adviser."
+        ],
+        "validation_test": "Scan 50 vehicles with verified safe tread depth (e.g., >6/32\") across variable sunny and overcast lighting to measure false-positive recommendation rates."
+      }
+    ]
+  },
+  "cached": false
+}

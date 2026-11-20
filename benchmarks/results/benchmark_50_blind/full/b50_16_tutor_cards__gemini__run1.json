@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_16_tutor_cards",
+  "product_name": "Adaptive Study Cards",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:27:26Z",
+  "elapsed_seconds": 49.29,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25398,
+    "output_tokens": 3343,
+    "thinking_tokens": 2496,
+    "cache_read_tokens": 0,
+    "total_tokens": 28741
+  },
+  "cost_usd": 0.002908,
+  "raw_response": "{\n  \"product_id\": \"b50_16_tutor_cards\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Cold-Start Difficulty Mismatch\",\n      \"trigger\": \"A new user opens a course module with no prior answer history.\",\n      \"mechanism\": \"Without prior answer data to adapt to, the selection algorithm assigns an arbitrary default difficulty that does not match the learner's actual competence.\",\n      \"user_or_operator_consequence\": \"The user experiences immediate boredom from trivial questions or frustration from overly difficult questions, leading to first-session abandonment.\",\n      \"assumptions\": [\"Assumes the app relies on dynamic adaptation from past answers without an upfront diagnostic placement test.\"],\n      \"validation_test\": \"Test first-session retention and drop-off rates across novice and advanced users on fresh accounts.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Remedial Question Dead-End Loop\",\n      \"trigger\": \"A student repeatedly answers questions on a challenging topic incorrectly.\",\n      \"mechanism\": \"The algorithm continuously requests lower-difficulty or remedial cards within the same subject domain, exhausting unique cards and serving repetitive duplicates.\",\n      \"user_or_operator_consequence\": \"The student becomes trapped seeing identical cards repeatedly without pedagogical progression or explanation, causing session abandonment.\",\n      \"assumptions\": [\"Assumes question pools per topic and difficulty level are finite and pre-authored.\"],\n      \"validation_test\": \"Run an automated test script that repeatedly inputs incorrect answers and verify whether duplicate questions are served.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Question Bank Depletion for Outliers\",\n      \"trigger\": \"A high-performing student answers a long consecutive sequence of advanced questions correctly.\",\n      \"mechanism\": \"The selection engine requests cards above a difficulty threshold where authoring inventory is sparse or exhausted.\",\n      \"user_or_operator_consequence\": \"The app encounters an unhandled empty state or crashes, and operators receive bug tickets for broken practice sessions.\",\n      \"assumptions\": [\"Assumes course content has an uneven distribution of questions across difficulty strata.\"],\n      \"validation_test\": \"Simulate consecutive 100% correct answer sessions across all available courses to inspect if the question queue empties.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Offline Adaptive Selection Stall\",\n      \"trigger\": \"A mobile learner enters an area with intermittent or nonexistent cellular connectivity during study.\",\n      \"mechanism\": \"If the adaptive selection logic resides on a remote server, the mobile client fails to fetch the subsequent card upon answer submission.\",\n      \"user_or_operator_consequence\": \"The student encounters an indefinite loading spinner, loses local session progress, and cannot use the mobile app while commuting.\",\n      \"assumptions\": [\"Assumes adaptive decision logic and card assets are fetched over the network rather than bundled/computed on-device.\"],\n      \"validation_test\": \"Disable network connectivity immediately after submitting an answer to check whether subsequent adaptive cards render.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Misgraded Answer Feedback Spiral\",\n      \"trigger\": \"A student submits an answer containing a minor typo or valid synonym.\",\n      \"mechanism\": \"Strict automated answer evaluation marks a conceptually correct answer as wrong, erroneously degrading the student's skill rating in the adaptation model.\",\n      \"user_or_operator_consequence\": \"The student is demoted to overly simple prerequisite content despite knowing the material, causing loss of trust in the app's scoring.\",\n      \"assumptions\": [\"Assumes the app uses automated answer string or key matching rather than self-reported confidence flips.\"],\n      \"validation_test\": \"Submit a battery of common typographical errors and valid phrasing variants to calculate the false negative grading rate.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_16_tutor_cards",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Cold-Start Difficulty Mismatch",
+        "trigger": "A new user opens a course module with no prior answer history.",
+        "mechanism": "Without prior answer data to adapt to, the selection algorithm assigns an arbitrary default difficulty that does not match the learner's actual competence.",
+        "user_or_operator_consequence": "The user experiences immediate boredom from trivial questions or frustration from overly difficult questions, leading to first-session abandonment.",
+        "assumptions": [
+          "Assumes the app relies on dynamic adaptation from past answers without an upfront diagnostic placement test."
+        ],
+        "validation_test": "Test first-session retention and drop-off rates across novice and advanced users on fresh accounts."
+      },
+      {
+        "rank": 2,
+        "title": "Remedial Question Dead-End Loop",
+        "trigger": "A student repeatedly answers questions on a challenging topic incorrectly.",
+        "mechanism": "The algorithm continuously requests lower-difficulty or remedial cards within the same subject domain, exhausting unique cards and serving repetitive duplicates.",
+        "user_or_operator_consequence": "The student becomes trapped seeing identical cards repeatedly without pedagogical progression or explanation, causing session abandonment.",
+        "assumptions": [
+          "Assumes question pools per topic and difficulty level are finite and pre-authored."
+        ],
+        "validation_test": "Run an automated test script that repeatedly inputs incorrect answers and verify whether duplicate questions are served."
+      },
+      {
+        "rank": 3,
+        "title": "Question Bank Depletion for Outliers",
+        "trigger": "A high-performing student answers a long consecutive sequence of advanced questions correctly.",
+        "mechanism": "The selection engine requests cards above a difficulty threshold where authoring inventory is sparse or exhausted.",
+        "user_or_operator_consequence": "The app encounters an unhandled empty state or crashes, and operators receive bug tickets for broken practice sessions.",
+        "assumptions": [
+          "Assumes course content has an uneven distribution of questions across difficulty strata."
+        ],
+        "validation_test": "Simulate consecutive 100% correct answer sessions across all available courses to inspect if the question queue empties."
+      },
+      {
+        "rank": 4,
+        "title": "Offline Adaptive Selection Stall",
+        "trigger": "A mobile learner enters an area with intermittent or nonexistent cellular connectivity during study.",
+        "mechanism": "If the adaptive selection logic resides on a remote server, the mobile client fails to fetch the subsequent card upon answer submission.",
+        "user_or_operator_consequence": "The student encounters an indefinite loading spinner, loses local session progress, and cannot use the mobile app while commuting.",
+        "assumptions": [
+          "Assumes adaptive decision logic and card assets are fetched over the network rather than bundled/computed on-device."
+        ],
+        "validation_test": "Disable network connectivity immediately after submitting an answer to check whether subsequent adaptive cards render."
+      },
+      {
+        "rank": 5,
+        "title": "Misgraded Answer Feedback Spiral",
+        "trigger": "A student submits an answer containing a minor typo or valid synonym.",
+        "mechanism": "Strict automated answer evaluation marks a conceptually correct answer as wrong, erroneously degrading the student's skill rating in the adaptation model.",
+        "user_or_operator_consequence": "The student is demoted to overly simple prerequisite content despite knowing the material, causing loss of trust in the app's scoring.",
+        "assumptions": [
+          "Assumes the app uses automated answer string or key matching rather than self-reported confidence flips."
+        ],
+        "validation_test": "Submit a battery of common typographical errors and valid phrasing variants to calculate the false negative grading rate."
+      }
+    ]
+  },
+  "cached": false
+}

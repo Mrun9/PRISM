@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_05_air_monitor",
+  "product_name": "Nursery Air Quality Monitor",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:17:42Z",
+  "elapsed_seconds": 4.6,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1234,
+    "prompt_tokens": 701,
+    "total_tokens": 1935,
+    "completion_tokens_details": {
+      "reasoning_tokens": 521
+    }
+  },
+  "cost_usd": 0.002642,
+  "raw_response": "{\n  \"product_id\": \"b50_05_air_monitor\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Humidity\u2011induced sensor error\",\n      \"trigger\": \"Device placed near a humidifier or in high\u2011humidity conditions\",\n      \"mechanism\": \"Moisture condenses on the particulate/CO\u2082 sensor, skewing its output\",\n      \"user_or_operator_consequence\": \"False high\u2011pollution alerts cause unnecessary ventilation and may wake the child\",\n      \"assumptions\": [\n        \"Sensor housing is not fully sealed against ambient humidity\"\n      ],\n      \"validation_test\": \"Operate the monitor beside a running humidifier at 70\u202f% RH and compare its readings to a calibrated reference instrument\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Wi\u2011Fi outage prevents alerts\",\n      \"trigger\": \"Loss of household Wi\u2011Fi connectivity\",\n      \"mechanism\": \"Device cannot reach the cloud service that pushes notifications to the phone\",\n      \"user_or_operator_consequence\": \"No alert is delivered; deteriorating air quality goes unnoticed\",\n      \"assumptions\": [\n        \"Push notifications rely exclusively on Wi\u2011Fi (no cellular fallback)\"\n      ],\n      \"validation_test\": \"Disconnect the monitor from Wi\u2011Fi, trigger a sustained threshold breach, and verify that no phone notification is received\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Calibration drift over time\",\n      \"trigger\": \"Weeks of continuous operation without recalibration\",\n      \"mechanism\": \"Sensor output slowly diverges from true values due to aging or environmental exposure\",\n      \"user_or_operator_consequence\": \"Systematic under\u2011 or over\u2011alerting, reducing trust and potentially missing harmful conditions\",\n      \"assumptions\": [\n        \"Device does not perform automatic self\u2011calibration\"\n      ],\n      \"validation_test\": \"After 30\u202fdays of use, compare the monitor\u2019s readings to a laboratory\u2011grade sensor under identical conditions\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Obstructed airflow\",\n      \"trigger\": \"Placement behind furniture, curtains, or in a closed corner\",\n      \"mechanism\": \"Limited air exchange causes the sensor to sample stale or unrepresentative air\",\n      \"user_or_operator_consequence\": \"Delayed or inaccurate alerts; air quality may worsen before the user is warned\",\n      \"assumptions\": [\n        \"Accurate measurement requires unobstructed ambient airflow\"\n      ],\n      \"validation_test\": \"Measure response time to a rapid change in indoor CO\u2082 with the device free\u2011standing versus blocked by a screen\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Alert latency from sustained\u2011threshold logic\",\n      \"trigger\": \"Pollutant level crosses the alert threshold but only briefly before stabilizing\",\n      \"mechanism\": \"Algorithm waits for multiple consecutive minutes of exceedance before sending a push notification\",\n      \"user_or_operator_consequence\": \"User receives the alert after the air quality has already been poor for several minutes\",\n      \"assumptions\": [\n        \"Threshold detection uses a multi\u2011minute smoothing window\"\n      ],\n      \"validation_test\": \"Introduce a step increase in CO\u2082 that stays above the threshold for 5\u202fminutes and record the time elapsed before the phone receives the alert\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_05_air_monitor",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Humidity\u2011induced sensor error",
+        "trigger": "Device placed near a humidifier or in high\u2011humidity conditions",
+        "mechanism": "Moisture condenses on the particulate/CO\u2082 sensor, skewing its output",
+        "user_or_operator_consequence": "False high\u2011pollution alerts cause unnecessary ventilation and may wake the child",
+        "assumptions": [
+          "Sensor housing is not fully sealed against ambient humidity"
+        ],
+        "validation_test": "Operate the monitor beside a running humidifier at 70\u202f% RH and compare its readings to a calibrated reference instrument"
+      },
+      {
+        "rank": 2,
+        "title": "Wi\u2011Fi outage prevents alerts",
+        "trigger": "Loss of household Wi\u2011Fi connectivity",
+        "mechanism": "Device cannot reach the cloud service that pushes notifications to the phone",
+        "user_or_operator_consequence": "No alert is delivered; deteriorating air quality goes unnoticed",
+        "assumptions": [
+          "Push notifications rely exclusively on Wi\u2011Fi (no cellular fallback)"
+        ],
+        "validation_test": "Disconnect the monitor from Wi\u2011Fi, trigger a sustained threshold breach, and verify that no phone notification is received"
+      },
+      {
+        "rank": 3,
+        "title": "Calibration drift over time",
+        "trigger": "Weeks of continuous operation without recalibration",
+        "mechanism": "Sensor output slowly diverges from true values due to aging or environmental exposure",
+        "user_or_operator_consequence": "Systematic under\u2011 or over\u2011alerting, reducing trust and potentially missing harmful conditions",
+        "assumptions": [
+          "Device does not perform automatic self\u2011calibration"
+        ],
+        "validation_test": "After 30\u202fdays of use, compare the monitor\u2019s readings to a laboratory\u2011grade sensor under identical conditions"
+      },
+      {
+        "rank": 4,
+        "title": "Obstructed airflow",
+        "trigger": "Placement behind furniture, curtains, or in a closed corner",
+        "mechanism": "Limited air exchange causes the sensor to sample stale or unrepresentative air",
+        "user_or_operator_consequence": "Delayed or inaccurate alerts; air quality may worsen before the user is warned",
+        "assumptions": [
+          "Accurate measurement requires unobstructed ambient airflow"
+        ],
+        "validation_test": "Measure response time to a rapid change in indoor CO\u2082 with the device free\u2011standing versus blocked by a screen"
+      },
+      {
+        "rank": 5,
+        "title": "Alert latency from sustained\u2011threshold logic",
+        "trigger": "Pollutant level crosses the alert threshold but only briefly before stabilizing",
+        "mechanism": "Algorithm waits for multiple consecutive minutes of exceedance before sending a push notification",
+        "user_or_operator_consequence": "User receives the alert after the air quality has already been poor for several minutes",
+        "assumptions": [
+          "Threshold detection uses a multi\u2011minute smoothing window"
+        ],
+        "validation_test": "Introduce a step increase in CO\u2082 that stays above the threshold for 5\u202fminutes and record the time elapsed before the phone receives the alert"
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_37_crop_camera",
+  "product_name": "Crop Disease Photo Checker",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:45:36Z",
+  "elapsed_seconds": 5.32,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 904,
+    "prompt_tokens": 543,
+    "total_tokens": 1447,
+    "completion_tokens_details": {
+      "reasoning_tokens": 186
+    }
+  },
+  "cost_usd": 0.001953,
+  "raw_response": "{\n  \"product_id\": \"b50_37_crop_camera\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Misclassification in variable light\",\n      \"trigger\": \"Photo taken under low\u2011light, back\u2011lit, or harsh sunlight conditions\",\n      \"mechanism\": \"Image preprocessing cannot normalize extreme exposure, causing the model to extract incorrect features\",\n      \"user_or_operator_consequence\": \"Grower receives an inaccurate disease suggestion, leading to wrong treatment decisions\",\n      \"assumptions\": [\"model relies on consistent illumination for feature extraction\"],\n      \"validation_test\": \"Capture a set of leaf photos across a range of lighting (e.g., dawn, noon, shade) and compare classification accuracy against expert labels\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Partial leaf capture\",\n      \"trigger\": \"User photographs a leaf that is cropped, angled, or partially covered by other foliage\",\n      \"mechanism\": \"The classifier receives incomplete symptom patterns, reducing confidence and often defaulting to a generic or wrong class\",\n      \"user_or_operator_consequence\": \"App suggests unrelated diseases or fails to provide any suggestion, eroding trust\",\n      \"assumptions\": [\"algorithm expects the symptom area to be fully visible\"],\n      \"validation_test\": \"Create a test batch where 30\u202f% of images are intentionally cropped or angled and measure drop in correct predictions\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Incorrect treatment guidance\",\n      \"trigger\": \"Disease is identified correctly but the linked \u201cnext steps\u201d database contains outdated or mismatched recommendations\",\n      \"mechanism\": \"Static content mapping is not regularly curated, so the advice may refer to a different pathogen or obsolete pesticide\",\n      \"user_or_operator_consequence\": \"Grower applies ineffective or harmful interventions, risking crop loss or regulatory breach\",\n      \"assumptions\": [\"advice is hard\u2011coded and not dynamically verified\"],\n      \"validation_test\": \"Audit the advice entries for a sample of diseases against current extension service guidelines and flag mismatches\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Field log data loss\",\n      \"trigger\": \"Device loses connectivity or crashes before syncing logged entries to cloud storage\",\n      \"mechanism\": \"Local cache is not persisted reliably; unsynced records are overwritten or deleted on app restart\",\n      \"user_or_operator_consequence\": \"Historical observations disappear, preventing trend analysis and repeatability\",\n      \"assumptions\": [\"log relies on intermittent network sync without robust offline persistence\"],\n      \"validation_test\": \"Simulate loss of network after creating several log entries, then force a crash and verify which entries remain after relaunch\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Performance failure on low\u2011spec hardware\",\n      \"trigger\": \"Grower uses an older Android phone with limited RAM/CPU\",\n      \"mechanism\": \"On\u2011device inference exceeds device resources, causing lag, UI freezes, or app termination\",\n      \"user_or_operator_consequence\": \"User cannot complete analysis in the field, leading to abandonment of the tool\",\n      \"assumptions\": [\"model runs locally without fallback to server processing\"],\n      \"validation_test\": \"Run the app on devices meeting the lowest spec in the target market and measure latency, memory usage, and crash rate during repeated analyses\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_37_crop_camera",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Misclassification in variable light",
+        "trigger": "Photo taken under low\u2011light, back\u2011lit, or harsh sunlight conditions",
+        "mechanism": "Image preprocessing cannot normalize extreme exposure, causing the model to extract incorrect features",
+        "user_or_operator_consequence": "Grower receives an inaccurate disease suggestion, leading to wrong treatment decisions",
+        "assumptions": [
+          "model relies on consistent illumination for feature extraction"
+        ],
+        "validation_test": "Capture a set of leaf photos across a range of lighting (e.g., dawn, noon, shade) and compare classification accuracy against expert labels"
+      },
+      {
+        "rank": 2,
+        "title": "Partial leaf capture",
+        "trigger": "User photographs a leaf that is cropped, angled, or partially covered by other foliage",
+        "mechanism": "The classifier receives incomplete symptom patterns, reducing confidence and often defaulting to a generic or wrong class",
+        "user_or_operator_consequence": "App suggests unrelated diseases or fails to provide any suggestion, eroding trust",
+        "assumptions": [
+          "algorithm expects the symptom area to be fully visible"
+        ],
+        "validation_test": "Create a test batch where 30\u202f% of images are intentionally cropped or angled and measure drop in correct predictions"
+      },
+      {
+        "rank": 3,
+        "title": "Incorrect treatment guidance",
+        "trigger": "Disease is identified correctly but the linked \u201cnext steps\u201d database contains outdated or mismatched recommendations",
+        "mechanism": "Static content mapping is not regularly curated, so the advice may refer to a different pathogen or obsolete pesticide",
+        "user_or_operator_consequence": "Grower applies ineffective or harmful interventions, risking crop loss or regulatory breach",
+        "assumptions": [
+          "advice is hard\u2011coded and not dynamically verified"
+        ],
+        "validation_test": "Audit the advice entries for a sample of diseases against current extension service guidelines and flag mismatches"
+      },
+      {
+        "rank": 4,
+        "title": "Field log data loss",
+        "trigger": "Device loses connectivity or crashes before syncing logged entries to cloud storage",
+        "mechanism": "Local cache is not persisted reliably; unsynced records are overwritten or deleted on app restart",
+        "user_or_operator_consequence": "Historical observations disappear, preventing trend analysis and repeatability",
+        "assumptions": [
+          "log relies on intermittent network sync without robust offline persistence"
+        ],
+        "validation_test": "Simulate loss of network after creating several log entries, then force a crash and verify which entries remain after relaunch"
+      },
+      {
+        "rank": 5,
+        "title": "Performance failure on low\u2011spec hardware",
+        "trigger": "Grower uses an older Android phone with limited RAM/CPU",
+        "mechanism": "On\u2011device inference exceeds device resources, causing lag, UI freezes, or app termination",
+        "user_or_operator_consequence": "User cannot complete analysis in the field, leading to abandonment of the tool",
+        "assumptions": [
+          "model runs locally without fallback to server processing"
+        ],
+        "validation_test": "Run the app on devices meeting the lowest spec in the target market and measure latency, memory usage, and crash rate during repeated analyses"
+      }
+    ]
+  },
+  "cached": false
+}

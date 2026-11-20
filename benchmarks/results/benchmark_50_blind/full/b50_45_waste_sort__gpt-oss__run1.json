@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_45_waste_sort",
+  "product_name": "Smart Waste Sorting Kiosk",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:52:04Z",
+  "elapsed_seconds": 6.74,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1343,
+    "prompt_tokens": 699,
+    "total_tokens": 2042,
+    "completion_tokens_details": {
+      "reasoning_tokens": 677
+    }
+  },
+  "cost_usd": 0.002837,
+  "raw_response": "{\n  \"product_id\": \"b50_45_waste_sort\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Camera fouling\",\n      \"trigger\": \"Lens becomes smudged, covered with dust or food splatter\",\n      \"mechanism\": \"Image quality degrades, AI misclassifies the item\",\n      \"user_or_operator_consequence\": \"Visitor receives wrong bin suggestion, leading to contamination and extra custodian cleanup\",\n      \"assumptions\": [\"Camera is the sole visual sensor; cleaning is manual\"],\n      \"validation_test\": \"Apply a light film to the lens and measure drop in classification accuracy versus a clean baseline\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Stale recycling rules\",\n      \"trigger\": \"Municipality updates sorting regulations but kiosk software is not refreshed\",\n      \"mechanism\": \"Classification logic maps items to outdated bin categories\",\n      \"user_or_operator_consequence\": \"Items are directed to incorrect bins, causing regulatory non\u2011compliance and extra sorting work\",\n      \"assumptions\": [\"Rule set is stored locally and requires manual update\"],\n      \"validation_test\": \"Replace the rule database with a newer version in a test kiosk and verify that guidance changes accordingly\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Guidance illumination failure\",\n      \"trigger\": \"LEDs or actuator that light the suggested bin opening fail or lose power\",\n      \"mechanism\": \"No visual cue is presented after classification\",\n      \"user_or_operator_consequence\": \"Visitor must guess the correct bin, increasing sorting errors and disposal time\",\n      \"assumptions\": [\"System relies solely on lighting for guidance; no audible or tactile fallback\"],\n      \"validation_test\": \"Disconnect the guidance LEDs on a functional kiosk and observe user sorting accuracy compared to normal operation\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Fill\u2011sensor miscalibration\",\n      \"trigger\": \"Sensor drift or improper initial calibration\",\n      \"mechanism\": \"Reported fill level diverges from actual bin volume\",\n      \"user_or_operator_consequence\": \"Custodians receive false full\u2011bin alerts (wasting trips) or miss real overflows (spills)\",\n      \"assumptions\": [\"Sensor does not self\u2011verify against a reference\"],\n      \"validation_test\": \"Fill a bin to known percentages (e.g., 25%, 75%) and compare sensor readings to the ground truth\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Unrecognizable residue\u2011laden items\",\n      \"trigger\": \"Visitor presents packaging with food leftovers or opaque material covering key features\",\n      \"mechanism\": \"Camera cannot extract distinguishing visual cues; algorithm defaults or fails to suggest a bin\",\n      \"user_or_operator_consequence\": \"No guidance is shown, leading the visitor to guess or abandon disposal, increasing contamination\",\n      \"assumptions\": [\"System has no alternative detection method for obscured items\"],\n      \"validation_test\": \"Present a set of items with varying amounts of residue and record the rate of successful bin suggestions\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_45_waste_sort",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Camera fouling",
+        "trigger": "Lens becomes smudged, covered with dust or food splatter",
+        "mechanism": "Image quality degrades, AI misclassifies the item",
+        "user_or_operator_consequence": "Visitor receives wrong bin suggestion, leading to contamination and extra custodian cleanup",
+        "assumptions": [
+          "Camera is the sole visual sensor; cleaning is manual"
+        ],
+        "validation_test": "Apply a light film to the lens and measure drop in classification accuracy versus a clean baseline"
+      },
+      {
+        "rank": 2,
+        "title": "Stale recycling rules",
+        "trigger": "Municipality updates sorting regulations but kiosk software is not refreshed",
+        "mechanism": "Classification logic maps items to outdated bin categories",
+        "user_or_operator_consequence": "Items are directed to incorrect bins, causing regulatory non\u2011compliance and extra sorting work",
+        "assumptions": [
+          "Rule set is stored locally and requires manual update"
+        ],
+        "validation_test": "Replace the rule database with a newer version in a test kiosk and verify that guidance changes accordingly"
+      },
+      {
+        "rank": 3,
+        "title": "Guidance illumination failure",
+        "trigger": "LEDs or actuator that light the suggested bin opening fail or lose power",
+        "mechanism": "No visual cue is presented after classification",
+        "user_or_operator_consequence": "Visitor must guess the correct bin, increasing sorting errors and disposal time",
+        "assumptions": [
+          "System relies solely on lighting for guidance; no audible or tactile fallback"
+        ],
+        "validation_test": "Disconnect the guidance LEDs on a functional kiosk and observe user sorting accuracy compared to normal operation"
+      },
+      {
+        "rank": 4,
+        "title": "Fill\u2011sensor miscalibration",
+        "trigger": "Sensor drift or improper initial calibration",
+        "mechanism": "Reported fill level diverges from actual bin volume",
+        "user_or_operator_consequence": "Custodians receive false full\u2011bin alerts (wasting trips) or miss real overflows (spills)",
+        "assumptions": [
+          "Sensor does not self\u2011verify against a reference"
+        ],
+        "validation_test": "Fill a bin to known percentages (e.g., 25%, 75%) and compare sensor readings to the ground truth"
+      },
+      {
+        "rank": 5,
+        "title": "Unrecognizable residue\u2011laden items",
+        "trigger": "Visitor presents packaging with food leftovers or opaque material covering key features",
+        "mechanism": "Camera cannot extract distinguishing visual cues; algorithm defaults or fails to suggest a bin",
+        "user_or_operator_consequence": "No guidance is shown, leading the visitor to guess or abandon disposal, increasing contamination",
+        "assumptions": [
+          "System has no alternative detection method for obscured items"
+        ],
+        "validation_test": "Present a set of items with varying amounts of residue and record the rate of successful bin suggestions"
+      }
+    ]
+  },
+  "cached": false
+}

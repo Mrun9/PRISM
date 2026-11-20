@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_34_used_electronics",
+  "product_name": "Used Electronics Exchange",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:42:38Z",
+  "elapsed_seconds": 3.77,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 917,
+    "prompt_tokens": 692,
+    "total_tokens": 1609,
+    "completion_tokens_details": {
+      "reasoning_tokens": 224
+    }
+  },
+  "cost_usd": 0.002066,
+  "raw_response": "{\n  \"product_id\": \"b50_34_used_electronics\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Misleading condition reports\",\n      \"trigger\": \"Seller provides inaccurate diagnostics or omits faults\",\n      \"mechanism\": \"Buyer relies on false report, receives a laptop that fails functional tests\",\n      \"user_or_operator_consequence\": \"Buyer receives a non\u2011working device, must initiate return or dispute; platform incurs support cost\",\n      \"assumptions\": [\n        \"Diagnostics are supplied by the seller and not independently verified\"\n      ],\n      \"validation_test\": \"Submit a known\u2011defective laptop with falsified diagnostics and verify if the platform flags the inconsistency before listing\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Escrow payment lockout\",\n      \"trigger\": \"Payment processor experiences outage or API failure\",\n      \"mechanism\": \"Funds remain held in escrow and cannot be released to seller or refunded to buyer\",\n      \"user_or_operator_consequence\": \"Seller experiences delayed payment; buyer worries about refund; platform reputation suffers\",\n      \"assumptions\": [\n        \"Escrow relies on a single third\u2011party processor without fallback\"\n      ],\n      \"validation_test\": \"Simulate a processor API timeout during release and observe whether funds are released or error is surfaced to users\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Ineffective dispute resolution\",\n      \"trigger\": \"Multiple concurrent returns generate insufficient evidence collection\",\n      \"mechanism\": \"Dispute flow cannot match claims to proof, leading to ambiguous outcomes\",\n      \"user_or_operator_consequence\": \"Buyers and sellers receive arbitrary decisions, increasing churn and support tickets\",\n      \"assumptions\": [\n        \"Dispute flow lacks automated evidence validation\"\n      ],\n      \"validation_test\": \"Create 10 simulated disputes with partial photos and logs; measure decision time and consistency\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Battery degradation post\u2011listing\",\n      \"trigger\": \"Listed laptop sits in inventory for weeks before sale\",\n      \"mechanism\": \"Battery capacity drops below usable threshold, causing early shutdown after purchase\",\n      \"user_or_operator_consequence\": \"Buyer experiences rapid battery loss, triggers return; seller faces negative feedback\",\n      \"assumptions\": [\n        \"Battery health is only captured at listing time and not re\u2011tested before shipment\"\n      ],\n      \"validation_test\": \"Store a fully\u2011charged laptop for 30\u202fdays, then run the platform\u2019s diagnostic check to see if degradation is detected\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Shipping damage across regions\",\n      \"trigger\": \"Device is packaged inadequately for long\u2011distance transport\",\n      \"mechanism\": \"Physical impact during transit cracks the screen or damages ports\",\n      \"user_or_operator_consequence\": \"Buyer receives a visibly damaged laptop, initiates return; seller incurs shipping loss; platform handles additional logistics\",\n      \"assumptions\": [\n        \"Packaging standards are defined by sellers, not enforced by the platform\"\n      ],\n      \"validation_test\": \"Ship a dummy laptop in the prescribed packaging through a high\u2011risk route and inspect for damage upon arrival\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_34_used_electronics",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Misleading condition reports",
+        "trigger": "Seller provides inaccurate diagnostics or omits faults",
+        "mechanism": "Buyer relies on false report, receives a laptop that fails functional tests",
+        "user_or_operator_consequence": "Buyer receives a non\u2011working device, must initiate return or dispute; platform incurs support cost",
+        "assumptions": [
+          "Diagnostics are supplied by the seller and not independently verified"
+        ],
+        "validation_test": "Submit a known\u2011defective laptop with falsified diagnostics and verify if the platform flags the inconsistency before listing"
+      },
+      {
+        "rank": 2,
+        "title": "Escrow payment lockout",
+        "trigger": "Payment processor experiences outage or API failure",
+        "mechanism": "Funds remain held in escrow and cannot be released to seller or refunded to buyer",
+        "user_or_operator_consequence": "Seller experiences delayed payment; buyer worries about refund; platform reputation suffers",
+        "assumptions": [
+          "Escrow relies on a single third\u2011party processor without fallback"
+        ],
+        "validation_test": "Simulate a processor API timeout during release and observe whether funds are released or error is surfaced to users"
+      },
+      {
+        "rank": 3,
+        "title": "Ineffective dispute resolution",
+        "trigger": "Multiple concurrent returns generate insufficient evidence collection",
+        "mechanism": "Dispute flow cannot match claims to proof, leading to ambiguous outcomes",
+        "user_or_operator_consequence": "Buyers and sellers receive arbitrary decisions, increasing churn and support tickets",
+        "assumptions": [
+          "Dispute flow lacks automated evidence validation"
+        ],
+        "validation_test": "Create 10 simulated disputes with partial photos and logs; measure decision time and consistency"
+      },
+      {
+        "rank": 4,
+        "title": "Battery degradation post\u2011listing",
+        "trigger": "Listed laptop sits in inventory for weeks before sale",
+        "mechanism": "Battery capacity drops below usable threshold, causing early shutdown after purchase",
+        "user_or_operator_consequence": "Buyer experiences rapid battery loss, triggers return; seller faces negative feedback",
+        "assumptions": [
+          "Battery health is only captured at listing time and not re\u2011tested before shipment"
+        ],
+        "validation_test": "Store a fully\u2011charged laptop for 30\u202fdays, then run the platform\u2019s diagnostic check to see if degradation is detected"
+      },
+      {
+        "rank": 5,
+        "title": "Shipping damage across regions",
+        "trigger": "Device is packaged inadequately for long\u2011distance transport",
+        "mechanism": "Physical impact during transit cracks the screen or damages ports",
+        "user_or_operator_consequence": "Buyer receives a visibly damaged laptop, initiates return; seller incurs shipping loss; platform handles additional logistics",
+        "assumptions": [
+          "Packaging standards are defined by sellers, not enforced by the platform"
+        ],
+        "validation_test": "Ship a dummy laptop in the prescribed packaging through a high\u2011risk route and inspect for damage upon arrival"
+      }
+    ]
+  },
+  "cached": false
+}

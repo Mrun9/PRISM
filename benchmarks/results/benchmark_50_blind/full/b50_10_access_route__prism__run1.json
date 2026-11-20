@@ -1,0 +1,85 @@
+{
+  "product_id": "b50_10_access_route",
+  "product_name": "Accessible Transit Route Planner",
+  "model_key": "prism",
+  "exact_model_name": "llama-3.3-70b-instruct",
+  "display_name": "PRISM (Llama 3.3 70B Direct)",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:22:26Z",
+  "elapsed_seconds": 23.75,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 527,
+    "prompt_tokens": 655,
+    "total_tokens": 1182
+  },
+  "cost_usd": 0.000803,
+  "raw_response": "```\n{\n  \"product_id\": \"b50_10_access_route\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Inaccurate Station Data\",\n      \"trigger\": \"Outdated station accessibility status\",\n      \"mechanism\": \"App proposes inaccessible routes\",\n      \"user_or_operator_consequence\": \"Wheelchair user encounters stairs or inaccessible stops\",\n      \"assumptions\": [\"Station data is not updated in real-time\"],\n      \"validation_test\": \"Compare app-proposed routes with actual station accessibility\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Delayed Outage Alerts\",\n      \"trigger\": \"Operator fails to update outage status promptly\",\n      \"mechanism\": \"App does not warn users of elevator outages in time\",\n      \"user_or_operator_consequence\": \"Users are stuck with no alternative route\",\n      \"assumptions\": [\"Operators may not update outage status immediately\"],\n      \"validation_test\": \"Simulate an elevator outage and measure alert delivery time\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Incomplete Sidewalk Data\",\n      \"trigger\": \"App lacks curb-ramp data for certain neighborhoods\",\n      \"mechanism\": \"App proposes routes with inaccessible sidewalks\",\n      \"user_or_operator_consequence\": \"Wheelchair users encounter inaccessible sidewalks\",\n      \"assumptions\": [\"Sidewalk data is incomplete in some areas\"],\n      \"validation_test\": \"Compare app-proposed routes with actual sidewalk accessibility\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Replanning Failure\",\n      \"trigger\": \"Elevator outage occurs during a trip\",\n      \"mechanism\": \"App fails to propose alternative routes\",\n      \"user_or_operator_consequence\": \"Users are left without a viable alternative\",\n      \"assumptions\": [\"App may not always be able to find alternative routes\"],\n      \"validation_test\": \"Simulate an elevator outage during a trip and evaluate app's replanning response\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Push Delivery Failure\",\n      \"trigger\": \"Push notifications are not delivered reliably\",\n      \"mechanism\": \"Users do not receive outage alerts or route updates\",\n      \"user_or_operator_consequence\": \"Users are not informed of changes to their route\",\n      \"assumptions\": [\"Push notifications may not always be delivered\"],\n      \"validation_test\": \"Test push notification delivery under various network conditions\"\n    }\n  ]\n}\n```",
+  "parsed_json": {
+    "product_id": "b50_10_access_route",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Inaccurate Station Data",
+        "trigger": "Outdated station accessibility status",
+        "mechanism": "App proposes inaccessible routes",
+        "user_or_operator_consequence": "Wheelchair user encounters stairs or inaccessible stops",
+        "assumptions": [
+          "Station data is not updated in real-time"
+        ],
+        "validation_test": "Compare app-proposed routes with actual station accessibility"
+      },
+      {
+        "rank": 2,
+        "title": "Delayed Outage Alerts",
+        "trigger": "Operator fails to update outage status promptly",
+        "mechanism": "App does not warn users of elevator outages in time",
+        "user_or_operator_consequence": "Users are stuck with no alternative route",
+        "assumptions": [
+          "Operators may not update outage status immediately"
+        ],
+        "validation_test": "Simulate an elevator outage and measure alert delivery time"
+      },
+      {
+        "rank": 3,
+        "title": "Incomplete Sidewalk Data",
+        "trigger": "App lacks curb-ramp data for certain neighborhoods",
+        "mechanism": "App proposes routes with inaccessible sidewalks",
+        "user_or_operator_consequence": "Wheelchair users encounter inaccessible sidewalks",
+        "assumptions": [
+          "Sidewalk data is incomplete in some areas"
+        ],
+        "validation_test": "Compare app-proposed routes with actual sidewalk accessibility"
+      },
+      {
+        "rank": 4,
+        "title": "Replanning Failure",
+        "trigger": "Elevator outage occurs during a trip",
+        "mechanism": "App fails to propose alternative routes",
+        "user_or_operator_consequence": "Users are left without a viable alternative",
+        "assumptions": [
+          "App may not always be able to find alternative routes"
+        ],
+        "validation_test": "Simulate an elevator outage during a trip and evaluate app's replanning response"
+      },
+      {
+        "rank": 5,
+        "title": "Push Delivery Failure",
+        "trigger": "Push notifications are not delivered reliably",
+        "mechanism": "Users do not receive outage alerts or route updates",
+        "user_or_operator_consequence": "Users are not informed of changes to their route",
+        "assumptions": [
+          "Push notifications may not always be delivered"
+        ],
+        "validation_test": "Test push notification delivery under various network conditions"
+      }
+    ]
+  },
+  "cached": false
+}

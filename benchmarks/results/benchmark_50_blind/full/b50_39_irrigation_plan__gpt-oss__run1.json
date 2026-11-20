@@ -1,0 +1,90 @@
+{
+  "product_id": "b50_39_irrigation_plan",
+  "product_name": "Irrigation Scheduler",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:47:08Z",
+  "elapsed_seconds": 4.12,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 911,
+    "prompt_tokens": 703,
+    "total_tokens": 1614,
+    "completion_tokens_details": {
+      "reasoning_tokens": 219
+    }
+  },
+  "cost_usd": 0.002062,
+  "raw_response": "{\n  \"product_id\": \"b50_39_irrigation_plan\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Inaccurate watering recommendation\",\n      \"trigger\": \"Forecast error or drift in soil probe calibration\",\n      \"mechanism\": \"Algorithm combines faulty inputs, producing too high or too low irrigation volumes\",\n      \"user_or_operator_consequence\": \"Crop stress from over\u2011 or under\u2011watering, possible yield loss\",\n      \"assumptions\": [\n        \"Forecast data is external and may be outdated\",\n        \"Soil probes require periodic calibration\"\n      ],\n      \"validation_test\": \"Compare recommended volumes against ground\u2011truth soil moisture measurements over a 2\u2011week period under controlled forecast scenarios\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Valve command not executed\",\n      \"trigger\": \"Loss of radio link or pump pressure falls below threshold\",\n      \"mechanism\": \"Software sends start command but valve never opens or pump cannot deliver flow\",\n      \"user_or_operator_consequence\": \"Scheduled irrigation window is missed, leading to water deficit\",\n      \"assumptions\": [\n        \"Valve actuation relies on real\u2011time radio communication\",\n        \"Pump pressure is monitored but not guaranteed\"\n      ],\n      \"validation_test\": \"Simulate radio dropout and pump pressure drop while issuing commands; verify valve state and flow sensor feedback\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Duplicate irrigation commands\",\n      \"trigger\": \"Intermittent radio link causes command retransmission without acknowledgement\",\n      \"mechanism\": \"Software retries sending the same start command, resulting in the valve opening twice\",\n      \"user_or_operator_consequence\": \"Over\u2011irrigation of a zone, possible water runoff and waste\",\n      \"assumptions\": [\n        \"Retry logic does not de\u2011duplicate based on command IDs\"\n      ],\n      \"validation_test\": \"Introduce a brief radio outage during a command, then restore; check if the valve opens once or multiple times\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Misrecorded water usage\",\n      \"trigger\": \"Faulty or missing flow\u2011meter data\",\n      \"mechanism\": \"Usage log records expected flow without actual measurement, or logs zero when flow occurs\",\n      \"user_or_operator_consequence\": \"Inaccurate water\u2011use reports, risking regulatory non\u2011compliance or incorrect budgeting\",\n      \"assumptions\": [\n        \"Flow meters are the sole source for actual water measurement\"\n      ],\n      \"validation_test\": \"Inject known flow rates while disconnecting the flow\u2011meter; compare logged values to the injected rates\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Resource contention on shared pump\",\n      \"trigger\": \"Multiple fields schedule overlapping irrigation windows\",\n      \"mechanism\": \"Pump pressure drops below required level for some zones, causing partial or failed delivery\",\n      \"user_or_operator_consequence\": \"Uneven watering across fields, leading to inconsistent crop conditions\",\n      \"assumptions\": [\n        \"Pump capacity is fixed and not dynamically allocated\"\n      ],\n      \"validation_test\": \"Create overlapping schedules for several zones and monitor pump pressure and actual delivered volume per zone\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_39_irrigation_plan",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Inaccurate watering recommendation",
+        "trigger": "Forecast error or drift in soil probe calibration",
+        "mechanism": "Algorithm combines faulty inputs, producing too high or too low irrigation volumes",
+        "user_or_operator_consequence": "Crop stress from over\u2011 or under\u2011watering, possible yield loss",
+        "assumptions": [
+          "Forecast data is external and may be outdated",
+          "Soil probes require periodic calibration"
+        ],
+        "validation_test": "Compare recommended volumes against ground\u2011truth soil moisture measurements over a 2\u2011week period under controlled forecast scenarios"
+      },
+      {
+        "rank": 2,
+        "title": "Valve command not executed",
+        "trigger": "Loss of radio link or pump pressure falls below threshold",
+        "mechanism": "Software sends start command but valve never opens or pump cannot deliver flow",
+        "user_or_operator_consequence": "Scheduled irrigation window is missed, leading to water deficit",
+        "assumptions": [
+          "Valve actuation relies on real\u2011time radio communication",
+          "Pump pressure is monitored but not guaranteed"
+        ],
+        "validation_test": "Simulate radio dropout and pump pressure drop while issuing commands; verify valve state and flow sensor feedback"
+      },
+      {
+        "rank": 3,
+        "title": "Duplicate irrigation commands",
+        "trigger": "Intermittent radio link causes command retransmission without acknowledgement",
+        "mechanism": "Software retries sending the same start command, resulting in the valve opening twice",
+        "user_or_operator_consequence": "Over\u2011irrigation of a zone, possible water runoff and waste",
+        "assumptions": [
+          "Retry logic does not de\u2011duplicate based on command IDs"
+        ],
+        "validation_test": "Introduce a brief radio outage during a command, then restore; check if the valve opens once or multiple times"
+      },
+      {
+        "rank": 4,
+        "title": "Misrecorded water usage",
+        "trigger": "Faulty or missing flow\u2011meter data",
+        "mechanism": "Usage log records expected flow without actual measurement, or logs zero when flow occurs",
+        "user_or_operator_consequence": "Inaccurate water\u2011use reports, risking regulatory non\u2011compliance or incorrect budgeting",
+        "assumptions": [
+          "Flow meters are the sole source for actual water measurement"
+        ],
+        "validation_test": "Inject known flow rates while disconnecting the flow\u2011meter; compare logged values to the injected rates"
+      },
+      {
+        "rank": 5,
+        "title": "Resource contention on shared pump",
+        "trigger": "Multiple fields schedule overlapping irrigation windows",
+        "mechanism": "Pump pressure drops below required level for some zones, causing partial or failed delivery",
+        "user_or_operator_consequence": "Uneven watering across fields, leading to inconsistent crop conditions",
+        "assumptions": [
+          "Pump capacity is fixed and not dynamically allocated"
+        ],
+        "validation_test": "Create overlapping schedules for several zones and monitor pump pressure and actual delivered volume per zone"
+      }
+    ]
+  },
+  "cached": false
+}

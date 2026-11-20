@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_30_field_inspect",
+  "product_name": "Field Inspection App",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:39:32Z",
+  "elapsed_seconds": 57.03,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25806,
+    "output_tokens": 4155,
+    "thinking_tokens": 3172,
+    "cache_read_tokens": 0,
+    "total_tokens": 29961
+  },
+  "cost_usd": 0.003182,
+  "raw_response": "{\n  \"product_id\": \"b50_30_field_inspect\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Shared tablet report collision across shifts\",\n      \"trigger\": \"An inspector finishes a shift with unsynced local reports, and a different inspector begins a new shift on the same tablet.\",\n      \"mechanism\": \"Without user-isolated local storage partitions or draft locking, the new user's session modifies, clears, or submits the previous inspector's pending draft.\",\n      \"user_or_operator_consequence\": \"Unsynced inspection reports are overwritten or misattributed, causing supervisors to dispatch maintenance based on corrupted or missing reports.\",\n      \"assumptions\": [\"Assuming the app does not isolate unsynced local drafts by distinct user login profiles on shared devices.\"],\n      \"validation_test\": \"Create an unsynced draft offline as Inspector A, switch logins to Inspector B offline on the same tablet, and verify if Inspector A's draft is altered or overwritten.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Silent data loss during pre-sync conflict resolution\",\n      \"trigger\": \"An inspector edits a checklist offline while remote updates or status changes occur on the server before the next sync.\",\n      \"mechanism\": \"The background sync engine applies an unhandled or simplistic conflict rule (e.g., last-write-wins) upon reconnection, overwriting offline local edits.\",\n      \"user_or_operator_consequence\": \"Field defect descriptions and checklist updates vanish silently, leading supervisors to overlook urgent maintenance hazards.\",\n      \"assumptions\": [\"Assuming reports can be modified or assigned remotely while an inspector edits them offline prior to synchronization.\"],\n      \"validation_test\": \"Modify an inspection item offline on the tablet while updating the same record on the backend, reconnect network, and verify whether local edits survive the sync.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Sync stall and false completion in weak reception zones\",\n      \"trigger\": \"A tablet detects brief, weak wireless signal while an inspector traverses basements or rooftops with pending photo-heavy reports.\",\n      \"mechanism\": \"Background sync attempts uploading large payloads over degraded bandwidth, repeatedly timing out and draining battery without completing uploads or signaling failure.\",\n      \"user_or_operator_consequence\": \"Inspectors leave work sites assuming inspections uploaded successfully, while supervisors never receive reports, delaying critical repair dispatches.\",\n      \"assumptions\": [\"Assuming background sync does not utilize resumable chunking or provide an unmistakable offline/pending upload indicator to the inspector.\"],\n      \"validation_test\": \"Simulate high packet loss and intermittent connectivity during background sync of a multi-photo report, checking if the app stalls or fails to alert the user.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Device storage exhaustion from photo accumulation\",\n      \"trigger\": \"An inspector captures high volumes of photo evidence across multiple locations without network access to offload them.\",\n      \"mechanism\": \"Uncompressed image files fill remaining tablet disk storage, triggering write failures that crash the app or prevent saving subsequent checklist responses.\",\n      \"user_or_operator_consequence\": \"Inspectors are blocked from completing mandatory inspection steps and capturing required proof, necessitating costly re-inspections.\",\n      \"assumptions\": [\"Assuming the app stores original full-resolution photos locally without compression or pre-capture disk capacity checks.\"],\n      \"validation_test\": \"Fill tablet storage to 95% capacity, run a complete offline inspection requiring multiple photos per item, and verify if capture or checklist save operations fail.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Photo-to-checklist item misattribution during offline editing\",\n      \"trigger\": \"An inspector captures photos while modifying or reordering checklist items offline.\",\n      \"mechanism\": \"Local storage relies on dynamic or index-based references rather than immutable IDs, decoupling captured images from their corresponding checklist items.\",\n      \"user_or_operator_consequence\": \"Supervisors review reports with mismatched evidence (e.g., roof leak image linked to a basement furnace item), leading to incorrect repair assignments.\",\n      \"assumptions\": [\"Assuming photo-to-item mapping relies on mutable array positions or index references within the local data store.\"],\n      \"validation_test\": \"Attach photos to checklist items, reorder and edit items while offline, reconnect and sync, then verify each photo remains attached to the exact intended item.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_30_field_inspect",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Shared tablet report collision across shifts",
+        "trigger": "An inspector finishes a shift with unsynced local reports, and a different inspector begins a new shift on the same tablet.",
+        "mechanism": "Without user-isolated local storage partitions or draft locking, the new user's session modifies, clears, or submits the previous inspector's pending draft.",
+        "user_or_operator_consequence": "Unsynced inspection reports are overwritten or misattributed, causing supervisors to dispatch maintenance based on corrupted or missing reports.",
+        "assumptions": [
+          "Assuming the app does not isolate unsynced local drafts by distinct user login profiles on shared devices."
+        ],
+        "validation_test": "Create an unsynced draft offline as Inspector A, switch logins to Inspector B offline on the same tablet, and verify if Inspector A's draft is altered or overwritten."
+      },
+      {
+        "rank": 2,
+        "title": "Silent data loss during pre-sync conflict resolution",
+        "trigger": "An inspector edits a checklist offline while remote updates or status changes occur on the server before the next sync.",
+        "mechanism": "The background sync engine applies an unhandled or simplistic conflict rule (e.g., last-write-wins) upon reconnection, overwriting offline local edits.",
+        "user_or_operator_consequence": "Field defect descriptions and checklist updates vanish silently, leading supervisors to overlook urgent maintenance hazards.",
+        "assumptions": [
+          "Assuming reports can be modified or assigned remotely while an inspector edits them offline prior to synchronization."
+        ],
+        "validation_test": "Modify an inspection item offline on the tablet while updating the same record on the backend, reconnect network, and verify whether local edits survive the sync."
+      },
+      {
+        "rank": 3,
+        "title": "Sync stall and false completion in weak reception zones",
+        "trigger": "A tablet detects brief, weak wireless signal while an inspector traverses basements or rooftops with pending photo-heavy reports.",
+        "mechanism": "Background sync attempts uploading large payloads over degraded bandwidth, repeatedly timing out and draining battery without completing uploads or signaling failure.",
+        "user_or_operator_consequence": "Inspectors leave work sites assuming inspections uploaded successfully, while supervisors never receive reports, delaying critical repair dispatches.",
+        "assumptions": [
+          "Assuming background sync does not utilize resumable chunking or provide an unmistakable offline/pending upload indicator to the inspector."
+        ],
+        "validation_test": "Simulate high packet loss and intermittent connectivity during background sync of a multi-photo report, checking if the app stalls or fails to alert the user."
+      },
+      {
+        "rank": 4,
+        "title": "Device storage exhaustion from photo accumulation",
+        "trigger": "An inspector captures high volumes of photo evidence across multiple locations without network access to offload them.",
+        "mechanism": "Uncompressed image files fill remaining tablet disk storage, triggering write failures that crash the app or prevent saving subsequent checklist responses.",
+        "user_or_operator_consequence": "Inspectors are blocked from completing mandatory inspection steps and capturing required proof, necessitating costly re-inspections.",
+        "assumptions": [
+          "Assuming the app stores original full-resolution photos locally without compression or pre-capture disk capacity checks."
+        ],
+        "validation_test": "Fill tablet storage to 95% capacity, run a complete offline inspection requiring multiple photos per item, and verify if capture or checklist save operations fail."
+      },
+      {
+        "rank": 5,
+        "title": "Photo-to-checklist item misattribution during offline editing",
+        "trigger": "An inspector captures photos while modifying or reordering checklist items offline.",
+        "mechanism": "Local storage relies on dynamic or index-based references rather than immutable IDs, decoupling captured images from their corresponding checklist items.",
+        "user_or_operator_consequence": "Supervisors review reports with mismatched evidence (e.g., roof leak image linked to a basement furnace item), leading to incorrect repair assignments.",
+        "assumptions": [
+          "Assuming photo-to-item mapping relies on mutable array positions or index references within the local data store."
+        ],
+        "validation_test": "Attach photos to checklist items, reorder and edit items while offline, reconnect and sync, then verify each photo remains attached to the exact intended item."
+      }
+    ]
+  },
+  "cached": false
+}

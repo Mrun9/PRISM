@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_13_hearing_fit",
+  "product_name": "Hearing Aid Settings App",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:24:33Z",
+  "elapsed_seconds": 6.45,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1224,
+    "prompt_tokens": 552,
+    "total_tokens": 1776,
+    "completion_tokens_details": {
+      "reasoning_tokens": 584
+    }
+  },
+  "cost_usd": 0.002534,
+  "raw_response": "{\n  \"product_id\": \"b50_13_hearing_fit\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Bluetooth pairing loss\",\n      \"trigger\": \"User attempts to pair or moves out of Bluetooth range\",\n      \"mechanism\": \"Incompatible BLE profile or OS permission error causes connection drop\",\n      \"user_or_operator_consequence\": \"App cannot control hearing aid; user stuck in default mode\",\n      \"assumptions\": [\"Hearing aids use standard BLE and app relies on OS Bluetooth APIs\"],\n      \"validation_test\": \"Pair the app with multiple phone models and record connection stability over 30\u202fmin\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Mode change not applied\",\n      \"trigger\": \"User selects a different listening mode\",\n      \"mechanism\": \"App sends command format the aid\u2019s firmware does not recognize, so no acknowledgment\",\n      \"user_or_operator_consequence\": \"Hearing aid remains in previous mode, leading to poor audio perception\",\n      \"assumptions\": [\"Aid expects a specific command set for mode changes\"],\n      \"validation_test\": \"After selecting each mode, verify the aid\u2019s indicator or output matches the expected setting\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Abrupt volume spikes\",\n      \"trigger\": \"User slides the volume control quickly\",\n      \"mechanism\": \"App transmits raw volume steps without ramping; aid applies them instantly\",\n      \"user_or_operator_consequence\": \"Sudden loudness can cause discomfort or temporary hearing damage\",\n      \"assumptions\": [\"Aid lacks internal volume smoothing logic\"],\n      \"validation_test\": \"Measure output SPL while adjusting volume rapidly and check for >10\u202fdB jumps\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Asymmetric audio when only one aid is worn\",\n      \"trigger\": \"User removes or disables one hearing aid while both are still paired in the app\",\n      \"mechanism\": \"App continues sending identical settings to both devices; missing aid receives none, creating imbalance\",\n      \"user_or_operator_consequence\": \"User experiences uneven sound and may think the app malfunctioned\",\n      \"assumptions\": [\"App does not detect the presence/absence of each aid\"],\n      \"validation_test\": \"Pair two aids, then detach one and observe whether the app adjusts or reports the missing device\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Settings loss on phone change\",\n      \"trigger\": \"User switches to a new smartphone\",\n      \"mechanism\": \"App stores pairing credentials and custom modes locally only, so they are not transferred\",\n      \"user_or_operator_consequence\": \"User must re\u2011pair and re\u2011configure settings, causing frustration\",\n      \"assumptions\": [\"App does not sync preferences to cloud or backup storage\"],\n      \"validation_test\": \"Configure a mode, then install the app on a different phone and check if the configuration persists\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_13_hearing_fit",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Bluetooth pairing loss",
+        "trigger": "User attempts to pair or moves out of Bluetooth range",
+        "mechanism": "Incompatible BLE profile or OS permission error causes connection drop",
+        "user_or_operator_consequence": "App cannot control hearing aid; user stuck in default mode",
+        "assumptions": [
+          "Hearing aids use standard BLE and app relies on OS Bluetooth APIs"
+        ],
+        "validation_test": "Pair the app with multiple phone models and record connection stability over 30\u202fmin"
+      },
+      {
+        "rank": 2,
+        "title": "Mode change not applied",
+        "trigger": "User selects a different listening mode",
+        "mechanism": "App sends command format the aid\u2019s firmware does not recognize, so no acknowledgment",
+        "user_or_operator_consequence": "Hearing aid remains in previous mode, leading to poor audio perception",
+        "assumptions": [
+          "Aid expects a specific command set for mode changes"
+        ],
+        "validation_test": "After selecting each mode, verify the aid\u2019s indicator or output matches the expected setting"
+      },
+      {
+        "rank": 3,
+        "title": "Abrupt volume spikes",
+        "trigger": "User slides the volume control quickly",
+        "mechanism": "App transmits raw volume steps without ramping; aid applies them instantly",
+        "user_or_operator_consequence": "Sudden loudness can cause discomfort or temporary hearing damage",
+        "assumptions": [
+          "Aid lacks internal volume smoothing logic"
+        ],
+        "validation_test": "Measure output SPL while adjusting volume rapidly and check for >10\u202fdB jumps"
+      },
+      {
+        "rank": 4,
+        "title": "Asymmetric audio when only one aid is worn",
+        "trigger": "User removes or disables one hearing aid while both are still paired in the app",
+        "mechanism": "App continues sending identical settings to both devices; missing aid receives none, creating imbalance",
+        "user_or_operator_consequence": "User experiences uneven sound and may think the app malfunctioned",
+        "assumptions": [
+          "App does not detect the presence/absence of each aid"
+        ],
+        "validation_test": "Pair two aids, then detach one and observe whether the app adjusts or reports the missing device"
+      },
+      {
+        "rank": 5,
+        "title": "Settings loss on phone change",
+        "trigger": "User switches to a new smartphone",
+        "mechanism": "App stores pairing credentials and custom modes locally only, so they are not transferred",
+        "user_or_operator_consequence": "User must re\u2011pair and re\u2011configure settings, causing frustration",
+        "assumptions": [
+          "App does not sync preferences to cloud or backup storage"
+        ],
+        "validation_test": "Configure a mode, then install the app on a different phone and check if the configuration persists"
+      }
+    ]
+  },
+  "cached": false
+}

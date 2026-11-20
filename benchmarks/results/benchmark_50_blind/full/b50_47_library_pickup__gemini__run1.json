@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_47_library_pickup",
+  "product_name": "Library Hold Pickup",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:54:18Z",
+  "elapsed_seconds": 52.14,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25631,
+    "output_tokens": 3606,
+    "thinking_tokens": 2787,
+    "cache_read_tokens": 0,
+    "total_tokens": 29237
+  },
+  "cost_usd": 0.003004,
+  "raw_response": "{\n  \"product_id\": \"b50_47_library_pickup\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Shelf Capacity Overrun\",\n      \"trigger\": \"Incoming hold volume exceeds available physical shelf space at a branch.\",\n      \"mechanism\": \"Hold notifications dispatch based on item availability without gating on real-time shelf slot occupancy.\",\n      \"user_or_operator_consequence\": \"Operators run out of staging space and stack holds off-shelf, leaving patrons unable to locate ready items.\",\n      \"assumptions\": [\n        \"Assumption: The notification system does not track physical shelf slot availability before notifying patrons.\"\n      ],\n      \"validation_test\": \"Simulate peak hold arrivals at the lowest-capacity branch to test whether notifications throttle or staging overflows.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Operating Hours Window Mismatch\",\n      \"trigger\": \"A pickup window is active while the branch is closed.\",\n      \"mechanism\": \"Pickup window scheduling logic does not synchronize with varying daily branch operating hours.\",\n      \"user_or_operator_consequence\": \"After-work patrons arrive during their designated window to locked doors, resulting in wasted trips and missed pickups.\",\n      \"assumptions\": [\n        \"Assumption: Pickup windows do not dynamically adjust to branch-specific closing times.\"\n      ],\n      \"validation_test\": \"Compare generated pickup window intervals against actual operating hours for branches with early evening closures.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Open Shelf Hold Misplacement\",\n      \"trigger\": \"A patron removes an item intended for someone else from the self-service shelf.\",\n      \"mechanism\": \"Physical items sit on an openly accessible shelf prior to code scan verification.\",\n      \"user_or_operator_consequence\": \"The rightful hold patron arrives to find their item missing, requiring operator intervention and lost-item tracking.\",\n      \"assumptions\": [\n        \"Assumption: The self-service shelf is physically open and accessible to all visitors rather than secured in individual lockers.\"\n      ],\n      \"validation_test\": \"Audit physical shelf inventory against digital hold records over a trial period to measure unverified item discrepancies.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Code Scan Verification Failure\",\n      \"trigger\": \"A patron attempts to scan a damaged, low-contrast, or unreadable code.\",\n      \"mechanism\": \"The pickup confirmation workflow strictly requires a successful optical code scan to complete checkout.\",\n      \"user_or_operator_consequence\": \"Patrons cannot complete their collection independently and must either abandon the item or wait for staff assistance.\",\n      \"assumptions\": [\n        \"Assumption: The app lacks a manual code entry or secondary confirmation fallback when optical scanning fails.\"\n      ],\n      \"validation_test\": \"Test the self-service pickup flow using worn barcodes and low-light mobile displays to observe if checkout is blocked.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Expired Hold Shelf Stagnation\",\n      \"trigger\": \"Patrons fail to retrieve items within their assigned pickup window.\",\n      \"mechanism\": \"Uncollected items linger on shelves without an automated clearing workflow for staff.\",\n      \"user_or_operator_consequence\": \"Stale holds consume shelf capacity, blocking incoming holds from being staged and delaying alerts for subsequent patrons.\",\n      \"assumptions\": [\n        \"Assumption: The system does not automatically prompt operators to clear and recirculate expired holds.\"\n      ],\n      \"validation_test\": \"Track slot occupancy duration past window expiration to measure how quickly uncollected holds exhaust available shelf slots.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_47_library_pickup",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Shelf Capacity Overrun",
+        "trigger": "Incoming hold volume exceeds available physical shelf space at a branch.",
+        "mechanism": "Hold notifications dispatch based on item availability without gating on real-time shelf slot occupancy.",
+        "user_or_operator_consequence": "Operators run out of staging space and stack holds off-shelf, leaving patrons unable to locate ready items.",
+        "assumptions": [
+          "Assumption: The notification system does not track physical shelf slot availability before notifying patrons."
+        ],
+        "validation_test": "Simulate peak hold arrivals at the lowest-capacity branch to test whether notifications throttle or staging overflows."
+      },
+      {
+        "rank": 2,
+        "title": "Operating Hours Window Mismatch",
+        "trigger": "A pickup window is active while the branch is closed.",
+        "mechanism": "Pickup window scheduling logic does not synchronize with varying daily branch operating hours.",
+        "user_or_operator_consequence": "After-work patrons arrive during their designated window to locked doors, resulting in wasted trips and missed pickups.",
+        "assumptions": [
+          "Assumption: Pickup windows do not dynamically adjust to branch-specific closing times."
+        ],
+        "validation_test": "Compare generated pickup window intervals against actual operating hours for branches with early evening closures."
+      },
+      {
+        "rank": 3,
+        "title": "Open Shelf Hold Misplacement",
+        "trigger": "A patron removes an item intended for someone else from the self-service shelf.",
+        "mechanism": "Physical items sit on an openly accessible shelf prior to code scan verification.",
+        "user_or_operator_consequence": "The rightful hold patron arrives to find their item missing, requiring operator intervention and lost-item tracking.",
+        "assumptions": [
+          "Assumption: The self-service shelf is physically open and accessible to all visitors rather than secured in individual lockers."
+        ],
+        "validation_test": "Audit physical shelf inventory against digital hold records over a trial period to measure unverified item discrepancies."
+      },
+      {
+        "rank": 4,
+        "title": "Code Scan Verification Failure",
+        "trigger": "A patron attempts to scan a damaged, low-contrast, or unreadable code.",
+        "mechanism": "The pickup confirmation workflow strictly requires a successful optical code scan to complete checkout.",
+        "user_or_operator_consequence": "Patrons cannot complete their collection independently and must either abandon the item or wait for staff assistance.",
+        "assumptions": [
+          "Assumption: The app lacks a manual code entry or secondary confirmation fallback when optical scanning fails."
+        ],
+        "validation_test": "Test the self-service pickup flow using worn barcodes and low-light mobile displays to observe if checkout is blocked."
+      },
+      {
+        "rank": 5,
+        "title": "Expired Hold Shelf Stagnation",
+        "trigger": "Patrons fail to retrieve items within their assigned pickup window.",
+        "mechanism": "Uncollected items linger on shelves without an automated clearing workflow for staff.",
+        "user_or_operator_consequence": "Stale holds consume shelf capacity, blocking incoming holds from being staged and delaying alerts for subsequent patrons.",
+        "assumptions": [
+          "Assumption: The system does not automatically prompt operators to clear and recirculate expired holds."
+        ],
+        "validation_test": "Track slot occupancy duration past window expiration to measure how quickly uncollected holds exhaust available shelf slots."
+      }
+    ]
+  },
+  "cached": false
+}

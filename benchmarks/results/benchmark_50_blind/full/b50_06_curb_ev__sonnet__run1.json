@@ -1,0 +1,90 @@
+{
+  "product_id": "b50_06_curb_ev",
+  "product_name": "Curbside EV Charger",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:18:40Z",
+  "elapsed_seconds": 50.57,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 22274,
+    "output_tokens": 1389,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 23663
+  },
+  "cost_usd": 0.087657,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_06_curb_ev\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Spot Already Occupied on Arrival\",\n      \"trigger\": \"A non-EV vehicle or a non-booking driver parks in the reserved curbside spot before or during the booking window\",\n      \"mechanism\": \"Public curbside spaces are physically unenforceable without barriers or parking officers; the app reservation carries no legal or mechanical ability to keep the space clear, so the driver arrives with a charged appointment but nowhere to plug in\",\n      \"user_or_operator_consequence\": \"Driver cannot charge; session is wasted; driver may be stranded if range is critically low; operator faces refund demands and trust erosion with no scalable enforcement mechanism\",\n      \"assumptions\": [\"No physical bollard, gate, or automated enforcement hardware is attached to the spot\", \"Local parking enforcement is not dedicated to EV-reservation compliance\"],\n      \"validation_test\": \"Shadow 10 booked sessions in a dense urban area and record how often the spot is blocked by another vehicle on arrival\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Charger Offline at Session Start\",\n      \"trigger\": \"Hardware fault, vandalism, power outage, or connectivity loss renders the charger non-functional when the user arrives for a booked slot\",\n      \"mechanism\": \"Curbside hardware is exposed to weather, tampering, and unreliable street-level power feeds; if the app does not poll real-time charger health and reflect it before the user commutes to the spot, the booking is confirmed against a device that cannot serve it\",\n      \"user_or_operator_consequence\": \"Driver travels to the spot and cannot charge; if no fallback spot is offered in-app, the user is stranded; operator incurs refunds and high support volume; hardware uptime SLA is unknown\",\n      \"assumptions\": [\"The app does not have real-time hardware health telemetry integrated into the booking flow, or that telemetry has latency gaps\"],\n      \"validation_test\": \"Intentionally disable a charger unit after a booking is confirmed and measure whether the app detects the fault and notifies the user before they arrive\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Booking Window Too Short to Complete Charge\",\n      \"trigger\": \"User books the minimum available slot duration without knowing their vehicle's actual charge time requirement for their battery state\",\n      \"mechanism\": \"Charge time depends on battery state-of-charge, vehicle onboard charger rate, and charger output level\u2014none of which may be surfaced during booking; user books a slot that is too short, session is terminated at window end (by next booking or time-lock), and vehicle is not adequately charged\",\n      \"user_or_operator_consequence\": \"User leaves with insufficient range for their intended trip; if the system hard-cuts the session at booking end, the user has no recourse; repeat occurrence destroys product utility for time-sensitive trips\",\n      \"assumptions\": [\"The app does not query the user's vehicle state-of-charge or integrate with vehicle APIs to recommend slot duration\", \"Sessions are hard-terminated at booking end to enforce scheduling\"],\n      \"validation_test\": \"Have testers book the shortest available slot on a vehicle at 20% battery and measure whether the app warns them of likely insufficient charge time and whether the session is cut off at slot end\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"No-Show Cascades Block Supply\",\n      \"trigger\": \"Users book slots speculatively and do not cancel, causing the reserved time to remain locked while the charger sits idle\",\n      \"mechanism\": \"Without a meaningful cancellation penalty or real-time relinquishment mechanism, users who no-longer need the slot hold inventory off-market; in low-density deployments (few chargers per neighborhood), even a small no-show rate eliminates availability for other drivers\",\n      \"user_or_operator_consequence\": \"Drivers searching for a slot see no availability even though chargers are physically idle; operator loses revenue on unused hardware; a perception of scarcity discourages adoption\",\n      \"assumptions\": [\"The product does not enforce a no-show fee or auto-release slots after a grace period\", \"Charger density per neighborhood is low, amplifying the per-unit impact of no-shows\"],\n      \"validation_test\": \"Instrument the system to measure slot utilization rate versus booking rate over 30 days; a persistent gap between the two confirms no-show blocking\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"App-to-Charger Authentication Failure\",\n      \"trigger\": \"Network connectivity issues, app session expiry, or charger firmware mismatch prevent the app from unlocking or starting the charger at the booked time\",\n      \"mechanism\": \"Curbside locations may have poor cellular signal; if charger activation requires a live round-trip to a cloud auth server and the connection drops, the session cannot start even with a valid booking; the driver is locked out with no offline fallback\",\n      \"user_or_operator_consequence\": \"Driver cannot initiate charging despite a confirmed booking; operator receives support escalations that require remote diagnosis of hardware/network state; failure rate scales with deployment in low-signal urban canyons\",\n      \"assumptions\": [\"Charger activation requires an online cloud call rather than a locally cached token or QR-code fallback\", \"No offline or backup unlock mechanism (e.g., PIN, NFC card) is described in the brief\"],\n      \"validation_test\": \"Simulate poor connectivity (airplane mode toggled at session start, or throttled to 2G) and attempt to activate a booked charger; record whether activation succeeds, fails silently, or provides a useful error and fallback\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_06_curb_ev",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Spot Already Occupied on Arrival",
+        "trigger": "A non-EV vehicle or a non-booking driver parks in the reserved curbside spot before or during the booking window",
+        "mechanism": "Public curbside spaces are physically unenforceable without barriers or parking officers; the app reservation carries no legal or mechanical ability to keep the space clear, so the driver arrives with a charged appointment but nowhere to plug in",
+        "user_or_operator_consequence": "Driver cannot charge; session is wasted; driver may be stranded if range is critically low; operator faces refund demands and trust erosion with no scalable enforcement mechanism",
+        "assumptions": [
+          "No physical bollard, gate, or automated enforcement hardware is attached to the spot",
+          "Local parking enforcement is not dedicated to EV-reservation compliance"
+        ],
+        "validation_test": "Shadow 10 booked sessions in a dense urban area and record how often the spot is blocked by another vehicle on arrival"
+      },
+      {
+        "rank": 2,
+        "title": "Charger Offline at Session Start",
+        "trigger": "Hardware fault, vandalism, power outage, or connectivity loss renders the charger non-functional when the user arrives for a booked slot",
+        "mechanism": "Curbside hardware is exposed to weather, tampering, and unreliable street-level power feeds; if the app does not poll real-time charger health and reflect it before the user commutes to the spot, the booking is confirmed against a device that cannot serve it",
+        "user_or_operator_consequence": "Driver travels to the spot and cannot charge; if no fallback spot is offered in-app, the user is stranded; operator incurs refunds and high support volume; hardware uptime SLA is unknown",
+        "assumptions": [
+          "The app does not have real-time hardware health telemetry integrated into the booking flow, or that telemetry has latency gaps"
+        ],
+        "validation_test": "Intentionally disable a charger unit after a booking is confirmed and measure whether the app detects the fault and notifies the user before they arrive"
+      },
+      {
+        "rank": 3,
+        "title": "Booking Window Too Short to Complete Charge",
+        "trigger": "User books the minimum available slot duration without knowing their vehicle's actual charge time requirement for their battery state",
+        "mechanism": "Charge time depends on battery state-of-charge, vehicle onboard charger rate, and charger output level\u2014none of which may be surfaced during booking; user books a slot that is too short, session is terminated at window end (by next booking or time-lock), and vehicle is not adequately charged",
+        "user_or_operator_consequence": "User leaves with insufficient range for their intended trip; if the system hard-cuts the session at booking end, the user has no recourse; repeat occurrence destroys product utility for time-sensitive trips",
+        "assumptions": [
+          "The app does not query the user's vehicle state-of-charge or integrate with vehicle APIs to recommend slot duration",
+          "Sessions are hard-terminated at booking end to enforce scheduling"
+        ],
+        "validation_test": "Have testers book the shortest available slot on a vehicle at 20% battery and measure whether the app warns them of likely insufficient charge time and whether the session is cut off at slot end"
+      },
+      {
+        "rank": 4,
+        "title": "No-Show Cascades Block Supply",
+        "trigger": "Users book slots speculatively and do not cancel, causing the reserved time to remain locked while the charger sits idle",
+        "mechanism": "Without a meaningful cancellation penalty or real-time relinquishment mechanism, users who no-longer need the slot hold inventory off-market; in low-density deployments (few chargers per neighborhood), even a small no-show rate eliminates availability for other drivers",
+        "user_or_operator_consequence": "Drivers searching for a slot see no availability even though chargers are physically idle; operator loses revenue on unused hardware; a perception of scarcity discourages adoption",
+        "assumptions": [
+          "The product does not enforce a no-show fee or auto-release slots after a grace period",
+          "Charger density per neighborhood is low, amplifying the per-unit impact of no-shows"
+        ],
+        "validation_test": "Instrument the system to measure slot utilization rate versus booking rate over 30 days; a persistent gap between the two confirms no-show blocking"
+      },
+      {
+        "rank": 5,
+        "title": "App-to-Charger Authentication Failure",
+        "trigger": "Network connectivity issues, app session expiry, or charger firmware mismatch prevent the app from unlocking or starting the charger at the booked time",
+        "mechanism": "Curbside locations may have poor cellular signal; if charger activation requires a live round-trip to a cloud auth server and the connection drops, the session cannot start even with a valid booking; the driver is locked out with no offline fallback",
+        "user_or_operator_consequence": "Driver cannot initiate charging despite a confirmed booking; operator receives support escalations that require remote diagnosis of hardware/network state; failure rate scales with deployment in low-signal urban canyons",
+        "assumptions": [
+          "Charger activation requires an online cloud call rather than a locally cached token or QR-code fallback",
+          "No offline or backup unlock mechanism (e.g., PIN, NFC card) is described in the brief"
+        ],
+        "validation_test": "Simulate poor connectivity (airplane mode toggled at session start, or throttled to 2G) and attempt to activate a booked charger; record whether activation succeeds, fails silently, or provides a useful error and fallback"
+      }
+    ]
+  },
+  "cached": false
+}

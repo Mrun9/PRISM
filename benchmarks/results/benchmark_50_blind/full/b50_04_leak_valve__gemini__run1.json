@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_04_leak_valve",
+  "product_name": "Automatic Leak Shutoff",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:16:57Z",
+  "elapsed_seconds": 62.81,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 30316,
+    "output_tokens": 5027,
+    "thinking_tokens": 4128,
+    "cache_read_tokens": 0,
+    "total_tokens": 35343
+  },
+  "cost_usd": 0.003782,
+  "raw_response": "{\n  \"product_id\": \"b50_04_leak_valve\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Motor torque stall on stiff valve\",\n      \"trigger\": \"A leak occurs in an older home where the main water valve has stiffened from age or mineral buildup.\",\n      \"mechanism\": \"The motorized valve controller lacks sufficient torque to overcome the valve's mechanical resistance, causing the motor to stall before reaching full closure.\",\n      \"user_or_operator_consequence\": \"Water continues flowing despite leak detection, leading to unmitigated residential water damage.\",\n      \"assumptions\": [\n        \"Assumes the motorized valve controller attaches to or operates existing plumbing valves rather than replacing the valve body.\"\n      ],\n      \"validation_test\": \"Measure motorized controller closure success rates across a test sample of aged, high-torque residential shutoff valves.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Hub mains power loss during leak\",\n      \"trigger\": \"A household mains power outage coincides with a water leak event.\",\n      \"mechanism\": \"The mains-powered hub shuts down, breaking the communication path between reporting floor sensors and the valve controller.\",\n      \"user_or_operator_consequence\": \"The valve controller never receives the shutoff command, leaving the water supply open during a power outage.\",\n      \"assumptions\": [\n        \"Assumes the hub lacks an integrated battery backup and cannot operate without active mains electricity.\"\n      ],\n      \"validation_test\": \"Disconnect the hub from mains electricity, expose a moisture sensor to water, and observe whether the valve closes.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Undetected sensor battery exhaustion\",\n      \"trigger\": \"A floor sensor's battery depletes completely during normal operation.\",\n      \"mechanism\": \"The sensor becomes inactive without alerting the hub, preventing transmission of moisture events when water subsequently reaches it.\",\n      \"user_or_operator_consequence\": \"An active leak near the unpowered sensor goes completely undetected, resulting in unstopped flooding.\",\n      \"assumptions\": [\n        \"Assumes the system does not fail closed or actively require battery health handshakes to maintain an operational state.\"\n      ],\n      \"validation_test\": \"Remove batteries from a paired sensor, submerge its contacts in water, and record whether any alert or valve closure occurs.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Nuisance trigger leading to alert fatigue and water disruption\",\n      \"trigger\": \"Routine non-leak moisture (such as floor cleaning or condensation) contacts a sensor while the homeowner is away.\",\n      \"mechanism\": \"The sensor detects surface moisture and prompts the hub to close the main valve and send alerts, repeatedly disrupting service for low-volume contact.\",\n      \"user_or_operator_consequence\": \"Occupants lose household water unexpectedly, and the homeowner begins ignoring alerts or disarms the system due to low friction tolerance.\",\n      \"assumptions\": [\n        \"Assumes sensors cannot distinguish between shallow cleaning moisture/condensation and high-volume plumbing leaks.\"\n      ],\n      \"validation_test\": \"Apply standard floor mopping and high-humidity dampness to active sensors and record the rate of unintended valve shutoffs.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Mechanical incompatibility during plumbing install\",\n      \"trigger\": \"A plumber attempts to mount the valve controller onto non-standard or cramped pipe configurations in an older house.\",\n      \"mechanism\": \"The controller mounting hardware fails to fit the clearance or handle geometry of the existing valve body.\",\n      \"user_or_operator_consequence\": \"The plumber cannot complete the installation or installs an improperly aligned bracket that slips under mechanical load.\",\n      \"assumptions\": [\n        \"Assumes older homes feature diverse, non-standard pipe clearances and valve geometries.\"\n      ],\n      \"validation_test\": \"Provide plumbers with the valve controller and measure installation completion and coupling stability across diverse legacy valve models.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_04_leak_valve",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Motor torque stall on stiff valve",
+        "trigger": "A leak occurs in an older home where the main water valve has stiffened from age or mineral buildup.",
+        "mechanism": "The motorized valve controller lacks sufficient torque to overcome the valve's mechanical resistance, causing the motor to stall before reaching full closure.",
+        "user_or_operator_consequence": "Water continues flowing despite leak detection, leading to unmitigated residential water damage.",
+        "assumptions": [
+          "Assumes the motorized valve controller attaches to or operates existing plumbing valves rather than replacing the valve body."
+        ],
+        "validation_test": "Measure motorized controller closure success rates across a test sample of aged, high-torque residential shutoff valves."
+      },
+      {
+        "rank": 2,
+        "title": "Hub mains power loss during leak",
+        "trigger": "A household mains power outage coincides with a water leak event.",
+        "mechanism": "The mains-powered hub shuts down, breaking the communication path between reporting floor sensors and the valve controller.",
+        "user_or_operator_consequence": "The valve controller never receives the shutoff command, leaving the water supply open during a power outage.",
+        "assumptions": [
+          "Assumes the hub lacks an integrated battery backup and cannot operate without active mains electricity."
+        ],
+        "validation_test": "Disconnect the hub from mains electricity, expose a moisture sensor to water, and observe whether the valve closes."
+      },
+      {
+        "rank": 3,
+        "title": "Undetected sensor battery exhaustion",
+        "trigger": "A floor sensor's battery depletes completely during normal operation.",
+        "mechanism": "The sensor becomes inactive without alerting the hub, preventing transmission of moisture events when water subsequently reaches it.",
+        "user_or_operator_consequence": "An active leak near the unpowered sensor goes completely undetected, resulting in unstopped flooding.",
+        "assumptions": [
+          "Assumes the system does not fail closed or actively require battery health handshakes to maintain an operational state."
+        ],
+        "validation_test": "Remove batteries from a paired sensor, submerge its contacts in water, and record whether any alert or valve closure occurs."
+      },
+      {
+        "rank": 4,
+        "title": "Nuisance trigger leading to alert fatigue and water disruption",
+        "trigger": "Routine non-leak moisture (such as floor cleaning or condensation) contacts a sensor while the homeowner is away.",
+        "mechanism": "The sensor detects surface moisture and prompts the hub to close the main valve and send alerts, repeatedly disrupting service for low-volume contact.",
+        "user_or_operator_consequence": "Occupants lose household water unexpectedly, and the homeowner begins ignoring alerts or disarms the system due to low friction tolerance.",
+        "assumptions": [
+          "Assumes sensors cannot distinguish between shallow cleaning moisture/condensation and high-volume plumbing leaks."
+        ],
+        "validation_test": "Apply standard floor mopping and high-humidity dampness to active sensors and record the rate of unintended valve shutoffs."
+      },
+      {
+        "rank": 5,
+        "title": "Mechanical incompatibility during plumbing install",
+        "trigger": "A plumber attempts to mount the valve controller onto non-standard or cramped pipe configurations in an older house.",
+        "mechanism": "The controller mounting hardware fails to fit the clearance or handle geometry of the existing valve body.",
+        "user_or_operator_consequence": "The plumber cannot complete the installation or installs an improperly aligned bracket that slips under mechanical load.",
+        "assumptions": [
+          "Assumes older homes feature diverse, non-standard pipe clearances and valve geometries."
+        ],
+        "validation_test": "Provide plumbers with the valve controller and measure installation completion and coupling stability across diverse legacy valve models."
+      }
+    ]
+  },
+  "cached": false
+}

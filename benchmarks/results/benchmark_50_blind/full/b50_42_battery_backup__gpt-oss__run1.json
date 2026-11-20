@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_42_battery_backup",
+  "product_name": "Home Battery Outage App",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:49:34Z",
+  "elapsed_seconds": 4.38,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 843,
+    "prompt_tokens": 545,
+    "total_tokens": 1388,
+    "completion_tokens_details": {
+      "reasoning_tokens": 138
+    }
+  },
+  "cost_usd": 0.001844,
+  "raw_response": "{\n  \"product_id\": \"b50_42_battery_backup\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Inaccurate runtime estimate\",\n      \"trigger\": \"Sudden high\u2011power appliance use (e.g., heating, cooking)\",\n      \"mechanism\": \"App bases estimate on static load assumptions, not on real\u2011time household demand\",\n      \"user_or_operator_consequence\": \"User expects longer backup than delivered, leading to premature power loss\",\n      \"assumptions\": [\"The app does not integrate live load monitoring\"],\n      \"validation_test\": \"Simulate a spike in load while the app shows a static estimate and compare predicted vs. actual discharge time\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Reserve setting ignored\",\n      \"trigger\": \"Battery management controller receives a conflicting command from another system or firmware update\",\n      \"mechanism\": \"App\u2019s reserve level is not enforced at the hardware level, allowing full discharge\",\n      \"user_or_operator_consequence\": \"Battery depletes below user\u2011set reserve, leaving home without power during outage\",\n      \"assumptions\": [\"Reserve setting is only a software flag, not a hard limit on the battery controller\"],\n      \"validation_test\": \"Set reserve to 30\u202f%, trigger a full discharge cycle, and verify if battery stops at 30\u202f% or continues to 0\u202f%\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Misleading UI for reserve percentage\",\n      \"trigger\": \"User selects a reserve level using a slider that displays the wrong numeric value\",\n      \"mechanism\": \"UI rounding or off\u2011by\u2011one error shows 40\u202f% while actually storing 30\u202f%\",\n      \"user_or_operator_consequence\": \"User believes more backup is saved than actually is, causing unexpected outage\",\n      \"assumptions\": [\"The UI does not validate displayed value against stored value\"],\n      \"validation_test\": \"Select each reserve level, read back the stored value via API or logs, and compare to UI display\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Loss of connectivity prevents updates\",\n      \"trigger\": \"Internet or local network outage during a power event\",\n      \"mechanism\": \"App relies on cloud\u2011hosted calculations and cannot refresh runtime estimate or reserve changes offline\",\n      \"user_or_operator_consequence\": \"User sees stale data and cannot adjust reserve, leading to sub\u2011optimal battery usage\",\n      \"assumptions\": [\"All calculations are performed remotely, not cached locally\"],\n      \"validation_test\": \"Disconnect network, trigger a load change, and observe whether the app updates its estimate or settings\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Battery health misreporting\",\n      \"trigger\": \"Aged or degraded battery provides inaccurate state\u2011of\u2011charge readings\",\n      \"mechanism\": \"App trusts raw SOC data without applying health correction factors\",\n      \"user_or_operator_consequence\": \"Runtime estimate and reserve enforcement are based on inflated capacity, causing early depletion\",\n      \"assumptions\": [\"The app does not incorporate battery health metrics into its calculations\"],\n      \"validation_test\": \"Compare app\u2019s SOC reading and runtime estimate against a calibrated external battery tester on a known degraded battery\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_42_battery_backup",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Inaccurate runtime estimate",
+        "trigger": "Sudden high\u2011power appliance use (e.g., heating, cooking)",
+        "mechanism": "App bases estimate on static load assumptions, not on real\u2011time household demand",
+        "user_or_operator_consequence": "User expects longer backup than delivered, leading to premature power loss",
+        "assumptions": [
+          "The app does not integrate live load monitoring"
+        ],
+        "validation_test": "Simulate a spike in load while the app shows a static estimate and compare predicted vs. actual discharge time"
+      },
+      {
+        "rank": 2,
+        "title": "Reserve setting ignored",
+        "trigger": "Battery management controller receives a conflicting command from another system or firmware update",
+        "mechanism": "App\u2019s reserve level is not enforced at the hardware level, allowing full discharge",
+        "user_or_operator_consequence": "Battery depletes below user\u2011set reserve, leaving home without power during outage",
+        "assumptions": [
+          "Reserve setting is only a software flag, not a hard limit on the battery controller"
+        ],
+        "validation_test": "Set reserve to 30\u202f%, trigger a full discharge cycle, and verify if battery stops at 30\u202f% or continues to 0\u202f%"
+      },
+      {
+        "rank": 3,
+        "title": "Misleading UI for reserve percentage",
+        "trigger": "User selects a reserve level using a slider that displays the wrong numeric value",
+        "mechanism": "UI rounding or off\u2011by\u2011one error shows 40\u202f% while actually storing 30\u202f%",
+        "user_or_operator_consequence": "User believes more backup is saved than actually is, causing unexpected outage",
+        "assumptions": [
+          "The UI does not validate displayed value against stored value"
+        ],
+        "validation_test": "Select each reserve level, read back the stored value via API or logs, and compare to UI display"
+      },
+      {
+        "rank": 4,
+        "title": "Loss of connectivity prevents updates",
+        "trigger": "Internet or local network outage during a power event",
+        "mechanism": "App relies on cloud\u2011hosted calculations and cannot refresh runtime estimate or reserve changes offline",
+        "user_or_operator_consequence": "User sees stale data and cannot adjust reserve, leading to sub\u2011optimal battery usage",
+        "assumptions": [
+          "All calculations are performed remotely, not cached locally"
+        ],
+        "validation_test": "Disconnect network, trigger a load change, and observe whether the app updates its estimate or settings"
+      },
+      {
+        "rank": 5,
+        "title": "Battery health misreporting",
+        "trigger": "Aged or degraded battery provides inaccurate state\u2011of\u2011charge readings",
+        "mechanism": "App trusts raw SOC data without applying health correction factors",
+        "user_or_operator_consequence": "Runtime estimate and reserve enforcement are based on inflated capacity, causing early depletion",
+        "assumptions": [
+          "The app does not incorporate battery health metrics into its calculations"
+        ],
+        "validation_test": "Compare app\u2019s SOC reading and runtime estimate against a calibrated external battery tester on a known degraded battery"
+      }
+    ]
+  },
+  "cached": false
+}

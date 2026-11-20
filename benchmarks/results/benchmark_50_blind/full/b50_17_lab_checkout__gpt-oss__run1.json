@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_17_lab_checkout",
+  "product_name": "Lab Equipment Checkout",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:27:53Z",
+  "elapsed_seconds": 6.06,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1156,
+    "prompt_tokens": 539,
+    "total_tokens": 1695,
+    "completion_tokens_details": {
+      "reasoning_tokens": 433
+    }
+  },
+  "cost_usd": 0.002404,
+  "raw_response": "{\n  \"product_id\": \"b50_17_lab_checkout\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Double\u2011booking of equipment\",\n      \"trigger\": \"Two students submit reservation for the same item within the same pickup window\",\n      \"mechanism\": \"Concurrency control missing; database writes are not atomic, allowing overlapping reservations\",\n      \"user_or_operator_consequence\": \"Student arrives to find the item unavailable, causing assignment delay and frustration\",\n      \"assumptions\": [\"The system stores reservations in a single relational table without row\u2011level locking\"],\n      \"validation_test\": \"Simultaneously submit 10 reservation requests for the same item via API and verify only one succeeds\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Return not recorded\",\n      \"trigger\": \"TA clicks \u2018Return\u2019 but the status is not persisted\",\n      \"mechanism\": \"Backend write fails silently (e.g., network glitch) and UI does not surface error\",\n      \"user_or_operator_consequence\": \"Item appears available in the system while physically missing, leading to future reservation failures\",\n      \"assumptions\": [\"Return tracking relies on a single write operation without retry or confirmation feedback\"],\n      \"validation_test\": \"Force a database write error during a return action and confirm the UI shows an error and the item remains unavailable\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Overnight borrowing rule bypass\",\n      \"trigger\": \"Student reserves an item with a pickup window that extends past the allowed overnight limit\",\n      \"mechanism\": \"Business rule enforcing maximum checkout duration is absent or not validated at reservation time\",\n      \"user_or_operator_consequence\": \"Equipment is not returned by the next class, causing shortages for other courses\",\n      \"assumptions\": [\"The policy \u201cno overnight borrowing\u201d is intended but not encoded in the reservation logic\"],\n      \"validation_test\": \"Create a reservation with a pickup window ending after midnight and verify the system rejects it\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"System outage during peak checkout\",\n      \"trigger\": \"High concurrent load (e.g., start of semester) overwhelms the server\",\n      \"mechanism\": \"No auto\u2011scaling or redundancy; single point of failure causes service to become unavailable\",\n      \"user_or_operator_consequence\": \"Students cannot reserve or check out gear, leading to missed lab sessions\",\n      \"assumptions\": [\"The application runs on a single instance without load\u2011balancing\"],\n      \"validation_test\": \"Generate a load spike of 200 concurrent requests and measure response time; expect >30\u202fs or HTTP 5xx errors\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Unauthorized modification of inventory\",\n      \"trigger\": \"A user without TA role accesses the return\u2011tracking page\",\n      \"mechanism\": \"Access control checks are missing or misconfigured, allowing any logged\u2011in user to edit status\",\n      \"user_or_operator_consequence\": \"Inventory data can be tampered, leading to inaccurate availability and potential loss\",\n      \"assumptions\": [\"The system uses role\u2011based UI elements but does not enforce server\u2011side permission checks\"],\n      \"validation_test\": \"Log in as a student account, attempt to submit a return update via the API, and verify the request is rejected (HTTP 403)\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_17_lab_checkout",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Double\u2011booking of equipment",
+        "trigger": "Two students submit reservation for the same item within the same pickup window",
+        "mechanism": "Concurrency control missing; database writes are not atomic, allowing overlapping reservations",
+        "user_or_operator_consequence": "Student arrives to find the item unavailable, causing assignment delay and frustration",
+        "assumptions": [
+          "The system stores reservations in a single relational table without row\u2011level locking"
+        ],
+        "validation_test": "Simultaneously submit 10 reservation requests for the same item via API and verify only one succeeds"
+      },
+      {
+        "rank": 2,
+        "title": "Return not recorded",
+        "trigger": "TA clicks \u2018Return\u2019 but the status is not persisted",
+        "mechanism": "Backend write fails silently (e.g., network glitch) and UI does not surface error",
+        "user_or_operator_consequence": "Item appears available in the system while physically missing, leading to future reservation failures",
+        "assumptions": [
+          "Return tracking relies on a single write operation without retry or confirmation feedback"
+        ],
+        "validation_test": "Force a database write error during a return action and confirm the UI shows an error and the item remains unavailable"
+      },
+      {
+        "rank": 3,
+        "title": "Overnight borrowing rule bypass",
+        "trigger": "Student reserves an item with a pickup window that extends past the allowed overnight limit",
+        "mechanism": "Business rule enforcing maximum checkout duration is absent or not validated at reservation time",
+        "user_or_operator_consequence": "Equipment is not returned by the next class, causing shortages for other courses",
+        "assumptions": [
+          "The policy \u201cno overnight borrowing\u201d is intended but not encoded in the reservation logic"
+        ],
+        "validation_test": "Create a reservation with a pickup window ending after midnight and verify the system rejects it"
+      },
+      {
+        "rank": 4,
+        "title": "System outage during peak checkout",
+        "trigger": "High concurrent load (e.g., start of semester) overwhelms the server",
+        "mechanism": "No auto\u2011scaling or redundancy; single point of failure causes service to become unavailable",
+        "user_or_operator_consequence": "Students cannot reserve or check out gear, leading to missed lab sessions",
+        "assumptions": [
+          "The application runs on a single instance without load\u2011balancing"
+        ],
+        "validation_test": "Generate a load spike of 200 concurrent requests and measure response time; expect >30\u202fs or HTTP 5xx errors"
+      },
+      {
+        "rank": 5,
+        "title": "Unauthorized modification of inventory",
+        "trigger": "A user without TA role accesses the return\u2011tracking page",
+        "mechanism": "Access control checks are missing or misconfigured, allowing any logged\u2011in user to edit status",
+        "user_or_operator_consequence": "Inventory data can be tampered, leading to inaccurate availability and potential loss",
+        "assumptions": [
+          "The system uses role\u2011based UI elements but does not enforce server\u2011side permission checks"
+        ],
+        "validation_test": "Log in as a student account, attempt to submit a return update via the API, and verify the request is rejected (HTTP 403)"
+      }
+    ]
+  },
+  "cached": false
+}

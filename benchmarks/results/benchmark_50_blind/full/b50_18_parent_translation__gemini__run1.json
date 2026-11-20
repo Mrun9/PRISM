@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_18_parent_translation",
+  "product_name": "School Message Translator",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:29:01Z",
+  "elapsed_seconds": 52.95,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25618,
+    "output_tokens": 4058,
+    "thinking_tokens": 3086,
+    "cache_read_tokens": 0,
+    "total_tokens": 29676
+  },
+  "cost_usd": 0.003139,
+  "raw_response": "{\n  \"product_id\": \"b50_18_parent_translation\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Factual Inversion in Urgent Safety Notices\",\n      \"trigger\": \"Staff broadcast an urgent closure notice containing negations or specific conditions (e.g., 'School closed, do not send children').\",\n      \"mechanism\": \"The translation engine misinterprets negative syntax, idioms, or punctuation, outputting the opposite meaning in target languages.\",\n      \"user_or_operator_consequence\": \"Parents send students to closed or hazardous school grounds, creating immediate student safety issues and an influx of panicked inquiries to operators.\",\n      \"assumptions\": [\n        \"Translation is fully automated without mandatory pre-send review by bilingual staff.\"\n      ],\n      \"validation_test\": \"Run a test suite of 50 complex negative and conditional emergency messages through all supported language models and audit for semantic accuracy.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Delivery Latency During Urgent Morning Closures\",\n      \"trigger\": \"Staff issue an unscheduled emergency closure notice to the entire school roster simultaneously.\",\n      \"mechanism\": \"Translating into multiple languages and fanning out bulk messages across SMS and app gateways exhausts throughput quotas, creating a delivery queue backlog.\",\n      \"user_or_operator_consequence\": \"Parents receive the notification after students have already departed for school, leaving children stranded at closed facilities.\",\n      \"assumptions\": [\n        \"Translations and message dispatches are generated at the time of broadcast and subject to rate limits.\"\n      ],\n      \"validation_test\": \"Simulate a full-roster broadcast of an urgent announcement across all supported languages and measure elapsed time until the last recipient device receives it.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"SMS Character Truncation and Link Corruption\",\n      \"trigger\": \"Staff send a notice containing instructions and form links that is translated into non-Latin script languages.\",\n      \"mechanism\": \"Non-Latin characters force SMS encoding from GSM-7 to UCS-2 (cutting segment length from 160 to 70 characters), splitting messages across URLs or truncating content.\",\n      \"user_or_operator_consequence\": \"Parents receive fragmented messages with broken, unclickable links, preventing them from accessing forms or complete schedule updates.\",\n      \"assumptions\": [\n        \"SMS dispatch transmits raw translated text without automated URL protection or multi-segment character limit management.\"\n      ],\n      \"validation_test\": \"Send translated announcements containing hyperlinks in five non-Latin scripts to test handsets via SMS and inspect for broken links or dropped segments.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Untranslated Linked Form Content\",\n      \"trigger\": \"Staff send an announcement that directs parents to complete an attached or linked form.\",\n      \"mechanism\": \"The translation feature processes only the announcement body text, leaving the destination form fields and instructions in the original language.\",\n      \"user_or_operator_consequence\": \"Parents cannot understand or complete required documentation (e.g., medical releases or permission slips), resulting in non-compliance and manual follow-up work for staff.\",\n      \"assumptions\": [\n        \"The translation feature only parses message body strings and cannot access or localize external web form endpoints.\"\n      ],\n      \"validation_test\": \"Distribute a notice linking to an external form to a test parent cohort and verify whether non-English speakers can read and successfully submit the form.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Silent Delivery Failure for Unset Language Preferences\",\n      \"trigger\": \"A parent profile lacks a defined preferred language or selects an unsupported dialect.\",\n      \"mechanism\": \"The system fails to map a target language, either silently dropping delivery or falling back to the default source language without warning.\",\n      \"user_or_operator_consequence\": \"Parents with low friction tolerance receive unreadable notices or no notices at all, miss schedule changes, and disengage from school communications.\",\n      \"assumptions\": [\n        \"School rosters have incomplete language preference records, and the system lacks a proactive preference collection workflow.\"\n      ],\n      \"validation_test\": \"Dispatch announcements to mock parent accounts with missing, null, or invalid language codes and inspect fallback behavior, delivery logs, and sender alert status.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_18_parent_translation",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Factual Inversion in Urgent Safety Notices",
+        "trigger": "Staff broadcast an urgent closure notice containing negations or specific conditions (e.g., 'School closed, do not send children').",
+        "mechanism": "The translation engine misinterprets negative syntax, idioms, or punctuation, outputting the opposite meaning in target languages.",
+        "user_or_operator_consequence": "Parents send students to closed or hazardous school grounds, creating immediate student safety issues and an influx of panicked inquiries to operators.",
+        "assumptions": [
+          "Translation is fully automated without mandatory pre-send review by bilingual staff."
+        ],
+        "validation_test": "Run a test suite of 50 complex negative and conditional emergency messages through all supported language models and audit for semantic accuracy."
+      },
+      {
+        "rank": 2,
+        "title": "Delivery Latency During Urgent Morning Closures",
+        "trigger": "Staff issue an unscheduled emergency closure notice to the entire school roster simultaneously.",
+        "mechanism": "Translating into multiple languages and fanning out bulk messages across SMS and app gateways exhausts throughput quotas, creating a delivery queue backlog.",
+        "user_or_operator_consequence": "Parents receive the notification after students have already departed for school, leaving children stranded at closed facilities.",
+        "assumptions": [
+          "Translations and message dispatches are generated at the time of broadcast and subject to rate limits."
+        ],
+        "validation_test": "Simulate a full-roster broadcast of an urgent announcement across all supported languages and measure elapsed time until the last recipient device receives it."
+      },
+      {
+        "rank": 3,
+        "title": "SMS Character Truncation and Link Corruption",
+        "trigger": "Staff send a notice containing instructions and form links that is translated into non-Latin script languages.",
+        "mechanism": "Non-Latin characters force SMS encoding from GSM-7 to UCS-2 (cutting segment length from 160 to 70 characters), splitting messages across URLs or truncating content.",
+        "user_or_operator_consequence": "Parents receive fragmented messages with broken, unclickable links, preventing them from accessing forms or complete schedule updates.",
+        "assumptions": [
+          "SMS dispatch transmits raw translated text without automated URL protection or multi-segment character limit management."
+        ],
+        "validation_test": "Send translated announcements containing hyperlinks in five non-Latin scripts to test handsets via SMS and inspect for broken links or dropped segments."
+      },
+      {
+        "rank": 4,
+        "title": "Untranslated Linked Form Content",
+        "trigger": "Staff send an announcement that directs parents to complete an attached or linked form.",
+        "mechanism": "The translation feature processes only the announcement body text, leaving the destination form fields and instructions in the original language.",
+        "user_or_operator_consequence": "Parents cannot understand or complete required documentation (e.g., medical releases or permission slips), resulting in non-compliance and manual follow-up work for staff.",
+        "assumptions": [
+          "The translation feature only parses message body strings and cannot access or localize external web form endpoints."
+        ],
+        "validation_test": "Distribute a notice linking to an external form to a test parent cohort and verify whether non-English speakers can read and successfully submit the form."
+      },
+      {
+        "rank": 5,
+        "title": "Silent Delivery Failure for Unset Language Preferences",
+        "trigger": "A parent profile lacks a defined preferred language or selects an unsupported dialect.",
+        "mechanism": "The system fails to map a target language, either silently dropping delivery or falling back to the default source language without warning.",
+        "user_or_operator_consequence": "Parents with low friction tolerance receive unreadable notices or no notices at all, miss schedule changes, and disengage from school communications.",
+        "assumptions": [
+          "School rosters have incomplete language preference records, and the system lacks a proactive preference collection workflow."
+        ],
+        "validation_test": "Dispatch announcements to mock parent accounts with missing, null, or invalid language codes and inspect fallback behavior, delivery logs, and sender alert status."
+      }
+    ]
+  },
+  "cached": false
+}

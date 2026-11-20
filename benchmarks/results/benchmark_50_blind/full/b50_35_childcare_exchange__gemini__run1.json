@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_35_childcare_exchange",
+  "product_name": "Parent Childcare Exchange",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:44:01Z",
+  "elapsed_seconds": 53.6,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25801,
+    "output_tokens": 3925,
+    "thinking_tokens": 2955,
+    "cache_read_tokens": 0,
+    "total_tokens": 29726
+  },
+  "cost_usd": 0.003113,
+  "raw_response": "{\n  \"product_id\": \"b50_35_childcare_exchange\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Uncommunicated Allergy or Pickup Violation\",\n      \"trigger\": \"A parent books care for a child who has severe allergies or restricted pickup permissions.\",\n      \"mechanism\": \"The care booking feature records only basic child IDs, times, and locations without capturing, verifying, or enforcing medical restrictions and authorized guardian handoffs.\",\n      \"user_or_operator_consequence\": \"A host inadvertently exposes a child to allergens or releases them to an unauthorized adult, causing child harm and exposing operators to severe legal liability.\",\n      \"assumptions\": [\n        \"The booking system lacks mandatory input fields and handoff verification protocols for allergies and authorized pickup guardians.\"\n      ],\n      \"validation_test\": \"Attempt to complete an emergency care booking without submitting allergy or pickup authorization data to see if the platform permits confirmation.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Last-Minute Cancellation Childcare Stranding\",\n      \"trigger\": \"A host parent cancels an emergency care slot shortly before start time due to a personal schedule change.\",\n      \"mechanism\": \"The care booking feature depends on accurate individual availability without automated reassignment pools, standby caregivers, or rapid substitution logic.\",\n      \"user_or_operator_consequence\": \"The seeking parent (who has a 0.05 friction tolerance) is left without pickup or supervision for their child, causing immediate platform abandonment.\",\n      \"assumptions\": [\n        \"The platform does not provide automated backup caregiver matching or emergency standby coverage.\"\n      ],\n      \"validation_test\": \"Simulate a host cancellation 30 minutes before a booked slot to determine if the platform can successfully re-match the child before the slot starts.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Household Safety and Background Blindspot\",\n      \"trigger\": \"A verified parent hosts children in a home containing unsafe physical conditions or unvetted adult residents.\",\n      \"mechanism\": \"Identity verification checks only the validity of identity documents for the registered adult, omitting criminal background checks and home resident screening.\",\n      \"user_or_operator_consequence\": \"A child is placed in an unsafe environment or with an unscreened cohabitant, leading to safety incidents, reputational collapse, and operator liability.\",\n      \"assumptions\": [\n        \"Verification is restricted to document authentication and does not screen secondary household residents or criminal history.\"\n      ],\n      \"validation_test\": \"Submit a valid government ID for a user residing with other adults to test whether the system prompts for or verifies cohabitant disclosures.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Cold-Start Credit Ledger Lockout\",\n      \"trigger\": \"A new parent joins the platform with an urgent, immediate need for childcare assistance.\",\n      \"mechanism\": \"The credit ledger requires parents to earn credits by providing care before spending them, offering no initial credit float, overdraft buffer, or cash alternative.\",\n      \"user_or_operator_consequence\": \"New care-seeking parents cannot complete their first booking, producing immediate drop-off and preventing user base growth.\",\n      \"assumptions\": [\n        \"New accounts start with a zero-credit balance and cannot borrow or buy credits to book initial care.\"\n      ],\n      \"validation_test\": \"Create a new user profile seeking care and attempt to book an open slot without first hosting a care session.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Unlicensed Childcare Regulatory Violation\",\n      \"trigger\": \"A host parent regularly books multiple concurrent or high-frequency slots across different local jurisdictions.\",\n      \"mechanism\": \"The booking feature processes schedule matches without tracking jurisdictional thresholds for adult-to-child ratios, frequency, or informal care caps.\",\n      \"user_or_operator_consequence\": \"Operators and participating parents receive cease-and-desist orders or regulatory fines for facilitating an unlicensed commercial daycare operation.\",\n      \"assumptions\": [\n        \"Local childcare regulations classify recurring or multi-child supervision beyond specific hour/child limits as regulated daycare, even when exchange-based.\"\n      ],\n      \"validation_test\": \"Simulate booking three concurrent children with one host across targeted municipal zones to check if the platform enforces regional ratio and licensing caps.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_35_childcare_exchange",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Uncommunicated Allergy or Pickup Violation",
+        "trigger": "A parent books care for a child who has severe allergies or restricted pickup permissions.",
+        "mechanism": "The care booking feature records only basic child IDs, times, and locations without capturing, verifying, or enforcing medical restrictions and authorized guardian handoffs.",
+        "user_or_operator_consequence": "A host inadvertently exposes a child to allergens or releases them to an unauthorized adult, causing child harm and exposing operators to severe legal liability.",
+        "assumptions": [
+          "The booking system lacks mandatory input fields and handoff verification protocols for allergies and authorized pickup guardians."
+        ],
+        "validation_test": "Attempt to complete an emergency care booking without submitting allergy or pickup authorization data to see if the platform permits confirmation."
+      },
+      {
+        "rank": 2,
+        "title": "Last-Minute Cancellation Childcare Stranding",
+        "trigger": "A host parent cancels an emergency care slot shortly before start time due to a personal schedule change.",
+        "mechanism": "The care booking feature depends on accurate individual availability without automated reassignment pools, standby caregivers, or rapid substitution logic.",
+        "user_or_operator_consequence": "The seeking parent (who has a 0.05 friction tolerance) is left without pickup or supervision for their child, causing immediate platform abandonment.",
+        "assumptions": [
+          "The platform does not provide automated backup caregiver matching or emergency standby coverage."
+        ],
+        "validation_test": "Simulate a host cancellation 30 minutes before a booked slot to determine if the platform can successfully re-match the child before the slot starts."
+      },
+      {
+        "rank": 3,
+        "title": "Household Safety and Background Blindspot",
+        "trigger": "A verified parent hosts children in a home containing unsafe physical conditions or unvetted adult residents.",
+        "mechanism": "Identity verification checks only the validity of identity documents for the registered adult, omitting criminal background checks and home resident screening.",
+        "user_or_operator_consequence": "A child is placed in an unsafe environment or with an unscreened cohabitant, leading to safety incidents, reputational collapse, and operator liability.",
+        "assumptions": [
+          "Verification is restricted to document authentication and does not screen secondary household residents or criminal history."
+        ],
+        "validation_test": "Submit a valid government ID for a user residing with other adults to test whether the system prompts for or verifies cohabitant disclosures."
+      },
+      {
+        "rank": 4,
+        "title": "Cold-Start Credit Ledger Lockout",
+        "trigger": "A new parent joins the platform with an urgent, immediate need for childcare assistance.",
+        "mechanism": "The credit ledger requires parents to earn credits by providing care before spending them, offering no initial credit float, overdraft buffer, or cash alternative.",
+        "user_or_operator_consequence": "New care-seeking parents cannot complete their first booking, producing immediate drop-off and preventing user base growth.",
+        "assumptions": [
+          "New accounts start with a zero-credit balance and cannot borrow or buy credits to book initial care."
+        ],
+        "validation_test": "Create a new user profile seeking care and attempt to book an open slot without first hosting a care session."
+      },
+      {
+        "rank": 5,
+        "title": "Unlicensed Childcare Regulatory Violation",
+        "trigger": "A host parent regularly books multiple concurrent or high-frequency slots across different local jurisdictions.",
+        "mechanism": "The booking feature processes schedule matches without tracking jurisdictional thresholds for adult-to-child ratios, frequency, or informal care caps.",
+        "user_or_operator_consequence": "Operators and participating parents receive cease-and-desist orders or regulatory fines for facilitating an unlicensed commercial daycare operation.",
+        "assumptions": [
+          "Local childcare regulations classify recurring or multi-child supervision beyond specific hour/child limits as regulated daycare, even when exchange-based."
+        ],
+        "validation_test": "Simulate booking three concurrent children with one host across targeted municipal zones to check if the platform enforces regional ratio and licensing caps."
+      }
+    ]
+  },
+  "cached": false
+}

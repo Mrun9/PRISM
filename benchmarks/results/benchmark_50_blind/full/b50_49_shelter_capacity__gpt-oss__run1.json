@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_49_shelter_capacity",
+  "product_name": "Emergency Shelter Capacity Map",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:55:27Z",
+  "elapsed_seconds": 4.79,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 923,
+    "prompt_tokens": 698,
+    "total_tokens": 1621,
+    "completion_tokens_details": {
+      "reasoning_tokens": 203
+    }
+  },
+  "cost_usd": 0.00208,
+  "raw_response": "{\n  \"product_id\": \"b50_49_shelter_capacity\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Stale capacity data\",\n      \"trigger\": \"Shelter staff fail to submit updates within the expected interval\",\n      \"mechanism\": \"The capacity feed displays outdated bed counts, showing availability that no longer exists\",\n      \"user_or_operator_consequence\": \"Residents travel to a shelter that is already full, leading to wasted time and possible exposure to elements\",\n      \"assumptions\": [\n        \"Updates are expected at least every 30\u202fminutes during a surge\"\n      ],\n      \"validation_test\": \"Inject a delay of >30\u202fmin in staff updates and verify that the map still shows the old capacity while on\u2011site counts are full\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Incorrect accessibility information\",\n      \"trigger\": \"Inaccurate or missing data about mobility/medical accommodations for a site\",\n      \"mechanism\": \"The accessibility filter marks a shelter as suitable when it lacks the required features\",\n      \"user_or_operator_consequence\": \"Residents with disabilities arrive at an unsuitable location, causing distress and possible health risks\",\n      \"assumptions\": [\n        \"Accessibility data is entered manually by shelter coordinators\"\n      ],\n      \"validation_test\": \"Compare filtered results against a verified checklist of accommodations for a sample of shelters\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Outdated routing due to road closures\",\n      \"trigger\": \"Road status data is not refreshed after a storm\u2011induced closure\",\n      \"mechanism\": \"The directions feature generates routes that traverse blocked or unsafe roads\",\n      \"user_or_operator_consequence\": \"Residents are directed onto impassable routes, increasing travel time and exposure to danger\",\n      \"assumptions\": [\n        \"Directions rely on a third\u2011party road\u2011status API updated hourly\"\n      ],\n      \"validation_test\": \"Simulate a road closure after the last update and confirm that the generated route still includes the closed segment\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Loss of connectivity during power/data outage\",\n      \"trigger\": \"Cellular or broadband service is unavailable in the affected area\",\n      \"mechanism\": \"The web\u2011based map cannot load or refresh, leaving users with no real\u2011time shelter information\",\n      \"user_or_operator_consequence\": \"Displaced residents cannot locate open shelters, potentially remaining in unsafe conditions\",\n      \"assumptions\": [\n        \"The product has no offline caching or SMS fallback\"\n      ],\n      \"validation_test\": \"Disable network access on a device in a test environment and verify that the map fails to load or update\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"System overload during demand spikes\",\n      \"trigger\": \"Simultaneous access by many residents and coordinators during a storm event\",\n      \"mechanism\": \"Server resources become saturated, causing slow responses or crashes\",\n      \"user_or_operator_consequence\": \"Both residents and shelter staff experience timeouts, preventing capacity updates and shelter selection\",\n      \"assumptions\": [\n        \"Infrastructure is sized for normal traffic, not peak emergency loads\"\n      ],\n      \"validation_test\": \"Perform a load test with >10,000 concurrent users and monitor response times and error rates\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_49_shelter_capacity",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Stale capacity data",
+        "trigger": "Shelter staff fail to submit updates within the expected interval",
+        "mechanism": "The capacity feed displays outdated bed counts, showing availability that no longer exists",
+        "user_or_operator_consequence": "Residents travel to a shelter that is already full, leading to wasted time and possible exposure to elements",
+        "assumptions": [
+          "Updates are expected at least every 30\u202fminutes during a surge"
+        ],
+        "validation_test": "Inject a delay of >30\u202fmin in staff updates and verify that the map still shows the old capacity while on\u2011site counts are full"
+      },
+      {
+        "rank": 2,
+        "title": "Incorrect accessibility information",
+        "trigger": "Inaccurate or missing data about mobility/medical accommodations for a site",
+        "mechanism": "The accessibility filter marks a shelter as suitable when it lacks the required features",
+        "user_or_operator_consequence": "Residents with disabilities arrive at an unsuitable location, causing distress and possible health risks",
+        "assumptions": [
+          "Accessibility data is entered manually by shelter coordinators"
+        ],
+        "validation_test": "Compare filtered results against a verified checklist of accommodations for a sample of shelters"
+      },
+      {
+        "rank": 3,
+        "title": "Outdated routing due to road closures",
+        "trigger": "Road status data is not refreshed after a storm\u2011induced closure",
+        "mechanism": "The directions feature generates routes that traverse blocked or unsafe roads",
+        "user_or_operator_consequence": "Residents are directed onto impassable routes, increasing travel time and exposure to danger",
+        "assumptions": [
+          "Directions rely on a third\u2011party road\u2011status API updated hourly"
+        ],
+        "validation_test": "Simulate a road closure after the last update and confirm that the generated route still includes the closed segment"
+      },
+      {
+        "rank": 4,
+        "title": "Loss of connectivity during power/data outage",
+        "trigger": "Cellular or broadband service is unavailable in the affected area",
+        "mechanism": "The web\u2011based map cannot load or refresh, leaving users with no real\u2011time shelter information",
+        "user_or_operator_consequence": "Displaced residents cannot locate open shelters, potentially remaining in unsafe conditions",
+        "assumptions": [
+          "The product has no offline caching or SMS fallback"
+        ],
+        "validation_test": "Disable network access on a device in a test environment and verify that the map fails to load or update"
+      },
+      {
+        "rank": 5,
+        "title": "System overload during demand spikes",
+        "trigger": "Simultaneous access by many residents and coordinators during a storm event",
+        "mechanism": "Server resources become saturated, causing slow responses or crashes",
+        "user_or_operator_consequence": "Both residents and shelter staff experience timeouts, preventing capacity updates and shelter selection",
+        "assumptions": [
+          "Infrastructure is sized for normal traffic, not peak emergency loads"
+        ],
+        "validation_test": "Perform a load test with >10,000 concurrent users and monitor response times and error rates"
+      }
+    ]
+  },
+  "cached": false
+}

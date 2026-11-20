@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_23_rent_split",
+  "product_name": "Shared Rent Splitter",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:33:11Z",
+  "elapsed_seconds": 45.06,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25630,
+    "output_tokens": 3010,
+    "thinking_tokens": 2073,
+    "cache_read_tokens": 0,
+    "total_tokens": 28640
+  },
+  "cost_usd": 0.002825,
+  "raw_response": "{\n  \"product_id\": \"b50_23_rent_split\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Mid-cycle tenancy turnover misallocation\",\n      \"trigger\": \"A tenant moves in or out midway through an active billing cycle.\",\n      \"mechanism\": \"The bill split algorithm divides charges across the group without date-based pro-rating for partial residency periods.\",\n      \"user_or_operator_consequence\": \"Departing or incoming tenants are assigned full-cycle costs, sparking payment disputes and refusal to pay.\",\n      \"assumptions\": [\n        \"The app assumes continuous, full-cycle residency for all active group members.\"\n      ],\n      \"validation_test\": \"Run a simulated billing cycle where one tenant vacates on day 12 of 30, and inspect whether calculated dues reflect only occupied days.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Variable utility arrival out-of-sync with rent deadline\",\n      \"trigger\": \"Utility statements are issued after the rent reminder is scheduled or sent.\",\n      \"mechanism\": \"The due reminder triggers against fixed rent deadlines before fluctuating utility amounts are entered, or re-alerts members with changing totals.\",\n      \"user_or_operator_consequence\": \"Housemates receive incomplete payment amounts or conflicting successive notifications, leading to partial payments and landlord arrears.\",\n      \"assumptions\": [\n        \"Rent is on a fixed recurring schedule while monthly utility bills arrive on variable external billing dates.\"\n      ],\n      \"validation_test\": \"Schedule rent reminders for the 1st of the month while inputting utility amounts on the 3rd, and verify if reminders convey correct consolidated totals before due dates.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Manual utility entry abandonment under low friction tolerance\",\n      \"trigger\": \"A housemate must locate, calculate, and manually enter varying monthly utility invoices.\",\n      \"mechanism\": \"The manual data entry requirement exceeds the target persona's 0.3 friction tolerance, causing the user to delay or skip entering bill data.\",\n      \"user_or_operator_consequence\": \"Reminders fail to fire or fire at the last minute with zeroed utility balances, leaving bills unpaid.\",\n      \"assumptions\": [\n        \"Utility costs vary each month and must be manually input by a tenant rather than fetched via automated integrations.\"\n      ],\n      \"validation_test\": \"Have a cohort of users with 0.3 friction tolerance manage 3 consecutive months of paper utility bills and track how many cycles have data entered on time.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Reminder ignored without payment verification\",\n      \"trigger\": \"A notified housemate ignores or dismisses the due reminder without sending funds.\",\n      \"mechanism\": \"The app issues notifications but lacks payment settlement or receipt tracking, leaving the collection status unmonitored.\",\n      \"user_or_operator_consequence\": \"The master account holder assumes everyone paid, only discovering a funding deficit when paying the external service provider.\",\n      \"assumptions\": [\n        \"The app only calculates and reminds, and does not execute or verify actual monetary transfers.\"\n      ],\n      \"validation_test\": \"Simulate a scenario where one housemate dismisses the reminder without paying, and observe whether the app detects the shortfall before the payment due date.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Uniform split mismatch with unequal room or usage agreements\",\n      \"trigger\": \"Housemates have an agreement to split expenses unevenly (e.g., room size differences or personal utility exclusions).\",\n      \"mechanism\": \"The bill split feature defaults to an equal division among all occupants and lacks configurable weighted allocation logic.\",\n      \"user_or_operator_consequence\": \"Calculated shares contradict household agreements, forcing manual offline recalculations and abandonment of the tool.\",\n      \"assumptions\": [\n        \"The bill split feature allocates costs equally across all listed housemates by default.\"\n      ],\n      \"validation_test\": \"Input bills into a shared household profile that specifies unequal room shares, and check if the calculated breakdown matches the custom arrangement without external math.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_23_rent_split",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Mid-cycle tenancy turnover misallocation",
+        "trigger": "A tenant moves in or out midway through an active billing cycle.",
+        "mechanism": "The bill split algorithm divides charges across the group without date-based pro-rating for partial residency periods.",
+        "user_or_operator_consequence": "Departing or incoming tenants are assigned full-cycle costs, sparking payment disputes and refusal to pay.",
+        "assumptions": [
+          "The app assumes continuous, full-cycle residency for all active group members."
+        ],
+        "validation_test": "Run a simulated billing cycle where one tenant vacates on day 12 of 30, and inspect whether calculated dues reflect only occupied days."
+      },
+      {
+        "rank": 2,
+        "title": "Variable utility arrival out-of-sync with rent deadline",
+        "trigger": "Utility statements are issued after the rent reminder is scheduled or sent.",
+        "mechanism": "The due reminder triggers against fixed rent deadlines before fluctuating utility amounts are entered, or re-alerts members with changing totals.",
+        "user_or_operator_consequence": "Housemates receive incomplete payment amounts or conflicting successive notifications, leading to partial payments and landlord arrears.",
+        "assumptions": [
+          "Rent is on a fixed recurring schedule while monthly utility bills arrive on variable external billing dates."
+        ],
+        "validation_test": "Schedule rent reminders for the 1st of the month while inputting utility amounts on the 3rd, and verify if reminders convey correct consolidated totals before due dates."
+      },
+      {
+        "rank": 3,
+        "title": "Manual utility entry abandonment under low friction tolerance",
+        "trigger": "A housemate must locate, calculate, and manually enter varying monthly utility invoices.",
+        "mechanism": "The manual data entry requirement exceeds the target persona's 0.3 friction tolerance, causing the user to delay or skip entering bill data.",
+        "user_or_operator_consequence": "Reminders fail to fire or fire at the last minute with zeroed utility balances, leaving bills unpaid.",
+        "assumptions": [
+          "Utility costs vary each month and must be manually input by a tenant rather than fetched via automated integrations."
+        ],
+        "validation_test": "Have a cohort of users with 0.3 friction tolerance manage 3 consecutive months of paper utility bills and track how many cycles have data entered on time."
+      },
+      {
+        "rank": 4,
+        "title": "Reminder ignored without payment verification",
+        "trigger": "A notified housemate ignores or dismisses the due reminder without sending funds.",
+        "mechanism": "The app issues notifications but lacks payment settlement or receipt tracking, leaving the collection status unmonitored.",
+        "user_or_operator_consequence": "The master account holder assumes everyone paid, only discovering a funding deficit when paying the external service provider.",
+        "assumptions": [
+          "The app only calculates and reminds, and does not execute or verify actual monetary transfers."
+        ],
+        "validation_test": "Simulate a scenario where one housemate dismisses the reminder without paying, and observe whether the app detects the shortfall before the payment due date."
+      },
+      {
+        "rank": 5,
+        "title": "Uniform split mismatch with unequal room or usage agreements",
+        "trigger": "Housemates have an agreement to split expenses unevenly (e.g., room size differences or personal utility exclusions).",
+        "mechanism": "The bill split feature defaults to an equal division among all occupants and lacks configurable weighted allocation logic.",
+        "user_or_operator_consequence": "Calculated shares contradict household agreements, forcing manual offline recalculations and abandonment of the tool.",
+        "assumptions": [
+          "The bill split feature allocates costs equally across all listed housemates by default."
+        ],
+        "validation_test": "Input bills into a shared household profile that specifies unequal room shares, and check if the calculated breakdown matches the custom arrangement without external math."
+      }
+    ]
+  },
+  "cached": false
+}

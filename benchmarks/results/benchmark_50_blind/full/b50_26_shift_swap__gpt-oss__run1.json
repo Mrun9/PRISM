@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_26_shift_swap",
+  "product_name": "Shift Swap Board",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:35:53Z",
+  "elapsed_seconds": 5.59,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1238,
+    "prompt_tokens": 353,
+    "total_tokens": 1591,
+    "completion_tokens_details": {
+      "reasoning_tokens": 518
+    }
+  },
+  "cost_usd": 0.00244,
+  "raw_response": "{\n  \"product_id\": \"b50_26_shift_swap\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Unauthorized shift claims\",\n      \"trigger\": \"User accesses the board without proper identity verification\",\n      \"mechanism\": \"The system accepts shift posts and requests from any logged\u2011in account, lacking employee\u2011ID validation\",\n      \"user_or_operator_consequence\": \"Managers receive unqualified staff or payroll mismatches, leading to coverage gaps and pay errors\",\n      \"assumptions\": [\"The board does not enforce strong authentication or employee\u2011ID checks\"],\n      \"validation_test\": \"Attempt to post and claim a shift using a newly created generic account and verify if the system accepts it\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Double booking of a shift\",\n      \"trigger\": \"Two coworkers request the same posted shift at the same time\",\n      \"mechanism\": \"The board does not lock the shift record during the request, allowing concurrent approvals\",\n      \"user_or_operator_consequence\": \"Both employees show up for the same shift, causing overstaffing and scheduling confusion\",\n      \"assumptions\": [\"The platform lacks atomic transaction handling for swap acceptance\"],\n      \"validation_test\": \"Simultaneously submit two swap requests for the same shift from separate sessions and observe if both are accepted\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Unreflected swaps in master schedule\",\n      \"trigger\": \"A shift swap is completed on the board but the official schedule is not updated\",\n      \"mechanism\": \"No integration or API sync exists between the board and the organization\u2019s primary scheduling system\",\n      \"user_or_operator_consequence\": \"Managers see a shift still marked as vacant, leading to understaffing or duplicate staffing\",\n      \"assumptions\": [\"The board operates as a standalone tool separate from the core scheduling software\"],\n      \"validation_test\": \"Complete a swap on the board, then query the official schedule to confirm whether the change appears\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Data loss from service outage\",\n      \"trigger\": \"Server or hosting outage occurs while shifts are being posted or swapped\",\n      \"mechanism\": \"The platform lacks redundancy or offline caching, causing in\u2011flight data to be lost when the service restarts\",\n      \"user_or_operator_consequence\": \"Posted shifts disappear, users miss opportunities, and managers may face unexpected coverage holes\",\n      \"assumptions\": [\"The board is hosted on a single instance without automatic failover or data persistence guarantees\"],\n      \"validation_test\": \"Force a server restart during an active session and verify whether previously posted shifts remain after recovery\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Schedule instability from unlimited swaps\",\n      \"trigger\": \"A single employee repeatedly initiates swaps to avoid undesirable shifts\",\n      \"mechanism\": \"The system imposes no limits on the number or frequency of swaps per employee\",\n      \"user_or_operator_consequence\": \"Colleagues experience unpredictable schedules, leading to morale decline and operational inefficiency\",\n      \"assumptions\": [\"There is no policy or technical throttling on swap frequency per user\"],\n      \"validation_test\": \"Create one user account and execute a high volume of swaps within a short period; monitor whether the system restricts or records the activity\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_26_shift_swap",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Unauthorized shift claims",
+        "trigger": "User accesses the board without proper identity verification",
+        "mechanism": "The system accepts shift posts and requests from any logged\u2011in account, lacking employee\u2011ID validation",
+        "user_or_operator_consequence": "Managers receive unqualified staff or payroll mismatches, leading to coverage gaps and pay errors",
+        "assumptions": [
+          "The board does not enforce strong authentication or employee\u2011ID checks"
+        ],
+        "validation_test": "Attempt to post and claim a shift using a newly created generic account and verify if the system accepts it"
+      },
+      {
+        "rank": 2,
+        "title": "Double booking of a shift",
+        "trigger": "Two coworkers request the same posted shift at the same time",
+        "mechanism": "The board does not lock the shift record during the request, allowing concurrent approvals",
+        "user_or_operator_consequence": "Both employees show up for the same shift, causing overstaffing and scheduling confusion",
+        "assumptions": [
+          "The platform lacks atomic transaction handling for swap acceptance"
+        ],
+        "validation_test": "Simultaneously submit two swap requests for the same shift from separate sessions and observe if both are accepted"
+      },
+      {
+        "rank": 3,
+        "title": "Unreflected swaps in master schedule",
+        "trigger": "A shift swap is completed on the board but the official schedule is not updated",
+        "mechanism": "No integration or API sync exists between the board and the organization\u2019s primary scheduling system",
+        "user_or_operator_consequence": "Managers see a shift still marked as vacant, leading to understaffing or duplicate staffing",
+        "assumptions": [
+          "The board operates as a standalone tool separate from the core scheduling software"
+        ],
+        "validation_test": "Complete a swap on the board, then query the official schedule to confirm whether the change appears"
+      },
+      {
+        "rank": 4,
+        "title": "Data loss from service outage",
+        "trigger": "Server or hosting outage occurs while shifts are being posted or swapped",
+        "mechanism": "The platform lacks redundancy or offline caching, causing in\u2011flight data to be lost when the service restarts",
+        "user_or_operator_consequence": "Posted shifts disappear, users miss opportunities, and managers may face unexpected coverage holes",
+        "assumptions": [
+          "The board is hosted on a single instance without automatic failover or data persistence guarantees"
+        ],
+        "validation_test": "Force a server restart during an active session and verify whether previously posted shifts remain after recovery"
+      },
+      {
+        "rank": 5,
+        "title": "Schedule instability from unlimited swaps",
+        "trigger": "A single employee repeatedly initiates swaps to avoid undesirable shifts",
+        "mechanism": "The system imposes no limits on the number or frequency of swaps per employee",
+        "user_or_operator_consequence": "Colleagues experience unpredictable schedules, leading to morale decline and operational inefficiency",
+        "assumptions": [
+          "There is no policy or technical throttling on swap frequency per user"
+        ],
+        "validation_test": "Create one user account and execute a high volume of swaps within a short period; monitor whether the system restricts or records the activity"
+      }
+    ]
+  },
+  "cached": false
+}

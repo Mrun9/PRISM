@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_28_access_request",
+  "product_name": "Employee Access Request",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:37:57Z",
+  "elapsed_seconds": 49.95,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25616,
+    "output_tokens": 3846,
+    "thinking_tokens": 2969,
+    "cache_read_tokens": 0,
+    "total_tokens": 29462
+  },
+  "cost_usd": 0.003075,
+  "raw_response": "{\n  \"product_id\": \"b50_28_access_request\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Manager Absence Approval Deadlock\",\n      \"trigger\": \"An employee submits an access request while their designated manager is absent or on leave.\",\n      \"mechanism\": \"Approval routing directs the request solely to the assigned manager without fallback, escalation, or delegation options.\",\n      \"user_or_operator_consequence\": \"The new employee remains blocked without access during their first week, remaining idle and unable to work.\",\n      \"assumptions\": [\n        \"The system does not support automatic delegation, out-of-office rerouting, or manager escalation.\"\n      ],\n      \"validation_test\": \"Submit a request to an account designated as absent and observe if the system routes to a backup approver or halts indefinitely.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Departmental App Owner Routing Gap\",\n      \"trigger\": \"An employee requests software that requires approval from a specific departmental owner outside their line management.\",\n      \"mechanism\": \"Approval routing sends requests only to the employee's direct manager, bypassing the actual software owner who holds granting authority.\",\n      \"user_or_operator_consequence\": \"IT operators must manually reject the request or seek offline approvals, delaying fulfillment and causing administrative friction.\",\n      \"assumptions\": [\n        \"Software access policies require approval from departmental application owners rather than general line managers alone.\"\n      ],\n      \"validation_test\": \"Submit requests for applications owned across different departments and verify whether the workflow routes to the application owner.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Manual IT Provisioning Backlog\",\n      \"trigger\": \"Approved requests enter the IT provisioning queue during high-volume periods without automated fulfillment.\",\n      \"mechanism\": \"IT operators must manually review and configure each user account across target applications, creating a processing bottleneck.\",\n      \"user_or_operator_consequence\": \"Employees with low friction tolerance wait beyond their first week for access, and IT operators face ticket backlogs.\",\n      \"assumptions\": [\n        \"IT provisioning is performed manually rather than via automated account provisioning APIs.\"\n      ],\n      \"validation_test\": \"Measure end-to-end elapsed time from manager approval to active access provisioning during a batch onboarding cohort.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"New Hire Role Misconfiguration\",\n      \"trigger\": \"A new hire with no institutional context is required to specify an app or role in the portal.\",\n      \"mechanism\": \"The portal presents unguided role options, leading the user to request incorrect, insufficient, or over-privileged permissions.\",\n      \"user_or_operator_consequence\": \"Requests are rejected by managers/IT or access is granted that lacks needed permissions, requiring restart of the request cycle.\",\n      \"assumptions\": [\n        \"The portal lists individual technical roles rather than pre-bundled, job-title-based default access packages.\"\n      ],\n      \"validation_test\": \"Conduct usability testing with newly hired users to measure the rate of incorrect role selections and subsequent request rejections.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Non-Actionable Status Tracking\",\n      \"trigger\": \"A request stalls during the approval or provisioning phase.\",\n      \"mechanism\": \"The status tracking feature displays generic progress without identifying the current blocking party or expected resolution timeframe.\",\n      \"user_or_operator_consequence\": \"Frustrated new hires submit duplicate requests or contact IT helpdesk directly, inflating operator support volume.\",\n      \"assumptions\": [\n        \"The status interface shows high-level states (e.g., 'Pending') without detailing the specific owner or pending action.\"\n      ],\n      \"validation_test\": \"Simulate a delayed approval and evaluate whether end users can identify the exact blocking party from the status screen.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_28_access_request",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Manager Absence Approval Deadlock",
+        "trigger": "An employee submits an access request while their designated manager is absent or on leave.",
+        "mechanism": "Approval routing directs the request solely to the assigned manager without fallback, escalation, or delegation options.",
+        "user_or_operator_consequence": "The new employee remains blocked without access during their first week, remaining idle and unable to work.",
+        "assumptions": [
+          "The system does not support automatic delegation, out-of-office rerouting, or manager escalation."
+        ],
+        "validation_test": "Submit a request to an account designated as absent and observe if the system routes to a backup approver or halts indefinitely."
+      },
+      {
+        "rank": 2,
+        "title": "Departmental App Owner Routing Gap",
+        "trigger": "An employee requests software that requires approval from a specific departmental owner outside their line management.",
+        "mechanism": "Approval routing sends requests only to the employee's direct manager, bypassing the actual software owner who holds granting authority.",
+        "user_or_operator_consequence": "IT operators must manually reject the request or seek offline approvals, delaying fulfillment and causing administrative friction.",
+        "assumptions": [
+          "Software access policies require approval from departmental application owners rather than general line managers alone."
+        ],
+        "validation_test": "Submit requests for applications owned across different departments and verify whether the workflow routes to the application owner."
+      },
+      {
+        "rank": 3,
+        "title": "Manual IT Provisioning Backlog",
+        "trigger": "Approved requests enter the IT provisioning queue during high-volume periods without automated fulfillment.",
+        "mechanism": "IT operators must manually review and configure each user account across target applications, creating a processing bottleneck.",
+        "user_or_operator_consequence": "Employees with low friction tolerance wait beyond their first week for access, and IT operators face ticket backlogs.",
+        "assumptions": [
+          "IT provisioning is performed manually rather than via automated account provisioning APIs."
+        ],
+        "validation_test": "Measure end-to-end elapsed time from manager approval to active access provisioning during a batch onboarding cohort."
+      },
+      {
+        "rank": 4,
+        "title": "New Hire Role Misconfiguration",
+        "trigger": "A new hire with no institutional context is required to specify an app or role in the portal.",
+        "mechanism": "The portal presents unguided role options, leading the user to request incorrect, insufficient, or over-privileged permissions.",
+        "user_or_operator_consequence": "Requests are rejected by managers/IT or access is granted that lacks needed permissions, requiring restart of the request cycle.",
+        "assumptions": [
+          "The portal lists individual technical roles rather than pre-bundled, job-title-based default access packages."
+        ],
+        "validation_test": "Conduct usability testing with newly hired users to measure the rate of incorrect role selections and subsequent request rejections."
+      },
+      {
+        "rank": 5,
+        "title": "Non-Actionable Status Tracking",
+        "trigger": "A request stalls during the approval or provisioning phase.",
+        "mechanism": "The status tracking feature displays generic progress without identifying the current blocking party or expected resolution timeframe.",
+        "user_or_operator_consequence": "Frustrated new hires submit duplicate requests or contact IT helpdesk directly, inflating operator support volume.",
+        "assumptions": [
+          "The status interface shows high-level states (e.g., 'Pending') without detailing the specific owner or pending action."
+        ],
+        "validation_test": "Simulate a delayed approval and evaluate whether end users can identify the exact blocking party from the status screen."
+      }
+    ]
+  },
+  "cached": false
+}

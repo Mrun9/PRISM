@@ -1,0 +1,89 @@
+{
+  "product_id": "b50_25_fraud_guard",
+  "product_name": "Small-Business Payment Alerts",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:34:56Z",
+  "elapsed_seconds": 7.19,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1452,
+    "prompt_tokens": 695,
+    "total_tokens": 2147,
+    "completion_tokens_details": {
+      "reasoning_tokens": 681
+    }
+  },
+  "cost_usd": 0.003031,
+  "raw_response": "{\n  \"product_id\": \"b50_25_fraud_guard\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Delayed bank feed\",\n      \"trigger\": \"Bank API returns transaction data later than the expected latency window\",\n      \"mechanism\": \"Alerts are generated after the payment has already been executed because the system receives the transaction post\u2011fact\",\n      \"user_or_operator_consequence\": \"Owner sees an alert too late to stop the transfer, allowing fraudulent or erroneous payments to succeed\",\n      \"assumptions\": [\n        \"Bank APIs can experience delays of minutes to hours\",\n        \"The service has no real\u2011time fallback or hold mechanism\"\n      ],\n      \"validation_test\": \"Inject a transaction with a timestamp 30\u202fminutes in the past and verify that the alert is sent after the payment has cleared\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Notification delivery failure\",\n      \"trigger\": \"Email/SMS/push channel is blocked, delayed, or misrouted\",\n      \"mechanism\": \"The approval prompt never reaches the business owner, so no action can be taken\",\n      \"user_or_operator_consequence\": \"Payment proceeds unchecked, increasing risk of fraud or accidental transfers\",\n      \"assumptions\": [\n        \"The system relies on a single notification channel without redundancy\"\n      ],\n      \"validation_test\": \"Disable the configured notification method for a test account and observe whether a payment is still processed without owner approval\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Insufficient historical data for anomaly detection\",\n      \"trigger\": \"Business has few or low\u2011quality past transactions (e.g., new startup)\",\n      \"mechanism\": \"The detection model produces many false positives or misses true outliers because it lacks a reliable baseline\",\n      \"user_or_operator_consequence\": \"Owners become alert\u2011fatigued or miss genuine fraud, reducing trust in the service\",\n      \"assumptions\": [\n        \"The anomaly engine requires a minimum volume of clean historical transactions\"\n      ],\n      \"validation_test\": \"Feed the model with a synthetic dataset containing only 5 prior transactions and measure false\u2011positive/negative rates on a test batch\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Insufficient approval window\",\n      \"trigger\": \"A payment is scheduled with a processing time shorter than the time needed for the owner to respond (e.g., same\u2011day ACH)\",\n      \"mechanism\": \"The system sends the prompt, but the bank finalizes the transfer before the owner can approve or reject\",\n      \"user_or_operator_consequence\": \"Payment cannot be stopped, rendering the alert ineffective\",\n      \"assumptions\": [\n        \"The service cannot place a hold on the transfer pending approval\"\n      ],\n      \"validation_test\": \"Initiate a payment with a 5\u2011minute processing window and record whether the owner can submit an approval before the bank processes it\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Batch grouping masks anomalies\",\n      \"trigger\": \"Multiple related payments are aggregated into a single batch for analysis\",\n      \"mechanism\": \"An outlier payment is merged with normal ones, causing the anomaly score to fall below the alert threshold\",\n      \"user_or_operator_consequence\": \"A fraudulent or erroneous payment slips through without triggering an alert\",\n      \"assumptions\": [\n        \"The grouping algorithm does not isolate individual payments when calculating anomalies\"\n      ],\n      \"validation_test\": \"Create a batch of ten regular payments plus one anomalous payment and verify whether the system raises an alert for the batch\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_25_fraud_guard",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Delayed bank feed",
+        "trigger": "Bank API returns transaction data later than the expected latency window",
+        "mechanism": "Alerts are generated after the payment has already been executed because the system receives the transaction post\u2011fact",
+        "user_or_operator_consequence": "Owner sees an alert too late to stop the transfer, allowing fraudulent or erroneous payments to succeed",
+        "assumptions": [
+          "Bank APIs can experience delays of minutes to hours",
+          "The service has no real\u2011time fallback or hold mechanism"
+        ],
+        "validation_test": "Inject a transaction with a timestamp 30\u202fminutes in the past and verify that the alert is sent after the payment has cleared"
+      },
+      {
+        "rank": 2,
+        "title": "Notification delivery failure",
+        "trigger": "Email/SMS/push channel is blocked, delayed, or misrouted",
+        "mechanism": "The approval prompt never reaches the business owner, so no action can be taken",
+        "user_or_operator_consequence": "Payment proceeds unchecked, increasing risk of fraud or accidental transfers",
+        "assumptions": [
+          "The system relies on a single notification channel without redundancy"
+        ],
+        "validation_test": "Disable the configured notification method for a test account and observe whether a payment is still processed without owner approval"
+      },
+      {
+        "rank": 3,
+        "title": "Insufficient historical data for anomaly detection",
+        "trigger": "Business has few or low\u2011quality past transactions (e.g., new startup)",
+        "mechanism": "The detection model produces many false positives or misses true outliers because it lacks a reliable baseline",
+        "user_or_operator_consequence": "Owners become alert\u2011fatigued or miss genuine fraud, reducing trust in the service",
+        "assumptions": [
+          "The anomaly engine requires a minimum volume of clean historical transactions"
+        ],
+        "validation_test": "Feed the model with a synthetic dataset containing only 5 prior transactions and measure false\u2011positive/negative rates on a test batch"
+      },
+      {
+        "rank": 4,
+        "title": "Insufficient approval window",
+        "trigger": "A payment is scheduled with a processing time shorter than the time needed for the owner to respond (e.g., same\u2011day ACH)",
+        "mechanism": "The system sends the prompt, but the bank finalizes the transfer before the owner can approve or reject",
+        "user_or_operator_consequence": "Payment cannot be stopped, rendering the alert ineffective",
+        "assumptions": [
+          "The service cannot place a hold on the transfer pending approval"
+        ],
+        "validation_test": "Initiate a payment with a 5\u2011minute processing window and record whether the owner can submit an approval before the bank processes it"
+      },
+      {
+        "rank": 5,
+        "title": "Batch grouping masks anomalies",
+        "trigger": "Multiple related payments are aggregated into a single batch for analysis",
+        "mechanism": "An outlier payment is merged with normal ones, causing the anomaly score to fall below the alert threshold",
+        "user_or_operator_consequence": "A fraudulent or erroneous payment slips through without triggering an alert",
+        "assumptions": [
+          "The grouping algorithm does not isolate individual payments when calculating anomalies"
+        ],
+        "validation_test": "Create a batch of ten regular payments plus one anomalous payment and verify whether the system raises an alert for the batch"
+      }
+    ]
+  },
+  "cached": false
+}

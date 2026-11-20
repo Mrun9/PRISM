@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_14_remote_rehab",
+  "product_name": "Remote Rehab Coach",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:25:41Z",
+  "elapsed_seconds": 49.65,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25811,
+    "output_tokens": 3771,
+    "thinking_tokens": 2966,
+    "cache_read_tokens": 0,
+    "total_tokens": 29582
+  },
+  "cost_usd": 0.003067,
+  "raw_response": "{\n  \"product_id\": \"b50_14_remote_rehab\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Delayed Response to Worsening Pain Alert\",\n      \"trigger\": \"Patient logs severe or worsening pain after completing an exercise session.\",\n      \"mechanism\": \"The app flags worsening pain, but clinician reviews are periodic rather than continuous, delaying clinical triage.\",\n      \"user_or_operator_consequence\": \"Patient suffers unaddressed post-surgical complications or continues damaging exercises while waiting for clinician review.\",\n      \"assumptions\": [\"Assumes patients expect urgent clinical intervention when logging worsening pain in the app.\"],\n      \"validation_test\": \"Measure turnaround time from patient logging worsening pain to physiotherapist review during standard clinic workflows.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Camera Tracking Failure Causes Patient Dropout\",\n      \"trigger\": \"Patient sets up phone in a room with constrained space, awkward camera angles, or suboptimal lighting.\",\n      \"mechanism\": \"Motion count feature fails to detect body landmarks, resulting in uncounted repetitions.\",\n      \"user_or_operator_consequence\": \"Patient with low friction tolerance (0.25) becomes frustrated by uncredited effort and abandons the home rehab program.\",\n      \"assumptions\": [\"Assumes camera motion counting algorithm requires specific lighting levels and full-body visibility.\"],\n      \"validation_test\": \"Test repetition counting error rates across 10 varied domestic settings with constrained spaces and dim lighting.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Unmonitored Skipping of Painful Movements\",\n      \"trigger\": \"Prescribed exercise causes surgical site discomfort during an unmonitored home session.\",\n      \"mechanism\": \"Patient avoids the painful movement, performing only comfortable exercises without clinician oversight.\",\n      \"user_or_operator_consequence\": \"Patient develops joint stiffness or uneven muscular recovery while progress summaries may show acceptable overall participation.\",\n      \"assumptions\": [\"Assumes the app allows patients to advance or complete sessions while omitting specific prescribed exercises.\"],\n      \"validation_test\": \"Track per-exercise completion rates against reported pain scores in an unmonitored patient trial.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Blocked Onboarding from Clinician Setup Delay\",\n      \"trigger\": \"Physiotherapist does not configure the prescribed plan immediately following surgery.\",\n      \"mechanism\": \"Exercise plan feature remains empty due to its critical dependency on clinician setup.\",\n      \"user_or_operator_consequence\": \"Patient opens the app post-discharge to find no available exercises, missing the early post-operative recovery window.\",\n      \"assumptions\": [\"Assumes the app provides no default or placeholder exercises prior to explicit clinician configuration.\"],\n      \"validation_test\": \"Track the elapsed time between patient hospital discharge and clinician plan configuration in partner clinics.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Clinician Alert Fatigue and Backlog\",\n      \"trigger\": \"Multiple recovering patients generate frequent alerts for missed sessions and pain variations.\",\n      \"mechanism\": \"Alert volume accumulates in the clinician portal faster than the physiotherapist can review between patient visits.\",\n      \"user_or_operator_consequence\": \"Physiotherapist skims or overlooks critical worsening pain alerts, failing to intervene for deteriorating patients.\",\n      \"assumptions\": [\"Assumes physiotherapists manage high patient caseloads without dedicated triage staff.\"],\n      \"validation_test\": \"Simulate a 30-patient caseload generating daily pain and adherence alerts to measure clinician review completion and missed flag rates.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_14_remote_rehab",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Delayed Response to Worsening Pain Alert",
+        "trigger": "Patient logs severe or worsening pain after completing an exercise session.",
+        "mechanism": "The app flags worsening pain, but clinician reviews are periodic rather than continuous, delaying clinical triage.",
+        "user_or_operator_consequence": "Patient suffers unaddressed post-surgical complications or continues damaging exercises while waiting for clinician review.",
+        "assumptions": [
+          "Assumes patients expect urgent clinical intervention when logging worsening pain in the app."
+        ],
+        "validation_test": "Measure turnaround time from patient logging worsening pain to physiotherapist review during standard clinic workflows."
+      },
+      {
+        "rank": 2,
+        "title": "Camera Tracking Failure Causes Patient Dropout",
+        "trigger": "Patient sets up phone in a room with constrained space, awkward camera angles, or suboptimal lighting.",
+        "mechanism": "Motion count feature fails to detect body landmarks, resulting in uncounted repetitions.",
+        "user_or_operator_consequence": "Patient with low friction tolerance (0.25) becomes frustrated by uncredited effort and abandons the home rehab program.",
+        "assumptions": [
+          "Assumes camera motion counting algorithm requires specific lighting levels and full-body visibility."
+        ],
+        "validation_test": "Test repetition counting error rates across 10 varied domestic settings with constrained spaces and dim lighting."
+      },
+      {
+        "rank": 3,
+        "title": "Unmonitored Skipping of Painful Movements",
+        "trigger": "Prescribed exercise causes surgical site discomfort during an unmonitored home session.",
+        "mechanism": "Patient avoids the painful movement, performing only comfortable exercises without clinician oversight.",
+        "user_or_operator_consequence": "Patient develops joint stiffness or uneven muscular recovery while progress summaries may show acceptable overall participation.",
+        "assumptions": [
+          "Assumes the app allows patients to advance or complete sessions while omitting specific prescribed exercises."
+        ],
+        "validation_test": "Track per-exercise completion rates against reported pain scores in an unmonitored patient trial."
+      },
+      {
+        "rank": 4,
+        "title": "Blocked Onboarding from Clinician Setup Delay",
+        "trigger": "Physiotherapist does not configure the prescribed plan immediately following surgery.",
+        "mechanism": "Exercise plan feature remains empty due to its critical dependency on clinician setup.",
+        "user_or_operator_consequence": "Patient opens the app post-discharge to find no available exercises, missing the early post-operative recovery window.",
+        "assumptions": [
+          "Assumes the app provides no default or placeholder exercises prior to explicit clinician configuration."
+        ],
+        "validation_test": "Track the elapsed time between patient hospital discharge and clinician plan configuration in partner clinics."
+      },
+      {
+        "rank": 5,
+        "title": "Clinician Alert Fatigue and Backlog",
+        "trigger": "Multiple recovering patients generate frequent alerts for missed sessions and pain variations.",
+        "mechanism": "Alert volume accumulates in the clinician portal faster than the physiotherapist can review between patient visits.",
+        "user_or_operator_consequence": "Physiotherapist skims or overlooks critical worsening pain alerts, failing to intervene for deteriorating patients.",
+        "assumptions": [
+          "Assumes physiotherapists manage high patient caseloads without dedicated triage staff."
+        ],
+        "validation_test": "Simulate a 30-patient caseload generating daily pain and adherence alerts to measure clinician review completion and missed flag rates."
+      }
+    ]
+  },
+  "cached": false
+}

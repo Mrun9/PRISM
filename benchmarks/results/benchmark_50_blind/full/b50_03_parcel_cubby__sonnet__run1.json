@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_03_parcel_cubby",
+  "product_name": "Apartment Parcel Cubby",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:08:40Z",
+  "elapsed_seconds": 46.67,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 22518,
+    "output_tokens": 1332,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 23850
+  },
+  "cost_usd": 0.087534,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_03_parcel_cubby\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Cubby Saturation Blocking New Deliveries\",\n      \"trigger\": \"All cubbies are occupied because residents have not retrieved their parcels within a reasonable window\",\n      \"mechanism\": \"With no overflow mechanism described, couriers attempting drop-off find zero available cubbies; the system either rejects the delivery or the courier leaves the parcel unsecured in the lobby\",\n      \"user_or_operator_consequence\": \"Residents miss deliveries or receive failed-delivery notices; couriers waste time and may blacklist the building; operator receives complaints and may incur redelivery costs\",\n      \"assumptions\": [\"Cubby count is fixed and small relative to daily delivery volume in a multi-unit building\", \"No overflow or waitlist logic is specified in the brief\"],\n      \"validation_test\": \"Simulate peak delivery volume (e.g., after a holiday) by manually filling all cubbies and attempt a new courier drop-off; observe whether the system blocks or mishandles the delivery\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Code Delivery Failure Locks Out Resident\",\n      \"trigger\": \"The pickup code notification (SMS, email, or app push) is not received by the resident due to incorrect contact data, carrier filtering, or connectivity issues\",\n      \"mechanism\": \"Without a code, the resident cannot open the cubby; no fallback unlock method is described, leaving the parcel inaccessible until an operator intervenes\",\n      \"user_or_operator_consequence\": \"Resident cannot retrieve their parcel; operator must provide manual overrides on a case-by-case basis, creating a support burden; parcels sit uncollected and compound cubby saturation (see Risk 1)\",\n      \"assumptions\": [\"Codes are delivered exclusively via a digital channel (SMS/email/app); no physical fallback such as a lobby-manager override is described\"],\n      \"validation_test\": \"Register a resident with a deliberately invalid contact address, trigger a delivery, and measure how long the parcel remains unretrievable and what escalation path exists\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Courier Misassignment or Tailgating Enables Parcel Theft\",\n      \"trigger\": \"A malicious actor (another courier, a visitor, or a former resident) observes or intercepts a code, or the system assigns a cubby whose electronic lock malfunctions\",\n      \"mechanism\": \"The security model relies entirely on the secrecy and correct delivery of a single code; there is no second factor (e.g., resident identity verification at the keypad) described, and the lobby is shared with multiple delivery companies and visitors\",\n      \"user_or_operator_consequence\": \"Resident's parcel is stolen; operator faces liability claims and reputational damage; trust in the system collapses, reducing adoption\",\n      \"assumptions\": [\"Codes are single-use or time-limited is not stated; assumption is that code reuse or long validity windows are possible\"],\n      \"validation_test\": \"Obtain a valid code, allow the intended resident to open the cubby, then attempt to re-enter the same code immediately after; also test whether a code obtained via lobby observation can open a different resident's cubby\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Electronic Lock or Power Failure Renders Cubbies Inaccessible\",\n      \"trigger\": \"A power outage, firmware crash, or network connectivity loss disables the electronic locking system\",\n      \"mechanism\": \"With no manual backup (key override or battery failsafe) described, all locked cubbies become unopenable; parcels inside are trapped and no new deliveries can be accepted\",\n      \"user_or_operator_consequence\": \"Residents cannot retrieve parcels for the duration of the outage; time-sensitive items (medication, perishables \u2014 assumption) are at risk; operator must dispatch technicians and field complaints\",\n      \"assumptions\": [\"No battery backup or mechanical key override is described in the brief\", \"Some residents may have time-sensitive parcels\"],\n      \"validation_test\": \"Cut power to the unit while cubbies contain parcels and codes have been issued; verify whether locks fail open (safe) or fail closed (trapping parcels) and whether a manual override exists\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Courier Non-Adoption Bypasses the System Entirely\",\n      \"trigger\": \"Individual couriers from one or more of the multiple delivery companies operating in the lobby do not use the cubby system, either due to lack of training, time pressure, or carrier policy\",\n      \"mechanism\": \"With no enforcement mechanism described (e.g., the building door only grants lobby access after a cubby assignment is logged), couriers leave parcels on the lobby floor or at apartment doors, rendering the system optional and inconsistently used\",\n      \"user_or_operator_consequence\": \"Residents receive parcels through unpredictable channels, losing the security benefit; operator cannot justify the hardware investment; liability for lost parcels remains unresolved\",\n      \"assumptions\": [\"Courier participation is voluntary or relies on carrier-level integration agreements that are not guaranteed\", \"The lobby is accessible to couriers without passing through the cubby system\"],\n      \"validation_test\": \"Audit delivery logs over a 30-day period against building access records to calculate what percentage of observed deliveries were actually processed through the cubby system versus bypassed\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_03_parcel_cubby",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Cubby Saturation Blocking New Deliveries",
+        "trigger": "All cubbies are occupied because residents have not retrieved their parcels within a reasonable window",
+        "mechanism": "With no overflow mechanism described, couriers attempting drop-off find zero available cubbies; the system either rejects the delivery or the courier leaves the parcel unsecured in the lobby",
+        "user_or_operator_consequence": "Residents miss deliveries or receive failed-delivery notices; couriers waste time and may blacklist the building; operator receives complaints and may incur redelivery costs",
+        "assumptions": [
+          "Cubby count is fixed and small relative to daily delivery volume in a multi-unit building",
+          "No overflow or waitlist logic is specified in the brief"
+        ],
+        "validation_test": "Simulate peak delivery volume (e.g., after a holiday) by manually filling all cubbies and attempt a new courier drop-off; observe whether the system blocks or mishandles the delivery"
+      },
+      {
+        "rank": 2,
+        "title": "Code Delivery Failure Locks Out Resident",
+        "trigger": "The pickup code notification (SMS, email, or app push) is not received by the resident due to incorrect contact data, carrier filtering, or connectivity issues",
+        "mechanism": "Without a code, the resident cannot open the cubby; no fallback unlock method is described, leaving the parcel inaccessible until an operator intervenes",
+        "user_or_operator_consequence": "Resident cannot retrieve their parcel; operator must provide manual overrides on a case-by-case basis, creating a support burden; parcels sit uncollected and compound cubby saturation (see Risk 1)",
+        "assumptions": [
+          "Codes are delivered exclusively via a digital channel (SMS/email/app); no physical fallback such as a lobby-manager override is described"
+        ],
+        "validation_test": "Register a resident with a deliberately invalid contact address, trigger a delivery, and measure how long the parcel remains unretrievable and what escalation path exists"
+      },
+      {
+        "rank": 3,
+        "title": "Courier Misassignment or Tailgating Enables Parcel Theft",
+        "trigger": "A malicious actor (another courier, a visitor, or a former resident) observes or intercepts a code, or the system assigns a cubby whose electronic lock malfunctions",
+        "mechanism": "The security model relies entirely on the secrecy and correct delivery of a single code; there is no second factor (e.g., resident identity verification at the keypad) described, and the lobby is shared with multiple delivery companies and visitors",
+        "user_or_operator_consequence": "Resident's parcel is stolen; operator faces liability claims and reputational damage; trust in the system collapses, reducing adoption",
+        "assumptions": [
+          "Codes are single-use or time-limited is not stated; assumption is that code reuse or long validity windows are possible"
+        ],
+        "validation_test": "Obtain a valid code, allow the intended resident to open the cubby, then attempt to re-enter the same code immediately after; also test whether a code obtained via lobby observation can open a different resident's cubby"
+      },
+      {
+        "rank": 4,
+        "title": "Electronic Lock or Power Failure Renders Cubbies Inaccessible",
+        "trigger": "A power outage, firmware crash, or network connectivity loss disables the electronic locking system",
+        "mechanism": "With no manual backup (key override or battery failsafe) described, all locked cubbies become unopenable; parcels inside are trapped and no new deliveries can be accepted",
+        "user_or_operator_consequence": "Residents cannot retrieve parcels for the duration of the outage; time-sensitive items (medication, perishables \u2014 assumption) are at risk; operator must dispatch technicians and field complaints",
+        "assumptions": [
+          "No battery backup or mechanical key override is described in the brief",
+          "Some residents may have time-sensitive parcels"
+        ],
+        "validation_test": "Cut power to the unit while cubbies contain parcels and codes have been issued; verify whether locks fail open (safe) or fail closed (trapping parcels) and whether a manual override exists"
+      },
+      {
+        "rank": 5,
+        "title": "Courier Non-Adoption Bypasses the System Entirely",
+        "trigger": "Individual couriers from one or more of the multiple delivery companies operating in the lobby do not use the cubby system, either due to lack of training, time pressure, or carrier policy",
+        "mechanism": "With no enforcement mechanism described (e.g., the building door only grants lobby access after a cubby assignment is logged), couriers leave parcels on the lobby floor or at apartment doors, rendering the system optional and inconsistently used",
+        "user_or_operator_consequence": "Residents receive parcels through unpredictable channels, losing the security benefit; operator cannot justify the hardware investment; liability for lost parcels remains unresolved",
+        "assumptions": [
+          "Courier participation is voluntary or relies on carrier-level integration agreements that are not guaranteed",
+          "The lobby is accessible to couriers without passing through the cubby system"
+        ],
+        "validation_test": "Audit delivery logs over a 30-day period against building access records to calculate what percentage of observed deliveries were actually processed through the cubby system versus bypassed"
+      }
+    ]
+  }
+}

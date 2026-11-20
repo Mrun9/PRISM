@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_06_curb_ev",
+  "product_name": "Curbside EV Charger",
+  "model_key": "opus",
+  "exact_model_name": "claude-opus-4-6-thinking",
+  "display_name": "Claude Opus 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:18:56Z",
+  "elapsed_seconds": 48.23,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 22282,
+    "output_tokens": 1204,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 23486
+  },
+  "cost_usd": 0.42453,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_06_curb_ev\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Spot occupied by non-charging vehicle\",\n      \"trigger\": \"A conventional vehicle, or a finished-but-not-moved EV, parks in the reserved curbside spot.\",\n      \"mechanism\": \"The system sells a reservation but has no physical barrier or enforcement power to keep the spot clear. The arriving driver finds the spot blocked and cannot charge.\",\n      \"user_or_operator_consequence\": \"Paid reservation is wasted; driver has no charging alternative; refund and support costs rise; repeat occurrences destroy trust in the booking system.\",\n      \"assumptions\": [\"The curbside spot is on a public street where the operator cannot install a gate or bollard to physically restrict access.\"],\n      \"validation_test\": \"Deploy a camera or occupancy sensor at ten pilot spots for two weeks and measure the percentage of reserved windows during which the spot is occupied by an unauthorized vehicle.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Charger offline with active reservations\",\n      \"trigger\": \"The charger hardware fails (vandalism, weather damage, grid fault, software crash) between the time a reservation is made and the driver arrives.\",\n      \"mechanism\": \"Users book in advance, but the system either does not detect the outage or detects it too late to notify the user before they travel to the spot.\",\n      \"user_or_operator_consequence\": \"Driver arrives at a dead charger, wastes travel time, and may be stranded with low battery. Operator faces refund liability and negative reputation.\",\n      \"assumptions\": [\"Chargers are street-mounted and therefore more exposed to weather, collision, and vandalism than garage-based units.\"],\n      \"validation_test\": \"Track mean time between charger-health heartbeats and compare against mean reservation lead time; flag any gap where an outage could go undetected for the full lead window.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Session overrun blocks next reservation\",\n      \"trigger\": \"A charging session takes longer than the reserved window (slow charge rate, late arrival, or driver delays unplugging).\",\n      \"mechanism\": \"Back-to-back reservations cascade: the first user's overrun physically blocks the second user's slot. The system cannot remotely move a plugged-in car.\",\n      \"user_or_operator_consequence\": \"Second user arrives to a still-occupied charger; domino delays propagate through the day's schedule; customer complaints spike during high-demand periods.\",\n      \"assumptions\": [\"Reservations are time-slotted and sequential, with no enforced mechanism to compel a driver to vacate on time.\"],\n      \"validation_test\": \"Simulate a full day of back-to-back bookings at a pilot site and measure the fraction of sessions that exceed their window by more than five minutes.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Municipal permitting blocks or delays rollout\",\n      \"trigger\": \"The operator applies for permits to install chargers on public curb space and encounters city-specific zoning, utility, ADA, or street-furniture regulations.\",\n      \"mechanism\": \"Each municipality has different permitting requirements for electrical work in the public right-of-way; approvals can take months or be denied, preventing the operator from reaching the density of chargers needed to make the app useful.\",\n      \"user_or_operator_consequence\": \"Sparse charger network makes the app impractical in most neighborhoods; early adopters churn because no charger is near them; capital is tied up in stalled installations.\",\n      \"assumptions\": [\"Chargers are installed in public rights-of-way requiring municipal permits rather than on private land.\"],\n      \"validation_test\": \"Compile permitting timelines and denial rates from the first five target cities and compare against the deployment schedule needed to reach minimum viable network density.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Low utilization makes unit economics unsustainable\",\n      \"trigger\": \"Demand is concentrated in a few evening hours while the charger sits idle during the day, and each charger serves only one vehicle at a time.\",\n      \"mechanism\": \"High fixed costs per charger (hardware, installation, permitting, grid connection, maintenance) are amortized over a small number of paid sessions per day, keeping per-session revenue below the break-even threshold.\",\n      \"user_or_operator_consequence\": \"Operator cannot sustain the network financially; chargers are removed or pricing rises to a level that makes the service uncompetitive with alternatives like DC fast-charging stations.\",\n      \"assumptions\": [\"The target user\u2014a driver without a garage\u2014primarily charges overnight or after work, concentrating demand into a narrow window.\"],\n      \"validation_test\": \"Model the hourly booking pattern from the first 90 days of a pilot site and calculate whether observed utilization covers annualized capital plus operating cost per charger.\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_06_curb_ev",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Spot occupied by non-charging vehicle",
+        "trigger": "A conventional vehicle, or a finished-but-not-moved EV, parks in the reserved curbside spot.",
+        "mechanism": "The system sells a reservation but has no physical barrier or enforcement power to keep the spot clear. The arriving driver finds the spot blocked and cannot charge.",
+        "user_or_operator_consequence": "Paid reservation is wasted; driver has no charging alternative; refund and support costs rise; repeat occurrences destroy trust in the booking system.",
+        "assumptions": [
+          "The curbside spot is on a public street where the operator cannot install a gate or bollard to physically restrict access."
+        ],
+        "validation_test": "Deploy a camera or occupancy sensor at ten pilot spots for two weeks and measure the percentage of reserved windows during which the spot is occupied by an unauthorized vehicle."
+      },
+      {
+        "rank": 2,
+        "title": "Charger offline with active reservations",
+        "trigger": "The charger hardware fails (vandalism, weather damage, grid fault, software crash) between the time a reservation is made and the driver arrives.",
+        "mechanism": "Users book in advance, but the system either does not detect the outage or detects it too late to notify the user before they travel to the spot.",
+        "user_or_operator_consequence": "Driver arrives at a dead charger, wastes travel time, and may be stranded with low battery. Operator faces refund liability and negative reputation.",
+        "assumptions": [
+          "Chargers are street-mounted and therefore more exposed to weather, collision, and vandalism than garage-based units."
+        ],
+        "validation_test": "Track mean time between charger-health heartbeats and compare against mean reservation lead time; flag any gap where an outage could go undetected for the full lead window."
+      },
+      {
+        "rank": 3,
+        "title": "Session overrun blocks next reservation",
+        "trigger": "A charging session takes longer than the reserved window (slow charge rate, late arrival, or driver delays unplugging).",
+        "mechanism": "Back-to-back reservations cascade: the first user's overrun physically blocks the second user's slot. The system cannot remotely move a plugged-in car.",
+        "user_or_operator_consequence": "Second user arrives to a still-occupied charger; domino delays propagate through the day's schedule; customer complaints spike during high-demand periods.",
+        "assumptions": [
+          "Reservations are time-slotted and sequential, with no enforced mechanism to compel a driver to vacate on time."
+        ],
+        "validation_test": "Simulate a full day of back-to-back bookings at a pilot site and measure the fraction of sessions that exceed their window by more than five minutes."
+      },
+      {
+        "rank": 4,
+        "title": "Municipal permitting blocks or delays rollout",
+        "trigger": "The operator applies for permits to install chargers on public curb space and encounters city-specific zoning, utility, ADA, or street-furniture regulations.",
+        "mechanism": "Each municipality has different permitting requirements for electrical work in the public right-of-way; approvals can take months or be denied, preventing the operator from reaching the density of chargers needed to make the app useful.",
+        "user_or_operator_consequence": "Sparse charger network makes the app impractical in most neighborhoods; early adopters churn because no charger is near them; capital is tied up in stalled installations.",
+        "assumptions": [
+          "Chargers are installed in public rights-of-way requiring municipal permits rather than on private land."
+        ],
+        "validation_test": "Compile permitting timelines and denial rates from the first five target cities and compare against the deployment schedule needed to reach minimum viable network density."
+      },
+      {
+        "rank": 5,
+        "title": "Low utilization makes unit economics unsustainable",
+        "trigger": "Demand is concentrated in a few evening hours while the charger sits idle during the day, and each charger serves only one vehicle at a time.",
+        "mechanism": "High fixed costs per charger (hardware, installation, permitting, grid connection, maintenance) are amortized over a small number of paid sessions per day, keeping per-session revenue below the break-even threshold.",
+        "user_or_operator_consequence": "Operator cannot sustain the network financially; chargers are removed or pricing rises to a level that makes the service uncompetitive with alternatives like DC fast-charging stations.",
+        "assumptions": [
+          "The target user\u2014a driver without a garage\u2014primarily charges overnight or after work, concentrating demand into a narrow window."
+        ],
+        "validation_test": "Model the hourly booking pattern from the first 90 days of a pilot site and calculate whether observed utilization covers annualized capital plus operating cost per charger."
+      }
+    ]
+  },
+  "cached": false
+}

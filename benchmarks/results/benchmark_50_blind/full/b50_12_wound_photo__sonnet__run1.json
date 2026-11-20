@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_12_wound_photo",
+  "product_name": "Wound Photo Follow-Up",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T11:30:20Z",
+  "elapsed_seconds": 50.73,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 22500,
+    "output_tokens": 1456,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 23956
+  },
+  "cost_usd": 0.08934,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_12_wound_photo\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Delayed Review Outside Staffed Hours\",\n      \"trigger\": \"Patient uploads a photo showing signs of serious infection or wound dehiscence outside of staffed review hours (evenings, weekends, holidays)\",\n      \"mechanism\": \"The clinician inbox queues images but the care team only reviews during staffed hours; no escalation path or alert is triggered for time-sensitive findings, so the submission sits unread for hours or days\",\n      \"user_or_operator_consequence\": \"Patient receives no response while a deteriorating wound goes unmanaged; potential for preventable hospitalization or sepsis; operator faces liability for a care gap created by their own tool\",\n      \"assumptions\": [\"There is no automated triage, severity flagging, or on-call escalation built into the clinician inbox\", \"The product does not display a disclaimer that tells patients not to use it for urgent concerns\"],\n      \"validation_test\": \"Submit a test photo at 5 PM Friday and measure the wall-clock time until a clinician response is logged; compare against any stated response-time SLA\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Photo Quality Renders Image Clinically Unusable\",\n      \"trigger\": \"Patient captures a wound photo in poor lighting, out of focus, at an awkward angle, or with the wound partially obscured by clothing or dressing\",\n      \"mechanism\": \"The upload feature accepts and queues the image with no quality gate or real-time guidance; the clinician receives an uninterpretable image but may not be able to request a retake promptly, or the patient has already re-dressed the wound\",\n      \"user_or_operator_consequence\": \"Clinician makes an assessment on insufficient visual evidence (risking misdiagnosis) or must contact the patient for a retake (adding delay and friction); scheduled follow-up cadence breaks down\",\n      \"assumptions\": [\"The photo upload feature has no on-device quality check, framing guide, or lighting prompt\", \"Patients have low friction tolerance (0.25) and are unlikely to voluntarily retake a photo without in-app prompting\"],\n      \"validation_test\": \"Recruit five non-technical patients to submit a wound photo with no instructions; have two blinded clinicians rate image usability on a pass/fail scale and record the pass rate\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Patient Non-Adherence to Upload Schedule\",\n      \"trigger\": \"Patient forgets, is unable, or chooses not to submit a photo at the scheduled interval\",\n      \"mechanism\": \"With a friction tolerance of 0.25 and no behavioral tendencies listed, patients are likely to skip submissions without strong reminders or incentives; the clinician inbox shows no submission and cannot distinguish between 'wound is fine' and 'patient forgot'\",\n      \"user_or_operator_consequence\": \"Care team has silent gaps in the monitoring record; a wound complication that would have been caught visually is missed; operator cannot demonstrate adequate post-discharge surveillance in an audit or malpractice review\",\n      \"assumptions\": [\"The product has no automated reminder or push notification system\", \"A missing submission does not generate an alert or flag in the clinician inbox\"],\n      \"validation_test\": \"Track submission compliance rate over 7 days post-discharge in a pilot cohort; flag how many scheduled windows elapsed with zero submission and whether the inbox surfaced those gaps to clinicians\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Inbox Overload Causes Clinician Triage Failure\",\n      \"trigger\": \"Volume of queued submissions spikes (e.g., Monday morning backlog, post-holiday catch-up, or program scale-up) beyond what the staffed team can review in one session\",\n      \"mechanism\": \"Because the inbox queues all images without priority ordering or aging alerts, newer or more urgent images are not differentiated from routine ones; clinicians review in queue order or selectively, leaving some submissions unreviewed within any clinically meaningful window\",\n      \"user_or_operator_consequence\": \"Some patients receive delayed or no feedback; operators have no visibility into review backlog depth or SLA breach until a patient complaint or adverse event surfaces it\",\n      \"assumptions\": [\"The clinician inbox has no SLA timer, priority flag, or backlog dashboard\", \"There is no defined maximum submission-to-response time specified in the brief\"],\n      \"validation_test\": \"Simulate a 50-submission backlog and measure how long the oldest submission remains unreviewed; check whether any in-product indicator alerts a supervisor when queue depth exceeds a threshold\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Sensitive Image Storage or Transmission Breach\",\n      \"trigger\": \"Wound photos (which may include identifiable body parts or be linkable to a patient record) are transmitted or stored without adequate encryption, access control, or regulatory compliance\",\n      \"mechanism\": \"The brief lists no critical dependencies for the photo upload or clinician inbox features, suggesting these concerns may be unaddressed; if images are stored in a non-compliant bucket, transmitted over HTTP, or accessible via a guessable URL, they can be exposed to unauthorized parties\",\n      \"user_or_operator_consequence\": \"Patient privacy is violated; operator faces regulatory action (e.g., HIPAA breach notification, fines) and reputational damage; patients may refuse to use the tool once aware of risk, eliminating program value\",\n      \"assumptions\": [\"Wound photos are considered protected health information under applicable regulations (e.g., HIPAA in the US)\", \"The absence of listed critical dependencies does not confirm that security controls exist \u2014 it may simply mean they were not documented in the brief\"],\n      \"validation_test\": \"Perform a basic security review: intercept the upload network request to confirm TLS, retrieve the stored image URL to test whether authentication is required, and verify the storage bucket or server has access logging enabled\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_12_wound_photo",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Delayed Review Outside Staffed Hours",
+        "trigger": "Patient uploads a photo showing signs of serious infection or wound dehiscence outside of staffed review hours (evenings, weekends, holidays)",
+        "mechanism": "The clinician inbox queues images but the care team only reviews during staffed hours; no escalation path or alert is triggered for time-sensitive findings, so the submission sits unread for hours or days",
+        "user_or_operator_consequence": "Patient receives no response while a deteriorating wound goes unmanaged; potential for preventable hospitalization or sepsis; operator faces liability for a care gap created by their own tool",
+        "assumptions": [
+          "There is no automated triage, severity flagging, or on-call escalation built into the clinician inbox",
+          "The product does not display a disclaimer that tells patients not to use it for urgent concerns"
+        ],
+        "validation_test": "Submit a test photo at 5 PM Friday and measure the wall-clock time until a clinician response is logged; compare against any stated response-time SLA"
+      },
+      {
+        "rank": 2,
+        "title": "Photo Quality Renders Image Clinically Unusable",
+        "trigger": "Patient captures a wound photo in poor lighting, out of focus, at an awkward angle, or with the wound partially obscured by clothing or dressing",
+        "mechanism": "The upload feature accepts and queues the image with no quality gate or real-time guidance; the clinician receives an uninterpretable image but may not be able to request a retake promptly, or the patient has already re-dressed the wound",
+        "user_or_operator_consequence": "Clinician makes an assessment on insufficient visual evidence (risking misdiagnosis) or must contact the patient for a retake (adding delay and friction); scheduled follow-up cadence breaks down",
+        "assumptions": [
+          "The photo upload feature has no on-device quality check, framing guide, or lighting prompt",
+          "Patients have low friction tolerance (0.25) and are unlikely to voluntarily retake a photo without in-app prompting"
+        ],
+        "validation_test": "Recruit five non-technical patients to submit a wound photo with no instructions; have two blinded clinicians rate image usability on a pass/fail scale and record the pass rate"
+      },
+      {
+        "rank": 3,
+        "title": "Patient Non-Adherence to Upload Schedule",
+        "trigger": "Patient forgets, is unable, or chooses not to submit a photo at the scheduled interval",
+        "mechanism": "With a friction tolerance of 0.25 and no behavioral tendencies listed, patients are likely to skip submissions without strong reminders or incentives; the clinician inbox shows no submission and cannot distinguish between 'wound is fine' and 'patient forgot'",
+        "user_or_operator_consequence": "Care team has silent gaps in the monitoring record; a wound complication that would have been caught visually is missed; operator cannot demonstrate adequate post-discharge surveillance in an audit or malpractice review",
+        "assumptions": [
+          "The product has no automated reminder or push notification system",
+          "A missing submission does not generate an alert or flag in the clinician inbox"
+        ],
+        "validation_test": "Track submission compliance rate over 7 days post-discharge in a pilot cohort; flag how many scheduled windows elapsed with zero submission and whether the inbox surfaced those gaps to clinicians"
+      },
+      {
+        "rank": 4,
+        "title": "Inbox Overload Causes Clinician Triage Failure",
+        "trigger": "Volume of queued submissions spikes (e.g., Monday morning backlog, post-holiday catch-up, or program scale-up) beyond what the staffed team can review in one session",
+        "mechanism": "Because the inbox queues all images without priority ordering or aging alerts, newer or more urgent images are not differentiated from routine ones; clinicians review in queue order or selectively, leaving some submissions unreviewed within any clinically meaningful window",
+        "user_or_operator_consequence": "Some patients receive delayed or no feedback; operators have no visibility into review backlog depth or SLA breach until a patient complaint or adverse event surfaces it",
+        "assumptions": [
+          "The clinician inbox has no SLA timer, priority flag, or backlog dashboard",
+          "There is no defined maximum submission-to-response time specified in the brief"
+        ],
+        "validation_test": "Simulate a 50-submission backlog and measure how long the oldest submission remains unreviewed; check whether any in-product indicator alerts a supervisor when queue depth exceeds a threshold"
+      },
+      {
+        "rank": 5,
+        "title": "Sensitive Image Storage or Transmission Breach",
+        "trigger": "Wound photos (which may include identifiable body parts or be linkable to a patient record) are transmitted or stored without adequate encryption, access control, or regulatory compliance",
+        "mechanism": "The brief lists no critical dependencies for the photo upload or clinician inbox features, suggesting these concerns may be unaddressed; if images are stored in a non-compliant bucket, transmitted over HTTP, or accessible via a guessable URL, they can be exposed to unauthorized parties",
+        "user_or_operator_consequence": "Patient privacy is violated; operator faces regulatory action (e.g., HIPAA breach notification, fines) and reputational damage; patients may refuse to use the tool once aware of risk, eliminating program value",
+        "assumptions": [
+          "Wound photos are considered protected health information under applicable regulations (e.g., HIPAA in the US)",
+          "The absence of listed critical dependencies does not confirm that security controls exist \u2014 it may simply mean they were not documented in the brief"
+        ],
+        "validation_test": "Perform a basic security review: intercept the upload network request to confirm TLS, retrieve the stored image URL to test whether authentication is required, and verify the storage bucket or server has access logging enabled"
+      }
+    ]
+  },
+  "cached": false
+}

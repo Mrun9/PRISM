@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_46_permit_portal",
+  "product_name": "Small Permit Portal",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:53:04Z",
+  "elapsed_seconds": 7.26,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1333,
+    "prompt_tokens": 353,
+    "total_tokens": 1686,
+    "completion_tokens_details": {
+      "reasoning_tokens": 590
+    }
+  },
+  "cost_usd": 0.002611,
+  "raw_response": "{\n  \"product_id\": \"b50_46_permit_portal\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Submission outage\",\n      \"trigger\": \"Web server or backend service becomes unavailable (e.g., crash, network loss).\",\n      \"mechanism\": \"Incoming application requests cannot be received or persisted, returning error or timing out.\",\n      \"user_or_operator_consequence\": \"Residents cannot submit permits; operators see gaps in the request queue.\",\n      \"assumptions\": [\"The portal runs on a single instance without automatic failover.\"],\n      \"validation_test\": \"Shut down the web server (or block its port) and attempt to submit a permit; verify the user receives an error and no record is created.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Stale status display\",\n      \"trigger\": \"Failure to retrieve or push status updates from the municipal permit system.\",\n      \"mechanism\": \"API call returns error or data is not refreshed, leaving the portal\u2019s status field unchanged.\",\n      \"user_or_operator_consequence\": \"Users see outdated approval/denial information; operators cannot rely on the portal for tracking.\",\n      \"assumptions\": [\"The portal polls an external system for status changes rather than receiving push notifications.\"],\n      \"validation_test\": \"Mock the external status API to return HTTP 500 for a request and confirm the portal continues showing the previous status.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Data exposure\",\n      \"trigger\": \"Personal information transmitted or stored without encryption.\",\n      \"mechanism\": \"Form data is sent over HTTP or saved in plaintext on disk/database.\",\n      \"user_or_operator_consequence\": \"Residents\u2019 names, addresses, and contact details can be intercepted or accessed by unauthorized parties, creating privacy and legal risks.\",\n      \"assumptions\": [\"The portal does not enforce HTTPS and does not encrypt data at rest.\"],\n      \"validation_test\": \"Capture network traffic during a submission with a packet sniffer and check for readable personal fields.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Accessibility barrier\",\n      \"trigger\": \"User interface lacks screen\u2011reader support, keyboard navigation, or sufficient contrast.\",\n      \"mechanism\": \"Missing ARIA labels, improper HTML semantics, and non\u2011compliant color choices prevent assistive technologies from interpreting the form.\",\n      \"user_or_operator_consequence\": \"People with visual or motor impairments cannot complete applications, leading to exclusion and potential compliance violations.\",\n      \"assumptions\": [\"No formal accessibility audit has been performed on the portal.\"],\n      \"validation_test\": \"Run an automated accessibility scanner (e.g., axe) on the application page and record any violations.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validation errors\",\n      \"trigger\": \"Form validation logic is either too permissive or overly strict.\",\n      \"mechanism\": \"Required fields are not enforced, or valid input formats (e.g., address patterns) are incorrectly rejected.\",\n      \"user_or_operator_consequence\": \"Residents submit incomplete or malformed permits, causing rework; operators receive unusable requests and must request clarification.\",\n      \"assumptions\": [\"Validation rules are custom\u2011coded rather than driven by a validated schema.\"],\n      \"validation_test\": \"Attempt submissions with missing required fields and with edge\u2011case inputs (e.g., special characters) to see whether the portal accepts or rejects them appropriately.\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_46_permit_portal",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Submission outage",
+        "trigger": "Web server or backend service becomes unavailable (e.g., crash, network loss).",
+        "mechanism": "Incoming application requests cannot be received or persisted, returning error or timing out.",
+        "user_or_operator_consequence": "Residents cannot submit permits; operators see gaps in the request queue.",
+        "assumptions": [
+          "The portal runs on a single instance without automatic failover."
+        ],
+        "validation_test": "Shut down the web server (or block its port) and attempt to submit a permit; verify the user receives an error and no record is created."
+      },
+      {
+        "rank": 2,
+        "title": "Stale status display",
+        "trigger": "Failure to retrieve or push status updates from the municipal permit system.",
+        "mechanism": "API call returns error or data is not refreshed, leaving the portal\u2019s status field unchanged.",
+        "user_or_operator_consequence": "Users see outdated approval/denial information; operators cannot rely on the portal for tracking.",
+        "assumptions": [
+          "The portal polls an external system for status changes rather than receiving push notifications."
+        ],
+        "validation_test": "Mock the external status API to return HTTP 500 for a request and confirm the portal continues showing the previous status."
+      },
+      {
+        "rank": 3,
+        "title": "Data exposure",
+        "trigger": "Personal information transmitted or stored without encryption.",
+        "mechanism": "Form data is sent over HTTP or saved in plaintext on disk/database.",
+        "user_or_operator_consequence": "Residents\u2019 names, addresses, and contact details can be intercepted or accessed by unauthorized parties, creating privacy and legal risks.",
+        "assumptions": [
+          "The portal does not enforce HTTPS and does not encrypt data at rest."
+        ],
+        "validation_test": "Capture network traffic during a submission with a packet sniffer and check for readable personal fields."
+      },
+      {
+        "rank": 4,
+        "title": "Accessibility barrier",
+        "trigger": "User interface lacks screen\u2011reader support, keyboard navigation, or sufficient contrast.",
+        "mechanism": "Missing ARIA labels, improper HTML semantics, and non\u2011compliant color choices prevent assistive technologies from interpreting the form.",
+        "user_or_operator_consequence": "People with visual or motor impairments cannot complete applications, leading to exclusion and potential compliance violations.",
+        "assumptions": [
+          "No formal accessibility audit has been performed on the portal."
+        ],
+        "validation_test": "Run an automated accessibility scanner (e.g., axe) on the application page and record any violations."
+      },
+      {
+        "rank": 5,
+        "title": "Validation errors",
+        "trigger": "Form validation logic is either too permissive or overly strict.",
+        "mechanism": "Required fields are not enforced, or valid input formats (e.g., address patterns) are incorrectly rejected.",
+        "user_or_operator_consequence": "Residents submit incomplete or malformed permits, causing rework; operators receive unusable requests and must request clarification.",
+        "assumptions": [
+          "Validation rules are custom\u2011coded rather than driven by a validated schema."
+        ],
+        "validation_test": "Attempt submissions with missing required fields and with edge\u2011case inputs (e.g., special characters) to see whether the portal accepts or rejects them appropriately."
+      }
+    ]
+  },
+  "cached": false
+}

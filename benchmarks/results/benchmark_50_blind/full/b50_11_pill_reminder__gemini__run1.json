@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_11_pill_reminder",
+  "product_name": "Medication Reminder App",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:23:21Z",
+  "elapsed_seconds": 55.75,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25396,
+    "output_tokens": 4170,
+    "thinking_tokens": 3246,
+    "cache_read_tokens": 0,
+    "total_tokens": 29566
+  },
+  "cost_usd": 0.003156,
+  "raw_response": "{\n  \"product_id\": \"b50_11_pill_reminder\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"OS-Level Notification Suppression\",\n      \"trigger\": \"Device enters low-power mode, Do Not Disturb, or aggressive background app suspension.\",\n      \"mechanism\": \"The mobile operating system delays, batches, or drops background local alarms and notifications.\",\n      \"user_or_operator_consequence\": \"User does not receive alerts at the intended time and misses scheduled medication doses.\",\n      \"assumptions\": [\n        \"The app relies on standard OS notification or alarm scheduling mechanisms without privileged persistent background workers.\"\n      ],\n      \"validation_test\": \"Schedule reminders across target mobile platforms, enable battery-saver and Do Not Disturb modes for 8 hours of device idle, and measure delivery timing accuracy.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Complex Regimen Entry Mismatch\",\n      \"trigger\": \"User attempts to input a non-standard dosing schedule (e.g., tapering doses, alternating days, or strict hourly intervals).\",\n      \"mechanism\": \"The entry interface only models basic recurring daily clock times, forcing user misconfiguration or incorrect manual approximation.\",\n      \"user_or_operator_consequence\": \"User takes medication at clinically incorrect times or spacing, leading to toxicity or diminished therapeutic efficacy.\",\n      \"assumptions\": [\n        \"The medication entry UI uses a simple daily fixed-time input model rather than a flexible clinical scheduling engine.\"\n      ],\n      \"validation_test\": \"Ask a cohort of test users to enter three common complex regimens (e.g., prednisone taper, every-8-hour dosing) and evaluate scheduling error rates.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Silent Alarm Failure Post-Reboot\",\n      \"trigger\": \"Device restarts or the application updates in the background.\",\n      \"mechanism\": \"The app fails to catch system boot events to re-register pending reminder triggers into the system alarm scheduler.\",\n      \"user_or_operator_consequence\": \"All future reminders cease firing without error indication until the user manually launches the app, causing unnotified missed treatments.\",\n      \"assumptions\": [\n        \"Operating system clears active scheduled alarms upon device power-down and requires explicit post-boot re-registration.\"\n      ],\n      \"validation_test\": \"Configure active daily reminders, reboot the device without opening the app, and observe whether subsequent scheduled reminders trigger.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Ambiguous Adherence Logging and Double-Dosing\",\n      \"trigger\": \"User dismisses an alert without immediately ingesting the pill or forgets whether a dose was taken.\",\n      \"mechanism\": \"The interface records adherence on notification dismiss or lacks clear distinction between 'reminder acknowledged' and 'medication ingested'.\",\n      \"user_or_operator_consequence\": \"The daily adherence view displays inaccurate completed status, causing the user to accidentally skip a dose or take a duplicate dose.\",\n      \"assumptions\": [\n        \"Notification interactions directly mark doses as taken or the daily adherence view allows ambiguous single-tap completion without timestamp verification.\"\n      ],\n      \"validation_test\": \"Conduct usability testing where participants are interrupted during notifications to observe whether dismissed alerts generate false positive adherence records.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Time Zone Shift Interval Compression\",\n      \"trigger\": \"User travels across time zones or experiences daylight saving time transitions.\",\n      \"mechanism\": \"The app anchors reminders strictly to local wall-clock time rather than preserving required elapsed intervals between doses.\",\n      \"user_or_operator_consequence\": \"The interval between sequential doses is shortened below safety thresholds (risk of overdose) or lengthened excessively (risk of treatment failure).\",\n      \"assumptions\": [\n        \"Reminders are scheduled strictly against local clock time without safeguards for interval-dependent medications.\"\n      ],\n      \"validation_test\": \"Set an every-8-hour medication schedule, simulate a 4-hour forward and backward device timezone adjustment, and record the resulting inter-dose reminder intervals.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_11_pill_reminder",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "OS-Level Notification Suppression",
+        "trigger": "Device enters low-power mode, Do Not Disturb, or aggressive background app suspension.",
+        "mechanism": "The mobile operating system delays, batches, or drops background local alarms and notifications.",
+        "user_or_operator_consequence": "User does not receive alerts at the intended time and misses scheduled medication doses.",
+        "assumptions": [
+          "The app relies on standard OS notification or alarm scheduling mechanisms without privileged persistent background workers."
+        ],
+        "validation_test": "Schedule reminders across target mobile platforms, enable battery-saver and Do Not Disturb modes for 8 hours of device idle, and measure delivery timing accuracy."
+      },
+      {
+        "rank": 2,
+        "title": "Complex Regimen Entry Mismatch",
+        "trigger": "User attempts to input a non-standard dosing schedule (e.g., tapering doses, alternating days, or strict hourly intervals).",
+        "mechanism": "The entry interface only models basic recurring daily clock times, forcing user misconfiguration or incorrect manual approximation.",
+        "user_or_operator_consequence": "User takes medication at clinically incorrect times or spacing, leading to toxicity or diminished therapeutic efficacy.",
+        "assumptions": [
+          "The medication entry UI uses a simple daily fixed-time input model rather than a flexible clinical scheduling engine."
+        ],
+        "validation_test": "Ask a cohort of test users to enter three common complex regimens (e.g., prednisone taper, every-8-hour dosing) and evaluate scheduling error rates."
+      },
+      {
+        "rank": 3,
+        "title": "Silent Alarm Failure Post-Reboot",
+        "trigger": "Device restarts or the application updates in the background.",
+        "mechanism": "The app fails to catch system boot events to re-register pending reminder triggers into the system alarm scheduler.",
+        "user_or_operator_consequence": "All future reminders cease firing without error indication until the user manually launches the app, causing unnotified missed treatments.",
+        "assumptions": [
+          "Operating system clears active scheduled alarms upon device power-down and requires explicit post-boot re-registration."
+        ],
+        "validation_test": "Configure active daily reminders, reboot the device without opening the app, and observe whether subsequent scheduled reminders trigger."
+      },
+      {
+        "rank": 4,
+        "title": "Ambiguous Adherence Logging and Double-Dosing",
+        "trigger": "User dismisses an alert without immediately ingesting the pill or forgets whether a dose was taken.",
+        "mechanism": "The interface records adherence on notification dismiss or lacks clear distinction between 'reminder acknowledged' and 'medication ingested'.",
+        "user_or_operator_consequence": "The daily adherence view displays inaccurate completed status, causing the user to accidentally skip a dose or take a duplicate dose.",
+        "assumptions": [
+          "Notification interactions directly mark doses as taken or the daily adherence view allows ambiguous single-tap completion without timestamp verification."
+        ],
+        "validation_test": "Conduct usability testing where participants are interrupted during notifications to observe whether dismissed alerts generate false positive adherence records."
+      },
+      {
+        "rank": 5,
+        "title": "Time Zone Shift Interval Compression",
+        "trigger": "User travels across time zones or experiences daylight saving time transitions.",
+        "mechanism": "The app anchors reminders strictly to local wall-clock time rather than preserving required elapsed intervals between doses.",
+        "user_or_operator_consequence": "The interval between sequential doses is shortened below safety thresholds (risk of overdose) or lengthened excessively (risk of treatment failure).",
+        "assumptions": [
+          "Reminders are scheduled strictly against local clock time without safeguards for interval-dependent medications."
+        ],
+        "validation_test": "Set an every-8-hour medication schedule, simulate a 4-hour forward and backward device timezone adjustment, and record the resulting inter-dose reminder intervals."
+      }
+    ]
+  },
+  "cached": false
+}

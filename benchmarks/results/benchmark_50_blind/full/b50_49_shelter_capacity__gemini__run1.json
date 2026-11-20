@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_49_shelter_capacity",
+  "product_name": "Emergency Shelter Capacity Map",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:55:52Z",
+  "elapsed_seconds": 49.58,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25799,
+    "output_tokens": 3473,
+    "thinking_tokens": 2669,
+    "cache_read_tokens": 0,
+    "total_tokens": 29272
+  },
+  "cost_usd": 0.002977,
+  "raw_response": "{\n  \"product_id\": \"b50_49_shelter_capacity\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Stale Capacity Routing to Full Shelters\",\n      \"trigger\": \"Rapid physical intake at a shelter during a storm surge outpaces manual coordinator updates.\",\n      \"mechanism\": \"The capacity feed displays remaining spaces when physical capacity has reached zero, causing multiple displaced residents to converge on a closed site.\",\n      \"user_or_operator_consequence\": \"Displaced residents travel through hazardous conditions only to be turned away upon arrival.\",\n      \"assumptions\": [\"Physical intake during surges occurs faster than staff can log bed updates.\"],\n      \"validation_test\": \"Simulate a 50-person intake surge with a 15-minute update lag to measure the rate of false-available listings.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Hazardous Routing via Compromised Roads\",\n      \"trigger\": \"Severe weather damages, blocks, or floods roadways along the transit corridor.\",\n      \"mechanism\": \"The directions feature generates routes without verified real-time road status feeds.\",\n      \"user_or_operator_consequence\": \"Residents driving or walking to shelter become stranded or trapped by flooded roads.\",\n      \"assumptions\": [\"Directions rely on map routing that lacks instant storm-hazard and road-closure integration.\"],\n      \"validation_test\": \"Simulate travel routing along a route with simulated road closures to verify whether obstructed paths are suggested.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Data Outage Causes Total Map Blackout\",\n      \"trigger\": \"Storm conditions cause localized power outages and cell tower failures.\",\n      \"mechanism\": \"The client map fails to load without live cellular data, and coordinators cannot transmit updates.\",\n      \"user_or_operator_consequence\": \"Residents in the hardest-hit zones cannot view shelter locations, leaving them without navigational guidance.\",\n      \"assumptions\": [\"The application requires active mobile data connectivity to display map pins and routes.\"],\n      \"validation_test\": \"Disable network connectivity on user devices to determine whether cached shelter locations and static directions remain accessible.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Accessibility Mismatch Strands Vulnerable Residents\",\n      \"trigger\": \"A shelter loses elevator power or medical accommodation capacity, or site information was incorrectly entered.\",\n      \"mechanism\": \"The accessibility filter matches a user to a facility that cannot currently support their mobility or medical needs.\",\n      \"user_or_operator_consequence\": \"Vulnerable residents arrive at a site unable to accommodate them and require urgent secondary transport.\",\n      \"assumptions\": [\"Accessibility accommodations can degrade during storms without automated detection or instant reporting.\"],\n      \"validation_test\": \"Simulate a power failure disabling medical equipment at an accessible site and measure how quickly the filter status updates.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Coordinator Update Abandonment Under Surge Load\",\n      \"trigger\": \"In-person admission demands overwhelm shelter coordinators who have low friction tolerance (0.1).\",\n      \"mechanism\": \"Manual capacity reporting creates operational burden during emergencies, leading staff to stop submitting updates.\",\n      \"user_or_operator_consequence\": \"Regional shelter feeds go unmaintained, rendering map data untrustworthy across affected zones.\",\n      \"assumptions\": [\"Staff must manually tally and submit capacity data without automated physical intake counters.\"],\n      \"validation_test\": \"Conduct a surge-intake drill requiring simultaneous physical intake and app updates to measure coordinator drop-off rates.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_49_shelter_capacity",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Stale Capacity Routing to Full Shelters",
+        "trigger": "Rapid physical intake at a shelter during a storm surge outpaces manual coordinator updates.",
+        "mechanism": "The capacity feed displays remaining spaces when physical capacity has reached zero, causing multiple displaced residents to converge on a closed site.",
+        "user_or_operator_consequence": "Displaced residents travel through hazardous conditions only to be turned away upon arrival.",
+        "assumptions": [
+          "Physical intake during surges occurs faster than staff can log bed updates."
+        ],
+        "validation_test": "Simulate a 50-person intake surge with a 15-minute update lag to measure the rate of false-available listings."
+      },
+      {
+        "rank": 2,
+        "title": "Hazardous Routing via Compromised Roads",
+        "trigger": "Severe weather damages, blocks, or floods roadways along the transit corridor.",
+        "mechanism": "The directions feature generates routes without verified real-time road status feeds.",
+        "user_or_operator_consequence": "Residents driving or walking to shelter become stranded or trapped by flooded roads.",
+        "assumptions": [
+          "Directions rely on map routing that lacks instant storm-hazard and road-closure integration."
+        ],
+        "validation_test": "Simulate travel routing along a route with simulated road closures to verify whether obstructed paths are suggested."
+      },
+      {
+        "rank": 3,
+        "title": "Data Outage Causes Total Map Blackout",
+        "trigger": "Storm conditions cause localized power outages and cell tower failures.",
+        "mechanism": "The client map fails to load without live cellular data, and coordinators cannot transmit updates.",
+        "user_or_operator_consequence": "Residents in the hardest-hit zones cannot view shelter locations, leaving them without navigational guidance.",
+        "assumptions": [
+          "The application requires active mobile data connectivity to display map pins and routes."
+        ],
+        "validation_test": "Disable network connectivity on user devices to determine whether cached shelter locations and static directions remain accessible."
+      },
+      {
+        "rank": 4,
+        "title": "Accessibility Mismatch Strands Vulnerable Residents",
+        "trigger": "A shelter loses elevator power or medical accommodation capacity, or site information was incorrectly entered.",
+        "mechanism": "The accessibility filter matches a user to a facility that cannot currently support their mobility or medical needs.",
+        "user_or_operator_consequence": "Vulnerable residents arrive at a site unable to accommodate them and require urgent secondary transport.",
+        "assumptions": [
+          "Accessibility accommodations can degrade during storms without automated detection or instant reporting."
+        ],
+        "validation_test": "Simulate a power failure disabling medical equipment at an accessible site and measure how quickly the filter status updates."
+      },
+      {
+        "rank": 5,
+        "title": "Coordinator Update Abandonment Under Surge Load",
+        "trigger": "In-person admission demands overwhelm shelter coordinators who have low friction tolerance (0.1).",
+        "mechanism": "Manual capacity reporting creates operational burden during emergencies, leading staff to stop submitting updates.",
+        "user_or_operator_consequence": "Regional shelter feeds go unmaintained, rendering map data untrustworthy across affected zones.",
+        "assumptions": [
+          "Staff must manually tally and submit capacity data without automated physical intake counters."
+        ],
+        "validation_test": "Conduct a surge-intake drill requiring simultaneous physical intake and app updates to measure coordinator drop-off rates."
+      }
+    ]
+  },
+  "cached": false
+}

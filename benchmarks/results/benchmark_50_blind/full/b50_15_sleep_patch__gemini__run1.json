@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_15_sleep_patch",
+  "product_name": "Home Sleep Breathing Patch",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:26:59Z",
+  "elapsed_seconds": 75.0,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25829,
+    "output_tokens": 6737,
+    "thinking_tokens": 5879,
+    "cache_read_tokens": 0,
+    "total_tokens": 32566
+  },
+  "cost_usd": 0.003958,
+  "raw_response": "{\n  \"product_id\": \"b50_15_sleep_patch\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Nocturnal adhesive detachment\",\n      \"trigger\": \"Sleeper perspires or rolls onto their side during the 8 to 10 hour sleep window.\",\n      \"mechanism\": \"Moisture accumulation and lateral mechanical shear reduce adhesive bond strength, causing the patch to lift off the chest.\",\n      \"user_or_operator_consequence\": \"Sensor contact breaks mid-sleep, producing an incomplete signal trace that the sleep technician cannot interpret.\",\n      \"assumptions\": [\n        \"The adhesive layer loses adhesion under typical nocturnal perspiration and mechanical friction.\"\n      ],\n      \"validation_test\": \"Overnight wear testing on 30 restless and perspiring sleepers measuring detachment rates and signal loss duration.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Morning Bluetooth synchronization failure\",\n      \"trigger\": \"Patient initiates morning data sync between the patch and the mobile app.\",\n      \"mechanism\": \"Bluetooth pairing fails or connection disconnects during transfer due to RF interference or connection timeout.\",\n      \"user_or_operator_consequence\": \"Overnight log remains trapped on the patch, preventing the sleep technician from reviewing data on schedule.\",\n      \"assumptions\": [\n        \"Data offload relies solely on a consumer Bluetooth connection without a wired fallback.\"\n      ],\n      \"validation_test\": \"Execute 100 morning sync cycles across varied smartphone models in representative residential wireless environments to measure sync failure rate.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Premature battery exhaustion\",\n      \"trigger\": \"Continuous motion and breathing signal logging runs through the full 8 to 10 hour duration.\",\n      \"mechanism\": \"Power consumption from active sensing and onboard memory logging exceeds single-use battery capacity prior to morning.\",\n      \"user_or_operator_consequence\": \"Patch shuts down early, truncating data and omitting late-sleep breathing patterns needed for technician review.\",\n      \"assumptions\": [\n        \"Disposable patch physical dimensions restrict battery capacity close to the maximum 10-hour operational demand.\"\n      ],\n      \"validation_test\": \"Continuous discharge testing of 50 fully activated patches logging signals to measure time until power shutdown.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Unaided anatomical misplacement\",\n      \"trigger\": \"Patient adheres the patch to their chest at home without professional assistance.\",\n      \"mechanism\": \"Patch is placed in an incorrect anatomical location or orientation, misaligning sensors with chest motion vectors.\",\n      \"user_or_operator_consequence\": \"Recorded signals are heavily attenuated or flatlined, forcing the technician to invalidate the screening result.\",\n      \"assumptions\": [\n        \"The patch and app do not provide automated real-time verification of placement accuracy or signal viability prior to sleep.\"\n      ],\n      \"validation_test\": \"Usability trial where 25 untrained participants apply the patch unaided, followed by clinician evaluation of sensor placement and signal clarity.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Skin irritation causing early removal\",\n      \"trigger\": \"Adhesive patch remains occluded on chest skin continuously for 8 to 10 hours.\",\n      \"mechanism\": \"Adhesive formulation or occlusion triggers localized erythema, itching, or contact dermatitis.\",\n      \"user_or_operator_consequence\": \"Patient pulls the patch off prematurely to relieve discomfort, resulting in an aborted session and missed diagnosis.\",\n      \"assumptions\": [\n        \"The adhesive compound causes cutaneous irritation in a subset of users during prolonged overnight wear.\"\n      ],\n      \"validation_test\": \"10-hour human patch wear study evaluating skin irritation scores and self-reported premature removal rates.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_15_sleep_patch",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Nocturnal adhesive detachment",
+        "trigger": "Sleeper perspires or rolls onto their side during the 8 to 10 hour sleep window.",
+        "mechanism": "Moisture accumulation and lateral mechanical shear reduce adhesive bond strength, causing the patch to lift off the chest.",
+        "user_or_operator_consequence": "Sensor contact breaks mid-sleep, producing an incomplete signal trace that the sleep technician cannot interpret.",
+        "assumptions": [
+          "The adhesive layer loses adhesion under typical nocturnal perspiration and mechanical friction."
+        ],
+        "validation_test": "Overnight wear testing on 30 restless and perspiring sleepers measuring detachment rates and signal loss duration."
+      },
+      {
+        "rank": 2,
+        "title": "Morning Bluetooth synchronization failure",
+        "trigger": "Patient initiates morning data sync between the patch and the mobile app.",
+        "mechanism": "Bluetooth pairing fails or connection disconnects during transfer due to RF interference or connection timeout.",
+        "user_or_operator_consequence": "Overnight log remains trapped on the patch, preventing the sleep technician from reviewing data on schedule.",
+        "assumptions": [
+          "Data offload relies solely on a consumer Bluetooth connection without a wired fallback."
+        ],
+        "validation_test": "Execute 100 morning sync cycles across varied smartphone models in representative residential wireless environments to measure sync failure rate."
+      },
+      {
+        "rank": 3,
+        "title": "Premature battery exhaustion",
+        "trigger": "Continuous motion and breathing signal logging runs through the full 8 to 10 hour duration.",
+        "mechanism": "Power consumption from active sensing and onboard memory logging exceeds single-use battery capacity prior to morning.",
+        "user_or_operator_consequence": "Patch shuts down early, truncating data and omitting late-sleep breathing patterns needed for technician review.",
+        "assumptions": [
+          "Disposable patch physical dimensions restrict battery capacity close to the maximum 10-hour operational demand."
+        ],
+        "validation_test": "Continuous discharge testing of 50 fully activated patches logging signals to measure time until power shutdown."
+      },
+      {
+        "rank": 4,
+        "title": "Unaided anatomical misplacement",
+        "trigger": "Patient adheres the patch to their chest at home without professional assistance.",
+        "mechanism": "Patch is placed in an incorrect anatomical location or orientation, misaligning sensors with chest motion vectors.",
+        "user_or_operator_consequence": "Recorded signals are heavily attenuated or flatlined, forcing the technician to invalidate the screening result.",
+        "assumptions": [
+          "The patch and app do not provide automated real-time verification of placement accuracy or signal viability prior to sleep."
+        ],
+        "validation_test": "Usability trial where 25 untrained participants apply the patch unaided, followed by clinician evaluation of sensor placement and signal clarity."
+      },
+      {
+        "rank": 5,
+        "title": "Skin irritation causing early removal",
+        "trigger": "Adhesive patch remains occluded on chest skin continuously for 8 to 10 hours.",
+        "mechanism": "Adhesive formulation or occlusion triggers localized erythema, itching, or contact dermatitis.",
+        "user_or_operator_consequence": "Patient pulls the patch off prematurely to relieve discomfort, resulting in an aborted session and missed diagnosis.",
+        "assumptions": [
+          "The adhesive compound causes cutaneous irritation in a subset of users during prolonged overnight wear."
+        ],
+        "validation_test": "10-hour human patch wear study evaluating skin irritation scores and self-reported premature removal rates."
+      }
+    ]
+  },
+  "cached": false
+}

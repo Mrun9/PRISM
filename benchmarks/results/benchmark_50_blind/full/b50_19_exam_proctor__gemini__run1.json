@@ -1,0 +1,89 @@
+{
+  "product_id": "b50_19_exam_proctor",
+  "product_name": "Remote Exam Check-In",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:29:59Z",
+  "elapsed_seconds": 55.21,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25810,
+    "output_tokens": 4277,
+    "thinking_tokens": 3340,
+    "cache_read_tokens": 0,
+    "total_tokens": 30087
+  },
+  "cost_usd": 0.003219,
+  "raw_response": "{\n  \"product_id\": \"b50_19_exam_proctor\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Verification bottleneck delays handoff and cuts test time\",\n      \"trigger\": \"A surge of students completes identity and room scans immediately prior to exam start.\",\n      \"mechanism\": \"Verification approval processing queues up, delaying exam handoff past the scheduled start.\",\n      \"user_or_operator_consequence\": \"Students launch the portal late and lose allocated exam time; instructors are overwhelmed with emergency support requests.\",\n      \"assumptions\": [\n        \"Assumption: Exam handoff requires synchronous approval before opening the portal.\",\n        \"Assumption: Exam timers run on a fixed schedule that does not pause for check-in delays.\"\n      ],\n      \"validation_test\": \"Simulate 100 concurrent check-in submissions 10 minutes before exam start to measure queue latency and handoff delays.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Identity matching failure on low-grade cameras\",\n      \"trigger\": \"Student captures selfie and school ID using a low-resolution or poorly lit webcam.\",\n      \"mechanism\": \"Image comparison algorithm fails to match the live selfie against the stored identity record.\",\n      \"user_or_operator_consequence\": \"Student is blocked from progressing; instructor receives an influx of disputed verification flags to adjudicate manually.\",\n      \"assumptions\": [\n        \"Assumption: Identity verification relies on automated visual feature comparison.\",\n        \"Assumption: Student identity records on file may have varying image quality or age.\"\n      ],\n      \"validation_test\": \"Test the identity capture feature with low-quality webcams (e.g., 480p) across diverse lighting conditions to determine false rejection rates.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Room scan rejection in shared living quarters\",\n      \"trigger\": \"Room scan detects other people, movement, or household objects in a student's shared space.\",\n      \"mechanism\": \"Room scan fails automated validation or gets flagged as an environment violation.\",\n      \"user_or_operator_consequence\": \"Student cannot obtain approval before exam start; instructor must manually review room footage while test time burns.\",\n      \"assumptions\": [\n        \"Assumption: Room scan validation criteria require an isolated, unshared physical space.\",\n        \"Assumption: Students in shared housing cannot fully eliminate background presence.\"\n      ],\n      \"validation_test\": \"Record and evaluate room scans in 25 shared living setups to measure false-positive violation flag rates.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Media upload timeout on low-bandwidth connections\",\n      \"trigger\": \"Student attempts to upload high-resolution selfie and room scan video over slow or unstable internet.\",\n      \"mechanism\": \"Large payload upload times out or drops packets without resilient retry, halting check-in progression.\",\n      \"user_or_operator_consequence\": \"Student is trapped in repeated upload attempts, misses check-in deadline, and suffers reduced or forfeited test time.\",\n      \"assumptions\": [\n        \"Assumption: Room scan uploads require continuous high-bandwidth video transmission without chunked fallbacks.\"\n      ],\n      \"validation_test\": \"Execute the full check-in flow on connections throttled to 500 kbps with 5% packet loss to evaluate timeout and completion rates.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Camera permission lockout blocking check-in entry\",\n      \"trigger\": \"Student's browser or operating system denies camera access or camera is locked by another process.\",\n      \"mechanism\": \"Client cannot initialize video stream for identity capture or room scan and lacks inline recovery prompts.\",\n      \"user_or_operator_consequence\": \"Student is entirely unable to begin verification; low friction tolerance leads to immediate test abandonment and dispute filing.\",\n      \"assumptions\": [\n        \"Assumption: The check-in client lacks automated OS-level permission diagnosis and fallback flows.\"\n      ],\n      \"validation_test\": \"Launch check-in across common browsers with default-denied camera permissions and observe whether the interface guides users to resolution.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_19_exam_proctor",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Verification bottleneck delays handoff and cuts test time",
+        "trigger": "A surge of students completes identity and room scans immediately prior to exam start.",
+        "mechanism": "Verification approval processing queues up, delaying exam handoff past the scheduled start.",
+        "user_or_operator_consequence": "Students launch the portal late and lose allocated exam time; instructors are overwhelmed with emergency support requests.",
+        "assumptions": [
+          "Assumption: Exam handoff requires synchronous approval before opening the portal.",
+          "Assumption: Exam timers run on a fixed schedule that does not pause for check-in delays."
+        ],
+        "validation_test": "Simulate 100 concurrent check-in submissions 10 minutes before exam start to measure queue latency and handoff delays."
+      },
+      {
+        "rank": 2,
+        "title": "Identity matching failure on low-grade cameras",
+        "trigger": "Student captures selfie and school ID using a low-resolution or poorly lit webcam.",
+        "mechanism": "Image comparison algorithm fails to match the live selfie against the stored identity record.",
+        "user_or_operator_consequence": "Student is blocked from progressing; instructor receives an influx of disputed verification flags to adjudicate manually.",
+        "assumptions": [
+          "Assumption: Identity verification relies on automated visual feature comparison.",
+          "Assumption: Student identity records on file may have varying image quality or age."
+        ],
+        "validation_test": "Test the identity capture feature with low-quality webcams (e.g., 480p) across diverse lighting conditions to determine false rejection rates."
+      },
+      {
+        "rank": 3,
+        "title": "Room scan rejection in shared living quarters",
+        "trigger": "Room scan detects other people, movement, or household objects in a student's shared space.",
+        "mechanism": "Room scan fails automated validation or gets flagged as an environment violation.",
+        "user_or_operator_consequence": "Student cannot obtain approval before exam start; instructor must manually review room footage while test time burns.",
+        "assumptions": [
+          "Assumption: Room scan validation criteria require an isolated, unshared physical space.",
+          "Assumption: Students in shared housing cannot fully eliminate background presence."
+        ],
+        "validation_test": "Record and evaluate room scans in 25 shared living setups to measure false-positive violation flag rates."
+      },
+      {
+        "rank": 4,
+        "title": "Media upload timeout on low-bandwidth connections",
+        "trigger": "Student attempts to upload high-resolution selfie and room scan video over slow or unstable internet.",
+        "mechanism": "Large payload upload times out or drops packets without resilient retry, halting check-in progression.",
+        "user_or_operator_consequence": "Student is trapped in repeated upload attempts, misses check-in deadline, and suffers reduced or forfeited test time.",
+        "assumptions": [
+          "Assumption: Room scan uploads require continuous high-bandwidth video transmission without chunked fallbacks."
+        ],
+        "validation_test": "Execute the full check-in flow on connections throttled to 500 kbps with 5% packet loss to evaluate timeout and completion rates."
+      },
+      {
+        "rank": 5,
+        "title": "Camera permission lockout blocking check-in entry",
+        "trigger": "Student's browser or operating system denies camera access or camera is locked by another process.",
+        "mechanism": "Client cannot initialize video stream for identity capture or room scan and lacks inline recovery prompts.",
+        "user_or_operator_consequence": "Student is entirely unable to begin verification; low friction tolerance leads to immediate test abandonment and dispute filing.",
+        "assumptions": [
+          "Assumption: The check-in client lacks automated OS-level permission diagnosis and fallback flows."
+        ],
+        "validation_test": "Launch check-in across common browsers with default-denied camera permissions and observe whether the interface guides users to resolution."
+      }
+    ]
+  },
+  "cached": false
+}

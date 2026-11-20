@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_15_sleep_patch",
+  "product_name": "Home Sleep Breathing Patch",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T11:33:07Z",
+  "elapsed_seconds": 52.85,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 22709,
+    "output_tokens": 1420,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 24129
+  },
+  "cost_usd": 0.089427,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_15_sleep_patch\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Patch Detachment During Sleep\",\n      \"trigger\": \"Patient perspires heavily or repeatedly rolls onto the patch side during the 8\u201310 hour wear window\",\n      \"mechanism\": \"Sweat and lateral pressure degrade adhesive bond; patch partially or fully lifts from skin, breaking sensor contact and halting signal logging mid-night without alerting the patient\",\n      \"user_or_operator_consequence\": \"Morning data file contains a truncated or signal-dropout record; sleep technician cannot derive a usable screening result; patient must repeat the test, adding delay and cost\",\n      \"assumptions\": [\"Adhesive is not specifically rated for high-perspiration skin surfaces; no secondary retention mechanism (e.g., wrap or over-tape) is provided\"],\n      \"validation_test\": \"Recruit 20 participants who self-report as heavy sweaters; measure signal-continuity rate and percentage of nights with >15 min dropout across a single overnight wear\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Bluetooth Sync Failure at Morning Upload\",\n      \"trigger\": \"Patient's phone OS has revoked background Bluetooth permissions, the phone is out of range, or battery died overnight\",\n      \"mechanism\": \"Morning sync depends on an active Bluetooth connection and sufficient phone storage; if any dependency is absent the data remains trapped on the patch, which is disposable and may already be discarded\",\n      \"user_or_operator_consequence\": \"Entire night's recording is lost permanently once patch is thrown away; patient receives no result; clinician workflow stalls; test must be repeated\",\n      \"assumptions\": [\"Patch has no wired transfer option; data is not retained on a cloud gateway device independent of the patient's phone; patch does not alert the user before disposal that sync is incomplete\"],\n      \"validation_test\": \"Simulate sync with Bluetooth disabled, phone in airplane mode, and phone storage full (separately); confirm whether the app surfaces a clear pre-disposal warning and whether data remains recoverable on the patch after each condition\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Missed or Misinterpreted Clinically Significant Event\",\n      \"trigger\": \"Clinician or technician treats the screening output as sufficient evidence to rule out a breathing disorder in a patient who actually has intermittent apnea\",\n      \"mechanism\": \"The brief classifies the product as a screening aid, not an emergency monitor; signal quality or algorithm sensitivity may not capture all apnea episodes, especially if the patch detached briefly or the patient slept in an unusual posture; without explicit uncertainty quantification in the report, the technician may treat a 'normal' result as definitive\",\n      \"user_or_operator_consequence\": \"Patient with undetected apnea is not referred for polysomnography; condition progresses; operator faces clinical and regulatory liability\",\n      \"assumptions\": [\"The app report does not include a signal-quality confidence score or flag periods of poor sensor contact; technicians are not provided explicit guidance on when to escalate a 'normal' screening result\"],\n      \"validation_test\": \"Compare patch-derived results against simultaneous in-lab polysomnography in a sample of patients with known mild-to-moderate apnea; measure sensitivity and false-negative rate; check whether signal-quality gaps are flagged in the report\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Self-Application Error Corrupts Signal Baseline\",\n      \"trigger\": \"Patient (friction_tolerance 0.2) places the patch off-center, over clothing wrinkles, or on a body-hair-dense area without reading or understanding the instructions\",\n      \"mechanism\": \"Incorrect patch placement alters the motion and breathing signal amplitude or introduces artefacts; since placement is unassisted and there is no real-time feedback mechanism described, the error goes undetected until data review\",\n      \"user_or_operator_consequence\": \"Technician receives a full-duration but systematically artefacted record; either issues an unreliable report or must flag the study as uninterpretable; patient repeats the test\",\n      \"assumptions\": [\"No companion app step guides or confirms correct patch placement (e.g., via camera check or impedance validation) before logging begins\"],\n      \"validation_test\": \"Conduct a usability study in which 30 participants with no prior medical device experience apply the patch unassisted following only the supplied instructions; assess placement accuracy against a marked reference zone and correlate with signal quality scores\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Battery Exhaustion Before Recording Completes\",\n      \"trigger\": \"Patient applies the patch late (e.g., after midnight) or has an unusually long sleep of 10+ hours, or the patch has been stored near its shelf-life limit\",\n      \"mechanism\": \"If battery capacity is sized exactly for the stated 8\u201310 hour window with no margin, edge-of-spec wear or degraded storage conditions cause the patch to power off before the night ends, silently truncating the log\",\n      \"user_or_operator_consequence\": \"Technician receives a partial recording; depending on when cutoff occurred, the highest-risk sleep stages (early morning REM-heavy cycles) may be absent, reducing screening accuracy\",\n      \"assumptions\": [\"Battery life is not conservatively over-specified beyond the 10-hour maximum; the patch does not store or surface a low-battery warning to the patient during wear; shelf-life degradation rate of the battery is unknown\"],\n      \"validation_test\": \"Subject patches stored at the maximum allowed temperature for the maximum shelf period to a full 10-hour continuous recording; measure remaining capacity margin; also test at 11 hours to confirm graceful truncation with a detectable end-of-data marker in the file\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_15_sleep_patch",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Patch Detachment During Sleep",
+        "trigger": "Patient perspires heavily or repeatedly rolls onto the patch side during the 8\u201310 hour wear window",
+        "mechanism": "Sweat and lateral pressure degrade adhesive bond; patch partially or fully lifts from skin, breaking sensor contact and halting signal logging mid-night without alerting the patient",
+        "user_or_operator_consequence": "Morning data file contains a truncated or signal-dropout record; sleep technician cannot derive a usable screening result; patient must repeat the test, adding delay and cost",
+        "assumptions": [
+          "Adhesive is not specifically rated for high-perspiration skin surfaces; no secondary retention mechanism (e.g., wrap or over-tape) is provided"
+        ],
+        "validation_test": "Recruit 20 participants who self-report as heavy sweaters; measure signal-continuity rate and percentage of nights with >15 min dropout across a single overnight wear"
+      },
+      {
+        "rank": 2,
+        "title": "Bluetooth Sync Failure at Morning Upload",
+        "trigger": "Patient's phone OS has revoked background Bluetooth permissions, the phone is out of range, or battery died overnight",
+        "mechanism": "Morning sync depends on an active Bluetooth connection and sufficient phone storage; if any dependency is absent the data remains trapped on the patch, which is disposable and may already be discarded",
+        "user_or_operator_consequence": "Entire night's recording is lost permanently once patch is thrown away; patient receives no result; clinician workflow stalls; test must be repeated",
+        "assumptions": [
+          "Patch has no wired transfer option; data is not retained on a cloud gateway device independent of the patient's phone; patch does not alert the user before disposal that sync is incomplete"
+        ],
+        "validation_test": "Simulate sync with Bluetooth disabled, phone in airplane mode, and phone storage full (separately); confirm whether the app surfaces a clear pre-disposal warning and whether data remains recoverable on the patch after each condition"
+      },
+      {
+        "rank": 3,
+        "title": "Missed or Misinterpreted Clinically Significant Event",
+        "trigger": "Clinician or technician treats the screening output as sufficient evidence to rule out a breathing disorder in a patient who actually has intermittent apnea",
+        "mechanism": "The brief classifies the product as a screening aid, not an emergency monitor; signal quality or algorithm sensitivity may not capture all apnea episodes, especially if the patch detached briefly or the patient slept in an unusual posture; without explicit uncertainty quantification in the report, the technician may treat a 'normal' result as definitive",
+        "user_or_operator_consequence": "Patient with undetected apnea is not referred for polysomnography; condition progresses; operator faces clinical and regulatory liability",
+        "assumptions": [
+          "The app report does not include a signal-quality confidence score or flag periods of poor sensor contact; technicians are not provided explicit guidance on when to escalate a 'normal' screening result"
+        ],
+        "validation_test": "Compare patch-derived results against simultaneous in-lab polysomnography in a sample of patients with known mild-to-moderate apnea; measure sensitivity and false-negative rate; check whether signal-quality gaps are flagged in the report"
+      },
+      {
+        "rank": 4,
+        "title": "Self-Application Error Corrupts Signal Baseline",
+        "trigger": "Patient (friction_tolerance 0.2) places the patch off-center, over clothing wrinkles, or on a body-hair-dense area without reading or understanding the instructions",
+        "mechanism": "Incorrect patch placement alters the motion and breathing signal amplitude or introduces artefacts; since placement is unassisted and there is no real-time feedback mechanism described, the error goes undetected until data review",
+        "user_or_operator_consequence": "Technician receives a full-duration but systematically artefacted record; either issues an unreliable report or must flag the study as uninterpretable; patient repeats the test",
+        "assumptions": [
+          "No companion app step guides or confirms correct patch placement (e.g., via camera check or impedance validation) before logging begins"
+        ],
+        "validation_test": "Conduct a usability study in which 30 participants with no prior medical device experience apply the patch unassisted following only the supplied instructions; assess placement accuracy against a marked reference zone and correlate with signal quality scores"
+      },
+      {
+        "rank": 5,
+        "title": "Battery Exhaustion Before Recording Completes",
+        "trigger": "Patient applies the patch late (e.g., after midnight) or has an unusually long sleep of 10+ hours, or the patch has been stored near its shelf-life limit",
+        "mechanism": "If battery capacity is sized exactly for the stated 8\u201310 hour window with no margin, edge-of-spec wear or degraded storage conditions cause the patch to power off before the night ends, silently truncating the log",
+        "user_or_operator_consequence": "Technician receives a partial recording; depending on when cutoff occurred, the highest-risk sleep stages (early morning REM-heavy cycles) may be absent, reducing screening accuracy",
+        "assumptions": [
+          "Battery life is not conservatively over-specified beyond the 10-hour maximum; the patch does not store or surface a low-battery warning to the patient during wear; shelf-life degradation rate of the battery is unknown"
+        ],
+        "validation_test": "Subject patches stored at the maximum allowed temperature for the maximum shelf period to a full 10-hour continuous recording; measure remaining capacity margin; also test at 11 hours to confirm graceful truncation with a detectable end-of-data marker in the file"
+      }
+    ]
+  },
+  "cached": false
+}

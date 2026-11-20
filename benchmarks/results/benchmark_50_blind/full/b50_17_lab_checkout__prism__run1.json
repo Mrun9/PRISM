@@ -1,0 +1,85 @@
+{
+  "product_id": "b50_17_lab_checkout",
+  "product_name": "Lab Equipment Checkout",
+  "model_key": "prism",
+  "exact_model_name": "llama-3.3-70b-instruct",
+  "display_name": "PRISM (Llama 3.3 70B Direct)",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:28:16Z",
+  "elapsed_seconds": 23.68,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 537,
+    "prompt_tokens": 506,
+    "total_tokens": 1043
+  },
+  "cost_usd": 0.000723,
+  "raw_response": "```\n{\n  \"product_id\": \"b50_17_lab_checkout\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Overbooking\",\n      \"trigger\": \"Multiple students reserve the same item for the same time\",\n      \"mechanism\": \"System allows overlapping reservations\",\n      \"user_or_operator_consequence\": \"Equipment unavailability\",\n      \"assumptions\": [\"No built-in reservation conflict detection\"],\n      \"validation_test\": \"Attempt to reserve the same item for the same time slot with two different accounts\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Lost Equipment\",\n      \"trigger\": \"Student fails to return equipment\",\n      \"mechanism\": \"Return tracking feature is not used or is ineffective\",\n      \"user_or_operator_consequence\": \"Equipment loss, financial liability\",\n      \"assumptions\": [\"No automated reminders for returns\"],\n      \"validation_test\": \"Check if the system sends reminders for overdue returns and if it has a process for handling lost equipment\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Damage to Equipment\",\n      \"trigger\": \"Student returns damaged equipment\",\n      \"mechanism\": \"Return tracking feature does not accurately record equipment condition\",\n      \"user_or_operator_consequence\": \"Financial liability, equipment downtime\",\n      \"assumptions\": [\"No clear guidelines for condition reporting\"],\n      \"validation_test\": \"Return an item with intentional damage and check if the system accurately records the condition\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Reservation Confusion\",\n      \"trigger\": \"Student misunderstands the pickup window\",\n      \"mechanism\": \"Reservation feature is not user-friendly\",\n      \"user_or_operator_consequence\": \"Student misses pickup window, equipment is not available\",\n      \"assumptions\": [\"No clear instructions for reservation and pickup\"],\n      \"validation_test\": \"Conduct user testing to see if students can easily understand and use the reservation feature\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Inconsistent Availability\",\n      \"trigger\": \"Equipment is borrowed overnight but not available for the next day's classes\",\n      \"mechanism\": \"System does not account for overnight borrowing in availability\",\n      \"user_or_operator_consequence\": \"Equipment unavailability for next day's classes\",\n      \"assumptions\": [\"No consideration for overnight borrowing in the reservation system\"],\n      \"validation_test\": \"Check if the system allows for overnight borrowing and if it updates availability accordingly\"\n    }\n  ]\n}\n```",
+  "parsed_json": {
+    "product_id": "b50_17_lab_checkout",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Overbooking",
+        "trigger": "Multiple students reserve the same item for the same time",
+        "mechanism": "System allows overlapping reservations",
+        "user_or_operator_consequence": "Equipment unavailability",
+        "assumptions": [
+          "No built-in reservation conflict detection"
+        ],
+        "validation_test": "Attempt to reserve the same item for the same time slot with two different accounts"
+      },
+      {
+        "rank": 2,
+        "title": "Lost Equipment",
+        "trigger": "Student fails to return equipment",
+        "mechanism": "Return tracking feature is not used or is ineffective",
+        "user_or_operator_consequence": "Equipment loss, financial liability",
+        "assumptions": [
+          "No automated reminders for returns"
+        ],
+        "validation_test": "Check if the system sends reminders for overdue returns and if it has a process for handling lost equipment"
+      },
+      {
+        "rank": 3,
+        "title": "Damage to Equipment",
+        "trigger": "Student returns damaged equipment",
+        "mechanism": "Return tracking feature does not accurately record equipment condition",
+        "user_or_operator_consequence": "Financial liability, equipment downtime",
+        "assumptions": [
+          "No clear guidelines for condition reporting"
+        ],
+        "validation_test": "Return an item with intentional damage and check if the system accurately records the condition"
+      },
+      {
+        "rank": 4,
+        "title": "Reservation Confusion",
+        "trigger": "Student misunderstands the pickup window",
+        "mechanism": "Reservation feature is not user-friendly",
+        "user_or_operator_consequence": "Student misses pickup window, equipment is not available",
+        "assumptions": [
+          "No clear instructions for reservation and pickup"
+        ],
+        "validation_test": "Conduct user testing to see if students can easily understand and use the reservation feature"
+      },
+      {
+        "rank": 5,
+        "title": "Inconsistent Availability",
+        "trigger": "Equipment is borrowed overnight but not available for the next day's classes",
+        "mechanism": "System does not account for overnight borrowing in availability",
+        "user_or_operator_consequence": "Equipment unavailability for next day's classes",
+        "assumptions": [
+          "No consideration for overnight borrowing in the reservation system"
+        ],
+        "validation_test": "Check if the system allows for overnight borrowing and if it updates availability accordingly"
+      }
+    ]
+  },
+  "cached": false
+}

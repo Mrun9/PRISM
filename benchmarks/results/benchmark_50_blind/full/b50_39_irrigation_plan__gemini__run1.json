@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_39_irrigation_plan",
+  "product_name": "Irrigation Scheduler",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:47:38Z",
+  "elapsed_seconds": 53.14,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25813,
+    "output_tokens": 3836,
+    "thinking_tokens": 2936,
+    "cache_read_tokens": 0,
+    "total_tokens": 29649
+  },
+  "cost_usd": 0.003087,
+  "raw_response": "{\n  \"product_id\": \"b50_39_irrigation_plan\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Valve stuck open on dropped shut-off command\",\n      \"trigger\": \"Intermittent radio connection drops during an active watering cycle.\",\n      \"mechanism\": \"The scheduler's valve-close command fails to reach the valve actuator, leaving the valve open indefinitely.\",\n      \"user_or_operator_consequence\": \"Uncontrolled flooding of the field, depleted water allocation, and the shared pump running continuously.\",\n      \"assumptions\": [\n        \"Valves require an explicit shut-off command rather than executing a local hardware-based fail-safe timeout.\"\n      ],\n      \"validation_test\": \"Sever radio connectivity while a valve is actively running and observe if the valve shuts off automatically or remains open.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Pump pressure drop from overlapping zone schedules\",\n      \"trigger\": \"Scheduler generates overlapping watering windows for multiple fields sharing the same pump.\",\n      \"mechanism\": \"Simultaneously opened valves demand higher aggregate flow than the shared pump can supply, collapsing operating pressure.\",\n      \"user_or_operator_consequence\": \"Inadequate and uneven water delivery across all active fields, with potential pump pressure faults requiring technician intervention.\",\n      \"assumptions\": [\n        \"The scheduling engine optimizes field schedules independently without aggregate pump capacity constraints or mutual exclusion locks.\"\n      ],\n      \"validation_test\": \"Schedule concurrent watering windows for two fields sharing a pump and monitor line pressure and emitter flow across both zones.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Automated watering during mandatory restricted days\",\n      \"trigger\": \"A proposed watering window coincides with a day subject to external water-use restrictions.\",\n      \"mechanism\": \"The recommendation engine schedules and executes valve commands based purely on soil and weather data without checking restriction calendars.\",\n      \"user_or_operator_consequence\": \"Farm manager faces regulatory fines, legal penalties, or revoked water allocations for non-compliance.\",\n      \"assumptions\": [\n        \"The system does not enforce a restriction calendar or automatically block valve actuation on restricted days.\"\n      ],\n      \"validation_test\": \"Mark a test day as restricted in the system's operational parameters and verify whether automated valve open commands are suppressed.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Under-irrigation caused by uncalibrated probe drift\",\n      \"trigger\": \"Soil moisture probe loses calibration and reports higher moisture than actually present.\",\n      \"mechanism\": \"The recommendation algorithm interprets the artificially high moisture readings as adequate and reduces or skips watering windows.\",\n      \"user_or_operator_consequence\": \"Farm manager observes crop water stress and reduced yield despite the software reporting optimal moisture levels.\",\n      \"assumptions\": [\n        \"The software consumes raw probe readings without anomaly detection, cross-validation against weather demand, or calibration health checks.\"\n      ],\n      \"validation_test\": \"Feed an uncalibrated +25% moisture reading into the recommendation pipeline during dry conditions and check if watering windows are suppressed.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Undetected delivery failure from uncoupled flow feedback\",\n      \"trigger\": \"A valve fails to open mechanically or misses a radio command, but flow data is only passively logged.\",\n      \"mechanism\": \"The system records zero measured flow in the usage log without cross-referencing expected versus measured flow in real time to trigger an alert.\",\n      \"user_or_operator_consequence\": \"Crops miss scheduled watering entirely without operator awareness until the farm manager notices visual crop wilting or manually audits past logs.\",\n      \"assumptions\": [\n        \"The usage log records discrepancies asynchronously without evaluating closed-loop flow thresholds to raise immediate delivery alarms.\"\n      ],\n      \"validation_test\": \"Command a valve open with the valve mechanically closed and evaluate whether the system raises an immediate fault alert within the watering window.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_39_irrigation_plan",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Valve stuck open on dropped shut-off command",
+        "trigger": "Intermittent radio connection drops during an active watering cycle.",
+        "mechanism": "The scheduler's valve-close command fails to reach the valve actuator, leaving the valve open indefinitely.",
+        "user_or_operator_consequence": "Uncontrolled flooding of the field, depleted water allocation, and the shared pump running continuously.",
+        "assumptions": [
+          "Valves require an explicit shut-off command rather than executing a local hardware-based fail-safe timeout."
+        ],
+        "validation_test": "Sever radio connectivity while a valve is actively running and observe if the valve shuts off automatically or remains open."
+      },
+      {
+        "rank": 2,
+        "title": "Pump pressure drop from overlapping zone schedules",
+        "trigger": "Scheduler generates overlapping watering windows for multiple fields sharing the same pump.",
+        "mechanism": "Simultaneously opened valves demand higher aggregate flow than the shared pump can supply, collapsing operating pressure.",
+        "user_or_operator_consequence": "Inadequate and uneven water delivery across all active fields, with potential pump pressure faults requiring technician intervention.",
+        "assumptions": [
+          "The scheduling engine optimizes field schedules independently without aggregate pump capacity constraints or mutual exclusion locks."
+        ],
+        "validation_test": "Schedule concurrent watering windows for two fields sharing a pump and monitor line pressure and emitter flow across both zones."
+      },
+      {
+        "rank": 3,
+        "title": "Automated watering during mandatory restricted days",
+        "trigger": "A proposed watering window coincides with a day subject to external water-use restrictions.",
+        "mechanism": "The recommendation engine schedules and executes valve commands based purely on soil and weather data without checking restriction calendars.",
+        "user_or_operator_consequence": "Farm manager faces regulatory fines, legal penalties, or revoked water allocations for non-compliance.",
+        "assumptions": [
+          "The system does not enforce a restriction calendar or automatically block valve actuation on restricted days."
+        ],
+        "validation_test": "Mark a test day as restricted in the system's operational parameters and verify whether automated valve open commands are suppressed."
+      },
+      {
+        "rank": 4,
+        "title": "Under-irrigation caused by uncalibrated probe drift",
+        "trigger": "Soil moisture probe loses calibration and reports higher moisture than actually present.",
+        "mechanism": "The recommendation algorithm interprets the artificially high moisture readings as adequate and reduces or skips watering windows.",
+        "user_or_operator_consequence": "Farm manager observes crop water stress and reduced yield despite the software reporting optimal moisture levels.",
+        "assumptions": [
+          "The software consumes raw probe readings without anomaly detection, cross-validation against weather demand, or calibration health checks."
+        ],
+        "validation_test": "Feed an uncalibrated +25% moisture reading into the recommendation pipeline during dry conditions and check if watering windows are suppressed."
+      },
+      {
+        "rank": 5,
+        "title": "Undetected delivery failure from uncoupled flow feedback",
+        "trigger": "A valve fails to open mechanically or misses a radio command, but flow data is only passively logged.",
+        "mechanism": "The system records zero measured flow in the usage log without cross-referencing expected versus measured flow in real time to trigger an alert.",
+        "user_or_operator_consequence": "Crops miss scheduled watering entirely without operator awareness until the farm manager notices visual crop wilting or manually audits past logs.",
+        "assumptions": [
+          "The usage log records discrepancies asynchronously without evaluating closed-loop flow thresholds to raise immediate delivery alarms."
+        ],
+        "validation_test": "Command a valve open with the valve mechanically closed and evaluate whether the system raises an immediate fault alert within the watering window."
+      }
+    ]
+  },
+  "cached": false
+}

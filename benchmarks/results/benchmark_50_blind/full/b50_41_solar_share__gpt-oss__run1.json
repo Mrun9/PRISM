@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_41_solar_share",
+  "product_name": "Community Solar Portal",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:48:51Z",
+  "elapsed_seconds": 5.49,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1268,
+    "prompt_tokens": 356,
+    "total_tokens": 1624,
+    "completion_tokens_details": {
+      "reasoning_tokens": 572
+    }
+  },
+  "cost_usd": 0.002496,
+  "raw_response": "{\n  \"product_id\": \"b50_41_solar_share\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Incorrect credit calculations\",\n      \"trigger\": \"Daily generation data feed from the solar operator fails or returns corrupted values\",\n      \"mechanism\": \"Portal uses the faulty feed to compute credits, producing overstated or understated balances\",\n      \"user_or_operator_consequence\": \"Subscribers see wrong credit totals and may make financial decisions based on inaccurate information\",\n      \"assumptions\": [\n        \"The portal relies on an external API for real\u2011time generation data\"\n      ],\n      \"validation_test\": \"Inject corrupted data into the feed and verify that displayed credits diverge from the expected correct values\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Unauthorized account access\",\n      \"trigger\": \"Login endpoint permits credential\u2011stuffing or session\u2011fixation attacks\",\n      \"mechanism\": \"Weak authentication allows attackers to hijack subscriber accounts\",\n      \"user_or_operator_consequence\": \"Personal usage data and credit history are exposed, enabling potential fraud or privacy breaches\",\n      \"assumptions\": [\n        \"Authentication is password\u2011only with no multi\u2011factor verification\"\n      ],\n      \"validation_test\": \"Conduct a penetration test that attempts credential stuffing and checks for successful logins without MFA\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Service outage under load\",\n      \"trigger\": \"Peak usage period (e.g., billing cycle) generates a surge of concurrent users\",\n      \"mechanism\": \"Server resources are exhausted, causing the portal to become unavailable\",\n      \"user_or_operator_consequence\": \"Subscribers cannot view credits or savings, leading to frustration and increased support calls\",\n      \"assumptions\": [\n        \"Hosting environment does not automatically scale with traffic\"\n      ],\n      \"validation_test\": \"Run a load test simulating the expected peak concurrent user count and monitor response times and error rates\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Misleading estimated savings\",\n      \"trigger\": \"Utility rate data used in the savings algorithm is outdated or not refreshed\",\n      \"mechanism\": \"Savings are calculated with an old rate, inflating the projected monetary benefit\",\n      \"user_or_operator_consequence\": \"Subscribers overestimate their financial return and may later feel misled, affecting retention\",\n      \"assumptions\": [\n        \"Savings calculations pull utility rates from a manually updated source\"\n      ],\n      \"validation_test\": \"Compare portal\u2011displayed savings against a calculation using the current utility rate to detect discrepancies\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Inaccessible user interface\",\n      \"trigger\": \"UI components lack proper ARIA labels and keyboard navigation support\",\n      \"mechanism\": \"Screen readers cannot convey critical information, and users cannot navigate without a mouse\",\n      \"user_or_operator_consequence\": \"Visually impaired users are unable to view their credits, violating accessibility standards and potentially legal requirements\",\n      \"assumptions\": [\n        \"The front\u2011end was built without systematic WCAG compliance checks\"\n      ],\n      \"validation_test\": \"Run an automated accessibility audit (e.g., axe or Lighthouse) and verify that no critical violations remain\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_41_solar_share",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Incorrect credit calculations",
+        "trigger": "Daily generation data feed from the solar operator fails or returns corrupted values",
+        "mechanism": "Portal uses the faulty feed to compute credits, producing overstated or understated balances",
+        "user_or_operator_consequence": "Subscribers see wrong credit totals and may make financial decisions based on inaccurate information",
+        "assumptions": [
+          "The portal relies on an external API for real\u2011time generation data"
+        ],
+        "validation_test": "Inject corrupted data into the feed and verify that displayed credits diverge from the expected correct values"
+      },
+      {
+        "rank": 2,
+        "title": "Unauthorized account access",
+        "trigger": "Login endpoint permits credential\u2011stuffing or session\u2011fixation attacks",
+        "mechanism": "Weak authentication allows attackers to hijack subscriber accounts",
+        "user_or_operator_consequence": "Personal usage data and credit history are exposed, enabling potential fraud or privacy breaches",
+        "assumptions": [
+          "Authentication is password\u2011only with no multi\u2011factor verification"
+        ],
+        "validation_test": "Conduct a penetration test that attempts credential stuffing and checks for successful logins without MFA"
+      },
+      {
+        "rank": 3,
+        "title": "Service outage under load",
+        "trigger": "Peak usage period (e.g., billing cycle) generates a surge of concurrent users",
+        "mechanism": "Server resources are exhausted, causing the portal to become unavailable",
+        "user_or_operator_consequence": "Subscribers cannot view credits or savings, leading to frustration and increased support calls",
+        "assumptions": [
+          "Hosting environment does not automatically scale with traffic"
+        ],
+        "validation_test": "Run a load test simulating the expected peak concurrent user count and monitor response times and error rates"
+      },
+      {
+        "rank": 4,
+        "title": "Misleading estimated savings",
+        "trigger": "Utility rate data used in the savings algorithm is outdated or not refreshed",
+        "mechanism": "Savings are calculated with an old rate, inflating the projected monetary benefit",
+        "user_or_operator_consequence": "Subscribers overestimate their financial return and may later feel misled, affecting retention",
+        "assumptions": [
+          "Savings calculations pull utility rates from a manually updated source"
+        ],
+        "validation_test": "Compare portal\u2011displayed savings against a calculation using the current utility rate to detect discrepancies"
+      },
+      {
+        "rank": 5,
+        "title": "Inaccessible user interface",
+        "trigger": "UI components lack proper ARIA labels and keyboard navigation support",
+        "mechanism": "Screen readers cannot convey critical information, and users cannot navigate without a mouse",
+        "user_or_operator_consequence": "Visually impaired users are unable to view their credits, violating accessibility standards and potentially legal requirements",
+        "assumptions": [
+          "The front\u2011end was built without systematic WCAG compliance checks"
+        ],
+        "validation_test": "Run an automated accessibility audit (e.g., axe or Lighthouse) and verify that no critical violations remain"
+      }
+    ]
+  },
+  "cached": false
+}

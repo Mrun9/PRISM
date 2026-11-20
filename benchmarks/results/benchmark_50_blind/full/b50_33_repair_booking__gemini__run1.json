@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_33_repair_booking",
+  "product_name": "Home Repair Booking",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:42:11Z",
+  "elapsed_seconds": 55.56,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25623,
+    "output_tokens": 3928,
+    "thinking_tokens": 2929,
+    "cache_read_tokens": 0,
+    "total_tokens": 29551
+  },
+  "cost_usd": 0.0031,
+  "raw_response": "{\n  \"product_id\": \"b50_33_repair_booking\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Cascading visit window breach\",\n      \"trigger\": \"A technician encounters transit delays or uncovers additional work during an earlier appointment.\",\n      \"mechanism\": \"The booking system assigns consecutive visit windows without dynamic duration buffers, causing preceding delays to push the technician's arrival past the booked arrival window.\",\n      \"user_or_operator_consequence\": \"Homeowner misses work while waiting or cancels due to low friction tolerance (0.2); operators face compounding schedule disruptions and cancellation costs across subsequent jobs.\",\n      \"assumptions\": [\n        \"Visit windows require the homeowner to be present in person.\",\n        \"Technicians are routed linearly across multiple appointments in a single day.\"\n      ],\n      \"validation_test\": \"Run a multi-stop pilot route where earlier appointments are intentionally extended by 30 minutes, measuring downstream arrival punctuality.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"On-site estimate invalidation\",\n      \"trigger\": \"Technician inspects the problem in person and uncovers underlying defects undetectable via intake photos and text.\",\n      \"mechanism\": \"The initial estimate was generated solely from non-expert homeowner descriptions and visual media, making the quote inaccurate whenever hidden physical work is required.\",\n      \"user_or_operator_consequence\": \"Homeowner experiences price shock and rejects the revised quote after having arranged time off work; technician loses billable travel and diagnostic time.\",\n      \"assumptions\": [\n        \"The estimate shown during intake is perceived by the homeowner as a binding or narrow price range.\",\n        \"Homeowners cannot diagnose internal mechanical or structural issues from surface photos.\"\n      ],\n      \"validation_test\": \"Compare initial photo-based intake estimates against post-inspection scopes for 30 consecutive repairs to calculate quote revision frequency.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Unprepared technician dispatch\",\n      \"trigger\": \"Intake photos and descriptions lack specific technical identifiers such as equipment model, part number, or failure type.\",\n      \"mechanism\": \"The booking feature matches technicians based on schedule availability rather than parts inventory or specific specialization required for the specific job.\",\n      \"user_or_operator_consequence\": \"Technician arrives on site unable to complete the repair on the first visit; homeowner must arrange and wait for a second appointment, conflicting with work schedules.\",\n      \"assumptions\": [\n        \"Technicians do not carry universal parts inventory in their vehicles.\",\n        \"Booking logic assigns availability without verifying specific tooling or parts match.\"\n      ],\n      \"validation_test\": \"Audit the first-visit resolution rate and part-shortage incident rate across a sample of 50 completed bookings.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Non-work window availability bottleneck\",\n      \"trigger\": \"Homeowners disproportionately select visit windows outside standard business hours to avoid missing work.\",\n      \"mechanism\": \"Available technician supply is concentrated during normal business hours, creating an acute supply-demand imbalance during morning and evening windows.\",\n      \"user_or_operator_consequence\": \"Homeowners find no acceptable visit windows during booking and abandon the flow (friction tolerance 0.2); technician capacity during midday remains underutilized.\",\n      \"assumptions\": [\n        \"Homeowners are predominantly employed during standard business hours.\",\n        \"Technician working hours follow standard daytime labor schedules.\"\n      ],\n      \"validation_test\": \"Track booking abandonment rates at the visit-window selection screen segmented by requested time of day.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Expanded scope scheduling deadlock\",\n      \"trigger\": \"Uncovered additional work requires substantial extra labor time that exceeds the remaining allocated visit window.\",\n      \"mechanism\": \"The platform lacks an automated protocol to approve additional on-site scope while reassigning or rescheduling the technician's subsequent booked appointments.\",\n      \"user_or_operator_consequence\": \"Technician must choose between leaving the current job incomplete or abandoning downstream booked customers; operators must execute emergency manual reassignments.\",\n      \"assumptions\": [\n        \"Technicians have another customer scheduled immediately following the visit window.\",\n        \"The booking platform cannot dynamically reroute downstream appointments in real time.\"\n      ],\n      \"validation_test\": \"Simulate an on-site scope doubling during a scheduled appointment and track operator intervention time and downstream customer impact.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_33_repair_booking",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Cascading visit window breach",
+        "trigger": "A technician encounters transit delays or uncovers additional work during an earlier appointment.",
+        "mechanism": "The booking system assigns consecutive visit windows without dynamic duration buffers, causing preceding delays to push the technician's arrival past the booked arrival window.",
+        "user_or_operator_consequence": "Homeowner misses work while waiting or cancels due to low friction tolerance (0.2); operators face compounding schedule disruptions and cancellation costs across subsequent jobs.",
+        "assumptions": [
+          "Visit windows require the homeowner to be present in person.",
+          "Technicians are routed linearly across multiple appointments in a single day."
+        ],
+        "validation_test": "Run a multi-stop pilot route where earlier appointments are intentionally extended by 30 minutes, measuring downstream arrival punctuality."
+      },
+      {
+        "rank": 2,
+        "title": "On-site estimate invalidation",
+        "trigger": "Technician inspects the problem in person and uncovers underlying defects undetectable via intake photos and text.",
+        "mechanism": "The initial estimate was generated solely from non-expert homeowner descriptions and visual media, making the quote inaccurate whenever hidden physical work is required.",
+        "user_or_operator_consequence": "Homeowner experiences price shock and rejects the revised quote after having arranged time off work; technician loses billable travel and diagnostic time.",
+        "assumptions": [
+          "The estimate shown during intake is perceived by the homeowner as a binding or narrow price range.",
+          "Homeowners cannot diagnose internal mechanical or structural issues from surface photos."
+        ],
+        "validation_test": "Compare initial photo-based intake estimates against post-inspection scopes for 30 consecutive repairs to calculate quote revision frequency."
+      },
+      {
+        "rank": 3,
+        "title": "Unprepared technician dispatch",
+        "trigger": "Intake photos and descriptions lack specific technical identifiers such as equipment model, part number, or failure type.",
+        "mechanism": "The booking feature matches technicians based on schedule availability rather than parts inventory or specific specialization required for the specific job.",
+        "user_or_operator_consequence": "Technician arrives on site unable to complete the repair on the first visit; homeowner must arrange and wait for a second appointment, conflicting with work schedules.",
+        "assumptions": [
+          "Technicians do not carry universal parts inventory in their vehicles.",
+          "Booking logic assigns availability without verifying specific tooling or parts match."
+        ],
+        "validation_test": "Audit the first-visit resolution rate and part-shortage incident rate across a sample of 50 completed bookings."
+      },
+      {
+        "rank": 4,
+        "title": "Non-work window availability bottleneck",
+        "trigger": "Homeowners disproportionately select visit windows outside standard business hours to avoid missing work.",
+        "mechanism": "Available technician supply is concentrated during normal business hours, creating an acute supply-demand imbalance during morning and evening windows.",
+        "user_or_operator_consequence": "Homeowners find no acceptable visit windows during booking and abandon the flow (friction tolerance 0.2); technician capacity during midday remains underutilized.",
+        "assumptions": [
+          "Homeowners are predominantly employed during standard business hours.",
+          "Technician working hours follow standard daytime labor schedules."
+        ],
+        "validation_test": "Track booking abandonment rates at the visit-window selection screen segmented by requested time of day."
+      },
+      {
+        "rank": 5,
+        "title": "Expanded scope scheduling deadlock",
+        "trigger": "Uncovered additional work requires substantial extra labor time that exceeds the remaining allocated visit window.",
+        "mechanism": "The platform lacks an automated protocol to approve additional on-site scope while reassigning or rescheduling the technician's subsequent booked appointments.",
+        "user_or_operator_consequence": "Technician must choose between leaving the current job incomplete or abandoning downstream booked customers; operators must execute emergency manual reassignments.",
+        "assumptions": [
+          "Technicians have another customer scheduled immediately following the visit window.",
+          "The booking platform cannot dynamically reroute downstream appointments in real time."
+        ],
+        "validation_test": "Simulate an on-site scope doubling during a scheduled appointment and track operator intervention time and downstream customer impact."
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,93 @@
+{
+  "product_id": "b50_04_leak_valve",
+  "product_name": "Automatic Leak Shutoff",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:15:55Z",
+  "elapsed_seconds": 3.88,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 961,
+    "prompt_tokens": 708,
+    "total_tokens": 1669,
+    "completion_tokens_details": {
+      "reasoning_tokens": 279
+    }
+  },
+  "cost_usd": 0.002155,
+  "raw_response": "{\n  \"product_id\": \"b50_04_leak_valve\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Sensor battery depletion\",\n      \"trigger\": \"Battery voltage falls below sensor operating threshold\",\n      \"mechanism\": \"Sensor stops reporting moisture, so hub never receives leak signal\",\n      \"user_or_operator_consequence\": \"Water leak goes undetected, causing property damage\",\n      \"assumptions\": [\"Sensor has no low\u2011battery alert to user\", \"Battery life is limited and not regularly checked\"],\n      \"validation_test\": \"Drain a sensor battery to 0\u202f% and verify that a simulated leak does not trigger valve closure\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Insufficient motor torque for stiff valves\",\n      \"trigger\": \"Valve stem offers resistance beyond motor\u2019s rated torque\",\n      \"mechanism\": \"Motor stalls or rotates insufficiently, leaving valve partially open\",\n      \"user_or_operator_consequence\": \"Water continues to flow despite leak detection, leading to flooding\",\n      \"assumptions\": [\"Older homes may have high\u2011friction valve seats\", \"Motor torque spec is fixed and not adjustable\"],\n      \"validation_test\": \"Install the controller on a deliberately stiff valve and measure closure percentage under load\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Wi\u2011Fi connectivity loss\",\n      \"trigger\": \"Hub loses connection to home router or sensor loses link to hub\",\n      \"mechanism\": \"Leak event cannot be transmitted to valve controller\",\n      \"user_or_operator_consequence\": \"Valve remains open during a leak, causing water damage\",\n      \"assumptions\": [\"System relies solely on Wi\u2011Fi for communication\", \"No fallback radio protocol is provided\"],\n      \"validation_test\": \"Disconnect the hub from Wi\u2011Fi during a simulated leak and observe whether the valve closes\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"False\u2011positive moisture alerts\",\n      \"trigger\": \"Sensor misinterprets humidity, condensation, or cleaning water as a leak\",\n      \"mechanism\": \"Hub commands valve to close unnecessarily\",\n      \"user_or_operator_consequence\": \"Homeowner experiences unexpected water shut\u2011off, may ignore future alerts, risking missed real leaks\",\n      \"assumptions\": [\"Sensor threshold is not adaptive to ambient conditions\", \"Alert fatigue leads to user desensitization\"],\n      \"validation_test\": \"Expose sensor to high humidity without actual water and verify that the system triggers a shut\u2011off\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Manual override not reset\",\n      \"trigger\": \"User engages manual override to restore water but fails to re\u2011engage automatic mode\",\n      \"mechanism\": \"System remains in manual state, ignoring future sensor signals\",\n      \"user_or_operator_consequence\": \"Subsequent leaks are not shut off automatically, leading to prolonged water damage\",\n      \"assumptions\": [\"Override button does not provide clear feedback or reminder\", \"No automatic timeout for manual mode\"],\n      \"validation_test\": \"Activate manual override after a leak, then simulate a second leak without resetting; confirm valve does not close\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_04_leak_valve",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Sensor battery depletion",
+        "trigger": "Battery voltage falls below sensor operating threshold",
+        "mechanism": "Sensor stops reporting moisture, so hub never receives leak signal",
+        "user_or_operator_consequence": "Water leak goes undetected, causing property damage",
+        "assumptions": [
+          "Sensor has no low\u2011battery alert to user",
+          "Battery life is limited and not regularly checked"
+        ],
+        "validation_test": "Drain a sensor battery to 0\u202f% and verify that a simulated leak does not trigger valve closure"
+      },
+      {
+        "rank": 2,
+        "title": "Insufficient motor torque for stiff valves",
+        "trigger": "Valve stem offers resistance beyond motor\u2019s rated torque",
+        "mechanism": "Motor stalls or rotates insufficiently, leaving valve partially open",
+        "user_or_operator_consequence": "Water continues to flow despite leak detection, leading to flooding",
+        "assumptions": [
+          "Older homes may have high\u2011friction valve seats",
+          "Motor torque spec is fixed and not adjustable"
+        ],
+        "validation_test": "Install the controller on a deliberately stiff valve and measure closure percentage under load"
+      },
+      {
+        "rank": 3,
+        "title": "Wi\u2011Fi connectivity loss",
+        "trigger": "Hub loses connection to home router or sensor loses link to hub",
+        "mechanism": "Leak event cannot be transmitted to valve controller",
+        "user_or_operator_consequence": "Valve remains open during a leak, causing water damage",
+        "assumptions": [
+          "System relies solely on Wi\u2011Fi for communication",
+          "No fallback radio protocol is provided"
+        ],
+        "validation_test": "Disconnect the hub from Wi\u2011Fi during a simulated leak and observe whether the valve closes"
+      },
+      {
+        "rank": 4,
+        "title": "False\u2011positive moisture alerts",
+        "trigger": "Sensor misinterprets humidity, condensation, or cleaning water as a leak",
+        "mechanism": "Hub commands valve to close unnecessarily",
+        "user_or_operator_consequence": "Homeowner experiences unexpected water shut\u2011off, may ignore future alerts, risking missed real leaks",
+        "assumptions": [
+          "Sensor threshold is not adaptive to ambient conditions",
+          "Alert fatigue leads to user desensitization"
+        ],
+        "validation_test": "Expose sensor to high humidity without actual water and verify that the system triggers a shut\u2011off"
+      },
+      {
+        "rank": 5,
+        "title": "Manual override not reset",
+        "trigger": "User engages manual override to restore water but fails to re\u2011engage automatic mode",
+        "mechanism": "System remains in manual state, ignoring future sensor signals",
+        "user_or_operator_consequence": "Subsequent leaks are not shut off automatically, leading to prolonged water damage",
+        "assumptions": [
+          "Override button does not provide clear feedback or reminder",
+          "No automatic timeout for manual mode"
+        ],
+        "validation_test": "Activate manual override after a leak, then simulate a second leak without resetting; confirm valve does not close"
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,93 @@
+{
+  "product_id": "b50_33_repair_booking",
+  "product_name": "Home Repair Booking",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:41:52Z",
+  "elapsed_seconds": 6.35,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1449,
+    "prompt_tokens": 546,
+    "total_tokens": 1995,
+    "completion_tokens_details": {
+      "reasoning_tokens": 624
+    }
+  },
+  "cost_usd": 0.002936,
+  "raw_response": "{\n  \"product_id\": \"b50_33_repair_booking\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Photo upload failure\",\n      \"trigger\": \"User attempts to attach a photo and the upload is rejected or times out\",\n      \"mechanism\": \"Client\u2011side validation or server rejects the file, UI does not surface a clear error, so the photo is lost\",\n      \"user_or_operator_consequence\": \"Technician receives only text, leading to inaccurate estimate and possible surprise cost for the homeowner\",\n      \"assumptions\": [\n        \"The platform includes a photo\u2011upload component\",\n        \"Network conditions can be poor or file formats unsupported\"\n      ],\n      \"validation_test\": \"Attempt to upload a large image on a throttled connection and verify that an explicit error is shown and the job proceeds without the photo\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Double\u2011booking of a technician\",\n      \"trigger\": \"Two bookings are created within seconds using the same availability flag\",\n      \"mechanism\": \"Stale availability data or race condition causes the scheduler to assign the same technician to overlapping windows\",\n      \"user_or_operator_consequence\": \"Homeowner\u2019s window is missed or delayed, causing frustration and potential loss of trust\",\n      \"assumptions\": [\n        \"Technician status is updated in near\u2011real time via a mobile app\",\n        \"The scheduler reads availability from a shared store without locking\"\n      ],\n      \"validation_test\": \"Create two booking requests for the same technician back\u2011to\u2011back and confirm whether both are assigned\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Estimate not shown before confirmation\",\n      \"trigger\": \"User proceeds from job intake to booking without a visible cost estimate\",\n      \"mechanism\": \"UI flow allows confirmation before the estimate API response is rendered or the estimate step is skipped\",\n      \"user_or_operator_consequence\": \"Homeowner commits to a service and later receives a higher price, leading to cancellations or disputes\",\n      \"assumptions\": [\n        \"Estimate generation is a separate asynchronous step\",\n        \"The confirmation screen can be reached without waiting for that step\"\n      ],\n      \"validation_test\": \"Navigate the booking flow with a mock estimate delay and verify that the final confirmation page displays the cost\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Inability to adjust price for discovered extra work\",\n      \"trigger\": \"Technician identifies additional repairs upon arrival\",\n      \"mechanism\": \"The platform only supports a single pre\u2011approved estimate and lacks a workflow for on\u2011site price changes\",\n      \"user_or_operator_consequence\": \"Homeowner is either forced to pay unexpected extra charges or the job is halted, causing dissatisfaction\",\n      \"assumptions\": [\n        \"No in\u2011app mechanism exists for post\u2011booking estimate updates\",\n        \"Technician cannot submit a new quote through the system\"\n      ],\n      \"validation_test\": \"Simulate a technician adding an extra task in the app and observe whether the system permits a price amendment and homeowner approval\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Insufficient travel buffer in scheduling\",\n      \"trigger\": \"Homeowner selects a narrow visit window (e.g., 1\u202fhour) between two existing jobs\",\n      \"mechanism\": \"Booking algorithm considers only technician availability, not travel time between locations\",\n      \"user_or_operator_consequence\": \"Technician arrives late, homeowner misses work or must reschedule, increasing friction\",\n      \"assumptions\": [\n        \"Technician locations are known but not factored into window calculations\",\n        \"Travel time can exceed the selected window for back\u2011to\u2011back jobs\"\n      ],\n      \"validation_test\": \"Create consecutive bookings with 1\u2011hour windows in distant locations and measure actual arrival times versus scheduled windows\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_33_repair_booking",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Photo upload failure",
+        "trigger": "User attempts to attach a photo and the upload is rejected or times out",
+        "mechanism": "Client\u2011side validation or server rejects the file, UI does not surface a clear error, so the photo is lost",
+        "user_or_operator_consequence": "Technician receives only text, leading to inaccurate estimate and possible surprise cost for the homeowner",
+        "assumptions": [
+          "The platform includes a photo\u2011upload component",
+          "Network conditions can be poor or file formats unsupported"
+        ],
+        "validation_test": "Attempt to upload a large image on a throttled connection and verify that an explicit error is shown and the job proceeds without the photo"
+      },
+      {
+        "rank": 2,
+        "title": "Double\u2011booking of a technician",
+        "trigger": "Two bookings are created within seconds using the same availability flag",
+        "mechanism": "Stale availability data or race condition causes the scheduler to assign the same technician to overlapping windows",
+        "user_or_operator_consequence": "Homeowner\u2019s window is missed or delayed, causing frustration and potential loss of trust",
+        "assumptions": [
+          "Technician status is updated in near\u2011real time via a mobile app",
+          "The scheduler reads availability from a shared store without locking"
+        ],
+        "validation_test": "Create two booking requests for the same technician back\u2011to\u2011back and confirm whether both are assigned"
+      },
+      {
+        "rank": 3,
+        "title": "Estimate not shown before confirmation",
+        "trigger": "User proceeds from job intake to booking without a visible cost estimate",
+        "mechanism": "UI flow allows confirmation before the estimate API response is rendered or the estimate step is skipped",
+        "user_or_operator_consequence": "Homeowner commits to a service and later receives a higher price, leading to cancellations or disputes",
+        "assumptions": [
+          "Estimate generation is a separate asynchronous step",
+          "The confirmation screen can be reached without waiting for that step"
+        ],
+        "validation_test": "Navigate the booking flow with a mock estimate delay and verify that the final confirmation page displays the cost"
+      },
+      {
+        "rank": 4,
+        "title": "Inability to adjust price for discovered extra work",
+        "trigger": "Technician identifies additional repairs upon arrival",
+        "mechanism": "The platform only supports a single pre\u2011approved estimate and lacks a workflow for on\u2011site price changes",
+        "user_or_operator_consequence": "Homeowner is either forced to pay unexpected extra charges or the job is halted, causing dissatisfaction",
+        "assumptions": [
+          "No in\u2011app mechanism exists for post\u2011booking estimate updates",
+          "Technician cannot submit a new quote through the system"
+        ],
+        "validation_test": "Simulate a technician adding an extra task in the app and observe whether the system permits a price amendment and homeowner approval"
+      },
+      {
+        "rank": 5,
+        "title": "Insufficient travel buffer in scheduling",
+        "trigger": "Homeowner selects a narrow visit window (e.g., 1\u202fhour) between two existing jobs",
+        "mechanism": "Booking algorithm considers only technician availability, not travel time between locations",
+        "user_or_operator_consequence": "Technician arrives late, homeowner misses work or must reschedule, increasing friction",
+        "assumptions": [
+          "Technician locations are known but not factored into window calculations",
+          "Travel time can exceed the selected window for back\u2011to\u2011back jobs"
+        ],
+        "validation_test": "Create consecutive bookings with 1\u2011hour windows in distant locations and measure actual arrival times versus scheduled windows"
+      }
+    ]
+  },
+  "cached": false
+}

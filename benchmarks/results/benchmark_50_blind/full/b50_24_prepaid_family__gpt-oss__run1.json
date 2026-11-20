@@ -1,0 +1,93 @@
+{
+  "product_id": "b50_24_prepaid_family",
+  "product_name": "Family Prepaid Card",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:34:16Z",
+  "elapsed_seconds": 9.04,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1120,
+    "prompt_tokens": 695,
+    "total_tokens": 1815,
+    "completion_tokens_details": {
+      "reasoning_tokens": 236
+    }
+  },
+  "cost_usd": 0.002433,
+  "raw_response": "{\n  \"product_id\": \"b50_24_prepaid_family\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Stale balance display\",\n      \"trigger\": \"Card processor fails to push a recent transaction update within the sync window\",\n      \"mechanism\": \"The app shows an outdated balance because it relies on real\u2011time processor callbacks; the actual card balance is lower\",\n      \"user_or_operator_consequence\": \"Guardian believes funds remain and loads more, teen\u2019s card is declined unexpectedly\",\n      \"assumptions\": [\n        \"Balance sync depends on immediate processor notifications\",\n        \"Apps do not re\u2011query the processor on demand\"\n      ],\n      \"validation_test\": \"Simulate a purchase, then deliberately block the processor callback for 10\u202fmin and verify the app still shows the pre\u2011purchase balance\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Incorrect merchant\u2011category blocking\",\n      \"trigger\": \"Merchant classification service returns a wrong category for a vendor\",\n      \"mechanism\": \"Spending rules compare the returned category to the guardian\u2019s block list; a mis\u2011classified merchant bypasses the block or a legitimate merchant is blocked\",\n      \"user_or_operator_consequence\": \"Teen can purchase prohibited items or is denied for allowed purchases, causing frustration and potential rule\u2011violation\",\n      \"assumptions\": [\n        \"Spending rules depend on a single external classification feed\",\n        \"No fallback manual override is provided\"\n      ],\n      \"validation_test\": \"Process a transaction at a known merchant whose category is intentionally mis\u2011labelled in the classification API and observe whether the rule is applied correctly\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Top\u2011up delay due to bank settlement lag\",\n      \"trigger\": \"Guardian initiates a bank transfer but the settlement takes longer than expected\",\n      \"mechanism\": \"The system credits the card only after the bank reports settlement; until then the card balance remains unchanged\",\n      \"user_or_operator_consequence\": \"Teen attempts to spend immediately after a top\u2011up and receives a decline, leading to perceived unreliability\",\n      \"assumptions\": [\n        \"Top\u2011up credit is gated on bank settlement confirmation\",\n        \"No provisional credit is offered\"\n      ],\n      \"validation_test\": \"Initiate a top\u2011up using a test bank that is configured to delay settlement for 24\u202fh and attempt a purchase after 1\u202fh\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Offline transit transaction failure\",\n      \"trigger\": \"Card is used at an offline transit terminal while the stored balance is insufficient for the fare\",\n      \"mechanism\": \"The terminal cannot verify the current balance in real time; it relies on the last synced amount, which may be outdated due to prior spend or delayed top\u2011up\",\n      \"user_or_operator_consequence\": \"Teen\u2019s card is rejected at the gate, causing missed rides and potential embarrassment\",\n      \"assumptions\": [\n        \"Offline terminals do not support real\u2011time balance queries\",\n        \"The card\u2019s stored balance is only updated when a sync occurs\"\n      ],\n      \"validation_test\": \"Load the card, make an online purchase that reduces the balance, then attempt a transit tap\u2011on at an offline terminal without a recent sync\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Multi\u2011guardian state conflict\",\n      \"trigger\": \"Two guardians simultaneously edit spending rules or initiate top\u2011ups for the same card\",\n      \"mechanism\": \"Concurrent updates overwrite each other because the backend lacks proper versioning or locking, resulting in an inconsistent rule set or balance\",\n      \"user_or_operator_consequence\": \"Guardian sees unexpected limits or balance, teen experiences random declines or unauthorized spending\",\n      \"assumptions\": [\n        \"The system allows parallel edits without conflict resolution\",\n        \"Changes are applied on a last\u2011write\u2011wins basis\"\n      ],\n      \"validation_test\": \"From two separate admin sessions, have Guardian A add a $50 limit while Guardian B removes the same limit at the same time; then check the final rule state and card behavior\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_24_prepaid_family",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Stale balance display",
+        "trigger": "Card processor fails to push a recent transaction update within the sync window",
+        "mechanism": "The app shows an outdated balance because it relies on real\u2011time processor callbacks; the actual card balance is lower",
+        "user_or_operator_consequence": "Guardian believes funds remain and loads more, teen\u2019s card is declined unexpectedly",
+        "assumptions": [
+          "Balance sync depends on immediate processor notifications",
+          "Apps do not re\u2011query the processor on demand"
+        ],
+        "validation_test": "Simulate a purchase, then deliberately block the processor callback for 10\u202fmin and verify the app still shows the pre\u2011purchase balance"
+      },
+      {
+        "rank": 2,
+        "title": "Incorrect merchant\u2011category blocking",
+        "trigger": "Merchant classification service returns a wrong category for a vendor",
+        "mechanism": "Spending rules compare the returned category to the guardian\u2019s block list; a mis\u2011classified merchant bypasses the block or a legitimate merchant is blocked",
+        "user_or_operator_consequence": "Teen can purchase prohibited items or is denied for allowed purchases, causing frustration and potential rule\u2011violation",
+        "assumptions": [
+          "Spending rules depend on a single external classification feed",
+          "No fallback manual override is provided"
+        ],
+        "validation_test": "Process a transaction at a known merchant whose category is intentionally mis\u2011labelled in the classification API and observe whether the rule is applied correctly"
+      },
+      {
+        "rank": 3,
+        "title": "Top\u2011up delay due to bank settlement lag",
+        "trigger": "Guardian initiates a bank transfer but the settlement takes longer than expected",
+        "mechanism": "The system credits the card only after the bank reports settlement; until then the card balance remains unchanged",
+        "user_or_operator_consequence": "Teen attempts to spend immediately after a top\u2011up and receives a decline, leading to perceived unreliability",
+        "assumptions": [
+          "Top\u2011up credit is gated on bank settlement confirmation",
+          "No provisional credit is offered"
+        ],
+        "validation_test": "Initiate a top\u2011up using a test bank that is configured to delay settlement for 24\u202fh and attempt a purchase after 1\u202fh"
+      },
+      {
+        "rank": 4,
+        "title": "Offline transit transaction failure",
+        "trigger": "Card is used at an offline transit terminal while the stored balance is insufficient for the fare",
+        "mechanism": "The terminal cannot verify the current balance in real time; it relies on the last synced amount, which may be outdated due to prior spend or delayed top\u2011up",
+        "user_or_operator_consequence": "Teen\u2019s card is rejected at the gate, causing missed rides and potential embarrassment",
+        "assumptions": [
+          "Offline terminals do not support real\u2011time balance queries",
+          "The card\u2019s stored balance is only updated when a sync occurs"
+        ],
+        "validation_test": "Load the card, make an online purchase that reduces the balance, then attempt a transit tap\u2011on at an offline terminal without a recent sync"
+      },
+      {
+        "rank": 5,
+        "title": "Multi\u2011guardian state conflict",
+        "trigger": "Two guardians simultaneously edit spending rules or initiate top\u2011ups for the same card",
+        "mechanism": "Concurrent updates overwrite each other because the backend lacks proper versioning or locking, resulting in an inconsistent rule set or balance",
+        "user_or_operator_consequence": "Guardian sees unexpected limits or balance, teen experiences random declines or unauthorized spending",
+        "assumptions": [
+          "The system allows parallel edits without conflict resolution",
+          "Changes are applied on a last\u2011write\u2011wins basis"
+        ],
+        "validation_test": "From two separate admin sessions, have Guardian A add a $50 limit while Guardian B removes the same limit at the same time; then check the final rule state and card behavior"
+      }
+    ]
+  },
+  "cached": false
+}

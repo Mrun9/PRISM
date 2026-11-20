@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_13_hearing_fit",
+  "product_name": "Hearing Aid Settings App",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:24:49Z",
+  "elapsed_seconds": 58.23,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25623,
+    "output_tokens": 4741,
+    "thinking_tokens": 3892,
+    "cache_read_tokens": 0,
+    "total_tokens": 30364
+  },
+  "cost_usd": 0.003344,
+  "raw_response": "{\n  \"product_id\": \"b50_13_hearing_fit\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Single-aid pairing lockout\",\n      \"trigger\": \"User attempts to use and adjust only one hearing aid while the other is off or charging.\",\n      \"mechanism\": \"Pairing logic requires connection confirmation from both hearing aids before enabling app controls, causing the connection flow to stall or fail.\",\n      \"user_or_operator_consequence\": \"User wearing a single aid cannot access volume or mode controls.\",\n      \"assumptions\": [\"Pairing initialization requires simultaneous connection to both aids.\"],\n      \"validation_test\": \"Power on only one hearing aid, launch the app, and attempt to pair and adjust volume or mode.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Asymmetric ear setting desynchronization\",\n      \"trigger\": \"Intermittent Bluetooth packet drop occurs on one hearing aid during a mode or volume adjustment.\",\n      \"mechanism\": \"The app transmits commands to each aid independently without verifying bilateral delivery, leaving one aid updated and the other in the previous state.\",\n      \"user_or_operator_consequence\": \"Mismatched volume or conflicting environmental filtering between ears, causing auditory disorientation during conversation.\",\n      \"assumptions\": [\"The app communicates with each aid via independent Bluetooth links rather than coordinated bilateral relay.\"],\n      \"validation_test\": \"Simulate packet loss to one aid while changing listening mode and verify if settings diverge between the two aids.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Reconnection latency during active conversation\",\n      \"trigger\": \"User opens the app to change settings after the phone OS has backgrounded or disconnected Bluetooth.\",\n      \"mechanism\": \"The app requires a multi-second Bluetooth handshake and state query before unlocking UI controls.\",\n      \"user_or_operator_consequence\": \"User cannot quickly adapt to sudden environmental noise during a conversation, exceeding their low friction tolerance.\",\n      \"assumptions\": [\"Mobile operating system suspends background Bluetooth connections to save battery.\"],\n      \"validation_test\": \"Leave the app backgrounded for 15 minutes, reopen it in a noisy room, and measure the elapsed time until a mode switch takes effect.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Pairing failure upon phone switch\",\n      \"trigger\": \"User switches to a new phone while hearing aids remain bonded to the old phone.\",\n      \"mechanism\": \"Hearing aids stay bound to the previous phone's Bluetooth profile and the app lacks a discovery mechanism to reset or reclaim the connection.\",\n      \"user_or_operator_consequence\": \"User cannot pair or control hearing aids from the new phone, losing mobile control entirely.\",\n      \"assumptions\": [\"Hearing aids do not support multi-point connection and will not advertise while paired to an existing host.\"],\n      \"validation_test\": \"Pair aids to Phone 1, install the app on Phone 2, and attempt pairing without manually unpairing from Phone 1.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Unacknowledged mode change UI mismatch\",\n      \"trigger\": \"A mode change command fails to reach the hearing aids due to local RF interference.\",\n      \"mechanism\": \"The app updates its UI toggle optimistically without receiving or requiring delivery confirmation from the hearing aids.\",\n      \"user_or_operator_consequence\": \"App displays that noisy mode is active while the aids remain in quiet mode, deceiving the user and failing to improve conversational speech clarity.\",\n      \"assumptions\": [\"The app updates state optimistically before receiving delivery receipts from the aids.\"],\n      \"validation_test\": \"Block RF transmission during a mode change and observe whether the UI reflects the requested state or reverts to the actual aid state.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_13_hearing_fit",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Single-aid pairing lockout",
+        "trigger": "User attempts to use and adjust only one hearing aid while the other is off or charging.",
+        "mechanism": "Pairing logic requires connection confirmation from both hearing aids before enabling app controls, causing the connection flow to stall or fail.",
+        "user_or_operator_consequence": "User wearing a single aid cannot access volume or mode controls.",
+        "assumptions": [
+          "Pairing initialization requires simultaneous connection to both aids."
+        ],
+        "validation_test": "Power on only one hearing aid, launch the app, and attempt to pair and adjust volume or mode."
+      },
+      {
+        "rank": 2,
+        "title": "Asymmetric ear setting desynchronization",
+        "trigger": "Intermittent Bluetooth packet drop occurs on one hearing aid during a mode or volume adjustment.",
+        "mechanism": "The app transmits commands to each aid independently without verifying bilateral delivery, leaving one aid updated and the other in the previous state.",
+        "user_or_operator_consequence": "Mismatched volume or conflicting environmental filtering between ears, causing auditory disorientation during conversation.",
+        "assumptions": [
+          "The app communicates with each aid via independent Bluetooth links rather than coordinated bilateral relay."
+        ],
+        "validation_test": "Simulate packet loss to one aid while changing listening mode and verify if settings diverge between the two aids."
+      },
+      {
+        "rank": 3,
+        "title": "Reconnection latency during active conversation",
+        "trigger": "User opens the app to change settings after the phone OS has backgrounded or disconnected Bluetooth.",
+        "mechanism": "The app requires a multi-second Bluetooth handshake and state query before unlocking UI controls.",
+        "user_or_operator_consequence": "User cannot quickly adapt to sudden environmental noise during a conversation, exceeding their low friction tolerance.",
+        "assumptions": [
+          "Mobile operating system suspends background Bluetooth connections to save battery."
+        ],
+        "validation_test": "Leave the app backgrounded for 15 minutes, reopen it in a noisy room, and measure the elapsed time until a mode switch takes effect."
+      },
+      {
+        "rank": 4,
+        "title": "Pairing failure upon phone switch",
+        "trigger": "User switches to a new phone while hearing aids remain bonded to the old phone.",
+        "mechanism": "Hearing aids stay bound to the previous phone's Bluetooth profile and the app lacks a discovery mechanism to reset or reclaim the connection.",
+        "user_or_operator_consequence": "User cannot pair or control hearing aids from the new phone, losing mobile control entirely.",
+        "assumptions": [
+          "Hearing aids do not support multi-point connection and will not advertise while paired to an existing host."
+        ],
+        "validation_test": "Pair aids to Phone 1, install the app on Phone 2, and attempt pairing without manually unpairing from Phone 1."
+      },
+      {
+        "rank": 5,
+        "title": "Unacknowledged mode change UI mismatch",
+        "trigger": "A mode change command fails to reach the hearing aids due to local RF interference.",
+        "mechanism": "The app updates its UI toggle optimistically without receiving or requiring delivery confirmation from the hearing aids.",
+        "user_or_operator_consequence": "App displays that noisy mode is active while the aids remain in quiet mode, deceiving the user and failing to improve conversational speech clarity.",
+        "assumptions": [
+          "The app updates state optimistically before receiving delivery receipts from the aids."
+        ],
+        "validation_test": "Block RF transmission during a mode change and observe whether the UI reflects the requested state or reverts to the actual aid state."
+      }
+    ]
+  },
+  "cached": false
+}

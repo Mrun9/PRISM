@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_15_sleep_patch",
+  "product_name": "Home Sleep Breathing Patch",
+  "model_key": "opus",
+  "exact_model_name": "claude-opus-4-6-thinking",
+  "display_name": "Claude Opus 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T11:33:21Z",
+  "elapsed_seconds": 51.8,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 22716,
+    "output_tokens": 1354,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 24070
+  },
+  "cost_usd": 0.44229,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_15_sleep_patch\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Patch detachment during sleep\",\n      \"trigger\": \"Patient perspires heavily or rolls onto their side repeatedly, degrading adhesive bond\",\n      \"mechanism\": \"Adhesive loses grip on skin mid-sleep; sensor contact is broken, so the patch either stops recording or logs artifacts from partial contact. The patient is asleep and unaware.\",\n      \"user_or_operator_consequence\": \"Clinician receives a truncated or corrupt overnight record and cannot screen the patient; the study night is wasted and must be repeated with a new disposable patch.\",\n      \"assumptions\": [\"The patch has no audible or haptic alert for detachment since the brief describes it as a passive logger, not an emergency monitor\"],\n      \"validation_test\": \"Run a bench adhesion-peel test on surrogate skin at 33 \u00b0C and 80 % relative humidity over 10 hours, combined with a lateral shear cycle simulating side-sleeping, and measure time-to-detachment and signal dropout rate.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Morning sync failure after full night of recording\",\n      \"trigger\": \"Bluetooth pairing fails, phone storage is full, or the app crashes during the upload of a large overnight log\",\n      \"mechanism\": \"The patch has already recorded the data but the morning sync (feature 3) depends on a successful Bluetooth connection and sufficient phone storage. If either fails, the recorded data is stranded on the patch. Because the patch is disposable, the patient may discard it before the sync completes or before troubleshooting.\",\n      \"user_or_operator_consequence\": \"An entire overnight study is lost; the patient must repeat the night. The patient's low friction tolerance (0.2) makes a repeat unlikely without significant follow-up effort.\",\n      \"assumptions\": [\"The disposable patch has no USB or alternative wired data-export path\"],\n      \"validation_test\": \"Simulate sync on the three lowest-storage and oldest-OS phone models in the target population, with storage at 95 % capacity, and measure sync success rate and data-recovery rate after a first failed attempt.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Battery depletion before end of sleep period\",\n      \"trigger\": \"Patient sleeps longer than the nominal 8\u201310 hour window, or the patch is activated well before the patient falls asleep\",\n      \"mechanism\": \"Signal logging (feature 2) lists battery life as a critical dependency. If the battery drains before morning, later-hour breathing events\u2014often the most clinically relevant portion of the night\u2014are not captured, and the clinician receives a systematically incomplete record.\",\n      \"user_or_operator_consequence\": \"Screening misses late-night or early-morning respiratory events, potentially yielding a false-negative screening result for the patient.\",\n      \"assumptions\": [\"The patch begins consuming power as soon as it is activated, with no low-power standby mode that delays recording until it detects the patient is asleep\"],\n      \"validation_test\": \"Activate the patch and log continuously for 12 hours at room temperature; verify that signal quality in the final two hours is indistinguishable from the first two hours.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Skin irritation or allergic reaction from adhesive\",\n      \"trigger\": \"Patient has sensitive skin, excessive perspiration, or a subclinical adhesive allergy\",\n      \"mechanism\": \"Skin tolerance is a listed critical dependency. Prolonged occlusive contact (8\u201310 hours) with adhesive and perspiration can cause contact dermatitis, erythema, or blistering, especially because the patient applies the patch unaided and cannot assess their own skin tolerance beforehand.\",\n      \"user_or_operator_consequence\": \"Patient experiences discomfort or visible skin damage, refuses future patch use, and may associate the negative experience with the prescribing clinician or clinic, reducing screening program adherence.\",\n      \"assumptions\": [\"No pre-screening skin-tolerance test or hypoallergenic adhesive variant is included in the product kit\"],\n      \"validation_test\": \"Conduct a 48-hour repeat-insult patch test (RIPT) with the production adhesive on a dermatologically diverse panel of at least 200 subjects and measure irritation and sensitization rates.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Incorrect self-application leading to unusable data\",\n      \"trigger\": \"Patient places the patch in the wrong chest location, over clothing, or with an air bubble under the sensor area\",\n      \"mechanism\": \"The patient applies the patch unaided (persona 1) with a very low friction tolerance (0.2). Sensor contact is a critical dependency for signal logging. Misplacement degrades signal-to-noise ratio of breathing and motion data, producing a record that appears complete but contains signals too noisy for the sleep technician to interpret.\",\n      \"user_or_operator_consequence\": \"Sleep technician spends significant review time on a degraded record and may be unable to render a screening conclusion, forcing a repeat study. If the technician does not detect the poor quality, the screening result is unreliable.\",\n      \"assumptions\": [\"The app does not perform a real-time signal-quality check at application time that could warn the patient to reposition the patch\"],\n      \"validation_test\": \"Have 30 untrained participants apply the patch using only the included instructions; measure placement accuracy against the target zone and compare signal quality scores to technician-applied controls.\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_15_sleep_patch",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Patch detachment during sleep",
+        "trigger": "Patient perspires heavily or rolls onto their side repeatedly, degrading adhesive bond",
+        "mechanism": "Adhesive loses grip on skin mid-sleep; sensor contact is broken, so the patch either stops recording or logs artifacts from partial contact. The patient is asleep and unaware.",
+        "user_or_operator_consequence": "Clinician receives a truncated or corrupt overnight record and cannot screen the patient; the study night is wasted and must be repeated with a new disposable patch.",
+        "assumptions": [
+          "The patch has no audible or haptic alert for detachment since the brief describes it as a passive logger, not an emergency monitor"
+        ],
+        "validation_test": "Run a bench adhesion-peel test on surrogate skin at 33 \u00b0C and 80 % relative humidity over 10 hours, combined with a lateral shear cycle simulating side-sleeping, and measure time-to-detachment and signal dropout rate."
+      },
+      {
+        "rank": 2,
+        "title": "Morning sync failure after full night of recording",
+        "trigger": "Bluetooth pairing fails, phone storage is full, or the app crashes during the upload of a large overnight log",
+        "mechanism": "The patch has already recorded the data but the morning sync (feature 3) depends on a successful Bluetooth connection and sufficient phone storage. If either fails, the recorded data is stranded on the patch. Because the patch is disposable, the patient may discard it before the sync completes or before troubleshooting.",
+        "user_or_operator_consequence": "An entire overnight study is lost; the patient must repeat the night. The patient's low friction tolerance (0.2) makes a repeat unlikely without significant follow-up effort.",
+        "assumptions": [
+          "The disposable patch has no USB or alternative wired data-export path"
+        ],
+        "validation_test": "Simulate sync on the three lowest-storage and oldest-OS phone models in the target population, with storage at 95 % capacity, and measure sync success rate and data-recovery rate after a first failed attempt."
+      },
+      {
+        "rank": 3,
+        "title": "Battery depletion before end of sleep period",
+        "trigger": "Patient sleeps longer than the nominal 8\u201310 hour window, or the patch is activated well before the patient falls asleep",
+        "mechanism": "Signal logging (feature 2) lists battery life as a critical dependency. If the battery drains before morning, later-hour breathing events\u2014often the most clinically relevant portion of the night\u2014are not captured, and the clinician receives a systematically incomplete record.",
+        "user_or_operator_consequence": "Screening misses late-night or early-morning respiratory events, potentially yielding a false-negative screening result for the patient.",
+        "assumptions": [
+          "The patch begins consuming power as soon as it is activated, with no low-power standby mode that delays recording until it detects the patient is asleep"
+        ],
+        "validation_test": "Activate the patch and log continuously for 12 hours at room temperature; verify that signal quality in the final two hours is indistinguishable from the first two hours."
+      },
+      {
+        "rank": 4,
+        "title": "Skin irritation or allergic reaction from adhesive",
+        "trigger": "Patient has sensitive skin, excessive perspiration, or a subclinical adhesive allergy",
+        "mechanism": "Skin tolerance is a listed critical dependency. Prolonged occlusive contact (8\u201310 hours) with adhesive and perspiration can cause contact dermatitis, erythema, or blistering, especially because the patient applies the patch unaided and cannot assess their own skin tolerance beforehand.",
+        "user_or_operator_consequence": "Patient experiences discomfort or visible skin damage, refuses future patch use, and may associate the negative experience with the prescribing clinician or clinic, reducing screening program adherence.",
+        "assumptions": [
+          "No pre-screening skin-tolerance test or hypoallergenic adhesive variant is included in the product kit"
+        ],
+        "validation_test": "Conduct a 48-hour repeat-insult patch test (RIPT) with the production adhesive on a dermatologically diverse panel of at least 200 subjects and measure irritation and sensitization rates."
+      },
+      {
+        "rank": 5,
+        "title": "Incorrect self-application leading to unusable data",
+        "trigger": "Patient places the patch in the wrong chest location, over clothing, or with an air bubble under the sensor area",
+        "mechanism": "The patient applies the patch unaided (persona 1) with a very low friction tolerance (0.2). Sensor contact is a critical dependency for signal logging. Misplacement degrades signal-to-noise ratio of breathing and motion data, producing a record that appears complete but contains signals too noisy for the sleep technician to interpret.",
+        "user_or_operator_consequence": "Sleep technician spends significant review time on a degraded record and may be unable to render a screening conclusion, forcing a repeat study. If the technician does not detect the poor quality, the screening result is unreliable.",
+        "assumptions": [
+          "The app does not perform a real-time signal-quality check at application time that could warn the patient to reposition the patch"
+        ],
+        "validation_test": "Have 30 untrained participants apply the patch using only the included instructions; measure placement accuracy against the target zone and compare signal quality scores to technician-applied controls."
+      }
+    ]
+  },
+  "cached": false
+}

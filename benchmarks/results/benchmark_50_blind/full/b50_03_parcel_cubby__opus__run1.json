@@ -1,0 +1,85 @@
+{
+  "product_id": "b50_03_parcel_cubby",
+  "product_name": "Apartment Parcel Cubby",
+  "model_key": "opus",
+  "exact_model_name": "claude-opus-4-6-thinking",
+  "display_name": "Claude Opus 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:09:34Z",
+  "elapsed_seconds": 51.86,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 28383,
+    "output_tokens": 1389,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 29772
+  },
+  "cost_usd": 0.52992,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_03_parcel_cubby\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Cubby capacity exhaustion\",\n      \"trigger\": \"Peak delivery volume (e.g., holiday season or multiple residents receiving parcels on the same day) exceeds the number of physical cubbies, while previously delivered parcels have not yet been collected.\",\n      \"mechanism\": \"All cubbies are occupied. Couriers from multiple delivery companies arrive but cannot assign a cubby. The system provides no described fallback\u2014no overflow area, no waitlist, no notification to slow-pickup residents. Couriers must leave with the parcel or abandon it in the lobby.\",\n      \"user_or_operator_consequence\": \"Residents experience failed or delayed deliveries. Couriers mark deliveries as undeliverable or leave parcels unsecured in the lobby, defeating the product's purpose. Operator receives complaints from both residents and delivery companies.\",\n      \"assumptions\": [\"The brief does not mention cubby count, overflow handling, or expiry/eviction policies for uncollected parcels.\"],\n      \"validation_test\": \"Simulate a week where every resident receives one parcel per day and measure how quickly all cubbies fill and how many courier drop-offs are rejected before any resident collects.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Pickup code delivery failure\",\n      \"trigger\": \"The notification channel carrying the pickup code (assumed SMS, push, or email) fails\u2014phone has no signal in lobby, message is filtered as spam, resident has changed phone number, or notification service has an outage.\",\n      \"mechanism\": \"Resident never receives the pickup code or receives it too late. The cubby remains locked with no described alternative retrieval method (no building manager override, no fallback display). The parcel is stranded.\",\n      \"user_or_operator_consequence\": \"Resident cannot collect their parcel. Cubby stays occupied, compounding the capacity problem. Resident frustration rises quickly given a low friction tolerance (0.35). Operator must manually intervene to open the cubby.\",\n      \"assumptions\": [\"The brief does not specify the notification channel, retry logic, or any manual override mechanism.\"],\n      \"validation_test\": \"Block notification delivery for a test user after a parcel is deposited and measure whether any fallback path allows them to retrieve the parcel without operator intervention.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Parcel size mismatch\",\n      \"trigger\": \"A courier arrives with a parcel that is too large, too heavy, or an irregular shape that does not fit any available cubby.\",\n      \"mechanism\": \"Fixed cubby dimensions cannot accommodate the parcel. The brief describes no size-screening step for couriers, no oversized-parcel protocol, and no communication back to the resident about why their parcel was not placed.\",\n      \"user_or_operator_consequence\": \"Courier leaves the oversized parcel on the lobby floor or takes it back for a reattempt, creating a missed delivery. Resident expects a pickup code that never arrives and has no explanation. Repeated occurrences erode trust in the system.\",\n      \"assumptions\": [\"Cubbies are fixed-size compartments; the brief does not describe adjustable shelves or varied cubby sizes.\"],\n      \"validation_test\": \"Audit one month of incoming parcel dimensions for a representative small building and calculate the percentage that would exceed a standard cubby opening (e.g., 45 \u00d7 35 \u00d7 30 cm).\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Electronic lock or power failure\",\n      \"trigger\": \"A power outage, network interruption, or hardware fault in the electronic lock controller occurs.\",\n      \"mechanism\": \"Electronically locked cubbies cannot be opened or assigned. Couriers cannot drop off parcels; residents with valid codes cannot retrieve them. The brief describes no battery backup, manual key override, or offline mode.\",\n      \"user_or_operator_consequence\": \"All cubbies become simultaneously inaccessible. Parcels already inside are trapped. In a shared lobby with multiple delivery companies arriving throughout the day, every delivery fails until power or connectivity is restored. Operator faces an urgent service call.\",\n      \"assumptions\": [\"The locks require continuous power and/or network connectivity; no offline or backup power capability is described.\"],\n      \"validation_test\": \"Cut power to the cubby unit for 30 minutes during a normal delivery window and observe whether any cubby can be opened or assigned during the outage.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Courier misuse or unauthorized access\",\n      \"trigger\": \"A courier places a parcel in the wrong cubby, leaves a cubby door ajar, or an unauthorized person tailgates a courier during drop-off in the shared lobby.\",\n      \"mechanism\": \"The brief describes no courier authentication step\u2014only that couriers 'place parcels in electronically locked cubbies.' Without identity verification, any person in the lobby could claim to be a courier and access an open cubby. A courier placing a parcel in a cubby already associated with a different resident's code could also cause a mismatch, delivering the wrong parcel to the wrong person.\",\n      \"user_or_operator_consequence\": \"Parcel theft or misdelivery. Resident opens their cubby and finds someone else's item or nothing. Operator has no audit trail to resolve disputes between residents and delivery companies.\",\n      \"assumptions\": [\"No courier authentication, camera integration, or audit logging is described in the brief.\"],\n      \"validation_test\": \"Have an unregistered tester approach the cubby wall during a courier drop-off window and attempt to access a cubby without credentials; record whether the system permits or blocks the attempt.\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_03_parcel_cubby",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Cubby capacity exhaustion",
+        "trigger": "Peak delivery volume (e.g., holiday season or multiple residents receiving parcels on the same day) exceeds the number of physical cubbies, while previously delivered parcels have not yet been collected.",
+        "mechanism": "All cubbies are occupied. Couriers from multiple delivery companies arrive but cannot assign a cubby. The system provides no described fallback\u2014no overflow area, no waitlist, no notification to slow-pickup residents. Couriers must leave with the parcel or abandon it in the lobby.",
+        "user_or_operator_consequence": "Residents experience failed or delayed deliveries. Couriers mark deliveries as undeliverable or leave parcels unsecured in the lobby, defeating the product's purpose. Operator receives complaints from both residents and delivery companies.",
+        "assumptions": [
+          "The brief does not mention cubby count, overflow handling, or expiry/eviction policies for uncollected parcels."
+        ],
+        "validation_test": "Simulate a week where every resident receives one parcel per day and measure how quickly all cubbies fill and how many courier drop-offs are rejected before any resident collects."
+      },
+      {
+        "rank": 2,
+        "title": "Pickup code delivery failure",
+        "trigger": "The notification channel carrying the pickup code (assumed SMS, push, or email) fails\u2014phone has no signal in lobby, message is filtered as spam, resident has changed phone number, or notification service has an outage.",
+        "mechanism": "Resident never receives the pickup code or receives it too late. The cubby remains locked with no described alternative retrieval method (no building manager override, no fallback display). The parcel is stranded.",
+        "user_or_operator_consequence": "Resident cannot collect their parcel. Cubby stays occupied, compounding the capacity problem. Resident frustration rises quickly given a low friction tolerance (0.35). Operator must manually intervene to open the cubby.",
+        "assumptions": [
+          "The brief does not specify the notification channel, retry logic, or any manual override mechanism."
+        ],
+        "validation_test": "Block notification delivery for a test user after a parcel is deposited and measure whether any fallback path allows them to retrieve the parcel without operator intervention."
+      },
+      {
+        "rank": 3,
+        "title": "Parcel size mismatch",
+        "trigger": "A courier arrives with a parcel that is too large, too heavy, or an irregular shape that does not fit any available cubby.",
+        "mechanism": "Fixed cubby dimensions cannot accommodate the parcel. The brief describes no size-screening step for couriers, no oversized-parcel protocol, and no communication back to the resident about why their parcel was not placed.",
+        "user_or_operator_consequence": "Courier leaves the oversized parcel on the lobby floor or takes it back for a reattempt, creating a missed delivery. Resident expects a pickup code that never arrives and has no explanation. Repeated occurrences erode trust in the system.",
+        "assumptions": [
+          "Cubbies are fixed-size compartments; the brief does not describe adjustable shelves or varied cubby sizes."
+        ],
+        "validation_test": "Audit one month of incoming parcel dimensions for a representative small building and calculate the percentage that would exceed a standard cubby opening (e.g., 45 \u00d7 35 \u00d7 30 cm)."
+      },
+      {
+        "rank": 4,
+        "title": "Electronic lock or power failure",
+        "trigger": "A power outage, network interruption, or hardware fault in the electronic lock controller occurs.",
+        "mechanism": "Electronically locked cubbies cannot be opened or assigned. Couriers cannot drop off parcels; residents with valid codes cannot retrieve them. The brief describes no battery backup, manual key override, or offline mode.",
+        "user_or_operator_consequence": "All cubbies become simultaneously inaccessible. Parcels already inside are trapped. In a shared lobby with multiple delivery companies arriving throughout the day, every delivery fails until power or connectivity is restored. Operator faces an urgent service call.",
+        "assumptions": [
+          "The locks require continuous power and/or network connectivity; no offline or backup power capability is described."
+        ],
+        "validation_test": "Cut power to the cubby unit for 30 minutes during a normal delivery window and observe whether any cubby can be opened or assigned during the outage."
+      },
+      {
+        "rank": 5,
+        "title": "Courier misuse or unauthorized access",
+        "trigger": "A courier places a parcel in the wrong cubby, leaves a cubby door ajar, or an unauthorized person tailgates a courier during drop-off in the shared lobby.",
+        "mechanism": "The brief describes no courier authentication step\u2014only that couriers 'place parcels in electronically locked cubbies.' Without identity verification, any person in the lobby could claim to be a courier and access an open cubby. A courier placing a parcel in a cubby already associated with a different resident's code could also cause a mismatch, delivering the wrong parcel to the wrong person.",
+        "user_or_operator_consequence": "Parcel theft or misdelivery. Resident opens their cubby and finds someone else's item or nothing. Operator has no audit trail to resolve disputes between residents and delivery companies.",
+        "assumptions": [
+          "No courier authentication, camera integration, or audit logging is described in the brief."
+        ],
+        "validation_test": "Have an unregistered tester approach the cubby wall during a courier drop-off window and attempt to access a cubby without credentials; record whether the system permits or blocks the attempt."
+      }
+    ]
+  }
+}

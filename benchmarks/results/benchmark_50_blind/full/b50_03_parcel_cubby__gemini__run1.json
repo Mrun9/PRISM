@@ -1,0 +1,87 @@
+{
+  "product_id": "b50_03_parcel_cubby",
+  "product_name": "Apartment Parcel Cubby",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:07:51Z",
+  "elapsed_seconds": 48.51,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25630,
+    "output_tokens": 3494,
+    "thinking_tokens": 2590,
+    "cache_read_tokens": 0,
+    "total_tokens": 29124
+  },
+  "cost_usd": 0.00297,
+  "raw_response": "{\n  \"product_id\": \"b50_03_parcel_cubby\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Cubby capacity exhaustion\",\n      \"trigger\": \"Incoming parcel volume exceeds the total number of physical cubbies before evening pickup\",\n      \"mechanism\": \"The courier drop-off feature fails to assign a cubby because all compartments are currently occupied\",\n      \"user_or_operator_consequence\": \"Couriers leave parcels unattended in the shared lobby or mark deliveries as failed, leaving residents without secure delivery\",\n      \"assumptions\": [\n        \"Small building cubby walls have a limited, fixed number of compartments\",\n        \"Residents primarily retrieve packages after work hours rather than immediately upon delivery\"\n      ],\n      \"validation_test\": \"Simulate peak daily delivery volumes against cubby capacity across typical small apartment buildings to measure compartment exhaustion frequency\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Oversized parcel rejection\",\n      \"trigger\": \"A courier attempts to deposit a parcel that exceeds the compartment dimensions\",\n      \"mechanism\": \"The parcel physically cannot fit inside the assigned cubby or prevents the door from closing and electronically latching\",\n      \"user_or_operator_consequence\": \"The courier aborts delivery or abandons the oversized parcel outside the cubby on the lobby floor\",\n      \"assumptions\": [\n        \"Cubbies are built with fixed compartment sizes that do not accommodate all standard shipping box dimensions\"\n      ],\n      \"validation_test\": \"Audit parcel dimension distributions delivered to target buildings over two weeks against physical cubby dimensions\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Electronic unlock or power failure\",\n      \"trigger\": \"A power outage, local network disruption, or keypad hardware malfunction occurs in the lobby\",\n      \"mechanism\": \"The electronic locking mechanism fails to receive, authenticate, or actuate upon input of the resident's pickup code\",\n      \"user_or_operator_consequence\": \"Residents arriving after work cannot unlock the cubby to retrieve their parcels and have no immediate manual recourse\",\n      \"assumptions\": [\n        \"The electronic locks and keypads depend on continuous building power or network connectivity to validate pickup codes\",\n        \"There is no resident-accessible mechanical key backup\"\n      ],\n      \"validation_test\": \"Simulate power and network disconnects during attempted pickup code redemption to observe lock behavior and error handling\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Courier recipient selection error\",\n      \"trigger\": \"A courier in a rush selects the incorrect resident or apartment from the drop-off interface\",\n      \"mechanism\": \"The system assigns the cubby and sends the unlock pickup code to the wrong resident without package-label verification\",\n      \"user_or_operator_consequence\": \"The intended recipient does not receive a pickup code, while another resident receives access to an unintended parcel, causing misdelivery and potential theft\",\n      \"assumptions\": [\n        \"Multiple external couriers interact with the system under time pressure without automated barcode scanning or verification against resident lists\"\n      ],\n      \"validation_test\": \"Conduct monitored drop-off trials with multiple delivery companies to measure courier recipient-selection error rates\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Extended parcel dwell time\",\n      \"trigger\": \"A resident forgets, travels, or delays picking up a parcel for multiple days\",\n      \"mechanism\": \"The assigned cubby remains locked and occupied because the system lacks an automatic clearing or transfer protocol\",\n      \"user_or_operator_consequence\": \"Available cubby capacity progressively declines, preventing subsequent couriers from securing new deliveries for other residents\",\n      \"assumptions\": [\n        \"The system does not enforce automated package return, timeout fees, or overflow relocation for uncollected parcels\"\n      ],\n      \"validation_test\": \"Track parcel dwell time and cubby turnover rates during a pilot run to quantify capacity loss caused by multi-day holdovers\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_03_parcel_cubby",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Cubby capacity exhaustion",
+        "trigger": "Incoming parcel volume exceeds the total number of physical cubbies before evening pickup",
+        "mechanism": "The courier drop-off feature fails to assign a cubby because all compartments are currently occupied",
+        "user_or_operator_consequence": "Couriers leave parcels unattended in the shared lobby or mark deliveries as failed, leaving residents without secure delivery",
+        "assumptions": [
+          "Small building cubby walls have a limited, fixed number of compartments",
+          "Residents primarily retrieve packages after work hours rather than immediately upon delivery"
+        ],
+        "validation_test": "Simulate peak daily delivery volumes against cubby capacity across typical small apartment buildings to measure compartment exhaustion frequency"
+      },
+      {
+        "rank": 2,
+        "title": "Oversized parcel rejection",
+        "trigger": "A courier attempts to deposit a parcel that exceeds the compartment dimensions",
+        "mechanism": "The parcel physically cannot fit inside the assigned cubby or prevents the door from closing and electronically latching",
+        "user_or_operator_consequence": "The courier aborts delivery or abandons the oversized parcel outside the cubby on the lobby floor",
+        "assumptions": [
+          "Cubbies are built with fixed compartment sizes that do not accommodate all standard shipping box dimensions"
+        ],
+        "validation_test": "Audit parcel dimension distributions delivered to target buildings over two weeks against physical cubby dimensions"
+      },
+      {
+        "rank": 3,
+        "title": "Electronic unlock or power failure",
+        "trigger": "A power outage, local network disruption, or keypad hardware malfunction occurs in the lobby",
+        "mechanism": "The electronic locking mechanism fails to receive, authenticate, or actuate upon input of the resident's pickup code",
+        "user_or_operator_consequence": "Residents arriving after work cannot unlock the cubby to retrieve their parcels and have no immediate manual recourse",
+        "assumptions": [
+          "The electronic locks and keypads depend on continuous building power or network connectivity to validate pickup codes",
+          "There is no resident-accessible mechanical key backup"
+        ],
+        "validation_test": "Simulate power and network disconnects during attempted pickup code redemption to observe lock behavior and error handling"
+      },
+      {
+        "rank": 4,
+        "title": "Courier recipient selection error",
+        "trigger": "A courier in a rush selects the incorrect resident or apartment from the drop-off interface",
+        "mechanism": "The system assigns the cubby and sends the unlock pickup code to the wrong resident without package-label verification",
+        "user_or_operator_consequence": "The intended recipient does not receive a pickup code, while another resident receives access to an unintended parcel, causing misdelivery and potential theft",
+        "assumptions": [
+          "Multiple external couriers interact with the system under time pressure without automated barcode scanning or verification against resident lists"
+        ],
+        "validation_test": "Conduct monitored drop-off trials with multiple delivery companies to measure courier recipient-selection error rates"
+      },
+      {
+        "rank": 5,
+        "title": "Extended parcel dwell time",
+        "trigger": "A resident forgets, travels, or delays picking up a parcel for multiple days",
+        "mechanism": "The assigned cubby remains locked and occupied because the system lacks an automatic clearing or transfer protocol",
+        "user_or_operator_consequence": "Available cubby capacity progressively declines, preventing subsequent couriers from securing new deliveries for other residents",
+        "assumptions": [
+          "The system does not enforce automated package return, timeout fees, or overflow relocation for uncollected parcels"
+        ],
+        "validation_test": "Track parcel dwell time and cubby turnover rates during a pilot run to quantify capacity loss caused by multi-day holdovers"
+      }
+    ]
+  }
+}

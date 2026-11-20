@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_27_meeting_actions",
+  "product_name": "Meeting Action Tracker",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:37:11Z",
+  "elapsed_seconds": 60.44,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25610,
+    "output_tokens": 2697,
+    "thinking_tokens": 1762,
+    "cache_read_tokens": 0,
+    "total_tokens": 28307
+  },
+  "cost_usd": 0.00273,
+  "raw_response": "{\n  \"product_id\": \"b50_27_meeting_actions\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Extraction of Tentative Decisions as Confirmed Tasks\",\n      \"trigger\": \"Meeting notes record exploratory brainstorming, hypothetical suggestions, or rejected proposals using ambiguous language.\",\n      \"mechanism\": \"The extraction engine parses speculative or non-committal statements as definitive action items, generating phantom tasks.\",\n      \"user_or_operator_consequence\": \"Task lists become cluttered with non-actionable items, forcing the team lead to manually audit and delete entries.\",\n      \"assumptions\": [\n        \"The action extraction feature does not reliably differentiate between hypothetical suggestions and finalized commitments in unstructured text.\"\n      ],\n      \"validation_test\": \"Run extraction against a corpus of notes containing explicit tentative discussions and measure the rate of falsely extracted tasks.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Silent Omission of Informally Phrased Action Items\",\n      \"trigger\": \"Participants record commitments using colloquial shorthand or implied responsibilities without standard action verbs.\",\n      \"mechanism\": \"The extraction parser misses commitments that do not match expected syntactical action-item patterns, failing to create tasks.\",\n      \"user_or_operator_consequence\": \"Critical deliverables are omitted from the tracker, leading to missed deadlines and team members assuming responsibilities are tracked when they are not.\",\n      \"assumptions\": [\n        \"Extraction heuristics rely heavily on conventional imperative keywords and task-oriented syntax.\"\n      ],\n      \"validation_test\": \"Input notes with 20 known informal commitments and calculate the false negative extraction rate against a human-verified baseline.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Triage Fatigue Exceeding Low Friction Tolerance\",\n      \"trigger\": \"The team lead uploads notes across several weekly meetings, each yielding multiple unassigned candidate items.\",\n      \"mechanism\": \"Because teams must manually assign owners and due dates to every item, cumulative administrative overhead rapidly scales with meeting frequency.\",\n      \"user_or_operator_consequence\": \"The team lead exceeds their friction tolerance (0.35) due to repetitive manual data entry, leading to abandoned usage of the tool.\",\n      \"assumptions\": [\n        \"The product does not automatically infer assignees or due dates, leaving all assignment to manual input by the user.\"\n      ],\n      \"validation_test\": \"Time a team lead curating, assigning, and setting dates for extracted tasks across three simulated meetings and measure drop-off rate.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Reminder Failure from Missing or Non-Standard Due Dates\",\n      \"trigger\": \"Notes state relative, ambiguous, or omitted timelines (e.g., 'soon', 'next sprint') rather than concrete calendar deadlines.\",\n      \"mechanism\": \"The reminder feature lacks valid date parameters to schedule notifications, leaving tasks in an unmonitored state without active alerts.\",\n      \"user_or_operator_consequence\": \"Reminders fail to fire before tasks are due, eliminating the intended accountability benefit for assigned owners.\",\n      \"assumptions\": [\n        \"The reminder subsystem requires explicit calendar timestamps to trigger automated notifications.\"\n      ],\n      \"validation_test\": \"Process 30 historical action items lacking specific calendar dates and check whether the system can generate scheduled reminders without manual intervention.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Erroneous Notification Spam to Incorrect Assignees\",\n      \"trigger\": \"A task is extracted with an incorrect or speculative person associated with it from the informal text.\",\n      \"mechanism\": \"The automated reminder engine dispatches deadline alerts to team members who were only mentioned conversationally rather than assigned.\",\n      \"user_or_operator_consequence\": \"Recipients experience notification fatigue, dispute task ownership, and begin ignoring valid notifications from the tracker.\",\n      \"assumptions\": [\n        \"Reminders are dispatched automatically to assigned owners without requiring prior acceptance or confirmation from the assignee.\"\n      ],\n      \"validation_test\": \"Send test reminders based on auto-extracted assignments to a pilot group and track the percentage of recipients reporting disputed or invalid task alerts.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_27_meeting_actions",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Extraction of Tentative Decisions as Confirmed Tasks",
+        "trigger": "Meeting notes record exploratory brainstorming, hypothetical suggestions, or rejected proposals using ambiguous language.",
+        "mechanism": "The extraction engine parses speculative or non-committal statements as definitive action items, generating phantom tasks.",
+        "user_or_operator_consequence": "Task lists become cluttered with non-actionable items, forcing the team lead to manually audit and delete entries.",
+        "assumptions": [
+          "The action extraction feature does not reliably differentiate between hypothetical suggestions and finalized commitments in unstructured text."
+        ],
+        "validation_test": "Run extraction against a corpus of notes containing explicit tentative discussions and measure the rate of falsely extracted tasks."
+      },
+      {
+        "rank": 2,
+        "title": "Silent Omission of Informally Phrased Action Items",
+        "trigger": "Participants record commitments using colloquial shorthand or implied responsibilities without standard action verbs.",
+        "mechanism": "The extraction parser misses commitments that do not match expected syntactical action-item patterns, failing to create tasks.",
+        "user_or_operator_consequence": "Critical deliverables are omitted from the tracker, leading to missed deadlines and team members assuming responsibilities are tracked when they are not.",
+        "assumptions": [
+          "Extraction heuristics rely heavily on conventional imperative keywords and task-oriented syntax."
+        ],
+        "validation_test": "Input notes with 20 known informal commitments and calculate the false negative extraction rate against a human-verified baseline."
+      },
+      {
+        "rank": 3,
+        "title": "Triage Fatigue Exceeding Low Friction Tolerance",
+        "trigger": "The team lead uploads notes across several weekly meetings, each yielding multiple unassigned candidate items.",
+        "mechanism": "Because teams must manually assign owners and due dates to every item, cumulative administrative overhead rapidly scales with meeting frequency.",
+        "user_or_operator_consequence": "The team lead exceeds their friction tolerance (0.35) due to repetitive manual data entry, leading to abandoned usage of the tool.",
+        "assumptions": [
+          "The product does not automatically infer assignees or due dates, leaving all assignment to manual input by the user."
+        ],
+        "validation_test": "Time a team lead curating, assigning, and setting dates for extracted tasks across three simulated meetings and measure drop-off rate."
+      },
+      {
+        "rank": 4,
+        "title": "Reminder Failure from Missing or Non-Standard Due Dates",
+        "trigger": "Notes state relative, ambiguous, or omitted timelines (e.g., 'soon', 'next sprint') rather than concrete calendar deadlines.",
+        "mechanism": "The reminder feature lacks valid date parameters to schedule notifications, leaving tasks in an unmonitored state without active alerts.",
+        "user_or_operator_consequence": "Reminders fail to fire before tasks are due, eliminating the intended accountability benefit for assigned owners.",
+        "assumptions": [
+          "The reminder subsystem requires explicit calendar timestamps to trigger automated notifications."
+        ],
+        "validation_test": "Process 30 historical action items lacking specific calendar dates and check whether the system can generate scheduled reminders without manual intervention."
+      },
+      {
+        "rank": 5,
+        "title": "Erroneous Notification Spam to Incorrect Assignees",
+        "trigger": "A task is extracted with an incorrect or speculative person associated with it from the informal text.",
+        "mechanism": "The automated reminder engine dispatches deadline alerts to team members who were only mentioned conversationally rather than assigned.",
+        "user_or_operator_consequence": "Recipients experience notification fatigue, dispute task ownership, and begin ignoring valid notifications from the tracker.",
+        "assumptions": [
+          "Reminders are dispatched automatically to assigned owners without requiring prior acceptance or confirmation from the assignee."
+        ],
+        "validation_test": "Send test reminders based on auto-extracted assignments to a pilot group and track the percentage of recipients reporting disputed or invalid task alerts."
+      }
+    ]
+  },
+  "cached": false
+}

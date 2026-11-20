@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_45_waste_sort",
+  "product_name": "Smart Waste Sorting Kiosk",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:52:36Z",
+  "elapsed_seconds": 60.44,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25806,
+    "output_tokens": 4529,
+    "thinking_tokens": 3649,
+    "cache_read_tokens": 0,
+    "total_tokens": 30335
+  },
+  "cost_usd": 0.003294,
+  "raw_response": "{\n  \"product_id\": \"b50_45_waste_sort\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Camera lens fouling from food residue\",\n      \"trigger\": \"Grease, steam, or liquid splatter from food court waste deposits onto the camera lens.\",\n      \"mechanism\": \"Obscured optical view degrades image clarity and prevents item recognition from correctly identifying packaging.\",\n      \"user_or_operator_consequence\": \"Kiosk fails to recognize items or outputs erroneous bin recommendations, leading to misdirected waste.\",\n      \"assumptions\": [\n        \"Assumption: The camera optical sensor is exposed to ambient food court residue and splashes during item presentation.\"\n      ],\n      \"validation_test\": \"Expose the camera lens to food grease and liquid droplets in a test rig and measure degradation in classification accuracy.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Undetected food leftovers contaminating recyclables\",\n      \"trigger\": \"A visitor presents packaging containing unseparated food or drink leftovers.\",\n      \"mechanism\": \"Visual item recognition identifies exterior packaging material as recyclable while remaining blind to internal organic contamination.\",\n      \"user_or_operator_consequence\": \"Recycling bins become fouled with food waste, forcing custodians to manually clean bins or discard entire recycling bags into the landfill stream.\",\n      \"assumptions\": [\n        \"Assumption: The visual camera cannot detect weight or internal contents concealed inside opaque or closed packaging.\"\n      ],\n      \"validation_test\": \"Present food-soiled and half-full packaging containers to the kiosk and measure what fraction are guided into clean recycling bins.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Fill sensor miscalibration causing overflow or false alerts\",\n      \"trigger\": \"Bulky or lightweight packaging stacks unevenly beneath the fill sensor.\",\n      \"mechanism\": \"Sensor calibration errors or uneven waste geometry produce false readings of bin capacity.\",\n      \"user_or_operator_consequence\": \"Custodians waste time responding to premature bin alerts, or bins physically overflow onto the food court floor before alerts trigger.\",\n      \"assumptions\": [\n        \"Assumption: The fill sensor relies on line-of-sight or volumetric thresholds susceptible to irregular pile geometry.\"\n      ],\n      \"validation_test\": \"Deposit mixed food court trash into the kiosk across repeated trials and compare sensor alert trigger times against true physical capacity.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Recognition latency causing visitor bypass\",\n      \"trigger\": \"A visitor in a hurry attempts to dispose of an item during peak food court hours.\",\n      \"mechanism\": \"The interval between showing the item and the bin guidance light activating exceeds the visitor's tolerance for delay.\",\n      \"user_or_operator_consequence\": \"Visitors toss waste into the nearest open receptacle without waiting for guidance lights, causing widespread sorting contamination.\",\n      \"assumptions\": [\n        \"Assumption: Visitors seeking quick disposal will abandon kiosk guidance if the light indicator does not activate near-instantaneously.\"\n      ],\n      \"validation_test\": \"Time visitor interactions at varying system response delays to measure the latency threshold at which visitors bypass guidance lights.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Municipal rule mismatch causing systematic misdirection\",\n      \"trigger\": \"Kiosk operates under local waste regulations that differ from its loaded classification logic.\",\n      \"mechanism\": \"Item recognition directs packaging categories according to conflicting rules rather than local municipal processing capabilities.\",\n      \"user_or_operator_consequence\": \"The kiosk systematically misguides visitors to deposit unaccepted materials into recycling streams, resulting in rejected municipal waste loads.\",\n      \"assumptions\": [\n        \"Assumption: The kiosk requires explicit localization to match the specific municipality's waste sorting rules.\"\n      ],\n      \"validation_test\": \"Audit kiosk guidance against official target municipality sorting rules across a standardized set of 50 common food court packaging items.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_45_waste_sort",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Camera lens fouling from food residue",
+        "trigger": "Grease, steam, or liquid splatter from food court waste deposits onto the camera lens.",
+        "mechanism": "Obscured optical view degrades image clarity and prevents item recognition from correctly identifying packaging.",
+        "user_or_operator_consequence": "Kiosk fails to recognize items or outputs erroneous bin recommendations, leading to misdirected waste.",
+        "assumptions": [
+          "Assumption: The camera optical sensor is exposed to ambient food court residue and splashes during item presentation."
+        ],
+        "validation_test": "Expose the camera lens to food grease and liquid droplets in a test rig and measure degradation in classification accuracy."
+      },
+      {
+        "rank": 2,
+        "title": "Undetected food leftovers contaminating recyclables",
+        "trigger": "A visitor presents packaging containing unseparated food or drink leftovers.",
+        "mechanism": "Visual item recognition identifies exterior packaging material as recyclable while remaining blind to internal organic contamination.",
+        "user_or_operator_consequence": "Recycling bins become fouled with food waste, forcing custodians to manually clean bins or discard entire recycling bags into the landfill stream.",
+        "assumptions": [
+          "Assumption: The visual camera cannot detect weight or internal contents concealed inside opaque or closed packaging."
+        ],
+        "validation_test": "Present food-soiled and half-full packaging containers to the kiosk and measure what fraction are guided into clean recycling bins."
+      },
+      {
+        "rank": 3,
+        "title": "Fill sensor miscalibration causing overflow or false alerts",
+        "trigger": "Bulky or lightweight packaging stacks unevenly beneath the fill sensor.",
+        "mechanism": "Sensor calibration errors or uneven waste geometry produce false readings of bin capacity.",
+        "user_or_operator_consequence": "Custodians waste time responding to premature bin alerts, or bins physically overflow onto the food court floor before alerts trigger.",
+        "assumptions": [
+          "Assumption: The fill sensor relies on line-of-sight or volumetric thresholds susceptible to irregular pile geometry."
+        ],
+        "validation_test": "Deposit mixed food court trash into the kiosk across repeated trials and compare sensor alert trigger times against true physical capacity."
+      },
+      {
+        "rank": 4,
+        "title": "Recognition latency causing visitor bypass",
+        "trigger": "A visitor in a hurry attempts to dispose of an item during peak food court hours.",
+        "mechanism": "The interval between showing the item and the bin guidance light activating exceeds the visitor's tolerance for delay.",
+        "user_or_operator_consequence": "Visitors toss waste into the nearest open receptacle without waiting for guidance lights, causing widespread sorting contamination.",
+        "assumptions": [
+          "Assumption: Visitors seeking quick disposal will abandon kiosk guidance if the light indicator does not activate near-instantaneously."
+        ],
+        "validation_test": "Time visitor interactions at varying system response delays to measure the latency threshold at which visitors bypass guidance lights."
+      },
+      {
+        "rank": 5,
+        "title": "Municipal rule mismatch causing systematic misdirection",
+        "trigger": "Kiosk operates under local waste regulations that differ from its loaded classification logic.",
+        "mechanism": "Item recognition directs packaging categories according to conflicting rules rather than local municipal processing capabilities.",
+        "user_or_operator_consequence": "The kiosk systematically misguides visitors to deposit unaccepted materials into recycling streams, resulting in rejected municipal waste loads.",
+        "assumptions": [
+          "Assumption: The kiosk requires explicit localization to match the specific municipality's waste sorting rules."
+        ],
+        "validation_test": "Audit kiosk guidance against official target municipality sorting rules across a standardized set of 50 common food court packaging items."
+      }
+    ]
+  },
+  "cached": false
+}

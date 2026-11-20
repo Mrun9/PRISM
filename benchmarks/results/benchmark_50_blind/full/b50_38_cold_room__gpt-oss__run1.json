@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_38_cold_room",
+  "product_name": "Produce Cold-Room Monitor",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:46:22Z",
+  "elapsed_seconds": 4.27,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 819,
+    "prompt_tokens": 548,
+    "total_tokens": 1367,
+    "completion_tokens_details": {
+      "reasoning_tokens": 180
+    }
+  },
+  "cost_usd": 0.001803,
+  "raw_response": "{\n  \"product_id\": \"b50_38_cold_room\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Network outage prevents data upload\",\n      \"trigger\": \"Wi\u2011Fi or cellular signal drops in a room\",\n      \"mechanism\": \"Sensors cannot transmit readings, so temperature exceeds limit goes unrecorded\",\n      \"user_or_operator_consequence\": \"No alert is generated; produce may spoil before staff notice\",\n      \"assumptions\": [\"Sensors rely on a live network connection to send data\"],\n      \"validation_test\": \"Simulate loss of network for a sensor and verify that no alert is sent when temperature rises above the threshold\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Sensor power loss\",\n      \"trigger\": \"Battery depletes or power cable disconnects\",\n      \"mechanism\": \"Sensor stops measuring and logging temperature\",\n      \"user_or_operator_consequence\": \"Temperature drift goes undetected, leading to possible spoilage\",\n      \"assumptions\": [\"Sensors are battery\u2011powered or depend on external power without backup\"],\n      \"validation_test\": \"Drain sensor battery to 0\u202f% and confirm that temperature readings stop and alerts cease\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"False alerts from door openings\",\n      \"trigger\": \"Door is opened briefly during loading\",\n      \"mechanism\": \"Transient temperature rise exceeds configured limit, triggering an alert\",\n      \"user_or_operator_consequence\": \"Operator receives unnecessary escalations, may start ignoring alerts\",\n      \"assumptions\": [\"Alert threshold is static and does not account for short\u2011term spikes\"],\n      \"validation_test\": \"Open a monitored room door for 30\u202fseconds while recording temperature; verify whether an alert is generated\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Escalation channel failure\",\n      \"trigger\": \"On\u2011call contact method (SMS/email) is unavailable or mis\u2011routed\",\n      \"mechanism\": \"Alert is sent but never reaches the intended operator\",\n      \"user_or_operator_consequence\": \"Critical temperature breach goes unnoticed, increasing spoilage risk\",\n      \"assumptions\": [\"Escalation relies on a single communication channel without redundancy\"],\n      \"validation_test\": \"Configure an alert to a known invalid phone number/email and confirm that the on\u2011call operator does not receive it\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Historical log loss\",\n      \"trigger\": \"Data storage reaches capacity or experiences corruption\",\n      \"mechanism\": \"Older temperature records are overwritten or become unreadable\",\n      \"user_or_operator_consequence\": \"Operator cannot review past trends to diagnose recurring issues\",\n      \"assumptions\": [\"Logs are stored locally or in a limited\u2011size cloud bucket without automatic archiving\"],\n      \"validation_test\": \"Fill the logging system to its maximum capacity and then trigger a new reading; verify that earlier records are retained\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_38_cold_room",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Network outage prevents data upload",
+        "trigger": "Wi\u2011Fi or cellular signal drops in a room",
+        "mechanism": "Sensors cannot transmit readings, so temperature exceeds limit goes unrecorded",
+        "user_or_operator_consequence": "No alert is generated; produce may spoil before staff notice",
+        "assumptions": [
+          "Sensors rely on a live network connection to send data"
+        ],
+        "validation_test": "Simulate loss of network for a sensor and verify that no alert is sent when temperature rises above the threshold"
+      },
+      {
+        "rank": 2,
+        "title": "Sensor power loss",
+        "trigger": "Battery depletes or power cable disconnects",
+        "mechanism": "Sensor stops measuring and logging temperature",
+        "user_or_operator_consequence": "Temperature drift goes undetected, leading to possible spoilage",
+        "assumptions": [
+          "Sensors are battery\u2011powered or depend on external power without backup"
+        ],
+        "validation_test": "Drain sensor battery to 0\u202f% and confirm that temperature readings stop and alerts cease"
+      },
+      {
+        "rank": 3,
+        "title": "False alerts from door openings",
+        "trigger": "Door is opened briefly during loading",
+        "mechanism": "Transient temperature rise exceeds configured limit, triggering an alert",
+        "user_or_operator_consequence": "Operator receives unnecessary escalations, may start ignoring alerts",
+        "assumptions": [
+          "Alert threshold is static and does not account for short\u2011term spikes"
+        ],
+        "validation_test": "Open a monitored room door for 30\u202fseconds while recording temperature; verify whether an alert is generated"
+      },
+      {
+        "rank": 4,
+        "title": "Escalation channel failure",
+        "trigger": "On\u2011call contact method (SMS/email) is unavailable or mis\u2011routed",
+        "mechanism": "Alert is sent but never reaches the intended operator",
+        "user_or_operator_consequence": "Critical temperature breach goes unnoticed, increasing spoilage risk",
+        "assumptions": [
+          "Escalation relies on a single communication channel without redundancy"
+        ],
+        "validation_test": "Configure an alert to a known invalid phone number/email and confirm that the on\u2011call operator does not receive it"
+      },
+      {
+        "rank": 5,
+        "title": "Historical log loss",
+        "trigger": "Data storage reaches capacity or experiences corruption",
+        "mechanism": "Older temperature records are overwritten or become unreadable",
+        "user_or_operator_consequence": "Operator cannot review past trends to diagnose recurring issues",
+        "assumptions": [
+          "Logs are stored locally or in a limited\u2011size cloud bucket without automatic archiving"
+        ],
+        "validation_test": "Fill the logging system to its maximum capacity and then trigger a new reading; verify that earlier records are retained"
+      }
+    ]
+  },
+  "cached": false
+}

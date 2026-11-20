@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_20_intern_match",
+  "product_name": "Internship Match Portal",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:30:42Z",
+  "elapsed_seconds": 49.65,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25791,
+    "output_tokens": 3324,
+    "thinking_tokens": 2437,
+    "cache_read_tokens": 0,
+    "total_tokens": 29115
+  },
+  "cost_usd": 0.002932,
+  "raw_response": "{\n  \"product_id\": \"b50_20_intern_match\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Manual Availability Desync Causing Scheduling Conflicts\",\n      \"trigger\": \"Employers fail to manually update their open interview windows during hiring periods.\",\n      \"mechanism\": \"Interview booking coordinates slots against outdated availability because manual updates lag behind real-world calendar changes.\",\n      \"user_or_operator_consequence\": \"Students book conflicting slots, leading to cancellations or missed interviews that alienate low-friction-tolerance students and employers.\",\n      \"assumptions\": [\n        \"Assumption: Manual availability updates are not continuously reconciled by automated two-way external calendar sync.\"\n      ],\n      \"validation_test\": \"Simulate booking requests across 30 employer profiles with unedited availability over a 72-hour window to measure conflict and cancellation rates.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Term-Start Application Surges Delaying Shortlist Generation\",\n      \"trigger\": \"A concentrated burst of student applications occurs at the start of an academic term.\",\n      \"mechanism\": \"The profile matching engine faces sudden concurrent compute demand to rank roles against skills and availability, creating processing backlogs.\",\n      \"user_or_operator_consequence\": \"Employers needing shortlists quickly experience delivery latency and abandon the portal to recruit through outside channels.\",\n      \"assumptions\": [\n        \"Assumption: Matching computation occurs dynamically upon application submission and scales with concurrent applicant volume.\"\n      ],\n      \"validation_test\": \"Load-test the profile ranking pipeline with simulated term-start application volumes and measure turnaround time to deliver ranked lists.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Student Schedule Churn Leading to False Availability Matches\",\n      \"trigger\": \"Student course schedules or part-time work commitments shift after initial profile creation.\",\n      \"mechanism\": \"Profile matching evaluates roles against stale student availability data because students do not manually refresh profiles after class schedules finalize.\",\n      \"user_or_operator_consequence\": \"Matched roles and booked interview slots conflict with mandatory student commitments, causing interview declinations and dropouts.\",\n      \"assumptions\": [\n        \"Assumption: Student availability profiles are self-maintained and do not automatically sync with university class schedules.\"\n      ],\n      \"validation_test\": \"Audit match acceptance and interview completion rates for students whose class registrations changed within the first three weeks of a term.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Stalled Status Tracking Due to Employer Inaction\",\n      \"trigger\": \"Employers fail to review candidates or input decisions promptly.\",\n      \"mechanism\": \"The status tracker relies on underlying stage progression that halts without employer responses, leaving application states perpetually pending.\",\n      \"user_or_operator_consequence\": \"Students see stagnant progress, conclude the application is abandoned, and disengage from future notifications.\",\n      \"assumptions\": [\n        \"Assumption: The status tracker advances based on explicit employer actions rather than automated timeouts or defaults.\"\n      ],\n      \"validation_test\": \"Track application status dwell time across 50 active postings to quantify the percentage of applications unresolved after 14 days.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Inaccurate Role Requirements Degrading Match Relevance\",\n      \"trigger\": \"Employers hastily input vague or inaccurate skill criteria while rushing to post roles.\",\n      \"mechanism\": \"Profile matching depends critically on accurate job requirements, producing low-relevance match scores when input criteria are imprecise.\",\n      \"user_or_operator_consequence\": \"Employers receive shortlists populated with mismatched candidates, violating their low tolerance for friction and wasting interview slots.\",\n      \"assumptions\": [\n        \"Assumption: The portal accepts free-form or unvalidated skill inputs without mandatory skill taxonomy enforcement.\"\n      ],\n      \"validation_test\": \"Compare employer rejection rates of ranked candidates between structured, verified job postings and unstandardized postings.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_20_intern_match",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Manual Availability Desync Causing Scheduling Conflicts",
+        "trigger": "Employers fail to manually update their open interview windows during hiring periods.",
+        "mechanism": "Interview booking coordinates slots against outdated availability because manual updates lag behind real-world calendar changes.",
+        "user_or_operator_consequence": "Students book conflicting slots, leading to cancellations or missed interviews that alienate low-friction-tolerance students and employers.",
+        "assumptions": [
+          "Assumption: Manual availability updates are not continuously reconciled by automated two-way external calendar sync."
+        ],
+        "validation_test": "Simulate booking requests across 30 employer profiles with unedited availability over a 72-hour window to measure conflict and cancellation rates."
+      },
+      {
+        "rank": 2,
+        "title": "Term-Start Application Surges Delaying Shortlist Generation",
+        "trigger": "A concentrated burst of student applications occurs at the start of an academic term.",
+        "mechanism": "The profile matching engine faces sudden concurrent compute demand to rank roles against skills and availability, creating processing backlogs.",
+        "user_or_operator_consequence": "Employers needing shortlists quickly experience delivery latency and abandon the portal to recruit through outside channels.",
+        "assumptions": [
+          "Assumption: Matching computation occurs dynamically upon application submission and scales with concurrent applicant volume."
+        ],
+        "validation_test": "Load-test the profile ranking pipeline with simulated term-start application volumes and measure turnaround time to deliver ranked lists."
+      },
+      {
+        "rank": 3,
+        "title": "Student Schedule Churn Leading to False Availability Matches",
+        "trigger": "Student course schedules or part-time work commitments shift after initial profile creation.",
+        "mechanism": "Profile matching evaluates roles against stale student availability data because students do not manually refresh profiles after class schedules finalize.",
+        "user_or_operator_consequence": "Matched roles and booked interview slots conflict with mandatory student commitments, causing interview declinations and dropouts.",
+        "assumptions": [
+          "Assumption: Student availability profiles are self-maintained and do not automatically sync with university class schedules."
+        ],
+        "validation_test": "Audit match acceptance and interview completion rates for students whose class registrations changed within the first three weeks of a term."
+      },
+      {
+        "rank": 4,
+        "title": "Stalled Status Tracking Due to Employer Inaction",
+        "trigger": "Employers fail to review candidates or input decisions promptly.",
+        "mechanism": "The status tracker relies on underlying stage progression that halts without employer responses, leaving application states perpetually pending.",
+        "user_or_operator_consequence": "Students see stagnant progress, conclude the application is abandoned, and disengage from future notifications.",
+        "assumptions": [
+          "Assumption: The status tracker advances based on explicit employer actions rather than automated timeouts or defaults."
+        ],
+        "validation_test": "Track application status dwell time across 50 active postings to quantify the percentage of applications unresolved after 14 days."
+      },
+      {
+        "rank": 5,
+        "title": "Inaccurate Role Requirements Degrading Match Relevance",
+        "trigger": "Employers hastily input vague or inaccurate skill criteria while rushing to post roles.",
+        "mechanism": "Profile matching depends critically on accurate job requirements, producing low-relevance match scores when input criteria are imprecise.",
+        "user_or_operator_consequence": "Employers receive shortlists populated with mismatched candidates, violating their low tolerance for friction and wasting interview slots.",
+        "assumptions": [
+          "Assumption: The portal accepts free-form or unvalidated skill inputs without mandatory skill taxonomy enforcement."
+        ],
+        "validation_test": "Compare employer rejection rates of ranked candidates between structured, verified job postings and unstandardized postings."
+      }
+    ]
+  },
+  "cached": false
+}

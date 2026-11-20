@@ -1,0 +1,87 @@
+{
+  "product_id": "b50_02_shower_timer",
+  "product_name": "Shared Shower Timer",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:04:27Z",
+  "elapsed_seconds": 5.42,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1001,
+    "prompt_tokens": 545,
+    "total_tokens": 1546,
+    "completion_tokens_details": {
+      "reasoning_tokens": 247
+    }
+  },
+  "cost_usd": 0.002129,
+  "raw_response": "{\n  \"product_id\": \"b50_02_shower_timer\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Display never activates\",\n      \"trigger\": \"Power supply interruption or faulty startup circuit\",\n      \"mechanism\": \"The unit cannot power the LCD, so no countdown is shown when a shower starts\",\n      \"user_or_operator_consequence\": \"Residents receive no timing cue and may take longer showers, increasing hot\u2011water waste\",\n      \"assumptions\": [\n        \"The timer relies on continuous mains power or an internal battery\"\n      ],\n      \"validation_test\": \"Disconnect and restore power while simulating a shower start to verify the display powers on within 5\u202fseconds\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Countdown timing error\",\n      \"trigger\": \"Incorrect calibration of the internal clock or mismatch with actual hot\u2011water availability\",\n      \"mechanism\": \"The timer counts down faster or slower than the preset duration, ending too early or too late\",\n      \"user_or_operator_consequence\": \"Residents are cut off before finishing or are given a false sense of conservation, leading to frustration or continued over\u2011use\",\n      \"assumptions\": [\n        \"The timer uses a software\u2011defined duration rather than real\u2011time flow measurement\"\n      ],\n      \"validation_test\": \"Run the timer with a known 5\u2011minute preset and compare the displayed remaining time to a calibrated stopwatch over multiple cycles\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Network outage blocks dashboard reporting\",\n      \"trigger\": \"Loss of Wi\u2011Fi or wired connection to the building\u2019s server\",\n      \"mechanism\": \"Data packets containing aggregate water\u2011use metrics fail to reach the manager\u2019s dashboard\",\n      \"user_or_operator_consequence\": \"Property managers cannot monitor usage trends, undermining incentive programs and maintenance planning\",\n      \"assumptions\": [\n        \"The dashboard relies on real\u2011time transmission from each unit\"\n      ],\n      \"validation_test\": \"Disable the unit\u2019s network interface for 30\u202fminutes and verify that no new data appears on the dashboard\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Moisture ingress damages electronics\",\n      \"trigger\": \"Steam or water splashes reaching the wall\u2011mounted enclosure\",\n      \"mechanism\": \"Corrosion or short\u2011circuit in the PCB disables the display or creates intermittent operation\",\n      \"user_or_operator_consequence\": \"Residents see flickering or blank screens; in worst cases the unit could become a fire hazard\",\n      \"assumptions\": [\n        \"The enclosure is not rated for high\u2011humidity bathroom environments\"\n      ],\n      \"validation_test\": \"Expose the unit to simulated shower steam (\u226590\u202f% RH, 60\u202f\u00b0C) for 8\u202fhours and monitor functionality afterward\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Physical vandalism or accidental impact\",\n      \"trigger\": \"Resident or maintenance staff knocks the unit off its mount\",\n      \"mechanism\": \"Mounting hardware fails or the casing cracks, disconnecting internal components\",\n      \"user_or_operator_consequence\": \"The timer becomes unusable, requiring replacement and causing downtime for the building\u2019s water\u2011conservation program\",\n      \"assumptions\": [\n        \"Mounting brackets are standard plastic clips without tamper\u2011resistant features\"\n      ],\n      \"validation_test\": \"Apply a lateral force of 15\u202fN to the unit\u2019s edge to confirm that it remains securely attached\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_02_shower_timer",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Display never activates",
+        "trigger": "Power supply interruption or faulty startup circuit",
+        "mechanism": "The unit cannot power the LCD, so no countdown is shown when a shower starts",
+        "user_or_operator_consequence": "Residents receive no timing cue and may take longer showers, increasing hot\u2011water waste",
+        "assumptions": [
+          "The timer relies on continuous mains power or an internal battery"
+        ],
+        "validation_test": "Disconnect and restore power while simulating a shower start to verify the display powers on within 5\u202fseconds"
+      },
+      {
+        "rank": 2,
+        "title": "Countdown timing error",
+        "trigger": "Incorrect calibration of the internal clock or mismatch with actual hot\u2011water availability",
+        "mechanism": "The timer counts down faster or slower than the preset duration, ending too early or too late",
+        "user_or_operator_consequence": "Residents are cut off before finishing or are given a false sense of conservation, leading to frustration or continued over\u2011use",
+        "assumptions": [
+          "The timer uses a software\u2011defined duration rather than real\u2011time flow measurement"
+        ],
+        "validation_test": "Run the timer with a known 5\u2011minute preset and compare the displayed remaining time to a calibrated stopwatch over multiple cycles"
+      },
+      {
+        "rank": 3,
+        "title": "Network outage blocks dashboard reporting",
+        "trigger": "Loss of Wi\u2011Fi or wired connection to the building\u2019s server",
+        "mechanism": "Data packets containing aggregate water\u2011use metrics fail to reach the manager\u2019s dashboard",
+        "user_or_operator_consequence": "Property managers cannot monitor usage trends, undermining incentive programs and maintenance planning",
+        "assumptions": [
+          "The dashboard relies on real\u2011time transmission from each unit"
+        ],
+        "validation_test": "Disable the unit\u2019s network interface for 30\u202fminutes and verify that no new data appears on the dashboard"
+      },
+      {
+        "rank": 4,
+        "title": "Moisture ingress damages electronics",
+        "trigger": "Steam or water splashes reaching the wall\u2011mounted enclosure",
+        "mechanism": "Corrosion or short\u2011circuit in the PCB disables the display or creates intermittent operation",
+        "user_or_operator_consequence": "Residents see flickering or blank screens; in worst cases the unit could become a fire hazard",
+        "assumptions": [
+          "The enclosure is not rated for high\u2011humidity bathroom environments"
+        ],
+        "validation_test": "Expose the unit to simulated shower steam (\u226590\u202f% RH, 60\u202f\u00b0C) for 8\u202fhours and monitor functionality afterward"
+      },
+      {
+        "rank": 5,
+        "title": "Physical vandalism or accidental impact",
+        "trigger": "Resident or maintenance staff knocks the unit off its mount",
+        "mechanism": "Mounting hardware fails or the casing cracks, disconnecting internal components",
+        "user_or_operator_consequence": "The timer becomes unusable, requiring replacement and causing downtime for the building\u2019s water\u2011conservation program",
+        "assumptions": [
+          "Mounting brackets are standard plastic clips without tamper\u2011resistant features"
+        ],
+        "validation_test": "Apply a lateral force of 15\u202fN to the unit\u2019s edge to confirm that it remains securely attached"
+      }
+    ]
+  }
+}

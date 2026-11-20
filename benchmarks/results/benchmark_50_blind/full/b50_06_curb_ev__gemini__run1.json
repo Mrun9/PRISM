@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_06_curb_ev",
+  "product_name": "Curbside EV Charger",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:18:36Z",
+  "elapsed_seconds": 51.7,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25402,
+    "output_tokens": 3635,
+    "thinking_tokens": 2728,
+    "cache_read_tokens": 0,
+    "total_tokens": 29037
+  },
+  "cost_usd": 0.002996,
+  "raw_response": "{\n  \"product_id\": \"b50_06_curb_ev\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Unauthorized Spot Blockage\",\n      \"trigger\": \"An unauthorized vehicle parks in the public curbside spot before the reserving driver arrives.\",\n      \"mechanism\": \"The app reservation reserves the charger digitally but lacks physical barriers or real-time roadside enforcement to keep a public parking space clear.\",\n      \"user_or_operator_consequence\": \"The reserving driver arrives with low battery and cannot access the charger; the operator incurs refund requests and support dispute costs.\",\n      \"assumptions\": [\n        \"The curbside spot is located on a public street without automated physical barriers like bollards.\"\n      ],\n      \"validation_test\": \"Designate a test curbside spot on a public street for two weeks and measure how frequently unauthorized vehicles occupy the space.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Post-Charge Vehicle Abandonment\",\n      \"trigger\": \"A user completes their charging session but leaves the vehicle parked in the curbside spot into the next reservation slot.\",\n      \"mechanism\": \"Because users lack private garages, they treat the spot as extended or overnight street parking, and the operator cannot automatically relocate unattended vehicles.\",\n      \"user_or_operator_consequence\": \"Subsequent reserving drivers arrive to an occupied stall and cannot charge, causing cascading booking cancellations.\",\n      \"assumptions\": [\n        \"Drivers without garages park overnight or for extended durations while charging.\"\n      ],\n      \"validation_test\": \"Measure the average time elapsed between charge completion and vehicle departure in a monitored curbside trial.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Hardware and Cable Vandalism\",\n      \"trigger\": \"Curbside equipment is subjected to tampering, theft, weather exposure, or vehicle contact.\",\n      \"mechanism\": \"Cables, plugs, and charging pedestals installed on public streets lack the physical security of a private garage or guarded depot.\",\n      \"user_or_operator_consequence\": \"Arriving drivers encounter cut cables or inoperable plugs; operators face high maintenance dispatch costs and depressed uptime.\",\n      \"assumptions\": [\n        \"The charger and charging cable remain permanently accessible on public sidewalks or curbs.\"\n      ],\n      \"validation_test\": \"Deploy an unmonitored test enclosure on a target public curb for 30 days and record physical damage and tamper events.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Sidewalk Obstruction and Regulatory Shutdown\",\n      \"trigger\": \"A charging cable is stretched across the sidewalk or pedestrian path to reach an EV port.\",\n      \"mechanism\": \"Varying vehicle port locations and street layouts force cables across walkways, creating pedestrian trip hazards and violating municipal right-of-way regulations.\",\n      \"user_or_operator_consequence\": \"Pedestrian complaints or liability claims lead municipal authorities to revoke curbside operating permits and issue stop-use orders.\",\n      \"assumptions\": [\n        \"Charging cables must traverse or sit on public sidewalk surfaces between the pedestal and parked vehicles.\"\n      ],\n      \"validation_test\": \"Perform an accessibility and cable clearance audit across various EV models parked at target curbside curb geometries.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Cellular Failure at Session Start\",\n      \"trigger\": \"Local cellular network dead zones or modem dropouts occur at the curbside location.\",\n      \"mechanism\": \"The app confirms the reservation, but the charger cannot receive the network signal to unlock the connector or authorize electricity dispensing.\",\n      \"user_or_operator_consequence\": \"The driver is physically at the charger but unable to begin charging, resulting in an unfulfilled booking and a stranded vehicle.\",\n      \"assumptions\": [\n        \"The charger requires real-time cloud connectivity to authenticate bookings and activate power delivery.\"\n      ],\n      \"validation_test\": \"Simulate intermittent connectivity loss on a test charger and measure whether an app-reserved session can successfully activate.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_06_curb_ev",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Unauthorized Spot Blockage",
+        "trigger": "An unauthorized vehicle parks in the public curbside spot before the reserving driver arrives.",
+        "mechanism": "The app reservation reserves the charger digitally but lacks physical barriers or real-time roadside enforcement to keep a public parking space clear.",
+        "user_or_operator_consequence": "The reserving driver arrives with low battery and cannot access the charger; the operator incurs refund requests and support dispute costs.",
+        "assumptions": [
+          "The curbside spot is located on a public street without automated physical barriers like bollards."
+        ],
+        "validation_test": "Designate a test curbside spot on a public street for two weeks and measure how frequently unauthorized vehicles occupy the space."
+      },
+      {
+        "rank": 2,
+        "title": "Post-Charge Vehicle Abandonment",
+        "trigger": "A user completes their charging session but leaves the vehicle parked in the curbside spot into the next reservation slot.",
+        "mechanism": "Because users lack private garages, they treat the spot as extended or overnight street parking, and the operator cannot automatically relocate unattended vehicles.",
+        "user_or_operator_consequence": "Subsequent reserving drivers arrive to an occupied stall and cannot charge, causing cascading booking cancellations.",
+        "assumptions": [
+          "Drivers without garages park overnight or for extended durations while charging."
+        ],
+        "validation_test": "Measure the average time elapsed between charge completion and vehicle departure in a monitored curbside trial."
+      },
+      {
+        "rank": 3,
+        "title": "Hardware and Cable Vandalism",
+        "trigger": "Curbside equipment is subjected to tampering, theft, weather exposure, or vehicle contact.",
+        "mechanism": "Cables, plugs, and charging pedestals installed on public streets lack the physical security of a private garage or guarded depot.",
+        "user_or_operator_consequence": "Arriving drivers encounter cut cables or inoperable plugs; operators face high maintenance dispatch costs and depressed uptime.",
+        "assumptions": [
+          "The charger and charging cable remain permanently accessible on public sidewalks or curbs."
+        ],
+        "validation_test": "Deploy an unmonitored test enclosure on a target public curb for 30 days and record physical damage and tamper events."
+      },
+      {
+        "rank": 4,
+        "title": "Sidewalk Obstruction and Regulatory Shutdown",
+        "trigger": "A charging cable is stretched across the sidewalk or pedestrian path to reach an EV port.",
+        "mechanism": "Varying vehicle port locations and street layouts force cables across walkways, creating pedestrian trip hazards and violating municipal right-of-way regulations.",
+        "user_or_operator_consequence": "Pedestrian complaints or liability claims lead municipal authorities to revoke curbside operating permits and issue stop-use orders.",
+        "assumptions": [
+          "Charging cables must traverse or sit on public sidewalk surfaces between the pedestal and parked vehicles."
+        ],
+        "validation_test": "Perform an accessibility and cable clearance audit across various EV models parked at target curbside curb geometries."
+      },
+      {
+        "rank": 5,
+        "title": "Cellular Failure at Session Start",
+        "trigger": "Local cellular network dead zones or modem dropouts occur at the curbside location.",
+        "mechanism": "The app confirms the reservation, but the charger cannot receive the network signal to unlock the connector or authorize electricity dispensing.",
+        "user_or_operator_consequence": "The driver is physically at the charger but unable to begin charging, resulting in an unfulfilled booking and a stranded vehicle.",
+        "assumptions": [
+          "The charger requires real-time cloud connectivity to authenticate bookings and activate power delivery."
+        ],
+        "validation_test": "Simulate intermittent connectivity loss on a test charger and measure whether an app-reserved session can successfully activate."
+      }
+    ]
+  },
+  "cached": false
+}

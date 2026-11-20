@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_15_sleep_patch",
+  "product_name": "Home Sleep Breathing Patch",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:26:15Z",
+  "elapsed_seconds": 4.37,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 928,
+    "prompt_tokens": 717,
+    "total_tokens": 1645,
+    "completion_tokens_details": {
+      "reasoning_tokens": 200
+    }
+  },
+  "cost_usd": 0.002101,
+  "raw_response": "{\n  \"product_id\": \"b50_15_sleep_patch\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Patch detachment\",\n      \"trigger\": \"Adhesive loses grip due to perspiration or side\u2011lying\",\n      \"mechanism\": \"Patch lifts off the chest, breaking sensor\u2011skin contact and stopping data capture\",\n      \"user_or_operator_consequence\": \"Incomplete or missing breathing log; clinician cannot review the night\u2019s data\",\n      \"assumptions\": [\n        \"Adhesive performance is the primary factor keeping the patch in place\"\n      ],\n      \"validation_test\": \"Apply patches to volunteers who sleep in a climate chamber with high humidity and record detachment rate over 8\u202fh\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Skin irritation\",\n      \"trigger\": \"User has sensitive skin or prolonged exposure to adhesive\",\n      \"mechanism\": \"Allergic or irritant reaction causes redness, itching, or blistering at the patch site\",\n      \"user_or_operator_consequence\": \"User discomfort may lead to premature removal and loss of data; may deter future use\",\n      \"assumptions\": [\n        \"Adhesive contains compounds that can provoke irritation in a subset of users\"\n      ],\n      \"validation_test\": \"Conduct a 48\u2011hour patch wear study on a panel with varied skin types and monitor dermatological reactions\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Battery depletion before night end\",\n      \"trigger\": \"Battery capacity lower than advertised or high power draw from sensor/Bluetooth\",\n      \"mechanism\": \"Power loss shuts down logging and Bluetooth, halting data collection mid\u2011night\",\n      \"user_or_operator_consequence\": \"Partial or no data uploaded; clinician receives an incomplete record\",\n      \"assumptions\": [\n        \"Patch relies on a single-use battery sized for 8\u201110\u202fh operation\"\n      ],\n      \"validation_test\": \"Run continuous logging on a fully charged patch for 12\u202fh while measuring voltage drop and data output\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Bluetooth sync failure\",\n      \"trigger\": \"Phone out of range, Bluetooth disabled, or interference from other devices\",\n      \"mechanism\": \"Patch cannot establish a connection, so the stored log never transfers to the app\",\n      \"user_or_operator_consequence\": \"Data remains on the patch and is lost after disposal; clinician sees no record for that night\",\n      \"assumptions\": [\n        \"Sync relies on a stable Bluetooth Low Energy link between patch and smartphone\"\n      ],\n      \"validation_test\": \"Simulate typical bedroom environments with varying distances and interference sources, then attempt automatic sync after 8\u202fh\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Poor sensor contact due to movement\",\n      \"trigger\": \"User rolls onto side or shifts position causing the sensor to lift\",\n      \"mechanism\": \"Signal quality degrades or drops out, producing noisy or missing breathing data\",\n      \"user_or_operator_consequence\": \"Clinician receives low\u2011quality or unusable data, reducing screening reliability\",\n      \"assumptions\": [\n        \"Sensor requires consistent skin contact to capture motion/breathing signals\"\n      ],\n      \"validation_test\": \"Record signal quality on a motion platform that mimics side\u2011rolling movements and quantify data loss thresholds\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_15_sleep_patch",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Patch detachment",
+        "trigger": "Adhesive loses grip due to perspiration or side\u2011lying",
+        "mechanism": "Patch lifts off the chest, breaking sensor\u2011skin contact and stopping data capture",
+        "user_or_operator_consequence": "Incomplete or missing breathing log; clinician cannot review the night\u2019s data",
+        "assumptions": [
+          "Adhesive performance is the primary factor keeping the patch in place"
+        ],
+        "validation_test": "Apply patches to volunteers who sleep in a climate chamber with high humidity and record detachment rate over 8\u202fh"
+      },
+      {
+        "rank": 2,
+        "title": "Skin irritation",
+        "trigger": "User has sensitive skin or prolonged exposure to adhesive",
+        "mechanism": "Allergic or irritant reaction causes redness, itching, or blistering at the patch site",
+        "user_or_operator_consequence": "User discomfort may lead to premature removal and loss of data; may deter future use",
+        "assumptions": [
+          "Adhesive contains compounds that can provoke irritation in a subset of users"
+        ],
+        "validation_test": "Conduct a 48\u2011hour patch wear study on a panel with varied skin types and monitor dermatological reactions"
+      },
+      {
+        "rank": 3,
+        "title": "Battery depletion before night end",
+        "trigger": "Battery capacity lower than advertised or high power draw from sensor/Bluetooth",
+        "mechanism": "Power loss shuts down logging and Bluetooth, halting data collection mid\u2011night",
+        "user_or_operator_consequence": "Partial or no data uploaded; clinician receives an incomplete record",
+        "assumptions": [
+          "Patch relies on a single-use battery sized for 8\u201110\u202fh operation"
+        ],
+        "validation_test": "Run continuous logging on a fully charged patch for 12\u202fh while measuring voltage drop and data output"
+      },
+      {
+        "rank": 4,
+        "title": "Bluetooth sync failure",
+        "trigger": "Phone out of range, Bluetooth disabled, or interference from other devices",
+        "mechanism": "Patch cannot establish a connection, so the stored log never transfers to the app",
+        "user_or_operator_consequence": "Data remains on the patch and is lost after disposal; clinician sees no record for that night",
+        "assumptions": [
+          "Sync relies on a stable Bluetooth Low Energy link between patch and smartphone"
+        ],
+        "validation_test": "Simulate typical bedroom environments with varying distances and interference sources, then attempt automatic sync after 8\u202fh"
+      },
+      {
+        "rank": 5,
+        "title": "Poor sensor contact due to movement",
+        "trigger": "User rolls onto side or shifts position causing the sensor to lift",
+        "mechanism": "Signal quality degrades or drops out, producing noisy or missing breathing data",
+        "user_or_operator_consequence": "Clinician receives low\u2011quality or unusable data, reducing screening reliability",
+        "assumptions": [
+          "Sensor requires consistent skin contact to capture motion/breathing signals"
+        ],
+        "validation_test": "Record signal quality on a motion platform that mimics side\u2011rolling movements and quantify data loss thresholds"
+      }
+    ]
+  },
+  "cached": false
+}

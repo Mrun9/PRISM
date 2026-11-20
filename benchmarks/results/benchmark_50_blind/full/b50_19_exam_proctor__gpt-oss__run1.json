@@ -1,0 +1,89 @@
+{
+  "product_id": "b50_19_exam_proctor",
+  "product_name": "Remote Exam Check-In",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:29:39Z",
+  "elapsed_seconds": 6.24,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 960,
+    "prompt_tokens": 695,
+    "total_tokens": 1655,
+    "completion_tokens_details": {
+      "reasoning_tokens": 200
+    }
+  },
+  "cost_usd": 0.002145,
+  "raw_response": "{\n  \"product_id\": \"b50_19_exam_proctor\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Identity verification false reject\",\n      \"trigger\": \"Student uses low\u2011resolution webcam or poor lighting\",\n      \"mechanism\": \"Facial match algorithm cannot meet confidence threshold, rejecting the selfie\",\n      \"user_or_operator_consequence\": \"Student is blocked from starting the exam and must request manual override\",\n      \"assumptions\": [\n        \"The system relies on a single\u2011image facial similarity score\",\n        \"No fallback verification method is provided\"\n      ],\n      \"validation_test\": \"Run the identity capture flow on a set of devices with varying camera specs and lighting conditions and record rejection rates\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Room\u2011scan permission denial\",\n      \"trigger\": \"Student denies or cannot grant camera access for the room scan step\",\n      \"mechanism\": \"The app cannot capture video/images, so the scan is incomplete and the system flags the session as non\u2011compliant\",\n      \"user_or_operator_consequence\": \"Exam is paused or cancelled, requiring instructor intervention and causing delay\",\n      \"assumptions\": [\n        \"The room scan requires real\u2011time camera feed and does not fallback to uploaded images\"\n      ],\n      \"validation_test\": \"Attempt the room\u2011scan step on browsers with camera permissions blocked and verify that the system blocks progression\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Exam portal outage during handoff\",\n      \"trigger\": \"Timed exam portal becomes unavailable at the moment of approval\",\n      \"mechanism\": \"Launch request fails, leaving the student in a waiting state while the exam timer has already started\",\n      \"user_or_operator_consequence\": \"Student loses usable exam time; instructor must manually reset or extend the timer\",\n      \"assumptions\": [\n        \"The handoff step does not include a retry or grace\u2011period logic\"\n      ],\n      \"validation_test\": \"Simulate portal downtime (e.g., HTTP 503) during the handoff and measure whether the timer starts and the student can access the exam\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Network interruption during check\u2011in\",\n      \"trigger\": \"Student experiences high latency or drops connection after identity capture but before room scan completion\",\n      \"mechanism\": \"Partial data is sent; the backend cannot confirm a complete check\u2011in, marking the session as incomplete\",\n      \"user_or_operator_consequence\": \"Student is forced to restart the process, reducing the remaining timed exam window\",\n      \"assumptions\": [\n        \"The system does not cache intermediate results locally for later submission\"\n      ],\n      \"validation_test\": \"Throttle network bandwidth and introduce packet loss mid\u2011process to observe whether the session can be resumed without loss of exam time\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"False cheating flag in shared rooms\",\n      \"trigger\": \"Another person briefly appears in the camera view during room scan\",\n      \"mechanism\": \"Computer\u2011vision algorithm interprets the extra face as a prohibited presence and raises a flag\",\n      \"user_or_operator_consequence\": \"Instructor must review and possibly overturn the flag, creating dispute and potential penalty for the student\",\n      \"assumptions\": [\n        \"The system automatically flags any additional faces without contextual tolerance\"\n      ],\n      \"validation_test\": \"Record room\u2011scan videos with a second person entering the frame for a few seconds and verify that the system generates a cheating alert\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_19_exam_proctor",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Identity verification false reject",
+        "trigger": "Student uses low\u2011resolution webcam or poor lighting",
+        "mechanism": "Facial match algorithm cannot meet confidence threshold, rejecting the selfie",
+        "user_or_operator_consequence": "Student is blocked from starting the exam and must request manual override",
+        "assumptions": [
+          "The system relies on a single\u2011image facial similarity score",
+          "No fallback verification method is provided"
+        ],
+        "validation_test": "Run the identity capture flow on a set of devices with varying camera specs and lighting conditions and record rejection rates"
+      },
+      {
+        "rank": 2,
+        "title": "Room\u2011scan permission denial",
+        "trigger": "Student denies or cannot grant camera access for the room scan step",
+        "mechanism": "The app cannot capture video/images, so the scan is incomplete and the system flags the session as non\u2011compliant",
+        "user_or_operator_consequence": "Exam is paused or cancelled, requiring instructor intervention and causing delay",
+        "assumptions": [
+          "The room scan requires real\u2011time camera feed and does not fallback to uploaded images"
+        ],
+        "validation_test": "Attempt the room\u2011scan step on browsers with camera permissions blocked and verify that the system blocks progression"
+      },
+      {
+        "rank": 3,
+        "title": "Exam portal outage during handoff",
+        "trigger": "Timed exam portal becomes unavailable at the moment of approval",
+        "mechanism": "Launch request fails, leaving the student in a waiting state while the exam timer has already started",
+        "user_or_operator_consequence": "Student loses usable exam time; instructor must manually reset or extend the timer",
+        "assumptions": [
+          "The handoff step does not include a retry or grace\u2011period logic"
+        ],
+        "validation_test": "Simulate portal downtime (e.g., HTTP 503) during the handoff and measure whether the timer starts and the student can access the exam"
+      },
+      {
+        "rank": 4,
+        "title": "Network interruption during check\u2011in",
+        "trigger": "Student experiences high latency or drops connection after identity capture but before room scan completion",
+        "mechanism": "Partial data is sent; the backend cannot confirm a complete check\u2011in, marking the session as incomplete",
+        "user_or_operator_consequence": "Student is forced to restart the process, reducing the remaining timed exam window",
+        "assumptions": [
+          "The system does not cache intermediate results locally for later submission"
+        ],
+        "validation_test": "Throttle network bandwidth and introduce packet loss mid\u2011process to observe whether the session can be resumed without loss of exam time"
+      },
+      {
+        "rank": 5,
+        "title": "False cheating flag in shared rooms",
+        "trigger": "Another person briefly appears in the camera view during room scan",
+        "mechanism": "Computer\u2011vision algorithm interprets the extra face as a prohibited presence and raises a flag",
+        "user_or_operator_consequence": "Instructor must review and possibly overturn the flag, creating dispute and potential penalty for the student",
+        "assumptions": [
+          "The system automatically flags any additional faces without contextual tolerance"
+        ],
+        "validation_test": "Record room\u2011scan videos with a second person entering the frame for a few seconds and verify that the system generates a cheating alert"
+      }
+    ]
+  },
+  "cached": false
+}

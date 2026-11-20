@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_29_qa_triage",
+  "product_name": "Customer Bug Triage Assistant",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:38:52Z",
+  "elapsed_seconds": 52.33,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25794,
+    "output_tokens": 3871,
+    "thinking_tokens": 2966,
+    "cache_read_tokens": 0,
+    "total_tokens": 29665
+  },
+  "cost_usd": 0.003096,
+  "raw_response": "{\n  \"product_id\": \"b50_29_qa_triage\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Critical severity under-classification\",\n      \"trigger\": \"A high-impact bug report contains vague, non-technical, or emotional wording lacking explicit impact keywords.\",\n      \"mechanism\": \"Severity suggestion fails to detect clear impact signals and assigns a low or default severity level.\",\n      \"user_or_operator_consequence\": \"On-call engineers are not alerted to critical production defects, delaying incident response and breaching low friction tolerance.\",\n      \"assumptions\": [\n        \"Customer submissions frequently lack technical metrics, stack traces, or explicit business impact terms.\"\n      ],\n      \"validation_test\": \"Replay historical Sev-1 incident tickets rephrased in colloquial customer wording to measure how frequently the tool downgrades severity.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Multilingual cluster fragmentation\",\n      \"trigger\": \"Customers submit reports describing the identical release bug across different languages.\",\n      \"mechanism\": \"Ticket clustering fails to align cross-lingual semantics, segregating identical issues into distinct language-specific clusters.\",\n      \"user_or_operator_consequence\": \"Support agents still handle fragmented duplicate tickets, and engineering fails to observe the true total volume and scope of the release issue.\",\n      \"assumptions\": [\n        \"The clustering algorithm relies on monolingual text representations or unaligned multilingual embeddings.\"\n      ],\n      \"validation_test\": \"Feed synthetic bug reports with identical root causes written in five different languages and verify if they are placed into a single unified cluster.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"False-positive cluster bug masking\",\n      \"trigger\": \"Multiple distinct bugs generate superficially similar symptom descriptions (e.g., 'app crashes on login').\",\n      \"mechanism\": \"Ticket clustering groups distinct root causes together into a single cluster based on surface text similarity.\",\n      \"user_or_operator_consequence\": \"Engineers resolve the cluster after fixing only one underlying bug, prematurely closing tickets and leaving other defects active in production.\",\n      \"assumptions\": [\n        \"Customer text input lacks granular technical detail required to distinguish distinct failures with similar high-level symptoms.\"\n      ],\n      \"validation_test\": \"Submit tickets describing distinct functional bugs with identical generic symptoms and evaluate whether separate clusters are produced.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Stale ownership misrouting\",\n      \"trigger\": \"A post-release bug involves a reorganized team, new feature, or component with an outdated entry in the team ownership map.\",\n      \"mechanism\": \"Owner routing matches ticket features against obsolete ownership data, assigning the issue to incorrect engineering queues.\",\n      \"user_or_operator_consequence\": \"Tickets sit unattended in incorrect queues while on-call engineers spend time manually redirecting assignments.\",\n      \"assumptions\": [\n        \"The team ownership map requires periodic manual updates and does not automatically track organizational changes.\"\n      ],\n      \"validation_test\": \"Reassign ownership of a test component and triage new incoming tickets to check if routing correctly uses the updated team rather than the legacy owner.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Post-release volume spike throughput degradation\",\n      \"trigger\": \"A major software release creates a sudden, large burst of incoming customer bug reports.\",\n      \"mechanism\": \"The computational cost of clustering and linking surging incoming tickets against existing datasets creates processing backpressure and pipeline delays.\",\n      \"user_or_operator_consequence\": \"Support agents and on-call engineers face delays in receiving cluster and routing suggestions, forcing a fallback to manual triage during peak load.\",\n      \"assumptions\": [\n        \"The clustering mechanism processes tickets with latency that scales non-linearly with burst ticket volume.\"\n      ],\n      \"validation_test\": \"Execute a synthetic load test simulating a 10x release volume surge and measure end-to-end latency from ticket creation to triage recommendation.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_29_qa_triage",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Critical severity under-classification",
+        "trigger": "A high-impact bug report contains vague, non-technical, or emotional wording lacking explicit impact keywords.",
+        "mechanism": "Severity suggestion fails to detect clear impact signals and assigns a low or default severity level.",
+        "user_or_operator_consequence": "On-call engineers are not alerted to critical production defects, delaying incident response and breaching low friction tolerance.",
+        "assumptions": [
+          "Customer submissions frequently lack technical metrics, stack traces, or explicit business impact terms."
+        ],
+        "validation_test": "Replay historical Sev-1 incident tickets rephrased in colloquial customer wording to measure how frequently the tool downgrades severity."
+      },
+      {
+        "rank": 2,
+        "title": "Multilingual cluster fragmentation",
+        "trigger": "Customers submit reports describing the identical release bug across different languages.",
+        "mechanism": "Ticket clustering fails to align cross-lingual semantics, segregating identical issues into distinct language-specific clusters.",
+        "user_or_operator_consequence": "Support agents still handle fragmented duplicate tickets, and engineering fails to observe the true total volume and scope of the release issue.",
+        "assumptions": [
+          "The clustering algorithm relies on monolingual text representations or unaligned multilingual embeddings."
+        ],
+        "validation_test": "Feed synthetic bug reports with identical root causes written in five different languages and verify if they are placed into a single unified cluster."
+      },
+      {
+        "rank": 3,
+        "title": "False-positive cluster bug masking",
+        "trigger": "Multiple distinct bugs generate superficially similar symptom descriptions (e.g., 'app crashes on login').",
+        "mechanism": "Ticket clustering groups distinct root causes together into a single cluster based on surface text similarity.",
+        "user_or_operator_consequence": "Engineers resolve the cluster after fixing only one underlying bug, prematurely closing tickets and leaving other defects active in production.",
+        "assumptions": [
+          "Customer text input lacks granular technical detail required to distinguish distinct failures with similar high-level symptoms."
+        ],
+        "validation_test": "Submit tickets describing distinct functional bugs with identical generic symptoms and evaluate whether separate clusters are produced."
+      },
+      {
+        "rank": 4,
+        "title": "Stale ownership misrouting",
+        "trigger": "A post-release bug involves a reorganized team, new feature, or component with an outdated entry in the team ownership map.",
+        "mechanism": "Owner routing matches ticket features against obsolete ownership data, assigning the issue to incorrect engineering queues.",
+        "user_or_operator_consequence": "Tickets sit unattended in incorrect queues while on-call engineers spend time manually redirecting assignments.",
+        "assumptions": [
+          "The team ownership map requires periodic manual updates and does not automatically track organizational changes."
+        ],
+        "validation_test": "Reassign ownership of a test component and triage new incoming tickets to check if routing correctly uses the updated team rather than the legacy owner."
+      },
+      {
+        "rank": 5,
+        "title": "Post-release volume spike throughput degradation",
+        "trigger": "A major software release creates a sudden, large burst of incoming customer bug reports.",
+        "mechanism": "The computational cost of clustering and linking surging incoming tickets against existing datasets creates processing backpressure and pipeline delays.",
+        "user_or_operator_consequence": "Support agents and on-call engineers face delays in receiving cluster and routing suggestions, forcing a fallback to manual triage during peak load.",
+        "assumptions": [
+          "The clustering mechanism processes tickets with latency that scales non-linearly with burst ticket volume."
+        ],
+        "validation_test": "Execute a synthetic load test simulating a 10x release volume surge and measure end-to-end latency from ticket creation to triage recommendation."
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_08_school_shuttle",
+  "product_name": "School Shuttle ETA",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:20:45Z",
+  "elapsed_seconds": 55.21,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25623,
+    "output_tokens": 3924,
+    "thinking_tokens": 2942,
+    "cache_read_tokens": 0,
+    "total_tokens": 29547
+  },
+  "cost_usd": 0.003099,
+  "raw_response": "{\n  \"product_id\": \"b50_08_school_shuttle\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Cellular Dropout Invalidation of Live ETA\",\n      \"trigger\": \"Shuttle travels through an area with weak or absent cellular connectivity on a suburban route.\",\n      \"mechanism\": \"GPS telemetry cannot be transmitted from the vehicle to the backend, causing the ETA algorithm to freeze or display stale position estimates.\",\n      \"user_or_operator_consequence\": \"Parents rely on outdated arrival times and miss the shuttle or wait unnecessarily, disrupting tight morning work drop-off schedules.\",\n      \"assumptions\": [\n        \"Vehicle tracking depends on active cellular networks to relay GPS data to servers in real time.\"\n      ],\n      \"validation_test\": \"Drive test vehicles along designated suburban routes through known cellular dead zones to measure telemetry loss duration and ETA drift.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Notification Fatigue from ETA Oscillation\",\n      \"trigger\": \"Shuttle experiences minor suburban traffic fluctuations or variable intersection delays.\",\n      \"mechanism\": \"The delay alert engine triggers push updates whenever the ETA shifts by small margins, sending frequent contradictory alerts.\",\n      \"user_or_operator_consequence\": \"Parents become overwhelmed by constant alert chime updates, mute notifications, and subsequently miss substantial delay notices.\",\n      \"assumptions\": [\n        \"Delay alerts fire upon any ETA recalculation without hysteresis smoothing or minimum time-change thresholds.\"\n      ],\n      \"validation_test\": \"Simulate stop-and-go suburban driving in the ETA engine and record the frequency and count of delay alerts delivered to test parent accounts.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Missed Pickup from Unnotified Early Arrival\",\n      \"trigger\": \"Shuttle encounters lighter-than-usual traffic or skips empty stops ahead of the route.\",\n      \"mechanism\": \"The app computes an earlier arrival time, but because the alert system is scoped specifically to delays, no advance notification is sent for early arrivals.\",\n      \"user_or_operator_consequence\": \"The shuttle arrives and departs before the student reaches the stop, causing the student to miss transit and forcing the parent to miss work.\",\n      \"assumptions\": [\n        \"The alert feature is limited strictly to delays (ETA increases) rather than negative schedule deviations (early arrivals).\"\n      ],\n      \"validation_test\": \"Simulate a shuttle running 5 to 10 minutes ahead of scheduled stop times and check whether the system generates timely proactive arrival alerts.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Abrupt ETA Jumps from Unmodeled Stop Dwell Times\",\n      \"trigger\": \"Shuttle is held up at an earlier stop due to student boarding delays or local road obstructions while remaining stationary.\",\n      \"mechanism\": \"The ETA calculation treats stationary periods as normal stop dwell until a significant threshold is crossed, causing ETA to suddenly leap from on-time to severely delayed.\",\n      \"user_or_operator_consequence\": \"Parents receive sudden last-minute delay notices rather than gradual adjustments, leaving them insufficient time to adjust morning work plans.\",\n      \"assumptions\": [\n        \"The ETA algorithm uses simplified speed-over-distance heuristics rather than dynamic dwell-time estimation at suburban stops.\"\n      ],\n      \"validation_test\": \"Hold a test shuttle stationary at an intermediate stop for 5 to 10 minutes and measure the latency and step size of ETA updates sent to downstream stops.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Silent Tracking Failure from Unpaired or Unpowered Hardware\",\n      \"trigger\": \"Shuttle driver forgets to launch tracking, the GPS hardware loses power, or a replacement shuttle is dispatched without paired equipment.\",\n      \"mechanism\": \"The server receives no GPS coordinates for the scheduled route and defaults to showing static scheduled times or an uncommunicative error state.\",\n      \"user_or_operator_consequence\": \"Parents are left blind to actual shuttle progress and flood school operators with support calls while deciding whether to drive their children themselves.\",\n      \"assumptions\": [\n        \"Shuttle tracking relies on driver-initiated equipment or specific vehicle hardware lacking automated dispatch verification.\"\n      ],\n      \"validation_test\": \"Execute a simulated route where vehicle GPS telemetry is withheld at route start and verify whether dispatchers and parents receive an immediate missing-vehicle warning.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_08_school_shuttle",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Cellular Dropout Invalidation of Live ETA",
+        "trigger": "Shuttle travels through an area with weak or absent cellular connectivity on a suburban route.",
+        "mechanism": "GPS telemetry cannot be transmitted from the vehicle to the backend, causing the ETA algorithm to freeze or display stale position estimates.",
+        "user_or_operator_consequence": "Parents rely on outdated arrival times and miss the shuttle or wait unnecessarily, disrupting tight morning work drop-off schedules.",
+        "assumptions": [
+          "Vehicle tracking depends on active cellular networks to relay GPS data to servers in real time."
+        ],
+        "validation_test": "Drive test vehicles along designated suburban routes through known cellular dead zones to measure telemetry loss duration and ETA drift."
+      },
+      {
+        "rank": 2,
+        "title": "Notification Fatigue from ETA Oscillation",
+        "trigger": "Shuttle experiences minor suburban traffic fluctuations or variable intersection delays.",
+        "mechanism": "The delay alert engine triggers push updates whenever the ETA shifts by small margins, sending frequent contradictory alerts.",
+        "user_or_operator_consequence": "Parents become overwhelmed by constant alert chime updates, mute notifications, and subsequently miss substantial delay notices.",
+        "assumptions": [
+          "Delay alerts fire upon any ETA recalculation without hysteresis smoothing or minimum time-change thresholds."
+        ],
+        "validation_test": "Simulate stop-and-go suburban driving in the ETA engine and record the frequency and count of delay alerts delivered to test parent accounts."
+      },
+      {
+        "rank": 3,
+        "title": "Missed Pickup from Unnotified Early Arrival",
+        "trigger": "Shuttle encounters lighter-than-usual traffic or skips empty stops ahead of the route.",
+        "mechanism": "The app computes an earlier arrival time, but because the alert system is scoped specifically to delays, no advance notification is sent for early arrivals.",
+        "user_or_operator_consequence": "The shuttle arrives and departs before the student reaches the stop, causing the student to miss transit and forcing the parent to miss work.",
+        "assumptions": [
+          "The alert feature is limited strictly to delays (ETA increases) rather than negative schedule deviations (early arrivals)."
+        ],
+        "validation_test": "Simulate a shuttle running 5 to 10 minutes ahead of scheduled stop times and check whether the system generates timely proactive arrival alerts."
+      },
+      {
+        "rank": 4,
+        "title": "Abrupt ETA Jumps from Unmodeled Stop Dwell Times",
+        "trigger": "Shuttle is held up at an earlier stop due to student boarding delays or local road obstructions while remaining stationary.",
+        "mechanism": "The ETA calculation treats stationary periods as normal stop dwell until a significant threshold is crossed, causing ETA to suddenly leap from on-time to severely delayed.",
+        "user_or_operator_consequence": "Parents receive sudden last-minute delay notices rather than gradual adjustments, leaving them insufficient time to adjust morning work plans.",
+        "assumptions": [
+          "The ETA algorithm uses simplified speed-over-distance heuristics rather than dynamic dwell-time estimation at suburban stops."
+        ],
+        "validation_test": "Hold a test shuttle stationary at an intermediate stop for 5 to 10 minutes and measure the latency and step size of ETA updates sent to downstream stops."
+      },
+      {
+        "rank": 5,
+        "title": "Silent Tracking Failure from Unpaired or Unpowered Hardware",
+        "trigger": "Shuttle driver forgets to launch tracking, the GPS hardware loses power, or a replacement shuttle is dispatched without paired equipment.",
+        "mechanism": "The server receives no GPS coordinates for the scheduled route and defaults to showing static scheduled times or an uncommunicative error state.",
+        "user_or_operator_consequence": "Parents are left blind to actual shuttle progress and flood school operators with support calls while deciding whether to drive their children themselves.",
+        "assumptions": [
+          "Shuttle tracking relies on driver-initiated equipment or specific vehicle hardware lacking automated dispatch verification."
+        ],
+        "validation_test": "Execute a simulated route where vehicle GPS telemetry is withheld at route start and verify whether dispatchers and parents receive an immediate missing-vehicle warning."
+      }
+    ]
+  },
+  "cached": false
+}

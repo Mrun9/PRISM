@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_14_remote_rehab",
+  "product_name": "Remote Rehab Coach",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:25:35Z",
+  "elapsed_seconds": 4.68,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 885,
+    "prompt_tokens": 694,
+    "total_tokens": 1579,
+    "completion_tokens_details": {
+      "reasoning_tokens": 186
+    }
+  },
+  "cost_usd": 0.002009,
+  "raw_response": "{\n  \"product_id\": \"b50_14_remote_rehab\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Inaccurate motion counting\",\n      \"trigger\": \"Camera is mis\u2011aligned or lighting is poor\",\n      \"mechanism\": \"Computer\u2011vision algorithm misdetects limb movement, over\u2011 or under\u2011counts repetitions\",\n      \"user_or_operator_consequence\": \"Patient believes they met targets while actually performing fewer reps, reducing rehab effectiveness\",\n      \"assumptions\": [\n        \"The motion\u2011count feature relies solely on visual input from the phone camera\"\n      ],\n      \"validation_test\": \"Compare automated counts to manual counts in a controlled lighting/positioning matrix\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Undetected skipped painful movements\",\n      \"trigger\": \"Patient stops a prescribed motion due to pain but still records a session\",\n      \"mechanism\": \"System logs session completion based on count alone, not on pain feedback integration\",\n      \"user_or_operator_consequence\": \"Physiotherapist receives a false impression of adherence, missing early signs of complications\",\n      \"assumptions\": [\n        \"Pain rating is optional and not required to validate each repetition\"\n      ],\n      \"validation_test\": \"Simulate a session where the patient reports high pain but performs few reps; verify if the system flags the discrepancy\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Progress summary transmission failure\",\n      \"trigger\": \"Intermittent internet connectivity or app crash during upload\",\n      \"mechanism\": \"Data packets are lost or corrupted, preventing the summary from reaching the physiotherapist\u2019s dashboard\",\n      \"user_or_operator_consequence\": \"Therapist lacks up\u2011to\u2011date information, delaying intervention decisions\",\n      \"assumptions\": [\n        \"The app uploads summaries in real time without local caching\"\n      ],\n      \"validation_test\": \"Disable network mid\u2011upload and inspect server logs for missing or incomplete records\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Alert fatigue for physiotherapists\",\n      \"trigger\": \"Progress alert flags every minor deviation (e.g., one missed session)\",\n      \"mechanism\": \"Thresholds are set too low, generating high volume of alerts\",\n      \"user_or_operator_consequence\": \"Therapist begins ignoring alerts, potentially missing critical warnings\",\n      \"assumptions\": [\n        \"Alerts are presented in a flat list without prioritization\"\n      ],\n      \"validation_test\": \"Run a week\u2011long simulation with typical patient behavior and count alerts per therapist; assess if >80% are non\u2011critical\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Incorrect exercise plan configuration\",\n      \"trigger\": \"Clinician mis\u2011enters or selects the wrong protocol during setup\",\n      \"mechanism\": \"The app displays an unsuitable set of movements or schedule to the patient\",\n      \"user_or_operator_consequence\": \"Patient performs inappropriate exercises, risking injury or delayed recovery\",\n      \"assumptions\": [\n        \"Exercise plan content is entered manually by the clinician without validation checks\"\n      ],\n      \"validation_test\": \"Introduce a deliberately mismatched plan during onboarding and verify that the system flags inconsistencies before patient access\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_14_remote_rehab",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Inaccurate motion counting",
+        "trigger": "Camera is mis\u2011aligned or lighting is poor",
+        "mechanism": "Computer\u2011vision algorithm misdetects limb movement, over\u2011 or under\u2011counts repetitions",
+        "user_or_operator_consequence": "Patient believes they met targets while actually performing fewer reps, reducing rehab effectiveness",
+        "assumptions": [
+          "The motion\u2011count feature relies solely on visual input from the phone camera"
+        ],
+        "validation_test": "Compare automated counts to manual counts in a controlled lighting/positioning matrix"
+      },
+      {
+        "rank": 2,
+        "title": "Undetected skipped painful movements",
+        "trigger": "Patient stops a prescribed motion due to pain but still records a session",
+        "mechanism": "System logs session completion based on count alone, not on pain feedback integration",
+        "user_or_operator_consequence": "Physiotherapist receives a false impression of adherence, missing early signs of complications",
+        "assumptions": [
+          "Pain rating is optional and not required to validate each repetition"
+        ],
+        "validation_test": "Simulate a session where the patient reports high pain but performs few reps; verify if the system flags the discrepancy"
+      },
+      {
+        "rank": 3,
+        "title": "Progress summary transmission failure",
+        "trigger": "Intermittent internet connectivity or app crash during upload",
+        "mechanism": "Data packets are lost or corrupted, preventing the summary from reaching the physiotherapist\u2019s dashboard",
+        "user_or_operator_consequence": "Therapist lacks up\u2011to\u2011date information, delaying intervention decisions",
+        "assumptions": [
+          "The app uploads summaries in real time without local caching"
+        ],
+        "validation_test": "Disable network mid\u2011upload and inspect server logs for missing or incomplete records"
+      },
+      {
+        "rank": 4,
+        "title": "Alert fatigue for physiotherapists",
+        "trigger": "Progress alert flags every minor deviation (e.g., one missed session)",
+        "mechanism": "Thresholds are set too low, generating high volume of alerts",
+        "user_or_operator_consequence": "Therapist begins ignoring alerts, potentially missing critical warnings",
+        "assumptions": [
+          "Alerts are presented in a flat list without prioritization"
+        ],
+        "validation_test": "Run a week\u2011long simulation with typical patient behavior and count alerts per therapist; assess if >80% are non\u2011critical"
+      },
+      {
+        "rank": 5,
+        "title": "Incorrect exercise plan configuration",
+        "trigger": "Clinician mis\u2011enters or selects the wrong protocol during setup",
+        "mechanism": "The app displays an unsuitable set of movements or schedule to the patient",
+        "user_or_operator_consequence": "Patient performs inappropriate exercises, risking injury or delayed recovery",
+        "assumptions": [
+          "Exercise plan content is entered manually by the clinician without validation checks"
+        ],
+        "validation_test": "Introduce a deliberately mismatched plan during onboarding and verify that the system flags inconsistencies before patient access"
+      }
+    ]
+  },
+  "cached": false
+}

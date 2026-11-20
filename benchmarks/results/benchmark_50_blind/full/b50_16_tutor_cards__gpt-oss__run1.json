@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_16_tutor_cards",
+  "product_name": "Adaptive Study Cards",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:27:20Z",
+  "elapsed_seconds": 8.65,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1343,
+    "prompt_tokens": 354,
+    "total_tokens": 1697,
+    "completion_tokens_details": {
+      "reasoning_tokens": 585
+    }
+  },
+  "cost_usd": 0.00263,
+  "raw_response": "{\n  \"product_id\": \"b50_16_tutor_cards\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Mis\u2011calibrated adaptive difficulty\",\n      \"trigger\": \"Algorithm receives too few or noisy answer data\",\n      \"mechanism\": \"Difficulty model over\u2011 or under\u2011estimates learner ability, repeatedly serving cards that are too hard or too easy\",\n      \"user_or_operator_consequence\": \"Learner frustration, disengagement, and poor learning outcomes\",\n      \"assumptions\": [\n        \"The adaptive engine bases difficulty primarily on recent answers\",\n        \"No manual teacher override is provided\"\n      ],\n      \"validation_test\": \"Run simulated sessions with varied answer patterns and verify that difficulty progresses smoothly rather than spiking or flattening\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"App crash on rapid card turnover\",\n      \"trigger\": \"User answers many cards in quick succession\",\n      \"mechanism\": \"Memory leak or un\u2011released resources accumulate, causing out\u2011of\u2011memory termination\",\n      \"user_or_operator_consequence\": \"Session aborts, loss of answered\u2011card history, forced app restart\",\n      \"assumptions\": [\n        \"Card assets (images, audio) are loaded dynamically for each question\"\n      ],\n      \"validation_test\": \"Stress\u2011test on a typical smartphone by submitting 1,000 answers within a few minutes and monitor for crashes or freezes\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Progress loss on network interruption\",\n      \"trigger\": \"Network drops or app is closed before sync completes\",\n      \"mechanism\": \"User progress is stored only in volatile memory or remote server without local checkpoint\",\n      \"user_or_operator_consequence\": \"Learner sees previously answered cards reappear, must repeat work\",\n      \"assumptions\": [\n        \"Sync to cloud occurs only at the end of a session\",\n        \"No local persistent cache of answer state\"\n      ],\n      \"validation_test\": \"Answer several cards, disable Wi\u2011Fi, force\u2011quit the app, reopen, and verify whether answered cards are retained\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Student data exposed via insecure transmission\",\n      \"trigger\": \"App communicates with backend over unencrypted channel or stores data in plain text\",\n      \"mechanism\": \"Answer data and usage metrics are sent/stored without TLS or encryption, readable by interceptors\",\n      \"user_or_operator_consequence\": \"Privacy breach, potential regulatory non\u2011compliance, loss of user trust\",\n      \"assumptions\": [\n        \"API endpoints are accessed via HTTP rather than HTTPS\",\n        \"Local storage does not encrypt sensitive fields\"\n      ],\n      \"validation_test\": \"Capture network traffic with a proxy (e.g., mitmproxy) while answering cards and check if payloads are plaintext\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Inaccessibility for visually impaired users\",\n      \"trigger\": \"Cards lack screen\u2011reader labels or sufficient color contrast\",\n      \"mechanism\": \"UI components are not annotated for accessibility APIs and use low\u2011contrast color schemes\",\n      \"user_or_operator_consequence\": \"Blind or low\u2011vision learners cannot navigate or read cards, leading to exclusion and support tickets\",\n      \"assumptions\": [\n        \"Design was created without following WCAG or platform accessibility guidelines\"\n      ],\n      \"validation_test\": \"Run an accessibility audit using a screen reader (TalkBack/VoiceOver) and a contrast checker on sample cards\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_16_tutor_cards",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Mis\u2011calibrated adaptive difficulty",
+        "trigger": "Algorithm receives too few or noisy answer data",
+        "mechanism": "Difficulty model over\u2011 or under\u2011estimates learner ability, repeatedly serving cards that are too hard or too easy",
+        "user_or_operator_consequence": "Learner frustration, disengagement, and poor learning outcomes",
+        "assumptions": [
+          "The adaptive engine bases difficulty primarily on recent answers",
+          "No manual teacher override is provided"
+        ],
+        "validation_test": "Run simulated sessions with varied answer patterns and verify that difficulty progresses smoothly rather than spiking or flattening"
+      },
+      {
+        "rank": 2,
+        "title": "App crash on rapid card turnover",
+        "trigger": "User answers many cards in quick succession",
+        "mechanism": "Memory leak or un\u2011released resources accumulate, causing out\u2011of\u2011memory termination",
+        "user_or_operator_consequence": "Session aborts, loss of answered\u2011card history, forced app restart",
+        "assumptions": [
+          "Card assets (images, audio) are loaded dynamically for each question"
+        ],
+        "validation_test": "Stress\u2011test on a typical smartphone by submitting 1,000 answers within a few minutes and monitor for crashes or freezes"
+      },
+      {
+        "rank": 3,
+        "title": "Progress loss on network interruption",
+        "trigger": "Network drops or app is closed before sync completes",
+        "mechanism": "User progress is stored only in volatile memory or remote server without local checkpoint",
+        "user_or_operator_consequence": "Learner sees previously answered cards reappear, must repeat work",
+        "assumptions": [
+          "Sync to cloud occurs only at the end of a session",
+          "No local persistent cache of answer state"
+        ],
+        "validation_test": "Answer several cards, disable Wi\u2011Fi, force\u2011quit the app, reopen, and verify whether answered cards are retained"
+      },
+      {
+        "rank": 4,
+        "title": "Student data exposed via insecure transmission",
+        "trigger": "App communicates with backend over unencrypted channel or stores data in plain text",
+        "mechanism": "Answer data and usage metrics are sent/stored without TLS or encryption, readable by interceptors",
+        "user_or_operator_consequence": "Privacy breach, potential regulatory non\u2011compliance, loss of user trust",
+        "assumptions": [
+          "API endpoints are accessed via HTTP rather than HTTPS",
+          "Local storage does not encrypt sensitive fields"
+        ],
+        "validation_test": "Capture network traffic with a proxy (e.g., mitmproxy) while answering cards and check if payloads are plaintext"
+      },
+      {
+        "rank": 5,
+        "title": "Inaccessibility for visually impaired users",
+        "trigger": "Cards lack screen\u2011reader labels or sufficient color contrast",
+        "mechanism": "UI components are not annotated for accessibility APIs and use low\u2011contrast color schemes",
+        "user_or_operator_consequence": "Blind or low\u2011vision learners cannot navigate or read cards, leading to exclusion and support tickets",
+        "assumptions": [
+          "Design was created without following WCAG or platform accessibility guidelines"
+        ],
+        "validation_test": "Run an accessibility audit using a screen reader (TalkBack/VoiceOver) and a contrast checker on sample cards"
+      }
+    ]
+  },
+  "cached": false
+}

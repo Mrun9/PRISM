@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_09_tire_camera",
+  "product_name": "Drive-Through Tire Scanner",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (Thinking)",
+  "settings": {
+    "thinking": true
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T11:27:41Z",
+  "elapsed_seconds": 51.89,
+  "status": "success",
+  "format_valid": false,
+  "validation_errors": [
+    "product_id 'b50_tire_camera' does not match expected 'b50_09_tire_camera'"
+  ],
+  "token_usage": {
+    "input_tokens": 22671,
+    "output_tokens": 1437,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 5858,
+    "total_tokens": 24108
+  },
+  "cost_usd": 0.089568,
+  "raw_response": "```json\n{\n  \"product_id\": \"b50_tire_camera\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Environmental Contamination Blinds Cameras\",\n      \"trigger\": \"Rain, road salt spray, mud, or snow covers lenses or coats the tire surface during a scan\",\n      \"mechanism\": \"Image quality degrades below the threshold needed by the wear-estimation algorithm; the system either produces a confident but wrong reading or fails silently and prints a default or placeholder recommendation\",\n      \"user_or_operator_consequence\": \"Drivers receive incorrect wear estimates\u2014potentially missing genuinely dangerous tires or being falsely told tires are worn\u2014eroding trust and creating liability; operators face repeated manual overrides and complaints\",\n      \"assumptions\": [\"The wear-estimation model has a fixed image-quality threshold below which outputs are unreliable\", \"No automatic 'low confidence' flag is surfaced on the printed report\"],\n      \"validation_test\": \"Run 50 vehicles through the lane on a rainy day with salt-treated roads; compare system recommendations against manual tread-depth gauge readings and record the disagreement rate\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Unsupported Tire Size Causes Mis-Classification\",\n      \"trigger\": \"Vehicle with an uncommon tire size (e.g., oversized truck tires, low-profile sports tires, or non-standard aspect ratios) enters the lane\",\n      \"mechanism\": \"The wear-estimation model was calibrated on a training distribution of common sizes; geometry assumptions (tread width, sidewall angle, expected pixel scale) break down, causing the depth estimate to be systematically off for that size class\",\n      \"user_or_operator_consequence\": \"Tires that are actually safe are flagged for replacement, or dangerously worn tires are cleared; service advisers who lack context override the system ad hoc, negating its value\",\n      \"assumptions\": [\"The model uses implicit or explicit size-based normalization that was not validated across the full range of sizes present in the target market\"],\n      \"validation_test\": \"Feed the system images of tires from at least 10 distinct size categories spanning the expected vehicle mix; verify that estimated tread depth stays within \u00b11 mm of gauge measurement for each category\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Vehicle Speed Deviation Blurs or Misses Tread Capture\",\n      \"trigger\": \"Driver moves through the lane faster than the specified speed (e.g., impatient drivers, or no physical speed control such as speed bumps)\",\n      \"mechanism\": \"Motion blur degrades image sharpness; at higher speeds the camera trigger interval may also miss full tread coverage, leaving gaps in the scan; the wear estimator receives partial or blurry data yet still produces an output\",\n      \"user_or_operator_consequence\": \"Worn sections of tread are not imaged, so the report under-reports wear; a driver with a genuinely dangerous tire leaves with a 'pass' printout\",\n      \"assumptions\": [\"There is no hard speed gate (barrier, sensor interlock) that prevents the system from producing output when speed is out of range\", \"The system does not prominently flag 'invalid scan due to speed'\"],\n      \"validation_test\": \"Drive the same vehicle with known tread depth through the lane at 2\u00d7, 5\u00d7, and 10\u00d7 the recommended speed; confirm whether the system withholds output or issues a warning versus silently producing a recommendation\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Driver Distrust Causes Scan Avoidance or Report Dismissal\",\n      \"trigger\": \"A driver receives a replacement recommendation that contradicts a recent manual inspection or their own visual assessment\",\n      \"mechanism\": \"With a friction tolerance of 0.3, the driver persona has very low tolerance for doubt or extra steps; a single surprising result causes them to dismiss the system as a sales tactic, skip future scans, or publicly complain; because the report mechanism is a printout (no interactive explanation), there is no in-the-moment way to rebuild confidence\",\n      \"user_or_operator_consequence\": \"Adoption collapses in repeat-visit customers; service advisers spend unplanned time manually re-inspecting and explaining results, increasing their friction and reducing throughput\",\n      \"assumptions\": [\"The printed report does not include a confidence score, raw tread-depth number, or side-by-side reference image that would let a driver independently verify the conclusion\"],\n      \"validation_test\": \"Show 20 drivers who self-reported 'tires are fine' a recommendation printout flagging wear; measure how many request a manual check versus accept or reject the recommendation outright\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Salt and Moisture Corrosion Degrades Hardware Over Time\",\n      \"trigger\": \"Prolonged outdoor operation in winter road-salt and rain without an active maintenance schedule for the camera enclosures and lenses\",\n      \"mechanism\": \"Salt accelerates corrosion of lens housings, connectors, and calibration mounts; lenses develop micro-pitting or fogging; physical camera alignment drifts as mounts corrode; image quality and geometric calibration silently degrade over weeks or months\",\n      \"user_or_operator_consequence\": \"Accuracy declines gradually rather than catastrophically, so operators have no obvious trigger to act; by the time errors are noticed the system has produced unreliable reports for many customers, creating reputational and potential liability exposure\",\n      \"assumptions\": [\"The operational design relies on periodic manual cleaning rather than active heating, pressurized enclosures, or automated lens-wash cycles\", \"No continuous self-calibration check alerts operators to drift\"],\n      \"validation_test\": \"Install the system in a salt-chamber accelerated-corrosion environment for the equivalent of one winter season; re-run the same reference tire set before and after and measure change in tread-depth estimation error\"\n    }\n  ]\n}\n```\n",
+  "parsed_json": {
+    "product_id": "b50_tire_camera",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Environmental Contamination Blinds Cameras",
+        "trigger": "Rain, road salt spray, mud, or snow covers lenses or coats the tire surface during a scan",
+        "mechanism": "Image quality degrades below the threshold needed by the wear-estimation algorithm; the system either produces a confident but wrong reading or fails silently and prints a default or placeholder recommendation",
+        "user_or_operator_consequence": "Drivers receive incorrect wear estimates\u2014potentially missing genuinely dangerous tires or being falsely told tires are worn\u2014eroding trust and creating liability; operators face repeated manual overrides and complaints",
+        "assumptions": [
+          "The wear-estimation model has a fixed image-quality threshold below which outputs are unreliable",
+          "No automatic 'low confidence' flag is surfaced on the printed report"
+        ],
+        "validation_test": "Run 50 vehicles through the lane on a rainy day with salt-treated roads; compare system recommendations against manual tread-depth gauge readings and record the disagreement rate"
+      },
+      {
+        "rank": 2,
+        "title": "Unsupported Tire Size Causes Mis-Classification",
+        "trigger": "Vehicle with an uncommon tire size (e.g., oversized truck tires, low-profile sports tires, or non-standard aspect ratios) enters the lane",
+        "mechanism": "The wear-estimation model was calibrated on a training distribution of common sizes; geometry assumptions (tread width, sidewall angle, expected pixel scale) break down, causing the depth estimate to be systematically off for that size class",
+        "user_or_operator_consequence": "Tires that are actually safe are flagged for replacement, or dangerously worn tires are cleared; service advisers who lack context override the system ad hoc, negating its value",
+        "assumptions": [
+          "The model uses implicit or explicit size-based normalization that was not validated across the full range of sizes present in the target market"
+        ],
+        "validation_test": "Feed the system images of tires from at least 10 distinct size categories spanning the expected vehicle mix; verify that estimated tread depth stays within \u00b11 mm of gauge measurement for each category"
+      },
+      {
+        "rank": 3,
+        "title": "Vehicle Speed Deviation Blurs or Misses Tread Capture",
+        "trigger": "Driver moves through the lane faster than the specified speed (e.g., impatient drivers, or no physical speed control such as speed bumps)",
+        "mechanism": "Motion blur degrades image sharpness; at higher speeds the camera trigger interval may also miss full tread coverage, leaving gaps in the scan; the wear estimator receives partial or blurry data yet still produces an output",
+        "user_or_operator_consequence": "Worn sections of tread are not imaged, so the report under-reports wear; a driver with a genuinely dangerous tire leaves with a 'pass' printout",
+        "assumptions": [
+          "There is no hard speed gate (barrier, sensor interlock) that prevents the system from producing output when speed is out of range",
+          "The system does not prominently flag 'invalid scan due to speed'"
+        ],
+        "validation_test": "Drive the same vehicle with known tread depth through the lane at 2\u00d7, 5\u00d7, and 10\u00d7 the recommended speed; confirm whether the system withholds output or issues a warning versus silently producing a recommendation"
+      },
+      {
+        "rank": 4,
+        "title": "Driver Distrust Causes Scan Avoidance or Report Dismissal",
+        "trigger": "A driver receives a replacement recommendation that contradicts a recent manual inspection or their own visual assessment",
+        "mechanism": "With a friction tolerance of 0.3, the driver persona has very low tolerance for doubt or extra steps; a single surprising result causes them to dismiss the system as a sales tactic, skip future scans, or publicly complain; because the report mechanism is a printout (no interactive explanation), there is no in-the-moment way to rebuild confidence",
+        "user_or_operator_consequence": "Adoption collapses in repeat-visit customers; service advisers spend unplanned time manually re-inspecting and explaining results, increasing their friction and reducing throughput",
+        "assumptions": [
+          "The printed report does not include a confidence score, raw tread-depth number, or side-by-side reference image that would let a driver independently verify the conclusion"
+        ],
+        "validation_test": "Show 20 drivers who self-reported 'tires are fine' a recommendation printout flagging wear; measure how many request a manual check versus accept or reject the recommendation outright"
+      },
+      {
+        "rank": 5,
+        "title": "Salt and Moisture Corrosion Degrades Hardware Over Time",
+        "trigger": "Prolonged outdoor operation in winter road-salt and rain without an active maintenance schedule for the camera enclosures and lenses",
+        "mechanism": "Salt accelerates corrosion of lens housings, connectors, and calibration mounts; lenses develop micro-pitting or fogging; physical camera alignment drifts as mounts corrode; image quality and geometric calibration silently degrade over weeks or months",
+        "user_or_operator_consequence": "Accuracy declines gradually rather than catastrophically, so operators have no obvious trigger to act; by the time errors are noticed the system has produced unreliable reports for many customers, creating reputational and potential liability exposure",
+        "assumptions": [
+          "The operational design relies on periodic manual cleaning rather than active heating, pressurized enclosures, or automated lens-wash cycles",
+          "No continuous self-calibration check alerts operators to drift"
+        ],
+        "validation_test": "Install the system in a salt-chamber accelerated-corrosion environment for the equivalent of one winter season; re-run the same reference tire set before and after and measure change in tread-depth estimation error"
+      }
+    ]
+  },
+  "cached": false
+}

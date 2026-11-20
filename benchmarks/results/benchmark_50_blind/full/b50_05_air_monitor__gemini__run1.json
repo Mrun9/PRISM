@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_05_air_monitor",
+  "product_name": "Nursery Air Quality Monitor",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:17:40Z",
+  "elapsed_seconds": 55.12,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25811,
+    "output_tokens": 4360,
+    "thinking_tokens": 3422,
+    "cache_read_tokens": 0,
+    "total_tokens": 30171
+  },
+  "cost_usd": 0.003244,
+  "raw_response": "{\n  \"product_id\": \"b50_05_air_monitor\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Humidifier Mist Causes False Particulate Alerts\",\n      \"trigger\": \"A humidifier operates in the nursery near the monitor.\",\n      \"mechanism\": \"Optical particulate sensors misidentify airborne water aerosol droplets as high particulate matter concentrations, triggering sustained threshold alerts.\",\n      \"user_or_operator_consequence\": \"Parents receive frequent false push alerts overnight, waking or disturbing the child unnecessarily and causing alert fatigue.\",\n      \"assumptions\": [\"The device uses optical light-scattering for particulate matter estimation that cannot differentiate water droplets from harmful particulate smoke or dust.\"],\n      \"validation_test\": \"Run an ultrasonic humidifier adjacent to the monitor in a closed room and measure whether PM readings and push alerts trigger in the absence of solid particulate pollutants.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Caregiver Misses Critical Alerts Due to App-Only Channel\",\n      \"trigger\": \"Air quality or temperature reaches dangerous thresholds while a non-parent caregiver is attending the child.\",\n      \"mechanism\": \"Alerts are delivered exclusively via mobile push notifications to the parent app, leaving the local desktop unit silent and dark.\",\n      \"user_or_operator_consequence\": \"The caregiver in the room receives no notification of degrading conditions and takes no remedial ventilation action.\",\n      \"assumptions\": [\"The desktop hardware lacks a standalone visual display or audible alarm and relies entirely on push alerts sent to the parent app.\"],\n      \"validation_test\": \"Expose the unit to sustained high CO2 concentrations without any connected app nearby and check for local audible or visual alarm outputs.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Continuous Closed-Door Occupancy Causes CO2 Baseline Drift\",\n      \"trigger\": \"Nursery doors remain closed overnight with ongoing infant occupancy and no daily fresh-air flush.\",\n      \"mechanism\": \"Automatic baseline calibration algorithms assume periodic exposure to 400 ppm outdoor baseline levels; uninterrupted occupancy resets the sensor baseline upward, under-measuring actual CO2 levels.\",\n      \"user_or_operator_consequence\": \"The device underreports hazardous CO2 accumulation over time and fails to trigger ventilation suggestions during air stagnation.\",\n      \"assumptions\": [\"The CO2 sensor utilizes an automatic background calibration routine requiring daily 400 ppm clean-air baseline exposure.\"],\n      \"validation_test\": \"Operate the monitor continuously in an enclosed chamber maintained above 800 ppm CO2 for 7 consecutive days and measure subsequent baseline error against a calibrated reference gas.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Overnight Wi-Fi Disconnection Blocks Push Alert Delivery\",\n      \"trigger\": \"Household Wi-Fi drops, encounters interference, or suffers attenuation from closed nursery doors overnight.\",\n      \"mechanism\": \"The desktop device cannot communicate with the cloud alerting backend, preventing push notifications from reaching the parent's phone.\",\n      \"user_or_operator_consequence\": \"Parents do not receive alerts regarding degrading nursery air quality or temperature excursions while sleeping.\",\n      \"assumptions\": [\"The device depends entirely on active household Wi-Fi to deliver push notifications and lacks local direct-to-phone or cellular failovers.\"],\n      \"validation_test\": \"Disconnect the local Wi-Fi router while simulating out-of-spec air thresholds and verify if the parent phone receives any warning or offline status notification.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Ventilation Advice Recommends Window Opening During Adverse Weather\",\n      \"trigger\": \"Nursery CO2 or temperature rises during freezing outdoor temperatures, extreme heat, or outdoor smog events.\",\n      \"mechanism\": \"The ventilation logic provides static recommendations to open windows without correlating against outdoor meteorological or ambient air conditions.\",\n      \"user_or_operator_consequence\": \"Parents opening windows introduce severe drafts, noise, or outdoor pollution, waking the child and worsening nursery conditions.\",\n      \"assumptions\": [\"The ventilation advisory engine lacks integration with external weather or outdoor air quality index services.\"],\n      \"validation_test\": \"Trigger high indoor CO2 thresholds while simulating external freezing temperatures and verify whether the advice suggests opening a window.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_05_air_monitor",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Humidifier Mist Causes False Particulate Alerts",
+        "trigger": "A humidifier operates in the nursery near the monitor.",
+        "mechanism": "Optical particulate sensors misidentify airborne water aerosol droplets as high particulate matter concentrations, triggering sustained threshold alerts.",
+        "user_or_operator_consequence": "Parents receive frequent false push alerts overnight, waking or disturbing the child unnecessarily and causing alert fatigue.",
+        "assumptions": [
+          "The device uses optical light-scattering for particulate matter estimation that cannot differentiate water droplets from harmful particulate smoke or dust."
+        ],
+        "validation_test": "Run an ultrasonic humidifier adjacent to the monitor in a closed room and measure whether PM readings and push alerts trigger in the absence of solid particulate pollutants."
+      },
+      {
+        "rank": 2,
+        "title": "Caregiver Misses Critical Alerts Due to App-Only Channel",
+        "trigger": "Air quality or temperature reaches dangerous thresholds while a non-parent caregiver is attending the child.",
+        "mechanism": "Alerts are delivered exclusively via mobile push notifications to the parent app, leaving the local desktop unit silent and dark.",
+        "user_or_operator_consequence": "The caregiver in the room receives no notification of degrading conditions and takes no remedial ventilation action.",
+        "assumptions": [
+          "The desktop hardware lacks a standalone visual display or audible alarm and relies entirely on push alerts sent to the parent app."
+        ],
+        "validation_test": "Expose the unit to sustained high CO2 concentrations without any connected app nearby and check for local audible or visual alarm outputs."
+      },
+      {
+        "rank": 3,
+        "title": "Continuous Closed-Door Occupancy Causes CO2 Baseline Drift",
+        "trigger": "Nursery doors remain closed overnight with ongoing infant occupancy and no daily fresh-air flush.",
+        "mechanism": "Automatic baseline calibration algorithms assume periodic exposure to 400 ppm outdoor baseline levels; uninterrupted occupancy resets the sensor baseline upward, under-measuring actual CO2 levels.",
+        "user_or_operator_consequence": "The device underreports hazardous CO2 accumulation over time and fails to trigger ventilation suggestions during air stagnation.",
+        "assumptions": [
+          "The CO2 sensor utilizes an automatic background calibration routine requiring daily 400 ppm clean-air baseline exposure."
+        ],
+        "validation_test": "Operate the monitor continuously in an enclosed chamber maintained above 800 ppm CO2 for 7 consecutive days and measure subsequent baseline error against a calibrated reference gas."
+      },
+      {
+        "rank": 4,
+        "title": "Overnight Wi-Fi Disconnection Blocks Push Alert Delivery",
+        "trigger": "Household Wi-Fi drops, encounters interference, or suffers attenuation from closed nursery doors overnight.",
+        "mechanism": "The desktop device cannot communicate with the cloud alerting backend, preventing push notifications from reaching the parent's phone.",
+        "user_or_operator_consequence": "Parents do not receive alerts regarding degrading nursery air quality or temperature excursions while sleeping.",
+        "assumptions": [
+          "The device depends entirely on active household Wi-Fi to deliver push notifications and lacks local direct-to-phone or cellular failovers."
+        ],
+        "validation_test": "Disconnect the local Wi-Fi router while simulating out-of-spec air thresholds and verify if the parent phone receives any warning or offline status notification."
+      },
+      {
+        "rank": 5,
+        "title": "Ventilation Advice Recommends Window Opening During Adverse Weather",
+        "trigger": "Nursery CO2 or temperature rises during freezing outdoor temperatures, extreme heat, or outdoor smog events.",
+        "mechanism": "The ventilation logic provides static recommendations to open windows without correlating against outdoor meteorological or ambient air conditions.",
+        "user_or_operator_consequence": "Parents opening windows introduce severe drafts, noise, or outdoor pollution, waking the child and worsening nursery conditions.",
+        "assumptions": [
+          "The ventilation advisory engine lacks integration with external weather or outdoor air quality index services."
+        ],
+        "validation_test": "Trigger high indoor CO2 thresholds while simulating external freezing temperatures and verify whether the advice suggests opening a window."
+      }
+    ]
+  },
+  "cached": false
+}

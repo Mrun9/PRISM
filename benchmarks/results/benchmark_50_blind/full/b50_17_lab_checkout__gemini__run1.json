@@ -1,0 +1,89 @@
+{
+  "product_id": "b50_17_lab_checkout",
+  "product_name": "Lab Equipment Checkout",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:28:24Z",
+  "elapsed_seconds": 60.71,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25612,
+    "output_tokens": 4712,
+    "thinking_tokens": 3649,
+    "cache_read_tokens": 0,
+    "total_tokens": 30324
+  },
+  "cost_usd": 0.003334,
+  "raw_response": "{\n  \"product_id\": \"b50_17_lab_checkout\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Overnight Return Delay Cascades to Morning Reservations\",\n      \"trigger\": \"A student does not return overnight borrowed gear prior to the start of the next morning's reservation window.\",\n      \"mechanism\": \"The system confirms reservation windows for subsequent users assuming gear is returned on time, lacking automated buffers or verification of physical presence before confirming availability.\",\n      \"user_or_operator_consequence\": \"The reserving student arrives for a time-limited assignment and cannot obtain the item; TAs must manually intervene to mediate conflicts and track down the unreturned gear.\",\n      \"assumptions\": [\n        \"Assumption: Inventory per equipment item is limited.\",\n        \"Assumption: The tool allows consecutive bookings without an automated turnaround buffer.\"\n      ],\n      \"validation_test\": \"Create a reservation starting immediately after an active overnight borrow window, leave the item unreturned past the deadline, and verify if the reserving student is still told the item is ready for pickup.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Damaged Gear Reissued to Subsequent Reservers\",\n      \"trigger\": \"A student returns damaged or non-functional equipment.\",\n      \"mechanism\": \"The return tracking feature logs item condition, but logging condition does not automatically transition the item to a locked or out-of-service state in the reservation catalog.\",\n      \"user_or_operator_consequence\": \"The next student picks up defective gear, discovers failures mid-experiment, and cannot complete their assignment on time; TAs face disputes over which borrower caused the damage.\",\n      \"assumptions\": [\n        \"Assumption: Condition recording does not automatically prevent immediate re-reservation.\",\n        \"Assumption: TAs lack time to conduct exhaustive functional testing at the moment of intake.\"\n      ],\n      \"validation_test\": \"Record a return with condition set to 'damaged/non-functional' and test whether another student account can immediately reserve that same item.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Unclaimed Reservations Lock Out Active Demand\",\n      \"trigger\": \"A student reserves gear during high-demand periods but fails to pick it up during the pickup window.\",\n      \"mechanism\": \"The reservation feature locks the item exclusively for the duration of the pickup window without real-time forfeiture or auto-release upon a no-show.\",\n      \"user_or_operator_consequence\": \"Equipment sits idle in the lab while other students with time-limited assignments are blocked from reserving needed gear, exceeding their low friction tolerance.\",\n      \"assumptions\": [\n        \"Assumption: Equipment holds persist for the full pickup window regardless of physical attendance.\",\n        \"Assumption: Equipment demand peaks concurrently around assignment deadlines.\"\n      ],\n      \"validation_test\": \"Book a reservation, let the pickup window open and elapse without checking out the item, and observe how long the item remains unreservable by other students.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Unregulated Cross-Course Inventory Exhaustion\",\n      \"trigger\": \"Multiple courses with overlapping deadlines compete for the same shared equipment pool.\",\n      \"mechanism\": \"The system offers an open reservation model without course-level quotas, priority tiers, or syllabus-based allocation constraints.\",\n      \"user_or_operator_consequence\": \"Students from one course book out all available units in advance, completely starving students in another course from completing mandatory coursework; TAs must manually cancel or ration bookings.\",\n      \"assumptions\": [\n        \"Assumption: The product does not segment equipment inventory or reservation rights by course enrollment.\"\n      ],\n      \"validation_test\": \"Simulate bulk bookings from accounts registered in Course A to determine if 100% of shared gear can be reserved to the exclusion of Course B students.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"TA Intake Bottleneck Causes Inventory Status Desynchronization\",\n      \"trigger\": \"A large cohort of students attempts to return equipment simultaneously at the end of a class period.\",\n      \"mechanism\": \"Return tracking relies on manual TA evaluation and data entry; intake delays cause physical items sitting in the lab to remain marked as checked out in software.\",\n      \"user_or_operator_consequence\": \"Arriving students cannot reserve or check out physically present gear because the system reports zero availability; queues cause high student drop-off due to low friction tolerance.\",\n      \"assumptions\": [\n        \"Assumption: Returns require synchronous manual TA interaction rather than self-service check-in.\"\n      ],\n      \"validation_test\": \"Conduct a batch return of 15 simultaneous items with a single TA and measure the elapsed time before returned items show as available for new reservations.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_17_lab_checkout",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Overnight Return Delay Cascades to Morning Reservations",
+        "trigger": "A student does not return overnight borrowed gear prior to the start of the next morning's reservation window.",
+        "mechanism": "The system confirms reservation windows for subsequent users assuming gear is returned on time, lacking automated buffers or verification of physical presence before confirming availability.",
+        "user_or_operator_consequence": "The reserving student arrives for a time-limited assignment and cannot obtain the item; TAs must manually intervene to mediate conflicts and track down the unreturned gear.",
+        "assumptions": [
+          "Assumption: Inventory per equipment item is limited.",
+          "Assumption: The tool allows consecutive bookings without an automated turnaround buffer."
+        ],
+        "validation_test": "Create a reservation starting immediately after an active overnight borrow window, leave the item unreturned past the deadline, and verify if the reserving student is still told the item is ready for pickup."
+      },
+      {
+        "rank": 2,
+        "title": "Damaged Gear Reissued to Subsequent Reservers",
+        "trigger": "A student returns damaged or non-functional equipment.",
+        "mechanism": "The return tracking feature logs item condition, but logging condition does not automatically transition the item to a locked or out-of-service state in the reservation catalog.",
+        "user_or_operator_consequence": "The next student picks up defective gear, discovers failures mid-experiment, and cannot complete their assignment on time; TAs face disputes over which borrower caused the damage.",
+        "assumptions": [
+          "Assumption: Condition recording does not automatically prevent immediate re-reservation.",
+          "Assumption: TAs lack time to conduct exhaustive functional testing at the moment of intake."
+        ],
+        "validation_test": "Record a return with condition set to 'damaged/non-functional' and test whether another student account can immediately reserve that same item."
+      },
+      {
+        "rank": 3,
+        "title": "Unclaimed Reservations Lock Out Active Demand",
+        "trigger": "A student reserves gear during high-demand periods but fails to pick it up during the pickup window.",
+        "mechanism": "The reservation feature locks the item exclusively for the duration of the pickup window without real-time forfeiture or auto-release upon a no-show.",
+        "user_or_operator_consequence": "Equipment sits idle in the lab while other students with time-limited assignments are blocked from reserving needed gear, exceeding their low friction tolerance.",
+        "assumptions": [
+          "Assumption: Equipment holds persist for the full pickup window regardless of physical attendance.",
+          "Assumption: Equipment demand peaks concurrently around assignment deadlines."
+        ],
+        "validation_test": "Book a reservation, let the pickup window open and elapse without checking out the item, and observe how long the item remains unreservable by other students."
+      },
+      {
+        "rank": 4,
+        "title": "Unregulated Cross-Course Inventory Exhaustion",
+        "trigger": "Multiple courses with overlapping deadlines compete for the same shared equipment pool.",
+        "mechanism": "The system offers an open reservation model without course-level quotas, priority tiers, or syllabus-based allocation constraints.",
+        "user_or_operator_consequence": "Students from one course book out all available units in advance, completely starving students in another course from completing mandatory coursework; TAs must manually cancel or ration bookings.",
+        "assumptions": [
+          "Assumption: The product does not segment equipment inventory or reservation rights by course enrollment."
+        ],
+        "validation_test": "Simulate bulk bookings from accounts registered in Course A to determine if 100% of shared gear can be reserved to the exclusion of Course B students."
+      },
+      {
+        "rank": 5,
+        "title": "TA Intake Bottleneck Causes Inventory Status Desynchronization",
+        "trigger": "A large cohort of students attempts to return equipment simultaneously at the end of a class period.",
+        "mechanism": "Return tracking relies on manual TA evaluation and data entry; intake delays cause physical items sitting in the lab to remain marked as checked out in software.",
+        "user_or_operator_consequence": "Arriving students cannot reserve or check out physically present gear because the system reports zero availability; queues cause high student drop-off due to low friction tolerance.",
+        "assumptions": [
+          "Assumption: Returns require synchronous manual TA interaction rather than self-service check-in."
+        ],
+        "validation_test": "Conduct a batch return of 15 simultaneous items with a single TA and measure the elapsed time before returned items show as available for new reservations."
+      }
+    ]
+  },
+  "cached": false
+}

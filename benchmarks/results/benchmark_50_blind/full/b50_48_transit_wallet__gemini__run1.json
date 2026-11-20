@@ -1,0 +1,87 @@
+{
+  "product_id": "b50_48_transit_wallet",
+  "product_name": "Regional Transit Wallet",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:55:04Z",
+  "elapsed_seconds": 50.94,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25626,
+    "output_tokens": 3752,
+    "thinking_tokens": 2967,
+    "cache_read_tokens": 0,
+    "total_tokens": 29378
+  },
+  "cost_usd": 0.003048,
+  "raw_response": "{\n  \"product_id\": \"b50_48_transit_wallet\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Offline Vehicle Validation Failure\",\n      \"trigger\": \"A bus enters an area with poor or no cellular connectivity during boarding.\",\n      \"mechanism\": \"The vehicle scanner cannot reach backend servers to verify ticket validity or query revocation status.\",\n      \"user_or_operator_consequence\": \"Valid ticket scans fail or hang, halting the boarding line and causing vehicle departure delays.\",\n      \"assumptions\": [\"Vehicle scanner requires live network connectivity to authenticate ticket codes.\"],\n      \"validation_test\": \"Attempt to scan active ticket codes on a vehicle validator running with network connectivity fully severed.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Device Battery Depletion at Boarding\",\n      \"trigger\": \"A rider with a critically low battery reaches the vehicle door to board.\",\n      \"mechanism\": \"The mobile device powers off before or during presentation of the ticket code.\",\n      \"user_or_operator_consequence\": \"Rider cannot display valid fare proof, resulting in denied boarding and boarding queue obstruction.\",\n      \"assumptions\": [\"Ticket presentation requires an active, illuminated mobile device display.\"],\n      \"validation_test\": \"Test boarding presentation with test phones below 2% battery to record power-off failure rates and queue dwell time.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Purchase Block in Network Dead Zones\",\n      \"trigger\": \"A rider attempts to buy a ticket at a transit stop lacking data coverage.\",\n      \"mechanism\": \"The mobile app cannot communicate with payment gateways or ticketing servers to load the fare payload.\",\n      \"user_or_operator_consequence\": \"Rider cannot acquire a ticket prior to vehicle arrival and misses the ride.\",\n      \"assumptions\": [\"Ticket purchase requires real-time network access to complete payment and download the fare token.\"],\n      \"validation_test\": \"Execute ticket purchase and loading flows on a device configured with zero data connectivity.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Optical Scanning Delays from Screen Conditions\",\n      \"trigger\": \"A rider presents a code on a dimmed display, cracked screen, or under direct sunlight.\",\n      \"mechanism\": \"The vehicle optical scanner fails to resolve barcode contrast or geometry within standard scan intervals.\",\n      \"user_or_operator_consequence\": \"Repeated scan attempts stall boarding throughput, exceeding the rider's low friction tolerance.\",\n      \"assumptions\": [\"Fare validation relies on an optical camera or laser scanner reading codes off phone screens.\"],\n      \"validation_test\": \"Measure scan read times and failure rates across devices with low brightness, surface cracks, and direct glare.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Offline Ticket Replay and Revenue Loss\",\n      \"trigger\": \"Multiple riders present duplicates or screenshots of the same valid ticket code on buses without connectivity.\",\n      \"mechanism\": \"Offline scanners lack a synchronized ledger to detect that the code has already been scanned on another vehicle.\",\n      \"user_or_operator_consequence\": \"Operator suffers undetected fare evasion and lost fare revenue.\",\n      \"assumptions\": [\n        \"Vehicle validators operate offline to tolerate network dropouts.\",\n        \"Displayed ticket codes can be captured and shared via static screenshots.\"\n      ],\n      \"validation_test\": \"Scan identical ticket codes across two disconnected vehicle scanners within the same time window to check for duplicate acceptance.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_48_transit_wallet",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Offline Vehicle Validation Failure",
+        "trigger": "A bus enters an area with poor or no cellular connectivity during boarding.",
+        "mechanism": "The vehicle scanner cannot reach backend servers to verify ticket validity or query revocation status.",
+        "user_or_operator_consequence": "Valid ticket scans fail or hang, halting the boarding line and causing vehicle departure delays.",
+        "assumptions": [
+          "Vehicle scanner requires live network connectivity to authenticate ticket codes."
+        ],
+        "validation_test": "Attempt to scan active ticket codes on a vehicle validator running with network connectivity fully severed."
+      },
+      {
+        "rank": 2,
+        "title": "Device Battery Depletion at Boarding",
+        "trigger": "A rider with a critically low battery reaches the vehicle door to board.",
+        "mechanism": "The mobile device powers off before or during presentation of the ticket code.",
+        "user_or_operator_consequence": "Rider cannot display valid fare proof, resulting in denied boarding and boarding queue obstruction.",
+        "assumptions": [
+          "Ticket presentation requires an active, illuminated mobile device display."
+        ],
+        "validation_test": "Test boarding presentation with test phones below 2% battery to record power-off failure rates and queue dwell time."
+      },
+      {
+        "rank": 3,
+        "title": "Purchase Block in Network Dead Zones",
+        "trigger": "A rider attempts to buy a ticket at a transit stop lacking data coverage.",
+        "mechanism": "The mobile app cannot communicate with payment gateways or ticketing servers to load the fare payload.",
+        "user_or_operator_consequence": "Rider cannot acquire a ticket prior to vehicle arrival and misses the ride.",
+        "assumptions": [
+          "Ticket purchase requires real-time network access to complete payment and download the fare token."
+        ],
+        "validation_test": "Execute ticket purchase and loading flows on a device configured with zero data connectivity."
+      },
+      {
+        "rank": 4,
+        "title": "Optical Scanning Delays from Screen Conditions",
+        "trigger": "A rider presents a code on a dimmed display, cracked screen, or under direct sunlight.",
+        "mechanism": "The vehicle optical scanner fails to resolve barcode contrast or geometry within standard scan intervals.",
+        "user_or_operator_consequence": "Repeated scan attempts stall boarding throughput, exceeding the rider's low friction tolerance.",
+        "assumptions": [
+          "Fare validation relies on an optical camera or laser scanner reading codes off phone screens."
+        ],
+        "validation_test": "Measure scan read times and failure rates across devices with low brightness, surface cracks, and direct glare."
+      },
+      {
+        "rank": 5,
+        "title": "Offline Ticket Replay and Revenue Loss",
+        "trigger": "Multiple riders present duplicates or screenshots of the same valid ticket code on buses without connectivity.",
+        "mechanism": "Offline scanners lack a synchronized ledger to detect that the code has already been scanned on another vehicle.",
+        "user_or_operator_consequence": "Operator suffers undetected fare evasion and lost fare revenue.",
+        "assumptions": [
+          "Vehicle validators operate offline to tolerate network dropouts.",
+          "Displayed ticket codes can be captured and shared via static screenshots."
+        ],
+        "validation_test": "Scan identical ticket codes across two disconnected vehicle scanners within the same time window to check for duplicate acceptance."
+      }
+    ]
+  },
+  "cached": false
+}

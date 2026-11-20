@@ -1,0 +1,90 @@
+{
+  "product_id": "b50_07_bike_dock",
+  "product_name": "Bike-Share Dock Map",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:19:28Z",
+  "elapsed_seconds": 6.62,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1084,
+    "prompt_tokens": 554,
+    "total_tokens": 1638,
+    "completion_tokens_details": {
+      "reasoning_tokens": 236
+    }
+  },
+  "cost_usd": 0.002284,
+  "raw_response": "{\n  \"product_id\": \"b50_07_bike_dock\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Stale availability data\",\n      \"trigger\": \"Delay in station status updates exceeding a few minutes\",\n      \"mechanism\": \"App shows outdated bike/dock counts because the cellular gateway pushes data infrequently or experiences latency\",\n      \"user_or_operator_consequence\": \"Commuter arrives at a station expecting a bike or dock and finds none, causing missed connections and frustration\",\n      \"assumptions\": [\n        \"Station status is refreshed via the cellular gateway at regular intervals\",\n        \"No additional real\u2011time push mechanism exists\"\n      ],\n      \"validation_test\": \"Inject a controlled delay (e.g., 5\u202fmin) into the gateway feed and verify that the app still displays the old counts while the ground truth has changed\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Cellular gateway outage\",\n      \"trigger\": \"Loss of cellular connectivity at a station or at the central gateway server\",\n      \"mechanism\": \"No status packets are transmitted, so the app cannot retrieve current bike/dock numbers\",\n      \"user_or_operator_consequence\": \"App shows a blank or error state, leaving commuters unable to plan trips and operators unable to monitor station health\",\n      \"assumptions\": [\n        \"The only data path is the cellular gateway; no fallback (e.g., Wi\u2011Fi) is described\"\n      ],\n      \"validation_test\": \"Disable the cellular interface for a test station and observe whether the app displays an error or stale data\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Misguided route suggestion\",\n      \"trigger\": \"Algorithm selects a station that is far from the user\u2019s destination or has insufficient capacity\",\n      \"mechanism\": \"Route suggestion feature relies on static station locations without factoring real\u2011time availability or walking distance\",\n      \"user_or_operator_consequence\": \"Commuter follows a suggested route, wastes time walking to a distant or full station, increasing travel time and reducing system trust\",\n      \"assumptions\": [\n        \"Route suggestion does not incorporate live availability data\",\n        \"Distance calculations are simplistic\"\n      ],\n      \"validation_test\": \"Run the suggestion engine for a set of destinations during peak load and verify that the recommended stations are within a reasonable walking radius and have at least one bike/dock\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Zero\u2011availability UI ambiguity\",\n      \"trigger\": \"Station reports 0 bikes or 0 docks while the UI displays only numeric counts\",\n      \"mechanism\": \"The interface does not clearly differentiate between \u20180 available\u2019 and \u2018data not loaded\u2019, leading to misinterpretation\",\n      \"user_or_operator_consequence\": \"Commuter may think the station is offline and avoid it unnecessarily, reducing system utilization; operators may miss alerts about full/empty stations\",\n      \"assumptions\": [\n        \"UI design shows raw numbers without explicit status icons or messages\"\n      ],\n      \"validation_test\": \"Set a station\u2019s bike count to 0 in the test feed and confirm whether the app UI clearly indicates \u2018No bikes available\u2019 versus a loading/error state\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"API throttling causing app crashes\",\n      \"trigger\": \"High concurrent request volume during peak hours exceeds backend rate limits\",\n      \"mechanism\": \"Frequent status and route queries overload the server, returning error responses that the app does not handle gracefully\",\n      \"user_or_operator_consequence\": \"App freezes or crashes, leaving commuters without any information and increasing support tickets for operators\",\n      \"assumptions\": [\n        \"Backend APIs have limited request capacity and lack robust error handling in the client\"\n      ],\n      \"validation_test\": \"Simulate a surge of simultaneous requests (e.g., 10\u202fk per minute) to the status endpoint and observe app stability and error handling\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_07_bike_dock",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Stale availability data",
+        "trigger": "Delay in station status updates exceeding a few minutes",
+        "mechanism": "App shows outdated bike/dock counts because the cellular gateway pushes data infrequently or experiences latency",
+        "user_or_operator_consequence": "Commuter arrives at a station expecting a bike or dock and finds none, causing missed connections and frustration",
+        "assumptions": [
+          "Station status is refreshed via the cellular gateway at regular intervals",
+          "No additional real\u2011time push mechanism exists"
+        ],
+        "validation_test": "Inject a controlled delay (e.g., 5\u202fmin) into the gateway feed and verify that the app still displays the old counts while the ground truth has changed"
+      },
+      {
+        "rank": 2,
+        "title": "Cellular gateway outage",
+        "trigger": "Loss of cellular connectivity at a station or at the central gateway server",
+        "mechanism": "No status packets are transmitted, so the app cannot retrieve current bike/dock numbers",
+        "user_or_operator_consequence": "App shows a blank or error state, leaving commuters unable to plan trips and operators unable to monitor station health",
+        "assumptions": [
+          "The only data path is the cellular gateway; no fallback (e.g., Wi\u2011Fi) is described"
+        ],
+        "validation_test": "Disable the cellular interface for a test station and observe whether the app displays an error or stale data"
+      },
+      {
+        "rank": 3,
+        "title": "Misguided route suggestion",
+        "trigger": "Algorithm selects a station that is far from the user\u2019s destination or has insufficient capacity",
+        "mechanism": "Route suggestion feature relies on static station locations without factoring real\u2011time availability or walking distance",
+        "user_or_operator_consequence": "Commuter follows a suggested route, wastes time walking to a distant or full station, increasing travel time and reducing system trust",
+        "assumptions": [
+          "Route suggestion does not incorporate live availability data",
+          "Distance calculations are simplistic"
+        ],
+        "validation_test": "Run the suggestion engine for a set of destinations during peak load and verify that the recommended stations are within a reasonable walking radius and have at least one bike/dock"
+      },
+      {
+        "rank": 4,
+        "title": "Zero\u2011availability UI ambiguity",
+        "trigger": "Station reports 0 bikes or 0 docks while the UI displays only numeric counts",
+        "mechanism": "The interface does not clearly differentiate between \u20180 available\u2019 and \u2018data not loaded\u2019, leading to misinterpretation",
+        "user_or_operator_consequence": "Commuter may think the station is offline and avoid it unnecessarily, reducing system utilization; operators may miss alerts about full/empty stations",
+        "assumptions": [
+          "UI design shows raw numbers without explicit status icons or messages"
+        ],
+        "validation_test": "Set a station\u2019s bike count to 0 in the test feed and confirm whether the app UI clearly indicates \u2018No bikes available\u2019 versus a loading/error state"
+      },
+      {
+        "rank": 5,
+        "title": "API throttling causing app crashes",
+        "trigger": "High concurrent request volume during peak hours exceeds backend rate limits",
+        "mechanism": "Frequent status and route queries overload the server, returning error responses that the app does not handle gracefully",
+        "user_or_operator_consequence": "App freezes or crashes, leaving commuters without any information and increasing support tickets for operators",
+        "assumptions": [
+          "Backend APIs have limited request capacity and lack robust error handling in the client"
+        ],
+        "validation_test": "Simulate a surge of simultaneous requests (e.g., 10\u202fk per minute) to the status endpoint and observe app stability and error handling"
+      }
+    ]
+  },
+  "cached": false
+}

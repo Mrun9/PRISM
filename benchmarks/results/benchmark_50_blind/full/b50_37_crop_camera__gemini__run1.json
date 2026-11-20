@@ -1,0 +1,87 @@
+{
+  "product_id": "b50_37_crop_camera",
+  "product_name": "Crop Disease Photo Checker",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:45:57Z",
+  "elapsed_seconds": 66.84,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25615,
+    "output_tokens": 5309,
+    "thinking_tokens": 4294,
+    "cache_read_tokens": 0,
+    "total_tokens": 30924
+  },
+  "cost_usd": 0.003514,
+  "raw_response": "{\n  \"product_id\": \"b50_37_crop_camera\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Symptom confusion between pests and deficiencies\",\n      \"trigger\": \"A leaf displays chlorosis, stippling, or necrosis caused by nutrient deficiency or insect pests that visually mimic disease pathogens.\",\n      \"mechanism\": \"Photo analysis evaluates only visible 2D leaf discoloration without soil or pest context, misclassifying the symptom as an infectious disease and recommending inappropriate treatments.\",\n      \"user_or_operator_consequence\": \"Grower applies ineffective fungicides or pesticides, incurring wasted chemical costs while the actual nutrient or pest issue continues to reduce crop yield.\",\n      \"assumptions\": [\n        \"Suggested next steps include chemical or cultural treatments\",\n        \"App does not incorporate soil test data or pest counts\"\n      ],\n      \"validation_test\": \"Evaluate classifier accuracy on a curated set of verified nutrient deficiencies and pest damage images known to visually mimic common foliar diseases.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Variable outdoor lighting distorts feature extraction\",\n      \"trigger\": \"Grower photographs a leaf under harsh direct sunlight, high-contrast shadows, or low-light dusk conditions.\",\n      \"mechanism\": \"Sun glare or deep shadowing washes out or obscures symptom color and lesion margin details, causing the model to produce low-confidence or conflicting classifications.\",\n      \"user_or_operator_consequence\": \"Grower receives inconsistent or unhelpful diagnostic suggestions during field rounds, prompting abandonment given their low friction tolerance (0.3).\",\n      \"assumptions\": [\n        \"Classifier lacks automated lighting normalization or glare-rejection pre-processing\"\n      ],\n      \"validation_test\": \"Photograph the same diseased leaf under midday direct sun, deep shade, and diffuse light, measuring variance in model confidence and predicted causes.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Network dependency prevents in-field operation\",\n      \"trigger\": \"Grower inspects crops in a field or plot with weak or absent cellular connectivity.\",\n      \"mechanism\": \"The photo analysis or field log attempts to upload images or sync records to a remote server, resulting in long latency or connection timeout errors.\",\n      \"user_or_operator_consequence\": \"App hangs or fails to deliver next steps while the grower is standing at the crop, exceeding the grower's low friction tolerance (0.3) and halting field checks.\",\n      \"assumptions\": [\n        \"Inference or field log synchronization requires an active internet connection rather than running fully on-device\"\n      ],\n      \"validation_test\": \"Run complete scan-to-log workflows on a mobile device configured with zero and high-latency cellular connectivity to observe failure and timeout rates.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Single-leaf isolation omits whole-plant context\",\n      \"trigger\": \"Plant disease symptoms manifest systemically across the canopy (e.g., lower vs. upper leaf progression) or originate from root/stem wilt.\",\n      \"mechanism\": \"App restricts input to an isolated leaf photograph, blinding the analysis model to canopy distribution and structural cues necessary for differential diagnosis.\",\n      \"user_or_operator_consequence\": \"Grower receives an erroneous disease diagnosis for symptoms caused by systemic root or vascular issues, leading to misdirected foliar interventions.\",\n      \"assumptions\": [\n        \"App interface only accepts a single close-up leaf photograph per diagnosis session\"\n      ],\n      \"validation_test\": \"Compare diagnostic accuracy of single-leaf photo scans against whole-plant evaluations by agronomists across 50 cases of systemic crop diseases.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Manual plot logging leads to misattributed field records\",\n      \"trigger\": \"Grower inspects and scans plants across multiple adjacent plots in rapid succession.\",\n      \"mechanism\": \"Associating findings to a plot in the field log requires manual selection; high-glare outdoor conditions and workflow fatigue cause the grower to select incorrect plots or skip logging.\",\n      \"user_or_operator_consequence\": \"The field log accumulates misattributed or incomplete plot histories, corrupting spatial disease tracking and misinforming future plot management decisions.\",\n      \"assumptions\": [\n        \"Field log relies on manual plot entry or selection rather than automatic GPS geofencing\"\n      ],\n      \"validation_test\": \"Conduct an in-field trial tracking plot assignment accuracy and completion rates when growers log 10 consecutive plots during standard field rounds.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_37_crop_camera",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Symptom confusion between pests and deficiencies",
+        "trigger": "A leaf displays chlorosis, stippling, or necrosis caused by nutrient deficiency or insect pests that visually mimic disease pathogens.",
+        "mechanism": "Photo analysis evaluates only visible 2D leaf discoloration without soil or pest context, misclassifying the symptom as an infectious disease and recommending inappropriate treatments.",
+        "user_or_operator_consequence": "Grower applies ineffective fungicides or pesticides, incurring wasted chemical costs while the actual nutrient or pest issue continues to reduce crop yield.",
+        "assumptions": [
+          "Suggested next steps include chemical or cultural treatments",
+          "App does not incorporate soil test data or pest counts"
+        ],
+        "validation_test": "Evaluate classifier accuracy on a curated set of verified nutrient deficiencies and pest damage images known to visually mimic common foliar diseases."
+      },
+      {
+        "rank": 2,
+        "title": "Variable outdoor lighting distorts feature extraction",
+        "trigger": "Grower photographs a leaf under harsh direct sunlight, high-contrast shadows, or low-light dusk conditions.",
+        "mechanism": "Sun glare or deep shadowing washes out or obscures symptom color and lesion margin details, causing the model to produce low-confidence or conflicting classifications.",
+        "user_or_operator_consequence": "Grower receives inconsistent or unhelpful diagnostic suggestions during field rounds, prompting abandonment given their low friction tolerance (0.3).",
+        "assumptions": [
+          "Classifier lacks automated lighting normalization or glare-rejection pre-processing"
+        ],
+        "validation_test": "Photograph the same diseased leaf under midday direct sun, deep shade, and diffuse light, measuring variance in model confidence and predicted causes."
+      },
+      {
+        "rank": 3,
+        "title": "Network dependency prevents in-field operation",
+        "trigger": "Grower inspects crops in a field or plot with weak or absent cellular connectivity.",
+        "mechanism": "The photo analysis or field log attempts to upload images or sync records to a remote server, resulting in long latency or connection timeout errors.",
+        "user_or_operator_consequence": "App hangs or fails to deliver next steps while the grower is standing at the crop, exceeding the grower's low friction tolerance (0.3) and halting field checks.",
+        "assumptions": [
+          "Inference or field log synchronization requires an active internet connection rather than running fully on-device"
+        ],
+        "validation_test": "Run complete scan-to-log workflows on a mobile device configured with zero and high-latency cellular connectivity to observe failure and timeout rates."
+      },
+      {
+        "rank": 4,
+        "title": "Single-leaf isolation omits whole-plant context",
+        "trigger": "Plant disease symptoms manifest systemically across the canopy (e.g., lower vs. upper leaf progression) or originate from root/stem wilt.",
+        "mechanism": "App restricts input to an isolated leaf photograph, blinding the analysis model to canopy distribution and structural cues necessary for differential diagnosis.",
+        "user_or_operator_consequence": "Grower receives an erroneous disease diagnosis for symptoms caused by systemic root or vascular issues, leading to misdirected foliar interventions.",
+        "assumptions": [
+          "App interface only accepts a single close-up leaf photograph per diagnosis session"
+        ],
+        "validation_test": "Compare diagnostic accuracy of single-leaf photo scans against whole-plant evaluations by agronomists across 50 cases of systemic crop diseases."
+      },
+      {
+        "rank": 5,
+        "title": "Manual plot logging leads to misattributed field records",
+        "trigger": "Grower inspects and scans plants across multiple adjacent plots in rapid succession.",
+        "mechanism": "Associating findings to a plot in the field log requires manual selection; high-glare outdoor conditions and workflow fatigue cause the grower to select incorrect plots or skip logging.",
+        "user_or_operator_consequence": "The field log accumulates misattributed or incomplete plot histories, corrupting spatial disease tracking and misinforming future plot management decisions.",
+        "assumptions": [
+          "Field log relies on manual plot entry or selection rather than automatic GPS geofencing"
+        ],
+        "validation_test": "Conduct an in-field trial tracking plot assignment accuracy and completion rates when growers log 10 consecutive plots during standard field rounds."
+      }
+    ]
+  },
+  "cached": false
+}

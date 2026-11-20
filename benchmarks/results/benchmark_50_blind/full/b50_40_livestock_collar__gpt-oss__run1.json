@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_40_livestock_collar",
+  "product_name": "Livestock Activity Collar",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:47:55Z",
+  "elapsed_seconds": 5.7,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 888,
+    "prompt_tokens": 712,
+    "total_tokens": 1600,
+    "completion_tokens_details": {
+      "reasoning_tokens": 194
+    }
+  },
+  "cost_usd": 0.002026,
+  "raw_response": "{\n  \"product_id\": \"b50_40_livestock_collar\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Improper collar fit\",\n      \"trigger\": \"Collar becomes loose or is placed incorrectly on the animal\",\n      \"mechanism\": \"Sensors lose contact with skin, causing inaccurate temperature and motion readings\",\n      \"user_or_operator_consequence\": \"Alerts are missed or generated for healthy animals, leading to wasted labor and undetected illness\",\n      \"assumptions\": [\"Collar relies on skin contact for accurate temperature measurement\"],\n      \"validation_test\": \"Fit a sample collar on a live animal, deliberately loosen it, and compare sensor output to a calibrated reference\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Battery exhaustion\",\n      \"trigger\": \"Battery charge falls below operational threshold during a grazing cycle\",\n      \"mechanism\": \"Device powers down, halting data collection and transmission\",\n      \"user_or_operator_consequence\": \"No new data reaches the gateway, so animals with emerging health issues are not flagged\",\n      \"assumptions\": [\"Battery life is limited and not recharged in the field\"],\n      \"validation_test\": \"Run collars continuously until battery depletion and verify loss of logging and sync events\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Radio coverage gaps\",\n      \"trigger\": \"Animal spends extended time outside the range of any gateway\",\n      \"mechanism\": \"Logs accumulate locally but cannot be transmitted until the animal reaches a gateway, causing delays of hours\",\n      \"user_or_operator_consequence\": \"Alert ranking uses stale data, potentially delaying response to a sick animal\",\n      \"assumptions\": [\"Gateways are the sole communication path and have limited range\"],\n      \"validation_test\": \"Place a collar in a controlled area beyond gateway range for several hours, then record latency of data upload once it re-enters range\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Baseline model drift\",\n      \"trigger\": \"Initial activity/temperature baseline is derived from a small or unrepresentative sample\",\n      \"mechanism\": \"Alert algorithm misclassifies normal variation as abnormal (false positives) or fails to detect true anomalies (false negatives)\",\n      \"user_or_operator_consequence\": \"Rancher wastes time investigating healthy cattle or misses early signs of disease\",\n      \"assumptions\": [\"Alert ranking depends on a statistical baseline built from early data\"],\n      \"validation_test\": \"Compare alert outputs using baselines generated from different sample sizes and assess false\u2011positive/negative rates against known health events\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Physical damage from fence contact\",\n      \"trigger\": \"Collar rubs against fences or vegetation repeatedly\",\n      \"mechanism\": \"External casing cracks, exposing electronics and causing sensor failure or intermittent connectivity\",\n      \"user_or_operator_consequence\": \"Sudden loss of data from affected animals, creating blind spots in herd monitoring\",\n      \"assumptions\": [\"Collars are exposed to abrasive contact in the operational environment\"],\n      \"validation_test\": \"Subject a collar to repeated abrasion against a fence-like surface for the expected service life and monitor sensor integrity and transmission reliability\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_40_livestock_collar",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Improper collar fit",
+        "trigger": "Collar becomes loose or is placed incorrectly on the animal",
+        "mechanism": "Sensors lose contact with skin, causing inaccurate temperature and motion readings",
+        "user_or_operator_consequence": "Alerts are missed or generated for healthy animals, leading to wasted labor and undetected illness",
+        "assumptions": [
+          "Collar relies on skin contact for accurate temperature measurement"
+        ],
+        "validation_test": "Fit a sample collar on a live animal, deliberately loosen it, and compare sensor output to a calibrated reference"
+      },
+      {
+        "rank": 2,
+        "title": "Battery exhaustion",
+        "trigger": "Battery charge falls below operational threshold during a grazing cycle",
+        "mechanism": "Device powers down, halting data collection and transmission",
+        "user_or_operator_consequence": "No new data reaches the gateway, so animals with emerging health issues are not flagged",
+        "assumptions": [
+          "Battery life is limited and not recharged in the field"
+        ],
+        "validation_test": "Run collars continuously until battery depletion and verify loss of logging and sync events"
+      },
+      {
+        "rank": 3,
+        "title": "Radio coverage gaps",
+        "trigger": "Animal spends extended time outside the range of any gateway",
+        "mechanism": "Logs accumulate locally but cannot be transmitted until the animal reaches a gateway, causing delays of hours",
+        "user_or_operator_consequence": "Alert ranking uses stale data, potentially delaying response to a sick animal",
+        "assumptions": [
+          "Gateways are the sole communication path and have limited range"
+        ],
+        "validation_test": "Place a collar in a controlled area beyond gateway range for several hours, then record latency of data upload once it re-enters range"
+      },
+      {
+        "rank": 4,
+        "title": "Baseline model drift",
+        "trigger": "Initial activity/temperature baseline is derived from a small or unrepresentative sample",
+        "mechanism": "Alert algorithm misclassifies normal variation as abnormal (false positives) or fails to detect true anomalies (false negatives)",
+        "user_or_operator_consequence": "Rancher wastes time investigating healthy cattle or misses early signs of disease",
+        "assumptions": [
+          "Alert ranking depends on a statistical baseline built from early data"
+        ],
+        "validation_test": "Compare alert outputs using baselines generated from different sample sizes and assess false\u2011positive/negative rates against known health events"
+      },
+      {
+        "rank": 5,
+        "title": "Physical damage from fence contact",
+        "trigger": "Collar rubs against fences or vegetation repeatedly",
+        "mechanism": "External casing cracks, exposing electronics and causing sensor failure or intermittent connectivity",
+        "user_or_operator_consequence": "Sudden loss of data from affected animals, creating blind spots in herd monitoring",
+        "assumptions": [
+          "Collars are exposed to abrasive contact in the operational environment"
+        ],
+        "validation_test": "Subject a collar to repeated abrasion against a fence-like surface for the expected service life and monitor sensor integrity and transmission reliability"
+      }
+    ]
+  },
+  "cached": false
+}

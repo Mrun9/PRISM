@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_36_soil_probe",
+  "product_name": "Wireless Soil Probe",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:44:52Z",
+  "elapsed_seconds": 52.11,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25393,
+    "output_tokens": 3534,
+    "thinking_tokens": 2539,
+    "cache_read_tokens": 0,
+    "total_tokens": 28927
+  },
+  "cost_usd": 0.002965,
+  "raw_response": "{\n  \"product_id\": \"b50_36_soil_probe\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Wireless Signal Attenuation in Field Environments\",\n      \"trigger\": \"Deployment across large acreage with dense, wet crop canopies or rolling topography between probe and receiver.\",\n      \"mechanism\": \"High-frequency radio signals are absorbed by foliage moisture and blocked by terrain, causing transmitted packets to drop before reaching the phone or gateway.\",\n      \"user_or_operator_consequence\": \"Phone dashboard fails to update or shows a disconnected probe, leaving the grower unable to monitor remote moisture.\",\n      \"assumptions\": [\n        \"Probe relies on standard wireless radio frequency (e.g., Bluetooth, cellular, or sub-GHz RF) to transmit data.\",\n        \"Growers operate in open-field environments with variable topography and growing crop biomass.\"\n      ],\n      \"validation_test\": \"Place probes at varying distances in a field with mature, wet crop canopy and log packet delivery success rates to the receiver.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Soil Coupling Loss and Physical Sensor Degradation\",\n      \"trigger\": \"Repeated soil wetting-drying cycles or exposure to corrosive agricultural chemicals and minerals.\",\n      \"mechanism\": \"Expansive soil shrinks away from probe casing creating air pockets, or sensing surfaces corrode, disrupting contact with the soil matrix.\",\n      \"user_or_operator_consequence\": \"Sensor reports false or frozen moisture values, leading grower to over- or under-irrigate crops.\",\n      \"assumptions\": [\n        \"Moisture sensing requires direct, uncompromised physical contact between probe exterior and soil.\",\n        \"Probes remain buried in outdoor soil containing salts, fertilizers, and clay minerals across seasons.\"\n      ],\n      \"validation_test\": \"Subject buried probes to 30 accelerated wet-dry cycles in heavy clay soil and verify measurement drift against gravimetric core samples.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Uncalibrated Soil Type and Salinity Distortion\",\n      \"trigger\": \"Insertion into soils with high clay content, variable organic matter, or high salinity from fertilizers.\",\n      \"mechanism\": \"Electrical properties (capacitance or resistance) shift due to soil mineralogy and dissolved ions rather than volumetric water content alone.\",\n      \"user_or_operator_consequence\": \"Dashboard displays inaccurate moisture percentages, causing grower to misjudge actual root-zone hydration.\",\n      \"assumptions\": [\n        \"Probe uses electromagnetic/impedance sensing rather than direct gravimetric measurement.\",\n        \"Firmware relies on a default, generalized calibration curve.\"\n      ],\n      \"validation_test\": \"Measure probe outputs across sand, loam, clay, and saline soils at known moisture levels to determine error margins against actual water content.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Premature Power Depletion in Cold Weather\",\n      \"trigger\": \"Extended field deployment during cold seasonal temperatures with frequent reading and transmission schedules.\",\n      \"mechanism\": \"Low temperatures reduce available battery capacity while continuous sensing and transmission deplete charge before the crop cycle ends.\",\n      \"user_or_operator_consequence\": \"Probe shuts down unannounced mid-season, forcing operators to locate and manually dig up probes across fields for battery replacement.\",\n      \"assumptions\": [\n        \"Probe relies on an internal standalone battery without unlimited solar harvesting.\",\n        \"Field deployments span multiple months under fluctuating ambient soil and air temperatures.\"\n      ],\n      \"validation_test\": \"Run probe transmission cycles inside a temperature-controlled chamber at near-freezing temperatures to measure time to battery cutoff.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Silent Stale Data Display on Phone Dashboard\",\n      \"trigger\": \"Probe drops communication while the mobile app remains open or caches previous successful transmissions.\",\n      \"mechanism\": \"Mobile dashboard fails to prominently flag elapsed time since last sync, rendering cached historical moisture values as if current.\",\n      \"user_or_operator_consequence\": \"Grower assumes soil conditions are stable and withholds required irrigation while soil actually dries out.\",\n      \"assumptions\": [\n        \"Phone dashboard caches received readings locally for offline viewing.\",\n        \"Data transmission between probe and phone is intermittent rather than a persistent, synchronous connection.\"\n      ],\n      \"validation_test\": \"Sever probe transmission to an active dashboard app and verify whether the UI alerts the user of stale data within a set timeout.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_36_soil_probe",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Wireless Signal Attenuation in Field Environments",
+        "trigger": "Deployment across large acreage with dense, wet crop canopies or rolling topography between probe and receiver.",
+        "mechanism": "High-frequency radio signals are absorbed by foliage moisture and blocked by terrain, causing transmitted packets to drop before reaching the phone or gateway.",
+        "user_or_operator_consequence": "Phone dashboard fails to update or shows a disconnected probe, leaving the grower unable to monitor remote moisture.",
+        "assumptions": [
+          "Probe relies on standard wireless radio frequency (e.g., Bluetooth, cellular, or sub-GHz RF) to transmit data.",
+          "Growers operate in open-field environments with variable topography and growing crop biomass."
+        ],
+        "validation_test": "Place probes at varying distances in a field with mature, wet crop canopy and log packet delivery success rates to the receiver."
+      },
+      {
+        "rank": 2,
+        "title": "Soil Coupling Loss and Physical Sensor Degradation",
+        "trigger": "Repeated soil wetting-drying cycles or exposure to corrosive agricultural chemicals and minerals.",
+        "mechanism": "Expansive soil shrinks away from probe casing creating air pockets, or sensing surfaces corrode, disrupting contact with the soil matrix.",
+        "user_or_operator_consequence": "Sensor reports false or frozen moisture values, leading grower to over- or under-irrigate crops.",
+        "assumptions": [
+          "Moisture sensing requires direct, uncompromised physical contact between probe exterior and soil.",
+          "Probes remain buried in outdoor soil containing salts, fertilizers, and clay minerals across seasons."
+        ],
+        "validation_test": "Subject buried probes to 30 accelerated wet-dry cycles in heavy clay soil and verify measurement drift against gravimetric core samples."
+      },
+      {
+        "rank": 3,
+        "title": "Uncalibrated Soil Type and Salinity Distortion",
+        "trigger": "Insertion into soils with high clay content, variable organic matter, or high salinity from fertilizers.",
+        "mechanism": "Electrical properties (capacitance or resistance) shift due to soil mineralogy and dissolved ions rather than volumetric water content alone.",
+        "user_or_operator_consequence": "Dashboard displays inaccurate moisture percentages, causing grower to misjudge actual root-zone hydration.",
+        "assumptions": [
+          "Probe uses electromagnetic/impedance sensing rather than direct gravimetric measurement.",
+          "Firmware relies on a default, generalized calibration curve."
+        ],
+        "validation_test": "Measure probe outputs across sand, loam, clay, and saline soils at known moisture levels to determine error margins against actual water content."
+      },
+      {
+        "rank": 4,
+        "title": "Premature Power Depletion in Cold Weather",
+        "trigger": "Extended field deployment during cold seasonal temperatures with frequent reading and transmission schedules.",
+        "mechanism": "Low temperatures reduce available battery capacity while continuous sensing and transmission deplete charge before the crop cycle ends.",
+        "user_or_operator_consequence": "Probe shuts down unannounced mid-season, forcing operators to locate and manually dig up probes across fields for battery replacement.",
+        "assumptions": [
+          "Probe relies on an internal standalone battery without unlimited solar harvesting.",
+          "Field deployments span multiple months under fluctuating ambient soil and air temperatures."
+        ],
+        "validation_test": "Run probe transmission cycles inside a temperature-controlled chamber at near-freezing temperatures to measure time to battery cutoff."
+      },
+      {
+        "rank": 5,
+        "title": "Silent Stale Data Display on Phone Dashboard",
+        "trigger": "Probe drops communication while the mobile app remains open or caches previous successful transmissions.",
+        "mechanism": "Mobile dashboard fails to prominently flag elapsed time since last sync, rendering cached historical moisture values as if current.",
+        "user_or_operator_consequence": "Grower assumes soil conditions are stable and withholds required irrigation while soil actually dries out.",
+        "assumptions": [
+          "Phone dashboard caches received readings locally for offline viewing.",
+          "Data transmission between probe and phone is intermittent rather than a persistent, synchronous connection."
+        ],
+        "validation_test": "Sever probe transmission to an active dashboard app and verify whether the UI alerts the user of stale data within a set timeout."
+      }
+    ]
+  },
+  "cached": false
+}

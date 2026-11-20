@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_47_library_pickup",
+  "product_name": "Library Hold Pickup",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:53:52Z",
+  "elapsed_seconds": 5.63,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1292,
+    "prompt_tokens": 545,
+    "total_tokens": 1837,
+    "completion_tokens_details": {
+      "reasoning_tokens": 530
+    }
+  },
+  "cost_usd": 0.002653,
+  "raw_response": "{\n  \"product_id\": \"b50_47_library_pickup\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Missed hold notification\",\n      \"trigger\": \"Internet outage or push\u2011service failure\",\n      \"mechanism\": \"App cannot receive the ready\u2011item alert, so the patron never knows the item is available\",\n      \"user_or_operator_consequence\": \"Patron arrives after the pickup window, item is returned, leading to frustration and extra staff handling\",\n      \"assumptions\": [\"Notifications are delivered via a cloud push service that requires network connectivity\"],\n      \"validation_test\": \"Disable network access on a test device and verify that a scheduled hold notification is not received\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Scan\u2011code collection failure\",\n      \"trigger\": \"Damaged/blurred QR or barcode or malfunctioning scanner\",\n      \"mechanism\": \"The system does not register the scan, leaving the hold marked as uncollected\",\n      \"user_or_operator_consequence\": \"Patron cannot complete pickup and must seek staff assistance; inventory count becomes inaccurate\",\n      \"assumptions\": [\"Self\u2011service pickup relies on scanning a printed code on the item\"],\n      \"validation_test\": \"Attempt to scan a deliberately damaged code and observe whether the system records a successful pickup\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Shelf capacity overflow\",\n      \"trigger\": \"More holds become ready than the self\u2011service shelf can hold\",\n      \"mechanism\": \"The system places items beyond the physical limit, causing items to be misplaced or left off the shelf\",\n      \"user_or_operator_consequence\": \"Patrons cannot locate their items; staff must manually locate or re\u2011shelve, increasing labor and wait time\",\n      \"assumptions\": [\"Shelf capacity is a fixed number and the software does not enforce a hard limit before assigning holds\"],\n      \"validation_test\": \"Load the system with holds exceeding the known shelf slot count and verify whether items are placed outside the designated area\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Pickup window misaligned with branch hours\",\n      \"trigger\": \"Schedule change at the branch not reflected in the window\u2011generation logic\",\n      \"mechanism\": \"The app offers a pickup window that extends into periods when the branch is closed\",\n      \"user_or_operator_consequence\": \"Patron arrives when staff are unavailable and cannot access the shelf, resulting in missed pickups and possible item return\",\n      \"assumptions\": [\"Pickup windows are calculated from a static opening\u2011hours dataset that may become stale\"],\n      \"validation_test\": \"Alter the branch\u2019s opening hours in a test environment and generate a pickup window to see if it respects the new schedule\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Hold\u2011status synchronization lag\",\n      \"trigger\": \"Delay in propagating catalog hold updates to the pickup app\",\n      \"mechanism\": \"The app shows an item as ready when it is not, or fails to show a ready item, due to out\u2011of\u2011date data\",\n      \"user_or_operator_consequence\": \"Patron either waits for a non\u2011existent item or misses a ready item, causing confusion and extra staff queries\",\n      \"assumptions\": [\"The system relies on periodic batch sync between the library catalog and the pickup service\"],\n      \"validation_test\": \"Change a hold\u2019s status in the catalog, wait a short interval, and verify whether the app reflects the new status within the expected time window\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_47_library_pickup",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Missed hold notification",
+        "trigger": "Internet outage or push\u2011service failure",
+        "mechanism": "App cannot receive the ready\u2011item alert, so the patron never knows the item is available",
+        "user_or_operator_consequence": "Patron arrives after the pickup window, item is returned, leading to frustration and extra staff handling",
+        "assumptions": [
+          "Notifications are delivered via a cloud push service that requires network connectivity"
+        ],
+        "validation_test": "Disable network access on a test device and verify that a scheduled hold notification is not received"
+      },
+      {
+        "rank": 2,
+        "title": "Scan\u2011code collection failure",
+        "trigger": "Damaged/blurred QR or barcode or malfunctioning scanner",
+        "mechanism": "The system does not register the scan, leaving the hold marked as uncollected",
+        "user_or_operator_consequence": "Patron cannot complete pickup and must seek staff assistance; inventory count becomes inaccurate",
+        "assumptions": [
+          "Self\u2011service pickup relies on scanning a printed code on the item"
+        ],
+        "validation_test": "Attempt to scan a deliberately damaged code and observe whether the system records a successful pickup"
+      },
+      {
+        "rank": 3,
+        "title": "Shelf capacity overflow",
+        "trigger": "More holds become ready than the self\u2011service shelf can hold",
+        "mechanism": "The system places items beyond the physical limit, causing items to be misplaced or left off the shelf",
+        "user_or_operator_consequence": "Patrons cannot locate their items; staff must manually locate or re\u2011shelve, increasing labor and wait time",
+        "assumptions": [
+          "Shelf capacity is a fixed number and the software does not enforce a hard limit before assigning holds"
+        ],
+        "validation_test": "Load the system with holds exceeding the known shelf slot count and verify whether items are placed outside the designated area"
+      },
+      {
+        "rank": 4,
+        "title": "Pickup window misaligned with branch hours",
+        "trigger": "Schedule change at the branch not reflected in the window\u2011generation logic",
+        "mechanism": "The app offers a pickup window that extends into periods when the branch is closed",
+        "user_or_operator_consequence": "Patron arrives when staff are unavailable and cannot access the shelf, resulting in missed pickups and possible item return",
+        "assumptions": [
+          "Pickup windows are calculated from a static opening\u2011hours dataset that may become stale"
+        ],
+        "validation_test": "Alter the branch\u2019s opening hours in a test environment and generate a pickup window to see if it respects the new schedule"
+      },
+      {
+        "rank": 5,
+        "title": "Hold\u2011status synchronization lag",
+        "trigger": "Delay in propagating catalog hold updates to the pickup app",
+        "mechanism": "The app shows an item as ready when it is not, or fails to show a ready item, due to out\u2011of\u2011date data",
+        "user_or_operator_consequence": "Patron either waits for a non\u2011existent item or misses a ready item, causing confusion and extra staff queries",
+        "assumptions": [
+          "The system relies on periodic batch sync between the library catalog and the pickup service"
+        ],
+        "validation_test": "Change a hold\u2019s status in the catalog, wait a short interval, and verify whether the app reflects the new status within the expected time window"
+      }
+    ]
+  },
+  "cached": false
+}

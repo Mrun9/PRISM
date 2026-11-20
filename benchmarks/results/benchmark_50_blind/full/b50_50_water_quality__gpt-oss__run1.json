@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_50_water_quality",
+  "product_name": "Public Water Quality Dashboard",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:56:11Z",
+  "elapsed_seconds": 4.54,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 888,
+    "prompt_tokens": 702,
+    "total_tokens": 1590,
+    "completion_tokens_details": {
+      "reasoning_tokens": 190
+    }
+  },
+  "cost_usd": 0.00202,
+  "raw_response": "{\n  \"product_id\": \"b50_50_water_quality\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Mismatched sample IDs\",\n      \"trigger\": \"Lab file contains IDs that do not match the system\u2019s reference list\",\n      \"mechanism\": \"Import routine links results to wrong locations or discards them\",\n      \"user_or_operator_consequence\": \"Residents see inaccurate water\u2011quality data; analysts cannot trust the dashboard\",\n      \"assumptions\": [\"Lab provides a flat file with a column of sample IDs\", \"System stores a master list of valid IDs\"],\n      \"validation_test\": \"Upload a test file with a known bad ID and verify that the system flags or rejects the record\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Publication workflow stall\",\n      \"trigger\": \"Analyst fails to advance a status update to the \u2018published\u2019 stage\",\n      \"mechanism\": \"Dashboard continues to show the previous status despite new lab results\",\n      \"user_or_operator_consequence\": \"Residents receive outdated advisories; utilities may miss compliance deadlines\",\n      \"assumptions\": [\"Status summary relies on a manual \u2018publish\u2019 step\", \"No automatic fallback to latest data\"],\n      \"validation_test\": \"Enter new lab data, skip the publish step, and confirm that the public view does not change\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Address\u2011to\u2011neighborhood mapping error\",\n      \"trigger\": \"Geocoding service returns incorrect postal\u2011code boundaries for a sampling location\",\n      \"mechanism\": \"Notice delivery associates the advisory with the wrong set of residents\",\n      \"user_or_operator_consequence\": \"Some households receive no warning while others receive irrelevant alerts\",\n      \"assumptions\": [\"Notice delivery depends on a third\u2011party address\u2011mapping API\", \"Boundaries are not aligned with postal codes\"],\n      \"validation_test\": \"Map a sample location to a known address, compare the resulting neighborhood list to the expected list\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Multilingual UI rendering failure\",\n      \"trigger\": \"Dashboard attempts to display a language string that contains unsupported characters\",\n      \"mechanism\": \"Text appears garbled or is omitted from the page\",\n      \"user_or_operator_consequence\": \"Non\u2011English speaking residents cannot understand water\u2011quality status or advisories\",\n      \"assumptions\": [\"Content is stored in UTF\u20118 and rendered in the browser without proper encoding checks\"],\n      \"validation_test\": \"Select a language with special characters (e.g., Arabic) and verify that all UI elements render correctly\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Access barrier for low\u2011bandwidth users\",\n      \"trigger\": \"Resident accesses the dashboard on a slow or intermittent connection\",\n      \"mechanism\": \"Heavy data visualizations time out or fail to load\",\n      \"user_or_operator_consequence\": \"Residents see incomplete or blank pages, missing critical advisories\",\n      \"assumptions\": [\"Dashboard loads full data sets and high\u2011resolution charts by default\"],\n      \"validation_test\": \"Simulate a 3G connection and confirm that key elements (status summary, notices) load within acceptable time\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_50_water_quality",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Mismatched sample IDs",
+        "trigger": "Lab file contains IDs that do not match the system\u2019s reference list",
+        "mechanism": "Import routine links results to wrong locations or discards them",
+        "user_or_operator_consequence": "Residents see inaccurate water\u2011quality data; analysts cannot trust the dashboard",
+        "assumptions": [
+          "Lab provides a flat file with a column of sample IDs",
+          "System stores a master list of valid IDs"
+        ],
+        "validation_test": "Upload a test file with a known bad ID and verify that the system flags or rejects the record"
+      },
+      {
+        "rank": 2,
+        "title": "Publication workflow stall",
+        "trigger": "Analyst fails to advance a status update to the \u2018published\u2019 stage",
+        "mechanism": "Dashboard continues to show the previous status despite new lab results",
+        "user_or_operator_consequence": "Residents receive outdated advisories; utilities may miss compliance deadlines",
+        "assumptions": [
+          "Status summary relies on a manual \u2018publish\u2019 step",
+          "No automatic fallback to latest data"
+        ],
+        "validation_test": "Enter new lab data, skip the publish step, and confirm that the public view does not change"
+      },
+      {
+        "rank": 3,
+        "title": "Address\u2011to\u2011neighborhood mapping error",
+        "trigger": "Geocoding service returns incorrect postal\u2011code boundaries for a sampling location",
+        "mechanism": "Notice delivery associates the advisory with the wrong set of residents",
+        "user_or_operator_consequence": "Some households receive no warning while others receive irrelevant alerts",
+        "assumptions": [
+          "Notice delivery depends on a third\u2011party address\u2011mapping API",
+          "Boundaries are not aligned with postal codes"
+        ],
+        "validation_test": "Map a sample location to a known address, compare the resulting neighborhood list to the expected list"
+      },
+      {
+        "rank": 4,
+        "title": "Multilingual UI rendering failure",
+        "trigger": "Dashboard attempts to display a language string that contains unsupported characters",
+        "mechanism": "Text appears garbled or is omitted from the page",
+        "user_or_operator_consequence": "Non\u2011English speaking residents cannot understand water\u2011quality status or advisories",
+        "assumptions": [
+          "Content is stored in UTF\u20118 and rendered in the browser without proper encoding checks"
+        ],
+        "validation_test": "Select a language with special characters (e.g., Arabic) and verify that all UI elements render correctly"
+      },
+      {
+        "rank": 5,
+        "title": "Access barrier for low\u2011bandwidth users",
+        "trigger": "Resident accesses the dashboard on a slow or intermittent connection",
+        "mechanism": "Heavy data visualizations time out or fail to load",
+        "user_or_operator_consequence": "Residents see incomplete or blank pages, missing critical advisories",
+        "assumptions": [
+          "Dashboard loads full data sets and high\u2011resolution charts by default"
+        ],
+        "validation_test": "Simulate a 3G connection and confirm that key elements (status summary, notices) load within acceptable time"
+      }
+    ]
+  },
+  "cached": false
+}

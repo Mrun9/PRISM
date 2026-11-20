@@ -1,0 +1,93 @@
+{
+  "product_id": "b50_20_intern_match",
+  "product_name": "Internship Match Portal",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:30:33Z",
+  "elapsed_seconds": 6.09,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1229,
+    "prompt_tokens": 684,
+    "total_tokens": 1913,
+    "completion_tokens_details": {
+      "reasoning_tokens": 415
+    }
+  },
+  "cost_usd": 0.002623,
+  "raw_response": "{\n  \"product_id\": \"b50_20_intern_match\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Poor match relevance\",\n      \"trigger\": \"Employer or student enters inaccurate or incomplete job requirements/profile data\",\n      \"mechanism\": \"Ranking algorithm consumes faulty inputs, producing irrelevant or low\u2011fit matches\",\n      \"user_or_operator_consequence\": \"Students receive unsuitable internship offers; employers waste time reviewing mismatched candidates\",\n      \"assumptions\": [\n        \"The portal relies on manual data entry for job requirements and student profiles\",\n        \"Matching is performed automatically without human review\"\n      ],\n      \"validation_test\": \"Create a set of deliberately inaccurate job listings and student profiles, run the match engine, and verify that top\u2011ranked results are clearly unrelated\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Interview booking failures\",\n      \"trigger\": \"Calendar synchronization with employer\u2019s external calendar service fails or is misconfigured\",\n      \"mechanism\": \"The booking module cannot read or write time slots, leading to double\u2011bookings or missing invitations\",\n      \"user_or_operator_consequence\": \"Students miss interview slots or receive conflicting times; employers experience scheduling chaos\",\n      \"assumptions\": [\n        \"Interview booking depends on a third\u2011party calendar API\",\n        \"Employers must grant access to their calendars for sync\"\n      ],\n      \"validation_test\": \"Disable the calendar API token for a test employer and attempt to schedule an interview; confirm that the system reports an error and prevents double\u2011booking\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Performance collapse during application bursts\",\n      \"trigger\": \"Start of a term triggers a sudden spike in simultaneous student applications and employer postings\",\n      \"mechanism\": \"Insufficient server capacity or lack of auto\u2011scaling causes request queues to overflow, leading to timeouts or downtime\",\n      \"user_or_operator_consequence\": \"Students cannot submit applications or view matches; employers cannot post roles, resulting in lost opportunities\",\n      \"assumptions\": [\n        \"The platform runs on a fixed\u2011size server pool without dynamic scaling\",\n        \"Burst traffic exceeds typical baseline load\"\n      ],\n      \"validation_test\": \"Run a load test simulating the expected peak number of concurrent users (e.g., 5,000) and measure response times and error rates\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Stale status tracking\",\n      \"trigger\": \"Backend event that updates application status fails to persist or propagate\",\n      \"mechanism\": \"The status tracker reads from a cache or database that was not refreshed, displaying outdated information\",\n      \"user_or_operator_consequence\": \"Students believe applications are still pending or rejected incorrectly, leading to duplicate submissions or disengagement\",\n      \"assumptions\": [\n        \"Status updates are asynchronous and rely on background jobs\",\n        \"No real\u2011time push mechanism is in place\"\n      ],\n      \"validation_test\": \"Force a background job to fail after changing an application\u2019s state and verify that the UI continues to show the previous status\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Data privacy exposure\",\n      \"trigger\": \"Insufficient access controls on student profile endpoints or insecure API keys\",\n      \"mechanism\": \"Unauthorized parties can retrieve personal information (e.g., availability, contact details) via API calls\",\n      \"user_or_operator_consequence\": \"Students\u2019 personal data is leaked, risking identity theft and legal liability for the platform\",\n      \"assumptions\": [\n        \"Student profiles are stored with personally identifiable information\",\n        \"API authentication is token\u2011based but not fully validated for each request\"\n      ],\n      \"validation_test\": \"Attempt to access a student profile using an invalid or missing token and observe whether data is returned\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_20_intern_match",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Poor match relevance",
+        "trigger": "Employer or student enters inaccurate or incomplete job requirements/profile data",
+        "mechanism": "Ranking algorithm consumes faulty inputs, producing irrelevant or low\u2011fit matches",
+        "user_or_operator_consequence": "Students receive unsuitable internship offers; employers waste time reviewing mismatched candidates",
+        "assumptions": [
+          "The portal relies on manual data entry for job requirements and student profiles",
+          "Matching is performed automatically without human review"
+        ],
+        "validation_test": "Create a set of deliberately inaccurate job listings and student profiles, run the match engine, and verify that top\u2011ranked results are clearly unrelated"
+      },
+      {
+        "rank": 2,
+        "title": "Interview booking failures",
+        "trigger": "Calendar synchronization with employer\u2019s external calendar service fails or is misconfigured",
+        "mechanism": "The booking module cannot read or write time slots, leading to double\u2011bookings or missing invitations",
+        "user_or_operator_consequence": "Students miss interview slots or receive conflicting times; employers experience scheduling chaos",
+        "assumptions": [
+          "Interview booking depends on a third\u2011party calendar API",
+          "Employers must grant access to their calendars for sync"
+        ],
+        "validation_test": "Disable the calendar API token for a test employer and attempt to schedule an interview; confirm that the system reports an error and prevents double\u2011booking"
+      },
+      {
+        "rank": 3,
+        "title": "Performance collapse during application bursts",
+        "trigger": "Start of a term triggers a sudden spike in simultaneous student applications and employer postings",
+        "mechanism": "Insufficient server capacity or lack of auto\u2011scaling causes request queues to overflow, leading to timeouts or downtime",
+        "user_or_operator_consequence": "Students cannot submit applications or view matches; employers cannot post roles, resulting in lost opportunities",
+        "assumptions": [
+          "The platform runs on a fixed\u2011size server pool without dynamic scaling",
+          "Burst traffic exceeds typical baseline load"
+        ],
+        "validation_test": "Run a load test simulating the expected peak number of concurrent users (e.g., 5,000) and measure response times and error rates"
+      },
+      {
+        "rank": 4,
+        "title": "Stale status tracking",
+        "trigger": "Backend event that updates application status fails to persist or propagate",
+        "mechanism": "The status tracker reads from a cache or database that was not refreshed, displaying outdated information",
+        "user_or_operator_consequence": "Students believe applications are still pending or rejected incorrectly, leading to duplicate submissions or disengagement",
+        "assumptions": [
+          "Status updates are asynchronous and rely on background jobs",
+          "No real\u2011time push mechanism is in place"
+        ],
+        "validation_test": "Force a background job to fail after changing an application\u2019s state and verify that the UI continues to show the previous status"
+      },
+      {
+        "rank": 5,
+        "title": "Data privacy exposure",
+        "trigger": "Insufficient access controls on student profile endpoints or insecure API keys",
+        "mechanism": "Unauthorized parties can retrieve personal information (e.g., availability, contact details) via API calls",
+        "user_or_operator_consequence": "Students\u2019 personal data is leaked, risking identity theft and legal liability for the platform",
+        "assumptions": [
+          "Student profiles are stored with personally identifiable information",
+          "API authentication is token\u2011based but not fully validated for each request"
+        ],
+        "validation_test": "Attempt to access a student profile using an invalid or missing token and observe whether data is returned"
+      }
+    ]
+  },
+  "cached": false
+}

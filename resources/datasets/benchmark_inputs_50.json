@@ -1,0 +1,1910 @@
+{
+  "description": "Fictional input-only product briefs for blind system comparison; no ground-truth answers included.",
+  "benchmark_products": [
+    {
+      "id": "b50_01_freezer_alarm",
+      "name": "Freezer Alarm",
+      "one_liner": "A device that warns households when a freezer is too warm.",
+      "description": "A small sensor and phone app intended to help people avoid spoiled frozen food."
+    },
+    {
+      "id": "b50_02_shower_timer",
+      "name": "Shared Shower Timer",
+      "one_liner": "A shower timer for apartment buildings.",
+      "description": "A wall-mounted display shows remaining hot-water time and encourages shorter showers.",
+      "target_personas": [
+        {
+          "id": "b50_02_shower_timer_persona_1",
+          "name": "Apartment resident",
+          "role_or_context": "Shares a central hot-water system",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_02_shower_timer_feature_1",
+          "name": "Countdown display",
+          "description": "Shows a preset shower duration",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_02_shower_timer_feature_2",
+          "name": "Building dashboard",
+          "description": "Shows aggregate water use to managers",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Installed in rental bathrooms; occupants do not control the central boiler."
+    },
+    {
+      "id": "b50_03_parcel_cubby",
+      "name": "Apartment Parcel Cubby",
+      "one_liner": "A self-service parcel pickup wall for small buildings.",
+      "description": "Couriers place parcels in electronically locked cubbies and residents receive pickup codes.",
+      "target_personas": [
+        {
+          "id": "b50_03_parcel_cubby_persona_1",
+          "name": "Resident",
+          "role_or_context": "May collect parcels after work",
+          "friction_tolerance": 0.35,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_03_parcel_cubby_feature_1",
+          "name": "Courier drop-off",
+          "description": "Assigns an available cubby",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_03_parcel_cubby_feature_2",
+          "name": "Pickup code",
+          "description": "Unlocks a cubby from a phone or keypad",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "One lobby shared by residents and multiple delivery companies."
+    },
+    {
+      "id": "b50_04_leak_valve",
+      "name": "Automatic Leak Shutoff",
+      "one_liner": "A connected valve that stops water after detecting a leak.",
+      "description": "Battery-powered floor sensors report moisture to a hub, which closes a motorized main-water valve.",
+      "target_personas": [
+        {
+          "id": "b50_04_leak_valve_persona_1",
+          "name": "Homeowner",
+          "role_or_context": "Often away during weekdays",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": [
+            "May ignore frequent nuisance alerts"
+          ]
+        },
+        {
+          "id": "b50_04_leak_valve_persona_2",
+          "name": "Plumber",
+          "role_or_context": "Installs and services the valve",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_04_leak_valve_feature_1",
+          "name": "Moisture sensor",
+          "description": "Detects water near appliances",
+          "critical_dependencies": [
+            "Battery power",
+            "Hub connectivity"
+          ]
+        },
+        {
+          "id": "b50_04_leak_valve_feature_2",
+          "name": "Valve controller",
+          "description": "Closes the main water line",
+          "critical_dependencies": [
+            "Motor torque",
+            "Valve compatibility"
+          ]
+        },
+        {
+          "id": "b50_04_leak_valve_feature_3",
+          "name": "Manual override",
+          "description": "Lets occupants restore water after inspection",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Older houses may have stiff valves; hub uses household Wi-Fi and mains power."
+    },
+    {
+      "id": "b50_05_air_monitor",
+      "name": "Nursery Air Quality Monitor",
+      "one_liner": "A monitor that advises parents when nursery air quality worsens.",
+      "description": "A desktop device estimates particulate matter, CO2 and temperature and sends app alerts with ventilation suggestions.",
+      "target_personas": [
+        {
+          "id": "b50_05_air_monitor_persona_1",
+          "name": "Parent",
+          "role_or_context": "Checks alerts while child sleeps",
+          "friction_tolerance": 0.15,
+          "behavioral_tendencies": [
+            "Avoids waking child unnecessarily"
+          ]
+        },
+        {
+          "id": "b50_05_air_monitor_persona_2",
+          "name": "Caregiver",
+          "role_or_context": "Works without access to the parent app",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_05_air_monitor_feature_1",
+          "name": "Sensor sampling",
+          "description": "Measures indoor air every minute",
+          "critical_dependencies": [
+            "Calibration",
+            "Unobstructed airflow"
+          ]
+        },
+        {
+          "id": "b50_05_air_monitor_feature_2",
+          "name": "Push alert",
+          "description": "Notifies on sustained thresholds",
+          "critical_dependencies": [
+            "Phone notification delivery"
+          ]
+        },
+        {
+          "id": "b50_05_air_monitor_feature_3",
+          "name": "Ventilation advice",
+          "description": "Suggests opening a window or adjusting HVAC",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Nursery doors may be closed overnight; device sits near a humidifier and uses household Wi-Fi."
+    },
+    {
+      "id": "b50_06_curb_ev",
+      "name": "Curbside EV Charger",
+      "one_liner": "A bookable curbside charger for drivers without garages.",
+      "description": "Drivers reserve a public curbside charging spot through an app."
+    },
+    {
+      "id": "b50_07_bike_dock",
+      "name": "Bike-Share Dock Map",
+      "one_liner": "An app that shows live shared-bike and dock availability.",
+      "description": "Commuters check nearby stations before walking to pick up or return a bike.",
+      "target_personas": [
+        {
+          "id": "b50_07_bike_dock_persona_1",
+          "name": "Commuter",
+          "role_or_context": "Traveling during morning and evening peaks",
+          "friction_tolerance": 0.25,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_07_bike_dock_feature_1",
+          "name": "Station status",
+          "description": "Displays bikes and empty docks",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_07_bike_dock_feature_2",
+          "name": "Route suggestion",
+          "description": "Suggests a station near the destination",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Stations update through a cellular gateway."
+    },
+    {
+      "id": "b50_08_school_shuttle",
+      "name": "School Shuttle ETA",
+      "one_liner": "A live arrival app for school shuttles.",
+      "description": "Parents and students receive estimated pickup times and delay alerts.",
+      "target_personas": [
+        {
+          "id": "b50_08_school_shuttle_persona_1",
+          "name": "Parent",
+          "role_or_context": "Coordinates a school-day drop-off with work",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_08_school_shuttle_feature_1",
+          "name": "Vehicle tracking",
+          "description": "Uses shuttle GPS positions",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_08_school_shuttle_feature_2",
+          "name": "Delay alert",
+          "description": "Sends updates when the ETA changes",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Shuttles travel suburban routes with variable cellular coverage."
+    },
+    {
+      "id": "b50_09_tire_camera",
+      "name": "Drive-Through Tire Scanner",
+      "one_liner": "A camera lane that flags worn tires at service centers.",
+      "description": "Cameras capture tire tread during a slow drive-through and print a replacement recommendation.",
+      "target_personas": [
+        {
+          "id": "b50_09_tire_camera_persona_1",
+          "name": "Driver",
+          "role_or_context": "Wants a quick, trustworthy inspection",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_09_tire_camera_persona_2",
+          "name": "Service adviser",
+          "role_or_context": "Explains results and proposes service",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_09_tire_camera_feature_1",
+          "name": "Image capture",
+          "description": "Photographs tread from multiple angles",
+          "critical_dependencies": [
+            "Vehicle speed",
+            "Lens cleanliness"
+          ]
+        },
+        {
+          "id": "b50_09_tire_camera_feature_2",
+          "name": "Wear estimate",
+          "description": "Estimates tread condition from images",
+          "critical_dependencies": [
+            "Image quality"
+          ]
+        },
+        {
+          "id": "b50_09_tire_camera_feature_3",
+          "name": "Report",
+          "description": "Shows images and recommendation to customer",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Outdoor lane operates in rain and winter road salt; vehicles arrive with varied tire sizes."
+    },
+    {
+      "id": "b50_10_access_route",
+      "name": "Accessible Transit Route Planner",
+      "one_liner": "A route planner that accounts for elevators and step-free access.",
+      "description": "The app combines transit schedules, station accessibility status and sidewalk information to propose routes.",
+      "target_personas": [
+        {
+          "id": "b50_10_access_route_persona_1",
+          "name": "Wheelchair user",
+          "role_or_context": "Must avoid inaccessible transfers",
+          "friction_tolerance": 0.05,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_10_access_route_persona_2",
+          "name": "Transit dispatcher",
+          "role_or_context": "Updates outage status during incidents",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_10_access_route_feature_1",
+          "name": "Step-free routing",
+          "description": "Excludes stairs and inaccessible stops",
+          "critical_dependencies": [
+            "Current station data"
+          ]
+        },
+        {
+          "id": "b50_10_access_route_feature_2",
+          "name": "Outage alert",
+          "description": "Warns when a planned elevator fails",
+          "critical_dependencies": [
+            "Timely operator updates",
+            "Push delivery"
+          ]
+        },
+        {
+          "id": "b50_10_access_route_feature_3",
+          "name": "Trip replanning",
+          "description": "Proposes alternatives mid-journey",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Elevator status can change during a trip; sidewalk curb-ramp data is incomplete in some neighborhoods."
+    },
+    {
+      "id": "b50_11_pill_reminder",
+      "name": "Medication Reminder App",
+      "one_liner": "An app that reminds people to take scheduled medicine.",
+      "description": "Users enter their medications and receive reminders and a daily adherence view."
+    },
+    {
+      "id": "b50_12_wound_photo",
+      "name": "Wound Photo Follow-Up",
+      "one_liner": "A tool for patients to send wound photos after discharge.",
+      "description": "Patients upload scheduled photos for a care team to review and respond to.",
+      "target_personas": [
+        {
+          "id": "b50_12_wound_photo_persona_1",
+          "name": "Patient",
+          "role_or_context": "Recovering at home with a phone",
+          "friction_tolerance": 0.25,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_12_wound_photo_feature_1",
+          "name": "Photo upload",
+          "description": "Captures and sends a wound image",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_12_wound_photo_feature_2",
+          "name": "Clinician inbox",
+          "description": "Queues images for review",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Care team reviews submissions during staffed hours only."
+    },
+    {
+      "id": "b50_13_hearing_fit",
+      "name": "Hearing Aid Settings App",
+      "one_liner": "A phone app that adjusts paired hearing aids.",
+      "description": "Users switch listening modes and control volume from their phones.",
+      "target_personas": [
+        {
+          "id": "b50_13_hearing_fit_persona_1",
+          "name": "Hearing aid wearer",
+          "role_or_context": "Relies on hearing aids in conversation",
+          "friction_tolerance": 0.1,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_13_hearing_fit_feature_1",
+          "name": "Bluetooth pairing",
+          "description": "Connects the app to both aids",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_13_hearing_fit_feature_2",
+          "name": "Mode selection",
+          "description": "Changes settings for noisy or quiet environments",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Users may change phones or use only one aid at a time."
+    },
+    {
+      "id": "b50_14_remote_rehab",
+      "name": "Remote Rehab Coach",
+      "one_liner": "A phone-guided home exercise plan after orthopedic surgery.",
+      "description": "Patients watch exercises, record repetitions and pain, and send progress summaries to a physiotherapist.",
+      "target_personas": [
+        {
+          "id": "b50_14_remote_rehab_persona_1",
+          "name": "Recovering patient",
+          "role_or_context": "Completes exercises without a clinician present",
+          "friction_tolerance": 0.25,
+          "behavioral_tendencies": [
+            "May skip painful movements"
+          ]
+        },
+        {
+          "id": "b50_14_remote_rehab_persona_2",
+          "name": "Physiotherapist",
+          "role_or_context": "Reviews many patient summaries between visits",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_14_remote_rehab_feature_1",
+          "name": "Exercise plan",
+          "description": "Shows prescribed movements and schedule",
+          "critical_dependencies": [
+            "Clinician setup"
+          ]
+        },
+        {
+          "id": "b50_14_remote_rehab_feature_2",
+          "name": "Motion count",
+          "description": "Counts repetitions using phone camera",
+          "critical_dependencies": [
+            "Camera placement",
+            "Lighting"
+          ]
+        },
+        {
+          "id": "b50_14_remote_rehab_feature_3",
+          "name": "Progress alert",
+          "description": "Flags missed sessions or worsening pain",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Patients have varied mobility and living space; clinician reviews are not continuous."
+    },
+    {
+      "id": "b50_15_sleep_patch",
+      "name": "Home Sleep Breathing Patch",
+      "one_liner": "A disposable overnight patch that records breathing patterns.",
+      "description": "A chest patch logs motion and breathing signals and syncs data to an app for next-day clinician review.",
+      "target_personas": [
+        {
+          "id": "b50_15_sleep_patch_persona_1",
+          "name": "Patient",
+          "role_or_context": "Sleeps at home and applies the patch unaided",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_15_sleep_patch_persona_2",
+          "name": "Sleep technician",
+          "role_or_context": "Reviews uploaded overnight data",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_15_sleep_patch_feature_1",
+          "name": "Adhesive patch",
+          "description": "Maintains skin contact through sleep",
+          "critical_dependencies": [
+            "Adhesion",
+            "Skin tolerance"
+          ]
+        },
+        {
+          "id": "b50_15_sleep_patch_feature_2",
+          "name": "Signal logging",
+          "description": "Records overnight breathing-related signals",
+          "critical_dependencies": [
+            "Battery life",
+            "Sensor contact"
+          ]
+        },
+        {
+          "id": "b50_15_sleep_patch_feature_3",
+          "name": "Morning sync",
+          "description": "Uploads the log from the app",
+          "critical_dependencies": [
+            "Bluetooth connection",
+            "Phone storage"
+          ]
+        }
+      ],
+      "operational_context": "Use lasts 8 to 10 hours; sleepers may perspire or roll onto their side; result is a screening aid, not an emergency monitor."
+    },
+    {
+      "id": "b50_16_tutor_cards",
+      "name": "Adaptive Study Cards",
+      "one_liner": "Study cards that choose the next question based on previous answers.",
+      "description": "Students practice course material in a mobile app."
+    },
+    {
+      "id": "b50_17_lab_checkout",
+      "name": "Lab Equipment Checkout",
+      "one_liner": "A reservation and checkout tool for university lab gear.",
+      "description": "Students reserve equipment and teaching assistants track returns.",
+      "target_personas": [
+        {
+          "id": "b50_17_lab_checkout_persona_1",
+          "name": "Student",
+          "role_or_context": "Needs equipment for a time-limited assignment",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_17_lab_checkout_feature_1",
+          "name": "Reservation",
+          "description": "Holds an item for a pickup window",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_17_lab_checkout_feature_2",
+          "name": "Return tracking",
+          "description": "Records item return and condition",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Gear is shared across several courses and sometimes borrowed overnight."
+    },
+    {
+      "id": "b50_18_parent_translation",
+      "name": "School Message Translator",
+      "one_liner": "A tool that translates school announcements for parents.",
+      "description": "Staff write one announcement and families receive it in their preferred language.",
+      "target_personas": [
+        {
+          "id": "b50_18_parent_translation_persona_1",
+          "name": "Parent",
+          "role_or_context": "Reads school messages on a phone",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_18_parent_translation_feature_1",
+          "name": "Translation",
+          "description": "Converts school notices into selected languages",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_18_parent_translation_feature_2",
+          "name": "Delivery",
+          "description": "Sends translated notices by app or SMS",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Notices may include schedule changes, forms, and urgent closures."
+    },
+    {
+      "id": "b50_19_exam_proctor",
+      "name": "Remote Exam Check-In",
+      "one_liner": "A remote check-in system for timed exams.",
+      "description": "Students verify identity, scan their room and enter an exam portal before a timed assessment begins.",
+      "target_personas": [
+        {
+          "id": "b50_19_exam_proctor_persona_1",
+          "name": "Student",
+          "role_or_context": "Taking a high-stakes exam from home",
+          "friction_tolerance": 0.05,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_19_exam_proctor_persona_2",
+          "name": "Instructor",
+          "role_or_context": "Reviews exceptions and disputed flags",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_19_exam_proctor_feature_1",
+          "name": "Identity capture",
+          "description": "Compares selfie with school ID",
+          "critical_dependencies": [
+            "Camera quality",
+            "Identity record"
+          ]
+        },
+        {
+          "id": "b50_19_exam_proctor_feature_2",
+          "name": "Room scan",
+          "description": "Captures surroundings before exam",
+          "critical_dependencies": [
+            "Camera permissions"
+          ]
+        },
+        {
+          "id": "b50_19_exam_proctor_feature_3",
+          "name": "Exam handoff",
+          "description": "Launches timed test after approval",
+          "critical_dependencies": [
+            "Portal availability"
+          ]
+        }
+      ],
+      "operational_context": "Students have diverse devices and internet quality; some use shared rooms; late check-in reduces test time."
+    },
+    {
+      "id": "b50_20_intern_match",
+      "name": "Internship Match Portal",
+      "one_liner": "A portal matching students to local internships.",
+      "description": "Employers post roles and required skills; students list availability and preferences; the portal ranks matches and schedules interviews.",
+      "target_personas": [
+        {
+          "id": "b50_20_intern_match_persona_1",
+          "name": "Student",
+          "role_or_context": "Balances classes and part-time work",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_20_intern_match_persona_2",
+          "name": "Employer",
+          "role_or_context": "Needs a short list quickly",
+          "friction_tolerance": 0.4,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_20_intern_match_feature_1",
+          "name": "Profile matching",
+          "description": "Ranks roles against skills and availability",
+          "critical_dependencies": [
+            "Accurate job requirements",
+            "Current student profile"
+          ]
+        },
+        {
+          "id": "b50_20_intern_match_feature_2",
+          "name": "Interview booking",
+          "description": "Coordinates calendar slots",
+          "critical_dependencies": [
+            "Employer response",
+            "Calendar sync"
+          ]
+        },
+        {
+          "id": "b50_20_intern_match_feature_3",
+          "name": "Status tracker",
+          "description": "Shows application progress",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Term starts create bursts of applications; many employers update availability manually."
+    },
+    {
+      "id": "b50_21_roundup_save",
+      "name": "Round-Up Savings App",
+      "one_liner": "An app that moves spare change from purchases into savings.",
+      "description": "Users connect a payment account and choose a savings goal."
+    },
+    {
+      "id": "b50_22_invoice_chase",
+      "name": "Contractor Invoice Chaser",
+      "one_liner": "A tool that reminds clients about unpaid invoices.",
+      "description": "Independent contractors send invoices and schedule polite payment reminders.",
+      "target_personas": [
+        {
+          "id": "b50_22_invoice_chase_persona_1",
+          "name": "Freelancer",
+          "role_or_context": "Has uneven cash flow",
+          "friction_tolerance": 0.25,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_22_invoice_chase_feature_1",
+          "name": "Invoice tracking",
+          "description": "Marks invoices paid or overdue",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_22_invoice_chase_feature_2",
+          "name": "Reminder schedule",
+          "description": "Sends email reminders to clients",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Contractors may reconcile payments manually from bank statements."
+    },
+    {
+      "id": "b50_23_rent_split",
+      "name": "Shared Rent Splitter",
+      "one_liner": "An app for housemates to split rent and utilities.",
+      "description": "The app calculates each person’s share and reminds them before payment is due.",
+      "target_personas": [
+        {
+          "id": "b50_23_rent_split_persona_1",
+          "name": "Housemate",
+          "role_or_context": "Shares bills with several others",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_23_rent_split_feature_1",
+          "name": "Bill split",
+          "description": "Allocates rent and utilities",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_23_rent_split_feature_2",
+          "name": "Due reminder",
+          "description": "Notifies housemates before deadlines",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Utilities vary each month; tenancy changes mid-cycle."
+    },
+    {
+      "id": "b50_24_prepaid_family",
+      "name": "Family Prepaid Card",
+      "one_liner": "A prepaid card and parental app for teen spending.",
+      "description": "A guardian loads funds, sets merchant-category limits and reviews transactions; a teen pays in stores and online.",
+      "target_personas": [
+        {
+          "id": "b50_24_prepaid_family_persona_1",
+          "name": "Teen",
+          "role_or_context": "Needs the card for transit and small purchases",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_24_prepaid_family_persona_2",
+          "name": "Guardian",
+          "role_or_context": "Wants control without constant manual approvals",
+          "friction_tolerance": 0.25,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_24_prepaid_family_feature_1",
+          "name": "Balance sync",
+          "description": "Shows remaining funds in both apps",
+          "critical_dependencies": [
+            "Card processor updates"
+          ]
+        },
+        {
+          "id": "b50_24_prepaid_family_feature_2",
+          "name": "Spending rules",
+          "description": "Blocks disallowed merchant categories",
+          "critical_dependencies": [
+            "Merchant classification"
+          ]
+        },
+        {
+          "id": "b50_24_prepaid_family_feature_3",
+          "name": "Top-up",
+          "description": "Moves guardian funds to card balance",
+          "critical_dependencies": [
+            "Bank transfer settlement"
+          ]
+        }
+      ],
+      "operational_context": "Offline transit terminals and delayed merchant capture are common; multiple guardians may manage one card."
+    },
+    {
+      "id": "b50_25_fraud_guard",
+      "name": "Small-Business Payment Alerts",
+      "one_liner": "A service that alerts owners to unusual outgoing payments.",
+      "description": "It monitors connected business accounts, groups related transactions and sends approval prompts for selected payments.",
+      "target_personas": [
+        {
+          "id": "b50_25_fraud_guard_persona_1",
+          "name": "Business owner",
+          "role_or_context": "Checks alerts between customer work",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_25_fraud_guard_persona_2",
+          "name": "Bookkeeper",
+          "role_or_context": "Reconciles transactions weekly",
+          "friction_tolerance": 0.5,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_25_fraud_guard_feature_1",
+          "name": "Transaction feed",
+          "description": "Ingests bank account activity",
+          "critical_dependencies": [
+            "Bank API timeliness"
+          ]
+        },
+        {
+          "id": "b50_25_fraud_guard_feature_2",
+          "name": "Anomaly detection",
+          "description": "Flags payments outside usual patterns",
+          "critical_dependencies": [
+            "Historical transaction quality"
+          ]
+        },
+        {
+          "id": "b50_25_fraud_guard_feature_3",
+          "name": "Approval prompt",
+          "description": "Requests owner review before supported transfers",
+          "critical_dependencies": [
+            "Notification delivery",
+            "Transfer timing"
+          ]
+        }
+      ],
+      "operational_context": "Some banks provide delayed feeds; payroll and vendor payments happen in bursts around month-end."
+    },
+    {
+      "id": "b50_26_shift_swap",
+      "name": "Shift Swap Board",
+      "one_liner": "A board for employees to exchange scheduled shifts.",
+      "description": "Staff post a shift and coworkers can request to take it."
+    },
+    {
+      "id": "b50_27_meeting_actions",
+      "name": "Meeting Action Tracker",
+      "one_liner": "A tool that extracts action items from meeting notes.",
+      "description": "Teams assign owners and due dates to items found in notes.",
+      "target_personas": [
+        {
+          "id": "b50_27_meeting_actions_persona_1",
+          "name": "Team lead",
+          "role_or_context": "Runs several weekly meetings",
+          "friction_tolerance": 0.35,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_27_meeting_actions_feature_1",
+          "name": "Action extraction",
+          "description": "Finds tasks in uploaded notes",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_27_meeting_actions_feature_2",
+          "name": "Reminder",
+          "description": "Notifies assigned owners before due dates",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Notes contain informal language and tentative decisions."
+    },
+    {
+      "id": "b50_28_access_request",
+      "name": "Employee Access Request",
+      "one_liner": "A portal for requesting work software access.",
+      "description": "Employees request an app or role; managers approve and IT provisions it.",
+      "target_personas": [
+        {
+          "id": "b50_28_access_request_persona_1",
+          "name": "New employee",
+          "role_or_context": "Needs tools in first week",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_28_access_request_feature_1",
+          "name": "Approval routing",
+          "description": "Sends requests to designated managers",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_28_access_request_feature_2",
+          "name": "Provisioning status",
+          "description": "Shows request progress",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Managers can be absent and app owners vary by department."
+    },
+    {
+      "id": "b50_29_qa_triage",
+      "name": "Customer Bug Triage Assistant",
+      "one_liner": "A support tool that groups incoming bug reports and suggests severity.",
+      "description": "It clusters tickets, links them to product versions and proposes an owner for engineering review.",
+      "target_personas": [
+        {
+          "id": "b50_29_qa_triage_persona_1",
+          "name": "Support agent",
+          "role_or_context": "Handles many duplicate reports",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_29_qa_triage_persona_2",
+          "name": "Engineer on call",
+          "role_or_context": "Needs urgent issues surfaced quickly",
+          "friction_tolerance": 0.15,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_29_qa_triage_feature_1",
+          "name": "Ticket clustering",
+          "description": "Groups similar customer reports",
+          "critical_dependencies": [
+            "Accurate ticket text"
+          ]
+        },
+        {
+          "id": "b50_29_qa_triage_feature_2",
+          "name": "Severity suggestion",
+          "description": "Ranks possible customer impact",
+          "critical_dependencies": [
+            "Clear impact signals"
+          ]
+        },
+        {
+          "id": "b50_29_qa_triage_feature_3",
+          "name": "Owner routing",
+          "description": "Assigns a product team",
+          "critical_dependencies": [
+            "Current team ownership map"
+          ]
+        }
+      ],
+      "operational_context": "Ticket volume spikes after releases; customers describe the same issue in different languages."
+    },
+    {
+      "id": "b50_30_field_inspect",
+      "name": "Field Inspection App",
+      "one_liner": "An offline-capable inspection app for property maintenance.",
+      "description": "Inspectors complete checklists, attach photos and sync reports when connectivity returns; supervisors dispatch follow-up jobs.",
+      "target_personas": [
+        {
+          "id": "b50_30_field_inspect_persona_1",
+          "name": "Inspector",
+          "role_or_context": "Moves between basements and rooftops",
+          "friction_tolerance": 0.25,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_30_field_inspect_persona_2",
+          "name": "Supervisor",
+          "role_or_context": "Assigns repairs from submitted reports",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_30_field_inspect_feature_1",
+          "name": "Offline checklist",
+          "description": "Stores responses locally",
+          "critical_dependencies": [
+            "Device storage"
+          ]
+        },
+        {
+          "id": "b50_30_field_inspect_feature_2",
+          "name": "Photo evidence",
+          "description": "Associates photos with checklist items",
+          "critical_dependencies": [
+            "Camera permissions",
+            "Correct item mapping"
+          ]
+        },
+        {
+          "id": "b50_30_field_inspect_feature_3",
+          "name": "Background sync",
+          "description": "Uploads changes after reconnection",
+          "critical_dependencies": [
+            "Conflict resolution",
+            "Network availability"
+          ]
+        }
+      ],
+      "operational_context": "Inspectors may share tablets across shifts; buildings have weak reception; a report can be edited before sync."
+    },
+    {
+      "id": "b50_31_tool_rental",
+      "name": "Neighborhood Tool Rental",
+      "one_liner": "A marketplace for borrowing tools from nearby owners.",
+      "description": "People list tools and neighbors book them for short rentals."
+    },
+    {
+      "id": "b50_32_food_rescue",
+      "name": "Surplus Meal Pickup",
+      "one_liner": "An app selling leftover restaurant meals at a discount.",
+      "description": "Customers buy a surprise meal for pickup near closing time.",
+      "target_personas": [
+        {
+          "id": "b50_32_food_rescue_persona_1",
+          "name": "Customer",
+          "role_or_context": "Travels to collect food before closing",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_32_food_rescue_feature_1",
+          "name": "Inventory listing",
+          "description": "Shows available surprise meals",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_32_food_rescue_feature_2",
+          "name": "Pickup code",
+          "description": "Confirms collection at the counter",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Restaurant leftovers are uncertain until the end of service."
+    },
+    {
+      "id": "b50_33_repair_booking",
+      "name": "Home Repair Booking",
+      "one_liner": "A service that books local repair technicians.",
+      "description": "Homeowners describe a job, receive an estimate and choose a visit window.",
+      "target_personas": [
+        {
+          "id": "b50_33_repair_booking_persona_1",
+          "name": "Homeowner",
+          "role_or_context": "Needs a repair without missing work",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_33_repair_booking_feature_1",
+          "name": "Job intake",
+          "description": "Collects problem description and photos",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_33_repair_booking_feature_2",
+          "name": "Booking",
+          "description": "Assigns an available technician",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Technicians travel between jobs and may uncover additional work on arrival."
+    },
+    {
+      "id": "b50_34_used_electronics",
+      "name": "Used Electronics Exchange",
+      "one_liner": "A marketplace for used laptops with condition checks.",
+      "description": "Sellers upload device details and diagnostics; buyers pay through the platform; funds release after a return window.",
+      "target_personas": [
+        {
+          "id": "b50_34_used_electronics_persona_1",
+          "name": "Buyer",
+          "role_or_context": "Wants a working laptop at a lower price",
+          "friction_tolerance": 0.15,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_34_used_electronics_persona_2",
+          "name": "Seller",
+          "role_or_context": "Wants payment quickly",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_34_used_electronics_feature_1",
+          "name": "Condition report",
+          "description": "Captures battery and hardware diagnostics",
+          "critical_dependencies": [
+            "Honest disclosure",
+            "Diagnostic compatibility"
+          ]
+        },
+        {
+          "id": "b50_34_used_electronics_feature_2",
+          "name": "Escrow",
+          "description": "Holds payment until release",
+          "critical_dependencies": [
+            "Payment processor"
+          ]
+        },
+        {
+          "id": "b50_34_used_electronics_feature_3",
+          "name": "Dispute flow",
+          "description": "Collects evidence during returns",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Devices have varied repair histories; shipments cross regions; batteries may degrade after listing."
+    },
+    {
+      "id": "b50_35_childcare_exchange",
+      "name": "Parent Childcare Exchange",
+      "one_liner": "A community scheduling platform for reciprocal childcare.",
+      "description": "Verified parents offer short care slots and earn credits they can spend on other parents’ slots.",
+      "target_personas": [
+        {
+          "id": "b50_35_childcare_exchange_persona_1",
+          "name": "Parent seeking care",
+          "role_or_context": "Needs reliable pickup and supervision",
+          "friction_tolerance": 0.05,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_35_childcare_exchange_persona_2",
+          "name": "Parent offering care",
+          "role_or_context": "Fits care around family schedule",
+          "friction_tolerance": 0.15,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_35_childcare_exchange_feature_1",
+          "name": "Identity verification",
+          "description": "Checks participating adults",
+          "critical_dependencies": [
+            "Current identity documents"
+          ]
+        },
+        {
+          "id": "b50_35_childcare_exchange_feature_2",
+          "name": "Care booking",
+          "description": "Confirms children, times and locations",
+          "critical_dependencies": [
+            "Accurate availability"
+          ]
+        },
+        {
+          "id": "b50_35_childcare_exchange_feature_3",
+          "name": "Credit ledger",
+          "description": "Records reciprocal care hours",
+          "critical_dependencies": [
+            "Correct cancellations"
+          ]
+        }
+      ],
+      "operational_context": "Bookings include last-minute emergencies; children may have allergies or pickup restrictions; local rules differ."
+    },
+    {
+      "id": "b50_36_soil_probe",
+      "name": "Wireless Soil Probe",
+      "one_liner": "A probe that helps growers see soil moisture remotely.",
+      "description": "The probe sends moisture readings to a phone dashboard."
+    },
+    {
+      "id": "b50_37_crop_camera",
+      "name": "Crop Disease Photo Checker",
+      "one_liner": "An app that suggests possible crop disease from photos.",
+      "description": "Growers photograph a plant leaf and receive possible causes and next steps.",
+      "target_personas": [
+        {
+          "id": "b50_37_crop_camera_persona_1",
+          "name": "Grower",
+          "role_or_context": "Inspects crops outdoors in variable light",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_37_crop_camera_feature_1",
+          "name": "Photo analysis",
+          "description": "Classifies visible leaf symptoms",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_37_crop_camera_feature_2",
+          "name": "Field log",
+          "description": "Stores findings by plot",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Multiple pests and nutrient issues can look similar in a photo."
+    },
+    {
+      "id": "b50_38_cold_room",
+      "name": "Produce Cold-Room Monitor",
+      "one_liner": "A service that warns when a produce storage room warms up.",
+      "description": "Sensors upload temperature readings and alert staff when limits are exceeded.",
+      "target_personas": [
+        {
+          "id": "b50_38_cold_room_persona_1",
+          "name": "Warehouse operator",
+          "role_or_context": "Checks several rooms per shift",
+          "friction_tolerance": 0.15,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_38_cold_room_feature_1",
+          "name": "Temperature logging",
+          "description": "Records readings over time",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_38_cold_room_feature_2",
+          "name": "Escalation alert",
+          "description": "Contacts an on-call operator",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Doors open frequently during loading; network coverage varies by room."
+    },
+    {
+      "id": "b50_39_irrigation_plan",
+      "name": "Irrigation Scheduler",
+      "one_liner": "Software that schedules field irrigation from weather and soil data.",
+      "description": "It proposes watering windows, sends commands to compatible valves and shows applied-water history.",
+      "target_personas": [
+        {
+          "id": "b50_39_irrigation_plan_persona_1",
+          "name": "Farm manager",
+          "role_or_context": "Balances water allocation and crop needs",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_39_irrigation_plan_persona_2",
+          "name": "Field technician",
+          "role_or_context": "Maintains valves and pumps",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_39_irrigation_plan_feature_1",
+          "name": "Water recommendation",
+          "description": "Combines forecast and soil readings",
+          "critical_dependencies": [
+            "Forecast accuracy",
+            "Probe calibration"
+          ]
+        },
+        {
+          "id": "b50_39_irrigation_plan_feature_2",
+          "name": "Valve command",
+          "description": "Starts irrigation zones",
+          "critical_dependencies": [
+            "Valve connectivity",
+            "Pump pressure"
+          ]
+        },
+        {
+          "id": "b50_39_irrigation_plan_feature_3",
+          "name": "Usage log",
+          "description": "Records expected and measured flow",
+          "critical_dependencies": [
+            "Flow-meter data"
+          ]
+        }
+      ],
+      "operational_context": "Multiple fields share a pump; water use may be restricted on some days; radio links are intermittent."
+    },
+    {
+      "id": "b50_40_livestock_collar",
+      "name": "Livestock Activity Collar",
+      "one_liner": "A collar that flags unusual movement or possible illness in cattle.",
+      "description": "Motion and temperature readings sync through farm gateways; staff review alerts and locate animals for inspection.",
+      "target_personas": [
+        {
+          "id": "b50_40_livestock_collar_persona_1",
+          "name": "Rancher",
+          "role_or_context": "Monitors a large herd with limited staff",
+          "friction_tolerance": 0.15,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_40_livestock_collar_persona_2",
+          "name": "Veterinarian",
+          "role_or_context": "Uses flagged data as a screening input",
+          "friction_tolerance": 0.25,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_40_livestock_collar_feature_1",
+          "name": "Wearable sensing",
+          "description": "Logs activity and temperature",
+          "critical_dependencies": [
+            "Collar fit",
+            "Battery life"
+          ]
+        },
+        {
+          "id": "b50_40_livestock_collar_feature_2",
+          "name": "Gateway sync",
+          "description": "Transfers logs when animals pass a gateway",
+          "critical_dependencies": [
+            "Radio coverage"
+          ]
+        },
+        {
+          "id": "b50_40_livestock_collar_feature_3",
+          "name": "Alert ranking",
+          "description": "Highlights animals for examination",
+          "critical_dependencies": [
+            "Baseline quality"
+          ]
+        }
+      ],
+      "operational_context": "Animals roam over large areas and rub against fences; gateway contact can be delayed for hours."
+    },
+    {
+      "id": "b50_41_solar_share",
+      "name": "Community Solar Portal",
+      "one_liner": "A portal showing a household’s share of a community solar project.",
+      "description": "Subscribers view credits and estimated savings."
+    },
+    {
+      "id": "b50_42_battery_backup",
+      "name": "Home Battery Outage App",
+      "one_liner": "An app that manages household battery backup settings.",
+      "description": "Users choose reserve levels and see estimated hours of backup.",
+      "target_personas": [
+        {
+          "id": "b50_42_battery_backup_persona_1",
+          "name": "Homeowner",
+          "role_or_context": "Expects power during outages",
+          "friction_tolerance": 0.1,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_42_battery_backup_feature_1",
+          "name": "Reserve setting",
+          "description": "Keeps a chosen battery percentage for outages",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_42_battery_backup_feature_2",
+          "name": "Runtime estimate",
+          "description": "Shows estimated backup duration",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Household loads vary sharply when heating or cooking appliances run."
+    },
+    {
+      "id": "b50_43_flood_text",
+      "name": "Neighborhood Flood Text Alerts",
+      "one_liner": "A text-alert service for street flooding.",
+      "description": "Residents subscribe to alerts from water-level sensors near low roads.",
+      "target_personas": [
+        {
+          "id": "b50_43_flood_text_persona_1",
+          "name": "Resident",
+          "role_or_context": "Travels through flood-prone streets",
+          "friction_tolerance": 0.05,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_43_flood_text_feature_1",
+          "name": "Level trigger",
+          "description": "Detects rising water near a road",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_43_flood_text_feature_2",
+          "name": "SMS alert",
+          "description": "Sends a warning to subscribed phones",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Heavy rain can disrupt power and cellular service."
+    },
+    {
+      "id": "b50_44_heat_pump",
+      "name": "Heat-Pump Savings Controller",
+      "one_liner": "A controller that shifts heat-pump operation toward cheaper electricity periods.",
+      "description": "It learns occupancy and indoor temperature, schedules preheating and lets residents override comfort settings.",
+      "target_personas": [
+        {
+          "id": "b50_44_heat_pump_persona_1",
+          "name": "Resident",
+          "role_or_context": "Wants stable comfort and lower bills",
+          "friction_tolerance": 0.2,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_44_heat_pump_persona_2",
+          "name": "Installer",
+          "role_or_context": "Configures system capacity and sensors",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_44_heat_pump_feature_1",
+          "name": "Price schedule",
+          "description": "Reads time-varying electricity prices",
+          "critical_dependencies": [
+            "Tariff accuracy"
+          ]
+        },
+        {
+          "id": "b50_44_heat_pump_feature_2",
+          "name": "Preheat plan",
+          "description": "Adjusts setpoints before peak prices",
+          "critical_dependencies": [
+            "Building thermal response",
+            "Heat-pump capacity"
+          ]
+        },
+        {
+          "id": "b50_44_heat_pump_feature_3",
+          "name": "Manual override",
+          "description": "Restores resident comfort preference",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Cold snaps reduce heat-pump efficiency; homes differ in insulation; price data arrives daily."
+    },
+    {
+      "id": "b50_45_waste_sort",
+      "name": "Smart Waste Sorting Kiosk",
+      "one_liner": "A kiosk that guides public-space waste sorting with a camera.",
+      "description": "Visitors show an item to the kiosk, which recommends a bin and records fill level for custodial staff.",
+      "target_personas": [
+        {
+          "id": "b50_45_waste_sort_persona_1",
+          "name": "Visitor",
+          "role_or_context": "Disposes of an item quickly",
+          "friction_tolerance": 0.55,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_45_waste_sort_persona_2",
+          "name": "Custodian",
+          "role_or_context": "Empties bins and clears contamination",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_45_waste_sort_feature_1",
+          "name": "Item recognition",
+          "description": "Classifies visible packaging",
+          "critical_dependencies": [
+            "Camera cleanliness",
+            "Local recycling rules"
+          ]
+        },
+        {
+          "id": "b50_45_waste_sort_feature_2",
+          "name": "Bin guidance",
+          "description": "Lights up the suggested opening",
+          "critical_dependencies": [
+            "Mechanism operation"
+          ]
+        },
+        {
+          "id": "b50_45_waste_sort_feature_3",
+          "name": "Fill sensing",
+          "description": "Alerts staff before a bin is full",
+          "critical_dependencies": [
+            "Sensor calibration"
+          ]
+        }
+      ],
+      "operational_context": "Installed in food courts; packaging may contain leftovers; local rules change by municipality."
+    },
+    {
+      "id": "b50_46_permit_portal",
+      "name": "Small Permit Portal",
+      "one_liner": "An online application for common home improvement permits.",
+      "description": "Residents submit a request and see its review status."
+    },
+    {
+      "id": "b50_47_library_pickup",
+      "name": "Library Hold Pickup",
+      "one_liner": "An app for reserving and collecting library holds.",
+      "description": "Patrons receive a pickup window and retrieve held items from a self-service shelf.",
+      "target_personas": [
+        {
+          "id": "b50_47_library_pickup_persona_1",
+          "name": "Library patron",
+          "role_or_context": "Visits after work",
+          "friction_tolerance": 0.3,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_47_library_pickup_feature_1",
+          "name": "Hold notification",
+          "description": "Alerts when an item is ready",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_47_library_pickup_feature_2",
+          "name": "Self-service pickup",
+          "description": "Confirms collection by scanning a code",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Branch opening hours and shelf capacity vary."
+    },
+    {
+      "id": "b50_48_transit_wallet",
+      "name": "Regional Transit Wallet",
+      "one_liner": "A phone wallet for bus and rail fares.",
+      "description": "Riders buy tickets in the app and display a code at boarding.",
+      "target_personas": [
+        {
+          "id": "b50_48_transit_wallet_persona_1",
+          "name": "Rider",
+          "role_or_context": "Needs a fast boarding experience",
+          "friction_tolerance": 0.1,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_48_transit_wallet_feature_1",
+          "name": "Ticket purchase",
+          "description": "Loads a fare onto a phone",
+          "critical_dependencies": []
+        },
+        {
+          "id": "b50_48_transit_wallet_feature_2",
+          "name": "Fare validation",
+          "description": "Scans a ticket code on a vehicle",
+          "critical_dependencies": []
+        }
+      ],
+      "operational_context": "Some buses lose connectivity; riders may have low phone battery."
+    },
+    {
+      "id": "b50_49_shelter_capacity",
+      "name": "Emergency Shelter Capacity Map",
+      "one_liner": "A public map of open emergency shelters and available spaces.",
+      "description": "Shelter staff update capacity and accessibility, while residents use the map to choose where to travel.",
+      "target_personas": [
+        {
+          "id": "b50_49_shelter_capacity_persona_1",
+          "name": "Displaced resident",
+          "role_or_context": "Needs a safe destination quickly",
+          "friction_tolerance": 0.02,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_49_shelter_capacity_persona_2",
+          "name": "Shelter coordinator",
+          "role_or_context": "Updates capacity during surges",
+          "friction_tolerance": 0.1,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_49_shelter_capacity_feature_1",
+          "name": "Capacity feed",
+          "description": "Shows beds or spaces remaining",
+          "critical_dependencies": [
+            "Frequent staff updates"
+          ]
+        },
+        {
+          "id": "b50_49_shelter_capacity_feature_2",
+          "name": "Accessibility filter",
+          "description": "Shows mobility and medical accommodations",
+          "critical_dependencies": [
+            "Accurate site information"
+          ]
+        },
+        {
+          "id": "b50_49_shelter_capacity_feature_3",
+          "name": "Directions",
+          "description": "Routes residents to a selected site",
+          "critical_dependencies": [
+            "Road status"
+          ]
+        }
+      ],
+      "operational_context": "Demand spikes during storms; power and mobile data can fail; capacities change between updates."
+    },
+    {
+      "id": "b50_50_water_quality",
+      "name": "Public Water Quality Dashboard",
+      "one_liner": "A dashboard publishing neighborhood drinking-water test results.",
+      "description": "Utilities upload lab readings; residents view area status, sampling dates and notices in multiple languages.",
+      "target_personas": [
+        {
+          "id": "b50_50_water_quality_persona_1",
+          "name": "Resident",
+          "role_or_context": "Wants clear guidance about tap water",
+          "friction_tolerance": 0.05,
+          "behavioral_tendencies": []
+        },
+        {
+          "id": "b50_50_water_quality_persona_2",
+          "name": "Utility analyst",
+          "role_or_context": "Reviews and publishes lab results",
+          "friction_tolerance": 0.15,
+          "behavioral_tendencies": []
+        }
+      ],
+      "features": [
+        {
+          "id": "b50_50_water_quality_feature_1",
+          "name": "Lab import",
+          "description": "Associates test results with sampling locations",
+          "critical_dependencies": [
+            "Correct sample IDs",
+            "Lab data format"
+          ]
+        },
+        {
+          "id": "b50_50_water_quality_feature_2",
+          "name": "Status summary",
+          "description": "Shows current area status and historical trend",
+          "critical_dependencies": [
+            "Publication workflow"
+          ]
+        },
+        {
+          "id": "b50_50_water_quality_feature_3",
+          "name": "Notice delivery",
+          "description": "Sends targeted messages when an advisory changes",
+          "critical_dependencies": [
+            "Address mapping",
+            "Message delivery"
+          ]
+        }
+      ],
+      "operational_context": "Samples are collected on different days; boundaries do not map neatly to postal codes; some users have limited internet."
+    }
+  ],
+  "case_metadata": [
+    {
+      "product_id": "b50_01_freezer_alarm",
+      "domain": "Home and connected devices",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_02_shower_timer",
+      "domain": "Home and connected devices",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_03_parcel_cubby",
+      "domain": "Home and connected devices",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_04_leak_valve",
+      "domain": "Home and connected devices",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_05_air_monitor",
+      "domain": "Home and connected devices",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_06_curb_ev",
+      "domain": "Mobility and transportation",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_07_bike_dock",
+      "domain": "Mobility and transportation",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_08_school_shuttle",
+      "domain": "Mobility and transportation",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_09_tire_camera",
+      "domain": "Mobility and transportation",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_10_access_route",
+      "domain": "Mobility and transportation",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_11_pill_reminder",
+      "domain": "Health and care",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_12_wound_photo",
+      "domain": "Health and care",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_13_hearing_fit",
+      "domain": "Health and care",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_14_remote_rehab",
+      "domain": "Health and care",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_15_sleep_patch",
+      "domain": "Health and care",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_16_tutor_cards",
+      "domain": "Education",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_17_lab_checkout",
+      "domain": "Education",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_18_parent_translation",
+      "domain": "Education",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_19_exam_proctor",
+      "domain": "Education",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_20_intern_match",
+      "domain": "Education",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_21_roundup_save",
+      "domain": "Personal finance",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_22_invoice_chase",
+      "domain": "Personal finance",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_23_rent_split",
+      "domain": "Personal finance",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_24_prepaid_family",
+      "domain": "Personal finance",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_25_fraud_guard",
+      "domain": "Personal finance",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_26_shift_swap",
+      "domain": "Workplace software",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_27_meeting_actions",
+      "domain": "Workplace software",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_28_access_request",
+      "domain": "Workplace software",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_29_qa_triage",
+      "domain": "Workplace software",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_30_field_inspect",
+      "domain": "Workplace software",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_31_tool_rental",
+      "domain": "Marketplaces and services",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_32_food_rescue",
+      "domain": "Marketplaces and services",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_33_repair_booking",
+      "domain": "Marketplaces and services",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_34_used_electronics",
+      "domain": "Marketplaces and services",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_35_childcare_exchange",
+      "domain": "Marketplaces and services",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_36_soil_probe",
+      "domain": "Agriculture and food operations",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_37_crop_camera",
+      "domain": "Agriculture and food operations",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_38_cold_room",
+      "domain": "Agriculture and food operations",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_39_irrigation_plan",
+      "domain": "Agriculture and food operations",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_40_livestock_collar",
+      "domain": "Agriculture and food operations",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_41_solar_share",
+      "domain": "Energy and environment",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_42_battery_backup",
+      "domain": "Energy and environment",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_43_flood_text",
+      "domain": "Energy and environment",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_44_heat_pump",
+      "domain": "Energy and environment",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_45_waste_sort",
+      "domain": "Energy and environment",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_46_permit_portal",
+      "domain": "Civic and public services",
+      "detail_level": "sparse"
+    },
+    {
+      "product_id": "b50_47_library_pickup",
+      "domain": "Civic and public services",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_48_transit_wallet",
+      "domain": "Civic and public services",
+      "detail_level": "medium"
+    },
+    {
+      "product_id": "b50_49_shelter_capacity",
+      "domain": "Civic and public services",
+      "detail_level": "detailed"
+    },
+    {
+      "product_id": "b50_50_water_quality",
+      "domain": "Civic and public services",
+      "detail_level": "detailed"
+    }
+  ]
+}

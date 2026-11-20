@@ -1,0 +1,87 @@
+{
+  "product_id": "b50_22_invoice_chase",
+  "product_name": "Contractor Invoice Chaser",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:32:24Z",
+  "elapsed_seconds": 41.86,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25614,
+    "output_tokens": 2804,
+    "thinking_tokens": 1868,
+    "cache_read_tokens": 0,
+    "total_tokens": 28418
+  },
+  "cost_usd": 0.002762,
+  "raw_response": "{\n  \"product_id\": \"b50_22_invoice_chase\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Chasing already-paid clients due to manual reconciliation lag\",\n      \"trigger\": \"A client settles an invoice via bank transfer, but the contractor has not yet manually reviewed bank statements and updated the app.\",\n      \"mechanism\": \"The scheduled reminder fires automatically against an invoice still flagged as unpaid in the system.\",\n      \"user_or_operator_consequence\": \"Client receives an inaccurate payment demand, causing client irritation and damaging the contractor's professional relationship.\",\n      \"assumptions\": [\n        \"Contractors do not reconcile bank statements in real time\",\n        \"The system relies entirely on manual status toggling without automated bank feeds\"\n      ],\n      \"validation_test\": \"Simulate a 48-hour delay between invoice bank deposit and manual status update to measure the proportion of scheduled reminders that fire inappropriately.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Workflow abandonment driven by reconciliation friction\",\n      \"trigger\": \"Contractor must repeatedly review external bank statements and manually mark multiple individual invoices as paid.\",\n      \"mechanism\": \"Manual data entry overhead exceeds the freelancer's low friction tolerance (0.25), leading to neglected status updates.\",\n      \"user_or_operator_consequence\": \"Invoice tracking falls out of sync, rendering automated reminders unusable and causing the user to abandon the tool.\",\n      \"assumptions\": [\n        \"A friction tolerance of 0.25 indicates high sensitivity to tedious administrative tasks\"\n      ],\n      \"validation_test\": \"Track the rate of manual status updates over a 30-day cohort to detect drops in user engagement as invoice volume increases.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Email delivery failure via spam filtering\",\n      \"trigger\": \"Automated payment reminder emails are dispatched to corporate or personal client email systems.\",\n      \"mechanism\": \"Emails sent on behalf of contractors lack domain authentication or trigger spam filters due to templated reminder language.\",\n      \"user_or_operator_consequence\": \"Clients never see the reminders, invoices remain unpaid, and the freelancer's uneven cash flow is not alleviated.\",\n      \"assumptions\": [\n        \"Reminders are sent through a shared platform email service rather than the contractor's personal email domain\"\n      ],\n      \"validation_test\": \"Dispatch test reminder emails to major mail providers (e.g., Google Workspace, Microsoft 365) to evaluate inbox placement versus spam folder rates.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Unmonitored client replies to automated reminders\",\n      \"trigger\": \"A client replies to an automated reminder email to dispute an amount, send remittance proof, or promise a future payment date.\",\n      \"mechanism\": \"The system sends reminders from an unmonitored address or fails to route inbound replies back to the contractor, while automated reminders continue on schedule.\",\n      \"user_or_operator_consequence\": \"Client feels ignored and harassed by repeated reminder emails after already responding, leading to withheld payment.\",\n      \"assumptions\": [\n        \"The reminder feature does not support bidirectional email routing or reply ingestion\"\n      ],\n      \"validation_test\": \"Send test replies to outgoing reminder emails to verify whether replies bounce, drop silently, or successfully alert the contractor.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Inappropriate reminders following informal payment extensions\",\n      \"trigger\": \"A contractor agrees offline with a client to postpone a due date or pause collection.\",\n      \"mechanism\": \"The binary tracking states ('paid' or 'overdue') lack a pause or date-adjustment mechanism, causing reminders to send based on original due dates.\",\n      \"user_or_operator_consequence\": \"The tool sends an aggressive reminder that contradicts the contractor's verbal agreement, making the contractor appear disorganized.\",\n      \"assumptions\": [\n        \"The feature only tracks binary status without schedule pause or date adjustment options\"\n      ],\n      \"validation_test\": \"Attempt to postpone a scheduled reminder without prematurely marking an invoice as paid.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_22_invoice_chase",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Chasing already-paid clients due to manual reconciliation lag",
+        "trigger": "A client settles an invoice via bank transfer, but the contractor has not yet manually reviewed bank statements and updated the app.",
+        "mechanism": "The scheduled reminder fires automatically against an invoice still flagged as unpaid in the system.",
+        "user_or_operator_consequence": "Client receives an inaccurate payment demand, causing client irritation and damaging the contractor's professional relationship.",
+        "assumptions": [
+          "Contractors do not reconcile bank statements in real time",
+          "The system relies entirely on manual status toggling without automated bank feeds"
+        ],
+        "validation_test": "Simulate a 48-hour delay between invoice bank deposit and manual status update to measure the proportion of scheduled reminders that fire inappropriately."
+      },
+      {
+        "rank": 2,
+        "title": "Workflow abandonment driven by reconciliation friction",
+        "trigger": "Contractor must repeatedly review external bank statements and manually mark multiple individual invoices as paid.",
+        "mechanism": "Manual data entry overhead exceeds the freelancer's low friction tolerance (0.25), leading to neglected status updates.",
+        "user_or_operator_consequence": "Invoice tracking falls out of sync, rendering automated reminders unusable and causing the user to abandon the tool.",
+        "assumptions": [
+          "A friction tolerance of 0.25 indicates high sensitivity to tedious administrative tasks"
+        ],
+        "validation_test": "Track the rate of manual status updates over a 30-day cohort to detect drops in user engagement as invoice volume increases."
+      },
+      {
+        "rank": 3,
+        "title": "Email delivery failure via spam filtering",
+        "trigger": "Automated payment reminder emails are dispatched to corporate or personal client email systems.",
+        "mechanism": "Emails sent on behalf of contractors lack domain authentication or trigger spam filters due to templated reminder language.",
+        "user_or_operator_consequence": "Clients never see the reminders, invoices remain unpaid, and the freelancer's uneven cash flow is not alleviated.",
+        "assumptions": [
+          "Reminders are sent through a shared platform email service rather than the contractor's personal email domain"
+        ],
+        "validation_test": "Dispatch test reminder emails to major mail providers (e.g., Google Workspace, Microsoft 365) to evaluate inbox placement versus spam folder rates."
+      },
+      {
+        "rank": 4,
+        "title": "Unmonitored client replies to automated reminders",
+        "trigger": "A client replies to an automated reminder email to dispute an amount, send remittance proof, or promise a future payment date.",
+        "mechanism": "The system sends reminders from an unmonitored address or fails to route inbound replies back to the contractor, while automated reminders continue on schedule.",
+        "user_or_operator_consequence": "Client feels ignored and harassed by repeated reminder emails after already responding, leading to withheld payment.",
+        "assumptions": [
+          "The reminder feature does not support bidirectional email routing or reply ingestion"
+        ],
+        "validation_test": "Send test replies to outgoing reminder emails to verify whether replies bounce, drop silently, or successfully alert the contractor."
+      },
+      {
+        "rank": 5,
+        "title": "Inappropriate reminders following informal payment extensions",
+        "trigger": "A contractor agrees offline with a client to postpone a due date or pause collection.",
+        "mechanism": "The binary tracking states ('paid' or 'overdue') lack a pause or date-adjustment mechanism, causing reminders to send based on original due dates.",
+        "user_or_operator_consequence": "The tool sends an aggressive reminder that contradicts the contractor's verbal agreement, making the contractor appear disorganized.",
+        "assumptions": [
+          "The feature only tracks binary status without schedule pause or date adjustment options"
+        ],
+        "validation_test": "Attempt to postpone a scheduled reminder without prematurely marking an invoice as paid."
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_44_heat_pump",
+  "product_name": "Heat-Pump Savings Controller",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:51:20Z",
+  "elapsed_seconds": 4.92,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 909,
+    "prompt_tokens": 697,
+    "total_tokens": 1606,
+    "completion_tokens_details": {
+      "reasoning_tokens": 199
+    }
+  },
+  "cost_usd": 0.002054,
+  "raw_response": "{\n  \"product_id\": \"b50_44_heat_pump\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Price\u2011schedule mismatch\",\n      \"trigger\": \"Tariff feed provides inaccurate or delayed electricity price data\",\n      \"mechanism\": \"Controller schedules preheating during periods that are actually high\u2011price, or skips low\u2011price windows\",\n      \"user_or_operator_consequence\": \"Residents see higher bills and may lose trust in the system\",\n      \"assumptions\": [\"Price data is obtained from an external API that can be stale or erroneous\"],\n      \"validation_test\": \"Inject a known price error into the feed and verify that the controller selects the wrong heating window\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Thermal model error\",\n      \"trigger\": \"Building insulation or thermal mass differs from the model used for preheat calculations\",\n      \"mechanism\": \"Preheat plan sets setpoints that are too low or too high, causing under\u2011heating or overshoot\",\n      \"user_or_operator_consequence\": \"Residents experience uncomfortable indoor temperatures; may manually override frequently\",\n      \"assumptions\": [\"Controller relies on a generic thermal response model rather than per\u2011home calibration\"],\n      \"validation_test\": \"Run the controller in a test home with known low insulation and measure indoor temperature after a preheat cycle\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Occupancy learning failure\",\n      \"trigger\": \"Sparse or noisy occupancy sensor data during the learning phase\",\n      \"mechanism\": \"Algorithm misclassifies presence, scheduling preheat when no one is home or delaying it when occupancy is imminent\",\n      \"user_or_operator_consequence\": \"Residents return to a cold home or waste energy heating an empty house\",\n      \"assumptions\": [\"Learning relies on motion or door sensors that can be blocked or produce false negatives\"],\n      \"validation_test\": \"Simulate intermittent sensor outages and observe the controller\u2019s occupancy predictions over 48\u202fh\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Manual override lockout\",\n      \"trigger\": \"Software bug or communication loss prevents the override command from reaching the controller\",\n      \"mechanism\": \"Resident input is ignored, leaving the system in its automated setpoint mode\",\n      \"user_or_operator_consequence\": \"Comfort cannot be restored promptly; resident may disable the system entirely\",\n      \"assumptions\": [\"Override is sent via a local UI or app that depends on the same network as price data\"],\n      \"validation_test\": \"Disconnect the UI network after issuing an override and verify whether the setpoint changes\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Installer capacity mis\u2011configuration\",\n      \"trigger\": \"Installer inputs incorrect heat\u2011pump capacity or fails to match sensor placement to system size\",\n      \"mechanism\": \"Controller assumes more heating power than available, scheduling preheat that the pump cannot deliver\",\n      \"user_or_operator_consequence\": \"Preheat periods end with insufficient temperature rise, leading to discomfort and possible system strain\",\n      \"assumptions\": [\"Installer manually enters capacity values during setup\"],\n      \"validation_test\": \"Configure the controller with a capacity 30\u202f% lower than the actual pump and monitor temperature rise during a scheduled preheat\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_44_heat_pump",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Price\u2011schedule mismatch",
+        "trigger": "Tariff feed provides inaccurate or delayed electricity price data",
+        "mechanism": "Controller schedules preheating during periods that are actually high\u2011price, or skips low\u2011price windows",
+        "user_or_operator_consequence": "Residents see higher bills and may lose trust in the system",
+        "assumptions": [
+          "Price data is obtained from an external API that can be stale or erroneous"
+        ],
+        "validation_test": "Inject a known price error into the feed and verify that the controller selects the wrong heating window"
+      },
+      {
+        "rank": 2,
+        "title": "Thermal model error",
+        "trigger": "Building insulation or thermal mass differs from the model used for preheat calculations",
+        "mechanism": "Preheat plan sets setpoints that are too low or too high, causing under\u2011heating or overshoot",
+        "user_or_operator_consequence": "Residents experience uncomfortable indoor temperatures; may manually override frequently",
+        "assumptions": [
+          "Controller relies on a generic thermal response model rather than per\u2011home calibration"
+        ],
+        "validation_test": "Run the controller in a test home with known low insulation and measure indoor temperature after a preheat cycle"
+      },
+      {
+        "rank": 3,
+        "title": "Occupancy learning failure",
+        "trigger": "Sparse or noisy occupancy sensor data during the learning phase",
+        "mechanism": "Algorithm misclassifies presence, scheduling preheat when no one is home or delaying it when occupancy is imminent",
+        "user_or_operator_consequence": "Residents return to a cold home or waste energy heating an empty house",
+        "assumptions": [
+          "Learning relies on motion or door sensors that can be blocked or produce false negatives"
+        ],
+        "validation_test": "Simulate intermittent sensor outages and observe the controller\u2019s occupancy predictions over 48\u202fh"
+      },
+      {
+        "rank": 4,
+        "title": "Manual override lockout",
+        "trigger": "Software bug or communication loss prevents the override command from reaching the controller",
+        "mechanism": "Resident input is ignored, leaving the system in its automated setpoint mode",
+        "user_or_operator_consequence": "Comfort cannot be restored promptly; resident may disable the system entirely",
+        "assumptions": [
+          "Override is sent via a local UI or app that depends on the same network as price data"
+        ],
+        "validation_test": "Disconnect the UI network after issuing an override and verify whether the setpoint changes"
+      },
+      {
+        "rank": 5,
+        "title": "Installer capacity mis\u2011configuration",
+        "trigger": "Installer inputs incorrect heat\u2011pump capacity or fails to match sensor placement to system size",
+        "mechanism": "Controller assumes more heating power than available, scheduling preheat that the pump cannot deliver",
+        "user_or_operator_consequence": "Preheat periods end with insufficient temperature rise, leading to discomfort and possible system strain",
+        "assumptions": [
+          "Installer manually enters capacity values during setup"
+        ],
+        "validation_test": "Configure the controller with a capacity 30\u202f% lower than the actual pump and monitor temperature rise during a scheduled preheat"
+      }
+    ]
+  },
+  "cached": false
+}

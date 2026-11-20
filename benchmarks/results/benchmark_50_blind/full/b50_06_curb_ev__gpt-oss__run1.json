@@ -1,0 +1,89 @@
+{
+  "product_id": "b50_06_curb_ev",
+  "product_name": "Curbside EV Charger",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:18:42Z",
+  "elapsed_seconds": 5.24,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 984,
+    "prompt_tokens": 358,
+    "total_tokens": 1342,
+    "completion_tokens_details": {
+      "reasoning_tokens": 354
+    }
+  },
+  "cost_usd": 0.001986,
+  "raw_response": "{\n  \"product_id\": \"b50_06_curb_ev\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Electric shock or fire hazard\",\n      \"trigger\": \"Connector exposed to water or physical damage\",\n      \"mechanism\": \"Faulty insulation or compromised housing allows current to leak\",\n      \"user_or_operator_consequence\": \"User injury or property damage; operator liability\",\n      \"assumptions\": [\"chargers are installed outdoors at curbside\", \"connectors are exposed during use\"],\n      \"validation_test\": \"Simulate rain or impact on the connector and measure leakage current\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"No power delivered\",\n      \"trigger\": \"Grid outage or internal hardware failure\",\n      \"mechanism\": \"Charger loses connection to electricity or its internal components stop functioning\",\n      \"user_or_operator_consequence\": \"Driver cannot charge vehicle despite reservation; operator receives support tickets\",\n      \"assumptions\": [\"chargers rely on local grid power and contain internal electronics\"],\n      \"validation_test\": \"Cut power to a unit and attempt a reservation; verify that charging does not start and system reports error\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Double\u2011booking of a spot\",\n      \"trigger\": \"App allows two users to reserve the same charger at overlapping times\",\n      \"mechanism\": \"Concurrency bug or delayed sync in the reservation database\",\n      \"user_or_operator_consequence\": \"Both drivers arrive, causing conflict and possible loss of charging time\",\n      \"assumptions\": [\"reservations are managed through a central app backend\"],\n      \"validation_test\": \"Create two simultaneous reservations for the same charger slot and observe if both are accepted\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Physical obstruction prevents access\",\n      \"trigger\": \"Other parked vehicles or street furniture block the curbside charger\",\n      \"mechanism\": \"Lack of enforcement or inadequate signage allows illegal parking\",\n      \"user_or_operator_consequence\": \"Driver cannot position car to plug in; operator receives complaints and may need to dispatch enforcement\",\n      \"assumptions\": [\"chargers are placed on public curb space without dedicated bays\"],\n      \"validation_test\": \"Park a vehicle in front of a charger and attempt a reservation; record whether the system detects the obstruction\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Incorrect billing\",\n      \"trigger\": \"Payment gateway error or mismatched usage data\",\n      \"mechanism\": \"Transaction fails to record or usage meters are not synced with billing system\",\n      \"user_or_operator_consequence\": \"User is over\u2011charged or not charged; operator faces revenue loss or disputes\",\n      \"assumptions\": [\"charging sessions are billed automatically via the app\"],\n      \"validation_test\": \"Complete a charging session with a test account, then compare logged kWh to the amount billed\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_06_curb_ev",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Electric shock or fire hazard",
+        "trigger": "Connector exposed to water or physical damage",
+        "mechanism": "Faulty insulation or compromised housing allows current to leak",
+        "user_or_operator_consequence": "User injury or property damage; operator liability",
+        "assumptions": [
+          "chargers are installed outdoors at curbside",
+          "connectors are exposed during use"
+        ],
+        "validation_test": "Simulate rain or impact on the connector and measure leakage current"
+      },
+      {
+        "rank": 2,
+        "title": "No power delivered",
+        "trigger": "Grid outage or internal hardware failure",
+        "mechanism": "Charger loses connection to electricity or its internal components stop functioning",
+        "user_or_operator_consequence": "Driver cannot charge vehicle despite reservation; operator receives support tickets",
+        "assumptions": [
+          "chargers rely on local grid power and contain internal electronics"
+        ],
+        "validation_test": "Cut power to a unit and attempt a reservation; verify that charging does not start and system reports error"
+      },
+      {
+        "rank": 3,
+        "title": "Double\u2011booking of a spot",
+        "trigger": "App allows two users to reserve the same charger at overlapping times",
+        "mechanism": "Concurrency bug or delayed sync in the reservation database",
+        "user_or_operator_consequence": "Both drivers arrive, causing conflict and possible loss of charging time",
+        "assumptions": [
+          "reservations are managed through a central app backend"
+        ],
+        "validation_test": "Create two simultaneous reservations for the same charger slot and observe if both are accepted"
+      },
+      {
+        "rank": 4,
+        "title": "Physical obstruction prevents access",
+        "trigger": "Other parked vehicles or street furniture block the curbside charger",
+        "mechanism": "Lack of enforcement or inadequate signage allows illegal parking",
+        "user_or_operator_consequence": "Driver cannot position car to plug in; operator receives complaints and may need to dispatch enforcement",
+        "assumptions": [
+          "chargers are placed on public curb space without dedicated bays"
+        ],
+        "validation_test": "Park a vehicle in front of a charger and attempt a reservation; record whether the system detects the obstruction"
+      },
+      {
+        "rank": 5,
+        "title": "Incorrect billing",
+        "trigger": "Payment gateway error or mismatched usage data",
+        "mechanism": "Transaction fails to record or usage meters are not synced with billing system",
+        "user_or_operator_consequence": "User is over\u2011charged or not charged; operator faces revenue loss or disputes",
+        "assumptions": [
+          "charging sessions are billed automatically via the app"
+        ],
+        "validation_test": "Complete a charging session with a test account, then compare logged kWh to the amount billed"
+      }
+    ]
+  },
+  "cached": false
+}

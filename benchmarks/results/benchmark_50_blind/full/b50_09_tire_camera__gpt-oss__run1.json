@@ -1,0 +1,89 @@
+{
+  "product_id": "b50_09_tire_camera",
+  "product_name": "Drive-Through Tire Scanner",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:21:11Z",
+  "elapsed_seconds": 4.39,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1029,
+    "prompt_tokens": 686,
+    "total_tokens": 1715,
+    "completion_tokens_details": {
+      "reasoning_tokens": 291
+    }
+  },
+  "cost_usd": 0.002264,
+  "raw_response": "{\n  \"product_id\": \"b50_09_tire_camera\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Unclear image capture\",\n      \"trigger\": \"Vehicle exceeds lane speed limit or lens becomes dirty\",\n      \"mechanism\": \"Camera records blurred or partially obscured tread images\",\n      \"user_or_operator_consequence\": \"Driver receives an inaccurate or missing wear assessment; adviser cannot explain results\",\n      \"assumptions\": [\"Camera requires a maximum speed to keep exposure time adequate\", \"Lens cleanliness directly affects image sharpness\"],\n      \"validation_test\": \"Run a series of passes at incremental speeds with a deliberately smudged lens and verify image sharpness metrics\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Wear estimate misclassification\",\n      \"trigger\": \"Low\u2011contrast images caused by rain, glare, or road\u2011salt spray\",\n      \"mechanism\": \"Algorithm interprets noise as tread depth, producing false\u2011positive or false\u2011negative wear scores\",\n      \"user_or_operator_consequence\": \"Drivers are told to replace tires prematurely or, worse, are told tires are safe when they are not\",\n      \"assumptions\": [\"Algorithm relies on consistent lighting and contrast to measure tread depth\"],\n      \"validation_test\": \"Feed the system a labeled dataset of images captured under simulated rain/salt conditions and measure classification error rates\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Report printing/display failure\",\n      \"trigger\": \"Printer jam, paper shortage, or software crash after image processing\",\n      \"mechanism\": \"System cannot generate or deliver the printed recommendation to the driver\",\n      \"user_or_operator_consequence\": \"Driver leaves without a documented recommendation; adviser must manually recreate the report, increasing service time\",\n      \"assumptions\": [\"The lane relies on a single point\u2011of\u2011sale printer for the final output\"],\n      \"validation_test\": \"Induce a printer jam during a test run and verify whether the system falls back to a digital display or alerts the operator\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Incompatible tire size capture\",\n      \"trigger\": \"Vehicle with unusually wide or narrow tires enters the lane\",\n      \"mechanism\": \"Camera field\u2011of\u2011view does not fully cover the tread, leaving gaps in the image set\",\n      \"user_or_operator_consequence\": \"Partial images lead to incomplete analysis, causing the adviser to request a re\u2011scan or to guess the condition\",\n      \"assumptions\": [\"Camera mounting height and angle are fixed for a standard tire width range\"],\n      \"validation_test\": \"Test the lane with a set of tires ranging from 155\u202fmm to 315\u202fmm width and record the percentage of frames that capture the full tread\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Hardware corrosion from weather exposure\",\n      \"trigger\": \"Extended operation in rain and winter road\u2011salt environment\",\n      \"mechanism\": \"Moisture and salt infiltrate enclosures, corroding electronics and causing intermittent failures\",\n      \"user_or_operator_consequence\": \"System downtime forces drivers to use traditional inspections; service advisers lose a revenue\u2011generating channel\",\n      \"assumptions\": [\"Enclosures are not rated for continuous exposure to salt spray\"],\n      \"validation_test\": \"Place a prototype in a salt\u2011fog chamber for 72\u202fhours and monitor error logs for hardware faults\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_09_tire_camera",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Unclear image capture",
+        "trigger": "Vehicle exceeds lane speed limit or lens becomes dirty",
+        "mechanism": "Camera records blurred or partially obscured tread images",
+        "user_or_operator_consequence": "Driver receives an inaccurate or missing wear assessment; adviser cannot explain results",
+        "assumptions": [
+          "Camera requires a maximum speed to keep exposure time adequate",
+          "Lens cleanliness directly affects image sharpness"
+        ],
+        "validation_test": "Run a series of passes at incremental speeds with a deliberately smudged lens and verify image sharpness metrics"
+      },
+      {
+        "rank": 2,
+        "title": "Wear estimate misclassification",
+        "trigger": "Low\u2011contrast images caused by rain, glare, or road\u2011salt spray",
+        "mechanism": "Algorithm interprets noise as tread depth, producing false\u2011positive or false\u2011negative wear scores",
+        "user_or_operator_consequence": "Drivers are told to replace tires prematurely or, worse, are told tires are safe when they are not",
+        "assumptions": [
+          "Algorithm relies on consistent lighting and contrast to measure tread depth"
+        ],
+        "validation_test": "Feed the system a labeled dataset of images captured under simulated rain/salt conditions and measure classification error rates"
+      },
+      {
+        "rank": 3,
+        "title": "Report printing/display failure",
+        "trigger": "Printer jam, paper shortage, or software crash after image processing",
+        "mechanism": "System cannot generate or deliver the printed recommendation to the driver",
+        "user_or_operator_consequence": "Driver leaves without a documented recommendation; adviser must manually recreate the report, increasing service time",
+        "assumptions": [
+          "The lane relies on a single point\u2011of\u2011sale printer for the final output"
+        ],
+        "validation_test": "Induce a printer jam during a test run and verify whether the system falls back to a digital display or alerts the operator"
+      },
+      {
+        "rank": 4,
+        "title": "Incompatible tire size capture",
+        "trigger": "Vehicle with unusually wide or narrow tires enters the lane",
+        "mechanism": "Camera field\u2011of\u2011view does not fully cover the tread, leaving gaps in the image set",
+        "user_or_operator_consequence": "Partial images lead to incomplete analysis, causing the adviser to request a re\u2011scan or to guess the condition",
+        "assumptions": [
+          "Camera mounting height and angle are fixed for a standard tire width range"
+        ],
+        "validation_test": "Test the lane with a set of tires ranging from 155\u202fmm to 315\u202fmm width and record the percentage of frames that capture the full tread"
+      },
+      {
+        "rank": 5,
+        "title": "Hardware corrosion from weather exposure",
+        "trigger": "Extended operation in rain and winter road\u2011salt environment",
+        "mechanism": "Moisture and salt infiltrate enclosures, corroding electronics and causing intermittent failures",
+        "user_or_operator_consequence": "System downtime forces drivers to use traditional inspections; service advisers lose a revenue\u2011generating channel",
+        "assumptions": [
+          "Enclosures are not rated for continuous exposure to salt spray"
+        ],
+        "validation_test": "Place a prototype in a salt\u2011fog chamber for 72\u202fhours and monitor error logs for hardware faults"
+      }
+    ]
+  },
+  "cached": false
+}

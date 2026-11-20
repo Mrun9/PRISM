@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_40_livestock_collar",
+  "product_name": "Livestock Activity Collar",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:48:24Z",
+  "elapsed_seconds": 55.41,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25809,
+    "output_tokens": 3987,
+    "thinking_tokens": 3077,
+    "cache_read_tokens": 0,
+    "total_tokens": 29796
+  },
+  "cost_usd": 0.003132,
+  "raw_response": "{\n  \"product_id\": \"b50_40_livestock_collar\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Delayed alert delivery during acute illness\",\n      \"trigger\": \"An animal develops an acute illness in a remote area of the pasture.\",\n      \"mechanism\": \"Lethargic or recumbent animals stop moving toward water or feed gateways, preventing radio sync and leaving logged sensor alerts stuck on the collar.\",\n      \"user_or_operator_consequence\": \"Ranchers and veterinarians receive alerts hours or days after onset, missing the treatment window and finding animals severely deteriorated or dead.\",\n      \"assumptions\": [\n        \"Sick cattle reduce mobility and do not regularly approach gateway sync locations.\"\n      ],\n      \"validation_test\": \"Track latency between the first detected physiological anomaly and successful gateway upload across a trial group of cattle experiencing health events.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Collar displacement or detachment from fence rubbing\",\n      \"trigger\": \"Cattle repeatedly rub against fences and posts during normal roaming.\",\n      \"mechanism\": \"Mechanical abrasion and snagging loosen collar fit or tear the collar off the animal entirely.\",\n      \"user_or_operator_consequence\": \"Temperature sensors lose contact causing erratic readings, or discarded collars generate false inactivity alerts that waste staff time searching pastures.\",\n      \"assumptions\": [\n        \"Fence rubbing generates sufficient friction and snagging force to disrupt collar fit or dislodge fasteners.\"\n      ],\n      \"validation_test\": \"Deploy collars on pastured cattle for 30 days and inspect weekly for retention rate, rotation away from skin contact, and mechanical wear.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Alert fatigue from poor baseline data quality\",\n      \"trigger\": \"Sparse or intermittent data sync creates noisy, incomplete baselines for individual animals.\",\n      \"mechanism\": \"The alert ranking algorithm misinterprets normal behavioral or temperature fluctuations as illness due to inadequate baseline calibration.\",\n      \"user_or_operator_consequence\": \"Ranchers with low friction tolerance (0.15) and limited staff waste labor inspecting healthy cattle and eventually disable or ignore alerts.\",\n      \"assumptions\": [\n        \"Baseline quality degrades significantly when sync delays leave multi-hour gaps in time-series data.\"\n      ],\n      \"validation_test\": \"Run the alert ranking algorithm on a healthy control herd for two weeks to quantify the rate of false-positive inspection alerts per animal.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Inability to find flagged animals across large acreage\",\n      \"trigger\": \"The system issues an alert highlighting a specific animal for physical inspection.\",\n      \"mechanism\": \"The collar only logs sensor data upon passing gateways and does not provide real-time pasture location tracking.\",\n      \"user_or_operator_consequence\": \"Limited staff must spend extensive hours searching vast roaming areas to physically locate the flagged animal, delaying clinical evaluation.\",\n      \"assumptions\": [\n        \"The system does not include continuous GPS or localized tracking to guide staff to the animal's current position.\"\n      ],\n      \"validation_test\": \"Measure the average labor time required for one staff member to locate randomly flagged animals in a standard roaming pasture without location assistance.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Undetected sensor failure from battery depletion\",\n      \"trigger\": \"A collar battery depletes during an extended roaming period away from gateways.\",\n      \"mechanism\": \"The collar powers down silently between syncs, halting motion and temperature logging without immediately notifying the gateway.\",\n      \"user_or_operator_consequence\": \"A sick animal with a dead collar fails to trigger alerts, allowing contagious or fatal illness to spread undetected through the herd.\",\n      \"assumptions\": [\n        \"Collars cannot be inspected or recharged without gathering the herd into handling facilities.\"\n      ],\n      \"validation_test\": \"Conduct a battery discharge trial under operational logging and radio search conditions to determine operating life and gateway reporting of low-battery status.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_40_livestock_collar",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Delayed alert delivery during acute illness",
+        "trigger": "An animal develops an acute illness in a remote area of the pasture.",
+        "mechanism": "Lethargic or recumbent animals stop moving toward water or feed gateways, preventing radio sync and leaving logged sensor alerts stuck on the collar.",
+        "user_or_operator_consequence": "Ranchers and veterinarians receive alerts hours or days after onset, missing the treatment window and finding animals severely deteriorated or dead.",
+        "assumptions": [
+          "Sick cattle reduce mobility and do not regularly approach gateway sync locations."
+        ],
+        "validation_test": "Track latency between the first detected physiological anomaly and successful gateway upload across a trial group of cattle experiencing health events."
+      },
+      {
+        "rank": 2,
+        "title": "Collar displacement or detachment from fence rubbing",
+        "trigger": "Cattle repeatedly rub against fences and posts during normal roaming.",
+        "mechanism": "Mechanical abrasion and snagging loosen collar fit or tear the collar off the animal entirely.",
+        "user_or_operator_consequence": "Temperature sensors lose contact causing erratic readings, or discarded collars generate false inactivity alerts that waste staff time searching pastures.",
+        "assumptions": [
+          "Fence rubbing generates sufficient friction and snagging force to disrupt collar fit or dislodge fasteners."
+        ],
+        "validation_test": "Deploy collars on pastured cattle for 30 days and inspect weekly for retention rate, rotation away from skin contact, and mechanical wear."
+      },
+      {
+        "rank": 3,
+        "title": "Alert fatigue from poor baseline data quality",
+        "trigger": "Sparse or intermittent data sync creates noisy, incomplete baselines for individual animals.",
+        "mechanism": "The alert ranking algorithm misinterprets normal behavioral or temperature fluctuations as illness due to inadequate baseline calibration.",
+        "user_or_operator_consequence": "Ranchers with low friction tolerance (0.15) and limited staff waste labor inspecting healthy cattle and eventually disable or ignore alerts.",
+        "assumptions": [
+          "Baseline quality degrades significantly when sync delays leave multi-hour gaps in time-series data."
+        ],
+        "validation_test": "Run the alert ranking algorithm on a healthy control herd for two weeks to quantify the rate of false-positive inspection alerts per animal."
+      },
+      {
+        "rank": 4,
+        "title": "Inability to find flagged animals across large acreage",
+        "trigger": "The system issues an alert highlighting a specific animal for physical inspection.",
+        "mechanism": "The collar only logs sensor data upon passing gateways and does not provide real-time pasture location tracking.",
+        "user_or_operator_consequence": "Limited staff must spend extensive hours searching vast roaming areas to physically locate the flagged animal, delaying clinical evaluation.",
+        "assumptions": [
+          "The system does not include continuous GPS or localized tracking to guide staff to the animal's current position."
+        ],
+        "validation_test": "Measure the average labor time required for one staff member to locate randomly flagged animals in a standard roaming pasture without location assistance."
+      },
+      {
+        "rank": 5,
+        "title": "Undetected sensor failure from battery depletion",
+        "trigger": "A collar battery depletes during an extended roaming period away from gateways.",
+        "mechanism": "The collar powers down silently between syncs, halting motion and temperature logging without immediately notifying the gateway.",
+        "user_or_operator_consequence": "A sick animal with a dead collar fails to trigger alerts, allowing contagious or fatal illness to spread undetected through the herd.",
+        "assumptions": [
+          "Collars cannot be inspected or recharged without gathering the herd into handling facilities."
+        ],
+        "validation_test": "Conduct a battery discharge trial under operational logging and radio search conditions to determine operating life and gateway reporting of low-battery status."
+      }
+    ]
+  },
+  "cached": false
+}

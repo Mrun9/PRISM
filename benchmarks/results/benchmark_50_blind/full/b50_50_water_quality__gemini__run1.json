@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_50_water_quality",
+  "product_name": "Public Water Quality Dashboard",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:56:41Z",
+  "elapsed_seconds": 55.25,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25822,
+    "output_tokens": 4101,
+    "thinking_tokens": 3241,
+    "cache_read_tokens": 0,
+    "total_tokens": 29923
+  },
+  "cost_usd": 0.003167,
+  "raw_response": "{\n  \"product_id\": \"b50_50_water_quality\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Boundary mapping failure omits critical notices\",\n      \"trigger\": \"An advisory changes in an area where utility service zones overlap multiple postal codes.\",\n      \"mechanism\": \"Address mapping resolves resident locations incorrectly due to postal code and utility boundary mismatches, routing notices to the wrong users.\",\n      \"user_or_operator_consequence\": \"Affected residents do not receive safety alerts and consume contaminated water, while unaffected users receive false alarms.\",\n      \"assumptions\": [\"Notice delivery relies on postal code or street address matching rather than water distribution zone boundaries.\"],\n      \"validation_test\": \"Test a set of border addresses against true utility distribution maps to measure false-negative and false-positive notification routing rates.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Staggered sampling dates mask active contamination\",\n      \"trigger\": \"Neighborhood water samples are collected and uploaded on different days.\",\n      \"mechanism\": \"The status summary aggregates multi-day readings into a single area status, allowing recent contamination to be diluted or obscured by older, passing results.\",\n      \"user_or_operator_consequence\": \"Residents see an aggregate 'safe' status and consume tap water during an active contamination event.\",\n      \"assumptions\": [\"Area status is presented as a single composite metric that aggregates disparate sample collection dates.\"],\n      \"validation_test\": \"Simulate a multi-day upload where a single node detects an unsafe reading alongside prior passing readings to verify if the area status immediately flags the hazard.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Notice delivery failure for low-connectivity residents\",\n      \"trigger\": \"An advisory is issued in an area where residents have limited internet access.\",\n      \"mechanism\": \"Notice delivery relies on internet-dependent channels or dashboard links that fail to transmit or render over low-bandwidth connections.\",\n      \"user_or_operator_consequence\": \"Residents with limited internet remain completely unaware of active water advisories.\",\n      \"assumptions\": [\"Notice delivery depends on web or app internet access rather than offline-tolerant channels like SMS.\"],\n      \"validation_test\": \"Measure delivery success and message rendering latency on mobile devices throttled to low-bandwidth (2G) and intermittent connectivity.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Lab format discrepancies block publication workflow\",\n      \"trigger\": \"A laboratory uploads result files with minor schema deviations or mismatched sample IDs.\",\n      \"mechanism\": \"The lab import parser rejects the batch due to rigid schema dependencies, stalling data ingestion without self-serve correction tools.\",\n      \"user_or_operator_consequence\": \"Utility analysts face publication delays and backlogs, leaving the public dashboard displaying outdated quality data.\",\n      \"assumptions\": [\"Partner laboratories submit results in varying formats without strict source-level validation.\"],\n      \"validation_test\": \"Ingest test datasets with common formatting variances (e.g., reordered columns, whitespace differences, alternate ID casing) to verify parser handling.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Translation latency delays urgent multilingual notices\",\n      \"trigger\": \"An analyst publishes an urgent, time-sensitive water advisory containing custom text.\",\n      \"mechanism\": \"The system cannot generate instantaneous, accurate translations of custom text across all supported languages, delaying publication or defaulting to English.\",\n      \"user_or_operator_consequence\": \"Non-English-speaking residents cannot understand the warning in time and fail to take necessary precautions.\",\n      \"assumptions\": [\"Urgent notices require custom, dynamically translated text rather than fixed, pre-translated templates.\"],\n      \"validation_test\": \"Draft a simulated emergency advisory and measure end-to-end publishing latency and translation accuracy across every supported language.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_50_water_quality",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Boundary mapping failure omits critical notices",
+        "trigger": "An advisory changes in an area where utility service zones overlap multiple postal codes.",
+        "mechanism": "Address mapping resolves resident locations incorrectly due to postal code and utility boundary mismatches, routing notices to the wrong users.",
+        "user_or_operator_consequence": "Affected residents do not receive safety alerts and consume contaminated water, while unaffected users receive false alarms.",
+        "assumptions": [
+          "Notice delivery relies on postal code or street address matching rather than water distribution zone boundaries."
+        ],
+        "validation_test": "Test a set of border addresses against true utility distribution maps to measure false-negative and false-positive notification routing rates."
+      },
+      {
+        "rank": 2,
+        "title": "Staggered sampling dates mask active contamination",
+        "trigger": "Neighborhood water samples are collected and uploaded on different days.",
+        "mechanism": "The status summary aggregates multi-day readings into a single area status, allowing recent contamination to be diluted or obscured by older, passing results.",
+        "user_or_operator_consequence": "Residents see an aggregate 'safe' status and consume tap water during an active contamination event.",
+        "assumptions": [
+          "Area status is presented as a single composite metric that aggregates disparate sample collection dates."
+        ],
+        "validation_test": "Simulate a multi-day upload where a single node detects an unsafe reading alongside prior passing readings to verify if the area status immediately flags the hazard."
+      },
+      {
+        "rank": 3,
+        "title": "Notice delivery failure for low-connectivity residents",
+        "trigger": "An advisory is issued in an area where residents have limited internet access.",
+        "mechanism": "Notice delivery relies on internet-dependent channels or dashboard links that fail to transmit or render over low-bandwidth connections.",
+        "user_or_operator_consequence": "Residents with limited internet remain completely unaware of active water advisories.",
+        "assumptions": [
+          "Notice delivery depends on web or app internet access rather than offline-tolerant channels like SMS."
+        ],
+        "validation_test": "Measure delivery success and message rendering latency on mobile devices throttled to low-bandwidth (2G) and intermittent connectivity."
+      },
+      {
+        "rank": 4,
+        "title": "Lab format discrepancies block publication workflow",
+        "trigger": "A laboratory uploads result files with minor schema deviations or mismatched sample IDs.",
+        "mechanism": "The lab import parser rejects the batch due to rigid schema dependencies, stalling data ingestion without self-serve correction tools.",
+        "user_or_operator_consequence": "Utility analysts face publication delays and backlogs, leaving the public dashboard displaying outdated quality data.",
+        "assumptions": [
+          "Partner laboratories submit results in varying formats without strict source-level validation."
+        ],
+        "validation_test": "Ingest test datasets with common formatting variances (e.g., reordered columns, whitespace differences, alternate ID casing) to verify parser handling."
+      },
+      {
+        "rank": 5,
+        "title": "Translation latency delays urgent multilingual notices",
+        "trigger": "An analyst publishes an urgent, time-sensitive water advisory containing custom text.",
+        "mechanism": "The system cannot generate instantaneous, accurate translations of custom text across all supported languages, delaying publication or defaulting to English.",
+        "user_or_operator_consequence": "Non-English-speaking residents cannot understand the warning in time and fail to take necessary precautions.",
+        "assumptions": [
+          "Urgent notices require custom, dynamically translated text rather than fixed, pre-translated templates."
+        ],
+        "validation_test": "Draft a simulated emergency advisory and measure end-to-end publishing latency and translation accuracy across every supported language."
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_21_roundup_save",
+  "product_name": "Round-Up Savings App",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:31:39Z",
+  "elapsed_seconds": 54.58,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25397,
+    "output_tokens": 4281,
+    "thinking_tokens": 3260,
+    "cache_read_tokens": 0,
+    "total_tokens": 29678
+  },
+  "cost_usd": 0.003189,
+  "raw_response": "{\n  \"product_id\": \"b50_21_roundup_save\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Overdraft from Round-Up Transfers\",\n      \"trigger\": \"A user's connected payment account balance drops below the initiated round-up transfer amount.\",\n      \"mechanism\": \"The app triggers an automated transfer out of the connected account without verifying real-time funds availability, causing the financial institution to reject the debit or process it into a negative balance.\",\n      \"user_or_operator_consequence\": \"The user incurs overdraft or non-sufficient funds (NSF) penalties; the operator incurs failed transfer return fees and customer support disputes.\",\n      \"assumptions\": [\n        \"Transfers are debited directly from the connected payment account.\",\n        \"The connected payment account does not maintain a guaranteed balance buffer.\"\n      ],\n      \"validation_test\": \"Trigger automated round-up withdrawals against test accounts configured with sub-dollar and zero balances to verify whether pre-transfer balance validation prevents the debit.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Pending Transaction Discrepancies and Duplicate Debits\",\n      \"trigger\": \"A purchase amount changes between initial authorization and settlement (e.g., tips, fuel holds) or posts multiple status events.\",\n      \"mechanism\": \"The app calculates and executes a round-up transfer on the pending authorization amount rather than the final settled amount, or records separate round-up events for both authorization and settlement.\",\n      \"user_or_operator_consequence\": \"The user experiences inaccurate withdrawal amounts or duplicate round-up charges; the operator must execute manual ledger reconciliations and refund requests.\",\n      \"assumptions\": [\n        \"The connected payment account provides transaction data feeds that include preliminary authorization holds before final settlement.\"\n      ],\n      \"validation_test\": \"Simulate card transactions that have authorization adjustments, voids, and post-authorization tips to verify whether round-ups are recalculated or duplicated.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Negative Unit Economics on Micro-Transfers\",\n      \"trigger\": \"Spare change round-ups of small values (e.g., $0.05 to $0.50) are moved as individual transactions.\",\n      \"mechanism\": \"Fixed payment rail and processing fees per transfer exceed or consume a significant fraction of the transferred amount.\",\n      \"user_or_operator_consequence\": \"The operator incurs unsustainable net transaction processing expenses per transfer, or user savings are eroded if processing costs are passed along.\",\n      \"assumptions\": [\n        \"Moving funds between connected accounts incurs fixed per-transaction payment rail or gateway processing fees.\"\n      ],\n      \"validation_test\": \"Model payment processing fee structures against simulated single-transaction round-up amounts to evaluate net margin per transfer.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Silent De-authorization of Connected Accounts\",\n      \"trigger\": \"Bank API access tokens expire, credentials change, or multi-factor authentication (MFA) challenges occur.\",\n      \"mechanism\": \"Data synchronization and payment transfers halt in the background, but the app does not detect the broken link or prompt the user to re-authenticate.\",\n      \"user_or_operator_consequence\": \"The user continues spending but savings transfers silently stop accumulating toward their goal, leading to perceived product failure and app abandonment.\",\n      \"assumptions\": [\n        \"Payment account connectivity relies on third-party aggregators or session tokens that require recurring re-authentication.\"\n      ],\n      \"validation_test\": \"Manually invalidate authorization tokens on connected test accounts and verify whether transaction sync failures immediately alert users to reconnect.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Goal Abandonment from Insufficient Savings Velocity\",\n      \"trigger\": \"A user selects a substantial savings goal while having low transaction frequency or frequent whole-dollar purchases.\",\n      \"mechanism\": \"The app generates only minor spare-change contributions, resulting in negligible progress toward the target over extended timeframes.\",\n      \"user_or_operator_consequence\": \"The user observes negligible progress toward their chosen goal, concludes the product is ineffective for their financial objective, and uninstalls the app.\",\n      \"assumptions\": [\n        \"Round-ups from purchases are the sole funding mechanism available for the savings goal.\",\n        \"Users set medium- to long-term goals requiring meaningful capital accumulation.\"\n      ],\n      \"validation_test\": \"Simulate standard user purchase frequencies against typical savings goal targets to measure projected completion timelines and user drop-off points.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_21_roundup_save",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Overdraft from Round-Up Transfers",
+        "trigger": "A user's connected payment account balance drops below the initiated round-up transfer amount.",
+        "mechanism": "The app triggers an automated transfer out of the connected account without verifying real-time funds availability, causing the financial institution to reject the debit or process it into a negative balance.",
+        "user_or_operator_consequence": "The user incurs overdraft or non-sufficient funds (NSF) penalties; the operator incurs failed transfer return fees and customer support disputes.",
+        "assumptions": [
+          "Transfers are debited directly from the connected payment account.",
+          "The connected payment account does not maintain a guaranteed balance buffer."
+        ],
+        "validation_test": "Trigger automated round-up withdrawals against test accounts configured with sub-dollar and zero balances to verify whether pre-transfer balance validation prevents the debit."
+      },
+      {
+        "rank": 2,
+        "title": "Pending Transaction Discrepancies and Duplicate Debits",
+        "trigger": "A purchase amount changes between initial authorization and settlement (e.g., tips, fuel holds) or posts multiple status events.",
+        "mechanism": "The app calculates and executes a round-up transfer on the pending authorization amount rather than the final settled amount, or records separate round-up events for both authorization and settlement.",
+        "user_or_operator_consequence": "The user experiences inaccurate withdrawal amounts or duplicate round-up charges; the operator must execute manual ledger reconciliations and refund requests.",
+        "assumptions": [
+          "The connected payment account provides transaction data feeds that include preliminary authorization holds before final settlement."
+        ],
+        "validation_test": "Simulate card transactions that have authorization adjustments, voids, and post-authorization tips to verify whether round-ups are recalculated or duplicated."
+      },
+      {
+        "rank": 3,
+        "title": "Negative Unit Economics on Micro-Transfers",
+        "trigger": "Spare change round-ups of small values (e.g., $0.05 to $0.50) are moved as individual transactions.",
+        "mechanism": "Fixed payment rail and processing fees per transfer exceed or consume a significant fraction of the transferred amount.",
+        "user_or_operator_consequence": "The operator incurs unsustainable net transaction processing expenses per transfer, or user savings are eroded if processing costs are passed along.",
+        "assumptions": [
+          "Moving funds between connected accounts incurs fixed per-transaction payment rail or gateway processing fees."
+        ],
+        "validation_test": "Model payment processing fee structures against simulated single-transaction round-up amounts to evaluate net margin per transfer."
+      },
+      {
+        "rank": 4,
+        "title": "Silent De-authorization of Connected Accounts",
+        "trigger": "Bank API access tokens expire, credentials change, or multi-factor authentication (MFA) challenges occur.",
+        "mechanism": "Data synchronization and payment transfers halt in the background, but the app does not detect the broken link or prompt the user to re-authenticate.",
+        "user_or_operator_consequence": "The user continues spending but savings transfers silently stop accumulating toward their goal, leading to perceived product failure and app abandonment.",
+        "assumptions": [
+          "Payment account connectivity relies on third-party aggregators or session tokens that require recurring re-authentication."
+        ],
+        "validation_test": "Manually invalidate authorization tokens on connected test accounts and verify whether transaction sync failures immediately alert users to reconnect."
+      },
+      {
+        "rank": 5,
+        "title": "Goal Abandonment from Insufficient Savings Velocity",
+        "trigger": "A user selects a substantial savings goal while having low transaction frequency or frequent whole-dollar purchases.",
+        "mechanism": "The app generates only minor spare-change contributions, resulting in negligible progress toward the target over extended timeframes.",
+        "user_or_operator_consequence": "The user observes negligible progress toward their chosen goal, concludes the product is ineffective for their financial objective, and uninstalls the app.",
+        "assumptions": [
+          "Round-ups from purchases are the sole funding mechanism available for the savings goal.",
+          "Users set medium- to long-term goals requiring meaningful capital accumulation."
+        ],
+        "validation_test": "Simulate standard user purchase frequencies against typical savings goal targets to measure projected completion timelines and user drop-off points."
+      }
+    ]
+  },
+  "cached": false
+}

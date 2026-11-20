@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_22_invoice_chase",
+  "product_name": "Contractor Invoice Chaser",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:32:14Z",
+  "elapsed_seconds": 11.52,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1258,
+    "prompt_tokens": 541,
+    "total_tokens": 1799,
+    "completion_tokens_details": {
+      "reasoning_tokens": 506
+    }
+  },
+  "cost_usd": 0.002589,
+  "raw_response": "{\n  \"product_id\": \"b50_22_invoice_chase\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Reminder emails blocked by spam filters\",\n      \"trigger\": \"System sends a reminder email to a client address\",\n      \"mechanism\": \"Email lacks proper authentication (DKIM/SPF) or uses generic sender, causing spam filters to reject or quarantine it\",\n      \"user_or_operator_consequence\": \"Client never sees the reminder, invoice stays unpaid, cash flow suffers\",\n      \"assumptions\": [\n        \"The service uses a generic outbound email address without configured DKIM/SPF\"\n      ],\n      \"validation_test\": \"Send reminder emails to test accounts on major providers and verify delivery vs. spam folder placement\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Incorrect invoice status leads to false reminders\",\n      \"trigger\": \"User marks an invoice as paid or system updates status\",\n      \"mechanism\": \"Status change is not persisted or is overwritten, causing the invoice to appear overdue and trigger a reminder\",\n      \"user_or_operator_consequence\": \"Clients receive unnecessary reminders, damaging professional relationships\",\n      \"assumptions\": [\n        \"Invoice status relies on manual input with no automatic reconciliation\"\n      ],\n      \"validation_test\": \"Mark an invoice as paid, then run the reminder schedule and confirm no reminder is sent\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Reminder schedule misaligned with due dates\",\n      \"trigger\": \"User sets a reminder schedule for an invoice\",\n      \"mechanism\": \"System calculates send dates using server timezone only, ignoring user\u2019s local timezone or daylight\u2011saving changes\",\n      \"user_or_operator_consequence\": \"Reminders are sent too early or too late, appearing unprofessional and possibly missing the payment window\",\n      \"assumptions\": [\n        \"No explicit timezone setting is provided for users\"\n      ],\n      \"validation_test\": \"Create an invoice with a known due date, set a reminder, and compare actual send timestamps to expected local times\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Loss of invoice tracking data after crash\",\n      \"trigger\": \"Application or server experiences an unexpected shutdown\",\n      \"mechanism\": \"Invoices are stored only in volatile memory or local files without backup, so data is erased on restart\",\n      \"user_or_operator_consequence\": \"User must re\u2011enter invoice history, losing visibility into paid/overdue status\",\n      \"assumptions\": [\n        \"No cloud persistence or automated backup is described\"\n      ],\n      \"validation_test\": \"Create several invoices, force a crash (e.g., kill the process), restart the app, and verify whether the invoices still exist\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Legal exposure from unsolicited reminders\",\n      \"trigger\": \"System sends a reminder to a client who has not consented to email contact\",\n      \"mechanism\": \"No opt\u2011out or consent management is built in, so reminders are dispatched regardless of anti\u2011spam regulations\",\n      \"user_or_operator_consequence\": \"Potential violation of CAN\u2011SPAM, GDPR, or similar laws, leading to fines or service suspension\",\n      \"assumptions\": [\n        \"The product does not include a mechanism for recording client consent or handling opt\u2011outs\"\n      ],\n      \"validation_test\": \"Attempt to send a reminder to an address on a known do\u2011not\u2011email list and check whether the system blocks or logs the send\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_22_invoice_chase",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Reminder emails blocked by spam filters",
+        "trigger": "System sends a reminder email to a client address",
+        "mechanism": "Email lacks proper authentication (DKIM/SPF) or uses generic sender, causing spam filters to reject or quarantine it",
+        "user_or_operator_consequence": "Client never sees the reminder, invoice stays unpaid, cash flow suffers",
+        "assumptions": [
+          "The service uses a generic outbound email address without configured DKIM/SPF"
+        ],
+        "validation_test": "Send reminder emails to test accounts on major providers and verify delivery vs. spam folder placement"
+      },
+      {
+        "rank": 2,
+        "title": "Incorrect invoice status leads to false reminders",
+        "trigger": "User marks an invoice as paid or system updates status",
+        "mechanism": "Status change is not persisted or is overwritten, causing the invoice to appear overdue and trigger a reminder",
+        "user_or_operator_consequence": "Clients receive unnecessary reminders, damaging professional relationships",
+        "assumptions": [
+          "Invoice status relies on manual input with no automatic reconciliation"
+        ],
+        "validation_test": "Mark an invoice as paid, then run the reminder schedule and confirm no reminder is sent"
+      },
+      {
+        "rank": 3,
+        "title": "Reminder schedule misaligned with due dates",
+        "trigger": "User sets a reminder schedule for an invoice",
+        "mechanism": "System calculates send dates using server timezone only, ignoring user\u2019s local timezone or daylight\u2011saving changes",
+        "user_or_operator_consequence": "Reminders are sent too early or too late, appearing unprofessional and possibly missing the payment window",
+        "assumptions": [
+          "No explicit timezone setting is provided for users"
+        ],
+        "validation_test": "Create an invoice with a known due date, set a reminder, and compare actual send timestamps to expected local times"
+      },
+      {
+        "rank": 4,
+        "title": "Loss of invoice tracking data after crash",
+        "trigger": "Application or server experiences an unexpected shutdown",
+        "mechanism": "Invoices are stored only in volatile memory or local files without backup, so data is erased on restart",
+        "user_or_operator_consequence": "User must re\u2011enter invoice history, losing visibility into paid/overdue status",
+        "assumptions": [
+          "No cloud persistence or automated backup is described"
+        ],
+        "validation_test": "Create several invoices, force a crash (e.g., kill the process), restart the app, and verify whether the invoices still exist"
+      },
+      {
+        "rank": 5,
+        "title": "Legal exposure from unsolicited reminders",
+        "trigger": "System sends a reminder to a client who has not consented to email contact",
+        "mechanism": "No opt\u2011out or consent management is built in, so reminders are dispatched regardless of anti\u2011spam regulations",
+        "user_or_operator_consequence": "Potential violation of CAN\u2011SPAM, GDPR, or similar laws, leading to fines or service suspension",
+        "assumptions": [
+          "The product does not include a mechanism for recording client consent or handling opt\u2011outs"
+        ],
+        "validation_test": "Attempt to send a reminder to an address on a known do\u2011not\u2011email list and check whether the system blocks or logs the send"
+      }
+    ]
+  },
+  "cached": false
+}

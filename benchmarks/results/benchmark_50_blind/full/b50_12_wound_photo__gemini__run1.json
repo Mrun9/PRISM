@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_12_wound_photo",
+  "product_name": "Wound Photo Follow-Up",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:24:11Z",
+  "elapsed_seconds": 51.59,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25630,
+    "output_tokens": 3853,
+    "thinking_tokens": 2936,
+    "cache_read_tokens": 0,
+    "total_tokens": 29483
+  },
+  "cost_usd": 0.003078,
+  "raw_response": "{\n  \"product_id\": \"b50_12_wound_photo\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Off-hours acute complication delay\",\n      \"trigger\": \"A patient uploads a photo showing acute wound infection or dehiscence outside staffed care team hours.\",\n      \"mechanism\": \"The photo enters an unmonitored queue without automated triage or emergency escalation, sitting idle until the next shift.\",\n      \"user_or_operator_consequence\": \"Patient experiences prolonged delay in emergency intervention, leading to preventable clinical deterioration or emergency readmission.\",\n      \"assumptions\": [\n        \"Patients may rely on scheduled photo upload for acute concerns\",\n        \"The system does not provide automated after-hours clinical routing\"\n      ],\n      \"validation_test\": \"Submit simulated acute wound photos outside staffed hours to test whether patients receive emergency diversion instructions.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Non-diagnostic photo submission\",\n      \"trigger\": \"Patient takes an upload image with inadequate lighting, blurriness, or poor framing.\",\n      \"mechanism\": \"The photo upload feature sends raw images without quality validation, delivering clinically uninterpretable media to the clinician inbox.\",\n      \"user_or_operator_consequence\": \"Clinicians cannot evaluate wound healing, wasting review time and requiring re-contact or unnecessary in-person clinic visits.\",\n      \"assumptions\": [\n        \"Patients photograph wounds in variable home lighting and angles\",\n        \"The upload feature lacks automated blur and lighting checks\"\n      ],\n      \"validation_test\": \"Have discharged patients capture home photos of mock wound sites and measure the clinician rejection rate due to image quality.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Capture abandonment from low friction tolerance\",\n      \"trigger\": \"Patient with pain or restricted mobility struggles to position their phone to photograph hard-to-reach wound areas.\",\n      \"mechanism\": \"Physical self-capture demands exceed the recovering patient's low friction tolerance (0.25), causing task abandonment.\",\n      \"user_or_operator_consequence\": \"Patient stops submitting scheduled follow-up photos, resulting in complete loss of post-discharge monitoring.\",\n      \"assumptions\": [\n        \"Surgical wound locations frequently require awkward single-handed phone handling\",\n        \"Friction tolerance of 0.25 leads to rapid abandonment when physical effort is required\"\n      ],\n      \"validation_test\": \"Measure scheduled photo completion rates among post-discharge patients with wounds in anatomically difficult locations.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Clinician inbox queue saturation\",\n      \"trigger\": \"Daily scheduled photo submissions exceed the review capacity of staffed hours.\",\n      \"mechanism\": \"Images accumulate in a flat chronological queue without batching or automated prioritization, creating an operational bottleneck.\",\n      \"user_or_operator_consequence\": \"Clinicians fall behind on review queues, resulting in delayed patient responses and staff overtime or burnout.\",\n      \"assumptions\": [\n        \"Each photo review requires a non-trivial amount of clinical time\",\n        \"Care team staffing does not scale dynamically with discharge volume\"\n      ],\n      \"validation_test\": \"Simulate peak-day submission volumes against allocated staff hours to measure backlog growth and turnaround times.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"False reassurance from unreviewed silence\",\n      \"trigger\": \"A patient uploads a photo of an abnormal wound and waits for feedback during review delays.\",\n      \"mechanism\": \"The product lacks explicit turnaround indicators or review status communication, leaving the patient uninformed of progress.\",\n      \"user_or_operator_consequence\": \"The patient assumes silence implies the wound is healing normally and delays seeking necessary medical attention.\",\n      \"assumptions\": [\n        \"Patients equate lack of immediate clinical outreach with reassurance\",\n        \"The product does not display explicit 'pending review' status with expected response times\"\n      ],\n      \"validation_test\": \"Survey pilot patients during pending review periods to assess whether unreviewed submissions are perceived as clinical clearance.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_12_wound_photo",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Off-hours acute complication delay",
+        "trigger": "A patient uploads a photo showing acute wound infection or dehiscence outside staffed care team hours.",
+        "mechanism": "The photo enters an unmonitored queue without automated triage or emergency escalation, sitting idle until the next shift.",
+        "user_or_operator_consequence": "Patient experiences prolonged delay in emergency intervention, leading to preventable clinical deterioration or emergency readmission.",
+        "assumptions": [
+          "Patients may rely on scheduled photo upload for acute concerns",
+          "The system does not provide automated after-hours clinical routing"
+        ],
+        "validation_test": "Submit simulated acute wound photos outside staffed hours to test whether patients receive emergency diversion instructions."
+      },
+      {
+        "rank": 2,
+        "title": "Non-diagnostic photo submission",
+        "trigger": "Patient takes an upload image with inadequate lighting, blurriness, or poor framing.",
+        "mechanism": "The photo upload feature sends raw images without quality validation, delivering clinically uninterpretable media to the clinician inbox.",
+        "user_or_operator_consequence": "Clinicians cannot evaluate wound healing, wasting review time and requiring re-contact or unnecessary in-person clinic visits.",
+        "assumptions": [
+          "Patients photograph wounds in variable home lighting and angles",
+          "The upload feature lacks automated blur and lighting checks"
+        ],
+        "validation_test": "Have discharged patients capture home photos of mock wound sites and measure the clinician rejection rate due to image quality."
+      },
+      {
+        "rank": 3,
+        "title": "Capture abandonment from low friction tolerance",
+        "trigger": "Patient with pain or restricted mobility struggles to position their phone to photograph hard-to-reach wound areas.",
+        "mechanism": "Physical self-capture demands exceed the recovering patient's low friction tolerance (0.25), causing task abandonment.",
+        "user_or_operator_consequence": "Patient stops submitting scheduled follow-up photos, resulting in complete loss of post-discharge monitoring.",
+        "assumptions": [
+          "Surgical wound locations frequently require awkward single-handed phone handling",
+          "Friction tolerance of 0.25 leads to rapid abandonment when physical effort is required"
+        ],
+        "validation_test": "Measure scheduled photo completion rates among post-discharge patients with wounds in anatomically difficult locations."
+      },
+      {
+        "rank": 4,
+        "title": "Clinician inbox queue saturation",
+        "trigger": "Daily scheduled photo submissions exceed the review capacity of staffed hours.",
+        "mechanism": "Images accumulate in a flat chronological queue without batching or automated prioritization, creating an operational bottleneck.",
+        "user_or_operator_consequence": "Clinicians fall behind on review queues, resulting in delayed patient responses and staff overtime or burnout.",
+        "assumptions": [
+          "Each photo review requires a non-trivial amount of clinical time",
+          "Care team staffing does not scale dynamically with discharge volume"
+        ],
+        "validation_test": "Simulate peak-day submission volumes against allocated staff hours to measure backlog growth and turnaround times."
+      },
+      {
+        "rank": 5,
+        "title": "False reassurance from unreviewed silence",
+        "trigger": "A patient uploads a photo of an abnormal wound and waits for feedback during review delays.",
+        "mechanism": "The product lacks explicit turnaround indicators or review status communication, leaving the patient uninformed of progress.",
+        "user_or_operator_consequence": "The patient assumes silence implies the wound is healing normally and delays seeking necessary medical attention.",
+        "assumptions": [
+          "Patients equate lack of immediate clinical outreach with reassurance",
+          "The product does not display explicit 'pending review' status with expected response times"
+        ],
+        "validation_test": "Survey pilot patients during pending review periods to assess whether unreviewed submissions are perceived as clinical clearance."
+      }
+    ]
+  },
+  "cached": false
+}

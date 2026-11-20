@@ -1,0 +1,92 @@
+{
+  "product_id": "b50_32_food_rescue",
+  "product_name": "Surplus Meal Pickup",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:40:58Z",
+  "elapsed_seconds": 5.78,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 944,
+    "prompt_tokens": 542,
+    "total_tokens": 1486,
+    "completion_tokens_details": {
+      "reasoning_tokens": 201
+    }
+  },
+  "cost_usd": 0.002024,
+  "raw_response": "{\n  \"product_id\": \"b50_32_food_rescue\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Empty inventory after purchase\",\n      \"trigger\": \"Customer completes purchase but restaurant has no leftover meals left\",\n      \"mechanism\": \"Inventory listing is not synchronized with actual kitchen output, leading to over\u2011selling\",\n      \"user_or_operator_consequence\": \"Customer arrives to find no food, causing frustration and wasted travel\",\n      \"assumptions\": [\"Inventory data is updated only at end of service\", \"No real\u2011time kitchen feed exists\"],\n      \"validation_test\": \"Place a purchase at closing time, then verify kitchen staff can still produce a meal for that order\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Invalid or unrecognized pickup code\",\n      \"trigger\": \"Customer presents the code at the counter and staff cannot validate it\",\n      \"mechanism\": \"Code generation or lookup service fails, or the code expires before the customer arrives\",\n      \"user_or_operator_consequence\": \"Customer is denied the meal; staff must manually resolve, increasing wait time\",\n      \"assumptions\": [\"Pickup code is generated server\u2011side and stored for later verification\", \"No offline fallback exists\"],\n      \"validation_test\": \"Generate a code, disconnect the device used for verification, then attempt to redeem the code\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Timing mismatch \u2013 customer arrives after restaurant closes\",\n      \"trigger\": \"Customer travels to the location based on the app\u2019s estimated pickup window but the restaurant shuts down earlier\",\n      \"mechanism\": \"App does not enforce a hard cutoff or communicate last\u2011minute changes in closing time\",\n      \"user_or_operator_consequence\": \"Customer cannot collect the meal; restaurant staff must turn away the patron\",\n      \"assumptions\": [\"Closing time can vary day\u2011to\u2011day and is not locked in the app\", \"Customers rely on the app\u2019s stated window\"],\n      \"validation_test\": \"Schedule a purchase for a day when the restaurant closes early and measure actual pickup success rate\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Food safety breach\",\n      \"trigger\": \"Leftover meals are held beyond safe holding time before pickup\",\n      \"mechanism\": \"App encourages pickup close to closing, but delays (traffic, code issues) extend the holding period, degrading food quality\",\n      \"user_or_operator_consequence\": \"Customer receives unsafe or spoiled food; restaurant may face liability\",\n      \"assumptions\": [\"No temperature monitoring or time\u2011limit enforcement is built into the workflow\"],\n      \"validation_test\": \"Track time from kitchen preparation to customer pickup for multiple orders and compare against food\u2011safety guidelines\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Operational overload for restaurant staff\",\n      \"trigger\": \"Staff must manage surprise\u2011meal listings and code verification in addition to regular service\",\n      \"mechanism\": \"Extra steps (listing, code entry) increase workload and are prone to human error during peak closing periods\",\n      \"user_or_operator_consequence\": \"Mistakes such as wrong code entry or missed listings cause delays and lost sales\",\n      \"assumptions\": [\"Staff are not dedicated to the app and must multitask\", \"No automation beyond basic listing is provided\"],\n      \"validation_test\": \"Observe staff during closing shift with the app active and record error rates versus a control shift without the app\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_32_food_rescue",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Empty inventory after purchase",
+        "trigger": "Customer completes purchase but restaurant has no leftover meals left",
+        "mechanism": "Inventory listing is not synchronized with actual kitchen output, leading to over\u2011selling",
+        "user_or_operator_consequence": "Customer arrives to find no food, causing frustration and wasted travel",
+        "assumptions": [
+          "Inventory data is updated only at end of service",
+          "No real\u2011time kitchen feed exists"
+        ],
+        "validation_test": "Place a purchase at closing time, then verify kitchen staff can still produce a meal for that order"
+      },
+      {
+        "rank": 2,
+        "title": "Invalid or unrecognized pickup code",
+        "trigger": "Customer presents the code at the counter and staff cannot validate it",
+        "mechanism": "Code generation or lookup service fails, or the code expires before the customer arrives",
+        "user_or_operator_consequence": "Customer is denied the meal; staff must manually resolve, increasing wait time",
+        "assumptions": [
+          "Pickup code is generated server\u2011side and stored for later verification",
+          "No offline fallback exists"
+        ],
+        "validation_test": "Generate a code, disconnect the device used for verification, then attempt to redeem the code"
+      },
+      {
+        "rank": 3,
+        "title": "Timing mismatch \u2013 customer arrives after restaurant closes",
+        "trigger": "Customer travels to the location based on the app\u2019s estimated pickup window but the restaurant shuts down earlier",
+        "mechanism": "App does not enforce a hard cutoff or communicate last\u2011minute changes in closing time",
+        "user_or_operator_consequence": "Customer cannot collect the meal; restaurant staff must turn away the patron",
+        "assumptions": [
+          "Closing time can vary day\u2011to\u2011day and is not locked in the app",
+          "Customers rely on the app\u2019s stated window"
+        ],
+        "validation_test": "Schedule a purchase for a day when the restaurant closes early and measure actual pickup success rate"
+      },
+      {
+        "rank": 4,
+        "title": "Food safety breach",
+        "trigger": "Leftover meals are held beyond safe holding time before pickup",
+        "mechanism": "App encourages pickup close to closing, but delays (traffic, code issues) extend the holding period, degrading food quality",
+        "user_or_operator_consequence": "Customer receives unsafe or spoiled food; restaurant may face liability",
+        "assumptions": [
+          "No temperature monitoring or time\u2011limit enforcement is built into the workflow"
+        ],
+        "validation_test": "Track time from kitchen preparation to customer pickup for multiple orders and compare against food\u2011safety guidelines"
+      },
+      {
+        "rank": 5,
+        "title": "Operational overload for restaurant staff",
+        "trigger": "Staff must manage surprise\u2011meal listings and code verification in addition to regular service",
+        "mechanism": "Extra steps (listing, code entry) increase workload and are prone to human error during peak closing periods",
+        "user_or_operator_consequence": "Mistakes such as wrong code entry or missed listings cause delays and lost sales",
+        "assumptions": [
+          "Staff are not dedicated to the app and must multitask",
+          "No automation beyond basic listing is provided"
+        ],
+        "validation_test": "Observe staff during closing shift with the app active and record error rates versus a control shift without the app"
+      }
+    ]
+  },
+  "cached": false
+}

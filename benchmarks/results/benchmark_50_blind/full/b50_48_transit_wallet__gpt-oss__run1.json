@@ -1,0 +1,93 @@
+{
+  "product_id": "b50_48_transit_wallet",
+  "product_name": "Regional Transit Wallet",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:54:42Z",
+  "elapsed_seconds": 8.91,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1172,
+    "prompt_tokens": 548,
+    "total_tokens": 1720,
+    "completion_tokens_details": {
+      "reasoning_tokens": 319
+    }
+  },
+  "cost_usd": 0.002438,
+  "raw_response": "{\n  \"product_id\": \"b50_48_transit_wallet\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Dead phone battery prevents ticket display\",\n      \"trigger\": \"Rider's phone battery drops below the minimum level needed to power the screen\",\n      \"mechanism\": \"The app cannot render the QR/barcode, so no scannable code is shown at the door\",\n      \"user_or_operator_consequence\": \"Rider is denied boarding or must purchase a paper ticket, causing delay and extra cost\",\n      \"assumptions\": [\n        \"The app requires the screen to be on to show the code\",\n        \"No offline backup (e.g., printed receipt) is provided\"\n      ],\n      \"validation_test\": \"Simulate a low\u2011battery phone, open the app, and verify whether the ticket code is still visible and scannable\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Bus\u2011side connectivity loss blocks real\u2011time validation\",\n      \"trigger\": \"Vehicle loses its cellular/Wi\u2011Fi connection while scanning a ticket\",\n      \"mechanism\": \"The validator cannot query the backend to confirm the code\u2019s validity, leading to a fallback that may reject or incorrectly accept the ticket\",\n      \"user_or_operator_consequence\": \"Riders experience random rejections or unauthorized boardings, creating boarding delays and revenue leakage\",\n      \"assumptions\": [\n        \"Validation requires an online check for each scan\",\n        \"No robust offline cache of recent tickets is implemented\"\n      ],\n      \"validation_test\": \"Disable network on a test bus, attempt to scan valid tickets, and record acceptance/rejection rates\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Screen glare or low brightness makes code unreadable\",\n      \"trigger\": \"Bright sunlight or auto\u2011dim settings reduce contrast of the displayed code\",\n      \"mechanism\": \"Scanner camera cannot decode the QR/barcode because the image lacks sufficient contrast\",\n      \"user_or_operator_consequence\": \"Boarding slows as drivers ask riders to adjust brightness or retry, increasing dwell time per stop\",\n      \"assumptions\": [\n        \"The scanner relies on visual contrast thresholds\",\n        \"The app does not automatically boost brightness for the ticket screen\"\n      ],\n      \"validation_test\": \"Display the ticket code on a phone under varying lighting conditions and measure scanner success rate\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Silent purchase failure leaves rider with invalid ticket\",\n      \"trigger\": \"Payment processor declines or times out after the rider taps \u2018Buy\u2019\",\n      \"mechanism\": \"The app shows a confirmation but does not receive a successful transaction receipt, yet still generates a code\",\n      \"user_or_operator_consequence\": \"Rider believes they have paid, presents the code, and is rejected at the door, causing frustration and support calls\",\n      \"assumptions\": [\n        \"The app does not verify transaction success before issuing a code\",\n        \"Error handling UI is insufficiently visible\"\n      ],\n      \"validation_test\": \"Mock a payment failure (e.g., network drop) during purchase and verify whether a ticket code is still generated\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Replay attack reuses a previously issued code\",\n      \"trigger\": \"Malicious actor captures a displayed QR code and presents it again later\",\n      \"mechanism\": \"The backend does not mark the code as single\u2011use or does not check timestamp, allowing the same code to be validated multiple times\",\n      \"user_or_operator_consequence\": \"Operators lose fare revenue and may need to audit and invalidate large batches of tickets\",\n      \"assumptions\": [\n        \"Ticket codes are not cryptographically bound to a single scan event\",\n        \"No server\u2011side one\u2011time\u2011use enforcement exists\"\n      ],\n      \"validation_test\": \"Scan a valid ticket code, then immediately scan the same code again on a test validator and observe whether the second scan is accepted\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_48_transit_wallet",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Dead phone battery prevents ticket display",
+        "trigger": "Rider's phone battery drops below the minimum level needed to power the screen",
+        "mechanism": "The app cannot render the QR/barcode, so no scannable code is shown at the door",
+        "user_or_operator_consequence": "Rider is denied boarding or must purchase a paper ticket, causing delay and extra cost",
+        "assumptions": [
+          "The app requires the screen to be on to show the code",
+          "No offline backup (e.g., printed receipt) is provided"
+        ],
+        "validation_test": "Simulate a low\u2011battery phone, open the app, and verify whether the ticket code is still visible and scannable"
+      },
+      {
+        "rank": 2,
+        "title": "Bus\u2011side connectivity loss blocks real\u2011time validation",
+        "trigger": "Vehicle loses its cellular/Wi\u2011Fi connection while scanning a ticket",
+        "mechanism": "The validator cannot query the backend to confirm the code\u2019s validity, leading to a fallback that may reject or incorrectly accept the ticket",
+        "user_or_operator_consequence": "Riders experience random rejections or unauthorized boardings, creating boarding delays and revenue leakage",
+        "assumptions": [
+          "Validation requires an online check for each scan",
+          "No robust offline cache of recent tickets is implemented"
+        ],
+        "validation_test": "Disable network on a test bus, attempt to scan valid tickets, and record acceptance/rejection rates"
+      },
+      {
+        "rank": 3,
+        "title": "Screen glare or low brightness makes code unreadable",
+        "trigger": "Bright sunlight or auto\u2011dim settings reduce contrast of the displayed code",
+        "mechanism": "Scanner camera cannot decode the QR/barcode because the image lacks sufficient contrast",
+        "user_or_operator_consequence": "Boarding slows as drivers ask riders to adjust brightness or retry, increasing dwell time per stop",
+        "assumptions": [
+          "The scanner relies on visual contrast thresholds",
+          "The app does not automatically boost brightness for the ticket screen"
+        ],
+        "validation_test": "Display the ticket code on a phone under varying lighting conditions and measure scanner success rate"
+      },
+      {
+        "rank": 4,
+        "title": "Silent purchase failure leaves rider with invalid ticket",
+        "trigger": "Payment processor declines or times out after the rider taps \u2018Buy\u2019",
+        "mechanism": "The app shows a confirmation but does not receive a successful transaction receipt, yet still generates a code",
+        "user_or_operator_consequence": "Rider believes they have paid, presents the code, and is rejected at the door, causing frustration and support calls",
+        "assumptions": [
+          "The app does not verify transaction success before issuing a code",
+          "Error handling UI is insufficiently visible"
+        ],
+        "validation_test": "Mock a payment failure (e.g., network drop) during purchase and verify whether a ticket code is still generated"
+      },
+      {
+        "rank": 5,
+        "title": "Replay attack reuses a previously issued code",
+        "trigger": "Malicious actor captures a displayed QR code and presents it again later",
+        "mechanism": "The backend does not mark the code as single\u2011use or does not check timestamp, allowing the same code to be validated multiple times",
+        "user_or_operator_consequence": "Operators lose fare revenue and may need to audit and invalidate large batches of tickets",
+        "assumptions": [
+          "Ticket codes are not cryptographically bound to a single scan event",
+          "No server\u2011side one\u2011time\u2011use enforcement exists"
+        ],
+        "validation_test": "Scan a valid ticket code, then immediately scan the same code again on a test validator and observe whether the second scan is accepted"
+      }
+    ]
+  },
+  "cached": false
+}

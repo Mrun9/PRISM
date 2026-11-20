@@ -1,0 +1,89 @@
+{
+  "product_id": "b50_21_roundup_save",
+  "product_name": "Round-Up Savings App",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:31:25Z",
+  "elapsed_seconds": 12.42,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1419,
+    "prompt_tokens": 356,
+    "total_tokens": 1775,
+    "completion_tokens_details": {
+      "reasoning_tokens": 636
+    }
+  },
+  "cost_usd": 0.002768,
+  "raw_response": "{\n  \"product_id\": \"b50_21_roundup_save\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Transaction import failure\",\n      \"trigger\": \"Payment provider updates its API schema or endpoint\",\n      \"mechanism\": \"App\u2019s integration parses the response incorrectly, so purchases are not recorded and no round\u2011up amounts are calculated\",\n      \"user_or_operator_consequence\": \"Users see no growth in their savings despite making purchases; operator receives support tickets and may lose trust\",\n      \"assumptions\": [\n        \"The app relies on a single third\u2011party API for transaction data\",\n        \"There is no version\u2011fallback or schema validation\"\n      ],\n      \"validation_test\": \"Mock a changed API response and verify that the app still captures transactions and computes round\u2011up amounts\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Zero contribution on whole\u2011dollar purchases\",\n      \"trigger\": \"A purchase amount ends in .00 (e.g., $12.00)\",\n      \"mechanism\": \"Rounding logic uses floor instead of rounding up, resulting in a calculated round\u2011up of $0.00\",\n      \"user_or_operator_consequence\": \"Expected savings are missed on many transactions, reducing overall user balances and causing dissatisfaction\",\n      \"assumptions\": [\n        \"The rounding algorithm does not explicitly handle whole\u2011dollar values\"\n      ],\n      \"validation_test\": \"Process a batch of whole\u2011dollar transactions and confirm that a non\u2011zero round\u2011up is transferred for each\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Duplicate roundup transfers\",\n      \"trigger\": \"Two purchases are processed within the same batch window\",\n      \"mechanism\": \"The batch job creates separate roundup entries for each purchase but fails to deduplicate, causing two transfers for the same purchase amount\",\n      \"user_or_operator_consequence\": \"User accounts can be overdrawn or incur unexpected fees; operator may face chargebacks and increased support load\",\n      \"assumptions\": [\n        \"Round\u2011up processing is batch\u2011based and lacks idempotency checks\"\n      ],\n      \"validation_test\": \"Submit two transactions within the same minute, run the batch job, and inspect transfer logs for duplicate entries\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Insecure credential storage\",\n      \"trigger\": \"Device is compromised or data is exfiltrated\",\n      \"mechanism\": \"Payment\u2011account tokens are stored in plaintext on the device or in an unencrypted local database\",\n      \"user_or_operator_consequence\": \"Attackers can hijack linked accounts and initiate unauthorized transfers, leading to financial loss and liability for the operator\",\n      \"assumptions\": [\n        \"The app stores third\u2011party access tokens locally without encryption\"\n      ],\n      \"validation_test\": \"Inspect the app\u2019s local storage on a test device for readable token strings\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Savings goal misallocation\",\n      \"trigger\": \"User selects a specific savings goal but the goal identifier is not persisted after setup\",\n      \"mechanism\": \"The app defaults contributions to a generic pool because the chosen goal ID is lost during the save operation\",\n      \"user_or_operator_consequence\": \"Users cannot see progress toward their intended goal, leading to confusion and higher support requests\",\n      \"assumptions\": [\n        \"Goal selection is stored client\u2011side and not reliably written to the backend\"\n      ],\n      \"validation_test\": \"Create a new savings goal, perform a roundup, then verify that the transferred amount appears under the selected goal in the user\u2019s account view\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_21_roundup_save",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Transaction import failure",
+        "trigger": "Payment provider updates its API schema or endpoint",
+        "mechanism": "App\u2019s integration parses the response incorrectly, so purchases are not recorded and no round\u2011up amounts are calculated",
+        "user_or_operator_consequence": "Users see no growth in their savings despite making purchases; operator receives support tickets and may lose trust",
+        "assumptions": [
+          "The app relies on a single third\u2011party API for transaction data",
+          "There is no version\u2011fallback or schema validation"
+        ],
+        "validation_test": "Mock a changed API response and verify that the app still captures transactions and computes round\u2011up amounts"
+      },
+      {
+        "rank": 2,
+        "title": "Zero contribution on whole\u2011dollar purchases",
+        "trigger": "A purchase amount ends in .00 (e.g., $12.00)",
+        "mechanism": "Rounding logic uses floor instead of rounding up, resulting in a calculated round\u2011up of $0.00",
+        "user_or_operator_consequence": "Expected savings are missed on many transactions, reducing overall user balances and causing dissatisfaction",
+        "assumptions": [
+          "The rounding algorithm does not explicitly handle whole\u2011dollar values"
+        ],
+        "validation_test": "Process a batch of whole\u2011dollar transactions and confirm that a non\u2011zero round\u2011up is transferred for each"
+      },
+      {
+        "rank": 3,
+        "title": "Duplicate roundup transfers",
+        "trigger": "Two purchases are processed within the same batch window",
+        "mechanism": "The batch job creates separate roundup entries for each purchase but fails to deduplicate, causing two transfers for the same purchase amount",
+        "user_or_operator_consequence": "User accounts can be overdrawn or incur unexpected fees; operator may face chargebacks and increased support load",
+        "assumptions": [
+          "Round\u2011up processing is batch\u2011based and lacks idempotency checks"
+        ],
+        "validation_test": "Submit two transactions within the same minute, run the batch job, and inspect transfer logs for duplicate entries"
+      },
+      {
+        "rank": 4,
+        "title": "Insecure credential storage",
+        "trigger": "Device is compromised or data is exfiltrated",
+        "mechanism": "Payment\u2011account tokens are stored in plaintext on the device or in an unencrypted local database",
+        "user_or_operator_consequence": "Attackers can hijack linked accounts and initiate unauthorized transfers, leading to financial loss and liability for the operator",
+        "assumptions": [
+          "The app stores third\u2011party access tokens locally without encryption"
+        ],
+        "validation_test": "Inspect the app\u2019s local storage on a test device for readable token strings"
+      },
+      {
+        "rank": 5,
+        "title": "Savings goal misallocation",
+        "trigger": "User selects a specific savings goal but the goal identifier is not persisted after setup",
+        "mechanism": "The app defaults contributions to a generic pool because the chosen goal ID is lost during the save operation",
+        "user_or_operator_consequence": "Users cannot see progress toward their intended goal, leading to confusion and higher support requests",
+        "assumptions": [
+          "Goal selection is stored client\u2011side and not reliably written to the backend"
+        ],
+        "validation_test": "Create a new savings goal, perform a roundup, then verify that the transferred amount appears under the selected goal in the user\u2019s account view"
+      }
+    ]
+  },
+  "cached": false
+}

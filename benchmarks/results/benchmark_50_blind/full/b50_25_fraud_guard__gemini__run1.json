@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_25_fraud_guard",
+  "product_name": "Small-Business Payment Alerts",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:35:24Z",
+  "elapsed_seconds": 63.97,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25801,
+    "output_tokens": 5340,
+    "thinking_tokens": 4403,
+    "cache_read_tokens": 0,
+    "total_tokens": 31141
+  },
+  "cost_usd": 0.003537,
+  "raw_response": "{\n  \"product_id\": \"b50_25_fraud_guard\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Delayed feed prevents pre-transfer interception\",\n      \"trigger\": \"A connected bank delivers transaction data with an ingestion delay.\",\n      \"mechanism\": \"The transaction feed ingests payment activity after the bank has already executed and cleared the transfer, making it impossible to request review before funds depart.\",\n      \"user_or_operator_consequence\": \"The business owner receives an approval prompt or alert after funds have already left the account, failing to stop unauthorized transfers.\",\n      \"assumptions\": [\n        \"Assumes pre-transfer approval prompts require real-time transaction data from the bank before settlement.\"\n      ],\n      \"validation_test\": \"Simulate a delayed bank feed in a staging environment to observe whether approval prompts arrive before or after transfer execution.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Month-end payment bursts cause alert fatigue\",\n      \"trigger\": \"Month-end payroll and vendor payment bursts produce a sudden spike in payment volume and amounts.\",\n      \"mechanism\": \"Anomaly detection identifies month-end surges as outside normal daily patterns, generating a high volume of simultaneous approval prompts.\",\n      \"user_or_operator_consequence\": \"The business owner (friction tolerance 0.2) is overwhelmed by alerts while working with customers, leading to ignored prompts and delayed legitimate payments.\",\n      \"assumptions\": [\n        \"Assumes the anomaly detection model evaluates transactions against standard daily baselines without adjusting for cyclical month-end bursts.\"\n      ],\n      \"validation_test\": \"Replay historical month-end burst transaction logs through the anomaly detection model and measure the volume of false-positive approval prompts generated.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Prompt review delay causes transfer expiration\",\n      \"trigger\": \"An approval prompt is delivered while the business owner is unavailable during customer work.\",\n      \"mechanism\": \"Notification delivery or owner response exceeds the bank's processing window, and the pending transfer reaches its cutoff time without approval.\",\n      \"user_or_operator_consequence\": \"Time-sensitive payroll or vendor payments fail to execute on schedule, causing operational disruptions and missed payment deadlines.\",\n      \"assumptions\": [\n        \"Assumes supported transfers remain in a pending state and expire if the owner does not approve them before a bank cutoff.\"\n      ],\n      \"validation_test\": \"Hold test transfers pending approval and measure the proportion that fail or cancel when simulated owner response exceeds one hour.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Poor historical data causes model misclassification\",\n      \"trigger\": \"A connected account has sparse, missing, or poor-quality historical transaction records.\",\n      \"mechanism\": \"The anomaly detection feature cannot establish reliable baseline patterns, leading to either widespread false positives on routine payments or failure to flag actual anomalies.\",\n      \"user_or_operator_consequence\": \"The owner is interrupted by repeated false alerts on standard business operations or suffers unflagged financial losses from undetected unusual payments.\",\n      \"assumptions\": [\n        \"Assumes anomaly detection requires a sufficient baseline of past account transaction history to reliably determine usual patterns.\"\n      ],\n      \"validation_test\": \"Run the anomaly detection model on accounts with fewer than 30 historical transactions and evaluate false positive and false negative rates.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Transaction grouping masks individual fraudulent payments\",\n      \"trigger\": \"An unauthorized payment coincides with a cluster of routine outgoing transactions.\",\n      \"mechanism\": \"The system groups the related transactions into a single summary approval prompt, obscuring the anomalous payment within the aggregate batch.\",\n      \"user_or_operator_consequence\": \"The owner approves the grouped prompt based on recognizing the batch context, allowing the unauthorized payment to clear undetected until weekly bookkeeper reconciliation.\",\n      \"assumptions\": [\n        \"Assumes the transaction grouping feature aggregates multiple payments into a single prompt for owner review.\"\n      ],\n      \"validation_test\": \"Insert an anomalous transaction into a batch of standard grouped vendor payments to test if the prompt highlights or conceals the individual outlier.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_25_fraud_guard",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Delayed feed prevents pre-transfer interception",
+        "trigger": "A connected bank delivers transaction data with an ingestion delay.",
+        "mechanism": "The transaction feed ingests payment activity after the bank has already executed and cleared the transfer, making it impossible to request review before funds depart.",
+        "user_or_operator_consequence": "The business owner receives an approval prompt or alert after funds have already left the account, failing to stop unauthorized transfers.",
+        "assumptions": [
+          "Assumes pre-transfer approval prompts require real-time transaction data from the bank before settlement."
+        ],
+        "validation_test": "Simulate a delayed bank feed in a staging environment to observe whether approval prompts arrive before or after transfer execution."
+      },
+      {
+        "rank": 2,
+        "title": "Month-end payment bursts cause alert fatigue",
+        "trigger": "Month-end payroll and vendor payment bursts produce a sudden spike in payment volume and amounts.",
+        "mechanism": "Anomaly detection identifies month-end surges as outside normal daily patterns, generating a high volume of simultaneous approval prompts.",
+        "user_or_operator_consequence": "The business owner (friction tolerance 0.2) is overwhelmed by alerts while working with customers, leading to ignored prompts and delayed legitimate payments.",
+        "assumptions": [
+          "Assumes the anomaly detection model evaluates transactions against standard daily baselines without adjusting for cyclical month-end bursts."
+        ],
+        "validation_test": "Replay historical month-end burst transaction logs through the anomaly detection model and measure the volume of false-positive approval prompts generated."
+      },
+      {
+        "rank": 3,
+        "title": "Prompt review delay causes transfer expiration",
+        "trigger": "An approval prompt is delivered while the business owner is unavailable during customer work.",
+        "mechanism": "Notification delivery or owner response exceeds the bank's processing window, and the pending transfer reaches its cutoff time without approval.",
+        "user_or_operator_consequence": "Time-sensitive payroll or vendor payments fail to execute on schedule, causing operational disruptions and missed payment deadlines.",
+        "assumptions": [
+          "Assumes supported transfers remain in a pending state and expire if the owner does not approve them before a bank cutoff."
+        ],
+        "validation_test": "Hold test transfers pending approval and measure the proportion that fail or cancel when simulated owner response exceeds one hour."
+      },
+      {
+        "rank": 4,
+        "title": "Poor historical data causes model misclassification",
+        "trigger": "A connected account has sparse, missing, or poor-quality historical transaction records.",
+        "mechanism": "The anomaly detection feature cannot establish reliable baseline patterns, leading to either widespread false positives on routine payments or failure to flag actual anomalies.",
+        "user_or_operator_consequence": "The owner is interrupted by repeated false alerts on standard business operations or suffers unflagged financial losses from undetected unusual payments.",
+        "assumptions": [
+          "Assumes anomaly detection requires a sufficient baseline of past account transaction history to reliably determine usual patterns."
+        ],
+        "validation_test": "Run the anomaly detection model on accounts with fewer than 30 historical transactions and evaluate false positive and false negative rates."
+      },
+      {
+        "rank": 5,
+        "title": "Transaction grouping masks individual fraudulent payments",
+        "trigger": "An unauthorized payment coincides with a cluster of routine outgoing transactions.",
+        "mechanism": "The system groups the related transactions into a single summary approval prompt, obscuring the anomalous payment within the aggregate batch.",
+        "user_or_operator_consequence": "The owner approves the grouped prompt based on recognizing the batch context, allowing the unauthorized payment to clear undetected until weekly bookkeeper reconciliation.",
+        "assumptions": [
+          "Assumes the transaction grouping feature aggregates multiple payments into a single prompt for owner review."
+        ],
+        "validation_test": "Insert an anomalous transaction into a batch of standard grouped vendor payments to test if the prompt highlights or conceals the individual outlier."
+      }
+    ]
+  },
+  "cached": false
+}

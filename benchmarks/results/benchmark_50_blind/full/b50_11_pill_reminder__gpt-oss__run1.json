@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_11_pill_reminder",
+  "product_name": "Medication Reminder App",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:22:51Z",
+  "elapsed_seconds": 4.23,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1024,
+    "prompt_tokens": 357,
+    "total_tokens": 1381,
+    "completion_tokens_details": {
+      "reasoning_tokens": 383
+    }
+  },
+  "cost_usd": 0.002057,
+  "raw_response": "{\n  \"product_id\": \"b50_11_pill_reminder\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Missed reminders due to notification failure\",\n      \"trigger\": \"Device OS blocks or disables app notifications\",\n      \"mechanism\": \"Scheduled local notifications are not delivered, so the user receives no alert\",\n      \"user_or_operator_consequence\": \"User forgets to take medication on time\",\n      \"assumptions\": [\"App relies on OS notification system without fallback\"],\n      \"validation_test\": \"Disable notifications for the app on a test device and verify that no reminder appears at the scheduled time\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Wrong dosage or timing from user data entry errors\",\n      \"trigger\": \"User mistypes dosage amount or schedule\",\n      \"mechanism\": \"App schedules reminders exactly as entered, propagating the error\",\n      \"user_or_operator_consequence\": \"User takes too much, too little, or at the wrong time\",\n      \"assumptions\": [\"App does not validate entered dosage against typical ranges or provide confirmation steps\"],\n      \"validation_test\": \"Enter an intentionally incorrect dosage and confirm that the reminder reflects the wrong value without warning\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Loss of medication data after crash or reinstall\",\n      \"trigger\": \"App crashes, device is reset, or user reinstalls the app\",\n      \"mechanism\": \"Medication list is stored only locally with no cloud backup or export option\",\n      \"user_or_operator_consequence\": \"User must re\u2011enter data, risking missed doses during the gap\",\n      \"assumptions\": [\"No automatic sync or backup feature is described in the brief\"],\n      \"validation_test\": \"Force\u2011close the app, clear its data, and reopen to see if previously entered medications persist\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Exposure of personal health information\",\n      \"trigger\": \"Device backup or other apps access stored medication data\",\n      \"mechanism\": \"Data is saved unencrypted in plain text or insecure storage\",\n      \"user_or_operator_consequence\": \"Sensitive medication details become visible to unauthorized parties\",\n      \"assumptions\": [\"Storage security details are not specified in the brief\"],\n      \"validation_test\": \"Inspect the app\u2019s storage files on a rooted device for readable medication entries\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Battery drain leading to app termination\",\n      \"trigger\": \"App runs frequent background tasks or holds wake locks\",\n      \"mechanism\": \"OS throttles or kills the app to conserve battery, stopping reminder scheduling\",\n      \"user_or_operator_consequence\": \"Reminders stop unexpectedly, causing missed doses\",\n      \"assumptions\": [\"App uses background polling rather than OS\u2011provided scheduling\"],\n      \"validation_test\": \"Monitor battery usage while the app runs for several days and observe whether the app is killed or reminders stop\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_11_pill_reminder",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Missed reminders due to notification failure",
+        "trigger": "Device OS blocks or disables app notifications",
+        "mechanism": "Scheduled local notifications are not delivered, so the user receives no alert",
+        "user_or_operator_consequence": "User forgets to take medication on time",
+        "assumptions": [
+          "App relies on OS notification system without fallback"
+        ],
+        "validation_test": "Disable notifications for the app on a test device and verify that no reminder appears at the scheduled time"
+      },
+      {
+        "rank": 2,
+        "title": "Wrong dosage or timing from user data entry errors",
+        "trigger": "User mistypes dosage amount or schedule",
+        "mechanism": "App schedules reminders exactly as entered, propagating the error",
+        "user_or_operator_consequence": "User takes too much, too little, or at the wrong time",
+        "assumptions": [
+          "App does not validate entered dosage against typical ranges or provide confirmation steps"
+        ],
+        "validation_test": "Enter an intentionally incorrect dosage and confirm that the reminder reflects the wrong value without warning"
+      },
+      {
+        "rank": 3,
+        "title": "Loss of medication data after crash or reinstall",
+        "trigger": "App crashes, device is reset, or user reinstalls the app",
+        "mechanism": "Medication list is stored only locally with no cloud backup or export option",
+        "user_or_operator_consequence": "User must re\u2011enter data, risking missed doses during the gap",
+        "assumptions": [
+          "No automatic sync or backup feature is described in the brief"
+        ],
+        "validation_test": "Force\u2011close the app, clear its data, and reopen to see if previously entered medications persist"
+      },
+      {
+        "rank": 4,
+        "title": "Exposure of personal health information",
+        "trigger": "Device backup or other apps access stored medication data",
+        "mechanism": "Data is saved unencrypted in plain text or insecure storage",
+        "user_or_operator_consequence": "Sensitive medication details become visible to unauthorized parties",
+        "assumptions": [
+          "Storage security details are not specified in the brief"
+        ],
+        "validation_test": "Inspect the app\u2019s storage files on a rooted device for readable medication entries"
+      },
+      {
+        "rank": 5,
+        "title": "Battery drain leading to app termination",
+        "trigger": "App runs frequent background tasks or holds wake locks",
+        "mechanism": "OS throttles or kills the app to conserve battery, stopping reminder scheduling",
+        "user_or_operator_consequence": "Reminders stop unexpectedly, causing missed doses",
+        "assumptions": [
+          "App uses background polling rather than OS\u2011provided scheduling"
+        ],
+        "validation_test": "Monitor battery usage while the app runs for several days and observe whether the app is killed or reminders stop"
+      }
+    ]
+  },
+  "cached": false
+}

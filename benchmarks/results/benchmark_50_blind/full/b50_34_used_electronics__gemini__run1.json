@@ -1,0 +1,91 @@
+{
+  "product_id": "b50_34_used_electronics",
+  "product_name": "Used Electronics Exchange",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:43:40Z",
+  "elapsed_seconds": 86.95,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25790,
+    "output_tokens": 2975,
+    "thinking_tokens": 1993,
+    "cache_read_tokens": 0,
+    "total_tokens": 28765
+  },
+  "cost_usd": 0.002827,
+  "raw_response": "{\n  \"product_id\": \"b50_34_used_electronics\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Post-listing battery degradation\",\n      \"trigger\": \"A listed laptop experiences shelf time or regional transit delays before reaching the buyer.\",\n      \"mechanism\": \"Battery capacity and charge retention degrade between diagnostic upload and delivery, causing the received unit to perform worse than the condition report indicated.\",\n      \"user_or_operator_consequence\": \"Buyers receive devices that fail advertised battery thresholds, triggering return requests that exceed their low friction tolerance (0.15).\",\n      \"assumptions\": [\n        \"Diagnostics are captured only at listing time rather than re-checked at dispatch.\",\n        \"Buyers independently verify battery health upon receipt.\"\n      ],\n      \"validation_test\": \"Measure battery health on 30 stored laptops over a 3-week window followed by simulated regional shipping to track metric drift.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Diagnostic software incompatibility\",\n      \"trigger\": \"A seller attempts to list a laptop with non-OEM replacement parts or an atypical OS.\",\n      \"mechanism\": \"The diagnostic tool cannot interface with modified hardware or unlisted firmware, resulting in failure to generate a verified condition report.\",\n      \"user_or_operator_consequence\": \"Sellers cannot complete the listing flow, abandoning the platform due to listing friction.\",\n      \"assumptions\": [\n        \"Condition reports require automated diagnostic software executed directly on the device.\",\n        \"Varied repair histories include non-OEM replacement components that standard diagnostic APIs reject.\"\n      ],\n      \"validation_test\": \"Deploy diagnostic software across a sample of 25 laptops with aftermarket battery and motherboard repairs to measure execution failure rates.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Non-diagnostic cosmetic and component deception\",\n      \"trigger\": \"A seller lists a device with unmonitored defects such as liquid exposure, display flaws, or cosmetic damage.\",\n      \"mechanism\": \"Automated diagnostics only verify reported hardware components, leaving non-monitored defects reliant on honest disclosure, which malicious or careless sellers bypass.\",\n      \"user_or_operator_consequence\": \"Buyers receive visibly flawed or unreliable machines, leading to high return volumes and reputational damage for the marketplace.\",\n      \"assumptions\": [\n        \"Condition reports cannot automatically detect physical casing damage, hinge wear, or liquid contact indicators.\",\n        \"Sellers self-report cosmetic and physical condition manually.\"\n      ],\n      \"validation_test\": \"Compare seller-submitted condition reports against blinded manual physical inspections for 50 representative used laptops.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Escrow hold seller attrition\",\n      \"trigger\": \"Funds are held across transit time plus the full return evaluation period.\",\n      \"mechanism\": \"Total payout turnaround takes multiple weeks from sale to final escrow release, conflicting directly with the seller's need for fast payout.\",\n      \"user_or_operator_consequence\": \"Sellers experience cash-flow delays and defect to alternative instant-payment or local cash marketplaces.\",\n      \"assumptions\": [\n        \"Escrow release duration is non-negotiable and strictly gated by the return window expiration.\",\n        \"Sellers lack secondary incentives to wait for escrow release.\"\n      ],\n      \"validation_test\": \"Survey target sellers on maximum acceptable escrow release windows and measure drop-off rates during a pilot with simulated return hold durations.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Return dispute evidentiary deadlock\",\n      \"trigger\": \"A buyer returns a device claiming undisclosed damage, but the seller claims the damage happened in transit or in the buyer's hands.\",\n      \"mechanism\": \"The dispute flow collects contradictory subjective evidence from both parties without an objective chain-of-custody verification mechanism.\",\n      \"user_or_operator_consequence\": \"Platform operators face unresolved arbitration queues, resulting in delayed fund releases and arbitrary chargebacks that frustrate both parties.\",\n      \"assumptions\": [\n        \"Disputes are adjudicated by platform support using only digital evidence submitted by buyer and seller.\",\n        \"No platform-operated intermediary inspection hub is used during shipping.\"\n      ],\n      \"validation_test\": \"Conduct a mock dispute adjudication trial with 20 contested return scenarios to determine if operators can reach definitive resolutions based solely on submitted evidence.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_34_used_electronics",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Post-listing battery degradation",
+        "trigger": "A listed laptop experiences shelf time or regional transit delays before reaching the buyer.",
+        "mechanism": "Battery capacity and charge retention degrade between diagnostic upload and delivery, causing the received unit to perform worse than the condition report indicated.",
+        "user_or_operator_consequence": "Buyers receive devices that fail advertised battery thresholds, triggering return requests that exceed their low friction tolerance (0.15).",
+        "assumptions": [
+          "Diagnostics are captured only at listing time rather than re-checked at dispatch.",
+          "Buyers independently verify battery health upon receipt."
+        ],
+        "validation_test": "Measure battery health on 30 stored laptops over a 3-week window followed by simulated regional shipping to track metric drift."
+      },
+      {
+        "rank": 2,
+        "title": "Diagnostic software incompatibility",
+        "trigger": "A seller attempts to list a laptop with non-OEM replacement parts or an atypical OS.",
+        "mechanism": "The diagnostic tool cannot interface with modified hardware or unlisted firmware, resulting in failure to generate a verified condition report.",
+        "user_or_operator_consequence": "Sellers cannot complete the listing flow, abandoning the platform due to listing friction.",
+        "assumptions": [
+          "Condition reports require automated diagnostic software executed directly on the device.",
+          "Varied repair histories include non-OEM replacement components that standard diagnostic APIs reject."
+        ],
+        "validation_test": "Deploy diagnostic software across a sample of 25 laptops with aftermarket battery and motherboard repairs to measure execution failure rates."
+      },
+      {
+        "rank": 3,
+        "title": "Non-diagnostic cosmetic and component deception",
+        "trigger": "A seller lists a device with unmonitored defects such as liquid exposure, display flaws, or cosmetic damage.",
+        "mechanism": "Automated diagnostics only verify reported hardware components, leaving non-monitored defects reliant on honest disclosure, which malicious or careless sellers bypass.",
+        "user_or_operator_consequence": "Buyers receive visibly flawed or unreliable machines, leading to high return volumes and reputational damage for the marketplace.",
+        "assumptions": [
+          "Condition reports cannot automatically detect physical casing damage, hinge wear, or liquid contact indicators.",
+          "Sellers self-report cosmetic and physical condition manually."
+        ],
+        "validation_test": "Compare seller-submitted condition reports against blinded manual physical inspections for 50 representative used laptops."
+      },
+      {
+        "rank": 4,
+        "title": "Escrow hold seller attrition",
+        "trigger": "Funds are held across transit time plus the full return evaluation period.",
+        "mechanism": "Total payout turnaround takes multiple weeks from sale to final escrow release, conflicting directly with the seller's need for fast payout.",
+        "user_or_operator_consequence": "Sellers experience cash-flow delays and defect to alternative instant-payment or local cash marketplaces.",
+        "assumptions": [
+          "Escrow release duration is non-negotiable and strictly gated by the return window expiration.",
+          "Sellers lack secondary incentives to wait for escrow release."
+        ],
+        "validation_test": "Survey target sellers on maximum acceptable escrow release windows and measure drop-off rates during a pilot with simulated return hold durations."
+      },
+      {
+        "rank": 5,
+        "title": "Return dispute evidentiary deadlock",
+        "trigger": "A buyer returns a device claiming undisclosed damage, but the seller claims the damage happened in transit or in the buyer's hands.",
+        "mechanism": "The dispute flow collects contradictory subjective evidence from both parties without an objective chain-of-custody verification mechanism.",
+        "user_or_operator_consequence": "Platform operators face unresolved arbitration queues, resulting in delayed fund releases and arbitrary chargebacks that frustrate both parties.",
+        "assumptions": [
+          "Disputes are adjudicated by platform support using only digital evidence submitted by buyer and seller.",
+          "No platform-operated intermediary inspection hub is used during shipping."
+        ],
+        "validation_test": "Conduct a mock dispute adjudication trial with 20 contested return scenarios to determine if operators can reach definitive resolutions based solely on submitted evidence."
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,88 @@
+{
+  "product_id": "b50_28_access_request",
+  "product_name": "Employee Access Request",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:37:36Z",
+  "elapsed_seconds": 4.31,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1015,
+    "prompt_tokens": 538,
+    "total_tokens": 1553,
+    "completion_tokens_details": {
+      "reasoning_tokens": 356
+    }
+  },
+  "cost_usd": 0.00215,
+  "raw_response": "{\n  \"product_id\": \"b50_28_access_request\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Stalled approvals due to absent manager\",\n      \"trigger\": \"Designated manager is unavailable and no fallback routing exists\",\n      \"mechanism\": \"Request never reaches an approver and the system does not auto\u2011escalate\",\n      \"user_or_operator_consequence\": \"Employee cannot obtain required software, delaying onboarding\",\n      \"assumptions\": [\"The portal lacks automatic escalation or alternate approver logic\"],\n      \"validation_test\": \"Simulate a request with the assigned manager set to \u2018out of office\u2019 and verify whether the request is auto\u2011routed or remains pending\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Misrouted provisioning to wrong app owner\",\n      \"trigger\": \"Incorrect department\u2011to\u2011app\u2011owner mapping in the routing table\",\n      \"mechanism\": \"Request is sent to an unrelated IT owner who provisions inappropriate access\",\n      \"user_or_operator_consequence\": \"User receives wrong tool or excessive permissions, creating security and productivity issues\",\n      \"assumptions\": [\"Owner mappings are manually maintained and not validated\"],\n      \"validation_test\": \"Create a request for a department with a known incorrect mapping and check which owner receives the ticket\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Stale provisioning status display\",\n      \"trigger\": \"Failure of the integration that updates request progress\",\n      \"mechanism\": \"UI shows the last cached status and does not refresh after provisioning completes\",\n      \"user_or_operator_consequence\": \"User believes the request is still pending, leading to repeated inquiries and frustration\",\n      \"assumptions\": [\"Status updates rely on periodic polling rather than push notifications\"],\n      \"validation_test\": \"Complete a provisioning step in the backend and observe whether the portal status updates within the expected interval\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Missing audit trail for approvals\",\n      \"trigger\": \"System does not record approver identity or timestamp\",\n      \"mechanism\": \"Approval actions are not persisted in an immutable log\",\n      \"user_or_operator_consequence\": \"Compliance audits cannot verify who approved access, risking policy violations\",\n      \"assumptions\": [\"Audit logging is not a built\u2011in feature of the portal\"],\n      \"validation_test\": \"Approve a request and then query the database or logs for an entry capturing approver ID and time\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Performance degradation under bulk onboarding\",\n      \"trigger\": \"Large influx of new\u2011hire requests exceeds system capacity\",\n      \"mechanism\": \"Database locks or API timeouts cause slow response times or request failures\",\n      \"user_or_operator_consequence\": \"Managers and new employees experience timeouts, leading to missed access deadlines\",\n      \"assumptions\": [\"The platform is not horizontally scaled for peak hiring spikes\"],\n      \"validation_test\": \"Generate a burst of 200 concurrent access requests and measure response latency and error rates\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_28_access_request",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Stalled approvals due to absent manager",
+        "trigger": "Designated manager is unavailable and no fallback routing exists",
+        "mechanism": "Request never reaches an approver and the system does not auto\u2011escalate",
+        "user_or_operator_consequence": "Employee cannot obtain required software, delaying onboarding",
+        "assumptions": [
+          "The portal lacks automatic escalation or alternate approver logic"
+        ],
+        "validation_test": "Simulate a request with the assigned manager set to \u2018out of office\u2019 and verify whether the request is auto\u2011routed or remains pending"
+      },
+      {
+        "rank": 2,
+        "title": "Misrouted provisioning to wrong app owner",
+        "trigger": "Incorrect department\u2011to\u2011app\u2011owner mapping in the routing table",
+        "mechanism": "Request is sent to an unrelated IT owner who provisions inappropriate access",
+        "user_or_operator_consequence": "User receives wrong tool or excessive permissions, creating security and productivity issues",
+        "assumptions": [
+          "Owner mappings are manually maintained and not validated"
+        ],
+        "validation_test": "Create a request for a department with a known incorrect mapping and check which owner receives the ticket"
+      },
+      {
+        "rank": 3,
+        "title": "Stale provisioning status display",
+        "trigger": "Failure of the integration that updates request progress",
+        "mechanism": "UI shows the last cached status and does not refresh after provisioning completes",
+        "user_or_operator_consequence": "User believes the request is still pending, leading to repeated inquiries and frustration",
+        "assumptions": [
+          "Status updates rely on periodic polling rather than push notifications"
+        ],
+        "validation_test": "Complete a provisioning step in the backend and observe whether the portal status updates within the expected interval"
+      },
+      {
+        "rank": 4,
+        "title": "Missing audit trail for approvals",
+        "trigger": "System does not record approver identity or timestamp",
+        "mechanism": "Approval actions are not persisted in an immutable log",
+        "user_or_operator_consequence": "Compliance audits cannot verify who approved access, risking policy violations",
+        "assumptions": [
+          "Audit logging is not a built\u2011in feature of the portal"
+        ],
+        "validation_test": "Approve a request and then query the database or logs for an entry capturing approver ID and time"
+      },
+      {
+        "rank": 5,
+        "title": "Performance degradation under bulk onboarding",
+        "trigger": "Large influx of new\u2011hire requests exceeds system capacity",
+        "mechanism": "Database locks or API timeouts cause slow response times or request failures",
+        "user_or_operator_consequence": "Managers and new employees experience timeouts, leading to missed access deadlines",
+        "assumptions": [
+          "The platform is not horizontally scaled for peak hiring spikes"
+        ],
+        "validation_test": "Generate a burst of 200 concurrent access requests and measure response latency and error rates"
+      }
+    ]
+  },
+  "cached": false
+}

@@ -1,0 +1,90 @@
+{
+  "product_id": "b50_03_parcel_cubby",
+  "product_name": "Apartment Parcel Cubby",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:09:41Z",
+  "elapsed_seconds": 7.0,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1062,
+    "prompt_tokens": 555,
+    "total_tokens": 1617,
+    "completion_tokens_details": {
+      "reasoning_tokens": 276
+    }
+  },
+  "cost_usd": 0.002245,
+  "raw_response": "{\n  \"product_id\": \"b50_03_parcel_cubby\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Unauthorized parcel access\",\n      \"trigger\": \"Pickup code is guessed, reused, or intercepted\",\n      \"mechanism\": \"The same numeric code can open any cubby that is currently unlocked by that code, allowing a non\u2011resident to retrieve a parcel\",\n      \"user_or_operator_consequence\": \"Residents lose parcels; trust in the system erodes\",\n      \"assumptions\": [\n        \"Codes are short enough to be brute\u2011forced or socially engineered\",\n        \"There is no secondary authentication beyond the code\"\n      ],\n      \"validation_test\": \"Attempt to retrieve a known parcel using a previously used code after the original resident has collected it; verify if the lock still opens\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Lock or actuator failure\",\n      \"trigger\": \"Mechanical jam, battery depletion, or firmware glitch in the electronic lock\",\n      \"mechanism\": \"The lock does not respond to a valid code, keeping the cubby sealed\",\n      \"user_or_operator_consequence\": \"Resident cannot retrieve parcel; courier may need to return to re\u2011drop, causing delays\",\n      \"assumptions\": [\n        \"Locks rely on battery power and have no manual override\"\n      ],\n      \"validation_test\": \"Drain lock battery to 0\u202f% (or simulate a firmware crash) and attempt to open with a valid code\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"System connectivity outage\",\n      \"trigger\": \"Loss of Wi\u2011Fi or cellular connection to the central server\",\n      \"mechanism\": \"Code validation cannot be performed, so the lock remains locked\",\n      \"user_or_operator_consequence\": \"Both residents and couriers are unable to complete drop\u2011off or pickup, leading to parcel backlog\",\n      \"assumptions\": [\n        \"Code verification is performed online in real time\"\n      ],\n      \"validation_test\": \"Disconnect the unit from the network and try to use a freshly generated pickup code\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Cubby double\u2011booking\",\n      \"trigger\": \"Courier request for an available cubby while the system still marks a previously assigned cubby as free\",\n      \"mechanism\": \"Two parcels are placed in the same cubby; the second resident receives a code that opens a cubby already containing another parcel\",\n      \"user_or_operator_consequence\": \"Parcel mix\u2011up or loss; residents may receive the wrong item\",\n      \"assumptions\": [\n        \"Cubbies are not physically inspected before assignment\",\n        \"System state can become inconsistent after a crash or power loss\"\n      ],\n      \"validation_test\": \"Simulate a power loss during a drop\u2011off, then process a new drop\u2011off request and verify whether the same cubby ID is assigned twice\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Resident code entry error\",\n      \"trigger\": \"Resident mistypes or misreads the pickup code on their phone or keypad\",\n      \"mechanism\": \"Invalid code is submitted; lock remains closed and may lock out after repeated attempts\",\n      \"user_or_operator_consequence\": \"Resident experiences frustration, may need assistance from building staff, increasing support load\",\n      \"assumptions\": [\n        \"Codes are numeric and of limited length, making them easy to mistype\",\n        \"There is no forgiving retry limit or alternative verification method\"\n      ],\n      \"validation_test\": \"Enter an incorrect code three times in a row and observe whether the lock stays locked or triggers a lockout\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_03_parcel_cubby",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Unauthorized parcel access",
+        "trigger": "Pickup code is guessed, reused, or intercepted",
+        "mechanism": "The same numeric code can open any cubby that is currently unlocked by that code, allowing a non\u2011resident to retrieve a parcel",
+        "user_or_operator_consequence": "Residents lose parcels; trust in the system erodes",
+        "assumptions": [
+          "Codes are short enough to be brute\u2011forced or socially engineered",
+          "There is no secondary authentication beyond the code"
+        ],
+        "validation_test": "Attempt to retrieve a known parcel using a previously used code after the original resident has collected it; verify if the lock still opens"
+      },
+      {
+        "rank": 2,
+        "title": "Lock or actuator failure",
+        "trigger": "Mechanical jam, battery depletion, or firmware glitch in the electronic lock",
+        "mechanism": "The lock does not respond to a valid code, keeping the cubby sealed",
+        "user_or_operator_consequence": "Resident cannot retrieve parcel; courier may need to return to re\u2011drop, causing delays",
+        "assumptions": [
+          "Locks rely on battery power and have no manual override"
+        ],
+        "validation_test": "Drain lock battery to 0\u202f% (or simulate a firmware crash) and attempt to open with a valid code"
+      },
+      {
+        "rank": 3,
+        "title": "System connectivity outage",
+        "trigger": "Loss of Wi\u2011Fi or cellular connection to the central server",
+        "mechanism": "Code validation cannot be performed, so the lock remains locked",
+        "user_or_operator_consequence": "Both residents and couriers are unable to complete drop\u2011off or pickup, leading to parcel backlog",
+        "assumptions": [
+          "Code verification is performed online in real time"
+        ],
+        "validation_test": "Disconnect the unit from the network and try to use a freshly generated pickup code"
+      },
+      {
+        "rank": 4,
+        "title": "Cubby double\u2011booking",
+        "trigger": "Courier request for an available cubby while the system still marks a previously assigned cubby as free",
+        "mechanism": "Two parcels are placed in the same cubby; the second resident receives a code that opens a cubby already containing another parcel",
+        "user_or_operator_consequence": "Parcel mix\u2011up or loss; residents may receive the wrong item",
+        "assumptions": [
+          "Cubbies are not physically inspected before assignment",
+          "System state can become inconsistent after a crash or power loss"
+        ],
+        "validation_test": "Simulate a power loss during a drop\u2011off, then process a new drop\u2011off request and verify whether the same cubby ID is assigned twice"
+      },
+      {
+        "rank": 5,
+        "title": "Resident code entry error",
+        "trigger": "Resident mistypes or misreads the pickup code on their phone or keypad",
+        "mechanism": "Invalid code is submitted; lock remains closed and may lock out after repeated attempts",
+        "user_or_operator_consequence": "Resident experiences frustration, may need assistance from building staff, increasing support load",
+        "assumptions": [
+          "Codes are numeric and of limited length, making them easy to mistype",
+          "There is no forgiving retry limit or alternative verification method"
+        ],
+        "validation_test": "Enter an incorrect code three times in a row and observe whether the lock stays locked or triggers a lockout"
+      }
+    ]
+  }
+}

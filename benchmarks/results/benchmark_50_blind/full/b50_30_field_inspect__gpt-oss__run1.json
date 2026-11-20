@@ -1,0 +1,89 @@
+{
+  "product_id": "b50_30_field_inspect",
+  "product_name": "Field Inspection App",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:39:21Z",
+  "elapsed_seconds": 8.31,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1271,
+    "prompt_tokens": 701,
+    "total_tokens": 1972,
+    "completion_tokens_details": {
+      "reasoning_tokens": 555
+    }
+  },
+  "cost_usd": 0.002708,
+  "raw_response": "{\n  \"product_id\": \"b50_30_field_inspect\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Local storage overflow\",\n      \"trigger\": \"Device storage fills up while inspecting offline\",\n      \"mechanism\": \"App cannot write new checklist responses and may discard or truncate data\",\n      \"user_or_operator_consequence\": \"Inspector cannot complete or save the inspection, leading to missing report data\",\n      \"assumptions\": [\n        \"Device has limited free storage\",\n        \"App does not enforce a pre\u2011check quota before starting a checklist\"\n      ],\n      \"validation_test\": \"Fill the tablet's storage to near capacity, start an offline checklist, and verify whether responses are saved\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Camera permission denial\",\n      \"trigger\": \"User denies or OS revokes camera permission\",\n      \"mechanism\": \"App fails to capture or attach photos to checklist items\",\n      \"user_or_operator_consequence\": \"Supervisor receives reports lacking required photo evidence, possibly causing re\u2011inspection\",\n      \"assumptions\": [\n        \"App does not provide a graceful fallback when permission is missing\"\n      ],\n      \"validation_test\": \"Deny camera permission in the OS settings, attempt to add a photo in the app, and observe the result\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Sync conflict data loss\",\n      \"trigger\": \"Two inspectors edit the same report on a shared tablet while offline\",\n      \"mechanism\": \"Background sync uses last\u2011write\u2011wins, overwriting one set of edits during upload\",\n      \"user_or_operator_consequence\": \"One inspector's changes disappear, producing incomplete or inaccurate reports for the supervisor\",\n      \"assumptions\": [\n        \"Conflict resolution is simplistic and does not merge changes\"\n      ],\n      \"validation_test\": \"Create two offline edits to the same report on the same device, reconnect, and verify which edits persist after sync\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Partial upload on flaky network\",\n      \"trigger\": \"Intermittent connectivity during background sync\",\n      \"mechanism\": \"Upload aborts mid\u2011transfer but the app marks the report as synced\",\n      \"user_or_operator_consequence\": \"Supervisor sees a report missing photos or other assets, requiring follow\u2011up\",\n      \"assumptions\": [\n        \"App does not verify completeness of all assets before confirming sync success\"\n      ],\n      \"validation_test\": \"Simulate a spotty Wi\u2011Fi connection during sync, interrupt the transfer, then check the server for missing files\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Cross\u2011user data exposure from tablet sharing\",\n      \"trigger\": \"Tablet passed between inspectors without logging out\",\n      \"mechanism\": \"App retains the previous user's session and data, allowing the next inspector to view/edit prior reports\",\n      \"user_or_operator_consequence\": \"Privacy breach and potential mix\u2011up of assignments; supervisor may receive reports with mixed author data\",\n      \"assumptions\": [\n        \"App lacks mandatory user authentication or automatic session reset on handoff\"\n      ],\n      \"validation_test\": \"Log in as Inspector A, complete a report, hand the tablet to Inspector B without logout, and verify whether B can access A's report\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_30_field_inspect",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Local storage overflow",
+        "trigger": "Device storage fills up while inspecting offline",
+        "mechanism": "App cannot write new checklist responses and may discard or truncate data",
+        "user_or_operator_consequence": "Inspector cannot complete or save the inspection, leading to missing report data",
+        "assumptions": [
+          "Device has limited free storage",
+          "App does not enforce a pre\u2011check quota before starting a checklist"
+        ],
+        "validation_test": "Fill the tablet's storage to near capacity, start an offline checklist, and verify whether responses are saved"
+      },
+      {
+        "rank": 2,
+        "title": "Camera permission denial",
+        "trigger": "User denies or OS revokes camera permission",
+        "mechanism": "App fails to capture or attach photos to checklist items",
+        "user_or_operator_consequence": "Supervisor receives reports lacking required photo evidence, possibly causing re\u2011inspection",
+        "assumptions": [
+          "App does not provide a graceful fallback when permission is missing"
+        ],
+        "validation_test": "Deny camera permission in the OS settings, attempt to add a photo in the app, and observe the result"
+      },
+      {
+        "rank": 3,
+        "title": "Sync conflict data loss",
+        "trigger": "Two inspectors edit the same report on a shared tablet while offline",
+        "mechanism": "Background sync uses last\u2011write\u2011wins, overwriting one set of edits during upload",
+        "user_or_operator_consequence": "One inspector's changes disappear, producing incomplete or inaccurate reports for the supervisor",
+        "assumptions": [
+          "Conflict resolution is simplistic and does not merge changes"
+        ],
+        "validation_test": "Create two offline edits to the same report on the same device, reconnect, and verify which edits persist after sync"
+      },
+      {
+        "rank": 4,
+        "title": "Partial upload on flaky network",
+        "trigger": "Intermittent connectivity during background sync",
+        "mechanism": "Upload aborts mid\u2011transfer but the app marks the report as synced",
+        "user_or_operator_consequence": "Supervisor sees a report missing photos or other assets, requiring follow\u2011up",
+        "assumptions": [
+          "App does not verify completeness of all assets before confirming sync success"
+        ],
+        "validation_test": "Simulate a spotty Wi\u2011Fi connection during sync, interrupt the transfer, then check the server for missing files"
+      },
+      {
+        "rank": 5,
+        "title": "Cross\u2011user data exposure from tablet sharing",
+        "trigger": "Tablet passed between inspectors without logging out",
+        "mechanism": "App retains the previous user's session and data, allowing the next inspector to view/edit prior reports",
+        "user_or_operator_consequence": "Privacy breach and potential mix\u2011up of assignments; supervisor may receive reports with mixed author data",
+        "assumptions": [
+          "App lacks mandatory user authentication or automatic session reset on handoff"
+        ],
+        "validation_test": "Log in as Inspector A, complete a report, hand the tablet to Inspector B without logout, and verify whether B can access A's report"
+      }
+    ]
+  },
+  "cached": false
+}

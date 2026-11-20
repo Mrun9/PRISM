@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_44_heat_pump",
+  "product_name": "Heat-Pump Savings Controller",
+  "model_key": "gemini",
+  "exact_model_name": "gemini-3.8-flash-high",
+  "display_name": "Gemini 3.8 Flash (High)",
+  "settings": {
+    "effort": "high"
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:51:33Z",
+  "elapsed_seconds": 55.32,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "input_tokens": 25799,
+    "output_tokens": 4130,
+    "thinking_tokens": 3245,
+    "cache_read_tokens": 0,
+    "total_tokens": 29929
+  },
+  "cost_usd": 0.003174,
+  "raw_response": "{\n  \"product_id\": \"b50_44_heat_pump\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Cold-Snap Capacity Collapse\",\n      \"trigger\": \"Outdoor temperatures drop significantly during an extreme cold snap.\",\n      \"mechanism\": \"Heat-pump efficiency and heating capacity degrade while thermal loss increases, preventing the preheat plan from reaching target temperature before peak price hours begin.\",\n      \"user_or_operator_consequence\": \"Resident experiences cold indoor temperatures during peak hours or incurs high electricity bills if forced to heat during peak rates.\",\n      \"assumptions\": [\n        \"Assumption: The heat pump lacks auxiliary heating sufficient to compensate for capacity loss at low ambient temperatures.\"\n      ],\n      \"validation_test\": \"Simulate low-temperature conditions in a thermal test environment to verify if the preheat schedule reaches comfort setpoints before peak hours.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Insulation Mismatch Thermal Decay\",\n      \"trigger\": \"Operation in a poorly insulated home with high heat loss.\",\n      \"mechanism\": \"Preheated thermal energy dissipates rapidly through the building envelope before the peak price window ends, causing indoor temperature to drop below comfort thresholds.\",\n      \"user_or_operator_consequence\": \"Resident feels cold midway through the peak period and activates manual override, consuming power at peak rates and wiping out cost savings.\",\n      \"assumptions\": [\n        \"Assumption: The preheat algorithm relies on generalized building response models rather than empirical per-home envelope decay rates.\"\n      ],\n      \"validation_test\": \"Measure indoor temperature decay rates across diverse building insulation profiles following an identical preheat period.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Stale Daily Price Schedule\",\n      \"trigger\": \"Daily electricity price data feed fails to deliver on time, drops connection, or contains incorrect tariff values.\",\n      \"mechanism\": \"The controller executes preheating and setbacks based on outdated or misaligned price schedules, heating during actual peak hours.\",\n      \"user_or_operator_consequence\": \"Resident faces higher electricity bills despite the controller reporting cost-saving operation.\",\n      \"assumptions\": [\n        \"Assumption: The controller falls back to cached previous-day price schedules when the daily update fails.\"\n      ],\n      \"validation_test\": \"Simulate a delayed or corrupted daily tariff data payload and evaluate whether the system shifts heating into high-tariff windows.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Frequent Override Optimization Defeat\",\n      \"trigger\": \"Minor temperature fluctuations during setback periods exceed the resident's low friction tolerance (0.2).\",\n      \"mechanism\": \"Resident frequently engages manual override to force comfort, canceling programmed preheat and setback sequences and forcing heat-pump operation during peak prices.\",\n      \"user_or_operator_consequence\": \"Resident observes little to no utility bill reduction, perceiving the controller as ineffective.\",\n      \"assumptions\": [\n        \"Assumption: Manual override grants immediate priority to comfort setpoints without applying price-aware throttling.\"\n      ],\n      \"validation_test\": \"Deploy prototype controllers to a user cohort with low friction tolerance and monitor override rates during peak pricing events.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Installer Sensor and Capacity Misconfiguration\",\n      \"trigger\": \"Installer misconfigures rated system capacity or places temperature sensors near localized thermal disturbances.\",\n      \"mechanism\": \"The learning algorithms compute incorrect building response models and ramp rates based on skewed sensor telemetry or inaccurate capacity limits.\",\n      \"user_or_operator_consequence\": \"Persistent over- or under-heating that leads to frequent installer callbacks and customer dissatisfaction.\",\n      \"assumptions\": [\n        \"Assumption: System commissioning lacks automated sensor placement validation and capacity sanity checks.\"\n      ],\n      \"validation_test\": \"Introduce intentional sensor placement offsets and capacity configuration errors on a test bench to assess temperature overshoot and undershoot.\"\n    }\n  ]\n}\n",
+  "parsed_json": {
+    "product_id": "b50_44_heat_pump",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Cold-Snap Capacity Collapse",
+        "trigger": "Outdoor temperatures drop significantly during an extreme cold snap.",
+        "mechanism": "Heat-pump efficiency and heating capacity degrade while thermal loss increases, preventing the preheat plan from reaching target temperature before peak price hours begin.",
+        "user_or_operator_consequence": "Resident experiences cold indoor temperatures during peak hours or incurs high electricity bills if forced to heat during peak rates.",
+        "assumptions": [
+          "Assumption: The heat pump lacks auxiliary heating sufficient to compensate for capacity loss at low ambient temperatures."
+        ],
+        "validation_test": "Simulate low-temperature conditions in a thermal test environment to verify if the preheat schedule reaches comfort setpoints before peak hours."
+      },
+      {
+        "rank": 2,
+        "title": "Insulation Mismatch Thermal Decay",
+        "trigger": "Operation in a poorly insulated home with high heat loss.",
+        "mechanism": "Preheated thermal energy dissipates rapidly through the building envelope before the peak price window ends, causing indoor temperature to drop below comfort thresholds.",
+        "user_or_operator_consequence": "Resident feels cold midway through the peak period and activates manual override, consuming power at peak rates and wiping out cost savings.",
+        "assumptions": [
+          "Assumption: The preheat algorithm relies on generalized building response models rather than empirical per-home envelope decay rates."
+        ],
+        "validation_test": "Measure indoor temperature decay rates across diverse building insulation profiles following an identical preheat period."
+      },
+      {
+        "rank": 3,
+        "title": "Stale Daily Price Schedule",
+        "trigger": "Daily electricity price data feed fails to deliver on time, drops connection, or contains incorrect tariff values.",
+        "mechanism": "The controller executes preheating and setbacks based on outdated or misaligned price schedules, heating during actual peak hours.",
+        "user_or_operator_consequence": "Resident faces higher electricity bills despite the controller reporting cost-saving operation.",
+        "assumptions": [
+          "Assumption: The controller falls back to cached previous-day price schedules when the daily update fails."
+        ],
+        "validation_test": "Simulate a delayed or corrupted daily tariff data payload and evaluate whether the system shifts heating into high-tariff windows."
+      },
+      {
+        "rank": 4,
+        "title": "Frequent Override Optimization Defeat",
+        "trigger": "Minor temperature fluctuations during setback periods exceed the resident's low friction tolerance (0.2).",
+        "mechanism": "Resident frequently engages manual override to force comfort, canceling programmed preheat and setback sequences and forcing heat-pump operation during peak prices.",
+        "user_or_operator_consequence": "Resident observes little to no utility bill reduction, perceiving the controller as ineffective.",
+        "assumptions": [
+          "Assumption: Manual override grants immediate priority to comfort setpoints without applying price-aware throttling."
+        ],
+        "validation_test": "Deploy prototype controllers to a user cohort with low friction tolerance and monitor override rates during peak pricing events."
+      },
+      {
+        "rank": 5,
+        "title": "Installer Sensor and Capacity Misconfiguration",
+        "trigger": "Installer misconfigures rated system capacity or places temperature sensors near localized thermal disturbances.",
+        "mechanism": "The learning algorithms compute incorrect building response models and ramp rates based on skewed sensor telemetry or inaccurate capacity limits.",
+        "user_or_operator_consequence": "Persistent over- or under-heating that leads to frequent installer callbacks and customer dissatisfaction.",
+        "assumptions": [
+          "Assumption: System commissioning lacks automated sensor placement validation and capacity sanity checks."
+        ],
+        "validation_test": "Introduce intentional sensor placement offsets and capacity configuration errors on a test bench to assess temperature overshoot and undershoot."
+      }
+    ]
+  },
+  "cached": false
+}

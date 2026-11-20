@@ -1,0 +1,87 @@
+{
+  "product_id": "b50_01_freezer_alarm",
+  "product_name": "Freezer Alarm",
+  "model_key": "gpt-oss",
+  "exact_model_name": "gpt-oss-120b",
+  "display_name": "GPT-OSS 120B",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T00:59:59Z",
+  "elapsed_seconds": 5.77,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 1056,
+    "prompt_tokens": 360,
+    "total_tokens": 1416,
+    "completion_tokens_details": {
+      "reasoning_tokens": 333
+    }
+  },
+  "cost_usd": 0.002117,
+  "raw_response": "{\n  \"product_id\": \"b50_01_freezer_alarm\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Temperature reading error\",\n      \"trigger\": \"Sensor calibration drifts or sensor malfunctions\",\n      \"mechanism\": \"The sensor reports a temperature that is higher or lower than the actual freezer temperature\",\n      \"user_or_operator_consequence\": \"User receives no warning while food spoils, or receives a warning when food is still safe\",\n      \"assumptions\": [\n        \"The sensor measures temperature with an internal thermistor and relies on firmware calibration\"\n      ],\n      \"validation_test\": \"Place the sensor in a calibrated temperature chamber at several set points and compare reported values to the chamber temperature\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Loss of wireless link\",\n      \"trigger\": \"Bluetooth/Wi\u2011Fi connection between sensor and phone drops\",\n      \"mechanism\": \"The sensor cannot transmit temperature data to the app, so no alert is generated\",\n      \"user_or_operator_consequence\": \"User is unaware of a warming freezer and food may spoil\",\n      \"assumptions\": [\n        \"The sensor communicates with the phone via Bluetooth or Wi\u2011Fi\"\n      ],\n      \"validation_test\": \"Introduce a physical barrier or move the phone out of range while the freezer warms and verify that no alert is sent\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Battery exhaustion\",\n      \"trigger\": \"Sensor battery depletes below operating voltage\",\n      \"mechanism\": \"The sensor powers down or enters low\u2011power mode, stopping temperature monitoring\",\n      \"user_or_operator_consequence\": \"No warnings are issued; user may assume the system works and lose food\",\n      \"assumptions\": [\n        \"The sensor is battery\u2011powered and does not have a hard\u2011wired power source\"\n      ],\n      \"validation_test\": \"Run the sensor continuously until the battery indicator shows low, then simulate a temperature rise and observe whether an alert is sent\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"False positive alarms\",\n      \"trigger\": \"Sensor placed near freezer door or in a location exposed to ambient temperature swings\",\n      \"mechanism\": \"Transient warm air raises the sensor reading above the alarm threshold even though the freezer interior remains cold\",\n      \"user_or_operator_consequence\": \"User receives unnecessary alerts, may become desensitized and ignore real warnings\",\n      \"assumptions\": [\n        \"The alarm threshold is fixed and does not adapt to short\u2011term spikes\"\n      ],\n      \"validation_test\": \"Mount the sensor on the freezer door, open the door repeatedly, and record whether alerts fire despite stable interior temperature\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"App notification failure\",\n      \"trigger\": \"Push\u2011notification settings on the phone block or mute alerts\",\n      \"mechanism\": \"The app generates an alarm but the operating system does not deliver the notification to the user\",\n      \"user_or_operator_consequence\": \"User does not see the warning in time, leading to possible food spoilage\",\n      \"assumptions\": [\n        \"The app relies on standard mobile push\u2011notification services\"\n      ],\n      \"validation_test\": \"Disable push notifications for the app in the phone settings, trigger a temperature breach, and verify that no visible alert appears\"\n    }\n  ]\n}",
+  "parsed_json": {
+    "product_id": "b50_01_freezer_alarm",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Temperature reading error",
+        "trigger": "Sensor calibration drifts or sensor malfunctions",
+        "mechanism": "The sensor reports a temperature that is higher or lower than the actual freezer temperature",
+        "user_or_operator_consequence": "User receives no warning while food spoils, or receives a warning when food is still safe",
+        "assumptions": [
+          "The sensor measures temperature with an internal thermistor and relies on firmware calibration"
+        ],
+        "validation_test": "Place the sensor in a calibrated temperature chamber at several set points and compare reported values to the chamber temperature"
+      },
+      {
+        "rank": 2,
+        "title": "Loss of wireless link",
+        "trigger": "Bluetooth/Wi\u2011Fi connection between sensor and phone drops",
+        "mechanism": "The sensor cannot transmit temperature data to the app, so no alert is generated",
+        "user_or_operator_consequence": "User is unaware of a warming freezer and food may spoil",
+        "assumptions": [
+          "The sensor communicates with the phone via Bluetooth or Wi\u2011Fi"
+        ],
+        "validation_test": "Introduce a physical barrier or move the phone out of range while the freezer warms and verify that no alert is sent"
+      },
+      {
+        "rank": 3,
+        "title": "Battery exhaustion",
+        "trigger": "Sensor battery depletes below operating voltage",
+        "mechanism": "The sensor powers down or enters low\u2011power mode, stopping temperature monitoring",
+        "user_or_operator_consequence": "No warnings are issued; user may assume the system works and lose food",
+        "assumptions": [
+          "The sensor is battery\u2011powered and does not have a hard\u2011wired power source"
+        ],
+        "validation_test": "Run the sensor continuously until the battery indicator shows low, then simulate a temperature rise and observe whether an alert is sent"
+      },
+      {
+        "rank": 4,
+        "title": "False positive alarms",
+        "trigger": "Sensor placed near freezer door or in a location exposed to ambient temperature swings",
+        "mechanism": "Transient warm air raises the sensor reading above the alarm threshold even though the freezer interior remains cold",
+        "user_or_operator_consequence": "User receives unnecessary alerts, may become desensitized and ignore real warnings",
+        "assumptions": [
+          "The alarm threshold is fixed and does not adapt to short\u2011term spikes"
+        ],
+        "validation_test": "Mount the sensor on the freezer door, open the door repeatedly, and record whether alerts fire despite stable interior temperature"
+      },
+      {
+        "rank": 5,
+        "title": "App notification failure",
+        "trigger": "Push\u2011notification settings on the phone block or mute alerts",
+        "mechanism": "The app generates an alarm but the operating system does not deliver the notification to the user",
+        "user_or_operator_consequence": "User does not see the warning in time, leading to possible food spoilage",
+        "assumptions": [
+          "The app relies on standard mobile push\u2011notification services"
+        ],
+        "validation_test": "Disable push notifications for the app in the phone settings, trigger a temperature breach, and verify that no visible alert appears"
+      }
+    ]
+  }
+}
