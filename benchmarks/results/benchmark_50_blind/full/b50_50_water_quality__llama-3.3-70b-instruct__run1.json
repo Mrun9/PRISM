@@ -1,0 +1,86 @@
+{
+  "product_id": "b50_50_water_quality",
+  "product_name": "Public Water Quality Dashboard",
+  "model_key": "llama-3.3-70b-instruct",
+  "exact_model_name": "llama-3.3-70b-instruct",
+  "display_name": "llama-3.3-70b-instruct",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:56:32Z",
+  "elapsed_seconds": 21.61,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 541,
+    "prompt_tokens": 667,
+    "total_tokens": 1208
+  },
+  "cost_usd": 0.000821,
+  "raw_response": "```\n{\n  \"product_id\": \"b50_50_water_quality\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Incorrect Sample IDs\",\n      \"trigger\": \"Utility analyst uploads incorrect sample IDs\",\n      \"mechanism\": \"Lab import feature fails to associate test results with correct sampling locations\",\n      \"user_or_operator_consequence\": \"Residents receive incorrect water quality information\",\n      \"assumptions\": [\"Sample IDs are not validated before upload\"],\n      \"validation_test\": \"Test upload with intentionally incorrect sample IDs and verify error handling\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Lab Data Format Issues\",\n      \"trigger\": \"Lab data is uploaded in incorrect format\",\n      \"mechanism\": \"Lab import feature fails to parse lab data correctly\",\n      \"user_or_operator_consequence\": \"Utility analyst is unable to publish lab results\",\n      \"assumptions\": [\"Lab data format is not standardized\"],\n      \"validation_test\": \"Test upload with different lab data formats and verify import success\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Publication Workflow Failure\",\n      \"trigger\": \"Publication workflow is not completed correctly\",\n      \"mechanism\": \"Status summary feature fails to update current area status\",\n      \"user_or_operator_consequence\": \"Residents do not receive up-to-date water quality information\",\n      \"assumptions\": [\"Publication workflow is manual or semi-automated\"],\n      \"validation_test\": \"Test publication workflow with simulated lab data and verify status summary update\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Notice Delivery Failure\",\n      \"trigger\": \"Address mapping or message delivery fails\",\n      \"mechanism\": \"Notice delivery feature fails to send targeted messages to residents\",\n      \"user_or_operator_consequence\": \"Residents do not receive important water quality advisories\",\n      \"assumptions\": [\"Address mapping is not accurate or up-to-date\"],\n      \"validation_test\": \"Test notice delivery with simulated address data and verify message receipt\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Limited Internet Access\",\n      \"trigger\": \"Residents have limited or no internet access\",\n      \"mechanism\": \"Residents are unable to access water quality information through the dashboard\",\n      \"user_or_operator_consequence\": \"Residents are not informed about water quality issues\",\n      \"assumptions\": [\"Alternative access methods are not available\"],\n      \"validation_test\": \"Test dashboard accessibility with limited internet connection and verify alternative access methods\"\n    }\n  ]\n}\n```",
+  "parsed_json": {
+    "product_id": "b50_50_water_quality",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Incorrect Sample IDs",
+        "trigger": "Utility analyst uploads incorrect sample IDs",
+        "mechanism": "Lab import feature fails to associate test results with correct sampling locations",
+        "user_or_operator_consequence": "Residents receive incorrect water quality information",
+        "assumptions": [
+          "Sample IDs are not validated before upload"
+        ],
+        "validation_test": "Test upload with intentionally incorrect sample IDs and verify error handling"
+      },
+      {
+        "rank": 2,
+        "title": "Lab Data Format Issues",
+        "trigger": "Lab data is uploaded in incorrect format",
+        "mechanism": "Lab import feature fails to parse lab data correctly",
+        "user_or_operator_consequence": "Utility analyst is unable to publish lab results",
+        "assumptions": [
+          "Lab data format is not standardized"
+        ],
+        "validation_test": "Test upload with different lab data formats and verify import success"
+      },
+      {
+        "rank": 3,
+        "title": "Publication Workflow Failure",
+        "trigger": "Publication workflow is not completed correctly",
+        "mechanism": "Status summary feature fails to update current area status",
+        "user_or_operator_consequence": "Residents do not receive up-to-date water quality information",
+        "assumptions": [
+          "Publication workflow is manual or semi-automated"
+        ],
+        "validation_test": "Test publication workflow with simulated lab data and verify status summary update"
+      },
+      {
+        "rank": 4,
+        "title": "Notice Delivery Failure",
+        "trigger": "Address mapping or message delivery fails",
+        "mechanism": "Notice delivery feature fails to send targeted messages to residents",
+        "user_or_operator_consequence": "Residents do not receive important water quality advisories",
+        "assumptions": [
+          "Address mapping is not accurate or up-to-date"
+        ],
+        "validation_test": "Test notice delivery with simulated address data and verify message receipt"
+      },
+      {
+        "rank": 5,
+        "title": "Limited Internet Access",
+        "trigger": "Residents have limited or no internet access",
+        "mechanism": "Residents are unable to access water quality information through the dashboard",
+        "user_or_operator_consequence": "Residents are not informed about water quality issues",
+        "assumptions": [
+          "Alternative access methods are not available"
+        ],
+        "validation_test": "Test dashboard accessibility with limited internet connection and verify alternative access methods"
+      }
+    ]
+  },
+  "cached": false,
+  "exact_model": "llama-3.3-70b-instruct"
+}

@@ -334,6 +334,11 @@ def evaluate_single_run(record: dict[str, Any], product_brief: dict[str, Any]) -
     avg_triad = sum(tr["score"] for tr in triad_results) / 5.0
     tax_score = tax_result["score"]
 
+    quant_metric_rate = sum(1 for t in test_results if t["has_metric"]) / 5.0
+    fluff_rate = sum(1 for s in spec_results if s["is_fluff"]) / 5.0
+    elapsed_seconds = float(record.get("elapsed_seconds") or 0.0)
+    cost_usd = float(record.get("cost_usd") or 0.0)
+
     # Composite Heuristic Index (weights: Causal 30%, Test 25%, Specificity 20%, Taxonomy 15%, Structure 10%)
     composite = (
         0.30 * avg_causal
@@ -355,6 +360,11 @@ def evaluate_single_run(record: dict[str, Any], product_brief: dict[str, Any]) -
         "structural_separation_score": round(avg_triad, 2),
         "avg_steps": round(avg_steps, 2),
         "cascading_ratio": round(cascading_ratio, 4),
+        "quant_metric_rate": round(quant_metric_rate, 4),
+        "fluff_rate": round(fluff_rate, 4),
+        "covered_categories": tax_result["covered_categories"],
+        "elapsed_seconds": round(elapsed_seconds, 2),
+        "cost_usd": round(cost_usd, 6),
         "entropy": tax_result["normalized_entropy"],
         "coverage_ratio": tax_result["coverage_ratio"],
     }
@@ -388,7 +398,7 @@ def run_heuristic_evaluation(
             print(f"Error evaluating {f}: {e}")
 
     # Group and aggregate by model_key
-    model_keys = ["gemini", "gpt-oss", "prism", "prism-pipeline", "sonnet", "opus"]
+    model_keys = ["prism", "prism-no-help", "llama-3.3-70b-instruct", "gemini", "gpt-oss", "sonnet", "opus"]
     from benchmarks.run_benchmark_50 import MODEL_SPECS
 
     model_aggregates = {}
@@ -406,6 +416,12 @@ def run_heuristic_evaluation(
         steps = sum(s["avg_steps"] for s in m_scores) / float(n)
         casc = sum(s["cascading_ratio"] for s in m_scores) / float(n)
         ent = sum(s["entropy"] for s in m_scores) / float(n)
+        q_metric = sum(s.get("quant_metric_rate", 0.0) for s in m_scores) / float(n)
+        fluff = sum(s.get("fluff_rate", 0.0) for s in m_scores) / float(n)
+        cov_cats = sum(s.get("covered_categories", 0.0) for s in m_scores) / float(n)
+        elapsed = sum(s.get("elapsed_seconds", 0.0) for s in m_scores) / float(n)
+        total_time = sum(s.get("elapsed_seconds", 0.0) for s in m_scores)
+        cost = sum(s.get("cost_usd", 0.0) for s in m_scores) / float(n)
 
         model_aggregates[m] = {
             "display_name": MODEL_SPECS[m]["display_name"],
@@ -420,6 +436,12 @@ def run_heuristic_evaluation(
             "average_causal_steps": round(steps, 2),
             "cascading_ratio": round(casc, 4),
             "normalized_entropy": round(ent, 4),
+            "quant_metric_rate": round(q_metric, 4),
+            "fluff_rate": round(fluff, 4),
+            "covered_categories": round(cov_cats, 2),
+            "avg_elapsed_seconds": round(elapsed, 2),
+            "total_time_seconds": round(total_time, 2),
+            "avg_cost_usd": round(cost, 6),
         }
 
     out_json = results_dir / f"{output_prefix}.json"
@@ -436,14 +458,32 @@ def run_heuristic_evaluation(
 
     out_md = results_dir / f"{output_prefix}.md"
     md_lines = [
-        f"# Deterministic Heuristic Evaluation Scores ({len(scored_records)} runs)",
+        f"# Deterministic Evaluation Summary ({len(scored_records)} runs)",
+        "",
+        "## 1. Actual Real-World Numbers (Physical Metrics)",
+        "",
+        "| Rank | System | Evaluated Runs | Mean Causal Steps | Cascading Ratio (% multi-step) | Categories Covered (/6) | Quant Metric Tests (%) | Fluff Cliché Rate (%) | Avg Latency (s) | Avg Cost ($) |",
+        "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ]
+
+    ranked = sorted(model_aggregates.items(), key=lambda kv: kv[1]["composite_score"], reverse=True)
+    for rank, (m, a) in enumerate(ranked, 1):
+        md_lines.append(
+            f"| **{rank}** | **{a['display_name']}** | {a['evaluated_runs']} | "
+            f"{a['average_causal_steps']:.2f} | {a['cascading_ratio']*100:.1f}% | "
+            f"{a['covered_categories']:.2f} / 6 | {a['quant_metric_rate']*100:.1f}% | "
+            f"{a['fluff_rate']*100:.1f}% | {a['avg_elapsed_seconds']:.1f}s | "
+            f"${a['avg_cost_usd']:.4f} |"
+        )
+    md_lines.append("")
+
+    md_lines.extend([
+        "## 2. Heuristic Composite Leaderboard (0-100 Standardized)",
         "",
         "| Rank | System | Evaluated Runs | **Composite Score (0-100)** | Causal Depth | Test Falsifiability | Taxonomy Diversity | Specificity | Cascading Ratio |",
         "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-    ]
+    ])
 
-    # Rank by composite score
-    ranked = sorted(model_aggregates.items(), key=lambda kv: kv[1]["composite_score"], reverse=True)
     for rank, (m, a) in enumerate(ranked, 1):
         md_lines.append(
             f"| **{rank}** | **{a['display_name']}** | {a['evaluated_runs']} | "

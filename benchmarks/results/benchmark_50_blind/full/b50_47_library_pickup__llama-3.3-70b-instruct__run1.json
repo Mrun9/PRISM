@@ -1,0 +1,84 @@
+{
+  "product_id": "b50_47_library_pickup",
+  "product_name": "Library Hold Pickup",
+  "model_key": "llama-3.3-70b-instruct",
+  "exact_model_name": "llama-3.3-70b-instruct",
+  "display_name": "llama-3.3-70b-instruct",
+  "settings": {
+    "temperature": 0.2,
+    "max_tokens": 2048
+  },
+  "run_number": 1,
+  "timestamp": "2026-11-20T01:54:12Z",
+  "elapsed_seconds": 20.06,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": {
+    "completion_tokens": 469,
+    "prompt_tokens": 514,
+    "total_tokens": 983
+  },
+  "cost_usd": 0.000674,
+  "raw_response": "```\n{\n  \"product_id\": \"b50_47_library_pickup\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Missed Pickup Window\",\n      \"trigger\": \"Patron fails to collect item within pickup window\",\n      \"mechanism\": \"Item is removed from self-service shelf\",\n      \"user_or_operator_consequence\": \"Patron must re-request item\",\n      \"assumptions\": [\"Patron has limited time to collect item\"],\n      \"validation_test\": \"Test patron pickup within and outside pickup window\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Incorrect Item Retrieval\",\n      \"trigger\": \"Patron scans wrong code\",\n      \"mechanism\": \"Incorrect item is collected\",\n      \"user_or_operator_consequence\": \"Patron receives wrong item\",\n      \"assumptions\": [],\n      \"validation_test\": \"Test scanning incorrect code\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Shelf Capacity Exceeded\",\n      \"trigger\": \"Too many items held at self-service shelf\",\n      \"mechanism\": \"Items are not available for pickup\",\n      \"user_or_operator_consequence\": \"Patron cannot collect item\",\n      \"assumptions\": [\"Shelf capacity is limited\"],\n      \"validation_test\": \"Test shelf capacity with multiple held items\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Hold Notification Failure\",\n      \"trigger\": \"Patron does not receive hold notification\",\n      \"mechanism\": \"Patron is not aware item is ready\",\n      \"user_or_operator_consequence\": \"Patron misses pickup window\",\n      \"assumptions\": [\"Patron relies on notification\"],\n      \"validation_test\": \"Test hold notification delivery\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Branch Hour Confusion\",\n      \"trigger\": \"Patron visits outside branch opening hours\",\n      \"mechanism\": \"Self-service shelf is inaccessible\",\n      \"user_or_operator_consequence\": \"Patron cannot collect item\",\n      \"assumptions\": [\"Branch hours vary\"],\n      \"validation_test\": \"Test patron visit outside branch hours\"\n    }\n  ]\n}\n```",
+  "parsed_json": {
+    "product_id": "b50_47_library_pickup",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Missed Pickup Window",
+        "trigger": "Patron fails to collect item within pickup window",
+        "mechanism": "Item is removed from self-service shelf",
+        "user_or_operator_consequence": "Patron must re-request item",
+        "assumptions": [
+          "Patron has limited time to collect item"
+        ],
+        "validation_test": "Test patron pickup within and outside pickup window"
+      },
+      {
+        "rank": 2,
+        "title": "Incorrect Item Retrieval",
+        "trigger": "Patron scans wrong code",
+        "mechanism": "Incorrect item is collected",
+        "user_or_operator_consequence": "Patron receives wrong item",
+        "assumptions": [],
+        "validation_test": "Test scanning incorrect code"
+      },
+      {
+        "rank": 3,
+        "title": "Shelf Capacity Exceeded",
+        "trigger": "Too many items held at self-service shelf",
+        "mechanism": "Items are not available for pickup",
+        "user_or_operator_consequence": "Patron cannot collect item",
+        "assumptions": [
+          "Shelf capacity is limited"
+        ],
+        "validation_test": "Test shelf capacity with multiple held items"
+      },
+      {
+        "rank": 4,
+        "title": "Hold Notification Failure",
+        "trigger": "Patron does not receive hold notification",
+        "mechanism": "Patron is not aware item is ready",
+        "user_or_operator_consequence": "Patron misses pickup window",
+        "assumptions": [
+          "Patron relies on notification"
+        ],
+        "validation_test": "Test hold notification delivery"
+      },
+      {
+        "rank": 5,
+        "title": "Branch Hour Confusion",
+        "trigger": "Patron visits outside branch opening hours",
+        "mechanism": "Self-service shelf is inaccessible",
+        "user_or_operator_consequence": "Patron cannot collect item",
+        "assumptions": [
+          "Branch hours vary"
+        ],
+        "validation_test": "Test patron visit outside branch hours"
+      }
+    ]
+  },
+  "cached": false,
+  "exact_model": "llama-3.3-70b-instruct"
+}

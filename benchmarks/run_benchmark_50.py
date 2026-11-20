@@ -79,6 +79,7 @@ PRICING_PER_1M = {
     "gpt-oss-120b-medium": {"input": 0.60, "output": 1.80},
     "llama-3.3-70b-instruct": {"input": 0.59, "output": 0.79},
     "prism-input-only": {"input": 0.59, "output": 0.79},
+    "prism-research-enabled": {"input": 0.59, "output": 0.79},
 }
 
 
@@ -292,6 +293,104 @@ def run_navigator_prompt(
         }
 
 
+def run_prism_research_run(product_dict: dict[str, Any]) -> dict[str, Any]:
+    from prism.contracts.product import ProductIdea
+    from prism.contracts.budget import RunBudget
+    from prism.memory.evidence_store import EvidenceStore
+    from prism.tools.web_search import WebSearchTool
+    from prism.tools.evidence_pool_search import EvidencePoolSearchTool
+    from prism.providers.navigator import NavigatorProvider
+    from benchmarks.run_evals import run_prism_track
+
+    load_env()
+    prod = ProductIdea(**product_dict)
+    provider = NavigatorProvider()
+    budget = RunBudget()
+    local_pool = _REPO_ROOT / "data" / "prism_evidence.db"
+    store = EvidenceStore(local_pool)
+    search_tool = WebSearchTool(backend="serper", max_queries=3, max_pages=2)
+    pool_tool = EvidencePoolSearchTool(store)
+
+    t0 = time.time()
+    try:
+        scorecard = run_prism_track(
+            product=prod,
+            provider=provider,
+            evidence_store=store,
+            search_tool=search_tool,
+            budget=budget,
+            pool_tool=pool_tool,
+        )
+        elapsed = time.time() - t0
+        raw_report = scorecard.trace.get("audited_report", {})
+        risks_to_val = raw_report.get("risks_to_validate", [])
+        trajectories = {t["id"]: t for t in raw_report.get("trajectories", [])}
+        assumptions = {a["id"]: a for a in raw_report.get("assumptions", [])}
+
+        formatted_risks = []
+        for rank, r in enumerate(risks_to_val[:5], 1):
+            traj = trajectories.get(r.get("associated_trajectory_id", ""), {})
+            steps = traj.get("steps", [])
+            trigger = steps[0].get("event_description", r.get("title", "")) if steps else r.get("title", "")
+            mechanism = " -> ".join(
+                f"{s.get('actor', '')}: {s.get('event_description', '')}"
+                for s in steps
+            ) or r.get("question_to_validate", "")
+            consequence = steps[-1].get("direct_consequence", "") if steps else r.get("question_to_validate", "")
+            target_assump = assumptions.get(traj.get("target_assumption_id", ""), {})
+            assump_text = [target_assump.get("statement", "")] if target_assump else []
+            val_test = r.get("recommended_experiment", {}).get("setup_description", "") or r.get("critical_metric", "")
+
+            formatted_risks.append({
+                "rank": rank,
+                "title": r.get("title", f"Risk {rank}"),
+                "trigger": trigger,
+                "mechanism": mechanism,
+                "user_or_operator_consequence": consequence,
+                "assumptions": assump_text,
+                "validation_test": val_test,
+            })
+
+        while len(formatted_risks) < 5:
+            idx = len(formatted_risks) + 1
+            formatted_risks.append({
+                "rank": idx,
+                "title": f"Residual Risk {idx}",
+                "trigger": "Unexpected boundary condition",
+                "mechanism": "System experiences unhandled operating state",
+                "user_or_operator_consequence": "Operational degradation",
+                "assumptions": ["Normal operating assumptions may be violated"],
+                "validation_test": "Boundary stress test",
+            })
+
+        formatted_obj = {
+            "product_id": prod.id,
+            "risks": formatted_risks,
+        }
+
+        token_usage = {
+            "prompt_tokens": scorecard.trace.get("budget_usage", {}).get("total_tokens_used", 0),
+            "completion_tokens": 0,
+            "total_tokens": scorecard.trace.get("budget_usage", {}).get("total_tokens_used", 0),
+        }
+
+        return {
+            "status": "success",
+            "raw_response": json.dumps(formatted_obj, indent=2),
+            "elapsed_seconds": elapsed,
+            "token_usage": token_usage,
+            "pipeline_trace": scorecard.trace,
+        }
+    except Exception as e:
+        return {
+            "status": "error",
+            "raw_response": "",
+            "elapsed_seconds": time.time() - t0,
+            "error": str(e),
+            "token_usage": None,
+        }
+
+
 def run_prism_pipeline_run(product_dict: dict[str, Any]) -> dict[str, Any]:
     from prism.contracts.product import ProductIdea
     from prism.contracts.budget import RunBudget
@@ -423,17 +522,23 @@ MODEL_SPECS = {
         "backend": "navigator",
         "settings": {"temperature": 0.2, "max_tokens": 2048},
     },
-    "prism": {
+    "llama-3.3-70b-instruct": {
         "display_name": "llama-3.3-70b-instruct",
         "exact_model": "llama-3.3-70b-instruct",
         "backend": "navigator",
         "settings": {"temperature": 0.2, "max_tokens": 2048},
     },
-    "prism-pipeline": {
-        "display_name": "PRISM",
+    "prism-no-help": {
+        "display_name": "PRISM-no_help",
         "exact_model": "prism-input-only",
-        "backend": "prism_pipeline",
+        "backend": "prism_pipeline_no_help",
         "settings": {"mode": "input-only", "evidence_pool": False, "web_search": False},
+    },
+    "prism": {
+        "display_name": "PRISM",
+        "exact_model": "prism-research-enabled",
+        "backend": "prism_research",
+        "settings": {"mode": "research-enabled", "evidence_pool": True, "web_search": True},
     },
 }
 
@@ -476,8 +581,10 @@ def run_single_benchmark_case(
             temperature=settings.get("temperature", 0.2),
             max_tokens=settings.get("max_tokens", 2048),
         )
-    elif backend == "prism_pipeline":
+    elif backend in ("prism_pipeline", "prism_pipeline_no_help"):
         call_res = run_prism_pipeline_run(product)
+    elif backend == "prism_research":
+        call_res = run_prism_research_run(product)
     else:
         raise ValueError(f"Unknown backend: {backend}")
 
@@ -727,7 +834,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark Product Risk Discovery across LLMs and PRISM")
     parser.add_argument("--pilot", action="store_true", help="Run 3 pilot products only")
     parser.add_argument("--count", type=int, default=None, help="Number of products to run")
-    parser.add_argument("--models", nargs="+", default=["gemini", "sonnet", "opus", "gpt-oss", "prism"], help="Models to benchmark")
+    parser.add_argument("--models", nargs="+", default=["gemini", "sonnet", "opus", "gpt-oss", "llama-3.3-70b-instruct", "prism-no-help", "prism"], help="Models to benchmark")
     parser.add_argument("--output-dir", type=Path, default=_REPO_ROOT / "benchmarks" / "results" / "benchmark_50_blind")
     parser.add_argument("--run-number", type=int, default=1)
     parser.add_argument("--workers", type=int, default=4, help="Number of concurrent worker threads")
@@ -743,10 +850,10 @@ def main() -> None:
         out_dir = args.output_dir / "pilot"
     elif args.count:
         selected_products = all_products[: args.count]
-        out_dir = args.output_dir / f"subset_{args.count}"
+        out_dir = args.output_dir if args.output_dir.name == "full" else args.output_dir / f"subset_{args.count}"
     else:
         selected_products = all_products
-        out_dir = args.output_dir / "full"
+        out_dir = args.output_dir if args.output_dir.name == "full" else args.output_dir / "full"
 
     run_benchmark_suite(
         products=selected_products,
