@@ -363,6 +363,8 @@ def evaluate_single_run(record: dict[str, Any], product_brief: dict[str, Any]) -
 def run_heuristic_evaluation(
     results_dir: Path,
     briefs_path: Path,
+    target_product_ids: list[str] | None = None,
+    output_prefix: str = "heuristic_judge_scores",
 ) -> dict[str, Any]:
     with open(briefs_path, encoding="utf-8") as fp:
         briefs_data = json.load(fp)
@@ -377,6 +379,8 @@ def run_heuristic_evaluation(
             if data.get("status") != "success":
                 continue
             pid = data.get("product_id")
+            if target_product_ids is not None and pid not in target_product_ids:
+                continue
             brief = briefs_by_id.get(pid, {})
             score_dict = evaluate_single_run(data, brief)
             scored_records.append(score_dict)
@@ -418,7 +422,7 @@ def run_heuristic_evaluation(
             "normalized_entropy": round(ent, 4),
         }
 
-    out_json = results_dir / "heuristic_judge_scores.json"
+    out_json = results_dir / f"{output_prefix}.json"
     with open(out_json, "w", encoding="utf-8") as fp:
         json.dump(
             {
@@ -430,7 +434,7 @@ def run_heuristic_evaluation(
             indent=2,
         )
 
-    out_md = results_dir / "heuristic_judge_scores.md"
+    out_md = results_dir / f"{output_prefix}.md"
     md_lines = [
         f"# Deterministic Heuristic Evaluation Scores ({len(scored_records)} runs)",
         "",
@@ -473,9 +477,37 @@ def main() -> None:
         type=Path,
         default=_REPO_ROOT / "resources" / "datasets" / "benchmark_inputs_50.json",
     )
+    parser.add_argument(
+        "--count",
+        type=int,
+        default=None,
+        help="Number of products from the start of the dataset to evaluate",
+    )
+    parser.add_argument(
+        "--until",
+        type=str,
+        default=None,
+        help="Evaluate up to and including this product ID",
+    )
     args = parser.parse_args()
 
-    run_heuristic_evaluation(args.results_dir, args.briefs)
+    with open(args.briefs, encoding="utf-8") as fp:
+        all_briefs = json.load(fp).get("benchmark_products", [])
+
+    target_ids = None
+    prefix = "heuristic_judge_scores"
+    if args.until:
+        target_ids = []
+        for b in all_briefs:
+            target_ids.append(b["id"])
+            if b["id"] == args.until:
+                break
+        prefix = f"heuristic_judge_scores_{len(target_ids)}_products"
+    elif args.count:
+        target_ids = [b["id"] for b in all_briefs[: args.count]]
+        prefix = f"heuristic_judge_scores_{args.count}_products"
+
+    run_heuristic_evaluation(args.results_dir, args.briefs, target_product_ids=target_ids, output_prefix=prefix)
 
 
 if __name__ == "__main__":
