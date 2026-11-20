@@ -424,13 +424,13 @@ MODEL_SPECS = {
         "settings": {"temperature": 0.2, "max_tokens": 2048},
     },
     "prism": {
-        "display_name": "PRISM (Llama 3.3 70B Direct)",
+        "display_name": "llama-3.3-70b-instruct",
         "exact_model": "llama-3.3-70b-instruct",
         "backend": "navigator",
         "settings": {"temperature": 0.2, "max_tokens": 2048},
     },
     "prism-pipeline": {
-        "display_name": "PRISM Input-Only Pipeline",
+        "display_name": "PRISM",
         "exact_model": "prism-input-only",
         "backend": "prism_pipeline",
         "settings": {"mode": "input-only", "evidence_pool": False, "web_search": False},
