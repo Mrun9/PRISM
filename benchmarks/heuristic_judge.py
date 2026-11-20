@@ -396,11 +396,16 @@ def run_heuristic_evaluation(
         cost_avg = sum(s.get("cost_usd", 0.0) for s in m_scores) / float(n_products)
         cost_total = sum(s.get("cost_usd", 0.0) for s in m_scores)
 
+        max_risks_prod = max(len(s.get("steps", [])) for s in m_scores) if m_scores else 0
+        min_risks_prod = min(len(s.get("steps", [])) for s in m_scores) if m_scores else 0
+
         model_aggregates[m] = {
             "display_name": MODEL_SPECS[m]["display_name"],
             "exact_model": MODEL_SPECS[m]["exact_model"],
             "evaluated_products": n_products,
-            "evaluated_risks": total_risks,
+            "total_risks_generated": total_risks,
+            "max_risks_per_product": max_risks_prod,
+            "min_risks_per_product": min_risks_prod,
             "mode_causal_steps": mode_step,
             "step_distribution": dict(step_counter),
             "cascading_ratio": round(cascading_ratio, 4),
@@ -431,8 +436,8 @@ def run_heuristic_evaluation(
         "",
         "## Real-World Physical Metrics (No Synthetic 1-100 Scores)",
         "",
-        "| Rank | System | Evaluated Runs | Mode Causal Depth (steps) | Cascading Ratio (% multi-step) | Mode Categories Covered (/6) | Brief Entity Grounding (terms/risk) | Avg Latency (s) | Cost / Product | Total Cost |",
-        "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Rank | System | Evaluated Products | Total Risks Generated | Max Risks / Product | Mode Causal Depth (steps) | Cascading Ratio (% multi-step) | Mode Categories Covered (/6) | Brief Entity Grounding (terms/risk) | Avg Latency (s) | Cost / Product | Total Cost |",
+        "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
 
     # Rank by Cascading Ratio (deepest causal failure discovery)
@@ -440,6 +445,7 @@ def run_heuristic_evaluation(
     for rank, (m, a) in enumerate(ranked, 1):
         md_lines.append(
             f"| **{rank}** | **{a['display_name']}** | {a['evaluated_products']} | "
+            f"{a['total_risks_generated']} | {a['max_risks_per_product']} | "
             f"**{a['mode_causal_steps']} step{'s' if a['mode_causal_steps'] > 1 else ''}** | "
             f"**{a['cascading_ratio']*100:.1f}%** | "
             f"{a['mode_categories_covered']} / 6 | "
