@@ -1002,44 +1002,259 @@ async function followRun(id, version) {
 async function history(version) {
   const jobs = await api('/api/runs');
   if (version !== routeVersion) return;
-  document.title = 'Projects & History — PRISM';
+  document.title = 'Saved Projects — PRISM';
+
+  const completedCount = jobs.filter((j) => j.status === 'completed').length;
+  const runningCount = jobs.filter((j) => ['running', 'queued'].includes(j.status)).length;
 
   shell(
     'history',
     `
     <div class="history-view-container">
-      <div class="view-header-row">
-        <div>
-          <span class="subhead-small">WORKSPACE STORAGE</span>
-          <h1 tabindex="-1">Saved Projects</h1>
-          <p class="muted">Review your saved analyses.</p>
+      <div class="history-header-card">
+        <div class="history-header-left">
+          <div class="history-eyebrow-row">
+            <span class="subhead-small">WORKSPACE STORAGE</span>
+            <span class="history-count-badge">${jobs.length} Saved Analysis${jobs.length === 1 ? '' : 'es'}</span>
+          </div>
+          <h1 class="history-title" tabindex="-1">Saved Projects</h1>
+          <p class="history-subtitle">Browse, search, and reopen your saved product investigations, causal risk models, and verification traces.</p>
         </div>
-        ${buttonLink('New Analysis', '/workspace')}
+        <div class="history-header-actions">
+          <a class="history-new-btn" href="/workspace?new=1">
+            ${icon('plus', 16)}
+            <span>New Analysis</span>
+          </a>
+        </div>
       </div>
 
       ${
         jobs.length
           ? `
-      <div class="history-cards-list">
+      <!-- Quick Stats Ribbon -->
+      <div class="history-stats-grid">
+        <div class="history-stat-card">
+          <div class="history-stat-icon-wrap violet">
+            ${icon('folder', 20)}
+          </div>
+          <div class="history-stat-data">
+            <span class="history-stat-label">Total Projects</span>
+            <strong class="history-stat-val">${jobs.length}</strong>
+          </div>
+        </div>
+        <div class="history-stat-card">
+          <div class="history-stat-icon-wrap green">
+            ${icon('check', 20)}
+          </div>
+          <div class="history-stat-data">
+            <span class="history-stat-label">Completed Analyses</span>
+            <strong class="history-stat-val">${completedCount}</strong>
+          </div>
+        </div>
+        <div class="history-stat-card">
+          <div class="history-stat-icon-wrap blue">
+            ${icon('database', 20)}
+          </div>
+          <div class="history-stat-data">
+            <span class="history-stat-label">Evidence Engine</span>
+            <strong class="history-stat-val">Empirical + Web</strong>
+          </div>
+        </div>
+        <div class="history-stat-card">
+          <div class="history-stat-icon-wrap purple">
+            ${icon('cpu', 20)}
+          </div>
+          <div class="history-stat-data">
+            <span class="history-stat-label">Reasoning Engine</span>
+            <strong class="history-stat-val">PRISM Multi-Agent</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search and Filter Bar -->
+      <div class="history-controls-bar">
+        <div class="history-search-wrap">
+          <span class="history-search-icon">${icon('search', 16)}</span>
+          <input type="search" id="project-search-input" class="history-search-input" placeholder="Search saved projects by name, features, or keywords..." aria-label="Search saved projects" autocomplete="off" />
+          <button id="project-search-clear" class="history-search-clear" style="display: none;" title="Clear search">${icon('close', 14)}</button>
+        </div>
+        <div class="history-filters-wrap">
+          <button class="history-filter-pill active" data-filter="all">All (${jobs.length})</button>
+          <button class="history-filter-pill" data-filter="completed">Completed (${completedCount})</button>
+          ${runningCount > 0 ? `<button class="history-filter-pill" data-filter="running">In Progress (${runningCount})</button>` : ''}
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="history-projects-grid">
         ${jobs
-          .map(
-            (j) => `
-          <a class="history-card" href="/workspace?run=${esc(j.id)}">
-            <span class="history-icon">${icon('file', 20)}</span>
-            <div class="history-info">
-              <h3>${esc(j.product.name)}</h3>
-              <p class="muted small">${esc(date(j.created_at))} · ${j.provider === 'mock' ? 'Offline smoke test' : human(j.provider)} · ${esc(human(j.web_search))} search</p>
+          .map((j) => {
+            const prod = j.product || {};
+            const personasCount = (prod.target_personas || []).length;
+            const featuresCount = (prod.features || []).length;
+            const desc =
+              prod.one_liner ||
+              (prod.description
+                ? short(prod.description, 160)
+                : 'Interactive PRISM product risk investigation and counterfactual verification model.');
+            const searchTerms = [
+              prod.name,
+              prod.one_liner,
+              prod.description,
+              j.provider,
+              j.web_search,
+              j.status,
+              j.id,
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase();
+
+            return `
+          <article class="history-project-card" data-card-id="${esc(j.id)}" data-search="${esc(searchTerms)}" data-status="${esc(j.status)}">
+            <div class="project-card-header">
+              <div class="project-card-icon-title">
+                <div class="project-icon-box">
+                  ${icon('file', 20)}
+                </div>
+                <div>
+                  <h3 class="project-card-name">${esc(prod.name || 'Untitled Analysis')}</h3>
+                  <span class="project-card-date">${icon('history', 13)} ${esc(date(j.created_at))}</span>
+                </div>
+              </div>
+              <span class="project-status-badge ${j.status}">
+                <span class="status-dot"></span>
+                ${esc(human(j.status))}
+              </span>
             </div>
-            <span class="history-status-chip ${j.status}">${esc(human(j.status))}</span>
-            <span class="history-arrow">${icon('arrow', 16)}</span>
-          </a>`
-          )
+
+            <p class="project-card-desc">${esc(desc)}</p>
+
+            <div class="project-spec-pills-row">
+              ${personasCount ? `<span class="proj-spec-pill" title="${personasCount} Personas">${icon('target', 12)} ${personasCount} Persona${personasCount !== 1 ? 's' : ''}</span>` : ''}
+              ${featuresCount ? `<span class="proj-spec-pill" title="${featuresCount} Features">${icon('check', 12)} ${featuresCount} Feature${featuresCount !== 1 ? 's' : ''}</span>` : ''}
+              <span class="proj-spec-pill" title="Evidence Search Backend">${icon('search', 12)} ${esc(human(j.web_search || 'None'))}</span>
+              <span class="proj-spec-pill" title="Reasoning Engine">${icon('cpu', 12)} ${esc(j.provider === 'mock' ? 'Offline' : human(j.provider))}</span>
+            </div>
+
+            <div class="project-card-footer">
+              <span class="project-card-id-label">ID: <code>${esc(j.id.slice(0, 16))}...</code></span>
+              <a href="/workspace?run=${esc(j.id)}" class="project-open-link" aria-label="Open ${esc(prod.name)} analysis">
+                <span>Open Analysis</span>
+                ${icon('arrow', 14)}
+              </a>
+            </div>
+          </article>`;
+          })
           .join('')}
+      </div>
+
+      <!-- Empty Search Results Notice -->
+      <div id="projects-search-empty" class="history-search-empty" style="display: none;">
+        <div class="empty-icon">${icon('search', 28)}</div>
+        <h3>No matching projects found</h3>
+        <p>Try searching for a different keyword or reset your filter.</p>
+        <button class="button small-btn" id="reset-search-btn">Clear Search Filter</button>
       </div>`
-          : empty('No runs recorded', 'Run your first product analysis to generate traceable research.', buttonLink('New analysis', '/workspace'))
+          : `
+      <div class="empty-state" style="padding: 64px 24px; background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: var(--radius-lg); text-align: center; max-width: 680px; margin: 40px auto; box-shadow: var(--shadow-subtle);">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: #EDE9FE; color: #6D28D9; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+          ${icon('folder', 32)}
+        </div>
+        <h2 style="font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">No Saved Projects Yet</h2>
+        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6; max-width: 440px; margin: 0 auto 24px;">Run your first product analysis in the PRISM workspace to extract implicit assumptions, search live empirical recall cases, and generate counterfactual risk models.</p>
+        <a class="button primary" href="/workspace?new=1" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; font-size: 15px; border-radius: 8px; text-decoration: none;">
+          ${icon('plus', 16)}
+          <span>Start New Analysis</span>
+        </a>
+      </div>`
       }
     </div>`
   );
+
+  if (jobs.length) {
+    initHistoryInteractivity();
+  }
+}
+
+function initHistoryInteractivity() {
+  const searchInput = document.querySelector('#project-search-input');
+  const searchClear = document.querySelector('#project-search-clear');
+  const resetBtn = document.querySelector('#reset-search-btn');
+  const filterPills = document.querySelectorAll('.history-filter-pill');
+  const cards = document.querySelectorAll('.history-project-card');
+  const emptyNotice = document.querySelector('#projects-search-empty');
+
+  let activeFilter = 'all';
+
+  function applyFilters() {
+    const q = (searchInput?.value || '').toLowerCase().trim();
+    if (searchClear) {
+      searchClear.style.display = q ? 'flex' : 'none';
+    }
+
+    let visibleCount = 0;
+    cards.forEach((card) => {
+      const searchData = card.dataset.search || '';
+      const status = card.dataset.status || '';
+
+      const matchesSearch = !q || searchData.includes(q);
+      const matchesFilter =
+        activeFilter === 'all' ||
+        (activeFilter === 'completed' && status === 'completed') ||
+        (activeFilter === 'running' && ['running', 'queued'].includes(status));
+
+      if (matchesSearch && matchesFilter) {
+        card.style.display = '';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    if (emptyNotice) {
+      emptyNotice.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
+
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      applyFilters();
+      searchInput?.focus();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      activeFilter = 'all';
+      filterPills.forEach((p) => p.classList.toggle('active', p.dataset.filter === 'all'));
+      applyFilters();
+      searchInput?.focus();
+    });
+  }
+
+  filterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeFilter = pill.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  cards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const runId = card.dataset.cardId;
+      if (runId) navigate(`/workspace?run=${encodeURIComponent(runId)}`);
+    });
+  });
 }
 
 // ---------------------------------------------------------------- Benchmarks View
