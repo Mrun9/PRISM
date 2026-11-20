@@ -436,8 +436,8 @@ def run_heuristic_evaluation(
         "",
         "## Real-World Physical Metrics (No Synthetic 1-100 Scores)",
         "",
-        "| Rank | System | Evaluated Products | Total Risks Generated | Max Risks / Product | Mode Causal Depth (steps) | Cascading Ratio (% multi-step) | Mode Categories Covered (/6) | Brief Entity Grounding (terms/risk) | Avg Latency (s) | Cost / Product | Total Cost |",
-        "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Rank | System | Evaluated Products | Mode Causal Depth (steps) | Cascading Ratio (% multi-step) | Mode Categories Covered (/6) | Avg Latency (s) | Cost / Product | Total Cost |",
+        "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
 
     # Rank by Cascading Ratio (deepest causal failure discovery)
@@ -445,11 +445,9 @@ def run_heuristic_evaluation(
     for rank, (m, a) in enumerate(ranked, 1):
         md_lines.append(
             f"| **{rank}** | **{a['display_name']}** | {a['evaluated_products']} | "
-            f"{a['total_risks_generated']} | {a['max_risks_per_product']} | "
             f"**{a['mode_causal_steps']} step{'s' if a['mode_causal_steps'] > 1 else ''}** | "
             f"**{a['cascading_ratio']*100:.1f}%** | "
             f"{a['mode_categories_covered']} / 6 | "
-            f"{a['grounding_terms_per_risk']:.1f} terms | "
             f"{a['avg_elapsed_seconds']:.1f}s | "
             f"${a['avg_cost_usd']:.4f} | "
             f"${a['total_cost_usd']:.4f} |"
@@ -463,7 +461,7 @@ def run_heuristic_evaluation(
     print(f"Summary JSON: {out_json}")
     print(f"Summary MD:   {out_md}\n")
     for rank, (m, a) in enumerate(ranked, 1):
-        print(f"  #{rank}: {a['display_name']:<30} Mode Steps: {a['mode_causal_steps']} | Cascading: {a['cascading_ratio']*100:.1f}% | Mode Cats: {a['mode_categories_covered']}/6 | Grounding: {a['grounding_terms_per_risk']} terms/risk | Latency: {a['avg_elapsed_seconds']}s")
+        print(f"  #{rank}: {a['display_name']:<30} Mode Steps: {a['mode_causal_steps']} | Cascading: {a['cascading_ratio']*100:.1f}% | Mode Cats: {a['mode_categories_covered']}/6 | Latency: {a['avg_elapsed_seconds']}s")
 
     return model_aggregates
 
