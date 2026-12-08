@@ -1,0 +1,1589 @@
+{
+  "product_id": "b50_20_intern_match",
+  "product_name": "Internship Match Portal",
+  "started_at": "2026-12-08T15:55:40.319789+00:00",
+  "completed_at": "2026-12-08T15:56:39.521576+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 59.11017918586731,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "site:trustpilot.com OR site:reviews.io 'linkedin' OR 'professional networking' 'profile outdated' OR 'information inaccurate' OR 'maintenance issues'",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "(site:trustpilot.com OR site:reviews.io) AND (internship matching OR professional networking) AND (profile outdated OR information inaccurate OR maintenance issues)",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Students will keep their profiles up-to-date with current availability and skills. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Internship Match Portal Students will keep their profiles up-to-date with current availability and skills.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Internship Match Portal Employers will manually update their availability in a timely manner, especially during term starts when application bursts occur.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Internship Match Portal Students and employers can easily navigate the platform and understand the status of their applications or role postings.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Internship Match Portal Students will trust the ranking algorithm to provide relevant matches, despite potential false alarms or mismatches.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "site:trustpilot.com OR site:reviews.io 'linkedin' OR 'professional networking' 'profile outdated' OR 'information inaccurate' OR 'maintenance issues'",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "(site:trustpilot.com OR site:reviews.io) AND (internship matching OR professional networking) AND (profile outdated OR information inaccurate OR maintenance issues)",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Students will keep their profiles up-to-date with current availability and skills. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+    "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 2,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 11443,
+    "completion_tokens": 10500,
+    "total_tokens": 21943,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_20_intern_match\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and\",\n      \"trigger\": \"Validate: Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and\\\", how many of 10 completed controlled trials exhibit \\\"Wasted time and resources on unqualified candidates\\\" when testing the assumption \\\"Students will keep their profiles up-to-date with current availability and skills.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and\\\", how many of 10 completed controlled trials exhibit \\\"Wasted time and resources on unqualified candidates\\\" when testing the assumption \\\"Students will keep their profiles up-to-date with current availability and skills.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will keep their profiles up-to-date with current availability and skills.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Fails to update profile; observe: Inaccurate matching and scheduling. 2. Actor: Employer; event: Receives inaccurate matches; observe: Wasted time and resources on unqualified candidates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Wasted time and resources on unqualified candidates\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Employers fail to manually update their availability in a timely manner, especially during term starts when application\",\n      \"trigger\": \"Validate: Employers fail to manually update their availability in a timely manner, especially during term starts when application\",\n      \"mechanism\": \"Under the supplied scenario \\\"Employers fail to manually update their availability in a timely manner, especially during term starts when application\\\", how many of 10 completed controlled trials exhibit \\\"Inefficient matching and scheduling\\\" when testing the assumption \\\"Employers will manually update their availability in a timely manner, especially during term starts when application bursts occur.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Employers fail to manually update their availability in a timely manner, especially during term starts when application\\\", how many of 10 completed controlled trials exhibit \\\"Inefficient matching and scheduling\\\" when testing the assumption \\\"Employers will manually update their availability in a timely manner, especially during term starts when application bursts occur.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Employers will manually update their availability in a timely manner, especially during term starts when application bursts occur.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Employers; event: Fail to update availability; observe: Outdated availability information. 2. Actor: Internship Match Portal; event: Uses outdated availability information; observe: Inefficient matching and scheduling. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Inefficient matching and scheduling\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Students and employers struggle to navigate the platform, leading to frustration and disuse.\",\n      \"trigger\": \"Validate: Students and employers struggle to navigate the platform, leading to frustration and disuse.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students and employers struggle to navigate the platform, leading to frustration and disuse.\\\", how many of 10 completed controlled trials exhibit \\\"Experiences technical difficulties with the application process\\\" when testing the assumption \\\"Students and employers can easily navigate the platform and understand the status of their applications or role postings.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students and employers struggle to navigate the platform, leading to frustration and disuse.\\\", how many of 10 completed controlled trials exhibit \\\"Experiences technical difficulties with the application process\\\" when testing the assumption \\\"Students and employers can easily navigate the platform and understand the status of their applications or role postings.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students and employers can easily navigate the platform and understand the status of their applications or role postings.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Attempts to create a profile; observe: Finds the interface confusing. 2. Actor: Employer; event: Tries to post a role; observe: Has difficulty understanding the required skills and availability fields. 3. Actor: Student; event: Attempts to apply for a role; observe: Experiences technical difficulties with the application process. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Experiences technical difficulties with the application process\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Inter\",\n      \"trigger\": \"Validate: Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Inter\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Inter\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the portal's effectiveness\\\" when testing the assumption \\\"Students will trust the ranking algorithm to provide relevant matches, despite potential false alarms or mismatches.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Inter\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the portal's effectiveness\\\" when testing the assumption \\\"Students will trust the ranking algorithm to provide relevant matches, despite potential false alarms or mismatches.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will trust the ranking algorithm to provide relevant matches, despite potential false alarms or mismatches.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Receives irrelevant internship matches; observe: Loses trust in the ranking algorithm. 2. Actor: Student; event: Experiences repeated mismatches; observe: Becomes frustrated with the portal's effectiveness. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Becomes frustrated with the portal's effectiveness\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Residual Risk 5\",\n      \"trigger\": \"Unexpected boundary condition\",\n      \"mechanism\": \"System experiences unhandled operating state\",\n      \"user_or_operator_consequence\": \"Operational degradation\",\n      \"assumptions\": [\n        \"Normal operating assumptions may be violated\"\n      ],\n      \"validation_test\": \"Boundary stress test\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_20_intern_match_a4e3e297_h_1",
+        "product_id": "b50_20_intern_match",
+        "category": "USER_BEHAVIOR",
+        "statement": "Students will keep their profiles up-to-date with current availability and skills.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_20_intern_match_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_20_intern_match_a4e3e297_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_20_intern_match_a4e3e297_h_2",
+        "product_id": "b50_20_intern_match",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "Employers will manually update their availability in a timely manner, especially during term starts when application bursts occur.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_20_intern_match_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_20_intern_match_a4e3e297_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_20_intern_match_a4e3e297_h_4",
+        "product_id": "b50_20_intern_match",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Students and employers can easily navigate the platform and understand the status of their applications or role postings.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_20_intern_match_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_20_intern_match_a4e3e297_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_20_intern_match_a4e3e297_h_3",
+        "product_id": "b50_20_intern_match",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Students will trust the ranking algorithm to provide relevant matches, despite potential false alarms or mismatches.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_20_intern_match_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_20_intern_match_a4e3e297_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and scheduling issues.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Fails to update profile",
+            "consequence": "Inaccurate matching and scheduling",
+            "impact": "Reduced effectiveness of the Internship Match Portal",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Employer",
+            "event": "Receives inaccurate matches",
+            "consequence": "Wasted time and resources on unqualified candidates",
+            "impact": "Decreased satisfaction with the Internship Match Portal",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_57595efa92dfc056ada53b2d",
+          "psg_73f759cd86425827"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Employers fail to manually update their availability in a timely manner, especially during term starts when application bursts occur.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Employers",
+            "event": "Fail to update availability",
+            "consequence": "Outdated availability information",
+            "impact": "Inaccurate matching and scheduling",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Internship Match Portal",
+            "event": "Uses outdated availability information",
+            "consequence": "Inefficient matching and scheduling",
+            "impact": "Dissatisfied employers and students",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_0b6043bd37858928f509eb30"
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "Students and employers struggle to navigate the platform, leading to frustration and disuse.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Attempts to create a profile",
+            "consequence": "Finds the interface confusing",
+            "impact": "Becomes frustrated and hesitant to continue",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Employer",
+            "event": "Tries to post a role",
+            "consequence": "Has difficulty understanding the required skills and availability fields",
+            "impact": "Posts an incomplete or inaccurate job listing",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Student",
+            "event": "Attempts to apply for a role",
+            "consequence": "Experiences technical difficulties with the application process",
+            "impact": "Gives up on the application and seeks alternative opportunities",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_8e56d5979260ba8e32bf3bb7"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Internship Match Portal.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Receives irrelevant internship matches",
+            "consequence": "Loses trust in the ranking algorithm",
+            "impact": "Decreased usage of the portal",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Student",
+            "event": "Experiences repeated mismatches",
+            "consequence": "Becomes frustrated with the portal's effectiveness",
+            "impact": "Abandons the portal in favor of alternative job search methods",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_fef7b38dd7bcbe464a336464"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_20_intern_match_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_1",
+        "title": "Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to update profile",
+            "actor": "Student",
+            "direct_consequence": "Inaccurate matching and scheduling",
+            "emotional_or_friction_impact": "Reduced effectiveness of the Internship Match Portal",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Receives inaccurate matches",
+            "actor": "Employer",
+            "direct_consequence": "Wasted time and resources on unqualified candidates",
+            "emotional_or_friction_impact": "Decreased satisfaction with the Internship Match Portal",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.71225,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_57595efa92dfc056ada53b2d",
+          "psg_73f759cd86425827"
+        ]
+      },
+      {
+        "id": "b50_20_intern_match_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_2",
+        "title": "Employers fail to manually update their availability in a timely manner, especially during term starts when application",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fail to update availability",
+            "actor": "Employers",
+            "direct_consequence": "Outdated availability information",
+            "emotional_or_friction_impact": "Inaccurate matching and scheduling",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Uses outdated availability information",
+            "actor": "Internship Match Portal",
+            "direct_consequence": "Inefficient matching and scheduling",
+            "emotional_or_friction_impact": "Dissatisfied employers and students",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.64975,
+        "plausibility_score": 0.4693375000000001,
+        "supporting_evidence_ids": [
+          "catalog_0b6043bd37858928f509eb30"
+        ]
+      },
+      {
+        "id": "b50_20_intern_match_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_4",
+        "title": "Students and employers struggle to navigate the platform, leading to frustration and disuse.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to create a profile",
+            "actor": "Student",
+            "direct_consequence": "Finds the interface confusing",
+            "emotional_or_friction_impact": "Becomes frustrated and hesitant to continue",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to post a role",
+            "actor": "Employer",
+            "direct_consequence": "Has difficulty understanding the required skills and availability fields",
+            "emotional_or_friction_impact": "Posts an incomplete or inaccurate job listing",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "Attempts to apply for a role",
+            "actor": "Student",
+            "direct_consequence": "Experiences technical difficulties with the application process",
+            "emotional_or_friction_impact": "Gives up on the application and seeks alternative opportunities",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7195,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_8e56d5979260ba8e32bf3bb7"
+        ]
+      },
+      {
+        "id": "b50_20_intern_match_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_3",
+        "title": "Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Inter",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Receives irrelevant internship matches",
+            "actor": "Student",
+            "direct_consequence": "Loses trust in the ranking algorithm",
+            "emotional_or_friction_impact": "Decreased usage of the portal",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences repeated mismatches",
+            "actor": "Student",
+            "direct_consequence": "Becomes frustrated with the portal's effectiveness",
+            "emotional_or_friction_impact": "Abandons the portal in favor of alternative job search methods",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.631,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_fef7b38dd7bcbe464a336464"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_20_intern_match_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_57595efa92dfc056ada53b2d",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B01HC8M3FW",
+              "title_or_context": "Ingredients seems wholesome and my three cats will eat this sparingly",
+              "content": "I have three cats and they would only eat this grain free turkey food after I mixed it with their other dried food. When mixed, they have been consuming it somewhat although they spend less time at the food bowl than they use to. That can be a good thing as one of them is fat.<br /><br />Attached is a picture of the ingredients and guaranteed analysis (first image). The first eight ingredients are turkey meal, peas, chickpeas, chicken fat, dried whole egg, turkey, suncured alfalfa, flaxseed, etc.  According to the packaging, it's potato free and there's no corn, wheat, soy, or chicken-by-product meal.<br /><br />This food is manufactured by Canidae Corporation and the package seems to allude that it's made in their Brownwood Texas facility but I can't be certain of that because of the way it's worded.  It's also unclear from the packaging where the ingredients are sourced.<br /><br />Also, note that the bag is not &#34;resealable.&#34; Once opened, I have to use a clip to seal the bag and keep the ingredients fresh.<br /><br />Based on the label, the ingredients seem wholesome. However, nowhere on the bag does it say that this food is 100% balanced nutrition for the cat. Instead it says it &#34;is formulated to meet the nutritional levels established by the AAFCO Cat Food Nutrient Profiles for maintenance.&#34; Perhaps that is almost the same thing.<br /><br />This is just one of the foods I will mix with my cats' regular diet as a supplement only since they do not love it. I figured it will help two of my three cats loose weight.<br /><br />UPDATE Dec 23, 2016: I also tried their [[[[ASIN:B01GZTF5IG Under The Sun  Grain Free Kitten, Adult, Senior Indoor Cat Food Made With Farm-Raised Chicken]] and my cats will barely eat that one. Attached is a picture of the ingredients and guaranteed analysis (second image). The first eight ingredients are chicken meal, chickpeas, peas, chicken fat, dried whole egg, chicken, suncured alfalfa, flaxseed, etc.  According to the packaging, it's potato free and there's no corn, wheat, soy, or chicken-by-product meal. My 3 cats are seniors (over 7 years old)  but this is supposed to be for kittens, adults, and seniors.  The label says this food &#34;is formulated to meet the nutritional levels established by the AAFCO Cat Food Nutrient Profiles for all Life Stages.&#34; Once again, my cats do not go crazy over this food. In fact, they like it less than the turkey.<br /><br />UPDATE Dec 25, 2016: I lowered my review one star because now my cats are refusing to eat this food. The ingredients seem wholesome but I am not sure why they dislike it so much. I'm going to have to mix in more of their other food to get them to consume this. Based on the latest results, I'd actually wouldn't purchase this food because even if it's good for them, if they won't eat it, then it is a waste of money.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "2940ac124e6f6824",
+              "harvested_at": "2026-11-16T13:59:41.305340Z"
+            },
+            {
+              "id": "psg_73f759cd86425827",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+              "title_or_context": "[Direct] LinkedIn Networking Pitfalls to Avoid",
+              "content": "is one of the most powerful tools senior executives have to build visibility, attract recruiter attention and open doors to new opportunities. But many still struggle to use it effectively. Over the years working with executives, I’ve noticed five common mistakes that hold people back from truly leveraging LinkedIn’s potential. 1. Using vague or fluffy headlines Headlines like “Passionate leader” or “Experienced professional” might sound impressive but they do not help you show up in recruiter searches. Recruiters type in clear job titles and specific keywords. Your headline needs to include the exact roles and key skills you want to be found for. 2. Neglecting profile optimisation An incomplete or generic profile that lacks relevant keywords and detailed accomplishments will be invisible to recruiters. Your summary and experience sections should clearly reflect your expertise, industry, and achievements with language recruiters use. 3. Ignoring LinkedIn activity Posting infrequently or not engaging with others’ content means fewer people see your name. Regular posting, commenting and sharing relevant insights builds your personal brand and keeps you top of mind in your network. 4. Sending generic connection requests A simple “Let’s connect” without personalisation often gets ignored. Taking a moment to add a meaningful note explaining why you want to connect dramatically incr",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.35,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "19c53a656b0b8d3f",
+              "harvested_at": "2026-12-08T15:56:00.195353Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_57595efa92dfc056ada53b2d",
+          "psg_73f759cd86425827"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_20_intern_match_prism_trajectory_1",
+            "detail": "Unknown: Fails to update profile. Direct consequence: Inaccurate matching and scheduling; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_20_intern_match_prism_trajectory_1",
+            "detail": "Unknown: Receives inaccurate matches. Direct consequence: Wasted time and resources on unqualified candidates; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_20_intern_match_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_0b6043bd37858928f509eb30",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B008S9QSHO",
+              "title_or_context": "had to drill out four holes to match up to ...",
+              "content": "had to drill out four holes to match up to their standard mounting plate pattern.<br /><br />Very flimsy, will have to reinforce with a steel flat. Listed at 14 gauge. The bends don't provide enough additional rigidity.<br /><br />I bought this so I wouldn't have to make my own. still have to mod it.<br /><br />Update: I bought some steel channel and bolted it to the plate to add some rigidity. A lot sturdier now.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "8ad7a3607c6b923f",
+              "harvested_at": "2026-11-16T13:59:41.288384Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_0b6043bd37858928f509eb30"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_20_intern_match_prism_trajectory_2",
+            "detail": "Unknown: Fail to update availability. Direct consequence: Outdated availability information; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_20_intern_match_prism_trajectory_2",
+            "detail": "Unknown: Uses outdated availability information. Direct consequence: Inefficient matching and scheduling; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_20_intern_match_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_8e56d5979260ba8e32bf3bb7",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B01KIXFGQG",
+              "title_or_context": "Can't Travel, Lid Opens Way Too Easily",
+              "content": "Love the design and the handle, but oh man, the lid! The tiny little bump out you use to open it catches easily on things and the lid suction is not strong. It easily pops off and spills. This is really only meant as a nice mug for a stationary spot. I can't travel with it easily.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "6da903c6d9fdce9d",
+              "harvested_at": "2026-11-16T13:59:41.363013Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_8e56d5979260ba8e32bf3bb7"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_20_intern_match_prism_trajectory_3",
+            "detail": "Unknown: Attempts to create a profile. Direct consequence: Finds the interface confusing; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_20_intern_match_prism_trajectory_3",
+            "detail": "Unknown: Tries to post a role. Direct consequence: Has difficulty understanding the required skills and availability fields; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_20_intern_match_prism_trajectory_3",
+            "detail": "Unknown: Attempts to apply for a role. Direct consequence: Experiences technical difficulties with the application process; Cited passage not supplied or step uncited",
+            "step_number": 3
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_20_intern_match_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_fef7b38dd7bcbe464a336464",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B002GNYCJ4",
+              "title_or_context": "the screws do not match a Ruger 10/22 in any ...",
+              "content": "the screws do not match a Ruger 10/22 in any way shape or form.  the size is not the problem--or at least I think that is not the problem.  these screws are far to coarse and will strip your threads.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "936aac23b99658ef",
+              "harvested_at": "2026-11-16T13:59:41.347060Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_fef7b38dd7bcbe464a336464"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_20_intern_match_prism_trajectory_4",
+            "detail": "Unknown: Receives irrelevant internship matches. Direct consequence: Loses trust in the ranking algorithm; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_20_intern_match_prism_trajectory_4",
+            "detail": "Unknown: Experiences repeated mismatches. Direct consequence: Becomes frustrated with the portal's effectiveness; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 7,
+      "retry_attempts": 0,
+      "prompt_tokens": 11443,
+      "completion_tokens": 10500,
+      "evidence_tokens": 1511,
+      "cumulative_evidence_tokens": 1511,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 51.922,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_20_intern_match",
+      "product_name": "Internship Match Portal",
+      "generated_at": "2026-12-08T15:56:39.509663Z",
+      "executive_summary": "4 assumptions supplied; 4 unique scenario hypotheses from 4 explored branches. 0/4 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_20_intern_match_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to update profile. Direct consequence: Inaccurate matching and scheduling; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Receives inaccurate matches. Direct consequence: Wasted time and resources on unqualified candidates; Cited passage not supplied or step uncited\nb50_20_intern_match_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fail to update availability. Direct consequence: Outdated availability information; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Uses outdated availability information. Direct consequence: Inefficient matching and scheduling; Cited passage not supplied or step uncited\nb50_20_intern_match_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Attempts to create a profile. Direct consequence: Finds the interface confusing; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Tries to post a role. Direct consequence: Has difficulty understanding the required skills and availability fields; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Attempts to apply for a role. Direct consequence: Experiences technical difficulties with the application process; Cited passage not supplied or step uncited\nb50_20_intern_match_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Receives irrelevant internship matches. Direct consequence: Loses trust in the ranking algorithm; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences repeated mismatches. Direct consequence: Becomes frustrated with the portal's effectiveness; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_20_intern_match_a4e3e297_h_1",
+          "product_id": "b50_20_intern_match",
+          "category": "USER_BEHAVIOR",
+          "statement": "Students will keep their profiles up-to-date with current availability and skills.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_20_intern_match_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_20_intern_match_a4e3e297_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_20_intern_match_a4e3e297_h_2",
+          "product_id": "b50_20_intern_match",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "Employers will manually update their availability in a timely manner, especially during term starts when application bursts occur.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_20_intern_match_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_20_intern_match_a4e3e297_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_20_intern_match_a4e3e297_h_4",
+          "product_id": "b50_20_intern_match",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Students and employers can easily navigate the platform and understand the status of their applications or role postings.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_20_intern_match_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_20_intern_match_a4e3e297_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_20_intern_match_a4e3e297_h_3",
+          "product_id": "b50_20_intern_match",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Students will trust the ranking algorithm to provide relevant matches, despite potential false alarms or mismatches.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_20_intern_match_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_20_intern_match_a4e3e297_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_0b6043bd37858928f509eb30",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B008S9QSHO",
+          "title_or_context": "had to drill out four holes to match up to ...",
+          "content": "had to drill out four holes to match up to their standard mounting plate pattern.<br /><br />Very flimsy, will have to reinforce with a steel flat. Listed at 14 gauge. The bends don't provide enough additional rigidity.<br /><br />I bought this so I wouldn't have to make my own. still have to mod it.<br /><br />Update: I bought some steel channel and bolted it to the plate to add some rigidity. A lot sturdier now.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "8ad7a3607c6b923f",
+          "harvested_at": "2026-11-16T13:59:41.288384Z"
+        },
+        {
+          "id": "catalog_8e56d5979260ba8e32bf3bb7",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B01KIXFGQG",
+          "title_or_context": "Can't Travel, Lid Opens Way Too Easily",
+          "content": "Love the design and the handle, but oh man, the lid! The tiny little bump out you use to open it catches easily on things and the lid suction is not strong. It easily pops off and spills. This is really only meant as a nice mug for a stationary spot. I can't travel with it easily.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "6da903c6d9fdce9d",
+          "harvested_at": "2026-11-16T13:59:41.363013Z"
+        },
+        {
+          "id": "psg_73f759cd86425827",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+          "title_or_context": "[Direct] LinkedIn Networking Pitfalls to Avoid",
+          "content": "is one of the most powerful tools senior executives have to build visibility, attract recruiter attention and open doors to new opportunities. But many still struggle to use it effectively. Over the years working with executives, I’ve noticed five common mistakes that hold people back from truly leveraging LinkedIn’s potential. 1. Using vague or fluffy headlines Headlines like “Passionate leader” or “Experienced professional” might sound impressive but they do not help you show up in recruiter searches. Recruiters type in clear job titles and specific keywords. Your headline needs to include the exact roles and key skills you want to be found for. 2. Neglecting profile optimisation An incomplete or generic profile that lacks relevant keywords and detailed accomplishments will be invisible to recruiters. Your summary and experience sections should clearly reflect your expertise, industry, and achievements with language recruiters use. 3. Ignoring LinkedIn activity Posting infrequently or not engaging with others’ content means fewer people see your name. Regular posting, commenting and sharing relevant insights builds your personal brand and keeps you top of mind in your network. 4. Sending generic connection requests A simple “Let’s connect” without personalisation often gets ignored. Taking a moment to add a meaningful note explaining why you want to connect dramatically incr",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.35,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "19c53a656b0b8d3f",
+          "harvested_at": "2026-12-08T15:56:00.195353Z"
+        },
+        {
+          "id": "catalog_fef7b38dd7bcbe464a336464",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B002GNYCJ4",
+          "title_or_context": "the screws do not match a Ruger 10/22 in any ...",
+          "content": "the screws do not match a Ruger 10/22 in any way shape or form.  the size is not the problem--or at least I think that is not the problem.  these screws are far to coarse and will strip your threads.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "936aac23b99658ef",
+          "harvested_at": "2026-11-16T13:59:41.347060Z"
+        },
+        {
+          "id": "catalog_57595efa92dfc056ada53b2d",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B01HC8M3FW",
+          "title_or_context": "Ingredients seems wholesome and my three cats will eat this sparingly",
+          "content": "I have three cats and they would only eat this grain free turkey food after I mixed it with their other dried food. When mixed, they have been consuming it somewhat although they spend less time at the food bowl than they use to. That can be a good thing as one of them is fat.<br /><br />Attached is a picture of the ingredients and guaranteed analysis (first image). The first eight ingredients are turkey meal, peas, chickpeas, chicken fat, dried whole egg, turkey, suncured alfalfa, flaxseed, etc.  According to the packaging, it's potato free and there's no corn, wheat, soy, or chicken-by-product meal.<br /><br />This food is manufactured by Canidae Corporation and the package seems to allude that it's made in their Brownwood Texas facility but I can't be certain of that because of the way it's worded.  It's also unclear from the packaging where the ingredients are sourced.<br /><br />Also, note that the bag is not &#34;resealable.&#34; Once opened, I have to use a clip to seal the bag and keep the ingredients fresh.<br /><br />Based on the label, the ingredients seem wholesome. However, nowhere on the bag does it say that this food is 100% balanced nutrition for the cat. Instead it says it &#34;is formulated to meet the nutritional levels established by the AAFCO Cat Food Nutrient Profiles for maintenance.&#34; Perhaps that is almost the same thing.<br /><br />This is just one of the foods I will mix with my cats' regular diet as a supplement only since they do not love it. I figured it will help two of my three cats loose weight.<br /><br />UPDATE Dec 23, 2016: I also tried their [[[[ASIN:B01GZTF5IG Under The Sun  Grain Free Kitten, Adult, Senior Indoor Cat Food Made With Farm-Raised Chicken]] and my cats will barely eat that one. Attached is a picture of the ingredients and guaranteed analysis (second image). The first eight ingredients are chicken meal, chickpeas, peas, chicken fat, dried whole egg, chicken, suncured alfalfa, flaxseed, etc.  According to the packaging, it's potato free and there's no corn, wheat, soy, or chicken-by-product meal. My 3 cats are seniors (over 7 years old)  but this is supposed to be for kittens, adults, and seniors.  The label says this food &#34;is formulated to meet the nutritional levels established by the AAFCO Cat Food Nutrient Profiles for all Life Stages.&#34; Once again, my cats do not go crazy over this food. In fact, they like it less than the turkey.<br /><br />UPDATE Dec 25, 2016: I lowered my review one star because now my cats are refusing to eat this food. The ingredients seem wholesome but I am not sure why they dislike it so much. I'm going to have to mix in more of their other food to get them to consume this. Based on the latest results, I'd actually wouldn't purchase this food because even if it's good for them, if they won't eat it, then it is a waste of money.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "2940ac124e6f6824",
+          "harvested_at": "2026-11-16T13:59:41.305340Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_20_intern_match_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_1",
+          "title": "Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to update profile",
+              "actor": "Student",
+              "direct_consequence": "Inaccurate matching and scheduling",
+              "emotional_or_friction_impact": "Reduced effectiveness of the Internship Match Portal",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Receives inaccurate matches",
+              "actor": "Employer",
+              "direct_consequence": "Wasted time and resources on unqualified candidates",
+              "emotional_or_friction_impact": "Decreased satisfaction with the Internship Match Portal",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.71225,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_57595efa92dfc056ada53b2d",
+            "psg_73f759cd86425827"
+          ]
+        },
+        {
+          "id": "b50_20_intern_match_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_2",
+          "title": "Employers fail to manually update their availability in a timely manner, especially during term starts when application",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fail to update availability",
+              "actor": "Employers",
+              "direct_consequence": "Outdated availability information",
+              "emotional_or_friction_impact": "Inaccurate matching and scheduling",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Uses outdated availability information",
+              "actor": "Internship Match Portal",
+              "direct_consequence": "Inefficient matching and scheduling",
+              "emotional_or_friction_impact": "Dissatisfied employers and students",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.64975,
+          "plausibility_score": 0.4693375000000001,
+          "supporting_evidence_ids": [
+            "catalog_0b6043bd37858928f509eb30"
+          ]
+        },
+        {
+          "id": "b50_20_intern_match_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_4",
+          "title": "Students and employers struggle to navigate the platform, leading to frustration and disuse.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to create a profile",
+              "actor": "Student",
+              "direct_consequence": "Finds the interface confusing",
+              "emotional_or_friction_impact": "Becomes frustrated and hesitant to continue",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to post a role",
+              "actor": "Employer",
+              "direct_consequence": "Has difficulty understanding the required skills and availability fields",
+              "emotional_or_friction_impact": "Posts an incomplete or inaccurate job listing",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "Attempts to apply for a role",
+              "actor": "Student",
+              "direct_consequence": "Experiences technical difficulties with the application process",
+              "emotional_or_friction_impact": "Gives up on the application and seeks alternative opportunities",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7195,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_8e56d5979260ba8e32bf3bb7"
+          ]
+        },
+        {
+          "id": "b50_20_intern_match_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_3",
+          "title": "Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Inter",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Receives irrelevant internship matches",
+              "actor": "Student",
+              "direct_consequence": "Loses trust in the ranking algorithm",
+              "emotional_or_friction_impact": "Decreased usage of the portal",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences repeated mismatches",
+              "actor": "Student",
+              "direct_consequence": "Becomes frustrated with the portal's effectiveness",
+              "emotional_or_friction_impact": "Abandons the portal in favor of alternative job search methods",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.631,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_fef7b38dd7bcbe464a336464"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-1fb4cea13ff90b3bd43d",
+          "title": "Validate: Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and",
+          "question_to_validate": "Under the supplied scenario \"Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and\", how many of 10 completed controlled trials exhibit \"Wasted time and resources on unqualified candidates\" when testing the assumption \"Students will keep their profiles up-to-date with current availability and skills.\"?",
+          "associated_trajectory_id": "b50_20_intern_match_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Wasted time and resources on unqualified candidates\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-1fb4cea13ff90b3bd43d",
+            "target_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_1",
+            "title": "Proposed screening test: Students fail to keep their profiles up-to-date with current availability and skills, leading to inaccurate matches and",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will keep their profiles up-to-date with current availability and skills.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Fails to update profile; observe: Inaccurate matching and scheduling. 2. Actor: Employer; event: Receives inaccurate matches; observe: Wasted time and resources on unqualified candidates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Wasted time and resources on unqualified candidates\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Wasted time and resources on unqualified candidates\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-c123c2794e3152dc04f1",
+          "title": "Validate: Employers fail to manually update their availability in a timely manner, especially during term starts when application",
+          "question_to_validate": "Under the supplied scenario \"Employers fail to manually update their availability in a timely manner, especially during term starts when application\", how many of 10 completed controlled trials exhibit \"Inefficient matching and scheduling\" when testing the assumption \"Employers will manually update their availability in a timely manner, especially during term starts when application bursts occur.\"?",
+          "associated_trajectory_id": "b50_20_intern_match_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Inefficient matching and scheduling\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-c123c2794e3152dc04f1",
+            "target_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_2",
+            "title": "Proposed screening test: Employers fail to manually update their availability in a timely manner, especially during term starts when application",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Employers will manually update their availability in a timely manner, especially during term starts when application bursts occur.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Employers; event: Fail to update availability; observe: Outdated availability information. 2. Actor: Internship Match Portal; event: Uses outdated availability information; observe: Inefficient matching and scheduling. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Inefficient matching and scheduling\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Inefficient matching and scheduling\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-120bf25838d1b1f7ab8c",
+          "title": "Validate: Students and employers struggle to navigate the platform, leading to frustration and disuse.",
+          "question_to_validate": "Under the supplied scenario \"Students and employers struggle to navigate the platform, leading to frustration and disuse.\", how many of 10 completed controlled trials exhibit \"Experiences technical difficulties with the application process\" when testing the assumption \"Students and employers can easily navigate the platform and understand the status of their applications or role postings.\"?",
+          "associated_trajectory_id": "b50_20_intern_match_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Experiences technical difficulties with the application process\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-120bf25838d1b1f7ab8c",
+            "target_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_4",
+            "title": "Proposed screening test: Students and employers struggle to navigate the platform, leading to frustration and disuse.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students and employers can easily navigate the platform and understand the status of their applications or role postings.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Attempts to create a profile; observe: Finds the interface confusing. 2. Actor: Employer; event: Tries to post a role; observe: Has difficulty understanding the required skills and availability fields. 3. Actor: Student; event: Attempts to apply for a role; observe: Experiences technical difficulties with the application process. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Experiences technical difficulties with the application process\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Experiences technical difficulties with the application process\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-22e54a22d337c6cae519",
+          "title": "Validate: Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Inter",
+          "question_to_validate": "Under the supplied scenario \"Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Inter\", how many of 10 completed controlled trials exhibit \"Becomes frustrated with the portal's effectiveness\" when testing the assumption \"Students will trust the ranking algorithm to provide relevant matches, despite potential false alarms or mismatches.\"?",
+          "associated_trajectory_id": "b50_20_intern_match_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Becomes frustrated with the portal's effectiveness\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-22e54a22d337c6cae519",
+            "target_assumption_id": "asm_b50_20_intern_match_a4e3e297_h_3",
+            "title": "Proposed screening test: Students may not trust the ranking algorithm due to potential false alarms or mismatches, leading to disuse of the Inter",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will trust the ranking algorithm to provide relevant matches, despite potential false alarms or mismatches.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Receives irrelevant internship matches; observe: Loses trust in the ranking algorithm. 2. Actor: Student; event: Experiences repeated mismatches; observe: Becomes frustrated with the portal's effectiveness. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Becomes frustrated with the portal's effectiveness\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Becomes frustrated with the portal's effectiveness\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_20_intern_match_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_20_intern_match_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_20_intern_match_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_20_intern_match_prism_trajectory_4",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_57595efa92dfc056ada53b2d",
+        "source_url": "https://www.amazon.com/dp/B01HC8M3FW",
+        "title": "Ingredients seems wholesome and my three cats will eat this sparingly",
+        "exact_text": "I have three cats and they would only eat this grain free turkey food after I mixed it with their other dried food. When mixed, they have been consuming it somewhat although they spend less time at the food bowl than they use to. That can be a good thing as one of them is fat.<br /><br />Attached is a picture of the ingredients and guaranteed analysis (first image). The first eight ingredients are turkey meal, peas, chickpeas, chicken fat, dried whole egg, turkey, suncured alfalfa, flaxseed, etc.  According to the packaging, it's potato free and there's no corn, wheat, soy, or chicken-by-product meal.<br /><br />This food is manufactured by Canidae Corporation and the package seems to allude that it's made in their Brownwood Texas facility but I can't be certain of that because of the way it's worded.  It's also unclear from the packaging where the ingredients are sourced.<br /><br />Also, note that the bag is not &#34;resealable.&#34; Once opened, I have to use a clip to seal the bag and keep the ingredients fresh.<br /><br />Based on the label, the ingredients seem wholesome. However, nowhere on the bag does it say that this food is 100% balanced nutrition for the cat. Instead it says it &#34;is formulated to meet the nutritional levels established by the AAFCO Cat Food Nutrient Profiles for maintenance.&#34; Perhaps that is almost the same thing.<br /><br />This is just one of the foods I will mix with my cats' regular diet as a supplement only since they do not love it. I figured it will help two of my three cats loose weight.<br /><br />UPDATE Dec 23, 2016: I also tried their [[[[ASIN:B01GZTF5IG Under The Sun  Grain Free Kitten, Adult, Senior Indoor Cat Food Made With Farm-Raised Chicken]] and my cats will barely eat that one. Attached is a picture of the ingredients and guaranteed analysis (second image). The first eight ingredients are chicken meal, chickpeas, peas, chicken fat, dried whole egg, chicken, suncured alfalfa, flaxseed, etc.  According to the packaging, it's potato free and there's no corn, wheat, soy, or chicken-by-product meal. My 3 cats are seniors (over 7 years old)  but this is supposed to be for kittens, adults, and seniors.  The label says this food &#34;is formulated to meet the nutritional levels established by the AAFCO Cat Food Nutrient Profiles for all Life Stages.&#34; Once again, my cats do not go crazy over this food. In fact, they like it less than the turkey.<br /><br />UPDATE Dec 25, 2016: I lowered my review one star because now my cats are refusing to eat this food. The ingredients seem wholesome but I am not sure why they dislike it so much. I'm going to have to mix in more of their other food to get them to consume this. Based on the latest results, I'd actually wouldn't purchase this food because even if it's good for them, if they won't eat it, then it is a waste of money.",
+        "content_hash": "9bb452374710d3becfbe763aced27d15fa295292ff215af013e0d70d3e22407e",
+        "fetched_at": "2026-12-08T15:56:07.655673Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_73f759cd86425827",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "is one of the most powerful tools senior executives have to build visibility, attract recruiter attention and open doors to new opportunities. But many still struggle to use it effectively. Over the years working with executives, I’ve noticed five common mistakes that hold people back from truly leveraging LinkedIn’s potential. 1. Using vague or fluffy headlines Headlines like “Passionate leader” or “Experienced professional” might sound impressive but they do not help you show up in recruiter searches. Recruiters type in clear job titles and specific keywords. Your headline needs to include the exact roles and key skills you want to be found for. 2. Neglecting profile optimisation An incomplete or generic profile that lacks relevant keywords and detailed accomplishments will be invisible to recruiters. Your summary and experience sections should clearly reflect your expertise, industry, and achievements with language recruiters use. 3. Ignoring LinkedIn activity Posting infrequently or not engaging with others’ content means fewer people see your name. Regular posting, commenting and sharing relevant insights builds your personal brand and keeps you top of mind in your network. 4. Sending generic connection requests A simple “Let’s connect” without personalisation often gets ignored. Taking a moment to add a meaningful note explaining why you want to connect dramatically incr",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.180502Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 306,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_0fd61f619a6ac005",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "e Comment Share Copy LinkedIn Facebook X Amir Satvat Amir Satvat is an Influencer Video Games | Kindness, Community, Insights & Data | Free Career Support | Founder, ASGC | General Partner, 1Up Ventures 159,470 followers 2y Report this post Ten Things Not to Do on LinkedIn (From Someone Who Would Know) 1. Don’t change your profile name to reflect attending an event. This can get you locked out in certain situations (which I’ve confirmed firsthand). I’ve raised this concern with the LinkedIn editorial team. 2. Avoid editing your posts. Editing can drastically reduce their reach and visibility. 3. Don’t mass-mention people. I've been seeing a lot of this recently. Not only is it annoying, but if those mentioned don’t engage, it can hurt your performance over time. 4. Don’t view too many profiles too quickly (15+ in 60 seconds) or send excessive invites. If people flag you as someone they don’t know, you risk getting locked out. 5. Be cautious with job opportunities that seem suspicious. Scams are on the rise, and our community maintains a list of known scams. If something looks off, let us know, and we’ll help. 6. Avoid using external links in your posts. This can significantly reduce their visibility. 7. Don’t have an incomplete profile. Make sure your profile is fully filled out with a picture, headline, banner, “About Me” section, and everything else. Even if you’re not curren",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.191644Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "locked out",
+        "token_count": 339,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "catalog_0b6043bd37858928f509eb30",
+        "source_url": "https://www.amazon.com/dp/B008S9QSHO",
+        "title": "had to drill out four holes to match up to ...",
+        "exact_text": "had to drill out four holes to match up to their standard mounting plate pattern.<br /><br />Very flimsy, will have to reinforce with a steel flat. Listed at 14 gauge. The bends don't provide enough additional rigidity.<br /><br />I bought this so I wouldn't have to make my own. still have to mod it.<br /><br />Update: I bought some steel channel and bolted it to the plate to add some rigidity. A lot sturdier now.",
+        "content_hash": "e0f29c979c316ab761dee0357bd93733c9550456955d26718ababc8ee46f3c1f",
+        "fetched_at": "2026-12-08T15:56:15.906304Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_8e56d5979260ba8e32bf3bb7",
+        "source_url": "https://www.amazon.com/dp/B01KIXFGQG",
+        "title": "Can't Travel, Lid Opens Way Too Easily",
+        "exact_text": "Love the design and the handle, but oh man, the lid! The tiny little bump out you use to open it catches easily on things and the lid suction is not strong. It easily pops off and spills. This is really only meant as a nice mug for a stationary spot. I can't travel with it easily.",
+        "content_hash": "9e7c4e2ecc99ec7adc99616346a6c745e5d9d46bbe2724233bcf429e01444e1f",
+        "fetched_at": "2026-12-08T15:56:23.201917Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_fef7b38dd7bcbe464a336464",
+        "source_url": "https://www.amazon.com/dp/B002GNYCJ4",
+        "title": "the screws do not match a Ruger 10/22 in any ...",
+        "exact_text": "the screws do not match a Ruger 10/22 in any way shape or form.  the size is not the problem--or at least I think that is not the problem.  these screws are far to coarse and will strip your threads.",
+        "content_hash": "252fa8484f01add5134a7bdf1bc01cd36ec7941b09b95e9254db6da92badf188",
+        "fetched_at": "2026-12-08T15:56:32.312832Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_37fdc71d12d068b3",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "edIn Facebook X Elaine Benfield 4,523 followers 1y Report this post Can you imagine being let go from a company and then receiving a sponsored LinkedIn message inviting you to a webcast about the very solution you used to market, telling you that you can now learn about AI? Or being asked to “partner” with someone who has no understanding of your business model. Or getting pitched technology that has absolutely nothing to do with what you do. Or receiving a request to introduce someone you have never met to your entire network. These are just a few recent highlights from my LinkedIn inbox. If you are sending messages like these, here are a few friendly tips. 1. Take a moment to review your target list before emailing former colleagues. 2. Know the person you are reaching out to. Do not pitch a product unless you know whether it is relevant. 3. Please do not ask someone to be your partner or introduce you to their network out of the blue. 4. Do not tell someone they are doing something they are not doing, such as hiring a sales team, if they are not. 5. And for the love of the gods, LinkedIn is not a dating app. Do not send random compliments to strangers based on a profile photo. LinkedIn can be an incredible tool for connecting, sharing information, and staying in touch with your network. But you will waste your time and frustrate people if you do not use it properly. #linkedi",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.189286Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 328,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_6816580523337388",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "inkedIn can be an incredible tool for connecting, sharing information, and staying in touch with your network. But you will waste your time and frustrate people if you do not use it properly. #linkedinetiquette #professionalcommunication #networkingtips #digitalmanners #personalbranding …more 62 27 Comments Like Comment Share Copy LinkedIn Facebook X Yasha Harari 7,528 followers 1y Report this post LinkedIn outreach is broken and most marketers don’t even realize it. Over the years, I’ve seen the same mistakes repeated across industries, teams, and campaigns. Whether you're a CMO, CEO, CFO, or a hands-on marketing manager, these 7 missteps can quietly erode trust, waste time, and kill momentum. Here’s what I see most often: 1. Spray-and-Pray Messaging Blasting generic messages to hundreds of people isn’t outreach. It’s noise. If you’re not segmenting by role, industry, and pain points, you’re not starting a conversation. You’re starting a scroll-past. 2. Weak Subject Lines If your first line doesn’t spark curiosity, it gets ignored. Relevance beats cleverness. Lead with context that matters to the recipient, not clickbait. 3. Over-Pitching Too Soon Pitching in the first message is like proposing on the first date. Outreach should build rapport, not rush the sale. Start with value, not velocity. 4. Ignoring Profile Optimization Your profile is your credibility checkpoint. If it’",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.190069Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 330,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_38c0db6504741859",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": ". Sending generic connection requests A simple “Let’s connect” without personalisation often gets ignored. Taking a moment to add a meaningful note explaining why you want to connect dramatically increases acceptance and starts a conversation. 5. Not showcasing measurable achievements Listing responsibilities alone does not demonstrate impact. Executives must highlight measurable results — revenue growth, cost savings, team development — to show their true value and leadership capability. Fixing these mistakes requires intentional focus but can transform your LinkedIn presence. You’ll see more profile views from relevant recruiters, better quality connections, and more inbound opportunities. If you’re frustrated by a lack of traction on LinkedIn, start by reviewing these five areas and make small, strategic improvements. Your career growth depends on being visible in the right way to the right people. …more No more previous content No more next content 33 29 Comments Like Comment Share Copy LinkedIn Facebook X Adam DeJans Jr. 28,394 followers 1y Report this post Don’t be that person. I love connecting with people on LinkedIn, but some of these messages? Yikes. Let’s address a few common networking mistakes I see all too often… ❌ “Hi. Can I pick your brain?” Translation: “Can you give me free consulting without context?” ✅ Instead: Be specific. “I’m exploring optimization and ha",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.181301Z",
+        "relevance_score": 0.31,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 316,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_59375eae4e48af72",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "ou are. 🎰 THE BLACK JACK DEALER TRAP Quality over quantity always wins. Relying on automation or browser plugins that scrape data for mass connections feels impersonal and often gets ignored (and will most definitely get your account suspended). Instead, research each person and find common ground. Personalized outreach—like commenting on posts or asking thoughtful questions—builds stronger, more valuable relationships. 💡 KEY TAKEAWAY LinkedIn is a powerful tool for business growth—focus on your audience, take initiative, and invest time in building genuine connections. Want to dive deeper into these strategies? Read my full Forbes Business Council article here: https://lnkd.in/eFsKVqXH Have you encountered any of these traps? 🤔 Share your experience in the comments below! 👇 …more No more previous content No more next content 17 3 Comments Like Comment Share Copy LinkedIn Facebook X Dave Sterrett 15,494 followers 1y Report this post 🚩 Most people network the wrong way on LinkedIn — especially when trying to break into pharmaceutical or advance their career in medical device sales. They send vague messages. They ask for help without giving any value. They skip the most important step: paying attention. 💡 If you want to connect with someone who works at a company you admire — someone who has a track record of success or helps others break into the industry — here are 3 things NOT",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.183658Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 316,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_07673ac2cd7748bf",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "kedIn Facebook X Judi Radice Hays 26,444 followers 2y Report this post 🚫 Are you falling for common LinkedIn engagement traps? If you’re struggling to make meaningful connections on LinkedIn, you’re not alone. It’s easy to fall into common traps like relying too much on automation, following bad advice, or seeking quick fixes. These mistakes can hold you back from building the credibility and trust needed for real business growth. Here are three traps to avoid and tips for building authentic relationships: 🗣️ THE OVERSHARER TRAP While authenticity builds trust, oversharing can push people away—just like when someone you’ve just met shares too much personal information. Keep your LinkedIn content professional and focused on solving your audience’s problems, not sharing your life story. Always ask yourself: How does this help my target audience? 👀 THE SPECTATOR TRAP Fear of saying the wrong thing can lead to inaction. If you're just scrolling without engaging, you're missing out on opportunities to connect. Start small—comment on a few posts or send a direct \"NON-SALESY\" message someone you haven't spoken to in a while. Remember, no one will hire or refer you if they don’t know who you are. 🎰 THE BLACK JACK DEALER TRAP Quality over quantity always wins. Relying on automation or browser plugins that scrape data for mass connections feels impersonal and often gets ignored (and will",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.182863Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 323,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_fff149d2e7a004db",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "help me?\" approach. Don't be that person. Your reconnect message should ask about what's going on in their world.) ✅ Break the loop: Focus on building genuine professional relationships, not extracting immediate value. (Revolutionary concept: People like being valued for more than just their contact list.) This Groundhog Day, don't repeat yesterday's mistakes. Start fresh. Network. Build friendships. (And leave Punxsutawney behind at Gobbler's Knob.) Want to learn how to build genuine connections that actually lead to opportunities (without making people run for the hills)? In my targeted networking course, you'll get networking strategies and frameworks, customized messages, and personalized 1:1 coaching. Waitlist opens TODAY, Feb 2nd. Limited to 12 people. P.S. If you're reading this and thinking \"Wait, I've done all four of these...\" Welcome to Day One of getting it right. Everyone starts somewhere. (Even Bill Murray had to relive the same day 12,395 times before he figured it out. You've got this.) Note: AI helped with the déjà vu humor, but my networking advice is no joke. …more No more previous content No more next content 18 18 Comments Like Comment Share Copy LinkedIn Facebook X Abby Kelsey 6,748 followers 1y Report this post You’re active on LinkedIn, but are you using it well? I’ve pulled together 10 mistakes I see over and over again on LinkedIn. Do you clear the lis",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.186836Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 338,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_2515c6506e8ea4b7",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "tics ↳ If you’re not reviewing what’s working… how will you improve? ↳ Block time weekly to review and take action 8. Using it just to pitch ↳ If every post or DM is a pitch… you’re missing the point (and please stop 😂 ) ↳ Lead with building connection, not conversion 9. Overlooking LinkedIn’s features ↳ Tools like search filters, newsletters, and creator tools are right there ↳ Make time to explore what’s possible (or just follow me for updates 😉 ) 🥁 And drumroll, please... one I am very passionate about helping others overcome: 10. Hiding behind a polished image - be human! ↳ Being overly formal or too “corporate” can make it hard to connect ↳ People want real—not perfect. There’s room for professionalism and personality. 🌟 BONUS: Chasing followers ↳ Follower count looks nice—but real growth comes from a connected audience ↳ Prioritize attracting and growing the RIGHT audience I’ll say this clearly: LinkedIn isn’t just a place to promote - it’s a place to build trust, share what you know, and connect with others. Which of these have you seen (or maybe done yourself)? If this helped, feel free to give it a repost and save for later! …more 41 8 Comments Like Comment Share Copy LinkedIn Facebook X Elaine Benfield 4,523 followers 1y Report this post Can you imagine being let go from a company and then receiving a sponsored LinkedIn message inviting you to a webcast about the very",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.188524Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 336,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_e86581fdb08c0fa3",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "like proposing on the first date. Outreach should build rapport, not rush the sale. Start with value, not velocity. 4. Ignoring Profile Optimization Your profile is your credibility checkpoint. If it’s unclear, outdated, or generic, your outreach will fall flat. Treat your profile like a landing page, with positioning, proof, and a clear CTA. 5. No Follow-Up Strategy Most replies don’t come from the first message. They come from the second or third. Thoughtful follow-ups are those that add context, not pressure. And that's where the real engagement happens. 6. Not Leveraging Content Outreach works better when your content builds trust in parallel. Share relevant posts, carousels, or articles before or after outreach. Let your content warm the lead before you knock on the door. 7. No Measurement or Iteration If you’re not tracking what works, you’re guessing. Monitor response rates, formats, timing. Then iterate. Outreach is a living system, not a one-off campaign. If you’re ready to level up your outreach, I’m happy to help. Let’s make LinkedIn work smarter, not louder. …more View C2PA information No more previous content View C2PA information No more next content 29 6 Comments Like Comment Share Copy LinkedIn Facebook X Amir Satvat Amir Satvat is an Influencer Video Games | Kindness, Community, Insights & Data | Free Career Support | Founder, ASGC | General Partner, 1Up Ventur",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.190849Z",
+        "relevance_score": 0.23,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 331,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_3d7c2373c43a05bf",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "e their visibility. 7. Don’t have an incomplete profile. Make sure your profile is fully filled out with a picture, headline, banner, “About Me” section, and everything else. Even if you’re not currently job hunting, treat today like the first day of your search - someone might be checking you out for a job, speaking opportunity, or something else important. 8. Don’t feed the AI algorithm (personal opinion). You can turn off your data sharing for AI training in your settings. 9. Don’t rely too much on in-LinkedIn recommendations. Data shows that most people don’t pay much attention to them. 10. Don’t ignore your metrics. LinkedIn provides a wealth of information on impressions, engagement, and followers. Even if you’re not serious about the platform, it’s good to know what works with your audience. Keep in mind that the follower count resets at 8 PM EST, so start tracking it to measure real growth - the platform's number doesn't include churn so if you want to know real figures, you need to record it yourself at some cadence. …more 242 41 Comments Like Comment Share Copy LinkedIn Facebook X Stefanie Marrone Stefanie Marrone is an Influencer Law Firm Business Development & Marketing Leader | Private Equity & Client Growth | LinkedIn Strategy, Content & Personal Branding | LinkedIn Top Voice | The Social Media Butterfly 44,976 followers 5mo Report this post One of the biggest net",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.192437Z",
+        "relevance_score": 0.23,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 331,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_37afd359a855a48d",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "ommon networking mistakes I see all too often… ❌ “Hi. Can I pick your brain?” Translation: “Can you give me free consulting without context?” ✅ Instead: Be specific. “I’m exploring optimization and have a question about [specific topic]. Would you be open to a quick chat?” ❌ “Can you help me break into [industry]?” Translation: “Please do my career planning for me.” ✅ Instead: Show effort. “I’ve been studying [skill/tool], and I’m stuck on [problem]. What do you recommend I focus on next?” ❌ “Hey, I’d love to collaborate.” Translation: “I want something, but I won’t tell you what.” ✅ Instead: Pitch with purpose. “I see you’re working on [project]. I have experience with [specific skill]. Here’s how I can help.” Networking is not about throwing a line into the void and hoping someone does the work for you. It’s about showing genuine interest, doing your homework, and respecting the other person’s time. Want to stand out in someone’s inbox? 💡 Be clear. 💡 Be concise. 💡 Show you’ve already taken the first step. The best connections come from effort, not copy-pasting the same vague message. Let’s do better, one DM at a time. #GetHired2025 …more 53 11 Comments Like Comment Share Copy LinkedIn Facebook X Judi Radice Hays 26,444 followers 2y Report this post 🚫 Are you falling for common LinkedIn engagement traps? If you’re struggling to make meaningful connections on LinkedIn, you’re n",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.182081Z",
+        "relevance_score": 0.2,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 356,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_610a0230ba445958",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "ook X Abby Kelsey 6,748 followers 1y Report this post You’re active on LinkedIn, but are you using it well? I’ve pulled together 10 mistakes I see over and over again on LinkedIn. Do you clear the list? 1. Neglecting your profile ↳ Not passing the 3-second test: Can someone tell who you are and what you do - instantly? ↳ Not focusing on 3-5 key things you want to be known for 2. Treating LinkedIn like other platforms ↳ Over-sharing casual, irrelevant content can dilute your credibility ↳ People follow you for your perspective - don’t let it get lost in the noise 3. Engaging less than you post ↳ Social media is a two-way street ↳ Don’t just post and expect engagement - give first 4. Networking without direction ↳ Randomly sending connections request - especially in bulk ↳ Build your network with clarity and intention 5. Inconsistent presence ↳ Only showing up when you're job hunting, selling, or promoting. ↳ Showing up consistently helps build credibility, visibility, and familiarity OVER TIME (not a quick game) 6. Overdoing self-promotion ↳ Constant selling without real value turns people away ↳ Focus on providing VALUE: share tips, experiences, and your expertise 7. Ignoring analytics ↳ If you’re not reviewing what’s working… how will you improve? ↳ Block time weekly to review and take action 8. Using it just to pitch ↳ If every post or DM is a pitch… you’re missing the point",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.187720Z",
+        "relevance_score": 0.19,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 334,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_4c6a007f90fdef00",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "content. Show up first. This is how real networking works in pharmaceutical and medical device sales. People help people who show up — publicly and authentically. Be a noticer. Pay attention. Add value. That’s how doors open. #pharmaceuticalsales #medicaldevicesales #networkingtips #medicalsales #medicalsalesu #pharmasales #careeradvice #jobsearch #linkedinstrategy #salescoaching …more No more previous content No more next content 92 38 Comments Like Comment Share Copy LinkedIn Facebook X Sharla Taylor 6,358 followers 10mo Report this post The alarm clock rings at 6:00 AM. Again. \"I Got You Babe\" plays on the radio. Again. Phil Connors wakes up to the same day. Again. You know what keeps repeating like Groundhog Day? The same networking mistakes. Over and over. I see professionals make these same four errors, then wonder why their network stays frozen like Phil Connor's dating life before he learned French poetry. Except you don't have infinite chances to get it right. Your career doesn't come with a reset button. Stop the cycle. Avoid these networking pitfalls: 1. The Immediate Ask Trap ❌ Leading with \"I need a job, will you hire me?\" (Spoiler Alert: This is the networking equivalent of walking up to a stranger at a coffee shop and asking them to marry you because you really need health insurance.) ✅ Break the loop: Build value first. Share insights. Offer help. Then explore m",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.185159Z",
+        "relevance_score": 0.16,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 327,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_e8be144467c814c1",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "an article that reminded them of someone. They reconnect after seeing a post. They stay in touch. None of these conversations have to be long or complicated. A couple of thoughtful sentences are often enough to open the door. The people who regularly engage with your content are another group that gets overlooked. If someone comments on your posts every week, they’re already investing time in your content. Why not get to know them? Thank them for their support. Ask what they’re working on. Find out how you can help. Some of the best opportunities in my career started with conversations that weren’t trying to accomplish anything other than getting to know another person. You never know who will become a referral source, a collaborator, a client, a podcast guest, a mentor or a friend. Relationships grow through small interactions over time. Your LinkedIn network isn’t just a list of names. It’s a community. Treat it that way and you’ll get so much more out of the platform. #LinkedIn #Networking #PersonalBranding #BusinessDevelopment #RelationshipBuilding …more No more previous content No more next content 143 28 Comments Like Comment Share Copy LinkedIn Facebook X More in Using LinkedIn for Networking Handling 'Not Interested' Responses in LinkedIn Outreach How to Connect With Prospects on LinkedIn Supporting Others in Job Search on LinkedIn Engage Prospects on LinkedIn Without",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.193906Z",
+        "relevance_score": 0.16,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 318,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_c96d5dbd5619278e",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "Skip to main content LinkedIn Top Content People Learning Jobs Games Join now Sign in Top Content Networking Using LinkedIn for Networking LinkedIn Networking Pitfalls to Avoid Explore top LinkedIn content from expert professionals. Summary LinkedIn networking pitfalls to avoid are the common mistakes people make while trying to build professional relationships online, which can limit your opportunities and credibility if not handled thoughtfully. By understanding these traps, you can connect with others more authentically and see better results in your job search or career growth. Personalize outreach: Always tailor your connection requests and messages to each person, referencing something unique about their background or activity. Engage consistently: Build real relationships by interacting regularly with your network—comment on posts, share insights, and avoid contacting only when you need something. Show genuine interest: Take time to research, compliment, and add value to someone’s content or work before asking for help or advice. Summarized by AI based on LinkedIn member posts Belinda Paris 31,307 followers 1y Report this post 𝐓𝐨𝐩 𝟓 𝐋𝐢𝐧𝐤𝐞𝐝𝐈𝐧 𝐌𝐢𝐬𝐭𝐚𝐤𝐞𝐬 𝐄𝐱𝐞𝐜𝐮𝐭𝐢𝐯𝐞𝐬 𝐌𝐚𝐤𝐞 LinkedIn is one of the most powerful tools senior executives have to build visibility, attract recruiter attention and open doors to new opportunities. But many still struggle to use it effectively. Over the",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.179671Z",
+        "relevance_score": 0.12,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 300,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_702f60cdb7edfb51",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "p: paying attention. 💡 If you want to connect with someone who works at a company you admire — someone who has a track record of success or helps others break into the industry — here are 3 things NOT to do and 3 things you SHOULD do. 3 Mistakes to Avoid: 🚫 Don’t send a vague DM like “I’d love to pick your brain.” It shows zero effort and no awareness of who they are. 🚫 Don’t message them privately without first engaging with their content. Study their company, their recent posts, and what matters to them. Know what products they represent. Know their recent wins. 🚫 Don’t ask for help privately while ignoring them publicly. If they post about medical sales, pharma, or breaking into the industry — engage with it. Comment. Share. Add value first. 3 Things to Do Instead: ✅ Start with a sincere compliment. Affirm something specific — maybe they posted a helpful tip, shared about a recent product launch, or shared their story of breaking into medical sales. ✅ Be clear about your ask. What exactly do you want help with? Be brief, be specific, and respect their time. ✅ Engage publicly before reaching out privately. Comment on their posts. Share their podcast or article. Like their recent content. Show up first. This is how real networking works in pharmaceutical and medical device sales. People help people who show up — publicly and authentically. Be a noticer. Pay attention. Add valu",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.184368Z",
+        "relevance_score": 0.12,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 332,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_978014f1f9e25390",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "ent of walking up to a stranger at a coffee shop and asking them to marry you because you really need health insurance.) ✅ Break the loop: Build value first. Share insights. Offer help. Then explore mutual interests. 2. The Generic Broadcast Error ❌Sending the same message to 20 contacts and hoping someone replies. (People can smell spammy messages from a mile away. It's their superpower. That, and ignoring messages with \"Quick Question\" in the subject line.) ✅ Break the loop: Make each interaction personal and specific. Reference something unique about them. (Yes, this takes more than 30 seconds. That's the point.) Jot down notes about what's happening in their life. Set a calendar reminder to follow up with them. 3. The One-and-Done Mistake ❌ Reaching out once, getting no response, and moving on forever. (If people aren't active on LinkedIn, try a different approach.) ✅ Break the loop: Networking is ongoing, not a single outreach effort. Plan for sustained engagement over time. (Think marathon, not a jog around the block.) 4. The Transactional Mindset ❌ Only contacting people when you need something, then disappearing. (Also known as the \"Hey stranger! Long time no talk. Can you help me?\" approach. Don't be that person. Your reconnect message should ask about what's going on in their world.) ✅ Break the loop: Focus on building genuine professional relationships, not extractin",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.185946Z",
+        "relevance_score": 0.12,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 336,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_e583fe1ee06dae90",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "Leader | Private Equity & Client Growth | LinkedIn Strategy, Content & Personal Branding | LinkedIn Top Voice | The Social Media Butterfly 44,976 followers 5mo Report this post One of the biggest networking mistakes I see on LinkedIn has nothing to do with growing your network. It’s what people do after they grow it. So many professionals spend their time trying to get more connections but almost no time building relationships with the people who are already there. You finally connect with someone. They accept your invitation. Or they send you one. They like your posts. They comment every week. They share your content. And then… nothing. Think about that for a second. Someone has already raised their hand and shown an interest in you or what you have to say. That’s one of the easiest opportunities you’ll ever get to start a conversation, yet most people let it pass by. I think a lot of people treat LinkedIn like collecting business cards. The goal becomes getting the connection instead of getting to know the person behind it. The people who get the most out of LinkedIn do the opposite. They introduce themselves. They ask questions. They congratulate people on milestones. They send an article that reminded them of someone. They reconnect after seeing a post. They stay in touch. None of these conversations have to be long or complicated. A couple of thoughtful sentences are ofte",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.193163Z",
+        "relevance_score": 0.12,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 321,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_6bf31e64aa5a418f",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "edIn for Networking Handling 'Not Interested' Responses in LinkedIn Outreach How to Connect With Prospects on LinkedIn Supporting Others in Job Search on LinkedIn Engage Prospects on LinkedIn Without DMs Why LinkedIn Engagement Matters Before Messaging When to Connect with Recruiters on LinkedIn LinkedIn Networking Success Stories Asking for LinkedIn Referrals Strategies for Targeted LinkedIn Connection Growth Networking on LinkedIn Beyond Easy Apply How to Connect with LinkedIn Content Creators LinkedIn Connection Strategy Guide Finding Teaching Clients on LinkedIn How to Connect With Investors on LinkedIn Starting a Recruiter Message with a Connection Boosting Direct Message Response Rates on LinkedIn Building Strong LinkedIn Connection Requests How to Streamline Your LinkedIn Connections How to Start Client Conversations on LinkedIn How to Curate Your LinkedIn Connections Show more Show less Explore categories Hospitality & Tourism Productivity Finance Soft Skills & Emotional Intelligence Project Management Education Technology Leadership Ecommerce User Experience Recruitment & HR Customer Experience Real Estate Marketing Sales Retail & Merchandising Science Supply Chain Management Future Of Work Consulting Writing Economics Artificial Intelligence Employee Experience Healthcare Workplace Trends Fundraising Corporate Social Responsibility Negotiation Communication Engineerin",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.194529Z",
+        "relevance_score": 0.08,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 278,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_bbd760d76fe79de5",
+        "source_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "LinkedIn Networking Pitfalls to Avoid",
+        "exact_text": "ent Future Of Work Consulting Writing Economics Artificial Intelligence Employee Experience Healthcare Workplace Trends Fundraising Corporate Social Responsibility Negotiation Communication Engineering Career Business Strategy Change Management Organizational Culture Design Innovation Event Planning Training & Development Show more Show less LinkedIn © 2026 About Accessibility User Agreement Privacy Policy Your California Privacy Choices Cookie Policy Copyright Policy Brand Policy Guest Controls Community Guidelines العربية (Arabic) বাংলা (Bangla) Čeština (Czech) Dansk (Danish) Deutsch (German) Ελληνικά (Greek) English (English) Español (Spanish) فارسی (Persian) Suomi (Finnish) Français (French) हिंदी (Hindi) Magyar (Hungarian) Bahasa Indonesia (Indonesian) Italiano (Italian) עברית (Hebrew) 日本語 (Japanese) 한국어 (Korean) मराठी (Marathi) Bahasa Malaysia (Malay) Nederlands (Dutch) Norsk (Norwegian) ਪੰਜਾਬੀ (Punjabi) Polski (Polish) Português (Portuguese) Română (Romanian) Русский (Russian) Svenska (Swedish) తెలుగు (Telugu) ภาษาไทย (Thai) Tagalog (Tagalog) Türkçe (Turkish) Українська (Ukrainian) Tiếng Việt (Vietnamese) 简体中文 (Chinese (Simplified)) 正體中文 (Chinese (Traditional)) Language",
+        "content_hash": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "fetched_at": "2026-12-08T15:56:00.195231Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 276,
+        "source_domain": "linkedin.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Fails to update profile. Direct consequence: Inaccurate matching and scheduling",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Receives inaccurate matches. Direct consequence: Wasted time and resources on unqualified candidates",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fail to update availability. Direct consequence: Outdated availability information",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Uses outdated availability information. Direct consequence: Inefficient matching and scheduling",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Attempts to create a profile. Direct consequence: Finds the interface confusing",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Tries to post a role. Direct consequence: Has difficulty understanding the required skills and availability fields",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_3",
+        "step_number": 3,
+        "claim": "Attempts to apply for a role. Direct consequence: Experiences technical difficulties with the application process",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Receives irrelevant internship matches. Direct consequence: Loses trust in the ranking algorithm",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_20_intern_match_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Experiences repeated mismatches. Direct consequence: Becomes frustrated with the portal's effectiveness",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 2,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Internship Match Portal Students will keep their profiles up-to-date with current availability and skills.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Internship Match Portal Employers will manually update their availability in a timely manner, especially during term starts when application bursts occur.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Internship Match Portal Students and employers can easily navigate the platform and understand the status of their applications or role postings.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Internship Match Portal Students will trust the ranking algorithm to provide relevant matches, despite potential false alarms or mismatches.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_57595efa92dfc056ada53b2d",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B01HC8M3FW",
+        "title_or_context": "Ingredients seems wholesome and my three cats will eat this sparingly",
+        "content": "I have three cats and they would only eat this grain free turkey food after I mixed it with their other dried food. When mixed, they have been consuming it somewhat although they spend less time at the food bowl than they use to. That can be a good thing as one of them is fat.<br /><br />Attached is a picture of the ingredients and guaranteed analysis (first image). The first eight ingredients are turkey meal, peas, chickpeas, chicken fat, dried whole egg, turkey, suncured alfalfa, flaxseed, etc.  According to the packaging, it's potato free and there's no corn, wheat, soy, or chicken-by-product meal.<br /><br />This food is manufactured by Canidae Corporation and the package seems to allude that it's made in their Brownwood Texas facility but I can't be certain of that because of the way it's worded.  It's also unclear from the packaging where the ingredients are sourced.<br /><br />Also, note that the bag is not &#34;resealable.&#34; Once opened, I have to use a clip to seal the bag and keep the ingredients fresh.<br /><br />Based on the label, the ingredients seem wholesome. However, nowhere on the bag does it say that this food is 100% balanced nutrition for the cat. Instead it says it &#34;is formulated to meet the nutritional levels established by the AAFCO Cat Food Nutrient Profiles for maintenance.&#34; Perhaps that is almost the same thing.<br /><br />This is just one of the foods I will mix with my cats' regular diet as a supplement only since they do not love it. I figured it will help two of my three cats loose weight.<br /><br />UPDATE Dec 23, 2016: I also tried their [[[[ASIN:B01GZTF5IG Under The Sun  Grain Free Kitten, Adult, Senior Indoor Cat Food Made With Farm-Raised Chicken]] and my cats will barely eat that one. Attached is a picture of the ingredients and guaranteed analysis (second image). The first eight ingredients are chicken meal, chickpeas, peas, chicken fat, dried whole egg, chicken, suncured alfalfa, flaxseed, etc.  According to the packaging, it's potato free and there's no corn, wheat, soy, or chicken-by-product meal. My 3 cats are seniors (over 7 years old)  but this is supposed to be for kittens, adults, and seniors.  The label says this food &#34;is formulated to meet the nutritional levels established by the AAFCO Cat Food Nutrient Profiles for all Life Stages.&#34; Once again, my cats do not go crazy over this food. In fact, they like it less than the turkey.<br /><br />UPDATE Dec 25, 2016: I lowered my review one star because now my cats are refusing to eat this food. The ingredients seem wholesome but I am not sure why they dislike it so much. I'm going to have to mix in more of their other food to get them to consume this. Based on the latest results, I'd actually wouldn't purchase this food because even if it's good for them, if they won't eat it, then it is a waste of money.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "2940ac124e6f6824",
+        "harvested_at": "2026-11-16T13:59:41.305340Z"
+      },
+      {
+        "id": "catalog_0b6043bd37858928f509eb30",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B008S9QSHO",
+        "title_or_context": "had to drill out four holes to match up to ...",
+        "content": "had to drill out four holes to match up to their standard mounting plate pattern.<br /><br />Very flimsy, will have to reinforce with a steel flat. Listed at 14 gauge. The bends don't provide enough additional rigidity.<br /><br />I bought this so I wouldn't have to make my own. still have to mod it.<br /><br />Update: I bought some steel channel and bolted it to the plate to add some rigidity. A lot sturdier now.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "8ad7a3607c6b923f",
+        "harvested_at": "2026-11-16T13:59:41.288384Z"
+      },
+      {
+        "id": "catalog_8e56d5979260ba8e32bf3bb7",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B01KIXFGQG",
+        "title_or_context": "Can't Travel, Lid Opens Way Too Easily",
+        "content": "Love the design and the handle, but oh man, the lid! The tiny little bump out you use to open it catches easily on things and the lid suction is not strong. It easily pops off and spills. This is really only meant as a nice mug for a stationary spot. I can't travel with it easily.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "6da903c6d9fdce9d",
+        "harvested_at": "2026-11-16T13:59:41.363013Z"
+      },
+      {
+        "id": "catalog_fef7b38dd7bcbe464a336464",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B002GNYCJ4",
+        "title_or_context": "the screws do not match a Ruger 10/22 in any ...",
+        "content": "the screws do not match a Ruger 10/22 in any way shape or form.  the size is not the problem--or at least I think that is not the problem.  these screws are far to coarse and will strip your threads.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "936aac23b99658ef",
+        "harvested_at": "2026-11-16T13:59:41.347060Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_73f759cd86425827",
+        "query": "site:trustpilot.com OR site:reviews.io 'linkedin' OR 'professional networking' 'profile outdated' OR 'information inaccurate' OR 'maintenance issues'",
+        "requested_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "[Direct] LinkedIn Networking Pitfalls to Avoid",
+        "excerpt": "is one of the most powerful tools senior executives have to build visibility, attract recruiter attention and open doors to new opportunities. But many still struggle to use it effectively. Over the years working with executives, I’ve noticed five common mistakes that hold people back from truly leveraging LinkedIn’s potential. 1. Using vague or fluffy headlines Headlines like “Passionate leader” or “Experienced professional” might sound impressive but they do not help you show up in recruiter searches. Recruiters type in clear job titles and specific keywords. Your headline needs to include the exact roles and key skills you want to be found for. 2. Neglecting profile optimisation An incomplete or generic profile that lacks relevant keywords and detailed accomplishments will be invisible to recruiters. Your summary and experience sections should clearly reflect your expertise, industry, and achievements with language recruiters use. 3. Ignoring LinkedIn activity Posting infrequently or not engaging with others’ content means fewer people see your name. Regular posting, commenting and sharing relevant insights builds your personal brand and keeps you top of mind in your network. 4. Sending generic connection requests A simple “Let’s connect” without personalisation often gets ignored. Taking a moment to add a meaningful note explaining why you want to connect dramatically incr",
+        "fetched_at": "2026-12-08T15:56:00.180502+00:00",
+        "text_sha256": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_0fd61f619a6ac005",
+        "query": "site:trustpilot.com OR site:reviews.io 'linkedin' OR 'professional networking' 'profile outdated' OR 'information inaccurate' OR 'maintenance issues'",
+        "requested_url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "url": "https://www.linkedin.com/top-content/networking/using-linkedin-for-networking/linkedin-networking-pitfalls-to-avoid/",
+        "title": "[Direct] LinkedIn Networking Pitfalls to Avoid",
+        "excerpt": "e Comment Share Copy LinkedIn Facebook X Amir Satvat Amir Satvat is an Influencer Video Games | Kindness, Community, Insights & Data | Free Career Support | Founder, ASGC | General Partner, 1Up Ventures 159,470 followers 2y Report this post Ten Things Not to Do on LinkedIn (From Someone Who Would Know) 1. Don’t change your profile name to reflect attending an event. This can get you locked out in certain situations (which I’ve confirmed firsthand). I’ve raised this concern with the LinkedIn editorial team. 2. Avoid editing your posts. Editing can drastically reduce their reach and visibility. 3. Don’t mass-mention people. I've been seeing a lot of this recently. Not only is it annoying, but if those mentioned don’t engage, it can hurt your performance over time. 4. Don’t view too many profiles too quickly (15+ in 60 seconds) or send excessive invites. If people flag you as someone they don’t know, you risk getting locked out. 5. Be cautious with job opportunities that seem suspicious. Scams are on the rise, and our community maintains a list of known scams. If something looks off, let us know, and we’ll help. 6. Avoid using external links in your posts. This can significantly reduce their visibility. 7. Don’t have an incomplete profile. Make sure your profile is fully filled out with a picture, headline, banner, “About Me” section, and everything else. Even if you’re not curren",
+        "fetched_at": "2026-12-08T15:56:00.191644+00:00",
+        "text_sha256": "7606d003cb58620683e7064b634c98611c188306dd8912f6adc637c7486a09f9",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "site:trustpilot.com OR site:reviews.io 'linkedin' OR 'professional networking' 'profile outdated' OR 'information inaccurate' OR 'maintenance issues'",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "(site:trustpilot.com OR site:reviews.io) AND (internship matching OR professional networking) AND (profile outdated OR information inaccurate OR maintenance issues)",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Students will keep their profiles up-to-date with current availability and skills. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.youtube.com/watch?v=E3wMuouBNdI",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

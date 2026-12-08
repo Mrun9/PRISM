@@ -1,0 +1,112 @@
+{
+  "product_id": "b50_50_water_quality",
+  "product_name": "Public Water Quality Dashboard",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_50_water_quality\", \"risks\": [{\"rank\": 1, \"title\": \"Misassociation of Lab Results to Wrong Geographic Area\", \"trigger\": \"A lab data import contains a sample ID that maps to a different sampling location than where water was actually collected, due to a transcription error or ID reuse\", \"mechanism\": \"The lab import feature lists correct sample IDs and lab data format as critical dependencies; if a sample ID is reused across sampling cycles or entered incorrectly, the system associates the test result with the wrong location; the brief notes boundaries do not map neatly to postal codes, increasing the difficulty of detecting the error visually\", \"user_or_operator_consequence\": \"Residents in the affected area see a 'safe' status backed by results that actually belong to a different zone; they drink water that may be unsafe without being warned; conversely, residents in the correctly-sampled area may see a false advisory and incur unnecessary costs (bottled water, medical anxiety)\", \"assumptions\": [\"The import process performs no independent geospatial cross-check between the sample ID's registered location and the collecting technician's field GPS coordinates\"], \"validation_test\": \"Deliberately submit a lab import file with a sample ID that belongs to location A but physically collected from location B, then verify which area the dashboard assigns the result to and whether any anomaly flag is raised\"}, {\"rank\": 2, \"title\": \"Stale Results Displayed Without Prominent Sampling-Date Context\", \"trigger\": \"Weeks pass between sampling cycles and no new data is uploaded, but the dashboard continues to display the last known status without clearly signalling data age\", \"mechanism\": \"The brief notes samples are collected on different days and the status summary shows historical trends; if the dashboard does not display a prominent 'last tested' timestamp and does not escalate a warning when results exceed a staleness threshold, residents view an old 'safe' status as current\", \"user_or_operator_consequence\": \"A contamination event that occurs after the last sample date goes unreported to residents until the next sampling cycle; residents act on outdated information believing it reflects current water quality, increasing exposure risk\", \"assumptions\": [\"The dashboard does not automatically display a data-freshness warning or change the status indicator when no new result has been uploaded within the expected sampling interval\"], \"validation_test\": \"Upload a valid result, then advance a test clock past the expected sampling interval without uploading a new result, and verify whether the dashboard changes the display to indicate that results are overdue or potentially outdated\"}, {\"rank\": 3, \"title\": \"Advisory Notice Fails to Reach Residents With Limited Internet\", \"trigger\": \"A boil-water advisory is issued and the notice delivery feature sends only an in-app or web notification to residents in an underserved area with limited connectivity\", \"mechanism\": \"The brief explicitly identifies limited internet as an operational condition for some users; the notice delivery feature lists address mapping and message delivery as critical dependencies but does not describe SMS, automated phone call, or printed notice fallback; residents without reliable internet access do not receive time-sensitive advisories\", \"user_or_operator_consequence\": \"The population most likely to lack safe alternatives (e.g., bottled water readily available) is the same population that may not receive the alert; they continue drinking potentially unsafe water during an advisory, increasing health risk and creating equity and legal exposure for the utility\", \"assumptions\": [\"The notice delivery channel is limited to digital delivery methods (app push, email, or web) with no offline or low-bandwidth fallback\", \"The utility has not separately mandated telephone or printed notification for limited-connectivity addresses\"], \"validation_test\": \"Identify a test cohort of addresses marked as low-connectivity in the address database, issue a test advisory, and confirm what delivery channels are attempted for those addresses versus fully connected addresses\"}, {\"rank\": 4, \"title\": \"Translation Errors in Multi-Language Notices Convey Incorrect Action Instructions\", \"trigger\": \"A utility uploads a boil-water advisory in English and the system automatically translates it into supported languages\", \"mechanism\": \"The brief states that residents view notices in multiple languages; if translation is performed by an automated system without expert review, technical or public-health terminology (e.g., 'boil for one minute', 'do not use for infant formula') may be mistranslated or rendered ambiguous; the brief does not describe a translation review workflow\", \"user_or_operator_consequence\": \"Non-English-speaking residents receive instructions that are incorrect, incomplete, or confusing; they may boil water for the wrong duration, believe the advisory does not apply to them, or fail to take protective action; health outcomes differ by language group, creating equity and liability issues\", \"assumptions\": [\"Translation is performed by an automated service without systematic expert review of safety-critical phrasing\", \"The utility does not have a bilingual staff review step before publication of translated advisories\"], \"validation_test\": \"Compose a test advisory containing at least three safety-critical action phrases, run it through the system's translation pipeline for two or more supported languages, and have a fluent speaker evaluate whether each action phrase is accurately and unambiguously conveyed\"}, {\"rank\": 5, \"title\": \"Publication Workflow Delay Holds Back a Known Advisory From Public View\", \"trigger\": \"A utility analyst uploads lab results showing a threshold exceedance but a manual publication approval step in the workflow is not completed promptly\", \"mechanism\": \"The status summary feature lists publication workflow as a critical dependency; if results require an editorial or legal sign-off before they are visible to residents, a delay in that approval step means residents cannot see a confirmed advisory; the brief does not describe a maximum hold time or escalation trigger for unpublished critical results\", \"user_or_operator_consequence\": \"Residents continue drinking water that the utility has already confirmed is non-compliant but has not yet published; the gap between internal knowledge and public disclosure creates health risk and, if discovered, significant reputational and regulatory liability for the utility\", \"assumptions\": [\"The publication workflow includes at least one human approval gate that can be delayed by workload, absence, or competing priorities\", \"No automatic escalation or publication timeout is enforced when a result meets advisory criteria\"], \"validation_test\": \"Upload a lab result that exceeds a defined advisory threshold, then withhold approval-step completion for a set period (e.g., two hours), and verify whether the dashboard automatically escalates or publishes the advisory after a defined maximum hold time, or whether it remains hidden indefinitely pending manual action\"}]}",
+  "parsed_json": {
+    "product_id": "b50_50_water_quality",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Misassociation of Lab Results to Wrong Geographic Area",
+        "trigger": "A lab data import contains a sample ID that maps to a different sampling location than where water was actually collected, due to a transcription error or ID reuse",
+        "mechanism": "The lab import feature lists correct sample IDs and lab data format as critical dependencies; if a sample ID is reused across sampling cycles or entered incorrectly, the system associates the test result with the wrong location; the brief notes boundaries do not map neatly to postal codes, increasing the difficulty of detecting the error visually",
+        "user_or_operator_consequence": "Residents in the affected area see a 'safe' status backed by results that actually belong to a different zone; they drink water that may be unsafe without being warned; conversely, residents in the correctly-sampled area may see a false advisory and incur unnecessary costs (bottled water, medical anxiety)",
+        "assumptions": [
+          "The import process performs no independent geospatial cross-check between the sample ID's registered location and the collecting technician's field GPS coordinates"
+        ],
+        "validation_test": "Deliberately submit a lab import file with a sample ID that belongs to location A but physically collected from location B, then verify which area the dashboard assigns the result to and whether any anomaly flag is raised"
+      },
+      {
+        "rank": 2,
+        "title": "Stale Results Displayed Without Prominent Sampling-Date Context",
+        "trigger": "Weeks pass between sampling cycles and no new data is uploaded, but the dashboard continues to display the last known status without clearly signalling data age",
+        "mechanism": "The brief notes samples are collected on different days and the status summary shows historical trends; if the dashboard does not display a prominent 'last tested' timestamp and does not escalate a warning when results exceed a staleness threshold, residents view an old 'safe' status as current",
+        "user_or_operator_consequence": "A contamination event that occurs after the last sample date goes unreported to residents until the next sampling cycle; residents act on outdated information believing it reflects current water quality, increasing exposure risk",
+        "assumptions": [
+          "The dashboard does not automatically display a data-freshness warning or change the status indicator when no new result has been uploaded within the expected sampling interval"
+        ],
+        "validation_test": "Upload a valid result, then advance a test clock past the expected sampling interval without uploading a new result, and verify whether the dashboard changes the display to indicate that results are overdue or potentially outdated"
+      },
+      {
+        "rank": 3,
+        "title": "Advisory Notice Fails to Reach Residents With Limited Internet",
+        "trigger": "A boil-water advisory is issued and the notice delivery feature sends only an in-app or web notification to residents in an underserved area with limited connectivity",
+        "mechanism": "The brief explicitly identifies limited internet as an operational condition for some users; the notice delivery feature lists address mapping and message delivery as critical dependencies but does not describe SMS, automated phone call, or printed notice fallback; residents without reliable internet access do not receive time-sensitive advisories",
+        "user_or_operator_consequence": "The population most likely to lack safe alternatives (e.g., bottled water readily available) is the same population that may not receive the alert; they continue drinking potentially unsafe water during an advisory, increasing health risk and creating equity and legal exposure for the utility",
+        "assumptions": [
+          "The notice delivery channel is limited to digital delivery methods (app push, email, or web) with no offline or low-bandwidth fallback",
+          "The utility has not separately mandated telephone or printed notification for limited-connectivity addresses"
+        ],
+        "validation_test": "Identify a test cohort of addresses marked as low-connectivity in the address database, issue a test advisory, and confirm what delivery channels are attempted for those addresses versus fully connected addresses"
+      },
+      {
+        "rank": 4,
+        "title": "Translation Errors in Multi-Language Notices Convey Incorrect Action Instructions",
+        "trigger": "A utility uploads a boil-water advisory in English and the system automatically translates it into supported languages",
+        "mechanism": "The brief states that residents view notices in multiple languages; if translation is performed by an automated system without expert review, technical or public-health terminology (e.g., 'boil for one minute', 'do not use for infant formula') may be mistranslated or rendered ambiguous; the brief does not describe a translation review workflow",
+        "user_or_operator_consequence": "Non-English-speaking residents receive instructions that are incorrect, incomplete, or confusing; they may boil water for the wrong duration, believe the advisory does not apply to them, or fail to take protective action; health outcomes differ by language group, creating equity and liability issues",
+        "assumptions": [
+          "Translation is performed by an automated service without systematic expert review of safety-critical phrasing",
+          "The utility does not have a bilingual staff review step before publication of translated advisories"
+        ],
+        "validation_test": "Compose a test advisory containing at least three safety-critical action phrases, run it through the system's translation pipeline for two or more supported languages, and have a fluent speaker evaluate whether each action phrase is accurately and unambiguously conveyed"
+      },
+      {
+        "rank": 5,
+        "title": "Publication Workflow Delay Holds Back a Known Advisory From Public View",
+        "trigger": "A utility analyst uploads lab results showing a threshold exceedance but a manual publication approval step in the workflow is not completed promptly",
+        "mechanism": "The status summary feature lists publication workflow as a critical dependency; if results require an editorial or legal sign-off before they are visible to residents, a delay in that approval step means residents cannot see a confirmed advisory; the brief does not describe a maximum hold time or escalation trigger for unpublished critical results",
+        "user_or_operator_consequence": "Residents continue drinking water that the utility has already confirmed is non-compliant but has not yet published; the gap between internal knowledge and public disclosure creates health risk and, if discovered, significant reputational and regulatory liability for the utility",
+        "assumptions": [
+          "The publication workflow includes at least one human approval gate that can be delayed by workload, absence, or competing priorities",
+          "No automatic escalation or publication timeout is enforced when a result meets advisory criteria"
+        ],
+        "validation_test": "Upload a lab result that exceeds a defined advisory threshold, then withhold approval-step completion for a set period (e.g., two hours), and verify whether the dashboard automatically escalates or publishes the advisory after a defined maximum hold time, or whether it remains hidden indefinitely pending manual action"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_46_50",
+    "batch_product_ids": [
+      "b50_46_permit_portal",
+      "b50_47_library_pickup",
+      "b50_48_transit_wallet",
+      "b50_49_shelter_capacity",
+      "b50_50_water_quality"
+    ],
+    "source_name": "Pasted markdown(20261208-152352).md",
+    "library_file_id": "libfile_b1d4ae5525e4819187e13181f71deb2b",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_46_50.json",
+    "source_snapshot_sha256": "24248624c136557639cb65b273aa3d676e42af904c7d33d8913ceaa272595ea7",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

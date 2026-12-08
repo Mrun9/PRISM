@@ -1,0 +1,111 @@
+{
+  "product_id": "b50_17_lab_checkout",
+  "product_name": "Lab Equipment Checkout",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_17_lab_checkout\", \"risks\": [{\"rank\": 1, \"title\": \"Double-Booking on Concurrent Reservations\", \"trigger\": \"Two students submit reservations for the same scarce item within the same pickup window simultaneously\", \"mechanism\": \"Without a described locking or queue mechanism, a race condition allows both reservations to be confirmed; the second student arrives to find the item already checked out\", \"user_or_operator_consequence\": \"Student misses a time-limited assignment deadline; teaching assistant must manually adjudicate dispute with no system guidance, increasing staff burden\", \"assumptions\": [\"The reservation feature does not implement database-level row locking or a first-confirmed-first-served queue\"], \"validation_test\": \"Submit two simultaneous reservation requests for the same item with a one-minute pickup window using two separate browser sessions; verify that exactly one confirmation is issued and the other receives a clear rejection\"}, {\"rank\": 2, \"title\": \"Unreturned Item Blocking Future Reservations\", \"trigger\": \"A student returns equipment but the teaching assistant fails to record the return in the system (or records it late)\", \"mechanism\": \"The system shows the item as still checked out; subsequent reservation attempts are rejected or the item is marked unavailable, even though it is physically on the shelf; no automated timeout or escalation is described\", \"user_or_operator_consequence\": \"Available equipment appears unavailable; students are denied reservations and may miss assignment windows; the inventory state becomes increasingly unreliable over time\", \"assumptions\": [\"Item availability status depends entirely on manual TA confirmation of returns, with no RFID or automated check-in described\"], \"validation_test\": \"Simulate a return without logging it in the system; attempt to reserve the same item from another account and confirm whether the system incorrectly blocks the reservation; then log the return and verify the item becomes bookable\"}, {\"rank\": 3, \"title\": \"No Condition Dispute Resolution\", \"trigger\": \"A student returns damaged equipment and denies responsibility; the return tracking records condition at return but not at checkout\", \"mechanism\": \"The brief describes condition recording at return but does not mention a pre-checkout condition baseline; without a before-and-after record, disputes cannot be resolved objectively, exposing the operator to unresolvable liability claims\", \"user_or_operator_consequence\": \"Teaching assistants must absorb blame or escalate to administrators without evidence; damaged equipment may be charged to wrong students or written off unnecessarily\", \"assumptions\": [\"The return tracking feature records condition only at return, not at checkout\"], \"validation_test\": \"Conduct a checkout, then return an item with a minor pre-existing scratch; attempt to retrieve the item's checkout-time condition record from the system and assess whether it was captured\"}, {\"rank\": 4, \"title\": \"Overnight Loan Visibility Gap\", \"trigger\": \"A student borrows equipment overnight under a policy the system does not enforce or surface to the next reserver\", \"mechanism\": \"The brief notes overnight borrowing occurs; if the system does not distinguish overnight loans from standard pickup windows, another student may reserve the item for early morning and expect it to be available when it is still off-campus\", \"user_or_operator_consequence\": \"Student arrives for a valid reservation and finds the item absent; assignment deadline is missed; teaching assistant cannot quickly contact the overnight borrower\", \"assumptions\": [\"The reservation system uses a single uniform pickup-window model and does not have an overnight loan category with explicit return-by-morning deadlines\"], \"validation_test\": \"Create an overnight checkout record and attempt to book the same item for an 8 a.m. slot the following day; verify whether the system flags the conflict or issues both confirmations\"}, {\"rank\": 5, \"title\": \"Cross-Course Scheduling Conflicts\", \"trigger\": \"High-demand equipment is shared across multiple courses whose assignments overlap in the same week\", \"mechanism\": \"With no described demand-forecasting or per-course allocation, popular items are claimed on a first-come-first-served basis; students in later-scheduled courses find all slots taken and have no path to escalation\", \"user_or_operator_consequence\": \"Entire cohorts of students cannot access required equipment; instructors are notified only after deadlines are missed; the system is perceived as unfair rather than neutral\", \"assumptions\": [\"The reservation system does not allocate capacity quotas by course or allow instructors to reserve blocks of slots for their students\"], \"validation_test\": \"Create reservation demand that fills all slots for a critical item; log in as a student from a second course and attempt to book; record whether any waitlist, escalation, or instructor-override mechanism is available\"}]}",
+  "parsed_json": {
+    "product_id": "b50_17_lab_checkout",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Double-Booking on Concurrent Reservations",
+        "trigger": "Two students submit reservations for the same scarce item within the same pickup window simultaneously",
+        "mechanism": "Without a described locking or queue mechanism, a race condition allows both reservations to be confirmed; the second student arrives to find the item already checked out",
+        "user_or_operator_consequence": "Student misses a time-limited assignment deadline; teaching assistant must manually adjudicate dispute with no system guidance, increasing staff burden",
+        "assumptions": [
+          "The reservation feature does not implement database-level row locking or a first-confirmed-first-served queue"
+        ],
+        "validation_test": "Submit two simultaneous reservation requests for the same item with a one-minute pickup window using two separate browser sessions; verify that exactly one confirmation is issued and the other receives a clear rejection"
+      },
+      {
+        "rank": 2,
+        "title": "Unreturned Item Blocking Future Reservations",
+        "trigger": "A student returns equipment but the teaching assistant fails to record the return in the system (or records it late)",
+        "mechanism": "The system shows the item as still checked out; subsequent reservation attempts are rejected or the item is marked unavailable, even though it is physically on the shelf; no automated timeout or escalation is described",
+        "user_or_operator_consequence": "Available equipment appears unavailable; students are denied reservations and may miss assignment windows; the inventory state becomes increasingly unreliable over time",
+        "assumptions": [
+          "Item availability status depends entirely on manual TA confirmation of returns, with no RFID or automated check-in described"
+        ],
+        "validation_test": "Simulate a return without logging it in the system; attempt to reserve the same item from another account and confirm whether the system incorrectly blocks the reservation; then log the return and verify the item becomes bookable"
+      },
+      {
+        "rank": 3,
+        "title": "No Condition Dispute Resolution",
+        "trigger": "A student returns damaged equipment and denies responsibility; the return tracking records condition at return but not at checkout",
+        "mechanism": "The brief describes condition recording at return but does not mention a pre-checkout condition baseline; without a before-and-after record, disputes cannot be resolved objectively, exposing the operator to unresolvable liability claims",
+        "user_or_operator_consequence": "Teaching assistants must absorb blame or escalate to administrators without evidence; damaged equipment may be charged to wrong students or written off unnecessarily",
+        "assumptions": [
+          "The return tracking feature records condition only at return, not at checkout"
+        ],
+        "validation_test": "Conduct a checkout, then return an item with a minor pre-existing scratch; attempt to retrieve the item's checkout-time condition record from the system and assess whether it was captured"
+      },
+      {
+        "rank": 4,
+        "title": "Overnight Loan Visibility Gap",
+        "trigger": "A student borrows equipment overnight under a policy the system does not enforce or surface to the next reserver",
+        "mechanism": "The brief notes overnight borrowing occurs; if the system does not distinguish overnight loans from standard pickup windows, another student may reserve the item for early morning and expect it to be available when it is still off-campus",
+        "user_or_operator_consequence": "Student arrives for a valid reservation and finds the item absent; assignment deadline is missed; teaching assistant cannot quickly contact the overnight borrower",
+        "assumptions": [
+          "The reservation system uses a single uniform pickup-window model and does not have an overnight loan category with explicit return-by-morning deadlines"
+        ],
+        "validation_test": "Create an overnight checkout record and attempt to book the same item for an 8 a.m. slot the following day; verify whether the system flags the conflict or issues both confirmations"
+      },
+      {
+        "rank": 5,
+        "title": "Cross-Course Scheduling Conflicts",
+        "trigger": "High-demand equipment is shared across multiple courses whose assignments overlap in the same week",
+        "mechanism": "With no described demand-forecasting or per-course allocation, popular items are claimed on a first-come-first-served basis; students in later-scheduled courses find all slots taken and have no path to escalation",
+        "user_or_operator_consequence": "Entire cohorts of students cannot access required equipment; instructors are notified only after deadlines are missed; the system is perceived as unfair rather than neutral",
+        "assumptions": [
+          "The reservation system does not allocate capacity quotas by course or allow instructors to reserve blocks of slots for their students"
+        ],
+        "validation_test": "Create reservation demand that fills all slots for a critical item; log in as a student from a second course and attempt to book; record whether any waitlist, escalation, or instructor-override mechanism is available"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_16_20",
+    "batch_product_ids": [
+      "b50_16_tutor_cards",
+      "b50_17_lab_checkout",
+      "b50_18_parent_translation",
+      "b50_19_exam_proctor",
+      "b50_20_intern_match"
+    ],
+    "source_name": "Pasted markdown(20261208-151023).md",
+    "library_file_id": "libfile_0830854bdedc81919c5518a49c7ab4b4",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_16_20.json",
+    "source_snapshot_sha256": "1031caad4b42946b677a3b5fbd0181e805ea8411bae44a50b483e0719bf421e1",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "HTML entity decoding (Markdown encoding artifacts)",
+      "Removed Markdown hard-break backslashes",
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

@@ -1,0 +1,1299 @@
+{
+  "product_id": "b50_47_library_pickup",
+  "product_name": "Library Hold Pickup",
+  "started_at": "2026-12-08T16:32:00.599974+00:00",
+  "completed_at": "2026-12-08T16:33:13.420888+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 72.7264449596405,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "package delivery pickup notification complaints or issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "library hold pickup problems or complaints",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Library Hold Pickup Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Library Hold Pickup Patrons will be able to easily locate and use the self-service pickup shelf, including scanning the code to confirm collection.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Library Hold Pickup Patrons will trust the self-service pickup system to accurately confirm collection of their holds.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Library Hold Pickup The library's shelf capacity will be sufficient to hold all reserved items during peak hours.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "package delivery pickup notification complaints or issues",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "library hold pickup problems or complaints",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [],
+  "evidence_retrieval_counts": {
+    "web_sources": 0,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 12284,
+    "completion_tokens": 12000,
+    "total_tokens": 24284,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_47_library_pickup\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.\",\n      \"trigger\": \"Validate: Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.\\\", how many of 10 completed controlled trials exhibit \\\"Increased workload and potential for errors\\\" when testing the assumption \\\"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.\\\", how many of 10 completed controlled trials exhibit \\\"Increased workload and potential for errors\\\" when testing the assumption \\\"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Library patron; event: Fails to check the app for hold notifications; observe: Misses the pickup window. 2. Actor: Library staff; event: Must reshelve or reprocess uncollected items; observe: Increased workload and potential for errors. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased workload and potential for errors\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Patrons may not visit the library within the designated pickup window, leading to uncollected items.\",\n      \"trigger\": \"Validate: Patrons may not visit the library within the designated pickup window, leading to uncollected items.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patrons may not visit the library within the designated pickup window, leading to uncollected items.\\\", how many of 10 completed controlled trials exhibit \\\"Increased workload and potential for customer dissatisfaction\\\" when testing the assumption \\\"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patrons may not visit the library within the designated pickup window, leading to uncollected items.\\\", how many of 10 completed controlled trials exhibit \\\"Increased workload and potential for customer dissatisfaction\\\" when testing the assumption \\\"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Library patron; event: Fails to visit the library within the pickup window; observe: Item is not collected. 2. Actor: Library staff; event: Must manage uncollected items and respond to patron inquiries; observe: Increased workload and potential for customer dissatisfaction. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased workload and potential for customer dissatisfaction\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of\",\n      \"trigger\": \"Validate: Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of\\\", how many of 10 completed controlled trials exhibit \\\"Experiences technical difficulties or confusion with the scanning process\\\" when testing the assumption \\\"Patrons will be able to easily locate and use the self-service pickup shelf, including scanning the code to confirm collection.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of\\\", how many of 10 completed controlled trials exhibit \\\"Experiences technical difficulties or confusion with the scanning process\\\" when testing the assumption \\\"Patrons will be able to easily locate and use the self-service pickup shelf, including scanning the code to confirm collection.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patrons will be able to easily locate and use the self-service pickup shelf, including scanning the code to confirm collection.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Library patron; event: Attempts to find the self-service pickup shelf; observe: Fails to locate the shelf due to inadequate signage or instructions. 2. Actor: Library patron; event: Tries to scan the code to confirm collection; observe: Experiences technical difficulties or confusion with the scanning process. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Experiences technical difficulties or confusion with the scanning process\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Patrons may not trust the self-service pickup system due to concerns about its accuracy.\",\n      \"trigger\": \"Validate: Patrons may not trust the self-service pickup system due to concerns about its accuracy.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patrons may not trust the self-service pickup system due to concerns about its accuracy.\\\", how many of 10 completed controlled trials exhibit \\\"Increased skepticism about the library's self-service pickup system\\\" when testing the assumption \\\"Patrons will trust the self-service pickup system to accurately confirm collection of their holds.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patrons may not trust the self-service pickup system due to concerns about its accuracy.\\\", how many of 10 completed controlled trials exhibit \\\"Increased skepticism about the library's self-service pickup system\\\" when testing the assumption \\\"Patrons will trust the self-service pickup system to accurately confirm collection of their holds.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patrons will trust the self-service pickup system to accurately confirm collection of their holds.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patron; event: Experiences technical issues or inaccuracies with the self-service pickup system; observe: Loss of trust in the system. 2. Actor: Patron; event: Has a negative experience with a similar self-service system in the past; observe: Increased skepticism about the library's self-service pickup system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased skepticism about the library's self-service pickup system\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues\",\n      \"trigger\": \"Validate: The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues\",\n      \"mechanism\": \"Under the supplied scenario \\\"The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues\\\", how many of 10 completed controlled trials exhibit \\\"Items are not properly stored or are misplaced\\\" when testing the assumption \\\"The library's shelf capacity will be sufficient to hold all reserved items during peak hours.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues\\\", how many of 10 completed controlled trials exhibit \\\"Items are not properly stored or are misplaced\\\" when testing the assumption \\\"The library's shelf capacity will be sufficient to hold all reserved items during peak hours.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The library's shelf capacity will be sufficient to hold all reserved items during peak hours.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Library patrons; event: Peak hours with high demand for reserved items; observe: Shelves become overcrowded. 2. Actor: Library staff; event: Inability to manage shelf capacity effectively; observe: Items are not properly stored or are misplaced. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Items are not properly stored or are misplaced\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_47_library_pickup_0682ae9d_h_1",
+        "product_id": "b50_47_library_pickup",
+        "category": "USER_BEHAVIOR",
+        "statement": "Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_47_library_pickup_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_47_library_pickup_0682ae9d_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_47_library_pickup_0682ae9d_h_4",
+        "product_id": "b50_47_library_pickup",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Patrons will be able to easily locate and use the self-service pickup shelf, including scanning the code to confirm collection.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_47_library_pickup_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_47_library_pickup_0682ae9d_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_47_library_pickup_0682ae9d_h_2",
+        "product_id": "b50_47_library_pickup",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Patrons will trust the self-service pickup system to accurately confirm collection of their holds.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_47_library_pickup_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_47_library_pickup_0682ae9d_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_47_library_pickup_0682ae9d_h_3",
+        "product_id": "b50_47_library_pickup",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The library's shelf capacity will be sufficient to hold all reserved items during peak hours.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_47_library_pickup_feature_1",
+          "b50_47_library_pickup_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_47_library_pickup_0682ae9d_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Library patron",
+            "event": "Fails to check the app for hold notifications",
+            "consequence": "Misses the pickup window",
+            "impact": "Item is not collected, leading to inconvenience and potential loss of interest in the item",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Library staff",
+            "event": "Must reshelve or reprocess uncollected items",
+            "consequence": "Increased workload and potential for errors",
+            "impact": "Decreased efficiency and potential for customer dissatisfaction",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Patrons may not visit the library within the designated pickup window, leading to uncollected items.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Library patron",
+            "event": "Fails to visit the library within the pickup window",
+            "consequence": "Item is not collected",
+            "impact": "Item is removed from the self-service shelf, and the patron must re-request the item or visit the library during operating hours",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Library staff",
+            "event": "Must manage uncollected items and respond to patron inquiries",
+            "consequence": "Increased workload and potential for customer dissatisfaction",
+            "impact": "Decreased efficiency and potential for negative reviews",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of the service.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Library patron",
+            "event": "Attempts to find the self-service pickup shelf",
+            "consequence": "Fails to locate the shelf due to inadequate signage or instructions",
+            "impact": "Becomes frustrated and considers abandoning the service",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Library patron",
+            "event": "Tries to scan the code to confirm collection",
+            "consequence": "Experiences technical difficulties or confusion with the scanning process",
+            "impact": "Becomes further frustrated and potentially abandons the service",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Patrons may not trust the self-service pickup system due to concerns about its accuracy.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Patron",
+            "event": "Experiences technical issues or inaccuracies with the self-service pickup system",
+            "consequence": "Loss of trust in the system",
+            "impact": "Decreased usage of the self-service pickup system",
+            "supporting_passage_ids": [
+              "catalog_e2f66ba2ca9824fc133f47af"
+            ]
+          },
+          {
+            "actor": "Patron",
+            "event": "Has a negative experience with a similar self-service system in the past",
+            "consequence": "Increased skepticism about the library's self-service pickup system",
+            "impact": "Reduced adoption of the self-service pickup system",
+            "supporting_passage_ids": [
+              "catalog_e2f66ba2ca9824fc133f47af"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_e2f66ba2ca9824fc133f47af"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Library patrons",
+            "event": "Peak hours with high demand for reserved items",
+            "consequence": "Shelves become overcrowded",
+            "impact": "Inefficient item retrieval and potential damage to items",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Library staff",
+            "event": "Inability to manage shelf capacity effectively",
+            "consequence": "Items are not properly stored or are misplaced",
+            "impact": "Patron frustration and potential loss of trust in the library's services",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_0a27c9088c7531e2c4c9fcff"
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_47_library_pickup_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_1",
+        "title": "Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to check the app for hold notifications",
+            "actor": "Library patron",
+            "direct_consequence": "Misses the pickup window",
+            "emotional_or_friction_impact": "Item is not collected, leading to inconvenience and potential loss of interest in the item",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Must reshelve or reprocess uncollected items",
+            "actor": "Library staff",
+            "direct_consequence": "Increased workload and potential for errors",
+            "emotional_or_friction_impact": "Decreased efficiency and potential for customer dissatisfaction",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7310000000000001,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_47_library_pickup_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_1",
+        "title": "Patrons may not visit the library within the designated pickup window, leading to uncollected items.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to visit the library within the pickup window",
+            "actor": "Library patron",
+            "direct_consequence": "Item is not collected",
+            "emotional_or_friction_impact": "Item is removed from the self-service shelf, and the patron must re-request the item or visit the library during operating hours",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Must manage uncollected items and respond to patron inquiries",
+            "actor": "Library staff",
+            "direct_consequence": "Increased workload and potential for customer dissatisfaction",
+            "emotional_or_friction_impact": "Decreased efficiency and potential for negative reviews",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.71225,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_47_library_pickup_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_4",
+        "title": "Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to find the self-service pickup shelf",
+            "actor": "Library patron",
+            "direct_consequence": "Fails to locate the shelf due to inadequate signage or instructions",
+            "emotional_or_friction_impact": "Becomes frustrated and considers abandoning the service",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to scan the code to confirm collection",
+            "actor": "Library patron",
+            "direct_consequence": "Experiences technical difficulties or confusion with the scanning process",
+            "emotional_or_friction_impact": "Becomes further frustrated and potentially abandons the service",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.681,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_47_library_pickup_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_2",
+        "title": "Patrons may not trust the self-service pickup system due to concerns about its accuracy.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Experiences technical issues or inaccuracies with the self-service pickup system",
+            "actor": "Patron",
+            "direct_consequence": "Loss of trust in the system",
+            "emotional_or_friction_impact": "Decreased usage of the self-service pickup system",
+            "supporting_passage_ids": [
+              "catalog_e2f66ba2ca9824fc133f47af"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Has a negative experience with a similar self-service system in the past",
+            "actor": "Patron",
+            "direct_consequence": "Increased skepticism about the library's self-service pickup system",
+            "emotional_or_friction_impact": "Reduced adoption of the self-service pickup system",
+            "supporting_passage_ids": [
+              "catalog_e2f66ba2ca9824fc133f47af"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.76225,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_e2f66ba2ca9824fc133f47af"
+        ]
+      },
+      {
+        "id": "b50_47_library_pickup_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_3",
+        "title": "The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Peak hours with high demand for reserved items",
+            "actor": "Library patrons",
+            "direct_consequence": "Shelves become overcrowded",
+            "emotional_or_friction_impact": "Inefficient item retrieval and potential damage to items",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Inability to manage shelf capacity effectively",
+            "actor": "Library staff",
+            "direct_consequence": "Items are not properly stored or are misplaced",
+            "emotional_or_friction_impact": "Patron frustration and potential loss of trust in the library's services",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.64225,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_0a27c9088c7531e2c4c9fcff"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_47_library_pickup_prism_trajectory_1",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_1",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_1",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_1",
+            "detail": "Unknown: Fails to check the app for hold notifications. Direct consequence: Misses the pickup window; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_1",
+            "detail": "Unknown: Must reshelve or reprocess uncollected items. Direct consequence: Increased workload and potential for errors; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_47_library_pickup_prism_trajectory_2",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_2",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_2",
+            "detail": "Unknown: Fails to visit the library within the pickup window. Direct consequence: Item is not collected; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_2",
+            "detail": "Unknown: Must manage uncollected items and respond to patron inquiries. Direct consequence: Increased workload and potential for customer dissatisfaction; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_47_library_pickup_prism_trajectory_3",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_3",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_3",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_3",
+            "detail": "Unknown: Attempts to find the self-service pickup shelf. Direct consequence: Fails to locate the shelf due to inadequate signage or instructions; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_3",
+            "detail": "Unknown: Tries to scan the code to confirm collection. Direct consequence: Experiences technical difficulties or confusion with the scanning process; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_47_library_pickup_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_e2f66ba2ca9824fc133f47af",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/www.theinsolvencygroup.co.uk",
+              "title_or_context": "Trustpilot (The insolvency group): Avoid this Company at All Costs",
+              "content": "Avoid this Company at All Costs where to start.One of the main reasons I initially chose this IVA company was their online portal. It allowed me to track payments, see creditor details, confirm yearly reviews, and more. However, this service has been offline for about a year. Every time I call to ask for updates, I'm told there’s no timeline for when (or if) a new system will be available. There was no prior warning about the portal going down—it was just removed one day.My IVA is set to finish in October, but the process has been a nightmare. A company bought my debt and incorrectly claimed I owed close to £13K instead of the original £8K, which seems to be the original amount plus what has been paid off , and this error wasn’t flagged by anyone at the Insolvancy group. Instead, I received an email saying I’d gone into default without any explanation. When I called to understand what happened, I got no support and was told to chase the issue myself—completely defeating the purpose of an IVA, which is supposed to alleviate stress and handle creditor interactions for you.I contacted the new creditor myself, obtained confirmation of the correct amount, and was told this would be enough to resolve the issue. It wasn’t. The company claimed they needed more information from the creditor, and every time I chased for updates, I was told “not to worry.” But calls never led anywhere—the team “working on it” didn’t take phone calls, and there was no way to contact them directly. I’d be left on hold for ages, only to be told there was no progress.On November 8th, Icalled only to be told that the email address they used to contact the creditor was no longer active, and no one had noticed or taken action to resend it. Despite asking for an urgent update and confirmation, I heard nothing. Today, I called again, only to find that the relevant team had gone home, despite the website saying they were open until 7 PM. The representative I spoke to simply said, “It’s not my team,” and offered no further help.When I inquired about my outstanding IVA balance and what it would take to pay it off, I was told it would take 3–6 months because they need to contact creditors. How is that even legal?This company has been an absolute disaster to deal with. They seem focused solely on taking their fees while providing the bare minimum in service. I regret ever signing up with them. A friend of mine used Creditfix for their IVA and had a far better experience. I wish I had gone with them instead.Update: 2 months after the initial issues and it’s kinda been fixed. I ended up having toDeal with someone rather high up who in the end told the debt people they were taking too long to reply. So it’s fixed in some sense but been informed that this can change at anytime if the credit people decide to actually do something",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "aa7702fbbb6a38e3",
+              "harvested_at": "2026-11-16T14:01:48.905693Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_e2f66ba2ca9824fc133f47af"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_4",
+            "detail": "Unknown: Experiences technical issues or inaccuracies with the self-service pickup system. Direct consequence: Loss of trust in the system; The passage discusses issues with an online portal and an IVA company, but does not mention a self-service pickup system or library, so it does not provide direct support or contradiction for the claim.",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_4",
+            "detail": "Unknown: Has a negative experience with a similar self-service system in the past. Direct consequence: Increased skepticism about the library's self-service pickup system; The passage discusses a negative experience with an IVA company, but does not mention a self-service system or library, so it does not provide direct support or contradiction for the claim.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_47_library_pickup_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_0a27c9088c7531e2c4c9fcff",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B09JB4BJF7",
+              "title_or_context": "Reduces capacity of cup holder",
+              "content": "The center console in my truck only has two cup holders, so I thought this Car Cup Holder Expander would help with my lack of cup holders.<br /><br />I have a Chevrolet Silverado 21, this unit did fit into the cup holders. The base of it has cushiony foam pads sticking out the sides, they look like fins. I had to bend them to the sides to get the unit to fit, so it does fit tightly into the truck’s cup holders. However, the fins don’t reduce any noise; the thing rattles as I drive.<br /><br />This unit reduces the capacity of the cup holder. I couldn’t even fit a 16.9oz bottle into the bottom cup holder, only 1½ inch of the bottle fits. That’s too little to keep a bottle or cup steady.<br /><br />As for the top cup holder, it’s not steady either. The top cup holder has three “arms” that expand or contract to fit around a cup. But when I put a cup inside, the cup leaned so far to the side I thought it would spill or fall out while I was driving.<br /><br />I didn’t realize, but you actually get two of the car cup holder expanders. This pack is potentially a good value, if you use skinny bottles or want to put smaller cups inside.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "59b47679027ad15e",
+              "harvested_at": "2026-11-16T13:59:41.288924Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_0a27c9088c7531e2c4c9fcff"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_5",
+            "detail": "Unknown: Peak hours with high demand for reserved items. Direct consequence: Shelves become overcrowded; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_47_library_pickup_prism_trajectory_5",
+            "detail": "Unknown: Inability to manage shelf capacity effectively. Direct consequence: Items are not properly stored or are misplaced; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 12284,
+      "completion_tokens": 12000,
+      "evidence_tokens": 1975,
+      "cumulative_evidence_tokens": 1975,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 63.407,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_47_library_pickup",
+      "product_name": "Library Hold Pickup",
+      "generated_at": "2026-12-08T16:33:13.405720Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 0/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_47_library_pickup_prism_trajectory_1: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fails to check the app for hold notifications. Direct consequence: Misses the pickup window; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Must reshelve or reprocess uncollected items. Direct consequence: Increased workload and potential for errors; Cited passage not supplied or step uncited\nb50_47_library_pickup_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fails to visit the library within the pickup window. Direct consequence: Item is not collected; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Must manage uncollected items and respond to patron inquiries. Direct consequence: Increased workload and potential for customer dissatisfaction; Cited passage not supplied or step uncited\nb50_47_library_pickup_prism_trajectory_3: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Attempts to find the self-service pickup shelf. Direct consequence: Fails to locate the shelf due to inadequate signage or instructions; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Tries to scan the code to confirm collection. Direct consequence: Experiences technical difficulties or confusion with the scanning process; Cited passage not supplied or step uncited\nb50_47_library_pickup_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Experiences technical issues or inaccuracies with the self-service pickup system. Direct consequence: Loss of trust in the system; The passage discusses issues with an online portal and an IVA company, but does not mention a self-service pickup system or library, so it does not provide direct support or contradiction for the claim.; UNSUPPORTED_CLAIM: Unknown: Has a negative experience with a similar self-service system in the past. Direct consequence: Increased skepticism about the library's self-service pickup system; The passage discusses a negative experience with an IVA company, but does not mention a self-service system or library, so it does not provide direct support or contradiction for the claim.\nb50_47_library_pickup_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Peak hours with high demand for reserved items. Direct consequence: Shelves become overcrowded; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Inability to manage shelf capacity effectively. Direct consequence: Items are not properly stored or are misplaced; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_47_library_pickup_0682ae9d_h_1",
+          "product_id": "b50_47_library_pickup",
+          "category": "USER_BEHAVIOR",
+          "statement": "Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_47_library_pickup_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_47_library_pickup_0682ae9d_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_47_library_pickup_0682ae9d_h_4",
+          "product_id": "b50_47_library_pickup",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Patrons will be able to easily locate and use the self-service pickup shelf, including scanning the code to confirm collection.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_47_library_pickup_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_47_library_pickup_0682ae9d_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_47_library_pickup_0682ae9d_h_2",
+          "product_id": "b50_47_library_pickup",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Patrons will trust the self-service pickup system to accurately confirm collection of their holds.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_47_library_pickup_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_47_library_pickup_0682ae9d_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_47_library_pickup_0682ae9d_h_3",
+          "product_id": "b50_47_library_pickup",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The library's shelf capacity will be sufficient to hold all reserved items during peak hours.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_47_library_pickup_feature_1",
+            "b50_47_library_pickup_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_47_library_pickup_0682ae9d_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_e2f66ba2ca9824fc133f47af",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/www.theinsolvencygroup.co.uk",
+          "title_or_context": "Trustpilot (The insolvency group): Avoid this Company at All Costs",
+          "content": "Avoid this Company at All Costs where to start.One of the main reasons I initially chose this IVA company was their online portal. It allowed me to track payments, see creditor details, confirm yearly reviews, and more. However, this service has been offline for about a year. Every time I call to ask for updates, I'm told there’s no timeline for when (or if) a new system will be available. There was no prior warning about the portal going down—it was just removed one day.My IVA is set to finish in October, but the process has been a nightmare. A company bought my debt and incorrectly claimed I owed close to £13K instead of the original £8K, which seems to be the original amount plus what has been paid off , and this error wasn’t flagged by anyone at the Insolvancy group. Instead, I received an email saying I’d gone into default without any explanation. When I called to understand what happened, I got no support and was told to chase the issue myself—completely defeating the purpose of an IVA, which is supposed to alleviate stress and handle creditor interactions for you.I contacted the new creditor myself, obtained confirmation of the correct amount, and was told this would be enough to resolve the issue. It wasn’t. The company claimed they needed more information from the creditor, and every time I chased for updates, I was told “not to worry.” But calls never led anywhere—the team “working on it” didn’t take phone calls, and there was no way to contact them directly. I’d be left on hold for ages, only to be told there was no progress.On November 8th, Icalled only to be told that the email address they used to contact the creditor was no longer active, and no one had noticed or taken action to resend it. Despite asking for an urgent update and confirmation, I heard nothing. Today, I called again, only to find that the relevant team had gone home, despite the website saying they were open until 7 PM. The representative I spoke to simply said, “It’s not my team,” and offered no further help.When I inquired about my outstanding IVA balance and what it would take to pay it off, I was told it would take 3–6 months because they need to contact creditors. How is that even legal?This company has been an absolute disaster to deal with. They seem focused solely on taking their fees while providing the bare minimum in service. I regret ever signing up with them. A friend of mine used Creditfix for their IVA and had a far better experience. I wish I had gone with them instead.Update: 2 months after the initial issues and it’s kinda been fixed. I ended up having toDeal with someone rather high up who in the end told the debt people they were taking too long to reply. So it’s fixed in some sense but been informed that this can change at anytime if the credit people decide to actually do something",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "aa7702fbbb6a38e3",
+          "harvested_at": "2026-11-16T14:01:48.905693Z"
+        },
+        {
+          "id": "catalog_0a27c9088c7531e2c4c9fcff",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B09JB4BJF7",
+          "title_or_context": "Reduces capacity of cup holder",
+          "content": "The center console in my truck only has two cup holders, so I thought this Car Cup Holder Expander would help with my lack of cup holders.<br /><br />I have a Chevrolet Silverado 21, this unit did fit into the cup holders. The base of it has cushiony foam pads sticking out the sides, they look like fins. I had to bend them to the sides to get the unit to fit, so it does fit tightly into the truck’s cup holders. However, the fins don’t reduce any noise; the thing rattles as I drive.<br /><br />This unit reduces the capacity of the cup holder. I couldn’t even fit a 16.9oz bottle into the bottom cup holder, only 1½ inch of the bottle fits. That’s too little to keep a bottle or cup steady.<br /><br />As for the top cup holder, it’s not steady either. The top cup holder has three “arms” that expand or contract to fit around a cup. But when I put a cup inside, the cup leaned so far to the side I thought it would spill or fall out while I was driving.<br /><br />I didn’t realize, but you actually get two of the car cup holder expanders. This pack is potentially a good value, if you use skinny bottles or want to put smaller cups inside.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "59b47679027ad15e",
+          "harvested_at": "2026-11-16T13:59:41.288924Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_47_library_pickup_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_1",
+          "title": "Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to check the app for hold notifications",
+              "actor": "Library patron",
+              "direct_consequence": "Misses the pickup window",
+              "emotional_or_friction_impact": "Item is not collected, leading to inconvenience and potential loss of interest in the item",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Must reshelve or reprocess uncollected items",
+              "actor": "Library staff",
+              "direct_consequence": "Increased workload and potential for errors",
+              "emotional_or_friction_impact": "Decreased efficiency and potential for customer dissatisfaction",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7310000000000001,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_47_library_pickup_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_1",
+          "title": "Patrons may not visit the library within the designated pickup window, leading to uncollected items.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to visit the library within the pickup window",
+              "actor": "Library patron",
+              "direct_consequence": "Item is not collected",
+              "emotional_or_friction_impact": "Item is removed from the self-service shelf, and the patron must re-request the item or visit the library during operating hours",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Must manage uncollected items and respond to patron inquiries",
+              "actor": "Library staff",
+              "direct_consequence": "Increased workload and potential for customer dissatisfaction",
+              "emotional_or_friction_impact": "Decreased efficiency and potential for negative reviews",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.71225,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_47_library_pickup_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_4",
+          "title": "Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to find the self-service pickup shelf",
+              "actor": "Library patron",
+              "direct_consequence": "Fails to locate the shelf due to inadequate signage or instructions",
+              "emotional_or_friction_impact": "Becomes frustrated and considers abandoning the service",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to scan the code to confirm collection",
+              "actor": "Library patron",
+              "direct_consequence": "Experiences technical difficulties or confusion with the scanning process",
+              "emotional_or_friction_impact": "Becomes further frustrated and potentially abandons the service",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.681,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_47_library_pickup_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_2",
+          "title": "Patrons may not trust the self-service pickup system due to concerns about its accuracy.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Experiences technical issues or inaccuracies with the self-service pickup system",
+              "actor": "Patron",
+              "direct_consequence": "Loss of trust in the system",
+              "emotional_or_friction_impact": "Decreased usage of the self-service pickup system",
+              "supporting_passage_ids": [
+                "catalog_e2f66ba2ca9824fc133f47af"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Has a negative experience with a similar self-service system in the past",
+              "actor": "Patron",
+              "direct_consequence": "Increased skepticism about the library's self-service pickup system",
+              "emotional_or_friction_impact": "Reduced adoption of the self-service pickup system",
+              "supporting_passage_ids": [
+                "catalog_e2f66ba2ca9824fc133f47af"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.76225,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_e2f66ba2ca9824fc133f47af"
+          ]
+        },
+        {
+          "id": "b50_47_library_pickup_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_3",
+          "title": "The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Peak hours with high demand for reserved items",
+              "actor": "Library patrons",
+              "direct_consequence": "Shelves become overcrowded",
+              "emotional_or_friction_impact": "Inefficient item retrieval and potential damage to items",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Inability to manage shelf capacity effectively",
+              "actor": "Library staff",
+              "direct_consequence": "Items are not properly stored or are misplaced",
+              "emotional_or_friction_impact": "Patron frustration and potential loss of trust in the library's services",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.64225,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_0a27c9088c7531e2c4c9fcff"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-f2c5aeafb215c222ad7f",
+          "title": "Validate: Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.",
+          "question_to_validate": "Under the supplied scenario \"Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.\", how many of 10 completed controlled trials exhibit \"Increased workload and potential for errors\" when testing the assumption \"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\"?",
+          "associated_trajectory_id": "b50_47_library_pickup_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Increased workload and potential for errors\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-f2c5aeafb215c222ad7f",
+            "target_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_1",
+            "title": "Proposed screening test: Patrons may not consistently check the app for hold notifications, leading to missed pickup windows.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Library patron; event: Fails to check the app for hold notifications; observe: Misses the pickup window. 2. Actor: Library staff; event: Must reshelve or reprocess uncollected items; observe: Increased workload and potential for errors. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased workload and potential for errors\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased workload and potential for errors\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-3813b832bb7c33f67c70",
+          "title": "Validate: Patrons may not visit the library within the designated pickup window, leading to uncollected items.",
+          "question_to_validate": "Under the supplied scenario \"Patrons may not visit the library within the designated pickup window, leading to uncollected items.\", how many of 10 completed controlled trials exhibit \"Increased workload and potential for customer dissatisfaction\" when testing the assumption \"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\"?",
+          "associated_trajectory_id": "b50_47_library_pickup_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Increased workload and potential for customer dissatisfaction\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-3813b832bb7c33f67c70",
+            "target_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_1",
+            "title": "Proposed screening test: Patrons may not visit the library within the designated pickup window, leading to uncollected items.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Library patron; event: Fails to visit the library within the pickup window; observe: Item is not collected. 2. Actor: Library staff; event: Must manage uncollected items and respond to patron inquiries; observe: Increased workload and potential for customer dissatisfaction. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased workload and potential for customer dissatisfaction\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased workload and potential for customer dissatisfaction\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-f36ab16919e0cfc953b0",
+          "title": "Validate: Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of",
+          "question_to_validate": "Under the supplied scenario \"Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of\", how many of 10 completed controlled trials exhibit \"Experiences technical difficulties or confusion with the scanning process\" when testing the assumption \"Patrons will be able to easily locate and use the self-service pickup shelf, including scanning the code to confirm collection.\"?",
+          "associated_trajectory_id": "b50_47_library_pickup_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Experiences technical difficulties or confusion with the scanning process\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-f36ab16919e0cfc953b0",
+            "target_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_4",
+            "title": "Proposed screening test: Patrons may struggle to locate or use the self-service pickup shelf, leading to frustration and potential abandonment of",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patrons will be able to easily locate and use the self-service pickup shelf, including scanning the code to confirm collection.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Library patron; event: Attempts to find the self-service pickup shelf; observe: Fails to locate the shelf due to inadequate signage or instructions. 2. Actor: Library patron; event: Tries to scan the code to confirm collection; observe: Experiences technical difficulties or confusion with the scanning process. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Experiences technical difficulties or confusion with the scanning process\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Experiences technical difficulties or confusion with the scanning process\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-9f1aa523bb247adab83f",
+          "title": "Validate: Patrons may not trust the self-service pickup system due to concerns about its accuracy.",
+          "question_to_validate": "Under the supplied scenario \"Patrons may not trust the self-service pickup system due to concerns about its accuracy.\", how many of 10 completed controlled trials exhibit \"Increased skepticism about the library's self-service pickup system\" when testing the assumption \"Patrons will trust the self-service pickup system to accurately confirm collection of their holds.\"?",
+          "associated_trajectory_id": "b50_47_library_pickup_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Increased skepticism about the library's self-service pickup system\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-9f1aa523bb247adab83f",
+            "target_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_2",
+            "title": "Proposed screening test: Patrons may not trust the self-service pickup system due to concerns about its accuracy.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patrons will trust the self-service pickup system to accurately confirm collection of their holds.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patron; event: Experiences technical issues or inaccuracies with the self-service pickup system; observe: Loss of trust in the system. 2. Actor: Patron; event: Has a negative experience with a similar self-service system in the past; observe: Increased skepticism about the library's self-service pickup system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased skepticism about the library's self-service pickup system\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased skepticism about the library's self-service pickup system\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-0fc6cef0b1711f691286",
+          "title": "Validate: The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues",
+          "question_to_validate": "Under the supplied scenario \"The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues\", how many of 10 completed controlled trials exhibit \"Items are not properly stored or are misplaced\" when testing the assumption \"The library's shelf capacity will be sufficient to hold all reserved items during peak hours.\"?",
+          "associated_trajectory_id": "b50_47_library_pickup_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Items are not properly stored or are misplaced\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-0fc6cef0b1711f691286",
+            "target_assumption_id": "asm_b50_47_library_pickup_0682ae9d_h_3",
+            "title": "Proposed screening test: The library's shelf capacity is insufficient to hold all reserved items during peak hours, leading to operational issues",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The library's shelf capacity will be sufficient to hold all reserved items during peak hours.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Library patrons; event: Peak hours with high demand for reserved items; observe: Shelves become overcrowded. 2. Actor: Library staff; event: Inability to manage shelf capacity effectively; observe: Items are not properly stored or are misplaced. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Items are not properly stored or are misplaced\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Items are not properly stored or are misplaced\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_47_library_pickup_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_47_library_pickup_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_47_library_pickup_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_47_library_pickup_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_47_library_pickup_prism_trajectory_5",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_8da9e80b8c6970acdd080873",
+        "source_url": "https://www.amazon.com/dp/B09ZH1XJPK",
+        "title": "Check Other Models",
+        "exact_text": "After I purchased this KES SUS 304 model another 304 model popped up when I chose to review this model.  I mention this because the arm that holds the paper on the holder that I bought is circular and it nests loosely on the bracket.  If you aren't careful when you change the paper that loose connection will allow the arm to swing back and could forcefully hit the resting wall.  If the resting wall is delicate tile, you might have second thoughts about this round tubular design.  The other 304 model listed on the site is square instead of round and can probably correct that problem.  Other than that, the round metal will serve its purpose.  For reference, it holds a roll of Quilted Northern with room to spare.",
+        "content_hash": "a0b038438d0d52a625c3cfb68f4376dfe4dd917dae2a81ed9fdd2b6ba14a846f",
+        "fetched_at": "2026-12-08T16:32:27.681478Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_0baea0fad7a044312aed16ba",
+        "source_url": "https://www.amazon.com/dp/B0167GU9AG",
+        "title": "Whisper quiet it is, but it only holds 64 ounces of water, its breakable, and assembly is a chore",
+        "exact_text": "[[VIDEOID:543442750c1dfb4a3bdce21069ea1d0a]] Currently I have 3 cats. Over the past 29 years I have had 17 cats. However, I have only used electric cat fountains for the past 12 years.  Below are a list of fountains I tried and how this fountain compares to my all-time favorite Drinkwell Platinum.<br /><br />My first purchase was the [[ASIN:B0083BWCY0 Petmate Deluxe Fresh Flow Cat Fountain]]. I found this fountain to be too small for my needs as it better serves a one-cat household. The reservoir did not hold enough water and the water flowed down a slide that was not very enticing to my cats.<br /><br />I then purchased the [[ASIN:B000L3XYZ4 PetSafe Drinkwell Platinum Pet Fountain]] from Drs. Foster and Smith. This is the one I have had in service for the past 11 years and my cats and I love this.  The reservoir holds a gallon or so of water and the water flows like a faucet. The link to my review of that fountain is in the comments section of this review.<br /><br />I also tried the [[ASIN:B0056ASTES PetSafe Drinkwell Multi-Tier Pet Fountain]] for two months and my cats loved this even over the other Drinkwell Platinum but I did not.  It held about three quarters of a gallon of water but the quality of the plastic was substandard to me and the open design caused the water to be easily fouled by hair and debris. That fountain’s water flow was like a waterfall. The link to my review of that fountain is in the comments section of this review.<br /><br />I recently tried the [[ASIN:B019RSDH2I Oster Fresh Sips Less Stress Pet Fountain]] and liked this one enough that it is my second choice next to the Drinkwell Platinum. It holds 60 ounces of water and is easy to fill and clean. It produces a bubbling water flow. The link to my review of that fountain is in the comments section of this review.<br /><br />This PetSafe Drinkwell Sedona (Lake Breeze) fountain is a totally open design similar to their [[ASIN:B0056ASTES PetSafe Drinkwell Multi-Tier Pet Fountain]] except that the water bubbles lightly in the center and flows over the ceramic dome with absolutely no noise. It is also an extremely attractive fountain. The only positives are the absence of noise, its beauty, and excellent instructions.  Other than this I do not like the Drinkwell Sedona and here is why.<br /><br />First, it's a chore to assemble and dis-assemble (at least until one becomes proficient at it). This fountain has eight (8) individual pieces that has to be put together; nine (9) pieces if I count the filter housing that has to be taken apart to insert the filter. I'm also not counting dis-assembly of the pump for cleaning since those parts are typical is any pet fountain.<br /><br />Second, the ceramic tower is EASILY breakable and the bowl, although impact-resistant, is breakable or &#34;crackable&#34; as well. Even though it says not to move the bowl when it's full, it has to be cleaned and to do that it has to be moved with at least some water in it. This can easily result in breakage or spillage.<br /><br />Third, the box says it holds 100 ounces of water. Perhaps that's true if it were filled to the tippy top but I could only get it to hold 64 ounces of water which is one inch below the lowest point in the bowl as you can see in the attached video. In this video I put ice cubes in the bowl because my cats like their water on the rocks..<br /><br />Fourth, the bowl has to be filled at its resting location.  Perhaps it is just me, but trying to fill the bowl with such a large amount of water, caused me to spill it all over the counter. I tried several times and with a couple of measuring cups, but failed every time. This problem we’ll chalk up to me.  Personally, I prefer to fill all my pet fountains directly at the faucet.<br /><br />Fifth, I can see where the rubber cap used to seal the electrical power cord to the inside of the bowel which also prevents leaks will have to be replaced periodically. The reason I say this is because the cap has to be folded over. It's not much stronger than a rubber band and after repeated use, I suspect it will tear or disintegrate. I also could not find a replacement on Amazon so I suppose the manufacturer will have to be contacted.<br /><br />Sixth, the carbon filter has to be replaced every two to four weeks. This frequent replacement schedule comes at an expense. Also, the foam filter that catches the debris will need replacement periodically as well. My Drinkwell Platinum filter lasts three months and the grate that catches the hair in front of the pump never needs to be replaced; so this Sedona has more expensive upkeep. It takes a #6 carbon filter PAC00-13906 [[ASIN:B00BFGC7RC PetSafe Single Cell 4-Pack Replacement Filters for Pet Water Fountains]]  which has a current price of  $9.33. It also takes a #5 foam filter PAC00-13711 [[ASIN:B0085NVFTE Drinkwell Replacement Foam Filter for Stainless 360, Lotus]] which has a current price of $5.99.<br /><br />Seventh, the open design means that dirt and debris easily gets into the water bowl and fouls the water, requiring bowl cleaning.<br /><br />Finally, the base of the bowl is slippery. There are no rubber feet on it and as a result I had to place a rubberized mat (one of those silicone pot holders) under the fountain in order to prevent it from sliding off my counter at the slightest nudge.<br /><br />In the end my cats drank from this fountain but they were afraid at first and repeatedly walked away. Although this Drinkwell Sedona is quiet and a work of art (it looks like it belongs in a mansion), the negatives prevent me from recommending it. I know I would never purchase this having now tried it.",
+        "content_hash": "46243df79aa46f4faa0a6baa390e0ce146824e4d2d2d557f3d9e85465c5f2967",
+        "fetched_at": "2026-12-08T16:32:40.613058Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_e2f66ba2ca9824fc133f47af",
+        "source_url": "https://uk.trustpilot.com/review/www.theinsolvencygroup.co.uk",
+        "title": "Trustpilot (The insolvency group): Avoid this Company at All Costs",
+        "exact_text": "Avoid this Company at All Costs where to start.One of the main reasons I initially chose this IVA company was their online portal. It allowed me to track payments, see creditor details, confirm yearly reviews, and more. However, this service has been offline for about a year. Every time I call to ask for updates, I'm told there’s no timeline for when (or if) a new system will be available. There was no prior warning about the portal going down—it was just removed one day.My IVA is set to finish in October, but the process has been a nightmare. A company bought my debt and incorrectly claimed I owed close to £13K instead of the original £8K, which seems to be the original amount plus what has been paid off , and this error wasn’t flagged by anyone at the Insolvancy group. Instead, I received an email saying I’d gone into default without any explanation. When I called to understand what happened, I got no support and was told to chase the issue myself—completely defeating the purpose of an IVA, which is supposed to alleviate stress and handle creditor interactions for you.I contacted the new creditor myself, obtained confirmation of the correct amount, and was told this would be enough to resolve the issue. It wasn’t. The company claimed they needed more information from the creditor, and every time I chased for updates, I was told “not to worry.” But calls never led anywhere—the team “working on it” didn’t take phone calls, and there was no way to contact them directly. I’d be left on hold for ages, only to be told there was no progress.On November 8th, Icalled only to be told that the email address they used to contact the creditor was no longer active, and no one had noticed or taken action to resend it. Despite asking for an urgent update and confirmation, I heard nothing. Today, I called again, only to find that the relevant team had gone home, despite the website saying they were open until 7 PM. The representative I spoke to simply said, “It’s not my team,” and offered no further help.When I inquired about my outstanding IVA balance and what it would take to pay it off, I was told it would take 3–6 months because they need to contact creditors. How is that even legal?This company has been an absolute disaster to deal with. They seem focused solely on taking their fees while providing the bare minimum in service. I regret ever signing up with them. A friend of mine used Creditfix for their IVA and had a far better experience. I wish I had gone with them instead.Update: 2 months after the initial issues and it’s kinda been fixed. I ended up having toDeal with someone rather high up who in the end told the debt people they were taking too long to reply. So it’s fixed in some sense but been informed that this can change at anytime if the credit people decide to actually do something",
+        "content_hash": "c8b0225c02161c7a03f34d2fd858a076c44bd463dff3f0998ba174b9bdccf45a",
+        "fetched_at": "2026-12-08T16:32:47.875117Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_0a27c9088c7531e2c4c9fcff",
+        "source_url": "https://www.amazon.com/dp/B09JB4BJF7",
+        "title": "Reduces capacity of cup holder",
+        "exact_text": "The center console in my truck only has two cup holders, so I thought this Car Cup Holder Expander would help with my lack of cup holders.<br /><br />I have a Chevrolet Silverado 21, this unit did fit into the cup holders. The base of it has cushiony foam pads sticking out the sides, they look like fins. I had to bend them to the sides to get the unit to fit, so it does fit tightly into the truck’s cup holders. However, the fins don’t reduce any noise; the thing rattles as I drive.<br /><br />This unit reduces the capacity of the cup holder. I couldn’t even fit a 16.9oz bottle into the bottom cup holder, only 1½ inch of the bottle fits. That’s too little to keep a bottle or cup steady.<br /><br />As for the top cup holder, it’s not steady either. The top cup holder has three “arms” that expand or contract to fit around a cup. But when I put a cup inside, the cup leaned so far to the side I thought it would spill or fall out while I was driving.<br /><br />I didn’t realize, but you actually get two of the car cup holder expanders. This pack is potentially a good value, if you use skinny bottles or want to put smaller cups inside.",
+        "content_hash": "239de244313c416e99fdf25c3c821728d4728b1b719ceaa3bdf0a128cf51ada9",
+        "fetched_at": "2026-12-08T16:32:56.592793Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Fails to check the app for hold notifications. Direct consequence: Misses the pickup window",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Must reshelve or reprocess uncollected items. Direct consequence: Increased workload and potential for errors",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fails to visit the library within the pickup window. Direct consequence: Item is not collected",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Must manage uncollected items and respond to patron inquiries. Direct consequence: Increased workload and potential for customer dissatisfaction",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Attempts to find the self-service pickup shelf. Direct consequence: Fails to locate the shelf due to inadequate signage or instructions",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Tries to scan the code to confirm collection. Direct consequence: Experiences technical difficulties or confusion with the scanning process",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Peak hours with high demand for reserved items. Direct consequence: Shelves become overcrowded",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Inability to manage shelf capacity effectively. Direct consequence: Items are not properly stored or are misplaced",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Experiences technical issues or inaccuracies with the self-service pickup system. Direct consequence: Loss of trust in the system",
+        "passage_id": "catalog_e2f66ba2ca9824fc133f47af",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses issues with an online portal and an IVA company, but does not mention a self-service pickup system or library, so it does not provide direct support or contradiction for the claim."
+      },
+      {
+        "trajectory_id": "b50_47_library_pickup_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Has a negative experience with a similar self-service system in the past. Direct consequence: Increased skepticism about the library's self-service pickup system",
+        "passage_id": "catalog_e2f66ba2ca9824fc133f47af",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses a negative experience with an IVA company, but does not mention a self-service system or library, so it does not provide direct support or contradiction for the claim."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Library Hold Pickup Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Library Hold Pickup Patrons will be able to easily locate and use the self-service pickup shelf, including scanning the code to confirm collection.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Library Hold Pickup Patrons will trust the self-service pickup system to accurately confirm collection of their holds.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Library Hold Pickup The library's shelf capacity will be sufficient to hold all reserved items during peak hours.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_8da9e80b8c6970acdd080873",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B09ZH1XJPK",
+        "title_or_context": "Check Other Models",
+        "content": "After I purchased this KES SUS 304 model another 304 model popped up when I chose to review this model.  I mention this because the arm that holds the paper on the holder that I bought is circular and it nests loosely on the bracket.  If you aren't careful when you change the paper that loose connection will allow the arm to swing back and could forcefully hit the resting wall.  If the resting wall is delicate tile, you might have second thoughts about this round tubular design.  The other 304 model listed on the site is square instead of round and can probably correct that problem.  Other than that, the round metal will serve its purpose.  For reference, it holds a roll of Quilted Northern with room to spare.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "d6f235ce04ce580a",
+        "harvested_at": "2026-11-16T13:59:41.296727Z"
+      },
+      {
+        "id": "catalog_0baea0fad7a044312aed16ba",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0167GU9AG",
+        "title_or_context": "Whisper quiet it is, but it only holds 64 ounces of water, its breakable, and assembly is a chore",
+        "content": "[[VIDEOID:543442750c1dfb4a3bdce21069ea1d0a]] Currently I have 3 cats. Over the past 29 years I have had 17 cats. However, I have only used electric cat fountains for the past 12 years.  Below are a list of fountains I tried and how this fountain compares to my all-time favorite Drinkwell Platinum.<br /><br />My first purchase was the [[ASIN:B0083BWCY0 Petmate Deluxe Fresh Flow Cat Fountain]]. I found this fountain to be too small for my needs as it better serves a one-cat household. The reservoir did not hold enough water and the water flowed down a slide that was not very enticing to my cats.<br /><br />I then purchased the [[ASIN:B000L3XYZ4 PetSafe Drinkwell Platinum Pet Fountain]] from Drs. Foster and Smith. This is the one I have had in service for the past 11 years and my cats and I love this.  The reservoir holds a gallon or so of water and the water flows like a faucet. The link to my review of that fountain is in the comments section of this review.<br /><br />I also tried the [[ASIN:B0056ASTES PetSafe Drinkwell Multi-Tier Pet Fountain]] for two months and my cats loved this even over the other Drinkwell Platinum but I did not.  It held about three quarters of a gallon of water but the quality of the plastic was substandard to me and the open design caused the water to be easily fouled by hair and debris. That fountain’s water flow was like a waterfall. The link to my review of that fountain is in the comments section of this review.<br /><br />I recently tried the [[ASIN:B019RSDH2I Oster Fresh Sips Less Stress Pet Fountain]] and liked this one enough that it is my second choice next to the Drinkwell Platinum. It holds 60 ounces of water and is easy to fill and clean. It produces a bubbling water flow. The link to my review of that fountain is in the comments section of this review.<br /><br />This PetSafe Drinkwell Sedona (Lake Breeze) fountain is a totally open design similar to their [[ASIN:B0056ASTES PetSafe Drinkwell Multi-Tier Pet Fountain]] except that the water bubbles lightly in the center and flows over the ceramic dome with absolutely no noise. It is also an extremely attractive fountain. The only positives are the absence of noise, its beauty, and excellent instructions.  Other than this I do not like the Drinkwell Sedona and here is why.<br /><br />First, it's a chore to assemble and dis-assemble (at least until one becomes proficient at it). This fountain has eight (8) individual pieces that has to be put together; nine (9) pieces if I count the filter housing that has to be taken apart to insert the filter. I'm also not counting dis-assembly of the pump for cleaning since those parts are typical is any pet fountain.<br /><br />Second, the ceramic tower is EASILY breakable and the bowl, although impact-resistant, is breakable or &#34;crackable&#34; as well. Even though it says not to move the bowl when it's full, it has to be cleaned and to do that it has to be moved with at least some water in it. This can easily result in breakage or spillage.<br /><br />Third, the box says it holds 100 ounces of water. Perhaps that's true if it were filled to the tippy top but I could only get it to hold 64 ounces of water which is one inch below the lowest point in the bowl as you can see in the attached video. In this video I put ice cubes in the bowl because my cats like their water on the rocks..<br /><br />Fourth, the bowl has to be filled at its resting location.  Perhaps it is just me, but trying to fill the bowl with such a large amount of water, caused me to spill it all over the counter. I tried several times and with a couple of measuring cups, but failed every time. This problem we’ll chalk up to me.  Personally, I prefer to fill all my pet fountains directly at the faucet.<br /><br />Fifth, I can see where the rubber cap used to seal the electrical power cord to the inside of the bowel which also prevents leaks will have to be replaced periodically. The reason I say this is because the cap has to be folded over. It's not much stronger than a rubber band and after repeated use, I suspect it will tear or disintegrate. I also could not find a replacement on Amazon so I suppose the manufacturer will have to be contacted.<br /><br />Sixth, the carbon filter has to be replaced every two to four weeks. This frequent replacement schedule comes at an expense. Also, the foam filter that catches the debris will need replacement periodically as well. My Drinkwell Platinum filter lasts three months and the grate that catches the hair in front of the pump never needs to be replaced; so this Sedona has more expensive upkeep. It takes a #6 carbon filter PAC00-13906 [[ASIN:B00BFGC7RC PetSafe Single Cell 4-Pack Replacement Filters for Pet Water Fountains]]  which has a current price of  $9.33. It also takes a #5 foam filter PAC00-13711 [[ASIN:B0085NVFTE Drinkwell Replacement Foam Filter for Stainless 360, Lotus]] which has a current price of $5.99.<br /><br />Seventh, the open design means that dirt and debris easily gets into the water bowl and fouls the water, requiring bowl cleaning.<br /><br />Finally, the base of the bowl is slippery. There are no rubber feet on it and as a result I had to place a rubberized mat (one of those silicone pot holders) under the fountain in order to prevent it from sliding off my counter at the slightest nudge.<br /><br />In the end my cats drank from this fountain but they were afraid at first and repeatedly walked away. Although this Drinkwell Sedona is quiet and a work of art (it looks like it belongs in a mansion), the negatives prevent me from recommending it. I know I would never purchase this having now tried it.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "5350f6a06acc44e7",
+        "harvested_at": "2026-11-16T13:59:41.305368Z"
+      },
+      {
+        "id": "catalog_e2f66ba2ca9824fc133f47af",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/www.theinsolvencygroup.co.uk",
+        "title_or_context": "Trustpilot (The insolvency group): Avoid this Company at All Costs",
+        "content": "Avoid this Company at All Costs where to start.One of the main reasons I initially chose this IVA company was their online portal. It allowed me to track payments, see creditor details, confirm yearly reviews, and more. However, this service has been offline for about a year. Every time I call to ask for updates, I'm told there’s no timeline for when (or if) a new system will be available. There was no prior warning about the portal going down—it was just removed one day.My IVA is set to finish in October, but the process has been a nightmare. A company bought my debt and incorrectly claimed I owed close to £13K instead of the original £8K, which seems to be the original amount plus what has been paid off , and this error wasn’t flagged by anyone at the Insolvancy group. Instead, I received an email saying I’d gone into default without any explanation. When I called to understand what happened, I got no support and was told to chase the issue myself—completely defeating the purpose of an IVA, which is supposed to alleviate stress and handle creditor interactions for you.I contacted the new creditor myself, obtained confirmation of the correct amount, and was told this would be enough to resolve the issue. It wasn’t. The company claimed they needed more information from the creditor, and every time I chased for updates, I was told “not to worry.” But calls never led anywhere—the team “working on it” didn’t take phone calls, and there was no way to contact them directly. I’d be left on hold for ages, only to be told there was no progress.On November 8th, Icalled only to be told that the email address they used to contact the creditor was no longer active, and no one had noticed or taken action to resend it. Despite asking for an urgent update and confirmation, I heard nothing. Today, I called again, only to find that the relevant team had gone home, despite the website saying they were open until 7 PM. The representative I spoke to simply said, “It’s not my team,” and offered no further help.When I inquired about my outstanding IVA balance and what it would take to pay it off, I was told it would take 3–6 months because they need to contact creditors. How is that even legal?This company has been an absolute disaster to deal with. They seem focused solely on taking their fees while providing the bare minimum in service. I regret ever signing up with them. A friend of mine used Creditfix for their IVA and had a far better experience. I wish I had gone with them instead.Update: 2 months after the initial issues and it’s kinda been fixed. I ended up having toDeal with someone rather high up who in the end told the debt people they were taking too long to reply. So it’s fixed in some sense but been informed that this can change at anytime if the credit people decide to actually do something",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "aa7702fbbb6a38e3",
+        "harvested_at": "2026-11-16T14:01:48.905693Z"
+      },
+      {
+        "id": "catalog_0a27c9088c7531e2c4c9fcff",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B09JB4BJF7",
+        "title_or_context": "Reduces capacity of cup holder",
+        "content": "The center console in my truck only has two cup holders, so I thought this Car Cup Holder Expander would help with my lack of cup holders.<br /><br />I have a Chevrolet Silverado 21, this unit did fit into the cup holders. The base of it has cushiony foam pads sticking out the sides, they look like fins. I had to bend them to the sides to get the unit to fit, so it does fit tightly into the truck’s cup holders. However, the fins don’t reduce any noise; the thing rattles as I drive.<br /><br />This unit reduces the capacity of the cup holder. I couldn’t even fit a 16.9oz bottle into the bottom cup holder, only 1½ inch of the bottle fits. That’s too little to keep a bottle or cup steady.<br /><br />As for the top cup holder, it’s not steady either. The top cup holder has three “arms” that expand or contract to fit around a cup. But when I put a cup inside, the cup leaned so far to the side I thought it would spill or fall out while I was driving.<br /><br />I didn’t realize, but you actually get two of the car cup holder expanders. This pack is potentially a good value, if you use skinny bottles or want to put smaller cups inside.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "59b47679027ad15e",
+        "harvested_at": "2026-11-16T13:59:41.288924Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "package delivery pickup notification complaints or issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Patrons will consistently check the app for hold notifications and visit the library within the designated pickup window. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "library hold pickup problems or complaints",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.facebook.com/groups/1272052483556145/posts/1655400838554639/",
+        "stage": "fetch",
+        "error": "ValueError"
+      },
+      {
+        "url": "https://www.justanswer.com/software/pfjsj-sign-means-need-pickup-package.html",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

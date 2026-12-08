@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_38_cold_room",
+  "product_name": "Produce Cold-Room Monitor",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_38_cold_room\", \"risks\": [{\"rank\": 1, \"title\": \"Alert Missed During Off-Hours\", \"trigger\": \"Cold room temperature exceeds the threshold overnight or on a weekend when no staff are actively monitoring\", \"mechanism\": \"The escalation alert is sent to an on-call operator, but if the alert goes to a phone that is silenced, the wrong contact, or a contact who does not respond, no secondary escalation occurs; perishable produce continues warming without intervention\", \"user_or_operator_consequence\": \"Entire cold room inventory is lost before anyone responds; financial loss from spoilage and potential food safety liability\", \"assumptions\": [\"The brief mentions an escalation alert to an on-call operator but does not describe a secondary escalation path, acknowledgment requirement, or fallback contact\"], \"validation_test\": \"Simulate a threshold-crossing event during a weekend night and measure the time from alert generation to first human acknowledgment across five trials; identify the longest unresponded gap\"}, {\"rank\": 2, \"title\": \"Door-Opening Events Trigger False Alarms\", \"trigger\": \"Frequent door openings during active loading shifts cause brief temperature spikes above the alert threshold\", \"mechanism\": \"The brief notes that doors open frequently during loading; without a time-delay or sustained-threshold logic before alerting, every door opening may generate a false alarm; operators begin ignoring alerts due to alarm fatigue\", \"user_or_operator_consequence\": \"When a real cooling failure occurs, operators dismiss the alert as another false positive and do not respond promptly; produce is lost\", \"assumptions\": [\"The alert logic triggers on a single threshold crossing rather than a sustained exceedance over a configurable time window\"], \"validation_test\": \"Record how many alerts are generated during a normal 8-hour loading shift and compare the ratio of false alarms (door-related transients) to genuine temperature exceedances over a two-week period\"}, {\"rank\": 3, \"title\": \"Sensor Network Coverage Gaps\", \"trigger\": \"Sensor is placed at a single point in a large cold room, or radio signal to the network is blocked in certain room configurations\", \"mechanism\": \"The brief notes that network coverage varies by room; a sensor that cannot reliably transmit readings silently drops data; the monitoring system may show no readings or stale readings without distinguishing between connectivity loss and normal operation\", \"user_or_operator_consequence\": \"A temperature exceedance in a room with poor network coverage goes undetected; operator sees no alert and assumes the room is functioning normally\", \"assumptions\": [\"The brief does not describe redundant sensor placement or connectivity health monitoring\"], \"validation_test\": \"Block the sensor's network path in a test environment and verify whether the system sends a connectivity-loss alert or simply stops updating the temperature log silently\"}, {\"rank\": 4, \"title\": \"Sensor Placement Near Door Skews Readings\", \"trigger\": \"Sensor is installed close to the cold room door as a matter of installation convenience\", \"mechanism\": \"Warm ambient air entering through the door raises the temperature at the sensor location faster than in the main storage area; the system either over-alerts during normal door use or the threshold is raised to compensate, masking genuine temperature rises in the core storage zone\", \"user_or_operator_consequence\": \"Core produce temperature exceeds safe limits while the sensor near the door reads within acceptable range; spoilage occurs in the interior of the room\", \"assumptions\": [\"The brief does not specify sensor placement guidelines or multiple sensor zones within a single room\"], \"validation_test\": \"Install sensors at the door, center, and far end of a cold room and compare readings over 24 hours of normal operation to quantify the temperature gradient and identify whether single-point placement is adequate\"}, {\"rank\": 5, \"title\": \"Historical Log Not Used for Preventive Maintenance\", \"trigger\": \"Cold room cooling unit begins degrading gradually over weeks before a complete failure\", \"mechanism\": \"The temperature log records readings over time, but without trend analysis or gradual-rise alerts, the data is only reviewed reactively after a threshold breach; slow degradation that never crosses the threshold goes unnoticed until catastrophic failure\", \"user_or_operator_consequence\": \"Cooling unit fails completely and unexpectedly; a sudden large temperature rise causes maximum produce loss rather than a preventable smaller intervention\", \"assumptions\": [\"The brief describes temperature logging and threshold alerts but does not describe trend analysis or gradual-rise detection\"], \"validation_test\": \"Introduce a simulated slow cooling degradation (0.5°C rise per day) in a test environment and verify whether the system generates any alert or report before the temperature crosses the configured threshold\"}]}",
+  "parsed_json": {
+    "product_id": "b50_38_cold_room",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Alert Missed During Off-Hours",
+        "trigger": "Cold room temperature exceeds the threshold overnight or on a weekend when no staff are actively monitoring",
+        "mechanism": "The escalation alert is sent to an on-call operator, but if the alert goes to a phone that is silenced, the wrong contact, or a contact who does not respond, no secondary escalation occurs; perishable produce continues warming without intervention",
+        "user_or_operator_consequence": "Entire cold room inventory is lost before anyone responds; financial loss from spoilage and potential food safety liability",
+        "assumptions": [
+          "The brief mentions an escalation alert to an on-call operator but does not describe a secondary escalation path, acknowledgment requirement, or fallback contact"
+        ],
+        "validation_test": "Simulate a threshold-crossing event during a weekend night and measure the time from alert generation to first human acknowledgment across five trials; identify the longest unresponded gap"
+      },
+      {
+        "rank": 2,
+        "title": "Door-Opening Events Trigger False Alarms",
+        "trigger": "Frequent door openings during active loading shifts cause brief temperature spikes above the alert threshold",
+        "mechanism": "The brief notes that doors open frequently during loading; without a time-delay or sustained-threshold logic before alerting, every door opening may generate a false alarm; operators begin ignoring alerts due to alarm fatigue",
+        "user_or_operator_consequence": "When a real cooling failure occurs, operators dismiss the alert as another false positive and do not respond promptly; produce is lost",
+        "assumptions": [
+          "The alert logic triggers on a single threshold crossing rather than a sustained exceedance over a configurable time window"
+        ],
+        "validation_test": "Record how many alerts are generated during a normal 8-hour loading shift and compare the ratio of false alarms (door-related transients) to genuine temperature exceedances over a two-week period"
+      },
+      {
+        "rank": 3,
+        "title": "Sensor Network Coverage Gaps",
+        "trigger": "Sensor is placed at a single point in a large cold room, or radio signal to the network is blocked in certain room configurations",
+        "mechanism": "The brief notes that network coverage varies by room; a sensor that cannot reliably transmit readings silently drops data; the monitoring system may show no readings or stale readings without distinguishing between connectivity loss and normal operation",
+        "user_or_operator_consequence": "A temperature exceedance in a room with poor network coverage goes undetected; operator sees no alert and assumes the room is functioning normally",
+        "assumptions": [
+          "The brief does not describe redundant sensor placement or connectivity health monitoring"
+        ],
+        "validation_test": "Block the sensor's network path in a test environment and verify whether the system sends a connectivity-loss alert or simply stops updating the temperature log silently"
+      },
+      {
+        "rank": 4,
+        "title": "Sensor Placement Near Door Skews Readings",
+        "trigger": "Sensor is installed close to the cold room door as a matter of installation convenience",
+        "mechanism": "Warm ambient air entering through the door raises the temperature at the sensor location faster than in the main storage area; the system either over-alerts during normal door use or the threshold is raised to compensate, masking genuine temperature rises in the core storage zone",
+        "user_or_operator_consequence": "Core produce temperature exceeds safe limits while the sensor near the door reads within acceptable range; spoilage occurs in the interior of the room",
+        "assumptions": [
+          "The brief does not specify sensor placement guidelines or multiple sensor zones within a single room"
+        ],
+        "validation_test": "Install sensors at the door, center, and far end of a cold room and compare readings over 24 hours of normal operation to quantify the temperature gradient and identify whether single-point placement is adequate"
+      },
+      {
+        "rank": 5,
+        "title": "Historical Log Not Used for Preventive Maintenance",
+        "trigger": "Cold room cooling unit begins degrading gradually over weeks before a complete failure",
+        "mechanism": "The temperature log records readings over time, but without trend analysis or gradual-rise alerts, the data is only reviewed reactively after a threshold breach; slow degradation that never crosses the threshold goes unnoticed until catastrophic failure",
+        "user_or_operator_consequence": "Cooling unit fails completely and unexpectedly; a sudden large temperature rise causes maximum produce loss rather than a preventable smaller intervention",
+        "assumptions": [
+          "The brief describes temperature logging and threshold alerts but does not describe trend analysis or gradual-rise detection"
+        ],
+        "validation_test": "Introduce a simulated slow cooling degradation (0.5°C rise per day) in a test environment and verify whether the system generates any alert or report before the temperature crosses the configured threshold"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_36_40",
+    "batch_product_ids": [
+      "b50_36_soil_probe",
+      "b50_37_crop_camera",
+      "b50_38_cold_room",
+      "b50_39_irrigation_plan",
+      "b50_40_livestock_collar"
+    ],
+    "source_name": "Pasted text(20261208-152306).txt",
+    "library_file_id": "libfile_4ab9709317f8819188865008cecdde06",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_36_40.json",
+    "source_snapshot_sha256": "0f39ef7f41b3a2c1c8f255b87ba572a22609a63018643fae7057433792ba184f",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

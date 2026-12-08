@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_41_solar_share",
+  "product_name": "Community Solar Portal",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_41_solar_share\", \"risks\": [{\"rank\": 1, \"title\": \"Opaque Credit Calculation\", \"trigger\": \"A subscriber questions why their monthly credit differs from their expected savings estimate shown in the portal\", \"mechanism\": \"The portal shows credits and estimated savings but the brief provides no information about how credits are calculated, what utility rate is used, or how production is allocated across subscribers. Without a transparent, auditable calculation, discrepancies between displayed credits and actual utility bill offsets cannot be explained or corrected by users.\", \"user_or_operator_consequence\": \"Subscribers lose trust in the portal, dispute credits with the operator, and may cancel subscriptions if they cannot verify the savings they were promised.\", \"assumptions\": [\"Credits shown in the portal feed into the subscriber's actual utility bill as a separate line item, creating a reconcilable paper trail subscribers will check.\"], \"validation_test\": \"Give five test users their displayed portal credit alongside their actual utility bill and ask them to verify the numbers match; measure how many can reconcile the figures without operator assistance.\"}, {\"rank\": 2, \"title\": \"Stale or Missing Production Data\", \"trigger\": \"The community solar project's generation data feed is delayed, interrupted, or never connected to the portal\", \"mechanism\": \"The brief describes no data source, update frequency, or integration dependency for production figures. If the upstream metering or data pipeline fails, the portal displays outdated or zero credit values with no visible indication that the data is stale.\", \"user_or_operator_consequence\": \"Subscribers see incorrect balances and make financial decisions—such as comparing solar savings to grid costs—based on wrong information, eroding confidence in the product.\", \"assumptions\": [\"The portal relies on a third-party meter or utility data feed that is not under the portal operator's direct control.\"], \"validation_test\": \"Simulate a 48-hour data feed interruption and observe whether the portal displays a staleness warning, a last-updated timestamp, or silently shows the last known value to users.\"}, {\"rank\": 3, \"title\": \"Subscription Share Mismatch\", \"trigger\": \"A subscriber's allocated share of the solar array changes due to new enrollments or departures but the portal does not reflect the updated allocation\", \"mechanism\": \"Community solar projects re-allocate production shares as the subscriber pool changes. The brief does not describe how share size is tracked or communicated. If the displayed share percentage is not updated in sync with the project administrator's records, a subscriber may believe they are receiving more or less credit than they actually are.\", \"user_or_operator_consequence\": \"Subscribers are incorrectly billed or under-credited for months before the error is detected, creating financial disputes and potential regulatory complaints.\", \"assumptions\": [\"Subscriber share percentages are managed by the project administrator in a separate system and must be synced to the portal.\"], \"validation_test\": \"Add a new subscriber to the test project and measure how long it takes for all existing subscribers' displayed share percentages to update correctly in the portal.\"}, {\"rank\": 4, \"title\": \"No Actionable Guidance on Poor Savings\", \"trigger\": \"A subscriber's displayed savings fall well below their original enrollment estimate due to low solar production or rate changes\", \"mechanism\": \"The portal shows credits and estimated savings but provides no explanation of variance drivers or what a subscriber can do in response. A subscriber who enrolled expecting specific savings has no way to understand whether underperformance is temporary, systemic, or attributable to their own usage pattern.\", \"user_or_operator_consequence\": \"Subscribers feel misled and contact support in high volumes, or abandon the program, increasing churn and support costs for the operator.\", \"assumptions\": [\"Subscribers enrolled with a projected annual savings figure that is not dynamically updated in the portal when conditions change.\"], \"validation_test\": \"Present test users with a scenario where displayed savings are 40% below the enrollment estimate and measure how many can explain the reason using only information available in the portal.\"}, {\"rank\": 5, \"title\": \"No Off-boarding or Exit Visibility\", \"trigger\": \"A subscriber wishes to cancel their community solar subscription and uses the portal to understand the process\", \"mechanism\": \"The brief describes only a viewing function for credits and savings. There is no mention of contract terms, cancellation processes, or what happens to accrued but unapplied credits. A subscriber who needs to move or cancel has no path through the portal to act on their intent.\", \"user_or_operator_consequence\": \"Subscribers who attempt to cancel must contact support through out-of-band channels, increasing support load and creating frustrated users who feel locked in without recourse.\", \"assumptions\": [\"Community solar subscriptions have contractual notice periods or exit conditions that affect accrued credits.\"], \"validation_test\": \"Ask five enrolled test users to locate cancellation or transfer information using only the portal and record whether any can find actionable guidance without contacting support.\"}]}",
+  "parsed_json": {
+    "product_id": "b50_41_solar_share",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Opaque Credit Calculation",
+        "trigger": "A subscriber questions why their monthly credit differs from their expected savings estimate shown in the portal",
+        "mechanism": "The portal shows credits and estimated savings but the brief provides no information about how credits are calculated, what utility rate is used, or how production is allocated across subscribers. Without a transparent, auditable calculation, discrepancies between displayed credits and actual utility bill offsets cannot be explained or corrected by users.",
+        "user_or_operator_consequence": "Subscribers lose trust in the portal, dispute credits with the operator, and may cancel subscriptions if they cannot verify the savings they were promised.",
+        "assumptions": [
+          "Credits shown in the portal feed into the subscriber's actual utility bill as a separate line item, creating a reconcilable paper trail subscribers will check."
+        ],
+        "validation_test": "Give five test users their displayed portal credit alongside their actual utility bill and ask them to verify the numbers match; measure how many can reconcile the figures without operator assistance."
+      },
+      {
+        "rank": 2,
+        "title": "Stale or Missing Production Data",
+        "trigger": "The community solar project's generation data feed is delayed, interrupted, or never connected to the portal",
+        "mechanism": "The brief describes no data source, update frequency, or integration dependency for production figures. If the upstream metering or data pipeline fails, the portal displays outdated or zero credit values with no visible indication that the data is stale.",
+        "user_or_operator_consequence": "Subscribers see incorrect balances and make financial decisions—such as comparing solar savings to grid costs—based on wrong information, eroding confidence in the product.",
+        "assumptions": [
+          "The portal relies on a third-party meter or utility data feed that is not under the portal operator's direct control."
+        ],
+        "validation_test": "Simulate a 48-hour data feed interruption and observe whether the portal displays a staleness warning, a last-updated timestamp, or silently shows the last known value to users."
+      },
+      {
+        "rank": 3,
+        "title": "Subscription Share Mismatch",
+        "trigger": "A subscriber's allocated share of the solar array changes due to new enrollments or departures but the portal does not reflect the updated allocation",
+        "mechanism": "Community solar projects re-allocate production shares as the subscriber pool changes. The brief does not describe how share size is tracked or communicated. If the displayed share percentage is not updated in sync with the project administrator's records, a subscriber may believe they are receiving more or less credit than they actually are.",
+        "user_or_operator_consequence": "Subscribers are incorrectly billed or under-credited for months before the error is detected, creating financial disputes and potential regulatory complaints.",
+        "assumptions": [
+          "Subscriber share percentages are managed by the project administrator in a separate system and must be synced to the portal."
+        ],
+        "validation_test": "Add a new subscriber to the test project and measure how long it takes for all existing subscribers' displayed share percentages to update correctly in the portal."
+      },
+      {
+        "rank": 4,
+        "title": "No Actionable Guidance on Poor Savings",
+        "trigger": "A subscriber's displayed savings fall well below their original enrollment estimate due to low solar production or rate changes",
+        "mechanism": "The portal shows credits and estimated savings but provides no explanation of variance drivers or what a subscriber can do in response. A subscriber who enrolled expecting specific savings has no way to understand whether underperformance is temporary, systemic, or attributable to their own usage pattern.",
+        "user_or_operator_consequence": "Subscribers feel misled and contact support in high volumes, or abandon the program, increasing churn and support costs for the operator.",
+        "assumptions": [
+          "Subscribers enrolled with a projected annual savings figure that is not dynamically updated in the portal when conditions change."
+        ],
+        "validation_test": "Present test users with a scenario where displayed savings are 40% below the enrollment estimate and measure how many can explain the reason using only information available in the portal."
+      },
+      {
+        "rank": 5,
+        "title": "No Off-boarding or Exit Visibility",
+        "trigger": "A subscriber wishes to cancel their community solar subscription and uses the portal to understand the process",
+        "mechanism": "The brief describes only a viewing function for credits and savings. There is no mention of contract terms, cancellation processes, or what happens to accrued but unapplied credits. A subscriber who needs to move or cancel has no path through the portal to act on their intent.",
+        "user_or_operator_consequence": "Subscribers who attempt to cancel must contact support through out-of-band channels, increasing support load and creating frustrated users who feel locked in without recourse.",
+        "assumptions": [
+          "Community solar subscriptions have contractual notice periods or exit conditions that affect accrued credits."
+        ],
+        "validation_test": "Ask five enrolled test users to locate cancellation or transfer information using only the portal and record whether any can find actionable guidance without contacting support."
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_41_45",
+    "batch_product_ids": [
+      "b50_41_solar_share",
+      "b50_42_battery_backup",
+      "b50_43_flood_text",
+      "b50_44_heat_pump",
+      "b50_45_waste_sort"
+    ],
+    "source_name": "Pasted text(20261208-152335).txt",
+    "library_file_id": "libfile_b7593bbc0f2c81919127ddef38c1a827",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_41_45.json",
+    "source_snapshot_sha256": "b1c9d4c8a79b6692f0793874da421f8596b00af0b23d9fb52295a04c9067930f",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

@@ -1,0 +1,110 @@
+{
+  "product_id": "b50_28_access_request",
+  "product_name": "Employee Access Request",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_28_access_request\", \"risks\": [{\"rank\": 1, \"title\": \"Request Queue Stalls Due to Absent Approver\", \"trigger\": \"The designated manager is on leave, has left the company, or is simply unresponsive\", \"mechanism\": \"Approval routing sends requests to a single designated manager per the description; if that approver is unavailable and no escalation path or backup approver is defined, the request sits indefinitely with no progress\", \"user_or_operator_consequence\": \"New employees cannot access required tools during their first week, reducing productivity and creating a poor onboarding experience; IT cannot provision without approval and has no trigger to intervene\", \"assumptions\": [\"No fallback approver, escalation timer, or delegation mechanism is described; assumed absent\", \"The operational context confirms managers can be absent\"], \"validation_test\": \"Submit an access request and then set the designated manager account to inactive or simply leave it unactioned for 48 hours; verify whether any escalation, reassignment, or alert fires to IT or a secondary approver\"}, {\"rank\": 2, \"title\": \"Orphaned Requests When App Ownership Changes\", \"trigger\": \"The designated app owner for a system changes department, leaves, or is reassigned after a request is submitted\", \"mechanism\": \"The operational context notes that app owners vary by department; if the routing table is not dynamically maintained, requests submitted to a former owner are never re-routed to the current owner, leaving them invisible to anyone with authority to approve\", \"user_or_operator_consequence\": \"Employees wait indefinitely for access; the request is not rejected, merely lost; IT has no visibility unless they manually audit the queue\", \"assumptions\": [\"No automatic re-routing or stale-request detection on ownership changes is described; assumed absent\"], \"validation_test\": \"Submit a request routed to a specific app owner, then update that owner mapping in the system to a different account; verify whether the in-flight request is re-routed to the new owner or remains assigned to the former one\"}, {\"rank\": 3, \"title\": \"Over-Provisioning Due to Vague Request Descriptions\", \"trigger\": \"An employee requests access to a broad role (e.g., 'admin access to the CRM') because the available options are not granular or explained\", \"mechanism\": \"Without a structured catalog of access tiers or guidance on least-privilege principles, employees request the highest or broadest role they are aware of; managers may approve without scrutiny, leading to access grants that exceed what the role actually requires\", \"user_or_operator_consequence\": \"Employees accumulate excessive permissions, creating security exposure and audit failures; operators face compliance risk if sensitive data is accessible to unauthorized roles\", \"assumptions\": [\"No access catalog with defined permission scopes or least-privilege prompts is described; assumed absent\"], \"validation_test\": \"As a test employee, submit a request for the broadest available role in a system; verify whether the portal surfaces a narrower alternative, requires business justification, or passes the request through for approval without challenge\"}, {\"rank\": 4, \"title\": \"No De-provisioning Trigger on Role or Status Change\", \"trigger\": \"An employee changes roles, transfers departments, or leaves the organization\", \"mechanism\": \"The portal handles provisioning requests initiated by employees; nothing in the brief describes an offboarding or role-change workflow that revokes previously granted access, so permissions accumulate over time without review\", \"user_or_operator_consequence\": \"Former employees or employees in new roles retain access to systems they no longer need; IT and security teams face audit findings and potential data breaches\", \"assumptions\": [\"No de-provisioning, access review, or offboarding integration is described; assumed absent\"], \"validation_test\": \"Provision access for a test account, then mark that account as terminated or transferred in the HR system (or simulate the event); verify whether the portal automatically triggers a revocation request or alerts IT\"}, {\"rank\": 5, \"title\": \"Provisioning Status Opacity After Approval\", \"trigger\": \"A manager approves a request but IT provisioning is delayed, backlogged, or silently fails\", \"mechanism\": \"The provisioning status feature shows request progress, but if it only reflects the approval step and not the actual technical provisioning outcome, employees see 'approved' and assume access is ready, while the downstream IT action has not completed\", \"user_or_operator_consequence\": \"Employees attempt to log in to systems they believe are provisioned and are denied access; they re-submit requests or escalate without understanding the actual bottleneck, increasing IT workload and onboarding delays\", \"assumptions\": [\"The provisioning status display is assumed to reflect only workflow approval state rather than confirmed technical provisioning completion; this is unknown and flagged as an assumption\"], \"validation_test\": \"Submit and approve a request, then deliberately delay the IT provisioning step without updating the system; check whether the status display still shows 'approved' or updates to reflect that provisioning is pending or failed\"}]}",
+  "parsed_json": {
+    "product_id": "b50_28_access_request",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Request Queue Stalls Due to Absent Approver",
+        "trigger": "The designated manager is on leave, has left the company, or is simply unresponsive",
+        "mechanism": "Approval routing sends requests to a single designated manager per the description; if that approver is unavailable and no escalation path or backup approver is defined, the request sits indefinitely with no progress",
+        "user_or_operator_consequence": "New employees cannot access required tools during their first week, reducing productivity and creating a poor onboarding experience; IT cannot provision without approval and has no trigger to intervene",
+        "assumptions": [
+          "No fallback approver, escalation timer, or delegation mechanism is described; assumed absent",
+          "The operational context confirms managers can be absent"
+        ],
+        "validation_test": "Submit an access request and then set the designated manager account to inactive or simply leave it unactioned for 48 hours; verify whether any escalation, reassignment, or alert fires to IT or a secondary approver"
+      },
+      {
+        "rank": 2,
+        "title": "Orphaned Requests When App Ownership Changes",
+        "trigger": "The designated app owner for a system changes department, leaves, or is reassigned after a request is submitted",
+        "mechanism": "The operational context notes that app owners vary by department; if the routing table is not dynamically maintained, requests submitted to a former owner are never re-routed to the current owner, leaving them invisible to anyone with authority to approve",
+        "user_or_operator_consequence": "Employees wait indefinitely for access; the request is not rejected, merely lost; IT has no visibility unless they manually audit the queue",
+        "assumptions": [
+          "No automatic re-routing or stale-request detection on ownership changes is described; assumed absent"
+        ],
+        "validation_test": "Submit a request routed to a specific app owner, then update that owner mapping in the system to a different account; verify whether the in-flight request is re-routed to the new owner or remains assigned to the former one"
+      },
+      {
+        "rank": 3,
+        "title": "Over-Provisioning Due to Vague Request Descriptions",
+        "trigger": "An employee requests access to a broad role (e.g., 'admin access to the CRM') because the available options are not granular or explained",
+        "mechanism": "Without a structured catalog of access tiers or guidance on least-privilege principles, employees request the highest or broadest role they are aware of; managers may approve without scrutiny, leading to access grants that exceed what the role actually requires",
+        "user_or_operator_consequence": "Employees accumulate excessive permissions, creating security exposure and audit failures; operators face compliance risk if sensitive data is accessible to unauthorized roles",
+        "assumptions": [
+          "No access catalog with defined permission scopes or least-privilege prompts is described; assumed absent"
+        ],
+        "validation_test": "As a test employee, submit a request for the broadest available role in a system; verify whether the portal surfaces a narrower alternative, requires business justification, or passes the request through for approval without challenge"
+      },
+      {
+        "rank": 4,
+        "title": "No De-provisioning Trigger on Role or Status Change",
+        "trigger": "An employee changes roles, transfers departments, or leaves the organization",
+        "mechanism": "The portal handles provisioning requests initiated by employees; nothing in the brief describes an offboarding or role-change workflow that revokes previously granted access, so permissions accumulate over time without review",
+        "user_or_operator_consequence": "Former employees or employees in new roles retain access to systems they no longer need; IT and security teams face audit findings and potential data breaches",
+        "assumptions": [
+          "No de-provisioning, access review, or offboarding integration is described; assumed absent"
+        ],
+        "validation_test": "Provision access for a test account, then mark that account as terminated or transferred in the HR system (or simulate the event); verify whether the portal automatically triggers a revocation request or alerts IT"
+      },
+      {
+        "rank": 5,
+        "title": "Provisioning Status Opacity After Approval",
+        "trigger": "A manager approves a request but IT provisioning is delayed, backlogged, or silently fails",
+        "mechanism": "The provisioning status feature shows request progress, but if it only reflects the approval step and not the actual technical provisioning outcome, employees see 'approved' and assume access is ready, while the downstream IT action has not completed",
+        "user_or_operator_consequence": "Employees attempt to log in to systems they believe are provisioned and are denied access; they re-submit requests or escalate without understanding the actual bottleneck, increasing IT workload and onboarding delays",
+        "assumptions": [
+          "The provisioning status display is assumed to reflect only workflow approval state rather than confirmed technical provisioning completion; this is unknown and flagged as an assumption"
+        ],
+        "validation_test": "Submit and approve a request, then deliberately delay the IT provisioning step without updating the system; check whether the status display still shows 'approved' or updates to reflect that provisioning is pending or failed"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_26_30",
+    "batch_product_ids": [
+      "b50_26_shift_swap",
+      "b50_27_meeting_actions",
+      "b50_28_access_request",
+      "b50_29_qa_triage",
+      "b50_30_field_inspect"
+    ],
+    "source_name": "Pasted text(20261208-151942).txt",
+    "library_file_id": "libfile_409ffb0487bc8191b3cb37daddf26b4c",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_26_30.json",
+    "source_snapshot_sha256": "1f15a53fa26f4d221f7b424d9ffe51dbb4724ea6dbf24a2133f176fb6875d1c0",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

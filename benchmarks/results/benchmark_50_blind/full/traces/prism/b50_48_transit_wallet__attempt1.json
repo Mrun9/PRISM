@@ -1,0 +1,1416 @@
+{
+  "product_id": "b50_48_transit_wallet",
+  "product_name": "Regional Transit Wallet",
+  "started_at": "2026-12-08T16:33:13.666288+00:00",
+  "completed_at": "2026-12-08T16:34:37.235717+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 83.47601366043091,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "mobile ticketing battery life issues OR public transportation ticket app battery drain complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Riders will always have sufficient phone battery to display their ticket code during boarding. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "public transportation mobile ticketing dead battery complaints OR riders low phone battery issues during travel",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Regional Transit Wallet Riders will always have sufficient phone battery to display their ticket code during boarding.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Regional Transit Wallet Riders will trust the digital ticketing system and not experience anxiety about being unable to board due to technical issues.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Regional Transit Wallet Buses will maintain consistent connectivity to validate tickets and process payments.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Regional Transit Wallet Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "mobile ticketing battery life issues OR public transportation ticket app battery drain complaints",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Riders will always have sufficient phone battery to display their ticket code during boarding. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "public transportation mobile ticketing dead battery complaints OR riders low phone battery issues during travel",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [],
+  "evidence_retrieval_counts": {
+    "web_sources": 0,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 12824,
+    "completion_tokens": 12000,
+    "total_tokens": 24824,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_48_transit_wallet\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.\",\n      \"trigger\": \"Validate: Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.\\\", how many of 10 completed controlled trials exhibit \\\"Rider's phone battery is completely drained, making it impossible to display their ticket code.\\\" when testing the assumption \\\"Riders will always have sufficient phone battery to display their ticket code during boarding.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.\\\", how many of 10 completed controlled trials exhibit \\\"Rider's phone battery is completely drained, making it impossible to display their ticket code.\\\" when testing the assumption \\\"Riders will always have sufficient phone battery to display their ticket code during boarding.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Riders will always have sufficient phone battery to display their ticket code during boarding.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Rider; event: Rider's phone battery drains quickly due to various factors such as low battery health or high usage.; observe: Rider is unable to display their ticket code during boarding.. 2. Actor: Rider; event: Rider experiences connectivity issues on the bus, further draining their phone battery.; observe: Rider's phone battery is completely drained, making it impossible to display their ticket code.. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Rider's phone battery is completely drained, making it impossible to display their ticket code.\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.\",\n      \"trigger\": \"Validate: Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.\\\", how many of 10 completed controlled trials exhibit \\\"Rider is delayed or unable to board\\\" when testing the assumption \\\"Riders will trust the digital ticketing system and not experience anxiety about being unable to board due to technical issues.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.\\\", how many of 10 completed controlled trials exhibit \\\"Rider is delayed or unable to board\\\" when testing the assumption \\\"Riders will trust the digital ticketing system and not experience anxiety about being unable to board due to technical issues.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Riders will trust the digital ticketing system and not experience anxiety about being unable to board due to technical issues.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Rider; event: Technical issues occur with the digital ticketing system; observe: Rider is unable to board the bus or rail. 2. Actor: Rider; event: Rider has low phone battery; observe: Rider is unable to access their digital ticket. 3. Actor: Bus or rail staff; event: Staff is unable to scan the ticket code due to connectivity issues; observe: Rider is delayed or unable to board. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Rider is delayed or unable to board\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.\",\n      \"trigger\": \"Validate: Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.\\\", how many of 10 completed controlled trials exhibit \\\"Fails to validate ticket or process payment\\\" when testing the assumption \\\"Buses will maintain consistent connectivity to validate tickets and process payments.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.\\\", how many of 10 completed controlled trials exhibit \\\"Fails to validate ticket or process payment\\\" when testing the assumption \\\"Buses will maintain consistent connectivity to validate tickets and process payments.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Buses will maintain consistent connectivity to validate tickets and process payments.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Bus; event: Loses connectivity; observe: Cannot validate tickets or process payments. 2. Actor: Rider; event: Tries to use the Regional Transit Wallet; observe: Fails to validate ticket or process payment. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Fails to validate ticket or process payment\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to del\",\n      \"trigger\": \"Validate: Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to del\",\n      \"mechanism\": \"Under the supplied scenario \\\"Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to del\\\", how many of 10 completed controlled trials exhibit \\\"App fails to load or display ticket code\\\" when testing the assumption \\\"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to del\\\", how many of 10 completed controlled trials exhibit \\\"App fails to load or display ticket code\\\" when testing the assumption \\\"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Rider; event: Low phone battery or poor connectivity occurs; observe: Rider is unable to access ticket code in the app. 2. Actor: Rider; event: Rider attempts to access ticket code in the app despite low phone battery or poor connectivity; observe: App fails to load or display ticket code. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"App fails to load or display ticket code\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial l\",\n      \"trigger\": \"Validate: The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial l\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial l\\\", how many of 10 completed controlled trials exhibit \\\"Decreased app adoption and usage\\\" when testing the assumption \\\"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial l\\\", how many of 10 completed controlled trials exhibit \\\"Decreased app adoption and usage\\\" when testing the assumption \\\"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Transit Authority; event: Repeated instances of riders being unable to access ticket codes due to low phone battery or poor connectivity; observe: Increased customer support requests and complaints. 2. Actor: Transit Authority; event: Failure to address the issue leads to a loss of customer trust and confidence in the app; observe: Decreased app adoption and usage. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Decreased app adoption and usage\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_48_transit_wallet_09e4a9d1_h_1",
+        "product_id": "b50_48_transit_wallet",
+        "category": "USER_BEHAVIOR",
+        "statement": "Riders will always have sufficient phone battery to display their ticket code during boarding.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_48_transit_wallet_feature_1",
+          "b50_48_transit_wallet_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_48_transit_wallet_09e4a9d1_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_48_transit_wallet_09e4a9d1_h_4",
+        "product_id": "b50_48_transit_wallet",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Riders will trust the digital ticketing system and not experience anxiety about being unable to board due to technical issues.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_48_transit_wallet_feature_1",
+          "b50_48_transit_wallet_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_48_transit_wallet_09e4a9d1_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_48_transit_wallet_09e4a9d1_h_2",
+        "product_id": "b50_48_transit_wallet",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "Buses will maintain consistent connectivity to validate tickets and process payments.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_48_transit_wallet_feature_1",
+          "b50_48_transit_wallet_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_48_transit_wallet_09e4a9d1_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_48_transit_wallet_09e4a9d1_h_3",
+        "product_id": "b50_48_transit_wallet",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_48_transit_wallet_feature_1",
+          "b50_48_transit_wallet_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_48_transit_wallet_09e4a9d1_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Rider",
+            "event": "Rider's phone battery drains quickly due to various factors such as low battery health or high usage.",
+            "consequence": "Rider is unable to display their ticket code during boarding.",
+            "impact": "Rider is unable to board the bus or rail, causing inconvenience and frustration.",
+            "supporting_passage_ids": [
+              "catalog_d74221b28991bbd6846c5fc8"
+            ]
+          },
+          {
+            "actor": "Rider",
+            "event": "Rider experiences connectivity issues on the bus, further draining their phone battery.",
+            "consequence": "Rider's phone battery is completely drained, making it impossible to display their ticket code.",
+            "impact": "Rider is forced to purchase a new ticket or seek alternative transportation, resulting in additional costs and hassle.",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_d74221b28991bbd6846c5fc8"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Rider",
+            "event": "Technical issues occur with the digital ticketing system",
+            "consequence": "Rider is unable to board the bus or rail",
+            "impact": "Rider experiences anxiety and frustration",
+            "supporting_passage_ids": [
+              "catalog_e06336fcd1b05f8a3e54d4cd"
+            ]
+          },
+          {
+            "actor": "Rider",
+            "event": "Rider has low phone battery",
+            "consequence": "Rider is unable to access their digital ticket",
+            "impact": "Rider is unable to board the bus or rail, exacerbating anxiety",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Bus or rail staff",
+            "event": "Staff is unable to scan the ticket code due to connectivity issues",
+            "consequence": "Rider is delayed or unable to board",
+            "impact": "Rider's trust in the digital ticketing system is eroded",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_e06336fcd1b05f8a3e54d4cd"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Bus",
+            "event": "Loses connectivity",
+            "consequence": "Cannot validate tickets or process payments",
+            "impact": "Riders are unable to use the Regional Transit Wallet",
+            "supporting_passage_ids": [
+              "psg_12d4a432e8ef7cbb"
+            ]
+          },
+          {
+            "actor": "Rider",
+            "event": "Tries to use the Regional Transit Wallet",
+            "consequence": "Fails to validate ticket or process payment",
+            "impact": "Rider experiences frustration and delay",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_12d4a432e8ef7cbb"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to delayed boarding and a negative user experience.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Rider",
+            "event": "Low phone battery or poor connectivity occurs",
+            "consequence": "Rider is unable to access ticket code in the app",
+            "impact": "Delayed boarding and negative user experience",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Rider",
+            "event": "Rider attempts to access ticket code in the app despite low phone battery or poor connectivity",
+            "consequence": "App fails to load or display ticket code",
+            "impact": "Rider is unable to board the bus or train",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_db8529a40941cd7c3fc865e1"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial losses for the transit authority.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Transit Authority",
+            "event": "Repeated instances of riders being unable to access ticket codes due to low phone battery or poor connectivity",
+            "consequence": "Increased customer support requests and complaints",
+            "impact": "Operational bottlenecks and financial losses",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Transit Authority",
+            "event": "Failure to address the issue leads to a loss of customer trust and confidence in the app",
+            "consequence": "Decreased app adoption and usage",
+            "impact": "Financial losses and reputational damage",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_db8529a40941cd7c3fc865e1"
+        ],
+        "terminal_outcome": "FINANCIAL_LOSS"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_48_transit_wallet_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_1",
+        "title": "Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Rider's phone battery drains quickly due to various factors such as low battery health or high usage.",
+            "actor": "Rider",
+            "direct_consequence": "Rider is unable to display their ticket code during boarding.",
+            "emotional_or_friction_impact": "Rider is unable to board the bus or rail, causing inconvenience and frustration.",
+            "supporting_passage_ids": [
+              "catalog_d74221b28991bbd6846c5fc8"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Rider experiences connectivity issues on the bus, further draining their phone battery.",
+            "actor": "Rider",
+            "direct_consequence": "Rider's phone battery is completely drained, making it impossible to display their ticket code.",
+            "emotional_or_friction_impact": "Rider is forced to purchase a new ticket or seek alternative transportation, resulting in additional costs and hassle.",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.756,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_d74221b28991bbd6846c5fc8"
+        ]
+      },
+      {
+        "id": "b50_48_transit_wallet_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_4",
+        "title": "Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Technical issues occur with the digital ticketing system",
+            "actor": "Rider",
+            "direct_consequence": "Rider is unable to board the bus or rail",
+            "emotional_or_friction_impact": "Rider experiences anxiety and frustration",
+            "supporting_passage_ids": [
+              "catalog_e06336fcd1b05f8a3e54d4cd"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Rider has low phone battery",
+            "actor": "Rider",
+            "direct_consequence": "Rider is unable to access their digital ticket",
+            "emotional_or_friction_impact": "Rider is unable to board the bus or rail, exacerbating anxiety",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "Staff is unable to scan the ticket code due to connectivity issues",
+            "actor": "Bus or rail staff",
+            "direct_consequence": "Rider is delayed or unable to board",
+            "emotional_or_friction_impact": "Rider's trust in the digital ticketing system is eroded",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8059999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_e06336fcd1b05f8a3e54d4cd"
+        ]
+      },
+      {
+        "id": "b50_48_transit_wallet_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_2",
+        "title": "Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Loses connectivity",
+            "actor": "Bus",
+            "direct_consequence": "Cannot validate tickets or process payments",
+            "emotional_or_friction_impact": "Riders are unable to use the Regional Transit Wallet",
+            "supporting_passage_ids": [
+              "psg_12d4a432e8ef7cbb"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to use the Regional Transit Wallet",
+            "actor": "Rider",
+            "direct_consequence": "Fails to validate ticket or process payment",
+            "emotional_or_friction_impact": "Rider experiences frustration and delay",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7060000000000001,
+        "plausibility_score": 0.36250000000000004,
+        "supporting_evidence_ids": [
+          "psg_12d4a432e8ef7cbb"
+        ]
+      },
+      {
+        "id": "b50_48_transit_wallet_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_3",
+        "title": "Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to del",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Low phone battery or poor connectivity occurs",
+            "actor": "Rider",
+            "direct_consequence": "Rider is unable to access ticket code in the app",
+            "emotional_or_friction_impact": "Delayed boarding and negative user experience",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Rider attempts to access ticket code in the app despite low phone battery or poor connectivity",
+            "actor": "Rider",
+            "direct_consequence": "App fails to load or display ticket code",
+            "emotional_or_friction_impact": "Rider is unable to board the bus or train",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.656,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_db8529a40941cd7c3fc865e1"
+        ]
+      },
+      {
+        "id": "b50_48_transit_wallet_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_3",
+        "title": "The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial l",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Repeated instances of riders being unable to access ticket codes due to low phone battery or poor connectivity",
+            "actor": "Transit Authority",
+            "direct_consequence": "Increased customer support requests and complaints",
+            "emotional_or_friction_impact": "Operational bottlenecks and financial losses",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Failure to address the issue leads to a loss of customer trust and confidence in the app",
+            "actor": "Transit Authority",
+            "direct_consequence": "Decreased app adoption and usage",
+            "emotional_or_friction_impact": "Financial losses and reputational damage",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "FINANCIAL_LOSS",
+        "severity": 0.7859999999999999,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_db8529a40941cd7c3fc865e1"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_48_transit_wallet_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_d74221b28991bbd6846c5fc8",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0BZ3KVP7Y",
+              "title_or_context": "Bad cells in this one, don't stay charged and don't have sufficient cranking power when charged",
+              "content": "I don't like to leave negative reviews.  I usually just leave a rating and forget about it - cos it's negative I guess.<br /><br />I ordered this after I regretfully left my GOOD one at our vacation home a few hundred miles away.  I'd been hoping I wouldn't need it, of course - but this winter seems to have been hard on the car's battery and I didn't want to be scrambling for a ride on a cold morning before I'd replaced it.  Sure enough, I needed a start soon after.  I had FULLY charged this starter over the weekend, and put it in the trunk.  THREE DAYS LATER - literally - I turned it on and the charge indicator had one BAR OUT.. meaning it had dropped from FULL  charge to... well, 4 bars out of 5 lit.  I attached it, thinking that should be enough - it's a little Subaru 4-cyl, not asking it to start a V8 or anything.  .... click.  click  ... nope.  I adjusted the cables, ensuring the best possible connection to the clean, dry battery terminals, made sure the unit was on [it doesn't have a \"start\" mode or anything else..  It is simply on or off... then it's multiple annoying flashing flashlight settings.  So - IT IS ON.  I plug it in again, see the voltages on the cable-attachment staging down to a nominal battery voltage of 12v.  click.  click. It will not turn over the starter.  I leap inside the house and put it on the charger, pretty ticked off.  Make a phone call that I'm running late - and give it an hour to \"top off\".  It indicated a full charge, I went back out and after some fiddling _barely_ got it to turn over, albeit slowly and sluggishly.. wwwhhiir... whhiiirr... The car being in good overall condition, after 2 turns it started.  OK.  Maybe it was a fluke.  Same thing happened a couple days later.  Two days after charging it, t had drained a full \"bar\" and could not turn the engine.<br /><br />Bear in mind that I own another one [still at the vacation cabin unfortunately].  That one?  After owning it for a YEAR ... and charging it app. bi-monthly, it will crank a V8 or V6 faithfully and reliably.  It was a brand called UTRAI.  I should have searched harder.  I got a dud.  The Li cells in this one are clearly beyond their best-by dates, they don't hold a charge and don't have sufficient \"cranking amps\" to reliably turn over my little Subaru 4-banger.<br /><br />It's a poorly-shaped doorstop at this point. Oh - and an $80 flashlight with quick-draining batteries.<br /><br />I'd keep searching.  If I got a \"dud\" that's been in storage too long, how many more are in stock I wonder?",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "d60609ba90a7b4ef",
+              "harvested_at": "2026-11-16T13:59:41.288857Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_d74221b28991bbd6846c5fc8"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_1",
+            "detail": "Unknown: Rider experiences connectivity issues on the bus, further draining their phone battery.. Direct consequence: Rider's phone battery is completely drained, making it impossible to display their ticket code.; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_1",
+            "detail": "Unknown: Rider's phone battery drains quickly due to various factors such as low battery health or high usage.. Direct consequence: Rider is unable to display their ticket code during boarding.; The passage discusses a car battery starter and its issues, not a phone battery or a rider's inability to display a ticket code.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_48_transit_wallet_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_e06336fcd1b05f8a3e54d4cd",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+              "title_or_context": "Support Ticket #278: Problem Regarding the Launch of Digital Marketing Campaigns (high)",
+              "content": "Problem Regarding the Launch of Digital Marketing Campaigns Dear Customer Support, I am contacting you to report an issue with our digital marketing campaigns. The campaigns have not been able to launch, and we believe that there may be technical issues with the integrations. Despite attempting to restart the systems and checking the connections, the problem continues. We would be grateful if you could investigate this and provide a resolution as quickly as possible. Please inform us if you require any further details from our side. We are eagerly awaiting your response. Warm regards, [Your Name]",
+              "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c255860b74a9e76d",
+              "harvested_at": "2026-11-16T14:03:29.585323Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_e06336fcd1b05f8a3e54d4cd"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_2",
+            "detail": "Unknown: Rider has low phone battery. Direct consequence: Rider is unable to access their digital ticket; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_2",
+            "detail": "Unknown: Staff is unable to scan the ticket code due to connectivity issues. Direct consequence: Rider is delayed or unable to board; Cited passage not supplied or step uncited",
+            "step_number": 3
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_2",
+            "detail": "Unknown: Technical issues occur with the digital ticketing system. Direct consequence: Rider is unable to board the bus or rail; The passage mentions technical issues with digital marketing campaigns, not a digital ticketing system or a rider's inability to board a bus or rail.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_48_transit_wallet_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "psg_12d4a432e8ef7cbb",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://ftp.acp-mn.com/wrta-bus-tracker-how-realtime-data-is-transforming-public-transit-for-commuters-and-the-community",
+              "title_or_context": "[Direct] WRTA Bus Tracker: How Real-Time Data is Transforming Public Transit for Commuters and the Community - Associated Clinic of Psychology",
+              "content": "the information they need. * **Real-Time Vehicle Location:** See the exact position of buses on an interactive map. * **Stop-Specific Arrival Estimates:** Get precise countdowns for when the next bus will arrive at your stop. * **Service Alerts and Notifications:** Receive immediate updates about delays, detours, or schedule changes. * **Route Planning with Live Data:** Integrate real-time bus information into your trip planning to choose the fastest options. * **Multi-Platform Accessibility:** Use the tracker via mobile app, website, or select third-party platforms. The development and deployment of the WRTA Bus Tracker were not achieved in isolation; they are part of a larger conversation about the future of sustainable urban mobility. In an era where traffic congestion and environmental concerns are paramount, making public transportation a more attractive option is essential. A reliable and transparent tracking system directly addresses one of the biggest deterrents to bus usage: the unpredictability. By providing accurate information, WRTA is not just tracking buses; it is actively working to shift cultural attitudes and encourage a modal shift away from single-occupancy vehicles. This aligns with broader community goals of reducing carbon emissions and easing roadway congestion. The tracker serves as a critical tool in the strategic vision of creating a more connected, su",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.4,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "5ad7e47cfe301eea",
+              "harvested_at": "2026-11-20T12:25:50.614244Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_12d4a432e8ef7cbb"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_3",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_3",
+            "detail": "Unknown: Tries to use the Regional Transit Wallet. Direct consequence: Fails to validate ticket or process payment; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_3",
+            "detail": "Unknown: Loses connectivity. Direct consequence: Cannot validate tickets or process payments; The passage discusses a bus tracker system and its features, but does not mention losing connectivity or the inability to validate tickets or process payments.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_48_transit_wallet_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_db8529a40941cd7c3fc865e1",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0178HJAEO",
+              "title_or_context": "Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per ...",
+              "content": "Just received 2 days ago (Feb.17,2017). Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per batch). Will post update on long term satisfaction.<br /><br />UPDATE: May17,201: I lowered my rating from 5, down to 3 stars, because the drain plugs twist off and break; and  there doesn't seem to order something as simple as a replacement Drain plug and drain cap!!",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "27e46e310966a19c",
+              "harvested_at": "2026-11-16T13:59:41.261449Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_db8529a40941cd7c3fc865e1"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_4",
+            "detail": "Unknown: Low phone battery or poor connectivity occurs. Direct consequence: Rider is unable to access ticket code in the app; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_4",
+            "detail": "Unknown: Rider attempts to access ticket code in the app despite low phone battery or poor connectivity. Direct consequence: App fails to load or display ticket code; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_48_transit_wallet_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_db8529a40941cd7c3fc865e1",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0178HJAEO",
+              "title_or_context": "Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per ...",
+              "content": "Just received 2 days ago (Feb.17,2017). Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per batch). Will post update on long term satisfaction.<br /><br />UPDATE: May17,201: I lowered my rating from 5, down to 3 stars, because the drain plugs twist off and break; and  there doesn't seem to order something as simple as a replacement Drain plug and drain cap!!",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "27e46e310966a19c",
+              "harvested_at": "2026-11-16T13:59:41.261449Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_db8529a40941cd7c3fc865e1"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_5",
+            "detail": "Unknown: Repeated instances of riders being unable to access ticket codes due to low phone battery or poor connectivity. Direct consequence: Increased customer support requests and complaints; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_48_transit_wallet_prism_trajectory_5",
+            "detail": "Unknown: Failure to address the issue leads to a loss of customer trust and confidence in the app. Direct consequence: Decreased app adoption and usage; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 12824,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2497,
+      "cumulative_evidence_tokens": 2497,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 70.832,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_48_transit_wallet",
+      "product_name": "Regional Transit Wallet",
+      "generated_at": "2026-12-08T16:34:37.220263Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 0/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_48_transit_wallet_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Rider experiences connectivity issues on the bus, further draining their phone battery.. Direct consequence: Rider's phone battery is completely drained, making it impossible to display their ticket code.; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Rider's phone battery drains quickly due to various factors such as low battery health or high usage.. Direct consequence: Rider is unable to display their ticket code during boarding.; The passage discusses a car battery starter and its issues, not a phone battery or a rider's inability to display a ticket code.\nb50_48_transit_wallet_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Rider has low phone battery. Direct consequence: Rider is unable to access their digital ticket; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Staff is unable to scan the ticket code due to connectivity issues. Direct consequence: Rider is delayed or unable to board; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Technical issues occur with the digital ticketing system. Direct consequence: Rider is unable to board the bus or rail; The passage mentions technical issues with digital marketing campaigns, not a digital ticketing system or a rider's inability to board a bus or rail.\nb50_48_transit_wallet_prism_trajectory_3: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Tries to use the Regional Transit Wallet. Direct consequence: Fails to validate ticket or process payment; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Loses connectivity. Direct consequence: Cannot validate tickets or process payments; The passage discusses a bus tracker system and its features, but does not mention losing connectivity or the inability to validate tickets or process payments.\nb50_48_transit_wallet_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Low phone battery or poor connectivity occurs. Direct consequence: Rider is unable to access ticket code in the app; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Rider attempts to access ticket code in the app despite low phone battery or poor connectivity. Direct consequence: App fails to load or display ticket code; Cited passage not supplied or step uncited\nb50_48_transit_wallet_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Repeated instances of riders being unable to access ticket codes due to low phone battery or poor connectivity. Direct consequence: Increased customer support requests and complaints; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Failure to address the issue leads to a loss of customer trust and confidence in the app. Direct consequence: Decreased app adoption and usage; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_48_transit_wallet_09e4a9d1_h_1",
+          "product_id": "b50_48_transit_wallet",
+          "category": "USER_BEHAVIOR",
+          "statement": "Riders will always have sufficient phone battery to display their ticket code during boarding.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_48_transit_wallet_feature_1",
+            "b50_48_transit_wallet_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_48_transit_wallet_09e4a9d1_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_48_transit_wallet_09e4a9d1_h_4",
+          "product_id": "b50_48_transit_wallet",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Riders will trust the digital ticketing system and not experience anxiety about being unable to board due to technical issues.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_48_transit_wallet_feature_1",
+            "b50_48_transit_wallet_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_48_transit_wallet_09e4a9d1_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_48_transit_wallet_09e4a9d1_h_2",
+          "product_id": "b50_48_transit_wallet",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "Buses will maintain consistent connectivity to validate tickets and process payments.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_48_transit_wallet_feature_1",
+            "b50_48_transit_wallet_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_48_transit_wallet_09e4a9d1_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_48_transit_wallet_09e4a9d1_h_3",
+          "product_id": "b50_48_transit_wallet",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_48_transit_wallet_feature_1",
+            "b50_48_transit_wallet_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_48_transit_wallet_09e4a9d1_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_e06336fcd1b05f8a3e54d4cd",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+          "title_or_context": "Support Ticket #278: Problem Regarding the Launch of Digital Marketing Campaigns (high)",
+          "content": "Problem Regarding the Launch of Digital Marketing Campaigns Dear Customer Support, I am contacting you to report an issue with our digital marketing campaigns. The campaigns have not been able to launch, and we believe that there may be technical issues with the integrations. Despite attempting to restart the systems and checking the connections, the problem continues. We would be grateful if you could investigate this and provide a resolution as quickly as possible. Please inform us if you require any further details from our side. We are eagerly awaiting your response. Warm regards, [Your Name]",
+          "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c255860b74a9e76d",
+          "harvested_at": "2026-11-16T14:03:29.585323Z"
+        },
+        {
+          "id": "catalog_d74221b28991bbd6846c5fc8",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0BZ3KVP7Y",
+          "title_or_context": "Bad cells in this one, don't stay charged and don't have sufficient cranking power when charged",
+          "content": "I don't like to leave negative reviews.  I usually just leave a rating and forget about it - cos it's negative I guess.<br /><br />I ordered this after I regretfully left my GOOD one at our vacation home a few hundred miles away.  I'd been hoping I wouldn't need it, of course - but this winter seems to have been hard on the car's battery and I didn't want to be scrambling for a ride on a cold morning before I'd replaced it.  Sure enough, I needed a start soon after.  I had FULLY charged this starter over the weekend, and put it in the trunk.  THREE DAYS LATER - literally - I turned it on and the charge indicator had one BAR OUT.. meaning it had dropped from FULL  charge to... well, 4 bars out of 5 lit.  I attached it, thinking that should be enough - it's a little Subaru 4-cyl, not asking it to start a V8 or anything.  .... click.  click  ... nope.  I adjusted the cables, ensuring the best possible connection to the clean, dry battery terminals, made sure the unit was on [it doesn't have a \"start\" mode or anything else..  It is simply on or off... then it's multiple annoying flashing flashlight settings.  So - IT IS ON.  I plug it in again, see the voltages on the cable-attachment staging down to a nominal battery voltage of 12v.  click.  click. It will not turn over the starter.  I leap inside the house and put it on the charger, pretty ticked off.  Make a phone call that I'm running late - and give it an hour to \"top off\".  It indicated a full charge, I went back out and after some fiddling _barely_ got it to turn over, albeit slowly and sluggishly.. wwwhhiir... whhiiirr... The car being in good overall condition, after 2 turns it started.  OK.  Maybe it was a fluke.  Same thing happened a couple days later.  Two days after charging it, t had drained a full \"bar\" and could not turn the engine.<br /><br />Bear in mind that I own another one [still at the vacation cabin unfortunately].  That one?  After owning it for a YEAR ... and charging it app. bi-monthly, it will crank a V8 or V6 faithfully and reliably.  It was a brand called UTRAI.  I should have searched harder.  I got a dud.  The Li cells in this one are clearly beyond their best-by dates, they don't hold a charge and don't have sufficient \"cranking amps\" to reliably turn over my little Subaru 4-banger.<br /><br />It's a poorly-shaped doorstop at this point. Oh - and an $80 flashlight with quick-draining batteries.<br /><br />I'd keep searching.  If I got a \"dud\" that's been in storage too long, how many more are in stock I wonder?",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "d60609ba90a7b4ef",
+          "harvested_at": "2026-11-16T13:59:41.288857Z"
+        },
+        {
+          "id": "psg_12d4a432e8ef7cbb",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://ftp.acp-mn.com/wrta-bus-tracker-how-realtime-data-is-transforming-public-transit-for-commuters-and-the-community",
+          "title_or_context": "[Direct] WRTA Bus Tracker: How Real-Time Data is Transforming Public Transit for Commuters and the Community - Associated Clinic of Psychology",
+          "content": "the information they need. * **Real-Time Vehicle Location:** See the exact position of buses on an interactive map. * **Stop-Specific Arrival Estimates:** Get precise countdowns for when the next bus will arrive at your stop. * **Service Alerts and Notifications:** Receive immediate updates about delays, detours, or schedule changes. * **Route Planning with Live Data:** Integrate real-time bus information into your trip planning to choose the fastest options. * **Multi-Platform Accessibility:** Use the tracker via mobile app, website, or select third-party platforms. The development and deployment of the WRTA Bus Tracker were not achieved in isolation; they are part of a larger conversation about the future of sustainable urban mobility. In an era where traffic congestion and environmental concerns are paramount, making public transportation a more attractive option is essential. A reliable and transparent tracking system directly addresses one of the biggest deterrents to bus usage: the unpredictability. By providing accurate information, WRTA is not just tracking buses; it is actively working to shift cultural attitudes and encourage a modal shift away from single-occupancy vehicles. This aligns with broader community goals of reducing carbon emissions and easing roadway congestion. The tracker serves as a critical tool in the strategic vision of creating a more connected, su",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.4,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "5ad7e47cfe301eea",
+          "harvested_at": "2026-11-20T12:25:50.614244Z"
+        },
+        {
+          "id": "catalog_db8529a40941cd7c3fc865e1",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0178HJAEO",
+          "title_or_context": "Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per ...",
+          "content": "Just received 2 days ago (Feb.17,2017). Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per batch). Will post update on long term satisfaction.<br /><br />UPDATE: May17,201: I lowered my rating from 5, down to 3 stars, because the drain plugs twist off and break; and  there doesn't seem to order something as simple as a replacement Drain plug and drain cap!!",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "27e46e310966a19c",
+          "harvested_at": "2026-11-16T13:59:41.261449Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_48_transit_wallet_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_1",
+          "title": "Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Rider's phone battery drains quickly due to various factors such as low battery health or high usage.",
+              "actor": "Rider",
+              "direct_consequence": "Rider is unable to display their ticket code during boarding.",
+              "emotional_or_friction_impact": "Rider is unable to board the bus or rail, causing inconvenience and frustration.",
+              "supporting_passage_ids": [
+                "catalog_d74221b28991bbd6846c5fc8"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Rider experiences connectivity issues on the bus, further draining their phone battery.",
+              "actor": "Rider",
+              "direct_consequence": "Rider's phone battery is completely drained, making it impossible to display their ticket code.",
+              "emotional_or_friction_impact": "Rider is forced to purchase a new ticket or seek alternative transportation, resulting in additional costs and hassle.",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.756,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_d74221b28991bbd6846c5fc8"
+          ]
+        },
+        {
+          "id": "b50_48_transit_wallet_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_4",
+          "title": "Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Technical issues occur with the digital ticketing system",
+              "actor": "Rider",
+              "direct_consequence": "Rider is unable to board the bus or rail",
+              "emotional_or_friction_impact": "Rider experiences anxiety and frustration",
+              "supporting_passage_ids": [
+                "catalog_e06336fcd1b05f8a3e54d4cd"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Rider has low phone battery",
+              "actor": "Rider",
+              "direct_consequence": "Rider is unable to access their digital ticket",
+              "emotional_or_friction_impact": "Rider is unable to board the bus or rail, exacerbating anxiety",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "Staff is unable to scan the ticket code due to connectivity issues",
+              "actor": "Bus or rail staff",
+              "direct_consequence": "Rider is delayed or unable to board",
+              "emotional_or_friction_impact": "Rider's trust in the digital ticketing system is eroded",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8059999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_e06336fcd1b05f8a3e54d4cd"
+          ]
+        },
+        {
+          "id": "b50_48_transit_wallet_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_2",
+          "title": "Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Loses connectivity",
+              "actor": "Bus",
+              "direct_consequence": "Cannot validate tickets or process payments",
+              "emotional_or_friction_impact": "Riders are unable to use the Regional Transit Wallet",
+              "supporting_passage_ids": [
+                "psg_12d4a432e8ef7cbb"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to use the Regional Transit Wallet",
+              "actor": "Rider",
+              "direct_consequence": "Fails to validate ticket or process payment",
+              "emotional_or_friction_impact": "Rider experiences frustration and delay",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7060000000000001,
+          "plausibility_score": 0.36250000000000004,
+          "supporting_evidence_ids": [
+            "psg_12d4a432e8ef7cbb"
+          ]
+        },
+        {
+          "id": "b50_48_transit_wallet_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_3",
+          "title": "Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to del",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Low phone battery or poor connectivity occurs",
+              "actor": "Rider",
+              "direct_consequence": "Rider is unable to access ticket code in the app",
+              "emotional_or_friction_impact": "Delayed boarding and negative user experience",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Rider attempts to access ticket code in the app despite low phone battery or poor connectivity",
+              "actor": "Rider",
+              "direct_consequence": "App fails to load or display ticket code",
+              "emotional_or_friction_impact": "Rider is unable to board the bus or train",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.656,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_db8529a40941cd7c3fc865e1"
+          ]
+        },
+        {
+          "id": "b50_48_transit_wallet_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_3",
+          "title": "The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial l",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Repeated instances of riders being unable to access ticket codes due to low phone battery or poor connectivity",
+              "actor": "Transit Authority",
+              "direct_consequence": "Increased customer support requests and complaints",
+              "emotional_or_friction_impact": "Operational bottlenecks and financial losses",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Failure to address the issue leads to a loss of customer trust and confidence in the app",
+              "actor": "Transit Authority",
+              "direct_consequence": "Decreased app adoption and usage",
+              "emotional_or_friction_impact": "Financial losses and reputational damage",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "FINANCIAL_LOSS",
+          "severity": 0.7859999999999999,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_db8529a40941cd7c3fc865e1"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-54ffd456f000fea2994b",
+          "title": "Validate: Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.",
+          "question_to_validate": "Under the supplied scenario \"Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.\", how many of 10 completed controlled trials exhibit \"Rider's phone battery is completely drained, making it impossible to display their ticket code.\" when testing the assumption \"Riders will always have sufficient phone battery to display their ticket code during boarding.\"?",
+          "associated_trajectory_id": "b50_48_transit_wallet_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Rider's phone battery is completely drained, making it impossible to display their ticket code.\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-54ffd456f000fea2994b",
+            "target_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_1",
+            "title": "Proposed screening test: Riders may not have sufficient phone battery to display their ticket code during boarding, leading to boarding issues.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Riders will always have sufficient phone battery to display their ticket code during boarding.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Rider; event: Rider's phone battery drains quickly due to various factors such as low battery health or high usage.; observe: Rider is unable to display their ticket code during boarding.. 2. Actor: Rider; event: Rider experiences connectivity issues on the bus, further draining their phone battery.; observe: Rider's phone battery is completely drained, making it impossible to display their ticket code.. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Rider's phone battery is completely drained, making it impossible to display their ticket code.\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Rider's phone battery is completely drained, making it impossible to display their ticket code.\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-c850e86f2e602cec3941",
+          "title": "Validate: Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.",
+          "question_to_validate": "Under the supplied scenario \"Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.\", how many of 10 completed controlled trials exhibit \"Rider is delayed or unable to board\" when testing the assumption \"Riders will trust the digital ticketing system and not experience anxiety about being unable to board due to technical issues.\"?",
+          "associated_trajectory_id": "b50_48_transit_wallet_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Rider is delayed or unable to board\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-c850e86f2e602cec3941",
+            "target_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_4",
+            "title": "Proposed screening test: Riders may experience anxiety about being unable to board due to technical issues with the digital ticketing system.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Riders will trust the digital ticketing system and not experience anxiety about being unable to board due to technical issues.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Rider; event: Technical issues occur with the digital ticketing system; observe: Rider is unable to board the bus or rail. 2. Actor: Rider; event: Rider has low phone battery; observe: Rider is unable to access their digital ticket. 3. Actor: Bus or rail staff; event: Staff is unable to scan the ticket code due to connectivity issues; observe: Rider is delayed or unable to board. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Rider is delayed or unable to board\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Rider is delayed or unable to board\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-e8257df93659717b7bc5",
+          "title": "Validate: Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.",
+          "question_to_validate": "Under the supplied scenario \"Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.\", how many of 10 completed controlled trials exhibit \"Fails to validate ticket or process payment\" when testing the assumption \"Buses will maintain consistent connectivity to validate tickets and process payments.\"?",
+          "associated_trajectory_id": "b50_48_transit_wallet_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Fails to validate ticket or process payment\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-e8257df93659717b7bc5",
+            "target_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_2",
+            "title": "Proposed screening test: Buses losing connectivity will prevent ticket validation and payment processing, causing frustration among riders.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Buses will maintain consistent connectivity to validate tickets and process payments.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Bus; event: Loses connectivity; observe: Cannot validate tickets or process payments. 2. Actor: Rider; event: Tries to use the Regional Transit Wallet; observe: Fails to validate ticket or process payment. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Fails to validate ticket or process payment\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Fails to validate ticket or process payment\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-e7e96bb096e1d2680131",
+          "title": "Validate: Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to del",
+          "question_to_validate": "Under the supplied scenario \"Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to del\", how many of 10 completed controlled trials exhibit \"App fails to load or display ticket code\" when testing the assumption \"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\"?",
+          "associated_trajectory_id": "b50_48_transit_wallet_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"App fails to load or display ticket code\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-e7e96bb096e1d2680131",
+            "target_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_3",
+            "title": "Proposed screening test: Riders may struggle to access their ticket code in the app due to low phone battery or poor connectivity, leading to del",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Rider; event: Low phone battery or poor connectivity occurs; observe: Rider is unable to access ticket code in the app. 2. Actor: Rider; event: Rider attempts to access ticket code in the app despite low phone battery or poor connectivity; observe: App fails to load or display ticket code. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"App fails to load or display ticket code\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"App fails to load or display ticket code\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-35c4ca20791889e7c116",
+          "title": "Validate: The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial l",
+          "question_to_validate": "Under the supplied scenario \"The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial l\", how many of 10 completed controlled trials exhibit \"Decreased app adoption and usage\" when testing the assumption \"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\"?",
+          "associated_trajectory_id": "b50_48_transit_wallet_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Decreased app adoption and usage\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-35c4ca20791889e7c116",
+            "target_assumption_id": "asm_b50_48_transit_wallet_09e4a9d1_h_3",
+            "title": "Proposed screening test: The app's inability to handle low phone battery or poor connectivity may lead to operational bottlenecks and financial l",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Transit Authority; event: Repeated instances of riders being unable to access ticket codes due to low phone battery or poor connectivity; observe: Increased customer support requests and complaints. 2. Actor: Transit Authority; event: Failure to address the issue leads to a loss of customer trust and confidence in the app; observe: Decreased app adoption and usage. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Decreased app adoption and usage\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Decreased app adoption and usage\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_48_transit_wallet_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_48_transit_wallet_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_48_transit_wallet_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_48_transit_wallet_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_48_transit_wallet_prism_trajectory_5",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_d74221b28991bbd6846c5fc8",
+        "source_url": "https://www.amazon.com/dp/B0BZ3KVP7Y",
+        "title": "Bad cells in this one, don't stay charged and don't have sufficient cranking power when charged",
+        "exact_text": "I don't like to leave negative reviews.  I usually just leave a rating and forget about it - cos it's negative I guess.<br /><br />I ordered this after I regretfully left my GOOD one at our vacation home a few hundred miles away.  I'd been hoping I wouldn't need it, of course - but this winter seems to have been hard on the car's battery and I didn't want to be scrambling for a ride on a cold morning before I'd replaced it.  Sure enough, I needed a start soon after.  I had FULLY charged this starter over the weekend, and put it in the trunk.  THREE DAYS LATER - literally - I turned it on and the charge indicator had one BAR OUT.. meaning it had dropped from FULL  charge to... well, 4 bars out of 5 lit.  I attached it, thinking that should be enough - it's a little Subaru 4-cyl, not asking it to start a V8 or anything.  .... click.  click  ... nope.  I adjusted the cables, ensuring the best possible connection to the clean, dry battery terminals, made sure the unit was on [it doesn't have a \"start\" mode or anything else..  It is simply on or off... then it's multiple annoying flashing flashlight settings.  So - IT IS ON.  I plug it in again, see the voltages on the cable-attachment staging down to a nominal battery voltage of 12v.  click.  click. It will not turn over the starter.  I leap inside the house and put it on the charger, pretty ticked off.  Make a phone call that I'm running late - and give it an hour to \"top off\".  It indicated a full charge, I went back out and after some fiddling _barely_ got it to turn over, albeit slowly and sluggishly.. wwwhhiir... whhiiirr... The car being in good overall condition, after 2 turns it started.  OK.  Maybe it was a fluke.  Same thing happened a couple days later.  Two days after charging it, t had drained a full \"bar\" and could not turn the engine.<br /><br />Bear in mind that I own another one [still at the vacation cabin unfortunately].  That one?  After owning it for a YEAR ... and charging it app. bi-monthly, it will crank a V8 or V6 faithfully and reliably.  It was a brand called UTRAI.  I should have searched harder.  I got a dud.  The Li cells in this one are clearly beyond their best-by dates, they don't hold a charge and don't have sufficient \"cranking amps\" to reliably turn over my little Subaru 4-banger.<br /><br />It's a poorly-shaped doorstop at this point. Oh - and an $80 flashlight with quick-draining batteries.<br /><br />I'd keep searching.  If I got a \"dud\" that's been in storage too long, how many more are in stock I wonder?",
+        "content_hash": "2cdef7bc464430d46b9f678b5577853f1b02ecec09d961d7a639dc37642a1449",
+        "fetched_at": "2026-12-08T16:33:42.046439Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_e06336fcd1b05f8a3e54d4cd",
+        "source_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title": "Support Ticket #278: Problem Regarding the Launch of Digital Marketing Campaigns (high)",
+        "exact_text": "Problem Regarding the Launch of Digital Marketing Campaigns Dear Customer Support, I am contacting you to report an issue with our digital marketing campaigns. The campaigns have not been able to launch, and we believe that there may be technical issues with the integrations. Despite attempting to restart the systems and checking the connections, the problem continues. We would be grateful if you could investigate this and provide a resolution as quickly as possible. Please inform us if you require any further details from our side. We are eagerly awaiting your response. Warm regards, [Your Name]",
+        "content_hash": "df4bba56356adda47b4dc5fccf61bd610f2c02815e206a9c92ce6122aef72076",
+        "fetched_at": "2026-12-08T16:33:51.652449Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "huggingface.co"
+      },
+      {
+        "passage_id": "psg_12d4a432e8ef7cbb",
+        "source_url": "https://ftp.acp-mn.com/wrta-bus-tracker-how-realtime-data-is-transforming-public-transit-for-commuters-and-the-community",
+        "title": "[Direct] WRTA Bus Tracker: How Real-Time Data is Transforming Public Transit for Commuters and the Community - Associated Clinic of Psychology",
+        "exact_text": "the information they need. * **Real-Time Vehicle Location:** See the exact position of buses on an interactive map. * **Stop-Specific Arrival Estimates:** Get precise countdowns for when the next bus will arrive at your stop. * **Service Alerts and Notifications:** Receive immediate updates about delays, detours, or schedule changes. * **Route Planning with Live Data:** Integrate real-time bus information into your trip planning to choose the fastest options. * **Multi-Platform Accessibility:** Use the tracker via mobile app, website, or select third-party platforms. The development and deployment of the WRTA Bus Tracker were not achieved in isolation; they are part of a larger conversation about the future of sustainable urban mobility. In an era where traffic congestion and environmental concerns are paramount, making public transportation a more attractive option is essential. A reliable and transparent tracking system directly addresses one of the biggest deterrents to bus usage: the unpredictability. By providing accurate information, WRTA is not just tracking buses; it is actively working to shift cultural attitudes and encourage a modal shift away from single-occupancy vehicles. This aligns with broader community goals of reducing carbon emissions and easing roadway congestion. The tracker serves as a critical tool in the strategic vision of creating a more connected, su",
+        "content_hash": "e0a34c4c1f0d10b96996559f68db930376bd1a7447e20fe573391540c2c5e387",
+        "fetched_at": "2026-12-08T16:34:02.604063Z",
+        "relevance_score": 0.4,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "ftp.acp-mn.com"
+      },
+      {
+        "passage_id": "catalog_db8529a40941cd7c3fc865e1",
+        "source_url": "https://www.amazon.com/dp/B0178HJAEO",
+        "title": "Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per ...",
+        "exact_text": "Just received 2 days ago (Feb.17,2017). Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per batch). Will post update on long term satisfaction.<br /><br />UPDATE: May17,201: I lowered my rating from 5, down to 3 stars, because the drain plugs twist off and break; and  there doesn't seem to order something as simple as a replacement Drain plug and drain cap!!",
+        "content_hash": "b79b32f711b16e4e2b995bacc8576ae889d27bcc709bed7ef0a5d6f76e33c694",
+        "fetched_at": "2026-12-08T16:34:10.124092Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Rider experiences connectivity issues on the bus, further draining their phone battery.. Direct consequence: Rider's phone battery is completely drained, making it impossible to display their ticket code.",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Rider has low phone battery. Direct consequence: Rider is unable to access their digital ticket",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_2",
+        "step_number": 3,
+        "claim": "Staff is unable to scan the ticket code due to connectivity issues. Direct consequence: Rider is delayed or unable to board",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Tries to use the Regional Transit Wallet. Direct consequence: Fails to validate ticket or process payment",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Low phone battery or poor connectivity occurs. Direct consequence: Rider is unable to access ticket code in the app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Rider attempts to access ticket code in the app despite low phone battery or poor connectivity. Direct consequence: App fails to load or display ticket code",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Repeated instances of riders being unable to access ticket codes due to low phone battery or poor connectivity. Direct consequence: Increased customer support requests and complaints",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Failure to address the issue leads to a loss of customer trust and confidence in the app. Direct consequence: Decreased app adoption and usage",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Rider's phone battery drains quickly due to various factors such as low battery health or high usage.. Direct consequence: Rider is unable to display their ticket code during boarding.",
+        "passage_id": "catalog_d74221b28991bbd6846c5fc8",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses a car battery starter and its issues, not a phone battery or a rider's inability to display a ticket code."
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Technical issues occur with the digital ticketing system. Direct consequence: Rider is unable to board the bus or rail",
+        "passage_id": "catalog_e06336fcd1b05f8a3e54d4cd",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions technical issues with digital marketing campaigns, not a digital ticketing system or a rider's inability to board a bus or rail."
+      },
+      {
+        "trajectory_id": "b50_48_transit_wallet_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Loses connectivity. Direct consequence: Cannot validate tickets or process payments",
+        "passage_id": "psg_12d4a432e8ef7cbb",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses a bus tracker system and its features, but does not mention losing connectivity or the inability to validate tickets or process payments."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Regional Transit Wallet Riders will always have sufficient phone battery to display their ticket code during boarding.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Regional Transit Wallet Riders will trust the digital ticketing system and not experience anxiety about being unable to board due to technical issues.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Regional Transit Wallet Buses will maintain consistent connectivity to validate tickets and process payments.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Regional Transit Wallet Riders will be able to quickly and easily access their ticket code in the app, even in situations with low phone battery or poor connectivity.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_d74221b28991bbd6846c5fc8",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0BZ3KVP7Y",
+        "title_or_context": "Bad cells in this one, don't stay charged and don't have sufficient cranking power when charged",
+        "content": "I don't like to leave negative reviews.  I usually just leave a rating and forget about it - cos it's negative I guess.<br /><br />I ordered this after I regretfully left my GOOD one at our vacation home a few hundred miles away.  I'd been hoping I wouldn't need it, of course - but this winter seems to have been hard on the car's battery and I didn't want to be scrambling for a ride on a cold morning before I'd replaced it.  Sure enough, I needed a start soon after.  I had FULLY charged this starter over the weekend, and put it in the trunk.  THREE DAYS LATER - literally - I turned it on and the charge indicator had one BAR OUT.. meaning it had dropped from FULL  charge to... well, 4 bars out of 5 lit.  I attached it, thinking that should be enough - it's a little Subaru 4-cyl, not asking it to start a V8 or anything.  .... click.  click  ... nope.  I adjusted the cables, ensuring the best possible connection to the clean, dry battery terminals, made sure the unit was on [it doesn't have a \"start\" mode or anything else..  It is simply on or off... then it's multiple annoying flashing flashlight settings.  So - IT IS ON.  I plug it in again, see the voltages on the cable-attachment staging down to a nominal battery voltage of 12v.  click.  click. It will not turn over the starter.  I leap inside the house and put it on the charger, pretty ticked off.  Make a phone call that I'm running late - and give it an hour to \"top off\".  It indicated a full charge, I went back out and after some fiddling _barely_ got it to turn over, albeit slowly and sluggishly.. wwwhhiir... whhiiirr... The car being in good overall condition, after 2 turns it started.  OK.  Maybe it was a fluke.  Same thing happened a couple days later.  Two days after charging it, t had drained a full \"bar\" and could not turn the engine.<br /><br />Bear in mind that I own another one [still at the vacation cabin unfortunately].  That one?  After owning it for a YEAR ... and charging it app. bi-monthly, it will crank a V8 or V6 faithfully and reliably.  It was a brand called UTRAI.  I should have searched harder.  I got a dud.  The Li cells in this one are clearly beyond their best-by dates, they don't hold a charge and don't have sufficient \"cranking amps\" to reliably turn over my little Subaru 4-banger.<br /><br />It's a poorly-shaped doorstop at this point. Oh - and an $80 flashlight with quick-draining batteries.<br /><br />I'd keep searching.  If I got a \"dud\" that's been in storage too long, how many more are in stock I wonder?",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "d60609ba90a7b4ef",
+        "harvested_at": "2026-11-16T13:59:41.288857Z"
+      },
+      {
+        "id": "catalog_e06336fcd1b05f8a3e54d4cd",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title_or_context": "Support Ticket #278: Problem Regarding the Launch of Digital Marketing Campaigns (high)",
+        "content": "Problem Regarding the Launch of Digital Marketing Campaigns Dear Customer Support, I am contacting you to report an issue with our digital marketing campaigns. The campaigns have not been able to launch, and we believe that there may be technical issues with the integrations. Despite attempting to restart the systems and checking the connections, the problem continues. We would be grateful if you could investigate this and provide a resolution as quickly as possible. Please inform us if you require any further details from our side. We are eagerly awaiting your response. Warm regards, [Your Name]",
+        "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c255860b74a9e76d",
+        "harvested_at": "2026-11-16T14:03:29.585323Z"
+      },
+      {
+        "id": "psg_12d4a432e8ef7cbb",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://ftp.acp-mn.com/wrta-bus-tracker-how-realtime-data-is-transforming-public-transit-for-commuters-and-the-community",
+        "title_or_context": "[Direct] WRTA Bus Tracker: How Real-Time Data is Transforming Public Transit for Commuters and the Community - Associated Clinic of Psychology",
+        "content": "the information they need. * **Real-Time Vehicle Location:** See the exact position of buses on an interactive map. * **Stop-Specific Arrival Estimates:** Get precise countdowns for when the next bus will arrive at your stop. * **Service Alerts and Notifications:** Receive immediate updates about delays, detours, or schedule changes. * **Route Planning with Live Data:** Integrate real-time bus information into your trip planning to choose the fastest options. * **Multi-Platform Accessibility:** Use the tracker via mobile app, website, or select third-party platforms. The development and deployment of the WRTA Bus Tracker were not achieved in isolation; they are part of a larger conversation about the future of sustainable urban mobility. In an era where traffic congestion and environmental concerns are paramount, making public transportation a more attractive option is essential. A reliable and transparent tracking system directly addresses one of the biggest deterrents to bus usage: the unpredictability. By providing accurate information, WRTA is not just tracking buses; it is actively working to shift cultural attitudes and encourage a modal shift away from single-occupancy vehicles. This aligns with broader community goals of reducing carbon emissions and easing roadway congestion. The tracker serves as a critical tool in the strategic vision of creating a more connected, su",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.4,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "5ad7e47cfe301eea",
+        "harvested_at": "2026-11-20T12:25:50.614244Z"
+      },
+      {
+        "id": "catalog_db8529a40941cd7c3fc865e1",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0178HJAEO",
+        "title_or_context": "Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per ...",
+        "content": "Just received 2 days ago (Feb.17,2017). Initial set up and cleaning were very easy. Machine makes ice quickly (about 8 minutes per batch). Will post update on long term satisfaction.<br /><br />UPDATE: May17,201: I lowered my rating from 5, down to 3 stars, because the drain plugs twist off and break; and  there doesn't seem to order something as simple as a replacement Drain plug and drain cap!!",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "27e46e310966a19c",
+        "harvested_at": "2026-11-16T13:59:41.261449Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "mobile ticketing battery life issues OR public transportation ticket app battery drain complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Riders will always have sufficient phone battery to display their ticket code during boarding. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "public transportation mobile ticketing dead battery complaints OR riders low phone battery issues during travel",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.reddit.com/r/Portland/comments/1mpr87/anyone_else_experiencing_this_with_trimets_app/",
+        "stage": "fetch",
+        "error": "ValueError"
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2590198220300312",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

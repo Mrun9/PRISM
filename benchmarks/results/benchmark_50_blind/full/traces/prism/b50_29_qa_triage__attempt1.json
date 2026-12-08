@@ -1,0 +1,1802 @@
+{
+  "product_id": "b50_29_qa_triage",
+  "product_name": "Customer Bug Triage Assistant",
+  "started_at": "2026-12-08T16:07:28.157332+00:00",
+  "completed_at": "2026-12-08T16:08:41.657631+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 73.39908909797668,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "Zendesk performance issues with high ticket volume OR Freshdesk scalability problems with large ticket influx",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "JIRA Service Management performance issues with high ticket volume OR ServiceNow scalability problems with large ticket influx",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The system can handle a large volume of tickets after a release without significant performance degradation. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Customer Bug Triage Assistant The system can handle a large volume of tickets after a release without significant performance degradation.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Customer Bug Triage Assistant Customers will accurately describe their issues in the ticket text.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Customer Bug Triage Assistant Support agents and engineers can easily navigate the system and understand the output.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Customer Bug Triage Assistant Support agents will trust the severity suggestions made by the system.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "Zendesk performance issues with high ticket volume OR Freshdesk scalability problems with large ticket influx",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "JIRA Service Management performance issues with high ticket volume OR ServiceNow scalability problems with large ticket influx",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The system can handle a large volume of tickets after a release without significant performance degradation. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+    "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+    "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 3,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 13901,
+    "completion_tokens": 12000,
+    "total_tokens": 25901,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_29_qa_triage\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The system fails to handle a large volume of tickets after a release, leading to performance degradation.\",\n      \"trigger\": \"Validate: The system fails to handle a large volume of tickets after a release, leading to performance degradation.\",\n      \"mechanism\": \"Under the supplied scenario \\\"The system fails to handle a large volume of tickets after a release, leading to performance degradation.\\\", how many of 10 completed controlled trials exhibit \\\"Increased time spent on resolving issues, leading to frustration and burnout\\\" when testing the assumption \\\"The system can handle a large volume of tickets after a release without significant performance degradation.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The system fails to handle a large volume of tickets after a release, leading to performance degradation.\\\", how many of 10 completed controlled trials exhibit \\\"Increased time spent on resolving issues, leading to frustration and burnout\\\" when testing the assumption \\\"The system can handle a large volume of tickets after a release without significant performance degradation.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The system can handle a large volume of tickets after a release without significant performance degradation.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: System; event: Ticket volume spikes after a release; observe: System performance degrades. 2. Actor: Support agents and engineers; event: Difficulty in resolving issues due to system performance degradation; observe: Increased time spent on resolving issues, leading to frustration and burnout. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased time spent on resolving issues, leading to frustration and burnout\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity sugg\",\n      \"trigger\": \"Validate: Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity sugg\",\n      \"mechanism\": \"Under the supplied scenario \\\"Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity sugg\\\", how many of 10 completed controlled trials exhibit \\\"The issue is not addressed in a timely manner\\\" when testing the assumption \\\"Customers will accurately describe their issues in the ticket text.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity sugg\\\", how many of 10 completed controlled trials exhibit \\\"The issue is not addressed in a timely manner\\\" when testing the assumption \\\"Customers will accurately describe their issues in the ticket text.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Customers will accurately describe their issues in the ticket text.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Submits a ticket with a vague or misleading description of the issue; observe: The ticket clustering feature groups the ticket incorrectly. 2. Actor: Customer Bug Triage Assistant; event: Suggests an incorrect severity level for the issue; observe: The issue is not addressed in a timely manner. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"The issue is not addressed in a timely manner\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies an\",\n      \"trigger\": \"Validate: Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies an\",\n      \"mechanism\": \"Under the supplied scenario \\\"Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies an\\\", how many of 10 completed controlled trials exhibit \\\"Misinterpretation of results\\\" when testing the assumption \\\"Support agents and engineers can easily navigate the system and understand the output.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies an\\\", how many of 10 completed controlled trials exhibit \\\"Misinterpretation of results\\\" when testing the assumption \\\"Support agents and engineers can easily navigate the system and understand the output.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Support agents and engineers can easily navigate the system and understand the output.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Support agents and engineers; event: Difficulty navigating the system; observe: Inefficiencies and potential errors. 2. Actor: Support agents and engineers; event: Lack of understanding of the system's output; observe: Misinterpretation of results. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Misinterpretation of results\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences an\",\n      \"trigger\": \"Validate: The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences an\",\n      \"mechanism\": \"Under the supplied scenario \\\"The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences an\\\", how many of 10 completed controlled trials exhibit \\\"Negative experiences and decreased job satisfaction\\\" when testing the assumption \\\"Support agents and engineers can easily navigate the system and understand the output.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences an\\\", how many of 10 completed controlled trials exhibit \\\"Negative experiences and decreased job satisfaction\\\" when testing the assumption \\\"Support agents and engineers can easily navigate the system and understand the output.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Support agents and engineers can easily navigate the system and understand the output.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Support agents and engineers; event: Frustration with the system's complexity; observe: Negative experiences and decreased job satisfaction. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Negative experiences and decreased job satisfaction\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.\",\n      \"trigger\": \"Validate: Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.\\\", how many of 10 completed controlled trials exhibit \\\"Support agent relies on personal judgment instead of the system\\\" when testing the assumption \\\"Support agents will trust the severity suggestions made by the system.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.\\\", how many of 10 completed controlled trials exhibit \\\"Support agent relies on personal judgment instead of the system\\\" when testing the assumption \\\"Support agents will trust the severity suggestions made by the system.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Support agents will trust the severity suggestions made by the system.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Support agent; event: Receives severity suggestion from the system; observe: Support agent questions the accuracy of the suggestion. 2. Actor: Support agent; event: Lacks confidence in the system's suggestions; observe: Support agent relies on personal judgment instead of the system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Support agent relies on personal judgment instead of the system\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_29_qa_triage_820ed969_h_3",
+        "product_id": "b50_29_qa_triage",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The system can handle a large volume of tickets after a release without significant performance degradation.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_29_qa_triage_feature_1",
+          "b50_29_qa_triage_feature_2",
+          "b50_29_qa_triage_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_29_qa_triage_820ed969_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_29_qa_triage_820ed969_h_1",
+        "product_id": "b50_29_qa_triage",
+        "category": "USER_BEHAVIOR",
+        "statement": "Customers will accurately describe their issues in the ticket text.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_29_qa_triage_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_29_qa_triage_820ed969_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_29_qa_triage_820ed969_h_4",
+        "product_id": "b50_29_qa_triage",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Support agents and engineers can easily navigate the system and understand the output.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_29_qa_triage_feature_1",
+          "b50_29_qa_triage_feature_2",
+          "b50_29_qa_triage_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_29_qa_triage_820ed969_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_29_qa_triage_820ed969_h_2",
+        "product_id": "b50_29_qa_triage",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Support agents will trust the severity suggestions made by the system.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_29_qa_triage_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_29_qa_triage_820ed969_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The system fails to handle a large volume of tickets after a release, leading to performance degradation.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "System",
+            "event": "Ticket volume spikes after a release",
+            "consequence": "System performance degrades",
+            "impact": "Support agents and engineers experience delays and difficulties in resolving issues",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Support agents and engineers",
+            "event": "Difficulty in resolving issues due to system performance degradation",
+            "consequence": "Increased time spent on resolving issues, leading to frustration and burnout",
+            "impact": "Decreased productivity and job satisfaction among support agents and engineers",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_b349955db32972d04ecf55b7",
+          "psg_7cae75948e71a4f5",
+          "psg_8a2ee59a0ce0ea98"
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity suggestion.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Customer",
+            "event": "Submits a ticket with a vague or misleading description of the issue",
+            "consequence": "The ticket clustering feature groups the ticket incorrectly",
+            "impact": "Delayed or incorrect resolution of the issue",
+            "supporting_passage_ids": [
+              "catalog_cd1b288090874fb9a53e93e7"
+            ]
+          },
+          {
+            "actor": "Customer Bug Triage Assistant",
+            "event": "Suggests an incorrect severity level for the issue",
+            "consequence": "The issue is not addressed in a timely manner",
+            "impact": "Customer frustration and potential churn",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_cd1b288090874fb9a53e93e7"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies and potential errors.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Support agents and engineers",
+            "event": "Difficulty navigating the system",
+            "consequence": "Inefficiencies and potential errors",
+            "impact": "Decreased productivity and effectiveness",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Support agents and engineers",
+            "event": "Lack of understanding of the system's output",
+            "consequence": "Misinterpretation of results",
+            "impact": "Poor decision-making and potential customer dissatisfaction",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_b7e51eb69939f625b17f662a"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences and potential turnover.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Support agents and engineers",
+            "event": "Frustration with the system's complexity",
+            "consequence": "Negative experiences and decreased job satisfaction",
+            "impact": "Potential turnover and increased recruitment costs",
+            "supporting_passage_ids": [
+              "catalog_b7e51eb69939f625b17f662a"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_b7e51eb69939f625b17f662a"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Support agent",
+            "event": "Receives severity suggestion from the system",
+            "consequence": "Support agent questions the accuracy of the suggestion",
+            "impact": "Delayed or incorrect issue resolution",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Support agent",
+            "event": "Lacks confidence in the system's suggestions",
+            "consequence": "Support agent relies on personal judgment instead of the system",
+            "impact": "Inconsistent issue resolution and potential for human error",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_9ce64af36d627c68d3a1dbe6"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_29_qa_triage_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_3",
+        "title": "The system fails to handle a large volume of tickets after a release, leading to performance degradation.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Ticket volume spikes after a release",
+            "actor": "System",
+            "direct_consequence": "System performance degrades",
+            "emotional_or_friction_impact": "Support agents and engineers experience delays and difficulties in resolving issues",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Difficulty in resolving issues due to system performance degradation",
+            "actor": "Support agents and engineers",
+            "direct_consequence": "Increased time spent on resolving issues, leading to frustration and burnout",
+            "emotional_or_friction_impact": "Decreased productivity and job satisfaction among support agents and engineers",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.7422500000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_b349955db32972d04ecf55b7",
+          "psg_7cae75948e71a4f5",
+          "psg_8a2ee59a0ce0ea98"
+        ]
+      },
+      {
+        "id": "b50_29_qa_triage_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_1",
+        "title": "Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity sugg",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Submits a ticket with a vague or misleading description of the issue",
+            "actor": "Customer",
+            "direct_consequence": "The ticket clustering feature groups the ticket incorrectly",
+            "emotional_or_friction_impact": "Delayed or incorrect resolution of the issue",
+            "supporting_passage_ids": [
+              "catalog_cd1b288090874fb9a53e93e7"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Suggests an incorrect severity level for the issue",
+            "actor": "Customer Bug Triage Assistant",
+            "direct_consequence": "The issue is not addressed in a timely manner",
+            "emotional_or_friction_impact": "Customer frustration and potential churn",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7695000000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_cd1b288090874fb9a53e93e7"
+        ]
+      },
+      {
+        "id": "b50_29_qa_triage_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_4",
+        "title": "Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies an",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Difficulty navigating the system",
+            "actor": "Support agents and engineers",
+            "direct_consequence": "Inefficiencies and potential errors",
+            "emotional_or_friction_impact": "Decreased productivity and effectiveness",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Lack of understanding of the system's output",
+            "actor": "Support agents and engineers",
+            "direct_consequence": "Misinterpretation of results",
+            "emotional_or_friction_impact": "Poor decision-making and potential customer dissatisfaction",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7195,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_b7e51eb69939f625b17f662a"
+        ]
+      },
+      {
+        "id": "b50_29_qa_triage_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_4",
+        "title": "The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences an",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Frustration with the system's complexity",
+            "actor": "Support agents and engineers",
+            "direct_consequence": "Negative experiences and decreased job satisfaction",
+            "emotional_or_friction_impact": "Potential turnover and increased recruitment costs",
+            "supporting_passage_ids": [
+              "catalog_b7e51eb69939f625b17f662a"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.567,
+        "plausibility_score": 0.36750000000000005,
+        "supporting_evidence_ids": [
+          "catalog_b7e51eb69939f625b17f662a"
+        ]
+      },
+      {
+        "id": "b50_29_qa_triage_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_2",
+        "title": "Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Receives severity suggestion from the system",
+            "actor": "Support agent",
+            "direct_consequence": "Support agent questions the accuracy of the suggestion",
+            "emotional_or_friction_impact": "Delayed or incorrect issue resolution",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Lacks confidence in the system's suggestions",
+            "actor": "Support agent",
+            "direct_consequence": "Support agent relies on personal judgment instead of the system",
+            "emotional_or_friction_impact": "Inconsistent issue resolution and potential for human error",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.781,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_9ce64af36d627c68d3a1dbe6"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_29_qa_triage_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_b349955db32972d04ecf55b7",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0BLZGFGZH",
+              "title_or_context": "Bulges and leaks, cannot handle water heater hot water.",
+              "content": "This hose eventually bulged and leaked.  The only thing holding water from leaking is the vinyl coating and that leakes.  I can no longer trust it not to burst and shoot water all over the place from several points.  This hose cannot handle hot water at standard water heater temperatures.  Unfortunately I don't see any other hoses on Amazon that are both long enough and do not have this problem.  This hose will eventually fail you and create water damage wherever you use it.<br /><br />I DO NOT recommend this hose.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "2929c7fa2a07f73d",
+              "harvested_at": "2026-11-16T13:59:41.253260Z"
+            },
+            {
+              "id": "psg_7cae75948e71a4f5",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+              "title_or_context": "[Direct] What 165 million tickets reveal about customer service",
+              "content": "ry ticket as workload. Identify spam, duplicate system-generated notifications, and other interactions that don't require customer service. Then, evaluate whether filtering, routing, or system changes can prevent unnecessary handling. This creates a clearer baseline for measuring genuine customer demand. 2. Identify repeatable requests suitable for automation Look for high-volume interactions with predictable outcomes and well-defined business rules. Order tracking, receipt requests, and routine account updates are potential starting points. Prioritize requests where customers can reach a complete resolution through approved knowledge or connected business systems. Zendesk customer Qualia reported a 30 percent decrease in daily ticket volume after improving self-service, alongside first response time reductions of up to 75 percent. The lesson isn't to automate every common interaction, but to reduce the repetitive work that doesn't require human judgment. 3. Investigate recurring failure interactions Group failure-related tickets by their underlying causes. Look for patterns involving deliveries, payments, product defects, access issues, or unclear policies. Then, share those insights with the departments responsible for the original experience. AI-powered classification and analytics can surface recurring themes across large volumes of conversations. Preventing a recurring pro",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.73,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "3e8632a6f9e2a229",
+              "harvested_at": "2026-12-08T16:07:49.154305Z"
+            },
+            {
+              "id": "psg_8a2ee59a0ce0ea98",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+              "title_or_context": "[Direct] What 165 million tickets reveal about customer service",
+              "content": "hts with the departments responsible for the original experience. AI-powered classification and analytics can surface recurring themes across large volumes of conversations. Preventing a recurring problem reduces future contacts and improves the experience before customers need support. 4. Give agents the context and authority to resolve consequential issues High-stakes interactions require more than fast routing. Agents need access to customer history, relevant policies, previous attempts at resolution, and a clear path to escalation. AI assistance reduces the time spent searching for information and completing routine administrative steps. This creates more room for investigation, empathy, and informed decision-making. The purpose is to focus human expertise where it changes outcomes. 5. Measure resolution quality, not just ticket volume The Zendesk CX Trends Report 2026 found that 78 percent of CX leaders believe AI requires businesses to rethink how they measure success. As automation expands, evaluating completed resolutions becomes increasingly relevant. A smaller support queue isn't automatically a sign of better service. Requests may have been resolved, redirected, abandoned, or moved to another channel. A more useful scorecard combines operational efficiency with customer outcomes. The following customer service metrics provide a fuller picture than ticket volume alone",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.57,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "3e8632a6f9e2a229",
+              "harvested_at": "2026-12-08T16:07:49.154357Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_b349955db32972d04ecf55b7",
+          "psg_7cae75948e71a4f5",
+          "psg_8a2ee59a0ce0ea98"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_29_qa_triage_prism_trajectory_1",
+            "detail": "Unknown: Ticket volume spikes after a release. Direct consequence: System performance degrades; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_29_qa_triage_prism_trajectory_1",
+            "detail": "Unknown: Difficulty in resolving issues due to system performance degradation. Direct consequence: Increased time spent on resolving issues, leading to frustration and burnout; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_29_qa_triage_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_cd1b288090874fb9a53e93e7",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B07DK49CCN",
+              "title_or_context": "There's no word(s) to describe my disappointment with this game, and Bethesda in general.",
+              "content": "This game is a dumpster fire. Absolutely 100% regret my purchase. Full of bugs, constant server problems that result in frequent disconnections. I will not be purchasing any Bethesda Works games from this point on without waiting and going over detailed reviews after release. They got me and my $60, and I'm mad.<br /><br />6 Months later, and this game has ONLY GOTTEN WORSE. Mishandling customer information, false advertising (for collectors edition purchasers), hackers and dupers everywhere, endgame GAME BREAKING bugs.....i could go on and on. Recently hackers have gained access to development tools left in the game (giving them anything they want, guns, armor, materials, etc). Legitimate players being banned for normal software running in the background that had been incorrectly flagged as \"game cheating software\". Increasing the amount of time required to grind certain aspects of the game without informing the player base. I dont understand what the heck was going through the collective head of Bethesda.<br /><br />As of  now, I'm not making another purchase for any of their garbage. It would take a complete 180 by bethesda in order for me to consider a purchase. BETHESDA SHOULD HONESTLY GIVE ANYBODY WHO LOST $60 ON THIS DUMPSTER FIRE, A 50% OFF ES6, IF BY SOME MIRACLE THE GAME DOESN'T FOLLOW RECENT TRENDS.<br /><br />Seriously Bethesda, what happened? How did you think this was going to go down? For real, as a 34 year old Fallout fan, I feel betrayed....and I'm still angry about it.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "68602f01c724387f",
+              "harvested_at": "2026-11-16T13:59:41.376656Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_cd1b288090874fb9a53e93e7"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_29_qa_triage_prism_trajectory_2",
+            "detail": "Unknown: Suggests an incorrect severity level for the issue. Direct consequence: The issue is not addressed in a timely manner; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_29_qa_triage_prism_trajectory_2",
+            "detail": "Unknown: Submits a ticket with a vague or misleading description of the issue. Direct consequence: The ticket clustering feature groups the ticket incorrectly; The passage does not mention submitting a ticket or a ticket clustering feature, so the claim cannot be verified.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_29_qa_triage_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_b7e51eb69939f625b17f662a",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B089LZXFH7",
+              "title_or_context": "MIDI doesn't work. Customer support clueless.",
+              "content": "Immediately, right out of the box, my first impression of this keyboard was that it is flimsy. Especially when the two sides are connected, it feels like the thin piece of plastic that holds them together could be easily snapped like a twig. Dropping it on the floor could easily ruin it.<br /><br />I was willing to let that go, but then my next problem was that the keyboard won't properly output MIDI over USB. Through trial and error, I figured out that MIDI output works if I first use a different app to input MIDI to the keyboard's speakers, and then use the app I actually want to output MIDI from the keyboard. If the USB cable disconnects, or the computer restarts, this whole multi-app process has to be done over again. It is unnecessarily and annoyingly inconvenient.<br /><br />I was really hoping that KiKer's support people could help me with my MIDI problem, but that's where I found the third and final problem: The email support people are clueless. After writing to them with my problem, including the model number of my keyboard, the suggestion I received from KiKer was, \"Can you try connecting the keyboard directly using the micro usb?\" This keyboard doesn't even have a Micro-USB connection! Of course, I'm pretty sure they mean the USB-C, but I was clear that I was trying to use MIDI over USB in my initial email, which makes their canned response even more insulting.<br /><br />I wrote back to KiKer, hoping to get a better response. It took them a couple of hours to write me back the first time, but now it's been over a day and I still haven't heard from them a second time. Their customer service is absolutely terrible.<br /><br />I do not like this keyboard. I do not like the company that made this keyboard. I will be returning it for a refund.<br /><br />Update: It's been over four days since I last wrote to support. They still haven't written me back. I definitely won't ever buy anything from them again.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "700bbe39e26a8462",
+              "harvested_at": "2026-11-16T13:59:41.345206Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_b7e51eb69939f625b17f662a"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_29_qa_triage_prism_trajectory_3",
+            "detail": "Unknown: Difficulty navigating the system. Direct consequence: Inefficiencies and potential errors; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_29_qa_triage_prism_trajectory_3",
+            "detail": "Unknown: Lack of understanding of the system's output. Direct consequence: Misinterpretation of results; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_29_qa_triage_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_b7e51eb69939f625b17f662a",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B089LZXFH7",
+              "title_or_context": "MIDI doesn't work. Customer support clueless.",
+              "content": "Immediately, right out of the box, my first impression of this keyboard was that it is flimsy. Especially when the two sides are connected, it feels like the thin piece of plastic that holds them together could be easily snapped like a twig. Dropping it on the floor could easily ruin it.<br /><br />I was willing to let that go, but then my next problem was that the keyboard won't properly output MIDI over USB. Through trial and error, I figured out that MIDI output works if I first use a different app to input MIDI to the keyboard's speakers, and then use the app I actually want to output MIDI from the keyboard. If the USB cable disconnects, or the computer restarts, this whole multi-app process has to be done over again. It is unnecessarily and annoyingly inconvenient.<br /><br />I was really hoping that KiKer's support people could help me with my MIDI problem, but that's where I found the third and final problem: The email support people are clueless. After writing to them with my problem, including the model number of my keyboard, the suggestion I received from KiKer was, \"Can you try connecting the keyboard directly using the micro usb?\" This keyboard doesn't even have a Micro-USB connection! Of course, I'm pretty sure they mean the USB-C, but I was clear that I was trying to use MIDI over USB in my initial email, which makes their canned response even more insulting.<br /><br />I wrote back to KiKer, hoping to get a better response. It took them a couple of hours to write me back the first time, but now it's been over a day and I still haven't heard from them a second time. Their customer service is absolutely terrible.<br /><br />I do not like this keyboard. I do not like the company that made this keyboard. I will be returning it for a refund.<br /><br />Update: It's been over four days since I last wrote to support. They still haven't written me back. I definitely won't ever buy anything from them again.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "700bbe39e26a8462",
+              "harvested_at": "2026-11-16T13:59:41.345206Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_b7e51eb69939f625b17f662a"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_29_qa_triage_prism_trajectory_4",
+            "detail": "Unknown: Frustration with the system's complexity. Direct consequence: Negative experiences and decreased job satisfaction; The passage describes frustration with a product, but it does not mention a system's complexity or job satisfaction, so the claim cannot be verified.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_29_qa_triage_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_9ce64af36d627c68d3a1dbe6",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/www.bakerross.co.uk",
+              "title_or_context": "Trustpilot (www.bakerross.co.uk): Terrible customer service- bought items…",
+              "content": "Terrible customer service- bought items… Terrible customer service- bought items for the year for my charity in may as the p and p to NI is so high. Went to use the christmas items 2 weeks ago- some were faulty so asked for replacement but was refused repeatedly being told I should have checked all the items at the time of purchase. I had trusted the items would all be good quality but apparently not. Will not be using this company ever again and will tell everyone else I know not to. Quality of items is now so poor compared to years ago hence why the items were faulty despite the fact the items are still expensive. V poor service especially when the items were bought by a charity.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "d55e7d36810e4743",
+              "harvested_at": "2026-11-16T14:01:48.920625Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_9ce64af36d627c68d3a1dbe6"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_29_qa_triage_prism_trajectory_5",
+            "detail": "Unknown: Receives severity suggestion from the system. Direct consequence: Support agent questions the accuracy of the suggestion; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_29_qa_triage_prism_trajectory_5",
+            "detail": "Unknown: Lacks confidence in the system's suggestions. Direct consequence: Support agent relies on personal judgment instead of the system; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 13901,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2914,
+      "cumulative_evidence_tokens": 2914,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 64.923,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_29_qa_triage",
+      "product_name": "Customer Bug Triage Assistant",
+      "generated_at": "2026-12-08T16:08:41.640934Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 0/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_29_qa_triage_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Ticket volume spikes after a release. Direct consequence: System performance degrades; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Difficulty in resolving issues due to system performance degradation. Direct consequence: Increased time spent on resolving issues, leading to frustration and burnout; Cited passage not supplied or step uncited\nb50_29_qa_triage_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Suggests an incorrect severity level for the issue. Direct consequence: The issue is not addressed in a timely manner; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Submits a ticket with a vague or misleading description of the issue. Direct consequence: The ticket clustering feature groups the ticket incorrectly; The passage does not mention submitting a ticket or a ticket clustering feature, so the claim cannot be verified.\nb50_29_qa_triage_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Difficulty navigating the system. Direct consequence: Inefficiencies and potential errors; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Lack of understanding of the system's output. Direct consequence: Misinterpretation of results; Cited passage not supplied or step uncited\nb50_29_qa_triage_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Frustration with the system's complexity. Direct consequence: Negative experiences and decreased job satisfaction; The passage describes frustration with a product, but it does not mention a system's complexity or job satisfaction, so the claim cannot be verified.\nb50_29_qa_triage_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Receives severity suggestion from the system. Direct consequence: Support agent questions the accuracy of the suggestion; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Lacks confidence in the system's suggestions. Direct consequence: Support agent relies on personal judgment instead of the system; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_29_qa_triage_820ed969_h_3",
+          "product_id": "b50_29_qa_triage",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The system can handle a large volume of tickets after a release without significant performance degradation.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_29_qa_triage_feature_1",
+            "b50_29_qa_triage_feature_2",
+            "b50_29_qa_triage_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_29_qa_triage_820ed969_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_29_qa_triage_820ed969_h_1",
+          "product_id": "b50_29_qa_triage",
+          "category": "USER_BEHAVIOR",
+          "statement": "Customers will accurately describe their issues in the ticket text.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_29_qa_triage_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_29_qa_triage_820ed969_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_29_qa_triage_820ed969_h_4",
+          "product_id": "b50_29_qa_triage",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Support agents and engineers can easily navigate the system and understand the output.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_29_qa_triage_feature_1",
+            "b50_29_qa_triage_feature_2",
+            "b50_29_qa_triage_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_29_qa_triage_820ed969_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_29_qa_triage_820ed969_h_2",
+          "product_id": "b50_29_qa_triage",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Support agents will trust the severity suggestions made by the system.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_29_qa_triage_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_29_qa_triage_820ed969_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_b7e51eb69939f625b17f662a",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B089LZXFH7",
+          "title_or_context": "MIDI doesn't work. Customer support clueless.",
+          "content": "Immediately, right out of the box, my first impression of this keyboard was that it is flimsy. Especially when the two sides are connected, it feels like the thin piece of plastic that holds them together could be easily snapped like a twig. Dropping it on the floor could easily ruin it.<br /><br />I was willing to let that go, but then my next problem was that the keyboard won't properly output MIDI over USB. Through trial and error, I figured out that MIDI output works if I first use a different app to input MIDI to the keyboard's speakers, and then use the app I actually want to output MIDI from the keyboard. If the USB cable disconnects, or the computer restarts, this whole multi-app process has to be done over again. It is unnecessarily and annoyingly inconvenient.<br /><br />I was really hoping that KiKer's support people could help me with my MIDI problem, but that's where I found the third and final problem: The email support people are clueless. After writing to them with my problem, including the model number of my keyboard, the suggestion I received from KiKer was, \"Can you try connecting the keyboard directly using the micro usb?\" This keyboard doesn't even have a Micro-USB connection! Of course, I'm pretty sure they mean the USB-C, but I was clear that I was trying to use MIDI over USB in my initial email, which makes their canned response even more insulting.<br /><br />I wrote back to KiKer, hoping to get a better response. It took them a couple of hours to write me back the first time, but now it's been over a day and I still haven't heard from them a second time. Their customer service is absolutely terrible.<br /><br />I do not like this keyboard. I do not like the company that made this keyboard. I will be returning it for a refund.<br /><br />Update: It's been over four days since I last wrote to support. They still haven't written me back. I definitely won't ever buy anything from them again.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "700bbe39e26a8462",
+          "harvested_at": "2026-11-16T13:59:41.345206Z"
+        },
+        {
+          "id": "psg_8a2ee59a0ce0ea98",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+          "title_or_context": "[Direct] What 165 million tickets reveal about customer service",
+          "content": "hts with the departments responsible for the original experience. AI-powered classification and analytics can surface recurring themes across large volumes of conversations. Preventing a recurring problem reduces future contacts and improves the experience before customers need support. 4. Give agents the context and authority to resolve consequential issues High-stakes interactions require more than fast routing. Agents need access to customer history, relevant policies, previous attempts at resolution, and a clear path to escalation. AI assistance reduces the time spent searching for information and completing routine administrative steps. This creates more room for investigation, empathy, and informed decision-making. The purpose is to focus human expertise where it changes outcomes. 5. Measure resolution quality, not just ticket volume The Zendesk CX Trends Report 2026 found that 78 percent of CX leaders believe AI requires businesses to rethink how they measure success. As automation expands, evaluating completed resolutions becomes increasingly relevant. A smaller support queue isn't automatically a sign of better service. Requests may have been resolved, redirected, abandoned, or moved to another channel. A more useful scorecard combines operational efficiency with customer outcomes. The following customer service metrics provide a fuller picture than ticket volume alone",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.57,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "3e8632a6f9e2a229",
+          "harvested_at": "2026-12-08T16:07:49.154357Z"
+        },
+        {
+          "id": "catalog_9ce64af36d627c68d3a1dbe6",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.trustpilot.com/review/www.bakerross.co.uk",
+          "title_or_context": "Trustpilot (www.bakerross.co.uk): Terrible customer service- bought items…",
+          "content": "Terrible customer service- bought items… Terrible customer service- bought items for the year for my charity in may as the p and p to NI is so high. Went to use the christmas items 2 weeks ago- some were faulty so asked for replacement but was refused repeatedly being told I should have checked all the items at the time of purchase. I had trusted the items would all be good quality but apparently not. Will not be using this company ever again and will tell everyone else I know not to. Quality of items is now so poor compared to years ago hence why the items were faulty despite the fact the items are still expensive. V poor service especially when the items were bought by a charity.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "d55e7d36810e4743",
+          "harvested_at": "2026-11-16T14:01:48.920625Z"
+        },
+        {
+          "id": "catalog_b349955db32972d04ecf55b7",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0BLZGFGZH",
+          "title_or_context": "Bulges and leaks, cannot handle water heater hot water.",
+          "content": "This hose eventually bulged and leaked.  The only thing holding water from leaking is the vinyl coating and that leakes.  I can no longer trust it not to burst and shoot water all over the place from several points.  This hose cannot handle hot water at standard water heater temperatures.  Unfortunately I don't see any other hoses on Amazon that are both long enough and do not have this problem.  This hose will eventually fail you and create water damage wherever you use it.<br /><br />I DO NOT recommend this hose.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "2929c7fa2a07f73d",
+          "harvested_at": "2026-11-16T13:59:41.253260Z"
+        },
+        {
+          "id": "psg_7cae75948e71a4f5",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+          "title_or_context": "[Direct] What 165 million tickets reveal about customer service",
+          "content": "ry ticket as workload. Identify spam, duplicate system-generated notifications, and other interactions that don't require customer service. Then, evaluate whether filtering, routing, or system changes can prevent unnecessary handling. This creates a clearer baseline for measuring genuine customer demand. 2. Identify repeatable requests suitable for automation Look for high-volume interactions with predictable outcomes and well-defined business rules. Order tracking, receipt requests, and routine account updates are potential starting points. Prioritize requests where customers can reach a complete resolution through approved knowledge or connected business systems. Zendesk customer Qualia reported a 30 percent decrease in daily ticket volume after improving self-service, alongside first response time reductions of up to 75 percent. The lesson isn't to automate every common interaction, but to reduce the repetitive work that doesn't require human judgment. 3. Investigate recurring failure interactions Group failure-related tickets by their underlying causes. Look for patterns involving deliveries, payments, product defects, access issues, or unclear policies. Then, share those insights with the departments responsible for the original experience. AI-powered classification and analytics can surface recurring themes across large volumes of conversations. Preventing a recurring pro",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.73,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "3e8632a6f9e2a229",
+          "harvested_at": "2026-12-08T16:07:49.154305Z"
+        },
+        {
+          "id": "catalog_cd1b288090874fb9a53e93e7",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B07DK49CCN",
+          "title_or_context": "There's no word(s) to describe my disappointment with this game, and Bethesda in general.",
+          "content": "This game is a dumpster fire. Absolutely 100% regret my purchase. Full of bugs, constant server problems that result in frequent disconnections. I will not be purchasing any Bethesda Works games from this point on without waiting and going over detailed reviews after release. They got me and my $60, and I'm mad.<br /><br />6 Months later, and this game has ONLY GOTTEN WORSE. Mishandling customer information, false advertising (for collectors edition purchasers), hackers and dupers everywhere, endgame GAME BREAKING bugs.....i could go on and on. Recently hackers have gained access to development tools left in the game (giving them anything they want, guns, armor, materials, etc). Legitimate players being banned for normal software running in the background that had been incorrectly flagged as \"game cheating software\". Increasing the amount of time required to grind certain aspects of the game without informing the player base. I dont understand what the heck was going through the collective head of Bethesda.<br /><br />As of  now, I'm not making another purchase for any of their garbage. It would take a complete 180 by bethesda in order for me to consider a purchase. BETHESDA SHOULD HONESTLY GIVE ANYBODY WHO LOST $60 ON THIS DUMPSTER FIRE, A 50% OFF ES6, IF BY SOME MIRACLE THE GAME DOESN'T FOLLOW RECENT TRENDS.<br /><br />Seriously Bethesda, what happened? How did you think this was going to go down? For real, as a 34 year old Fallout fan, I feel betrayed....and I'm still angry about it.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "68602f01c724387f",
+          "harvested_at": "2026-11-16T13:59:41.376656Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_29_qa_triage_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_3",
+          "title": "The system fails to handle a large volume of tickets after a release, leading to performance degradation.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Ticket volume spikes after a release",
+              "actor": "System",
+              "direct_consequence": "System performance degrades",
+              "emotional_or_friction_impact": "Support agents and engineers experience delays and difficulties in resolving issues",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Difficulty in resolving issues due to system performance degradation",
+              "actor": "Support agents and engineers",
+              "direct_consequence": "Increased time spent on resolving issues, leading to frustration and burnout",
+              "emotional_or_friction_impact": "Decreased productivity and job satisfaction among support agents and engineers",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.7422500000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_b349955db32972d04ecf55b7",
+            "psg_7cae75948e71a4f5",
+            "psg_8a2ee59a0ce0ea98"
+          ]
+        },
+        {
+          "id": "b50_29_qa_triage_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_1",
+          "title": "Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity sugg",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Submits a ticket with a vague or misleading description of the issue",
+              "actor": "Customer",
+              "direct_consequence": "The ticket clustering feature groups the ticket incorrectly",
+              "emotional_or_friction_impact": "Delayed or incorrect resolution of the issue",
+              "supporting_passage_ids": [
+                "catalog_cd1b288090874fb9a53e93e7"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Suggests an incorrect severity level for the issue",
+              "actor": "Customer Bug Triage Assistant",
+              "direct_consequence": "The issue is not addressed in a timely manner",
+              "emotional_or_friction_impact": "Customer frustration and potential churn",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7695000000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_cd1b288090874fb9a53e93e7"
+          ]
+        },
+        {
+          "id": "b50_29_qa_triage_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_4",
+          "title": "Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies an",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Difficulty navigating the system",
+              "actor": "Support agents and engineers",
+              "direct_consequence": "Inefficiencies and potential errors",
+              "emotional_or_friction_impact": "Decreased productivity and effectiveness",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Lack of understanding of the system's output",
+              "actor": "Support agents and engineers",
+              "direct_consequence": "Misinterpretation of results",
+              "emotional_or_friction_impact": "Poor decision-making and potential customer dissatisfaction",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7195,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_b7e51eb69939f625b17f662a"
+          ]
+        },
+        {
+          "id": "b50_29_qa_triage_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_4",
+          "title": "The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences an",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Frustration with the system's complexity",
+              "actor": "Support agents and engineers",
+              "direct_consequence": "Negative experiences and decreased job satisfaction",
+              "emotional_or_friction_impact": "Potential turnover and increased recruitment costs",
+              "supporting_passage_ids": [
+                "catalog_b7e51eb69939f625b17f662a"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.567,
+          "plausibility_score": 0.36750000000000005,
+          "supporting_evidence_ids": [
+            "catalog_b7e51eb69939f625b17f662a"
+          ]
+        },
+        {
+          "id": "b50_29_qa_triage_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_29_qa_triage_820ed969_h_2",
+          "title": "Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Receives severity suggestion from the system",
+              "actor": "Support agent",
+              "direct_consequence": "Support agent questions the accuracy of the suggestion",
+              "emotional_or_friction_impact": "Delayed or incorrect issue resolution",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Lacks confidence in the system's suggestions",
+              "actor": "Support agent",
+              "direct_consequence": "Support agent relies on personal judgment instead of the system",
+              "emotional_or_friction_impact": "Inconsistent issue resolution and potential for human error",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.781,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_9ce64af36d627c68d3a1dbe6"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-935fde1b6814694a2736",
+          "title": "Validate: The system fails to handle a large volume of tickets after a release, leading to performance degradation.",
+          "question_to_validate": "Under the supplied scenario \"The system fails to handle a large volume of tickets after a release, leading to performance degradation.\", how many of 10 completed controlled trials exhibit \"Increased time spent on resolving issues, leading to frustration and burnout\" when testing the assumption \"The system can handle a large volume of tickets after a release without significant performance degradation.\"?",
+          "associated_trajectory_id": "b50_29_qa_triage_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Increased time spent on resolving issues, leading to frustration and burnout\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-935fde1b6814694a2736",
+            "target_assumption_id": "asm_b50_29_qa_triage_820ed969_h_3",
+            "title": "Proposed screening test: The system fails to handle a large volume of tickets after a release, leading to performance degradation.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The system can handle a large volume of tickets after a release without significant performance degradation.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: System; event: Ticket volume spikes after a release; observe: System performance degrades. 2. Actor: Support agents and engineers; event: Difficulty in resolving issues due to system performance degradation; observe: Increased time spent on resolving issues, leading to frustration and burnout. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased time spent on resolving issues, leading to frustration and burnout\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased time spent on resolving issues, leading to frustration and burnout\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-e66fe88cd15649015488",
+          "title": "Validate: Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity sugg",
+          "question_to_validate": "Under the supplied scenario \"Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity sugg\", how many of 10 completed controlled trials exhibit \"The issue is not addressed in a timely manner\" when testing the assumption \"Customers will accurately describe their issues in the ticket text.\"?",
+          "associated_trajectory_id": "b50_29_qa_triage_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"The issue is not addressed in a timely manner\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-e66fe88cd15649015488",
+            "target_assumption_id": "asm_b50_29_qa_triage_820ed969_h_1",
+            "title": "Proposed screening test: Customers may not accurately describe their issues in the ticket text, leading to incorrect clustering and severity sugg",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Customers will accurately describe their issues in the ticket text.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Submits a ticket with a vague or misleading description of the issue; observe: The ticket clustering feature groups the ticket incorrectly. 2. Actor: Customer Bug Triage Assistant; event: Suggests an incorrect severity level for the issue; observe: The issue is not addressed in a timely manner. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"The issue is not addressed in a timely manner\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"The issue is not addressed in a timely manner\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-3e5dd0ad560bdf5ae7c0",
+          "title": "Validate: Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies an",
+          "question_to_validate": "Under the supplied scenario \"Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies an\", how many of 10 completed controlled trials exhibit \"Misinterpretation of results\" when testing the assumption \"Support agents and engineers can easily navigate the system and understand the output.\"?",
+          "associated_trajectory_id": "b50_29_qa_triage_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Misinterpretation of results\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-3e5dd0ad560bdf5ae7c0",
+            "target_assumption_id": "asm_b50_29_qa_triage_820ed969_h_4",
+            "title": "Proposed screening test: Support agents and engineers may struggle to navigate the system and understand the output, leading to inefficiencies an",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Support agents and engineers can easily navigate the system and understand the output.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Support agents and engineers; event: Difficulty navigating the system; observe: Inefficiencies and potential errors. 2. Actor: Support agents and engineers; event: Lack of understanding of the system's output; observe: Misinterpretation of results. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Misinterpretation of results\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Misinterpretation of results\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-c0f05d85f0cfee148b39",
+          "title": "Validate: The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences an",
+          "question_to_validate": "Under the supplied scenario \"The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences an\", how many of 10 completed controlled trials exhibit \"Negative experiences and decreased job satisfaction\" when testing the assumption \"Support agents and engineers can easily navigate the system and understand the output.\"?",
+          "associated_trajectory_id": "b50_29_qa_triage_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Negative experiences and decreased job satisfaction\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-c0f05d85f0cfee148b39",
+            "target_assumption_id": "asm_b50_29_qa_triage_820ed969_h_4",
+            "title": "Proposed screening test: The system's complexity may lead to frustration among support agents and engineers, resulting in negative experiences an",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Support agents and engineers can easily navigate the system and understand the output.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Support agents and engineers; event: Frustration with the system's complexity; observe: Negative experiences and decreased job satisfaction. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Negative experiences and decreased job satisfaction\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Negative experiences and decreased job satisfaction\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-44efc4a3968e6d0244d1",
+          "title": "Validate: Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.",
+          "question_to_validate": "Under the supplied scenario \"Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.\", how many of 10 completed controlled trials exhibit \"Support agent relies on personal judgment instead of the system\" when testing the assumption \"Support agents will trust the severity suggestions made by the system.\"?",
+          "associated_trajectory_id": "b50_29_qa_triage_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Support agent relies on personal judgment instead of the system\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-44efc4a3968e6d0244d1",
+            "target_assumption_id": "asm_b50_29_qa_triage_820ed969_h_2",
+            "title": "Proposed screening test: Support agents may not trust the severity suggestions made by the system, leading to ineffective issue resolution.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Support agents will trust the severity suggestions made by the system.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Support agent; event: Receives severity suggestion from the system; observe: Support agent questions the accuracy of the suggestion. 2. Actor: Support agent; event: Lacks confidence in the system's suggestions; observe: Support agent relies on personal judgment instead of the system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Support agent relies on personal judgment instead of the system\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Support agent relies on personal judgment instead of the system\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_29_qa_triage_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_29_qa_triage_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_29_qa_triage_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_29_qa_triage_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_29_qa_triage_prism_trajectory_5",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_b349955db32972d04ecf55b7",
+        "source_url": "https://www.amazon.com/dp/B0BLZGFGZH",
+        "title": "Bulges and leaks, cannot handle water heater hot water.",
+        "exact_text": "This hose eventually bulged and leaked.  The only thing holding water from leaking is the vinyl coating and that leakes.  I can no longer trust it not to burst and shoot water all over the place from several points.  This hose cannot handle hot water at standard water heater temperatures.  Unfortunately I don't see any other hoses on Amazon that are both long enough and do not have this problem.  This hose will eventually fail you and create water damage wherever you use it.<br /><br />I DO NOT recommend this hose.",
+        "content_hash": "d10200e43612f99bb7ec7ef3666cd1ae54875c2774dbacad2dba6b0a9e786df5",
+        "fetched_at": "2026-12-08T16:07:56.069026Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_7cae75948e71a4f5",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "ry ticket as workload. Identify spam, duplicate system-generated notifications, and other interactions that don't require customer service. Then, evaluate whether filtering, routing, or system changes can prevent unnecessary handling. This creates a clearer baseline for measuring genuine customer demand. 2. Identify repeatable requests suitable for automation Look for high-volume interactions with predictable outcomes and well-defined business rules. Order tracking, receipt requests, and routine account updates are potential starting points. Prioritize requests where customers can reach a complete resolution through approved knowledge or connected business systems. Zendesk customer Qualia reported a 30 percent decrease in daily ticket volume after improving self-service, alongside first response time reductions of up to 75 percent. The lesson isn't to automate every common interaction, but to reduce the repetitive work that doesn't require human judgment. 3. Investigate recurring failure interactions Group failure-related tickets by their underlying causes. Look for patterns involving deliveries, payments, product defects, access issues, or unclear policies. Then, share those insights with the departments responsible for the original experience. AI-powered classification and analytics can surface recurring themes across large volumes of conversations. Preventing a recurring pro",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.148843Z",
+        "relevance_score": 0.73,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, fail, failure",
+        "token_count": 300,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_8a2ee59a0ce0ea98",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "hts with the departments responsible for the original experience. AI-powered classification and analytics can surface recurring themes across large volumes of conversations. Preventing a recurring problem reduces future contacts and improves the experience before customers need support. 4. Give agents the context and authority to resolve consequential issues High-stakes interactions require more than fast routing. Agents need access to customer history, relevant policies, previous attempts at resolution, and a clear path to escalation. AI assistance reduces the time spent searching for information and completing routine administrative steps. This creates more room for investigation, empathy, and informed decision-making. The purpose is to focus human expertise where it changes outcomes. 5. Measure resolution quality, not just ticket volume The Zendesk CX Trends Report 2026 found that 78 percent of CX leaders believe AI requires businesses to rethink how they measure success. As automation expands, evaluating completed resolutions becomes increasingly relevant. A smaller support queue isn't automatically a sign of better service. Requests may have been resolved, redirected, abandoned, or moved to another channel. A more useful scorecard combines operational efficiency with customer outcomes. The following customer service metrics provide a fuller picture than ticket volume alone",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.149548Z",
+        "relevance_score": 0.57,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "abandoned, ble",
+        "token_count": 298,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_2ce27c648e69e384",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "than producing a quick response. An order-status request isn't resolved if the customer receives outdated tracking information. An account update isn't resolved if the system confirms a change that never happened. The distinction between ticket deflection and resolution matters: A request leaving the human queue doesn't necessarily mean the customer's issue was solved. For service leaders, the opportunity is to identify which recurring requests can be completed accurately and consistently through self-service or AI automation. This frees agents from repetitive tasks while giving customers faster access to the outcomes they need. 31% of requests begin with a failure elsewhere in the business Not every support interaction begins with a customer question. Sometimes, customers contact support because something has gone wrong. Zendesk research classified 31 percent of genuine service requests as failure interactions. These include missing deliveries, defective products, delayed refunds, and compromised accounts. Unlike routine questions, failure interactions require businesses to recover from an experience that didn't meet expectations. This distinction changes how teams should approach them. Let's consider two customers contacting an online retailer. The first wants to check an order's delivery status. The second reports that an order marked as delivered never arrived. Both intera",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.146050Z",
+        "relevance_score": 0.47,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "fail, failure",
+        "token_count": 304,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "catalog_cd1b288090874fb9a53e93e7",
+        "source_url": "https://www.amazon.com/dp/B07DK49CCN",
+        "title": "There's no word(s) to describe my disappointment with this game, and Bethesda in general.",
+        "exact_text": "This game is a dumpster fire. Absolutely 100% regret my purchase. Full of bugs, constant server problems that result in frequent disconnections. I will not be purchasing any Bethesda Works games from this point on without waiting and going over detailed reviews after release. They got me and my $60, and I'm mad.<br /><br />6 Months later, and this game has ONLY GOTTEN WORSE. Mishandling customer information, false advertising (for collectors edition purchasers), hackers and dupers everywhere, endgame GAME BREAKING bugs.....i could go on and on. Recently hackers have gained access to development tools left in the game (giving them anything they want, guns, armor, materials, etc). Legitimate players being banned for normal software running in the background that had been incorrectly flagged as \"game cheating software\". Increasing the amount of time required to grind certain aspects of the game without informing the player base. I dont understand what the heck was going through the collective head of Bethesda.<br /><br />As of  now, I'm not making another purchase for any of their garbage. It would take a complete 180 by bethesda in order for me to consider a purchase. BETHESDA SHOULD HONESTLY GIVE ANYBODY WHO LOST $60 ON THIS DUMPSTER FIRE, A 50% OFF ES6, IF BY SOME MIRACLE THE GAME DOESN'T FOLLOW RECENT TRENDS.<br /><br />Seriously Bethesda, what happened? How did you think this was going to go down? For real, as a 34 year old Fallout fan, I feel betrayed....and I'm still angry about it.",
+        "content_hash": "a5cc41ddbf18d0b388101a5ee4a9f056cafcbc037e89befbde8629689dbd2f10",
+        "fetched_at": "2026-12-08T16:08:05.274188Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_b7e51eb69939f625b17f662a",
+        "source_url": "https://www.amazon.com/dp/B089LZXFH7",
+        "title": "MIDI doesn't work. Customer support clueless.",
+        "exact_text": "Immediately, right out of the box, my first impression of this keyboard was that it is flimsy. Especially when the two sides are connected, it feels like the thin piece of plastic that holds them together could be easily snapped like a twig. Dropping it on the floor could easily ruin it.<br /><br />I was willing to let that go, but then my next problem was that the keyboard won't properly output MIDI over USB. Through trial and error, I figured out that MIDI output works if I first use a different app to input MIDI to the keyboard's speakers, and then use the app I actually want to output MIDI from the keyboard. If the USB cable disconnects, or the computer restarts, this whole multi-app process has to be done over again. It is unnecessarily and annoyingly inconvenient.<br /><br />I was really hoping that KiKer's support people could help me with my MIDI problem, but that's where I found the third and final problem: The email support people are clueless. After writing to them with my problem, including the model number of my keyboard, the suggestion I received from KiKer was, \"Can you try connecting the keyboard directly using the micro usb?\" This keyboard doesn't even have a Micro-USB connection! Of course, I'm pretty sure they mean the USB-C, but I was clear that I was trying to use MIDI over USB in my initial email, which makes their canned response even more insulting.<br /><br />I wrote back to KiKer, hoping to get a better response. It took them a couple of hours to write me back the first time, but now it's been over a day and I still haven't heard from them a second time. Their customer service is absolutely terrible.<br /><br />I do not like this keyboard. I do not like the company that made this keyboard. I will be returning it for a refund.<br /><br />Update: It's been over four days since I last wrote to support. They still haven't written me back. I definitely won't ever buy anything from them again.",
+        "content_hash": "7beaf8f77022e0727ff8776d6f2cb23d6118f69287da609e7551e2d0f8604563",
+        "fetched_at": "2026-12-08T16:08:13.339809Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_9ce64af36d627c68d3a1dbe6",
+        "source_url": "https://www.trustpilot.com/review/www.bakerross.co.uk",
+        "title": "Trustpilot (www.bakerross.co.uk): Terrible customer service- bought items…",
+        "exact_text": "Terrible customer service- bought items… Terrible customer service- bought items for the year for my charity in may as the p and p to NI is so high. Went to use the christmas items 2 weeks ago- some were faulty so asked for replacement but was refused repeatedly being told I should have checked all the items at the time of purchase. I had trusted the items would all be good quality but apparently not. Will not be using this company ever again and will tell everyone else I know not to. Quality of items is now so poor compared to years ago hence why the items were faulty despite the fact the items are still expensive. V poor service especially when the items were bought by a charity.",
+        "content_hash": "bdccb0e12f98626aa59962eb774e3a76187fddc75a1087773b45ee135ade74db",
+        "fetched_at": "2026-12-08T16:08:25.898720Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_1abea843a5dfc384",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "oise, repeatable requests, business failures, and consequential customer moments. Zendesk research identifies that 25% of incoming tickets is administrative noise. This means traffic without an actual service request, including spam and system notifications. After excluding noise, service requests look like this: Interaction typeShareWhat it meansLow-value interactions49% of genuine service requestsRepeatable tasks with established resolutionsFailure interactions31% of genuine service requestsProblems created elsewhere in the business that support must resolveHigh-value interactions20% of genuine service requestsConsequential moments where judgment can protect or strengthen customer relationships The distinction between low-value and high-value describes the nature of the work, not the customer's importance. A customer checking an order status deserves an accurate answer. A customer reporting a missing order deserves a complete resolution. These situations call for different capabilities and levels of human involvement. The spectrum offers a starting point for understanding where customer service resources should go. Why raw ticket volume doesn't tell the whole story Support leaders have traditionally relied on ticket volume to measure demand, forecast staffing, and assess operational pressure. Still, not every ticket represents work that should reach a support agent. In Zendes",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.143948Z",
+        "relevance_score": 0.67,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, fail, failure",
+        "token_count": 294,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_b952ed3710d368de",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "d, or moved to another channel. A more useful scorecard combines operational efficiency with customer outcomes. The following customer service metrics provide a fuller picture than ticket volume alone. First contact resolution: How many issues are solved during the initial interaction? Re-contact rate: How often do customers return with the same problem? Automated resolution rate: How many issues are fully resolved without human intervention? Customer satisfaction (CSAT): How do customers rate the outcome and experience? Cost per resolution: How much does the business spend to successfully resolve an issue? Failure-related contact trends: Are recurring problems becoming less frequent? What the future of customer service means for human agents AI changes the economics of customer service and what human teams spend their time doing. When routine requests become easier to resolve, customers have more ways to access support. Such expanded access could increase the total number of interactions, even when automation reduces the manual work involved in each one. For service leaders, the goal isn't simply fewer tickets or fewer people. It's a better allocation of expertise. Human agents can focus more of their attention on complicated recoveries, sensitive decisions, and customer relationships. AI can handle appropriate repeatable work, support agents during complex cases, and surface",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.150212Z",
+        "relevance_score": 0.63,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, fail, failure",
+        "token_count": 307,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_29b66e9e734242de",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "nt of customer service requests stem from business failures, such as missing deliveries, defective products, and delayed refunds. High-value interactions make up 20 percent of genuine requests, reinforcing the need to prioritize human judgment in situations that affect customer trust and loyalty. Successful customer service automation goes beyond reducing ticket volume. Businesses should measure completed resolutions, customer satisfaction, and recurring issues to evaluate how AI improves service quality and efficiency. More in this guide: What is the service interaction spectrum? Why ticket volume doesn't tell the whole story Which customer requests can be automated? Why business failures drive support requests When human support matters most How to reduce customer support workload The future of human agents in customer service Make more room for meaningful customer interactions Frequently asked questions What is the service interaction spectrum? The service interaction spectrum is a framework for classifying incoming support traffic according to the nature of the interaction and the work required to address it. Rather than measuring volume alone, it distinguishes administrative noise, repeatable requests, business failures, and consequential customer moments. Zendesk research identifies that 25% of incoming tickets is administrative noise. This means traffic without an actual",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.143306Z",
+        "relevance_score": 0.6,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, fail, failure",
+        "token_count": 295,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_5ed06299c3985e21",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "Resolve repetitive customer requests with AI agents, so your team can focus on complex issues and consequential customer moments. Discover how Zendesk AI agents deliver automated resolutions across channels while maintaining quality and control. Start a free trial today. Frequently asked questions What are the different types of customer service requests? Customer service interactions fall into four categories: noise, low-value, failure, and high-value interactions. These include non-service traffic, routine requests, problems caused by business failures, and consequential customer moments. Understanding these categories enables teams to prioritize automation and human support. What percentage of customer service requests can be automated? Zendesk research found that 49 percent of genuine customer service requests involve repeatable tasks, while 31 percent stem from business failures. Both categories present automation opportunities, but not every request can be resolved without human intervention. Actual automation rates depend on issue complexity, available data, and business processes. How can businesses reduce customer support ticket volume? Businesses can reduce support ticket volume by filtering non-service traffic, automating repetitive requests, improving self-service, and addressing recurring business failures. Analyzing ticket patterns reveals opportunities to preven",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.151472Z",
+        "relevance_score": 0.56,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, fail, failure",
+        "token_count": 295,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_e52a8a6414a8fe9b",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "t volume by filtering non-service traffic, automating repetitive requests, improving self-service, and addressing recurring business failures. Analyzing ticket patterns reveals opportunities to prevent unnecessary contacts while maintaining resolution quality. When should customer service requests be handled by human agents? Human agents are particularly valuable during consequential interactions involving complaints, cancellations, account security, or sensitive decisions. Zendesk research classified 20 percent of genuine service requests as high-value interactions. AI can support these conversations by providing context, retrieving information, and reducing administrative work. How SodaStream’s customer service sparkles with Zendesk“You have to differentiate yourself in service these days and do that by delivering an awesome experience, even if you’re a product company. This is why we embrace everything from the tech perspective.” Leora Machlis Director of Global Customer Care Read customer story Adrian McDermott Chief Technology Officer, Zendesk Adrian McDermott has led product management and engineering at Zendesk since 2010, shaping the company’s product strategy and innovation. Previously, he served as chief technology officer at Attributor and as an early engineer at Plumtree Software, where he helped lead the company through its IPO and its acquisition by BEA. Put AI ag",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.152170Z",
+        "relevance_score": 0.53,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, fail, failure",
+        "token_count": 298,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_94af72edc88e25a1",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "h them. Let's consider two customers contacting an online retailer. The first wants to check an order's delivery status. The second reports that an order marked as delivered never arrived. Both interactions concern delivery, but the second requires the business to investigate and resolve a failure. AI can retrieve order information, verify relevant details, initiate approved processes, or route the case to a specialist. Some failures can be resolved automatically. Others require judgment, coordination, or intervention across departments. The goal should be to resolve the customer's problem without unnecessary handoffs or repetition. According to the Zendesk Customer Experience Trends Report 2026, 85 percent of CX leaders say customers will leave brands that fail to resolve issues on first contact. Still, individual resolutions are only part of the opportunity. Repeated complaints about late deliveries may indicate a logistics problem. Recurring billing errors may expose a broken process or integration. Analyzing these patterns gives customer service teams evidence to share with operations, finance, product, and other departments. Instead of repeatedly recovering from the same failures, businesses can investigate their causes and reduce future demand. This is where support becomes a source of operational intelligence rather than a function that responds to problems. The most con",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.146744Z",
+        "relevance_score": 0.47,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, fail, failure",
+        "token_count": 303,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_08c528d215e5e88e",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "s have traditionally relied on ticket volume to measure demand, forecast staffing, and assess operational pressure. Still, not every ticket represents work that should reach a support agent. In Zendesk's analysis, 25 percent of incoming tickets were classified as noise. These included spam, abusive traffic, automated notifications, and confirmation messages. Removing this traffic from human queues changes the picture of actual customer demand. It also changes how businesses should evaluate their operations. A team receiving 10,000 tickets might appear overwhelmed. But its staffing requirements depend on how many tickets contain genuine requests, how complex those requests are, and how much work is involved in resolving them. This makes classification an essential first step in evaluating workload. Support teams can start by identifying recurring non-service traffic and reviewing how it enters their systems. Filtering, routing rules, and workflow changes can prevent unnecessary manual handling. The goal isn't to ignore customer requests, but to prevent traffic that requires no customer service action from consuming the resources needed to resolve real problems. 49% of customer requests are repeatable tasks Nearly half of genuine customer service requests in the Zendesk analysis were classified as low-value interactions. These are requests with established solutions, including: C",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.144642Z",
+        "relevance_score": 0.45,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 304,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_fad5e8b43e17a126",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "Adrian McDermott Chief Technology Officer, Zendesk Last updated October 7, 2026 Customer support queues keep growing. But more tickets don't necessarily mean more customers need human assistance. Some tickets aren't genuine service requests. Others involve predictable tasks with established solutions. Still others expose failures elsewhere in the business, from missing deliveries to delayed refunds. These distinctions matter because treating every interaction as equal creates unnecessary work and hides opportunities to improve customer experience (CX). To understand what drives support demand, Zendesk analyzed 165 million intent-labeled tickets from paid Zendesk accounts in Q2 FY26. The findings reveal a different picture of customer service. They also give teams a reason to rethink how they allocate their time. Key takeaways Not all customer service tickets require human intervention. Zendesk analyzed 165 million tickets and found that 25 percent of incoming traffic wasn't associated with an actual service request. Nearly half of genuine customer service requests involve repeatable tasks like checking order statuses, updating account information, and requesting receipts. 31 percent of customer service requests stem from business failures, such as missing deliveries, defective products, and delayed refunds. High-value interactions make up 20 percent of genuine requests, reinfo",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.142676Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, fail, failure",
+        "token_count": 299,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_bd3bf6a5be22e3c7",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "res, businesses can investigate their causes and reduce future demand. This is where support becomes a source of operational intelligence rather than a function that responds to problems. The most consequential 20% of customer requests deserve special attention The smallest category in Zendesk's service interaction analysis carries some of the greatest consequences for customer relationships—high-value interactions represented 20 percent of genuine requests. These include formal complaints, account cancellations, account access problems, and subscription upgrades. The interaction itself may be brief, but the outcome can influence whether the customer remains loyal, loses trust, or expands their relationship with the business. For instance, when it comes to requesting an account cancellation, the request may involve a simple administrative action. It may also reveal repeated product failures, billing frustration, or changing customer needs. Resolving the immediate request matters. Understanding the surrounding circumstances can matter just as much. This is where human judgment becomes especially valuable. Agents can recognize frustration, interpret unusual circumstances, navigate exceptions, and make decisions that require discretion. However, assigning consequential interactions to humans doesn't mean excluding AI. AI can gather relevant account history, summarize previous conv",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.147433Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, fail, failure",
+        "token_count": 296,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_e67b40cd2ca0e4e7",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "n focus more of their attention on complicated recoveries, sensitive decisions, and customer relationships. AI can handle appropriate repeatable work, support agents during complex cases, and surface insights that expose recurring problems. Support teams can move from repeatedly responding to avoidable issues toward preventing more of them. The result is a shift in how businesses define productive customer service: away from the number of interactions handled and toward the quality of outcomes delivered. The real opportunity is better service, not just fewer tickets The most revealing finding from Zendesk's ticket analysis is that different interactions demand fundamentally different responses. Some incoming tickets shouldn't become workload at all. Some requests need fast, automated resolutions. Some reveal business problems that should be prevented. Others deserve the time and judgment of experienced human agents. Understanding these differences gives businesses a clearer path to improving both efficiency and customer experience. The future of customer service is about giving every customer the response their situation deserves. Make more room for meaningful customer interactions Resolve repetitive customer requests with AI agents, so your team can focus on complex issues and consequential customer moments. Discover how Zendesk AI agents deliver automated resolutions across c",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.150876Z",
+        "relevance_score": 0.38,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 295,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_a53779a8d4724190",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "ceptions, and make decisions that require discretion. However, assigning consequential interactions to humans doesn't mean excluding AI. AI can gather relevant account history, summarize previous conversations, retrieve policies, and recommend next steps. This gives agents more context and reduces administrative work during sensitive interactions. And context is particularly important to customers. Zendesk research found that 74 percent of consumers find repeating themselves frustrating. When customers move between AI and human support, preserving what they've already shared can reduce friction and create a more continuous experience. The strongest service model is defined by whether customers reach the right resolution with the right level of care, regardless of whether a human or an AI agent helped them. How to reduce customer support workload without sacrificing service quality Understanding the service interaction spectrum is the first step. Acting on it requires a different approach to managing customer demand. Here are five practical ways to apply the framework. 1. Separate genuine requests from incoming noise Review the sources of incoming support traffic before treating every ticket as workload. Identify spam, duplicate system-generated notifications, and other interactions that don't require customer service. Then, evaluate whether filtering, routing, or system changes",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.148154Z",
+        "relevance_score": 0.33,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 299,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_995c7a521cbf6d7d",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "sts are repeatable tasks Nearly half of genuine customer service requests in the Zendesk analysis were classified as low-value interactions. These are requests with established solutions, including: Checking order status. Updating account information. Requesting a receipt. Finding a policy or account detail. The work may be routine, but the customer's need is real. A person checking a delivery doesn't necessarily want a conversation with a support agent. They want accurate information about when their package will arrive. For these interactions, speed and successful completion often matter more than human involvement. The Zendesk Customer Experience Trends Report 2026 found that 74 percent of consumers expect customer service to be available around the clock because of AI. The same research found that 86 percent say fast responses and accurate resolutions influence whether they purchase from a brand. AI-powered self-service offers a way to meet these expectations without sending every routine request to a human queue. Customers can retrieve information, complete supported account actions, or receive answers drawn from trusted knowledge sources. But automation should accomplish more than producing a quick response. An order-status request isn't resolved if the customer receives outdated tracking information. An account update isn't resolved if the system confirms a change that n",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.145342Z",
+        "relevance_score": 0.32,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 305,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_b79612b84fe0d9db",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "Skip to main content View demo Platform Zendesk Resolution PlatformDeliver faster, higher quality resolutions with the only AI-first service platform Zendesk AIPower your service with AI that continuously improves every resolution Zendesk BridgeDeliver better outcomes with any AI agent, app, or experience Reporting and analyticsTurn service insights into better outcomes MarketplaceFind 1,800+ apps, partners, and integrations to serve customers and employees Actions and integrationsDrive resolutions across unified data and systems Security and TrustDeploy trusted service with enterprise-grade security and AI governance Products Customer ServiceManage and resolve customer inquiries across all channels in one place Employee ServiceGive employees the fastest resolutions through a scalable, intuitive platform Contact CenterDeliver AI-powered resolutions for every call, every channel, every time AI agentsResolve even the most complex issues on any channel autonomously CopilotEmpower service teams with the only proactive AI assistant Quality assuranceImprove your service overtime with automatic human and AI agent scoring Workforce ManagementForecast, staff, and manage agent schedules with AI-powered precision Solutions Common use cases Messaging and live chatEngage customers on your website or mobile app TicketingTrack, organize, and resolve all your tickets in one place IT service ma",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.138732Z",
+        "relevance_score": 0.31,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 289,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_39d24c48841299ac",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "sDrive resolutions across unified data and systems Security and TrustDeploy trusted service with enterprise-grade security and AI governance Products Customer ServiceManage and resolve customer inquiries across all channels in one place Employee ServiceGive employees the fastest resolutions through a scalable, intuitive platform Contact CenterDeliver AI-powered resolutions for every call, every channel, every time AI agentsResolve even the most complex issues on any channel autonomously CopilotEmpower service teams with the only proactive AI assistant Quality assuranceImprove your service overtime with automatic human and AI agent scoring Workforce ManagementForecast, staff, and manage agent schedules with AI-powered precision Solutions Common use cases Messaging and live chatEngage customers on your website or mobile app TicketingTrack, organize, and resolve all your tickets in one place IT service managementIT support that empowers your workforce Knowledge basePower every resolution with connected knowledge VoiceManage and resolve customer calls with AI By business type StartupsGet up to 2 years of Zendesk free for qualified startups RetailTurn service into smarter selling Financial ServicesSecure service that builds financial trust TechnologyTransform support to drive net retention Media & EntertainmentEngage audiences and elevate experiences View all business types Resource",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.140783Z",
+        "relevance_score": 0.31,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 284,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_86fcd526fbf71a6b",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "AI-powered precision Solutions Common use cases Messaging and live chatEngage customers on your website or mobile app TicketingTrack, organize, and resolve all your tickets in one place IT service managementIT support that empowers your workforce Knowledge basePower every resolution with connected knowledge VoiceManage and resolve customer calls with AI By business type StartupsGet up to 2 years of Zendesk free for qualified startups RetailTurn service into smarter selling Financial ServicesSecure service that builds financial trust TechnologyTransform support to drive net retention Media & EntertainmentEngage audiences and elevate experiences GovernmentReliable support that serves every citizen EducationCreate better student experiences ManufacturingStrengthen customer and partner relationships HealthcareBuild healthier patient experiences TelecommunicationsImprove retention with seamless support Resources Learn Customer storiesSuccess stories from customers who love Zendesk BlogContent focused on growing and scaling your support teams EventsDiscover popular local events, browse by category, or view on-demand options CX TrendsOur flagship report, covering the five trends shaping the future of CX Support Help CenterArticles and discussions to answer your questions CommunityConnect, learn, and share with other Zendesk users PartnersFind a partner to help your business integrate",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.139444Z",
+        "relevance_score": 0.25,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 280,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_aefc53e041de4c2a",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "the future of CX Support Help CenterArticles and discussions to answer your questions CommunityConnect, learn, and share with other Zendesk users PartnersFind a partner to help your business integrate with Zendesk solutions What's newStay up to date with new product releases Company About UsLearn why Zendesk is the leader in AI customer service Why ZendeskSee why 80,000+ companies choose Zendesk for AI service NewsroomSee news updates and press about Zendesk CareersWant to work at Zendesk? Check out our current openings Latest News AI Summit 2026 now available to stream Get exclusive access to the keynotes, technical demos, and case studies from OpenAI, Lovable, and more. Watch now Pricing Sign in View demoContact us Sign in Contact us Platform Zendesk Resolution PlatformDeliver faster, higher quality resolutions with the only AI-first service platform Zendesk AIPower your service with AI that continuously improves every resolution Zendesk BridgeDeliver better outcomes with any AI agent, app, or experience Reporting and analyticsTurn service insights into better outcomes MarketplaceFind 1,800+ apps, partners, and integrations to serve customers and employees Actions and integrationsDrive resolutions across unified data and systems Security and TrustDeploy trusted service with enterprise-grade security and AI governance Products Customer ServiceManage and resolve customer inquir",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.140130Z",
+        "relevance_score": 0.22,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 297,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_90fb78bb26e3a938",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "ial ServicesSecure service that builds financial trust TechnologyTransform support to drive net retention Media & EntertainmentEngage audiences and elevate experiences View all business types Resources Learn Customer storiesSuccess stories from customers who love Zendesk BlogContent focused on growing and scaling your support teams EventsDiscover popular local events, browse by category, or view on-demand options CX TrendsOur flagship report, covering the five trends shaping the future of CX Support Help CenterArticles and discussions to answer your questions CommunityConnect, learn, and share with other Zendesk users PartnersFind a partner to help your business integrate with Zendesk solutions What's newStay up to date with new product releases Company About UsLearn why Zendesk is the leader in AI customer service Why ZendeskSee why 80,000+ companies choose Zendesk for AI service NewsroomSee news updates and press about Zendesk CareersWant to work at Zendesk? Check out our current openings Latest News AI Summit 2026 now available to stream Get exclusive access to the keynotes, technical demos, and case studies from OpenAI, Lovable, and more. Watch now Pricing Try for freeView demo Zendesk Blog AI and automation AI and automation Chatbots Generative AI Agentic AI Quality assurance Analytics and data Customer service Customer service Chat and messaging Customer experience Help c",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.141482Z",
+        "relevance_score": 0.22,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 296,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_a4f1b84e855a88e1",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "Zendesk Blog AI and automation AI and automation Chatbots Generative AI Agentic AI Quality assurance Analytics and data Customer service Customer service Chat and messaging Customer experience Help center Ticketing system Help desk software Employee service Employee service IT HR Contact center Contact center Call center Contact center Tools and templates Tools and templates Apps and integrations Partners Zendesk Insights Zendesk Insights Expertise Innovation Research and trends Free trialDemo Zendesk Blog AI and automation Chatbots Generative AI Agentic AI Quality assurance Analytics and data Customer service Chat and messaging Customer experience Help center Ticketing system Help desk software Employee service IT HR Contact center Call center Contact center Tools and templates Apps and integrations Partners Zendesk Insights Expertise Innovation Research and trends Blog AI Agentic AI What 165 million tickets reveal about customer service Customer service tickets: What 165M requests reveal New Zendesk research reveals what fills customer support queues, and why understanding the demand matters more than counting tickets. AI customer serviceCustomer service metricsAI and automation Adrian McDermott Chief Technology Officer, Zendesk Last updated October 7, 2026 Customer support queues keep growing. But more tickets don't necessarily mean more customers need human assistance. Som",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.142007Z",
+        "relevance_score": 0.17,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 287,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_39b76f563f51bc6d",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "keting software Live chat software Forum software Help desk software Client portal software Knowledge base software Top AI agents Products Pricing Zendesk for customer service Zendesk for employee service Zendesk for contact center Integrations System status Sign in Demo Zendesk for Enterprise Zendesk for Small Business Zendesk for Startups Features AI agents Specialized AI agents Copilot Zendesk AI Messaging and live chat Advanced Data Privacy and Protection Knowledge base Ticketing Voice Community forums Reporting and analytics Workforce management Quality assurance Live chat Client portal Resources Help center Security API and developers Blog AI research Events and webinars Customer stories Academy Partners Professional services Trial experience & FAQs Company About us Newsroom What is Zendesk? Careers Inclusion & Belonging Accessibility Plan Sustainability report Zendesk Foundation Zendesk Ventures Legal Compare Zendesk vs. Intercom Zendesk vs. Salesforce Zendesk vs. Freshdesk Popular topics CX Trends 2026 Product updates Join our research panel Customer service software Help desk ticketing software Live chat software Forum software Help desk software Client portal software Knowledge base software Top AI agents How can we help? Contact us. Terms of UsePrivacy NoticeCookie NoticeCookie settingsTrust Center© 2026 Zendesk, Inc.",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.154023Z",
+        "relevance_score": 0.13,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 277,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_5032027ddd29f5ec",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "n. Previously, he served as chief technology officer at Attributor and as an early engineer at Plumtree Software, where he helped lead the company through its IPO and its acquisition by BEA. Put AI agents to work Explore how Zendesk AI Agents automate resolutions with connected systems, trusted knowledge, and human oversight. Check out AI agents Related stories Self-improving AI agents Learn how self-improving AI agents use feedback and customer interactions to improve service quality, resolve more issues, and reduce manual work. AI agentsAI and automation How Zendesk Custom Agents built with Claude hit 1M executions From proof of concept to one million executions, discover how Zendesk and Anthropic are bringing AI into complex customer service workflows. AI and automation Customer service workflow automation with AI agents Zendesk Custom Agents reached one million executions in seven weeks, signaling a shift toward automating the complex work behind customer service. AI customer serviceAI and automation High-value customer interactions: Why 73% matter Zendesk research reveals that 73 percent of high-value service interactions involve potential retention opportunities. Here's why human expertise matters. AI customer serviceAI and automation Put AI agents to work Explore how Zendesk AI Agents automate resolutions with connected systems, trusted knowledge, and human oversight. Ch",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.152786Z",
+        "relevance_score": 0.1,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 302,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_7c7cf2417ddfd51e",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "uman expertise matters. AI customer serviceAI and automation Put AI agents to work Explore how Zendesk AI Agents automate resolutions with connected systems, trusted knowledge, and human oversight. Check out AI agents Footer Products Pricing Zendesk for customer service Zendesk for employee service Zendesk for contact center Integrations System status Sign in Demo Zendesk for Enterprise Zendesk for Small Business Zendesk for Startups Features AI agents Specialized AI agents Copilot Zendesk AI Messaging and live chat Advanced Data Privacy and Protection Knowledge base Ticketing Voice Community forums Reporting and analytics Workforce management Quality assurance Live chat Client portal Resources Help center Security API and developers Blog AI research Events and webinars Customer stories Academy Partners Professional services Trial experience & FAQs Company About us Newsroom What is Zendesk? Careers Inclusion & Belonging Accessibility Plan Sustainability report Zendesk Foundation Zendesk Ventures Legal Compare Zendesk vs. Intercom Zendesk vs. Salesforce Zendesk vs. Freshdesk Popular topics CX Trends 2026 Product updates Join our research panel Customer service software Help desk ticketing software Live chat software Forum software Help desk software Client portal software Knowledge base software Top AI agents Products Pricing Zendesk for customer service Zendesk for employee ser",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.153422Z",
+        "relevance_score": 0.1,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 287,
+        "source_domain": "zendesk.com"
+      },
+      {
+        "passage_id": "psg_0ab46c3c7728ddb9",
+        "source_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "What 165 million tickets reveal about customer service",
+        "exact_text": "wledge base software Top AI agents How can we help? Contact us. Terms of UsePrivacy NoticeCookie NoticeCookie settingsTrust Center© 2026 Zendesk, Inc.",
+        "content_hash": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "fetched_at": "2026-12-08T16:07:49.154179Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 34,
+        "source_domain": "zendesk.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Ticket volume spikes after a release. Direct consequence: System performance degrades",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Difficulty in resolving issues due to system performance degradation. Direct consequence: Increased time spent on resolving issues, leading to frustration and burnout",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Suggests an incorrect severity level for the issue. Direct consequence: The issue is not addressed in a timely manner",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Difficulty navigating the system. Direct consequence: Inefficiencies and potential errors",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Lack of understanding of the system's output. Direct consequence: Misinterpretation of results",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Receives severity suggestion from the system. Direct consequence: Support agent questions the accuracy of the suggestion",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Lacks confidence in the system's suggestions. Direct consequence: Support agent relies on personal judgment instead of the system",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Submits a ticket with a vague or misleading description of the issue. Direct consequence: The ticket clustering feature groups the ticket incorrectly",
+        "passage_id": "catalog_cd1b288090874fb9a53e93e7",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention submitting a ticket or a ticket clustering feature, so the claim cannot be verified."
+      },
+      {
+        "trajectory_id": "b50_29_qa_triage_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Frustration with the system's complexity. Direct consequence: Negative experiences and decreased job satisfaction",
+        "passage_id": "catalog_b7e51eb69939f625b17f662a",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage describes frustration with a product, but it does not mention a system's complexity or job satisfaction, so the claim cannot be verified."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 3,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Customer Bug Triage Assistant The system can handle a large volume of tickets after a release without significant performance degradation.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Customer Bug Triage Assistant Customers will accurately describe their issues in the ticket text.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Customer Bug Triage Assistant Support agents and engineers can easily navigate the system and understand the output.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Customer Bug Triage Assistant Support agents will trust the severity suggestions made by the system.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_b349955db32972d04ecf55b7",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0BLZGFGZH",
+        "title_or_context": "Bulges and leaks, cannot handle water heater hot water.",
+        "content": "This hose eventually bulged and leaked.  The only thing holding water from leaking is the vinyl coating and that leakes.  I can no longer trust it not to burst and shoot water all over the place from several points.  This hose cannot handle hot water at standard water heater temperatures.  Unfortunately I don't see any other hoses on Amazon that are both long enough and do not have this problem.  This hose will eventually fail you and create water damage wherever you use it.<br /><br />I DO NOT recommend this hose.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "2929c7fa2a07f73d",
+        "harvested_at": "2026-11-16T13:59:41.253260Z"
+      },
+      {
+        "id": "catalog_cd1b288090874fb9a53e93e7",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B07DK49CCN",
+        "title_or_context": "There's no word(s) to describe my disappointment with this game, and Bethesda in general.",
+        "content": "This game is a dumpster fire. Absolutely 100% regret my purchase. Full of bugs, constant server problems that result in frequent disconnections. I will not be purchasing any Bethesda Works games from this point on without waiting and going over detailed reviews after release. They got me and my $60, and I'm mad.<br /><br />6 Months later, and this game has ONLY GOTTEN WORSE. Mishandling customer information, false advertising (for collectors edition purchasers), hackers and dupers everywhere, endgame GAME BREAKING bugs.....i could go on and on. Recently hackers have gained access to development tools left in the game (giving them anything they want, guns, armor, materials, etc). Legitimate players being banned for normal software running in the background that had been incorrectly flagged as \"game cheating software\". Increasing the amount of time required to grind certain aspects of the game without informing the player base. I dont understand what the heck was going through the collective head of Bethesda.<br /><br />As of  now, I'm not making another purchase for any of their garbage. It would take a complete 180 by bethesda in order for me to consider a purchase. BETHESDA SHOULD HONESTLY GIVE ANYBODY WHO LOST $60 ON THIS DUMPSTER FIRE, A 50% OFF ES6, IF BY SOME MIRACLE THE GAME DOESN'T FOLLOW RECENT TRENDS.<br /><br />Seriously Bethesda, what happened? How did you think this was going to go down? For real, as a 34 year old Fallout fan, I feel betrayed....and I'm still angry about it.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "68602f01c724387f",
+        "harvested_at": "2026-11-16T13:59:41.376656Z"
+      },
+      {
+        "id": "catalog_b7e51eb69939f625b17f662a",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B089LZXFH7",
+        "title_or_context": "MIDI doesn't work. Customer support clueless.",
+        "content": "Immediately, right out of the box, my first impression of this keyboard was that it is flimsy. Especially when the two sides are connected, it feels like the thin piece of plastic that holds them together could be easily snapped like a twig. Dropping it on the floor could easily ruin it.<br /><br />I was willing to let that go, but then my next problem was that the keyboard won't properly output MIDI over USB. Through trial and error, I figured out that MIDI output works if I first use a different app to input MIDI to the keyboard's speakers, and then use the app I actually want to output MIDI from the keyboard. If the USB cable disconnects, or the computer restarts, this whole multi-app process has to be done over again. It is unnecessarily and annoyingly inconvenient.<br /><br />I was really hoping that KiKer's support people could help me with my MIDI problem, but that's where I found the third and final problem: The email support people are clueless. After writing to them with my problem, including the model number of my keyboard, the suggestion I received from KiKer was, \"Can you try connecting the keyboard directly using the micro usb?\" This keyboard doesn't even have a Micro-USB connection! Of course, I'm pretty sure they mean the USB-C, but I was clear that I was trying to use MIDI over USB in my initial email, which makes their canned response even more insulting.<br /><br />I wrote back to KiKer, hoping to get a better response. It took them a couple of hours to write me back the first time, but now it's been over a day and I still haven't heard from them a second time. Their customer service is absolutely terrible.<br /><br />I do not like this keyboard. I do not like the company that made this keyboard. I will be returning it for a refund.<br /><br />Update: It's been over four days since I last wrote to support. They still haven't written me back. I definitely won't ever buy anything from them again.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "700bbe39e26a8462",
+        "harvested_at": "2026-11-16T13:59:41.345206Z"
+      },
+      {
+        "id": "catalog_9ce64af36d627c68d3a1dbe6",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.trustpilot.com/review/www.bakerross.co.uk",
+        "title_or_context": "Trustpilot (www.bakerross.co.uk): Terrible customer service- bought items…",
+        "content": "Terrible customer service- bought items… Terrible customer service- bought items for the year for my charity in may as the p and p to NI is so high. Went to use the christmas items 2 weeks ago- some were faulty so asked for replacement but was refused repeatedly being told I should have checked all the items at the time of purchase. I had trusted the items would all be good quality but apparently not. Will not be using this company ever again and will tell everyone else I know not to. Quality of items is now so poor compared to years ago hence why the items were faulty despite the fact the items are still expensive. V poor service especially when the items were bought by a charity.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "d55e7d36810e4743",
+        "harvested_at": "2026-11-16T14:01:48.920625Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_7cae75948e71a4f5",
+        "query": "Zendesk performance issues with high ticket volume OR Freshdesk scalability problems with large ticket influx",
+        "requested_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "[Direct] What 165 million tickets reveal about customer service",
+        "excerpt": "ry ticket as workload. Identify spam, duplicate system-generated notifications, and other interactions that don't require customer service. Then, evaluate whether filtering, routing, or system changes can prevent unnecessary handling. This creates a clearer baseline for measuring genuine customer demand. 2. Identify repeatable requests suitable for automation Look for high-volume interactions with predictable outcomes and well-defined business rules. Order tracking, receipt requests, and routine account updates are potential starting points. Prioritize requests where customers can reach a complete resolution through approved knowledge or connected business systems. Zendesk customer Qualia reported a 30 percent decrease in daily ticket volume after improving self-service, alongside first response time reductions of up to 75 percent. The lesson isn't to automate every common interaction, but to reduce the repetitive work that doesn't require human judgment. 3. Investigate recurring failure interactions Group failure-related tickets by their underlying causes. Look for patterns involving deliveries, payments, product defects, access issues, or unclear policies. Then, share those insights with the departments responsible for the original experience. AI-powered classification and analytics can surface recurring themes across large volumes of conversations. Preventing a recurring pro",
+        "fetched_at": "2026-12-08T16:07:49.148843+00:00",
+        "text_sha256": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_8a2ee59a0ce0ea98",
+        "query": "Zendesk performance issues with high ticket volume OR Freshdesk scalability problems with large ticket influx",
+        "requested_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "[Direct] What 165 million tickets reveal about customer service",
+        "excerpt": "hts with the departments responsible for the original experience. AI-powered classification and analytics can surface recurring themes across large volumes of conversations. Preventing a recurring problem reduces future contacts and improves the experience before customers need support. 4. Give agents the context and authority to resolve consequential issues High-stakes interactions require more than fast routing. Agents need access to customer history, relevant policies, previous attempts at resolution, and a clear path to escalation. AI assistance reduces the time spent searching for information and completing routine administrative steps. This creates more room for investigation, empathy, and informed decision-making. The purpose is to focus human expertise where it changes outcomes. 5. Measure resolution quality, not just ticket volume The Zendesk CX Trends Report 2026 found that 78 percent of CX leaders believe AI requires businesses to rethink how they measure success. As automation expands, evaluating completed resolutions becomes increasingly relevant. A smaller support queue isn't automatically a sign of better service. Requests may have been resolved, redirected, abandoned, or moved to another channel. A more useful scorecard combines operational efficiency with customer outcomes. The following customer service metrics provide a fuller picture than ticket volume alone",
+        "fetched_at": "2026-12-08T16:07:49.149548+00:00",
+        "text_sha256": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_2ce27c648e69e384",
+        "query": "Zendesk performance issues with high ticket volume OR Freshdesk scalability problems with large ticket influx",
+        "requested_url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "url": "https://www.zendesk.com/blog/ai/agentic-ai/customer-service-ticket-analysis/",
+        "title": "[Direct] What 165 million tickets reveal about customer service",
+        "excerpt": "than producing a quick response. An order-status request isn't resolved if the customer receives outdated tracking information. An account update isn't resolved if the system confirms a change that never happened. The distinction between ticket deflection and resolution matters: A request leaving the human queue doesn't necessarily mean the customer's issue was solved. For service leaders, the opportunity is to identify which recurring requests can be completed accurately and consistently through self-service or AI automation. This frees agents from repetitive tasks while giving customers faster access to the outcomes they need. 31% of requests begin with a failure elsewhere in the business Not every support interaction begins with a customer question. Sometimes, customers contact support because something has gone wrong. Zendesk research classified 31 percent of genuine service requests as failure interactions. These include missing deliveries, defective products, delayed refunds, and compromised accounts. Unlike routine questions, failure interactions require businesses to recover from an experience that didn't meet expectations. This distinction changes how teams should approach them. Let's consider two customers contacting an online retailer. The first wants to check an order's delivery status. The second reports that an order marked as delivered never arrived. Both intera",
+        "fetched_at": "2026-12-08T16:07:49.146050+00:00",
+        "text_sha256": "8da6fe5b7e4d3277881e4a8f02209166051dcd77be11525ba7721aef93cfcc7c",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "Zendesk performance issues with high ticket volume OR Freshdesk scalability problems with large ticket influx",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "JIRA Service Management performance issues with high ticket volume OR ServiceNow scalability problems with large ticket influx",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The system can handle a large volume of tickets after a release without significant performance degradation. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.reddit.com/r/Zendesk/comments/1r1xhan/critical_issues_getting_buried_in_ticket_volume/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

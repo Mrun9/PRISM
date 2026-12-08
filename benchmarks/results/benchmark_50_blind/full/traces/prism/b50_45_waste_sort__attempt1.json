@@ -1,0 +1,2062 @@
+{
+  "product_id": "b50_45_waste_sort",
+  "product_name": "Smart Waste Sorting Kiosk",
+  "started_at": "2026-12-08T16:29:28.427105+00:00",
+  "completed_at": "2026-12-08T16:30:53.469287+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 84.9532368183136,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "smart recycling bin reviews complaints false sorting recommendations",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "smart recycling bin complaints false sorting visitor trust issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Visitors will trust the kiosk's sorting recommendations and follow them. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Smart Waste Sorting Kiosk Visitors will trust the kiosk's sorting recommendations and follow them.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Smart Waste Sorting Kiosk Custodians will regularly empty bins and maintain the kiosk to ensure accurate fill sensing and item recognition.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Smart Waste Sorting Kiosk Visitors will properly position and present items for the camera to recognize.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Smart Waste Sorting Kiosk The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Smart Waste Sorting Kiosk Visitors with disabilities or language barriers can use the kiosk effectively.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "smart recycling bin reviews complaints false sorting recommendations",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "smart recycling bin complaints false sorting visitor trust issues",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Visitors will trust the kiosk's sorting recommendations and follow them. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+    "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 2,
+    "pool_sources": 3
+  },
+  "token_usage": {
+    "prompt_tokens": 14036,
+    "completion_tokens": 12000,
+    "total_tokens": 26036,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_45_waste_sort\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting p\",\n      \"trigger\": \"Validate: Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting p\",\n      \"mechanism\": \"Under the supplied scenario \\\"Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting p\\\", how many of 10 completed controlled trials exhibit \\\"Visitor loses trust in the kiosk\\\" when testing the assumption \\\"Visitors will trust the kiosk's sorting recommendations and follow them.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting p\\\", how many of 10 completed controlled trials exhibit \\\"Visitor loses trust in the kiosk\\\" when testing the assumption \\\"Visitors will trust the kiosk's sorting recommendations and follow them.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Visitors will trust the kiosk's sorting recommendations and follow them.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor; event: Visitor is unsure about the kiosk's sorting recommendation; observe: Visitor does not follow the kiosk's sorting recommendation. 2. Actor: Kiosk; event: Kiosk provides incorrect sorting recommendation; observe: Visitor loses trust in the kiosk. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Visitor loses trust in the kiosk\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.\",\n      \"trigger\": \"Validate: Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.\\\", how many of 10 completed controlled trials exhibit \\\"Visitor becomes frustrated and loses trust in the kiosk\\\" when testing the assumption \\\"Visitors will trust the kiosk's sorting recommendations and follow them.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.\\\", how many of 10 completed controlled trials exhibit \\\"Visitor becomes frustrated and loses trust in the kiosk\\\" when testing the assumption \\\"Visitors will trust the kiosk's sorting recommendations and follow them.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Visitors will trust the kiosk's sorting recommendations and follow them.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor; event: Visitor is unfamiliar with the kiosk's sorting process; observe: Visitor is unsure about how to use the kiosk. 2. Actor: Kiosk; event: Kiosk does not provide clear instructions or feedback; observe: Visitor becomes frustrated and loses trust in the kiosk. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Visitor becomes frustrated and loses trust in the kiosk\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.\",\n      \"trigger\": \"Validate: Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.\\\", how many of 10 completed controlled trials exhibit \\\"Waste is not sorted correctly, defeating the kiosk's purpose\\\" when testing the assumption \\\"Custodians will regularly empty bins and maintain the kiosk to ensure accurate fill sensing and item recognition.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.\\\", how many of 10 completed controlled trials exhibit \\\"Waste is not sorted correctly, defeating the kiosk's purpose\\\" when testing the assumption \\\"Custodians will regularly empty bins and maintain the kiosk to ensure accurate fill sensing and item recognition.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Custodians will regularly empty bins and maintain the kiosk to ensure accurate fill sensing and item recognition.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Custodians; event: Fail to empty bins regularly; observe: Bins overflow, causing inaccurate fill sensing. 2. Actor: Custodians; event: Neglect kiosk maintenance; observe: Camera and sensors become dirty or faulty. 3. Actor: Visitors; event: Continue to use the kiosk despite its inaccuracy; observe: Waste is not sorted correctly, defeating the kiosk's purpose. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Waste is not sorted correctly, defeating the kiosk's purpose\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decre\",\n      \"trigger\": \"Validate: Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decre\",\n      \"mechanism\": \"Under the supplied scenario \\\"Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decre\\\", how many of 10 completed controlled trials exhibit \\\"Increased time spent correcting sorting errors\\\" when testing the assumption \\\"Visitors will properly position and present items for the camera to recognize.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decre\\\", how many of 10 completed controlled trials exhibit \\\"Increased time spent correcting sorting errors\\\" when testing the assumption \\\"Visitors will properly position and present items for the camera to recognize.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Visitors will properly position and present items for the camera to recognize.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor; event: Fails to properly position item for camera recognition; observe: Camera misidentifies item type. 2. Actor: Custodian; event: Receives incorrect sorting data from kiosk; observe: Increased time spent correcting sorting errors. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased time spent correcting sorting errors\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination o\",\n      \"trigger\": \"Validate: The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination o\",\n      \"mechanism\": \"Under the supplied scenario \\\"The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination o\\\", how many of 10 completed controlled trials exhibit \\\"The custodian must manually sort the contaminated materials\\\" when testing the assumption \\\"The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination o\\\", how many of 10 completed controlled trials exhibit \\\"The custodian must manually sort the contaminated materials\\\" when testing the assumption \\\"The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor; event: Attempts to sort an item with leftovers or complex packaging; observe: The kiosk's camera fails to recognize the item. 2. Actor: Custodian; event: Empties the bin and finds contaminated recyclables; observe: The custodian must manually sort the contaminated materials. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"The custodian must manually sort the contaminated materials\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_45_waste_sort_5233a929_h_2",
+        "product_id": "b50_45_waste_sort",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Visitors will trust the kiosk's sorting recommendations and follow them.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_45_waste_sort_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_45_waste_sort_5233a929_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_45_waste_sort_5233a929_h_3",
+        "product_id": "b50_45_waste_sort",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "Custodians will regularly empty bins and maintain the kiosk to ensure accurate fill sensing and item recognition.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_45_waste_sort_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_45_waste_sort_5233a929_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_45_waste_sort_5233a929_h_1",
+        "product_id": "b50_45_waste_sort",
+        "category": "USER_BEHAVIOR",
+        "statement": "Visitors will properly position and present items for the camera to recognize.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_45_waste_sort_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_45_waste_sort_5233a929_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_45_waste_sort_5233a929_h_4",
+        "product_id": "b50_45_waste_sort",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_45_waste_sort_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_45_waste_sort_5233a929_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_45_waste_sort_5233a929_h_5",
+        "product_id": "b50_45_waste_sort",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Visitors with disabilities or language barriers can use the kiosk effectively.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_45_waste_sort_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_45_waste_sort_5233a929_h_5"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting process.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Visitor",
+            "event": "Visitor is unsure about the kiosk's sorting recommendation",
+            "consequence": "Visitor does not follow the kiosk's sorting recommendation",
+            "impact": "Ineffective waste sorting",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Kiosk",
+            "event": "Kiosk provides incorrect sorting recommendation",
+            "consequence": "Visitor loses trust in the kiosk",
+            "impact": "Decreased user adoption",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_cd0cd244942b120dd3025359",
+          "psg_a7c1ed7b601bb079",
+          "psg_3eec578147f5360c"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Visitor",
+            "event": "Visitor is unfamiliar with the kiosk's sorting process",
+            "consequence": "Visitor is unsure about how to use the kiosk",
+            "impact": "Ineffective waste sorting",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Kiosk",
+            "event": "Kiosk does not provide clear instructions or feedback",
+            "consequence": "Visitor becomes frustrated and loses trust in the kiosk",
+            "impact": "Decreased user adoption",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_a7c1ed7b601bb079",
+          "psg_3eec578147f5360c"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Custodians",
+            "event": "Fail to empty bins regularly",
+            "consequence": "Bins overflow, causing inaccurate fill sensing",
+            "impact": "Kiosk's effectiveness is reduced",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Custodians",
+            "event": "Neglect kiosk maintenance",
+            "consequence": "Camera and sensors become dirty or faulty",
+            "impact": "Item recognition accuracy decreases",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Visitors",
+            "event": "Continue to use the kiosk despite its inaccuracy",
+            "consequence": "Waste is not sorted correctly, defeating the kiosk's purpose",
+            "impact": "Kiosk's usefulness and trustworthiness are compromised",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_3eec578147f5360c"
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      },
+      {
+        "statement": "Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decreased effectiveness of the Smart Waste Sorting Kiosk.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Visitor",
+            "event": "Fails to properly position item for camera recognition",
+            "consequence": "Camera misidentifies item type",
+            "impact": "Incorrect sorting and potential contamination of recyclables",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Custodian",
+            "event": "Receives incorrect sorting data from kiosk",
+            "consequence": "Increased time spent correcting sorting errors",
+            "impact": "Decreased efficiency and potential increase in labor costs",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_3eec578147f5360c"
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      },
+      {
+        "statement": "The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination of recyclables.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Visitor",
+            "event": "Attempts to sort an item with leftovers or complex packaging",
+            "consequence": "The kiosk's camera fails to recognize the item",
+            "impact": "The item is not sorted correctly, potentially contaminating recyclables",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Custodian",
+            "event": "Empties the bin and finds contaminated recyclables",
+            "consequence": "The custodian must manually sort the contaminated materials",
+            "impact": "Increased labor costs and potential health risks for the custodian",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_a7c1ed7b601bb079"
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "The kiosk's item recognition feature is not effective in handling items with leftovers or complex packaging, leading to user frustration and disuse.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Visitor",
+            "event": "Uses the kiosk to sort an item with leftovers or complex packaging",
+            "consequence": "The kiosk provides incorrect sorting guidance",
+            "impact": "The visitor becomes frustrated with the kiosk's performance",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Visitor",
+            "event": "Chooses not to use the kiosk again due to frustration",
+            "consequence": "The kiosk is not used as intended",
+            "impact": "Reduced adoption and effectiveness of the kiosk",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_a7c1ed7b601bb079"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Visitors with disabilities or language barriers may struggle to use the Smart Waste Sorting Kiosk effectively.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Visitor with disability or language barrier",
+            "event": "Attempts to use the kiosk",
+            "consequence": "Fails to understand or navigate the kiosk's interface",
+            "impact": "Frustration and inability to properly sort waste",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Kiosk's item recognition feature",
+            "event": "Fails to account for visitor's disability or language barrier",
+            "consequence": "Inaccurate or confusing guidance on waste sorting",
+            "impact": "Increased contamination and decreased effectiveness of waste sorting",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_3eec578147f5360c"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_45_waste_sort_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_2",
+        "title": "Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting p",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Visitor is unsure about the kiosk's sorting recommendation",
+            "actor": "Visitor",
+            "direct_consequence": "Visitor does not follow the kiosk's sorting recommendation",
+            "emotional_or_friction_impact": "Ineffective waste sorting",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Kiosk provides incorrect sorting recommendation",
+            "actor": "Kiosk",
+            "direct_consequence": "Visitor loses trust in the kiosk",
+            "emotional_or_friction_impact": "Decreased user adoption",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.7349772727272728,
+        "plausibility_score": 0.3854772727272728,
+        "supporting_evidence_ids": [
+          "catalog_cd0cd244942b120dd3025359",
+          "psg_a7c1ed7b601bb079",
+          "psg_3eec578147f5360c"
+        ]
+      },
+      {
+        "id": "b50_45_waste_sort_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_2",
+        "title": "Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Visitor is unfamiliar with the kiosk's sorting process",
+            "actor": "Visitor",
+            "direct_consequence": "Visitor is unsure about how to use the kiosk",
+            "emotional_or_friction_impact": "Ineffective waste sorting",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Kiosk does not provide clear instructions or feedback",
+            "actor": "Kiosk",
+            "direct_consequence": "Visitor becomes frustrated and loses trust in the kiosk",
+            "emotional_or_friction_impact": "Decreased user adoption",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6349772727272727,
+        "plausibility_score": 0.2414772727272727,
+        "supporting_evidence_ids": [
+          "psg_a7c1ed7b601bb079",
+          "psg_3eec578147f5360c"
+        ]
+      },
+      {
+        "id": "b50_45_waste_sort_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_3",
+        "title": "Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fail to empty bins regularly",
+            "actor": "Custodians",
+            "direct_consequence": "Bins overflow, causing inaccurate fill sensing",
+            "emotional_or_friction_impact": "Kiosk's effectiveness is reduced",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Neglect kiosk maintenance",
+            "actor": "Custodians",
+            "direct_consequence": "Camera and sensors become dirty or faulty",
+            "emotional_or_friction_impact": "Item recognition accuracy decreases",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "Continue to use the kiosk despite its inaccuracy",
+            "actor": "Visitors",
+            "direct_consequence": "Waste is not sorted correctly, defeating the kiosk's purpose",
+            "emotional_or_friction_impact": "Kiosk's usefulness and trustworthiness are compromised",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.7422500000000001,
+        "plausibility_score": 0.365875,
+        "supporting_evidence_ids": [
+          "psg_3eec578147f5360c"
+        ]
+      },
+      {
+        "id": "b50_45_waste_sort_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_1",
+        "title": "Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decre",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to properly position item for camera recognition",
+            "actor": "Visitor",
+            "direct_consequence": "Camera misidentifies item type",
+            "emotional_or_friction_impact": "Incorrect sorting and potential contamination of recyclables",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Receives incorrect sorting data from kiosk",
+            "actor": "Custodian",
+            "direct_consequence": "Increased time spent correcting sorting errors",
+            "emotional_or_friction_impact": "Decreased efficiency and potential increase in labor costs",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.6837272727272727,
+        "plausibility_score": 0.30929772727272725,
+        "supporting_evidence_ids": [
+          "psg_3eec578147f5360c"
+        ]
+      },
+      {
+        "id": "b50_45_waste_sort_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_4",
+        "title": "The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination o",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to sort an item with leftovers or complex packaging",
+            "actor": "Visitor",
+            "direct_consequence": "The kiosk's camera fails to recognize the item",
+            "emotional_or_friction_impact": "The item is not sorted correctly, potentially contaminating recyclables",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Empties the bin and finds contaminated recyclables",
+            "actor": "Custodian",
+            "direct_consequence": "The custodian must manually sort the contaminated materials",
+            "emotional_or_friction_impact": "Increased labor costs and potential health risks for the custodian",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.6521136363636364,
+        "plausibility_score": 0.3715,
+        "supporting_evidence_ids": [
+          "psg_a7c1ed7b601bb079"
+        ]
+      },
+      {
+        "id": "b50_45_waste_sort_prism_trajectory_6",
+        "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_4",
+        "title": "The kiosk's item recognition feature is not effective in handling items with leftovers or complex packaging, leading to",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Uses the kiosk to sort an item with leftovers or complex packaging",
+            "actor": "Visitor",
+            "direct_consequence": "The kiosk provides incorrect sorting guidance",
+            "emotional_or_friction_impact": "The visitor becomes frustrated with the kiosk's performance",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Chooses not to use the kiosk again due to frustration",
+            "actor": "Visitor",
+            "direct_consequence": "The kiosk is not used as intended",
+            "emotional_or_friction_impact": "Reduced adoption and effectiveness of the kiosk",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.5484772727272726,
+        "plausibility_score": 0.25497727272727266,
+        "supporting_evidence_ids": [
+          "psg_a7c1ed7b601bb079"
+        ]
+      },
+      {
+        "id": "b50_45_waste_sort_prism_trajectory_7",
+        "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_5",
+        "title": "Visitors with disabilities or language barriers may struggle to use the Smart Waste Sorting Kiosk effectively.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to use the kiosk",
+            "actor": "Visitor with disability or language barrier",
+            "direct_consequence": "Fails to understand or navigate the kiosk's interface",
+            "emotional_or_friction_impact": "Frustration and inability to properly sort waste",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fails to account for visitor's disability or language barrier",
+            "actor": "Kiosk's item recognition feature",
+            "direct_consequence": "Inaccurate or confusing guidance on waste sorting",
+            "emotional_or_friction_impact": "Increased contamination and decreased effectiveness of waste sorting",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6191818181818182,
+        "plausibility_score": 0.365875,
+        "supporting_evidence_ids": [
+          "psg_3eec578147f5360c"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_45_waste_sort_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_cd0cd244942b120dd3025359",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/www.dorwest.com",
+              "title_or_context": "Trustpilot (www.dorwest.com): Do not trust these liars i cannot…",
+              "content": "Do not trust these liars i cannot… Do not trust these liars i cannot believe they put highly toxic stuff in their products number one mistletoe is highly toxic and dangerous try looking it up thats in the Valerian and scullcap tabs and garlic is highly toxic for dogs aswell all vets say this thats in the greenleaf tabs also there is many more that dogs cant have in every single product you do and im shocked your out there making dogs sick and you no you are the lies saying its safe and have been aproved ive never heard such rubbish in my life you should be ashamed",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "d281a017b49abae5",
+              "harvested_at": "2026-11-16T14:01:48.911975Z"
+            },
+            {
+              "id": "psg_a7c1ed7b601bb079",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+              "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+              "content": "rge cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia Daily News) Apart from those workers, the machines are in charge — conveyor belts crisscross the 82,000-square-foot facility, which has an updated fire suppression system for those inevitable battery fires. Materials are separated automatically by shape, size, weight, dimensionality and material in a variety of ways. Magnets pull ferrous metals onto rotating wheels, glass is crushed and filtered out of the system, aluminum cans are shaken out of piles of paper, and a trommel (a huge rotating drum) separates two- and three-dimensional items. “This is pretty low-tech stuff, it’s just being creative,” Nelson said about the mechanical sorting systems. The 16 optical sorting machines on the floor are where the real innovation is happening, he added, calling the system “the Swiss Army knife of recycling.” Items fall onto accelerator belts and are spaced out before passing under a beam of bright light. Camera lenses observe the light waves that bounce off each object and read its “signature,” which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.48,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "b44595f047710d36",
+              "harvested_at": "2026-12-08T16:29:52.711342Z"
+            },
+            {
+              "id": "psg_3eec578147f5360c",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+              "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+              "content": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.43,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "b44595f047710d36",
+              "harvested_at": "2026-12-08T16:29:52.711389Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_cd0cd244942b120dd3025359",
+          "psg_a7c1ed7b601bb079",
+          "psg_3eec578147f5360c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_1",
+            "detail": "Unknown: Visitor is unsure about the kiosk's sorting recommendation. Direct consequence: Visitor does not follow the kiosk's sorting recommendation; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_1",
+            "detail": "Unknown: Kiosk provides incorrect sorting recommendation. Direct consequence: Visitor loses trust in the kiosk; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_45_waste_sort_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "psg_a7c1ed7b601bb079",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+              "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+              "content": "rge cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia Daily News) Apart from those workers, the machines are in charge — conveyor belts crisscross the 82,000-square-foot facility, which has an updated fire suppression system for those inevitable battery fires. Materials are separated automatically by shape, size, weight, dimensionality and material in a variety of ways. Magnets pull ferrous metals onto rotating wheels, glass is crushed and filtered out of the system, aluminum cans are shaken out of piles of paper, and a trommel (a huge rotating drum) separates two- and three-dimensional items. “This is pretty low-tech stuff, it’s just being creative,” Nelson said about the mechanical sorting systems. The 16 optical sorting machines on the floor are where the real innovation is happening, he added, calling the system “the Swiss Army knife of recycling.” Items fall onto accelerator belts and are spaced out before passing under a beam of bright light. Camera lenses observe the light waves that bounce off each object and read its “signature,” which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.48,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "b44595f047710d36",
+              "harvested_at": "2026-12-08T16:29:52.711342Z"
+            },
+            {
+              "id": "psg_3eec578147f5360c",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+              "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+              "content": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.43,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "b44595f047710d36",
+              "harvested_at": "2026-12-08T16:29:52.711389Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_a7c1ed7b601bb079",
+          "psg_3eec578147f5360c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_2",
+            "detail": "Unknown: Visitor is unfamiliar with the kiosk's sorting process. Direct consequence: Visitor is unsure about how to use the kiosk; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_2",
+            "detail": "Unknown: Kiosk does not provide clear instructions or feedback. Direct consequence: Visitor becomes frustrated and loses trust in the kiosk; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_45_waste_sort_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "psg_3eec578147f5360c",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+              "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+              "content": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.43,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "b44595f047710d36",
+              "harvested_at": "2026-12-08T16:29:52.711389Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_3eec578147f5360c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+            "detail": "Unknown: Fail to empty bins regularly. Direct consequence: Bins overflow, causing inaccurate fill sensing; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+            "detail": "Unknown: Neglect kiosk maintenance. Direct consequence: Camera and sensors become dirty or faulty; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+            "detail": "Unknown: Continue to use the kiosk despite its inaccuracy. Direct consequence: Waste is not sorted correctly, defeating the kiosk's purpose; Cited passage not supplied or step uncited",
+            "step_number": 3
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_45_waste_sort_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "psg_3eec578147f5360c",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+              "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+              "content": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.43,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "b44595f047710d36",
+              "harvested_at": "2026-12-08T16:29:52.711389Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_3eec578147f5360c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_4",
+            "detail": "Unknown: Fails to properly position item for camera recognition. Direct consequence: Camera misidentifies item type; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_4",
+            "detail": "Unknown: Receives incorrect sorting data from kiosk. Direct consequence: Increased time spent correcting sorting errors; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_45_waste_sort_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "psg_a7c1ed7b601bb079",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+              "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+              "content": "rge cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia Daily News) Apart from those workers, the machines are in charge — conveyor belts crisscross the 82,000-square-foot facility, which has an updated fire suppression system for those inevitable battery fires. Materials are separated automatically by shape, size, weight, dimensionality and material in a variety of ways. Magnets pull ferrous metals onto rotating wheels, glass is crushed and filtered out of the system, aluminum cans are shaken out of piles of paper, and a trommel (a huge rotating drum) separates two- and three-dimensional items. “This is pretty low-tech stuff, it’s just being creative,” Nelson said about the mechanical sorting systems. The 16 optical sorting machines on the floor are where the real innovation is happening, he added, calling the system “the Swiss Army knife of recycling.” Items fall onto accelerator belts and are spaced out before passing under a beam of bright light. Camera lenses observe the light waves that bounce off each object and read its “signature,” which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.48,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "b44595f047710d36",
+              "harvested_at": "2026-12-08T16:29:52.711342Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_a7c1ed7b601bb079"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_5",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_5",
+            "detail": "Unknown: Attempts to sort an item with leftovers or complex packaging. Direct consequence: The kiosk's camera fails to recognize the item; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_5",
+            "detail": "Unknown: Empties the bin and finds contaminated recyclables. Direct consequence: The custodian must manually sort the contaminated materials; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_6",
+        "assessment": {
+          "subject_id": "b50_45_waste_sort_prism_trajectory_6",
+          "evidence_items": [
+            {
+              "id": "psg_a7c1ed7b601bb079",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+              "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+              "content": "rge cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia Daily News) Apart from those workers, the machines are in charge — conveyor belts crisscross the 82,000-square-foot facility, which has an updated fire suppression system for those inevitable battery fires. Materials are separated automatically by shape, size, weight, dimensionality and material in a variety of ways. Magnets pull ferrous metals onto rotating wheels, glass is crushed and filtered out of the system, aluminum cans are shaken out of piles of paper, and a trommel (a huge rotating drum) separates two- and three-dimensional items. “This is pretty low-tech stuff, it’s just being creative,” Nelson said about the mechanical sorting systems. The 16 optical sorting machines on the floor are where the real innovation is happening, he added, calling the system “the Swiss Army knife of recycling.” Items fall onto accelerator belts and are spaced out before passing under a beam of bright light. Camera lenses observe the light waves that bounce off each object and read its “signature,” which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.48,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "b44595f047710d36",
+              "harvested_at": "2026-12-08T16:29:52.711342Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_a7c1ed7b601bb079"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_6",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_6",
+            "detail": "Unknown: Uses the kiosk to sort an item with leftovers or complex packaging. Direct consequence: The kiosk provides incorrect sorting guidance; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_6",
+            "detail": "Unknown: Chooses not to use the kiosk again due to frustration. Direct consequence: The kiosk is not used as intended; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_7",
+        "assessment": {
+          "subject_id": "b50_45_waste_sort_prism_trajectory_7",
+          "evidence_items": [
+            {
+              "id": "psg_3eec578147f5360c",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+              "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+              "content": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.43,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "b44595f047710d36",
+              "harvested_at": "2026-12-08T16:29:52.711389Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_3eec578147f5360c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_7",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_7",
+            "detail": "Unknown: Attempts to use the kiosk. Direct consequence: Fails to understand or navigate the kiosk's interface; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_45_waste_sort_prism_trajectory_7",
+            "detail": "Unknown: Fails to account for visitor's disability or language barrier. Direct consequence: Inaccurate or confusing guidance on waste sorting; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 14036,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2468,
+      "cumulative_evidence_tokens": 2468,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 77.412,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_45_waste_sort",
+      "product_name": "Smart Waste Sorting Kiosk",
+      "generated_at": "2026-12-08T16:30:53.455928Z",
+      "executive_summary": "5 assumptions supplied; 7 unique scenario hypotheses from 7 explored branches. 0/7 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_45_waste_sort_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Visitor is unsure about the kiosk's sorting recommendation. Direct consequence: Visitor does not follow the kiosk's sorting recommendation; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Kiosk provides incorrect sorting recommendation. Direct consequence: Visitor loses trust in the kiosk; Cited passage not supplied or step uncited\nb50_45_waste_sort_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Visitor is unfamiliar with the kiosk's sorting process. Direct consequence: Visitor is unsure about how to use the kiosk; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Kiosk does not provide clear instructions or feedback. Direct consequence: Visitor becomes frustrated and loses trust in the kiosk; Cited passage not supplied or step uncited\nb50_45_waste_sort_prism_trajectory_3: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fail to empty bins regularly. Direct consequence: Bins overflow, causing inaccurate fill sensing; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Neglect kiosk maintenance. Direct consequence: Camera and sensors become dirty or faulty; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Continue to use the kiosk despite its inaccuracy. Direct consequence: Waste is not sorted correctly, defeating the kiosk's purpose; Cited passage not supplied or step uncited\nb50_45_waste_sort_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fails to properly position item for camera recognition. Direct consequence: Camera misidentifies item type; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Receives incorrect sorting data from kiosk. Direct consequence: Increased time spent correcting sorting errors; Cited passage not supplied or step uncited\nb50_45_waste_sort_prism_trajectory_5: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Attempts to sort an item with leftovers or complex packaging. Direct consequence: The kiosk's camera fails to recognize the item; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Empties the bin and finds contaminated recyclables. Direct consequence: The custodian must manually sort the contaminated materials; Cited passage not supplied or step uncited\nb50_45_waste_sort_prism_trajectory_6: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Uses the kiosk to sort an item with leftovers or complex packaging. Direct consequence: The kiosk provides incorrect sorting guidance; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Chooses not to use the kiosk again due to frustration. Direct consequence: The kiosk is not used as intended; Cited passage not supplied or step uncited\nb50_45_waste_sort_prism_trajectory_7: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Attempts to use the kiosk. Direct consequence: Fails to understand or navigate the kiosk's interface; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fails to account for visitor's disability or language barrier. Direct consequence: Inaccurate or confusing guidance on waste sorting; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_45_waste_sort_5233a929_h_2",
+          "product_id": "b50_45_waste_sort",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Visitors will trust the kiosk's sorting recommendations and follow them.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_45_waste_sort_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_45_waste_sort_5233a929_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_45_waste_sort_5233a929_h_3",
+          "product_id": "b50_45_waste_sort",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "Custodians will regularly empty bins and maintain the kiosk to ensure accurate fill sensing and item recognition.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_45_waste_sort_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_45_waste_sort_5233a929_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_45_waste_sort_5233a929_h_1",
+          "product_id": "b50_45_waste_sort",
+          "category": "USER_BEHAVIOR",
+          "statement": "Visitors will properly position and present items for the camera to recognize.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_45_waste_sort_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_45_waste_sort_5233a929_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_45_waste_sort_5233a929_h_4",
+          "product_id": "b50_45_waste_sort",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_45_waste_sort_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_45_waste_sort_5233a929_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_45_waste_sort_5233a929_h_5",
+          "product_id": "b50_45_waste_sort",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Visitors with disabilities or language barriers can use the kiosk effectively.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_45_waste_sort_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_45_waste_sort_5233a929_h_5"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "psg_a7c1ed7b601bb079",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+          "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+          "content": "rge cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia Daily News) Apart from those workers, the machines are in charge — conveyor belts crisscross the 82,000-square-foot facility, which has an updated fire suppression system for those inevitable battery fires. Materials are separated automatically by shape, size, weight, dimensionality and material in a variety of ways. Magnets pull ferrous metals onto rotating wheels, glass is crushed and filtered out of the system, aluminum cans are shaken out of piles of paper, and a trommel (a huge rotating drum) separates two- and three-dimensional items. “This is pretty low-tech stuff, it’s just being creative,” Nelson said about the mechanical sorting systems. The 16 optical sorting machines on the floor are where the real innovation is happening, he added, calling the system “the Swiss Army knife of recycling.” Items fall onto accelerator belts and are spaced out before passing under a beam of bright light. Camera lenses observe the light waves that bounce off each object and read its “signature,” which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.48,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "b44595f047710d36",
+          "harvested_at": "2026-12-08T16:29:52.711342Z"
+        },
+        {
+          "id": "catalog_cd0cd244942b120dd3025359",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.trustpilot.com/review/www.dorwest.com",
+          "title_or_context": "Trustpilot (www.dorwest.com): Do not trust these liars i cannot…",
+          "content": "Do not trust these liars i cannot… Do not trust these liars i cannot believe they put highly toxic stuff in their products number one mistletoe is highly toxic and dangerous try looking it up thats in the Valerian and scullcap tabs and garlic is highly toxic for dogs aswell all vets say this thats in the greenleaf tabs also there is many more that dogs cant have in every single product you do and im shocked your out there making dogs sick and you no you are the lies saying its safe and have been aproved ive never heard such rubbish in my life you should be ashamed",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "d281a017b49abae5",
+          "harvested_at": "2026-11-16T14:01:48.911975Z"
+        },
+        {
+          "id": "psg_3eec578147f5360c",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+          "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+          "content": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.43,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "b44595f047710d36",
+          "harvested_at": "2026-12-08T16:29:52.711389Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_45_waste_sort_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_2",
+          "title": "Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting p",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Visitor is unsure about the kiosk's sorting recommendation",
+              "actor": "Visitor",
+              "direct_consequence": "Visitor does not follow the kiosk's sorting recommendation",
+              "emotional_or_friction_impact": "Ineffective waste sorting",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Kiosk provides incorrect sorting recommendation",
+              "actor": "Kiosk",
+              "direct_consequence": "Visitor loses trust in the kiosk",
+              "emotional_or_friction_impact": "Decreased user adoption",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.7349772727272728,
+          "plausibility_score": 0.3854772727272728,
+          "supporting_evidence_ids": [
+            "catalog_cd0cd244942b120dd3025359",
+            "psg_a7c1ed7b601bb079",
+            "psg_3eec578147f5360c"
+          ]
+        },
+        {
+          "id": "b50_45_waste_sort_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_2",
+          "title": "Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Visitor is unfamiliar with the kiosk's sorting process",
+              "actor": "Visitor",
+              "direct_consequence": "Visitor is unsure about how to use the kiosk",
+              "emotional_or_friction_impact": "Ineffective waste sorting",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Kiosk does not provide clear instructions or feedback",
+              "actor": "Kiosk",
+              "direct_consequence": "Visitor becomes frustrated and loses trust in the kiosk",
+              "emotional_or_friction_impact": "Decreased user adoption",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6349772727272727,
+          "plausibility_score": 0.2414772727272727,
+          "supporting_evidence_ids": [
+            "psg_a7c1ed7b601bb079",
+            "psg_3eec578147f5360c"
+          ]
+        },
+        {
+          "id": "b50_45_waste_sort_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_3",
+          "title": "Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fail to empty bins regularly",
+              "actor": "Custodians",
+              "direct_consequence": "Bins overflow, causing inaccurate fill sensing",
+              "emotional_or_friction_impact": "Kiosk's effectiveness is reduced",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Neglect kiosk maintenance",
+              "actor": "Custodians",
+              "direct_consequence": "Camera and sensors become dirty or faulty",
+              "emotional_or_friction_impact": "Item recognition accuracy decreases",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "Continue to use the kiosk despite its inaccuracy",
+              "actor": "Visitors",
+              "direct_consequence": "Waste is not sorted correctly, defeating the kiosk's purpose",
+              "emotional_or_friction_impact": "Kiosk's usefulness and trustworthiness are compromised",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.7422500000000001,
+          "plausibility_score": 0.365875,
+          "supporting_evidence_ids": [
+            "psg_3eec578147f5360c"
+          ]
+        },
+        {
+          "id": "b50_45_waste_sort_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_1",
+          "title": "Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decre",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to properly position item for camera recognition",
+              "actor": "Visitor",
+              "direct_consequence": "Camera misidentifies item type",
+              "emotional_or_friction_impact": "Incorrect sorting and potential contamination of recyclables",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Receives incorrect sorting data from kiosk",
+              "actor": "Custodian",
+              "direct_consequence": "Increased time spent correcting sorting errors",
+              "emotional_or_friction_impact": "Decreased efficiency and potential increase in labor costs",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.6837272727272727,
+          "plausibility_score": 0.30929772727272725,
+          "supporting_evidence_ids": [
+            "psg_3eec578147f5360c"
+          ]
+        },
+        {
+          "id": "b50_45_waste_sort_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_4",
+          "title": "The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination o",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to sort an item with leftovers or complex packaging",
+              "actor": "Visitor",
+              "direct_consequence": "The kiosk's camera fails to recognize the item",
+              "emotional_or_friction_impact": "The item is not sorted correctly, potentially contaminating recyclables",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Empties the bin and finds contaminated recyclables",
+              "actor": "Custodian",
+              "direct_consequence": "The custodian must manually sort the contaminated materials",
+              "emotional_or_friction_impact": "Increased labor costs and potential health risks for the custodian",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.6521136363636364,
+          "plausibility_score": 0.3715,
+          "supporting_evidence_ids": [
+            "psg_a7c1ed7b601bb079"
+          ]
+        },
+        {
+          "id": "b50_45_waste_sort_prism_trajectory_6",
+          "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_4",
+          "title": "The kiosk's item recognition feature is not effective in handling items with leftovers or complex packaging, leading to",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Uses the kiosk to sort an item with leftovers or complex packaging",
+              "actor": "Visitor",
+              "direct_consequence": "The kiosk provides incorrect sorting guidance",
+              "emotional_or_friction_impact": "The visitor becomes frustrated with the kiosk's performance",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Chooses not to use the kiosk again due to frustration",
+              "actor": "Visitor",
+              "direct_consequence": "The kiosk is not used as intended",
+              "emotional_or_friction_impact": "Reduced adoption and effectiveness of the kiosk",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.5484772727272726,
+          "plausibility_score": 0.25497727272727266,
+          "supporting_evidence_ids": [
+            "psg_a7c1ed7b601bb079"
+          ]
+        },
+        {
+          "id": "b50_45_waste_sort_prism_trajectory_7",
+          "trigger_assumption_id": "asm_b50_45_waste_sort_5233a929_h_5",
+          "title": "Visitors with disabilities or language barriers may struggle to use the Smart Waste Sorting Kiosk effectively.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to use the kiosk",
+              "actor": "Visitor with disability or language barrier",
+              "direct_consequence": "Fails to understand or navigate the kiosk's interface",
+              "emotional_or_friction_impact": "Frustration and inability to properly sort waste",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fails to account for visitor's disability or language barrier",
+              "actor": "Kiosk's item recognition feature",
+              "direct_consequence": "Inaccurate or confusing guidance on waste sorting",
+              "emotional_or_friction_impact": "Increased contamination and decreased effectiveness of waste sorting",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6191818181818182,
+          "plausibility_score": 0.365875,
+          "supporting_evidence_ids": [
+            "psg_3eec578147f5360c"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-7d7f2ea8815d46aea695",
+          "title": "Validate: Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting p",
+          "question_to_validate": "Under the supplied scenario \"Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting p\", how many of 10 completed controlled trials exhibit \"Visitor loses trust in the kiosk\" when testing the assumption \"Visitors will trust the kiosk's sorting recommendations and follow them.\"?",
+          "associated_trajectory_id": "b50_45_waste_sort_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Visitor loses trust in the kiosk\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-7d7f2ea8815d46aea695",
+            "target_assumption_id": "asm_b50_45_waste_sort_5233a929_h_2",
+            "title": "Proposed screening test: Visitors may not trust the kiosk's sorting recommendations due to lack of transparency or understanding of the sorting p",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Visitors will trust the kiosk's sorting recommendations and follow them.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor; event: Visitor is unsure about the kiosk's sorting recommendation; observe: Visitor does not follow the kiosk's sorting recommendation. 2. Actor: Kiosk; event: Kiosk provides incorrect sorting recommendation; observe: Visitor loses trust in the kiosk. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Visitor loses trust in the kiosk\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Visitor loses trust in the kiosk\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-7761b5c5a62bf21603ac",
+          "title": "Validate: Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.",
+          "question_to_validate": "Under the supplied scenario \"Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.\", how many of 10 completed controlled trials exhibit \"Visitor becomes frustrated and loses trust in the kiosk\" when testing the assumption \"Visitors will trust the kiosk's sorting recommendations and follow them.\"?",
+          "associated_trajectory_id": "b50_45_waste_sort_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Visitor becomes frustrated and loses trust in the kiosk\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-7761b5c5a62bf21603ac",
+            "target_assumption_id": "asm_b50_45_waste_sort_5233a929_h_2",
+            "title": "Proposed screening test: Visitors may not understand the kiosk's sorting process, leading to mistrust and non-compliance.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Visitors will trust the kiosk's sorting recommendations and follow them.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor; event: Visitor is unfamiliar with the kiosk's sorting process; observe: Visitor is unsure about how to use the kiosk. 2. Actor: Kiosk; event: Kiosk does not provide clear instructions or feedback; observe: Visitor becomes frustrated and loses trust in the kiosk. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Visitor becomes frustrated and loses trust in the kiosk\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Visitor becomes frustrated and loses trust in the kiosk\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-4c12b9daf42f12019d5f",
+          "title": "Validate: Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.",
+          "question_to_validate": "Under the supplied scenario \"Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.\", how many of 10 completed controlled trials exhibit \"Waste is not sorted correctly, defeating the kiosk's purpose\" when testing the assumption \"Custodians will regularly empty bins and maintain the kiosk to ensure accurate fill sensing and item recognition.\"?",
+          "associated_trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Waste is not sorted correctly, defeating the kiosk's purpose\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-4c12b9daf42f12019d5f",
+            "target_assumption_id": "asm_b50_45_waste_sort_5233a929_h_3",
+            "title": "Proposed screening test: Custodians may not regularly empty bins or maintain the kiosk, leading to inaccurate fill sensing and item recognition.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Custodians will regularly empty bins and maintain the kiosk to ensure accurate fill sensing and item recognition.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Custodians; event: Fail to empty bins regularly; observe: Bins overflow, causing inaccurate fill sensing. 2. Actor: Custodians; event: Neglect kiosk maintenance; observe: Camera and sensors become dirty or faulty. 3. Actor: Visitors; event: Continue to use the kiosk despite its inaccuracy; observe: Waste is not sorted correctly, defeating the kiosk's purpose. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Waste is not sorted correctly, defeating the kiosk's purpose\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Waste is not sorted correctly, defeating the kiosk's purpose\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-4f606c70517da7cb38e7",
+          "title": "Validate: Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decre",
+          "question_to_validate": "Under the supplied scenario \"Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decre\", how many of 10 completed controlled trials exhibit \"Increased time spent correcting sorting errors\" when testing the assumption \"Visitors will properly position and present items for the camera to recognize.\"?",
+          "associated_trajectory_id": "b50_45_waste_sort_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Increased time spent correcting sorting errors\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-4f606c70517da7cb38e7",
+            "target_assumption_id": "asm_b50_45_waste_sort_5233a929_h_1",
+            "title": "Proposed screening test: Visitors may not properly position and present items for the camera to recognize, leading to incorrect sorting and decre",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Visitors will properly position and present items for the camera to recognize.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor; event: Fails to properly position item for camera recognition; observe: Camera misidentifies item type. 2. Actor: Custodian; event: Receives incorrect sorting data from kiosk; observe: Increased time spent correcting sorting errors. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased time spent correcting sorting errors\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased time spent correcting sorting errors\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-1735e476e7528ef1fafd",
+          "title": "Validate: The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination o",
+          "question_to_validate": "Under the supplied scenario \"The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination o\", how many of 10 completed controlled trials exhibit \"The custodian must manually sort the contaminated materials\" when testing the assumption \"The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.\"?",
+          "associated_trajectory_id": "b50_45_waste_sort_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"The custodian must manually sort the contaminated materials\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-1735e476e7528ef1fafd",
+            "target_assumption_id": "asm_b50_45_waste_sort_5233a929_h_4",
+            "title": "Proposed screening test: The kiosk fails to recognize items with leftovers or complex packaging, leading to incorrect sorting and contamination o",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor; event: Attempts to sort an item with leftovers or complex packaging; observe: The kiosk's camera fails to recognize the item. 2. Actor: Custodian; event: Empties the bin and finds contaminated recyclables; observe: The custodian must manually sort the contaminated materials. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"The custodian must manually sort the contaminated materials\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"The custodian must manually sort the contaminated materials\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-a8e3d36a0f381934d9d8",
+          "title": "Validate: The kiosk's item recognition feature is not effective in handling items with leftovers or complex packaging, leading to",
+          "question_to_validate": "Under the supplied scenario \"The kiosk's item recognition feature is not effective in handling items with leftovers or complex packaging, leading to\", how many of 10 completed controlled trials exhibit \"The kiosk is not used as intended\" when testing the assumption \"The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.\"?",
+          "associated_trajectory_id": "b50_45_waste_sort_prism_trajectory_6",
+          "critical_metric": "Trials exhibiting \"The kiosk is not used as intended\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-a8e3d36a0f381934d9d8",
+            "target_assumption_id": "asm_b50_45_waste_sort_5233a929_h_4",
+            "title": "Proposed screening test: The kiosk's item recognition feature is not effective in handling items with leftovers or complex packaging, leading to",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor; event: Uses the kiosk to sort an item with leftovers or complex packaging; observe: The kiosk provides incorrect sorting guidance. 2. Actor: Visitor; event: Chooses not to use the kiosk again due to frustration; observe: The kiosk is not used as intended. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"The kiosk is not used as intended\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"The kiosk is not used as intended\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-69d2cdd8c45903b20353",
+          "title": "Validate: Visitors with disabilities or language barriers may struggle to use the Smart Waste Sorting Kiosk effectively.",
+          "question_to_validate": "Under the supplied scenario \"Visitors with disabilities or language barriers may struggle to use the Smart Waste Sorting Kiosk effectively.\", how many of 10 completed controlled trials exhibit \"Inaccurate or confusing guidance on waste sorting\" when testing the assumption \"Visitors with disabilities or language barriers can use the kiosk effectively.\"?",
+          "associated_trajectory_id": "b50_45_waste_sort_prism_trajectory_7",
+          "critical_metric": "Trials exhibiting \"Inaccurate or confusing guidance on waste sorting\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-69d2cdd8c45903b20353",
+            "target_assumption_id": "asm_b50_45_waste_sort_5233a929_h_5",
+            "title": "Proposed screening test: Visitors with disabilities or language barriers may struggle to use the Smart Waste Sorting Kiosk effectively.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Visitors with disabilities or language barriers can use the kiosk effectively.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Visitor with disability or language barrier; event: Attempts to use the kiosk; observe: Fails to understand or navigate the kiosk's interface. 2. Actor: Kiosk's item recognition feature; event: Fails to account for visitor's disability or language barrier; observe: Inaccurate or confusing guidance on waste sorting. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Inaccurate or confusing guidance on waste sorting\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Inaccurate or confusing guidance on waste sorting\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_45_waste_sort_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_45_waste_sort_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_45_waste_sort_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_45_waste_sort_prism_trajectory_5",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_45_waste_sort_prism_trajectory_6",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_45_waste_sort_prism_trajectory_7",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_cd0cd244942b120dd3025359",
+        "source_url": "https://www.trustpilot.com/review/www.dorwest.com",
+        "title": "Trustpilot (www.dorwest.com): Do not trust these liars i cannot…",
+        "exact_text": "Do not trust these liars i cannot… Do not trust these liars i cannot believe they put highly toxic stuff in their products number one mistletoe is highly toxic and dangerous try looking it up thats in the Valerian and scullcap tabs and garlic is highly toxic for dogs aswell all vets say this thats in the greenleaf tabs also there is many more that dogs cant have in every single product you do and im shocked your out there making dogs sick and you no you are the lies saying its safe and have been aproved ive never heard such rubbish in my life you should be ashamed",
+        "content_hash": "edbee45fd9722f14e155a2a02711658deeb29344c3c80dbe757a750f8027b61f",
+        "fetched_at": "2026-12-08T16:29:59.629088Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      },
+      {
+        "passage_id": "psg_a7c1ed7b601bb079",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "rge cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia Daily News) Apart from those workers, the machines are in charge — conveyor belts crisscross the 82,000-square-foot facility, which has an updated fire suppression system for those inevitable battery fires. Materials are separated automatically by shape, size, weight, dimensionality and material in a variety of ways. Magnets pull ferrous metals onto rotating wheels, glass is crushed and filtered out of the system, aluminum cans are shaken out of piles of paper, and a trommel (a huge rotating drum) separates two- and three-dimensional items. “This is pretty low-tech stuff, it’s just being creative,” Nelson said about the mechanical sorting systems. The 16 optical sorting machines on the floor are where the real innovation is happening, he added, calling the system “the Swiss Army knife of recycling.” Items fall onto accelerator belts and are spaced out before passing under a beam of bright light. Camera lenses observe the light waves that bounce off each object and read its “signature,” which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.705374Z",
+        "relevance_score": 0.48,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "battery, ble",
+        "token_count": 320,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_3eec578147f5360c",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.703888Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 319,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_3eec578147f5360c",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+        "content_hash": "367c7f9e36f53531152b91c95be0e39ccec0a16adeed8b1a6e8095ec302579cb",
+        "fetched_at": "2026-12-08T16:30:14.749108Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_3eec578147f5360c",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+        "content_hash": "367c7f9e36f53531152b91c95be0e39ccec0a16adeed8b1a6e8095ec302579cb",
+        "fetched_at": "2026-12-08T16:30:23.913471Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_a7c1ed7b601bb079",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "rge cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia Daily News) Apart from those workers, the machines are in charge — conveyor belts crisscross the 82,000-square-foot facility, which has an updated fire suppression system for those inevitable battery fires. Materials are separated automatically by shape, size, weight, dimensionality and material in a variety of ways. Magnets pull ferrous metals onto rotating wheels, glass is crushed and filtered out of the system, aluminum cans are shaken out of piles of paper, and a trommel (a huge rotating drum) separates two- and three-dimensional items. “This is pretty low-tech stuff, it’s just being creative,” Nelson said about the mechanical sorting systems. The 16 optical sorting machines on the floor are where the real innovation is happening, he added, calling the system “the Swiss Army knife of recycling.” Items fall onto accelerator belts and are spaced out before passing under a beam of bright light. Camera lenses observe the light waves that bounce off each object and read its “signature,” which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can",
+        "content_hash": "a53e154435b4a3a8c543880185ef08acb3165631878759fee61eee52a46853bd",
+        "fetched_at": "2026-12-08T16:30:31.514882Z",
+        "relevance_score": 0.48,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_3eec578147f5360c",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+        "content_hash": "367c7f9e36f53531152b91c95be0e39ccec0a16adeed8b1a6e8095ec302579cb",
+        "fetched_at": "2026-12-08T16:30:45.906921Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "cascadiadaily.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_4f10ae9d4308c7e6",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "cade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newest in the region, it’s outfitted with what WM education and outreach coordinator Logan Nelson calls “the bleeding edge” of recycling technology. A 2023 WM recycling facility overhaul incorporated volumetric scanning and optical sorting to improve efficiency and increase the amount of material diverted. (Julia Tellman/Cascadia Daily News) The 2023 facility overhaul cost $40 million and incorporated intelligent sorting technology that eliminated much of the manual labor once common in recycling sorting facilities. MRF workers have much higher rates of nonfatal injury and illness than the general workforce. Sorting by hand in the loud, dusty work environment poses numerous hazards, including accidental needle sticks or glass cuts, the use of heavy machinery and fires caused by improper disposal of batteries. Now the MRF is staffed by 45 employees, most of whom simply monitor the system or perform maintenance. Only a few workers manually sort near the beginning of the operation, removing large cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.704600Z",
+        "relevance_score": 0.38,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 308,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_e73d62a952b92c4f",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can even be used to determine different kinds of plastic, which have different resale values. One final pass through a sorter at the end of the line ensures that as many recyclables as possible are retained instead of being landfilled. Advertisement Camera lenses observe the light waves that bounce off each recycled object and read its “signature,” which determines its material makeup. (Julia Tellman/Cascadia Daily News) Decreased ‘residuals’ to landfill At Cascade Recycling Center, WM processes recycling from King, Snohomish, Skagit and Island counties, as well as a small portion of Whatcom’s recycling, delivered by Lautenbach Recycling. The facility currently receives between 525-575 tons of material daily — around 325 dump trucks coming in and out per day — with the capacity to handle another 100 tons. Twenty trucks a day leave the MRF with baled material to be sold for various uses. The Woodinville recycling facility currently receives between 525-575 tons of material a day. (Julia Tellman/Cascadia Daily News) Before the facility renovation, WM was trucking between five to seven loads per day of “residuals,” i.e. nonrecyclable trash, to the landfill. Residuals could be anything fr",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.706097Z",
+        "relevance_score": 0.36,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 316,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_2bbe792591874512",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "llman/Cascadia Daily News) Before the facility renovation, WM was trucking between five to seven loads per day of “residuals,” i.e. nonrecyclable trash, to the landfill. Residuals could be anything from garden hoses to shoes to food-contaminated cardboard. Now, with more sophisticated sorting abilities, that number has dropped to one to three trucks of trash a day. “We’re incentivized to recycle as much as possible, in order to minimize our landfilling cost,” Nelson said. “You look around at this facility and it’s pretty hard to think, ‘We’re just loading up plastic and dumping it in the ocean.'” WM Communications Manager Patrick McCarthy listed some of the end markets in an email to CDN. Water bottles can be used for new carpet or fleece-type clothing; tin cans are recycled into rebar; aluminum cans and glass bottles are melted down to continue serving the same purpose; and some plastics can be made into rigid plastic products like buckets, laundry baskets and storage bins. Between 2022 and 2023, WM increased the amount of plastic material recovered by 10%. “It’s also important to note that WM sends all plastic recyclables to end markets in North America,” McCarthy said. “That’s WM policy, in response to concerns about plastic in the environment.” A major issue at the facility is plastic bags and film, which invariably find their way into the recycling stream even though they",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.706885Z",
+        "relevance_score": 0.32,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 328,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_256f0b0efda8347a",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "esses that are going to recycle these products, it’s wonderful to see,” she said. Around seven years ago, when China started banning the importation of some types of waste and set strict contamination limits on recyclable materials, recyclers scrambled to find domestic markets for all the materials they once sent overseas. “I think when Asia as a whole started rejecting us sending the bulk of our recycling there, so many people thought that it stopped and hadn’t picked back up,” Hutton said. “It was really nice to see that it’s happening, it’s happening efficiently.” McCarthy said that the demand for recycled materials has grown significantly over the past several years. The local market for recovered paper and paperboard in particular has increased thanks to an uptick in the use of recycled paper content and the growth in e-commerce. WM will offer a virtual tour of its MRF at noon on July 26. (Julia Tellman/Cascadia Daily News) WM’s “Recycle Right” message to customers is to make sure recyclables are empty, clean and loose — that means no food items, no liquid and no plastic bags. As part of its outreach program, WM is offering a virtual tour of Cascade Recycling Center at noon on Friday, July 26. (Register at wmnorthwest.com.) “What we do in our homes, at school and at work directly shapes the success of local recycling programs,” McCarthy said. “For a community, the foundati",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.709152Z",
+        "relevance_score": 0.32,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 330,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_0103db830f2ecda3",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "Friday, July 26. (Register at wmnorthwest.com.) “What we do in our homes, at school and at work directly shapes the success of local recycling programs,” McCarthy said. “For a community, the foundation for a healthy recycling program is education.” Hutton agreed: “I think that education really stands as our biggest pinch point.” Historically, Sustainable Connections has focused its outreach efforts on helping businesses cut down on how much waste they produce, but Hutton said the organization is pivoting to general education, with a social marketing campaign launching later this summer that will target regular contaminants in recycling. Next year’s focus will be on compostables, in tandem with the beginning of compulsory curbside organics collection in Bellingham. Right now every city, county and curbside collector has its own list of what’s recyclable locally, depending on facility capabilities, cost considerations and commodity markets. In Whatcom County, the Waste Wise portal provides local information on what’s recyclable. “My biggest hope and dream is one coordinated list of recycled materials,” Hutton said. “That way, no matter where you went, you knew how to recycle, across Washington state.” Future installments of Diverted will explore C&D (construction and demolition recycling) and commercial composting. Julia Tellman writes about civic issues and anything else that h",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.709890Z",
+        "relevance_score": 0.32,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 315,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_a12c7b3df48f9a4d",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "cycling Partnership, but there may be more demand in the future. In 2022, WM acquired a controlling interest in Natura PCR, which produces resin pellets made from post-consumer plastic including film. Trex, a company that produces alternative decking materials, is one of the leading recyclers of plastic film but has high quality standards. (In Whatcom County, SSC accepts plastic film and bags at its drop-off center on 1001 Roeder Ave. in Bellingham.) Sharing the message WM gave a facility tour on June 20 to a Whatcom County group that included industry representatives, county employees, business owners and the nonprofit Sustainable Connections. WM gave a facility tour to Whatcom County representatives in June. (Julia Tellman/Cascadia Daily News) Brandi Hutton, the assistant manager of Sustainable Connections’ Toward Zero Waste program, has toured four MRFs this year alone. She observed that each facility has a different workflow and somewhat different technologies driving processing. But in general, her takeaway has been that recycling is working. “Seeing it firsthand, seeing how passionate individuals are, and seeing how many bales and trucks a day are getting shipped out to businesses that are going to recycle these products, it’s wonderful to see,” she said. Around seven years ago, when China started banning the importation of some types of waste and set strict contamination",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.708383Z",
+        "relevance_score": 0.27,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 314,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_02df4cee10b587a1",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "M policy, in response to concerns about plastic in the environment.” A major issue at the facility is plastic bags and film, which invariably find their way into the recycling stream even though they are not accepted by single-stream curbside haulers. Product wrap, newspaper sleeves, produce bags and Ziplocs frequently get tangled in the sorting equipment, belts and drums at the MRF and can even force operations to temporarily shut down. Pulling bags or film out of machinery is a dangerous task. “There’s a maintenance cost and labor cost in the time it takes to deal with film and bags,” Nelson said. “We get it out but it’s a pain.” At Cascade Recycling Center, vacuum nozzles throughout the facility suck bags and film out of the recycling stream and send them speeding through pipes overhead at 60 mph, but still many bags make their way through the sorters. WM outreach coordinator Logan Nelson shows a tour group that strange things can end up in recycling bins. (Julia Tellman/Cascadia Daily News) WM is currently baling those errant bags, in hopes of one day finding a market for them. The supply of recycled film and bags outstrips the demand, according to the national nonprofit The Recycling Partnership, but there may be more demand in the future. In 2022, WM acquired a controlling interest in Natura PCR, which produces resin pellets made from post-consumer plastic including film.",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.707646Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 322,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_780dfad506a1c653",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "Washington state.” Future installments of Diverted will explore C&D (construction and demolition recycling) and commercial composting. Julia Tellman writes about civic issues and anything else that happens to cross her desk; contact her at juliatellman@cascadiadaily.com; 360-922-3090 ext. 107. Advertisement Have a news tip? Email newstips@cascadiadaily.com or Call/Text 360-922-3092 Print Replica Digital replicas of our print editions are published every Friday. Read the Print Replica CDN Newsletters Sign up for Cascadia Daily News newsletters to get the latest updates directly to your inbox. Sign up Latest stories Government Economic study will dig into what’s ailing Bellingham businesses Council is hearing of ‘brutal’ challenges downtown. What will the… Dec. 7, 2026 9:00 p.m. Education Federal tax credit could bring millions to WA students if governor opts in Opponents worry credit will further incentivize moves to private ed.… Dec. 7, 2026 4:46 p.m. WTD? What’s the Deal With: The Hovander Demonstration Gardens? Historic farmhouse hosts 12 separate gardens, including one with 70… Dec. 6, 2026 9:00 p.m. Sections News Opinion Sports & Rec Living Magazine: Cascadia Daily Life Classifieds Sponsored content News Opinion Sports & Rec Living Magazine: Cascadia Daily Life Classifieds Sponsored content About Who we are Contact us Media coverage Announcements CDN jobs FAQ Ethics guidel",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.710660Z",
+        "relevance_score": 0.14,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 322,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_7afb1da02d0d9672",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "i to Sea Living Close Living Open Living Discover Arts & entertainment Food & drink Music Books Visual art Gardening Travel Profiles Community Arts & entertainment Food & drink Music Books Visual art Gardening Travel Profiles Community Event Listings The A-List Music calendar Theater calendar Local events CDN events The A-List Music calendar Theater calendar Local events CDN events Magazine Sponsored Content Close Sponsored Content Open Sponsored Content Topics Arts & Entertainment Community Environment Health Local Events Services Arts & Entertainment Community Environment Health Local Events Services Classifieds Close Classifieds Open Classifieds Sections Legal Notices Obituaries Job Openings For Sale/Rent Special Announcements Legal Notices Obituaries Job Openings For Sale/Rent Special Announcements About & Events Close About & Events Open About & Events Who we are About us Contact Newsroom staff Our impact Announcements Inside CDN About us Contact Newsroom staff Our impact Announcements Inside CDN Community Local events CDN events Photo galleries Civic Calendar Local events CDN events Photo galleries Civic Calendar Support CDN Close Support CDN Open Support CDN Support CDN Subscribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Lear",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.703138Z",
+        "relevance_score": 0.09,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 293,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_44d063f1c18bd0fc",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "Advertisement Dec. 4 E-Edition Log in Search News Close News Open News Topics Latest News Business Crime & courts Education Elections Environment Flooding Government Health Immigration News obituaries Latest News Business Crime & courts Education Elections Environment Flooding Government Health Immigration News obituaries Regions Whatcom County Skagit County Local State Northwest Nation & world Whatcom County Skagit County Local State Northwest Nation & world Other Special projects Free from CDN Special projects Free from CDN Opinion Close Opinion Open Opinion Read Letters to the editor Guest commentaries Citizens Agenda Columns Letters to the editor Guest commentaries Citizens Agenda Columns Your Voice Submit a letter Submit a guest commentary Contact us Submit a letter Submit a guest commentary Contact us Sports & Rec Close Sports & Rec Open Sports & Rec Coverage Prep College Professional World Cup Sports calendar Photo galleries CDN documentary: “Respect the Rez” Prep College Professional World Cup Sports calendar Photo galleries CDN documentary: “Respect the Rez” Activities Outdoors Get Outside! Recreation Rec calendar Ski to Sea Outdoors Get Outside! Recreation Rec calendar Ski to Sea Living Close Living Open Living Discover Arts & entertainment Food & drink Music Books Visual art Gardening Travel Profiles Community Arts & entertainment Food & drink Music Books Visual art",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.702554Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 294,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_fa242cbecaa0a804",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "fieds Sponsored content News Opinion Sports & Rec Living Magazine: Cascadia Daily Life Classifieds Sponsored content About Who we are Contact us Media coverage Announcements CDN jobs FAQ Ethics guidelines Who we are Contact us Media coverage Announcements CDN jobs FAQ Ethics guidelines Policies Reporting on crime Artificial intelligence (AI) Social media Privacy Advertising Sponsored content Advocacy/Political ads Reporting on crime Artificial intelligence (AI) Social media Privacy Advertising Sponsored content Advocacy/Political ads Advertising Print Calendar Monthly Digital Events Calendar Classifieds Ads Magazine Ads Media Kit Request Obituary Legal/Public Notice Special Announcement Print Calendar Monthly Digital Events Calendar Classifieds Ads Magazine Ads Media Kit Request Obituary Legal/Public Notice Special Announcement Account Log in My account Subscription offers Donate E-edition Customer support Log in My account Subscription offers Donate E-edition Customer support Connect Contact us Send a news tip Submit a letter Contact us Send a news tip Submit a letter Sign up for newsletters Advertisement Copyright © 2026 Cascadia Daily News Terms of service Where to buy a print paper Cascadia One Pass",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.711184Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 256,
+        "source_domain": "cascadiadaily.com"
+      },
+      {
+        "passage_id": "psg_82e84286d5e8e8f2",
+        "source_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "exact_text": "aper Cascadia One Pass",
+        "content_hash": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "fetched_at": "2026-12-08T16:29:52.711262Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 5,
+        "source_domain": "cascadiadaily.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Visitor is unsure about the kiosk's sorting recommendation. Direct consequence: Visitor does not follow the kiosk's sorting recommendation",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Kiosk provides incorrect sorting recommendation. Direct consequence: Visitor loses trust in the kiosk",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Visitor is unfamiliar with the kiosk's sorting process. Direct consequence: Visitor is unsure about how to use the kiosk",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Kiosk does not provide clear instructions or feedback. Direct consequence: Visitor becomes frustrated and loses trust in the kiosk",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Fail to empty bins regularly. Direct consequence: Bins overflow, causing inaccurate fill sensing",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Neglect kiosk maintenance. Direct consequence: Camera and sensors become dirty or faulty",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_3",
+        "step_number": 3,
+        "claim": "Continue to use the kiosk despite its inaccuracy. Direct consequence: Waste is not sorted correctly, defeating the kiosk's purpose",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Fails to properly position item for camera recognition. Direct consequence: Camera misidentifies item type",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Receives incorrect sorting data from kiosk. Direct consequence: Increased time spent correcting sorting errors",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Attempts to sort an item with leftovers or complex packaging. Direct consequence: The kiosk's camera fails to recognize the item",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Empties the bin and finds contaminated recyclables. Direct consequence: The custodian must manually sort the contaminated materials",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_6",
+        "step_number": 1,
+        "claim": "Uses the kiosk to sort an item with leftovers or complex packaging. Direct consequence: The kiosk provides incorrect sorting guidance",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_6",
+        "step_number": 2,
+        "claim": "Chooses not to use the kiosk again due to frustration. Direct consequence: The kiosk is not used as intended",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_7",
+        "step_number": 1,
+        "claim": "Attempts to use the kiosk. Direct consequence: Fails to understand or navigate the kiosk's interface",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_45_waste_sort_prism_trajectory_7",
+        "step_number": 2,
+        "claim": "Fails to account for visitor's disability or language barrier. Direct consequence: Inaccurate or confusing guidance on waste sorting",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 2,
+    "analogous_evidence_count": 5,
+    "pool_queries": [
+      {
+        "query": "Smart Waste Sorting Kiosk Visitors will trust the kiosk's sorting recommendations and follow them.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Smart Waste Sorting Kiosk Custodians will regularly empty bins and maintain the kiosk to ensure accurate fill sensing and item recognition.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Smart Waste Sorting Kiosk Visitors will properly position and present items for the camera to recognize.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Smart Waste Sorting Kiosk The kiosk can handle items with leftovers or complex packaging that may not be recognized by the camera.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Smart Waste Sorting Kiosk Visitors with disabilities or language barriers can use the kiosk effectively.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_cd0cd244942b120dd3025359",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.trustpilot.com/review/www.dorwest.com",
+        "title_or_context": "Trustpilot (www.dorwest.com): Do not trust these liars i cannot…",
+        "content": "Do not trust these liars i cannot… Do not trust these liars i cannot believe they put highly toxic stuff in their products number one mistletoe is highly toxic and dangerous try looking it up thats in the Valerian and scullcap tabs and garlic is highly toxic for dogs aswell all vets say this thats in the greenleaf tabs also there is many more that dogs cant have in every single product you do and im shocked your out there making dogs sick and you no you are the lies saying its safe and have been aproved ive never heard such rubbish in my life you should be ashamed",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "d281a017b49abae5",
+        "harvested_at": "2026-11-16T14:01:48.911975Z"
+      },
+      {
+        "id": "psg_3eec578147f5360c",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "content": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.43,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "b44595f047710d36",
+        "harvested_at": "2026-12-08T16:29:52.711389Z"
+      },
+      {
+        "id": "psg_a7c1ed7b601bb079",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title_or_context": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "content": "rge cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia Daily News) Apart from those workers, the machines are in charge — conveyor belts crisscross the 82,000-square-foot facility, which has an updated fire suppression system for those inevitable battery fires. Materials are separated automatically by shape, size, weight, dimensionality and material in a variety of ways. Magnets pull ferrous metals onto rotating wheels, glass is crushed and filtered out of the system, aluminum cans are shaken out of piles of paper, and a trommel (a huge rotating drum) separates two- and three-dimensional items. “This is pretty low-tech stuff, it’s just being creative,” Nelson said about the mechanical sorting systems. The 16 optical sorting machines on the floor are where the real innovation is happening, he added, calling the system “the Swiss Army knife of recycling.” Items fall onto accelerator belts and are spaced out before passing under a beam of bright light. Camera lenses observe the light waves that bounce off each object and read its “signature,” which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.48,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "b44595f047710d36",
+        "harvested_at": "2026-12-08T16:29:52.711342Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_a7c1ed7b601bb079",
+        "query": "smart recycling bin reviews complaints false sorting recommendations",
+        "requested_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "excerpt": "rge cardboard boxes and obvious nonrecyclable items, such as couch cushions, from the stream. Only a few workers manually sort, removing large items from the recycling stream. (Julia Tellman/Cascadia Daily News) Apart from those workers, the machines are in charge — conveyor belts crisscross the 82,000-square-foot facility, which has an updated fire suppression system for those inevitable battery fires. Materials are separated automatically by shape, size, weight, dimensionality and material in a variety of ways. Magnets pull ferrous metals onto rotating wheels, glass is crushed and filtered out of the system, aluminum cans are shaken out of piles of paper, and a trommel (a huge rotating drum) separates two- and three-dimensional items. “This is pretty low-tech stuff, it’s just being creative,” Nelson said about the mechanical sorting systems. The 16 optical sorting machines on the floor are where the real innovation is happening, he added, calling the system “the Swiss Army knife of recycling.” Items fall onto accelerator belts and are spaced out before passing under a beam of bright light. Camera lenses observe the light waves that bounce off each object and read its “signature,” which determines its material makeup. Sixteen times a second, the computer targets jets of compressed air at the objects to shoot them over a divider wall in the proper direction. Optical sorting can",
+        "fetched_at": "2026-12-08T16:29:52.705374+00:00",
+        "text_sha256": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_3eec578147f5360c",
+        "query": "smart recycling bin reviews complaints false sorting recommendations",
+        "requested_url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "url": "https://www.cascadiadaily.com/2024/jul/10/intelligent-robotic-sorting-cuts-landfill-waste-risk-to-human-workers/",
+        "title": "[Direct] Intelligent robotic sorting cuts landfill waste, risk to human workers | Cascadia Daily News",
+        "excerpt": "cribe Donate Advertise More CDN Sign up for newsletters E-Edition CDN podcast CDN events Follow us on social media Search For the Health of Our Community: Help fund healthcare reporter Owen Racer Learn more How do you use and rate our content? Take Survey Subscribe Today News | Local | Environment | Diverted Diverted Intelligent robotic sorting cuts landfill waste, risk to human workers Even in 'facility of the future,' plastic bags are still a problem July 10, 2024 10:00 p.m. Recycling travels on conveyer belts June 20 at the Cascade Recycling Center in Woodinville. The center is called a material recovery facility \"of the future\" due to its automated sorting systems. (Julia Tellman/Cascadia Daily News) By Julia Tellman Local News Reporter No Q&A content found. Editor’s Note: Diverted: Tracing the path of recycling in Whatcom County is a multipart series that follows waste from curbside to commodity market. Find previous stories here. Much of Bellingham’s comingled recycling, the unsorted material collected by Sanitary Service Company in the newly introduced single tote, travels south in semitrailers to a state-of-the-art material recovery facility, or MRF, in Woodinville. The Cascade Recycling Center, operated by the national corporation WM (formerly Waste Management), is called a “MRF of the future” after a major renovation to automate and refine its sorting abilities. Newes",
+        "fetched_at": "2026-12-08T16:29:52.703888+00:00",
+        "text_sha256": "c51cd6edfaf3fdc3fbca18c89296a10a9586f38c0ce6374ac421da3afcb96f09",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "smart recycling bin reviews complaints false sorting recommendations",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "smart recycling bin complaints false sorting visitor trust issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Visitors will trust the kiosk's sorting recommendations and follow them. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://wdfsmartbin.com/industrynews/advantages-and-disadvantages-of-smart-waste-bins.html",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_35_childcare_exchange",
+  "product_name": "Parent Childcare Exchange",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_35_childcare_exchange\", \"risks\": [{\"rank\": 1, \"title\": \"Identity verification passing for a person who is a risk to children\", \"trigger\": \"A participating adult passes document-based identity verification but has a criminal history relevant to child safety that the platform does not check\", \"mechanism\": \"The brief lists identity verification as checking 'current identity documents' but does not describe criminal background screening; document verification confirms who someone is, not whether they are safe to care for children; a person with a history of child abuse or relevant offenses could pass ID checks and gain access to children through the platform\", \"user_or_operator_consequence\": \"A child is harmed in the care of an adult who should not have been admitted to the platform; operator faces catastrophic legal liability, regulatory action, and permanent reputational damage; participating families lose trust entirely\", \"assumptions\": [\"The identity verification feature is limited to document authenticity and does not include a criminal background check through a recognized screening service\"], \"validation_test\": \"Review the verification workflow end-to-end; confirm whether a criminal background check is run, which database it queries, how frequently it is refreshed, and whether it covers the jurisdictions where the platform operates\"}, {\"rank\": 2, \"title\": \"Last-minute cancellation leaving a child without arranged care\", \"trigger\": \"A parent offering care cancels a confirmed booking shortly before pickup, particularly in a last-minute emergency booking scenario\", \"mechanism\": \"The brief notes that bookings include last-minute emergencies; if a carer cancels with little notice and no automatic reassignment exists, the parent seeking care has no fallback; credit-ledger penalties for cancellation do not solve the immediate care gap\", \"user_or_operator_consequence\": \"Parent misses work, an appointment, or another commitment; child is left without care; in an emergency context (medical, work crisis) the impact is severe; parent loses confidence in the platform as a reliable safety net\", \"assumptions\": [\"The platform does not maintain a waitlist of available carers or a guaranteed backup-carer mechanism for confirmed bookings\"], \"validation_test\": \"Create a confirmed booking and have the carer cancel 30 minutes before the agreed time; measure how long it takes the platform to surface an alternative carer and whether a confirmed replacement is offered before the originally scheduled pickup time\"}, {\"rank\": 3, \"title\": \"Allergy or medical information not reaching the carer\", \"trigger\": \"A child has a severe allergy or medical condition that the carer is unaware of because the platform does not surface it prominently at booking confirmation\", \"mechanism\": \"The brief acknowledges that children may have allergies or pickup restrictions but does not describe a structured mechanism for communicating this to the carer before the session; a carer who offers a snack or allows an allergen exposure in the absence of this information creates a medical emergency\", \"user_or_operator_consequence\": \"Child has an allergic reaction or medical episode during care; carer may not know to administer an EpiPen or who to call; operator faces liability for a foreseeable gap in information transfer\", \"assumptions\": [\"Child health and allergy information must be entered by the parent and is not automatically presented to the carer at or before booking confirmation\"], \"validation_test\": \"Create a child profile with a severe nut allergy and book a care session; verify at what point in the workflow the carer is shown the allergy information, whether they are required to acknowledge it, and whether they can access it during the care session without returning to the app\"}, {\"rank\": 4, \"title\": \"Credit ledger manipulation through false cancellation recording\", \"trigger\": \"One party reports a care session as cancelled when it was completed, or as completed when it was cancelled, to manipulate credit balances\", \"mechanism\": \"The credit ledger depends on accurate cancellation records; if only one party's report is used to close a session, the other party has an incentive to misreport to avoid losing credits or to gain them; without dual confirmation or an independent timestamp, the system is gameable\", \"user_or_operator_consequence\": \"Carers who provide legitimate sessions lose credits they are owed; parents who cancel drain credits without consequence; the economic fairness that sustains the exchange erodes and participants disengage\", \"assumptions\": [\"Session completion and cancellation are recorded based on a single party's input without requiring confirmation from the other party\"], \"validation_test\": \"Complete a care session and have the carer report it as cancelled; observe whether the platform requires the parent to confirm the cancellation before credits are adjusted, and whether a dispute mechanism exists to restore credits when records conflict\"}, {\"rank\": 5, \"title\": \"Local regulatory non-compliance for informal childcare\", \"trigger\": \"The platform operates in a jurisdiction that requires registered childminders, licensed facilities, or specific adult-to-child ratios for any compensated or reciprocal childcare arrangement\", \"mechanism\": \"The brief acknowledges that local rules differ; reciprocal care with a credit system may be classified as compensated childcare in some jurisdictions, requiring registration, insurance, and inspection; operating outside these requirements exposes participants and the operator to regulatory action\", \"user_or_operator_consequence\": \"Participants face fines or orders to stop; operator receives a cease-and-desist or is required to register as a childcare agency; families who relied on the platform must find alternatives abruptly\", \"assumptions\": [\"The platform launches without a jurisdiction-specific legal review of whether its credit-exchange model constitutes regulated childcare in each operating area\"], \"validation_test\": \"Obtain a legal opinion for each target jurisdiction on whether a time-credit childcare exchange triggers childcare registration requirements; test whether the platform's current operating model and terms of service are compliant or whether structural changes are required before launch\"}]}",
+  "parsed_json": {
+    "product_id": "b50_35_childcare_exchange",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Identity verification passing for a person who is a risk to children",
+        "trigger": "A participating adult passes document-based identity verification but has a criminal history relevant to child safety that the platform does not check",
+        "mechanism": "The brief lists identity verification as checking 'current identity documents' but does not describe criminal background screening; document verification confirms who someone is, not whether they are safe to care for children; a person with a history of child abuse or relevant offenses could pass ID checks and gain access to children through the platform",
+        "user_or_operator_consequence": "A child is harmed in the care of an adult who should not have been admitted to the platform; operator faces catastrophic legal liability, regulatory action, and permanent reputational damage; participating families lose trust entirely",
+        "assumptions": [
+          "The identity verification feature is limited to document authenticity and does not include a criminal background check through a recognized screening service"
+        ],
+        "validation_test": "Review the verification workflow end-to-end; confirm whether a criminal background check is run, which database it queries, how frequently it is refreshed, and whether it covers the jurisdictions where the platform operates"
+      },
+      {
+        "rank": 2,
+        "title": "Last-minute cancellation leaving a child without arranged care",
+        "trigger": "A parent offering care cancels a confirmed booking shortly before pickup, particularly in a last-minute emergency booking scenario",
+        "mechanism": "The brief notes that bookings include last-minute emergencies; if a carer cancels with little notice and no automatic reassignment exists, the parent seeking care has no fallback; credit-ledger penalties for cancellation do not solve the immediate care gap",
+        "user_or_operator_consequence": "Parent misses work, an appointment, or another commitment; child is left without care; in an emergency context (medical, work crisis) the impact is severe; parent loses confidence in the platform as a reliable safety net",
+        "assumptions": [
+          "The platform does not maintain a waitlist of available carers or a guaranteed backup-carer mechanism for confirmed bookings"
+        ],
+        "validation_test": "Create a confirmed booking and have the carer cancel 30 minutes before the agreed time; measure how long it takes the platform to surface an alternative carer and whether a confirmed replacement is offered before the originally scheduled pickup time"
+      },
+      {
+        "rank": 3,
+        "title": "Allergy or medical information not reaching the carer",
+        "trigger": "A child has a severe allergy or medical condition that the carer is unaware of because the platform does not surface it prominently at booking confirmation",
+        "mechanism": "The brief acknowledges that children may have allergies or pickup restrictions but does not describe a structured mechanism for communicating this to the carer before the session; a carer who offers a snack or allows an allergen exposure in the absence of this information creates a medical emergency",
+        "user_or_operator_consequence": "Child has an allergic reaction or medical episode during care; carer may not know to administer an EpiPen or who to call; operator faces liability for a foreseeable gap in information transfer",
+        "assumptions": [
+          "Child health and allergy information must be entered by the parent and is not automatically presented to the carer at or before booking confirmation"
+        ],
+        "validation_test": "Create a child profile with a severe nut allergy and book a care session; verify at what point in the workflow the carer is shown the allergy information, whether they are required to acknowledge it, and whether they can access it during the care session without returning to the app"
+      },
+      {
+        "rank": 4,
+        "title": "Credit ledger manipulation through false cancellation recording",
+        "trigger": "One party reports a care session as cancelled when it was completed, or as completed when it was cancelled, to manipulate credit balances",
+        "mechanism": "The credit ledger depends on accurate cancellation records; if only one party's report is used to close a session, the other party has an incentive to misreport to avoid losing credits or to gain them; without dual confirmation or an independent timestamp, the system is gameable",
+        "user_or_operator_consequence": "Carers who provide legitimate sessions lose credits they are owed; parents who cancel drain credits without consequence; the economic fairness that sustains the exchange erodes and participants disengage",
+        "assumptions": [
+          "Session completion and cancellation are recorded based on a single party's input without requiring confirmation from the other party"
+        ],
+        "validation_test": "Complete a care session and have the carer report it as cancelled; observe whether the platform requires the parent to confirm the cancellation before credits are adjusted, and whether a dispute mechanism exists to restore credits when records conflict"
+      },
+      {
+        "rank": 5,
+        "title": "Local regulatory non-compliance for informal childcare",
+        "trigger": "The platform operates in a jurisdiction that requires registered childminders, licensed facilities, or specific adult-to-child ratios for any compensated or reciprocal childcare arrangement",
+        "mechanism": "The brief acknowledges that local rules differ; reciprocal care with a credit system may be classified as compensated childcare in some jurisdictions, requiring registration, insurance, and inspection; operating outside these requirements exposes participants and the operator to regulatory action",
+        "user_or_operator_consequence": "Participants face fines or orders to stop; operator receives a cease-and-desist or is required to register as a childcare agency; families who relied on the platform must find alternatives abruptly",
+        "assumptions": [
+          "The platform launches without a jurisdiction-specific legal review of whether its credit-exchange model constitutes regulated childcare in each operating area"
+        ],
+        "validation_test": "Obtain a legal opinion for each target jurisdiction on whether a time-credit childcare exchange triggers childcare registration requirements; test whether the platform's current operating model and terms of service are compliant or whether structural changes are required before launch"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_31_35",
+    "batch_product_ids": [
+      "b50_31_tool_rental",
+      "b50_32_food_rescue",
+      "b50_33_repair_booking",
+      "b50_34_used_electronics",
+      "b50_35_childcare_exchange"
+    ],
+    "source_name": "Pasted text(20261208-152106).txt",
+    "library_file_id": "libfile_cd01c10451d48191a59aefb343386732",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_31_35.json",
+    "source_snapshot_sha256": "7ac804d29fb8ebe3de1b5cd83158c0b1d640ced92c44ab327fdbd519db3c1036",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

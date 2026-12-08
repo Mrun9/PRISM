@@ -1,0 +1,111 @@
+{
+  "product_id": "b50_20_intern_match",
+  "product_name": "Internship Match Portal",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_20_intern_match\", \"risks\": [{\"rank\": 1, \"title\": \"Stale Employer Availability Blocking Matches\", \"trigger\": \"An employer posts a role, then fills it through another channel but does not update the portal\", \"mechanism\": \"The brief explicitly notes that many employers update availability manually; a role that is no longer open remains visible and receives match rankings; students apply and schedule interviews for a position that does not exist, consuming finite application effort and time\", \"user_or_operator_consequence\": \"Students receive no offers from matched roles and cannot understand why; employer wastes interview time only to withdraw; portal reputation for effective matching degrades, reducing future employer participation\", \"assumptions\": [\"There is no automated role-expiry or activity-ping mechanism prompting employers to confirm open roles after a fixed period\"], \"validation_test\": \"Post a role, fill it externally, and leave the portal listing untouched; after one week, check whether the role is still surfaced in match rankings for eligible students and whether any stale-listing alert has been sent to the employer\"}, {\"rank\": 2, \"title\": \"Burst-Period Matching Collapse\", \"trigger\": \"Term start triggers simultaneous profile submissions and employer postings that exceed the matching algorithm's practical throughput or ranking freshness\", \"mechanism\": \"The brief notes burst application periods at term starts; if the matching algorithm batch-processes or is not designed for high concurrency, rankings may be computed on incomplete data, surfacing poor matches or delaying results until the most urgent application window has passed\", \"user_or_operator_consequence\": \"Students receive match lists too late to act before interview slots fill; employers see an incomplete candidate pool and select from an unrepresentative sample; the portal fails precisely when it is needed most\", \"assumptions\": [\"The matching algorithm is not pre-loaded with historical demand patterns and does not scale horizontally under burst load\"], \"validation_test\": \"Simulate a term-start burst by scripting simultaneous profile creation for a volume representative of one cohort; measure match ranking latency and accuracy at peak versus off-peak load\"}, {\"rank\": 3, \"title\": \"Skill Tag Mismatch Producing Low-Quality Shortlists\", \"trigger\": \"An employer uses industry-specific skill terminology that differs from the vocabulary students used when populating their profiles\", \"mechanism\": \"Profile matching depends on accurate job requirements and current student profiles as listed critical dependencies; if matching is keyword-based with no synonym resolution or ontology, a student with 'data visualisation' in their profile will not match an employer who listed 'Tableau dashboarding', even though both describe the same competency\", \"user_or_operator_consequence\": \"Qualified students are excluded from shortlists; employers receive a poor shortlist and lose confidence in the portal; students conclude the system does not reflect their real skills and stop updating profiles\", \"assumptions\": [\"The profile matching feature uses direct or near-direct keyword comparison without semantic normalization or a structured skills taxonomy\"], \"validation_test\": \"Create an employer posting using formal industry skill labels and a student profile using colloquial equivalents for the same five skills; check whether the student appears in the employer's ranked shortlist\"}, {\"rank\": 4, \"title\": \"Interview Booking Deadlock on Calendar Sync Failure\", \"trigger\": \"An employer's calendar system is not integrated or is temporarily unavailable when a student attempts to book an interview slot\", \"mechanism\": \"Interview booking lists employer response and calendar sync as critical dependencies; if the employer's calendar cannot be read, the system may show no available slots or display stale slots that are already booked; a student who selects a slot may receive a confirmation that the employer cannot honor\", \"user_or_operator_consequence\": \"Student and employer arrive at conflicting expectations; interview is missed or double-booked; student loses the application opportunity and trust in the portal; employer abandons the booking workflow and reverts to email\", \"assumptions\": [\"Calendar sync is a live pull from an external employer calendar system rather than a manually maintained availability grid within the portal\"], \"validation_test\": \"Revoke the portal's calendar API access for an employer account and attempt to book an interview as a student; verify what the student sees (blank, error, or stale slots) and whether the employer receives any notification of the sync failure\"}, {\"rank\": 5, \"title\": \"Availability Profile Obsolescence Mid-Cycle\", \"trigger\": \"A student's class schedule changes after they set their availability in the portal, but they do not update their profile\", \"mechanism\": \"The matching algorithm ranks roles against availability as a critical dependency; if a student's listed availability no longer reflects their real schedule, they are matched to roles with conflicting hours and schedule interviews they cannot attend; the system has no described reminder or staleness check to prompt profile updates\", \"user_or_operator_consequence\": \"Student accepts a matched role and then must withdraw after discovering a schedule conflict; employer loses time and re-enters the search; a withdrawn match degrades the student's standing or consumes a limited application quota\", \"assumptions\": [\"Student availability is set once and does not expire or prompt re-confirmation when academic registration data changes\"], \"validation_test\": \"Set a student availability, then modify the class schedule in the university registration system; after two weeks, check whether the portal has reflected the change, prompted the student to review availability, or still matches the student to roles conflicting with the new schedule\"}]}",
+  "parsed_json": {
+    "product_id": "b50_20_intern_match",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Stale Employer Availability Blocking Matches",
+        "trigger": "An employer posts a role, then fills it through another channel but does not update the portal",
+        "mechanism": "The brief explicitly notes that many employers update availability manually; a role that is no longer open remains visible and receives match rankings; students apply and schedule interviews for a position that does not exist, consuming finite application effort and time",
+        "user_or_operator_consequence": "Students receive no offers from matched roles and cannot understand why; employer wastes interview time only to withdraw; portal reputation for effective matching degrades, reducing future employer participation",
+        "assumptions": [
+          "There is no automated role-expiry or activity-ping mechanism prompting employers to confirm open roles after a fixed period"
+        ],
+        "validation_test": "Post a role, fill it externally, and leave the portal listing untouched; after one week, check whether the role is still surfaced in match rankings for eligible students and whether any stale-listing alert has been sent to the employer"
+      },
+      {
+        "rank": 2,
+        "title": "Burst-Period Matching Collapse",
+        "trigger": "Term start triggers simultaneous profile submissions and employer postings that exceed the matching algorithm's practical throughput or ranking freshness",
+        "mechanism": "The brief notes burst application periods at term starts; if the matching algorithm batch-processes or is not designed for high concurrency, rankings may be computed on incomplete data, surfacing poor matches or delaying results until the most urgent application window has passed",
+        "user_or_operator_consequence": "Students receive match lists too late to act before interview slots fill; employers see an incomplete candidate pool and select from an unrepresentative sample; the portal fails precisely when it is needed most",
+        "assumptions": [
+          "The matching algorithm is not pre-loaded with historical demand patterns and does not scale horizontally under burst load"
+        ],
+        "validation_test": "Simulate a term-start burst by scripting simultaneous profile creation for a volume representative of one cohort; measure match ranking latency and accuracy at peak versus off-peak load"
+      },
+      {
+        "rank": 3,
+        "title": "Skill Tag Mismatch Producing Low-Quality Shortlists",
+        "trigger": "An employer uses industry-specific skill terminology that differs from the vocabulary students used when populating their profiles",
+        "mechanism": "Profile matching depends on accurate job requirements and current student profiles as listed critical dependencies; if matching is keyword-based with no synonym resolution or ontology, a student with 'data visualisation' in their profile will not match an employer who listed 'Tableau dashboarding', even though both describe the same competency",
+        "user_or_operator_consequence": "Qualified students are excluded from shortlists; employers receive a poor shortlist and lose confidence in the portal; students conclude the system does not reflect their real skills and stop updating profiles",
+        "assumptions": [
+          "The profile matching feature uses direct or near-direct keyword comparison without semantic normalization or a structured skills taxonomy"
+        ],
+        "validation_test": "Create an employer posting using formal industry skill labels and a student profile using colloquial equivalents for the same five skills; check whether the student appears in the employer's ranked shortlist"
+      },
+      {
+        "rank": 4,
+        "title": "Interview Booking Deadlock on Calendar Sync Failure",
+        "trigger": "An employer's calendar system is not integrated or is temporarily unavailable when a student attempts to book an interview slot",
+        "mechanism": "Interview booking lists employer response and calendar sync as critical dependencies; if the employer's calendar cannot be read, the system may show no available slots or display stale slots that are already booked; a student who selects a slot may receive a confirmation that the employer cannot honor",
+        "user_or_operator_consequence": "Student and employer arrive at conflicting expectations; interview is missed or double-booked; student loses the application opportunity and trust in the portal; employer abandons the booking workflow and reverts to email",
+        "assumptions": [
+          "Calendar sync is a live pull from an external employer calendar system rather than a manually maintained availability grid within the portal"
+        ],
+        "validation_test": "Revoke the portal's calendar API access for an employer account and attempt to book an interview as a student; verify what the student sees (blank, error, or stale slots) and whether the employer receives any notification of the sync failure"
+      },
+      {
+        "rank": 5,
+        "title": "Availability Profile Obsolescence Mid-Cycle",
+        "trigger": "A student's class schedule changes after they set their availability in the portal, but they do not update their profile",
+        "mechanism": "The matching algorithm ranks roles against availability as a critical dependency; if a student's listed availability no longer reflects their real schedule, they are matched to roles with conflicting hours and schedule interviews they cannot attend; the system has no described reminder or staleness check to prompt profile updates",
+        "user_or_operator_consequence": "Student accepts a matched role and then must withdraw after discovering a schedule conflict; employer loses time and re-enters the search; a withdrawn match degrades the student's standing or consumes a limited application quota",
+        "assumptions": [
+          "Student availability is set once and does not expire or prompt re-confirmation when academic registration data changes"
+        ],
+        "validation_test": "Set a student availability, then modify the class schedule in the university registration system; after two weeks, check whether the portal has reflected the change, prompted the student to review availability, or still matches the student to roles conflicting with the new schedule"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_16_20",
+    "batch_product_ids": [
+      "b50_16_tutor_cards",
+      "b50_17_lab_checkout",
+      "b50_18_parent_translation",
+      "b50_19_exam_proctor",
+      "b50_20_intern_match"
+    ],
+    "source_name": "Pasted markdown(20261208-151023).md",
+    "library_file_id": "libfile_0830854bdedc81919c5518a49c7ab4b4",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_16_20.json",
+    "source_snapshot_sha256": "1031caad4b42946b677a3b5fbd0181e805ea8411bae44a50b483e0719bf421e1",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "HTML entity decoding (Markdown encoding artifacts)",
+      "Removed Markdown hard-break backslashes",
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

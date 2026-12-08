@@ -1,0 +1,112 @@
+{
+  "product_id": "b50_16_tutor_cards",
+  "product_name": "Adaptive Study Cards",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_16_tutor_cards\", \"risks\": [{\"rank\": 1, \"title\": \"Adaptive Algorithm Stagnation\", \"trigger\": \"A student repeatedly guesses the same answer pattern or the algorithm lacks sufficient signal from sparse early responses\", \"mechanism\": \"With no described data model or minimum-response threshold, the adaptive selector may converge prematurely on a narrow question subset, leaving large portions of course material unpracticed; the student receives inflated confidence signals without broad coverage\", \"user_or_operator_consequence\": \"Student believes they have studied comprehensively but underperforms on exam topics the algorithm de-prioritized; operator faces blame for poor academic outcomes\", \"assumptions\": [\"The adaptive logic relies on response history alone and has no mandatory coverage floor per topic\", \"Course material is structured in discrete, separable topics\"], \"validation_test\": \"Seed a test account with alternating correct/incorrect answers on a single topic; after 20 responses check whether questions from other course topics are still surfaced at a meaningful rate\"}, {\"rank\": 2, \"title\": \"No Curriculum Alignment Verification\", \"trigger\": \"Card content is authored or ingested without a review step tied to the actual course syllabus\", \"mechanism\": \"The brief describes no content-vetting workflow; cards may cover outdated, incomplete, or incorrectly framed material, and the adaptive layer will reinforce whatever errors are present by cycling students back to wrong cards\", \"user_or_operator_consequence\": \"Students learn incorrect or off-syllabus information; instructors discover discrepancies only at exam time, requiring emergency corrections\", \"assumptions\": [\"Card content is created or imported by a third party or the students themselves, not validated by instructors in real time\"], \"validation_test\": \"Take a known course syllabus and cross-check a sample of 20 generated cards against it for factual accuracy and coverage parity; record mismatch rate\"}, {\"rank\": 3, \"title\": \"Offline and Low-Connectivity Failure\", \"trigger\": \"Student accesses the app in a location with intermittent or no data connection (e.g., commuting)\", \"mechanism\": \"The brief does not mention offline caching; if the adaptive logic and card content are fetched server-side, losing connectivity interrupts sessions mid-practice, discards unsaved progress, and may corrupt the response history used for adaptation\", \"user_or_operator_consequence\": \"Student loses study session progress; perceived unreliability reduces continued use, especially for students who rely on mobile data\", \"assumptions\": [\"Card content and adaptive state are not stored locally on the device between sessions\"], \"validation_test\": \"Enable airplane mode after launching the app and completing five cards; verify whether sessions continue, progress is preserved, and history syncs correctly when connectivity is restored\"}, {\"rank\": 4, \"title\": \"Passive Recognition Bias Over Active Recall\", \"trigger\": \"Card format defaults to multiple-choice or recognition-style questions because they are easiest to auto-score\", \"mechanism\": \"Recognition tasks inflate measured performance; if the algorithm interprets high recognition scores as mastery and reduces repetition of those cards, students are not tested on free-recall ability needed for open-answer or essay exams\", \"user_or_operator_consequence\": \"Students feel prepared but cannot reproduce answers without prompts; gap between app performance and actual exam scores damages trust in the product\", \"assumptions\": [\"The app's question format is primarily recognition-based, not production-based; the brief does not specify question types\"], \"validation_test\": \"Administer a matched set of recognition-format and free-recall questions on the same material to a pilot cohort; compare scores to an in-person exam result to measure divergence\"}, {\"rank\": 5, \"title\": \"No Instructor Visibility or Override\", \"trigger\": \"An instructor wants to add, remove, or reweight cards based on a mid-semester syllabus change\", \"mechanism\": \"The brief describes no instructor-facing tooling or admin interface; without a management layer, syllabus changes cannot propagate to the deck, and the adaptive algorithm continues reinforcing now-irrelevant content\", \"user_or_operator_consequence\": \"Students study deprecated material up to exam date; operator receives complaints from both students and faculty but has no rapid remediation path\", \"assumptions\": [\"The product is deployed in a formal course context where instructors bear responsibility for content accuracy\"], \"validation_test\": \"Attempt to edit, retire, or flag a card after initial deck publication using only documented operator workflows; measure time-to-update and whether the adaptive history is correctly reset for affected cards\"}]}",
+  "parsed_json": {
+    "product_id": "b50_16_tutor_cards",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Adaptive Algorithm Stagnation",
+        "trigger": "A student repeatedly guesses the same answer pattern or the algorithm lacks sufficient signal from sparse early responses",
+        "mechanism": "With no described data model or minimum-response threshold, the adaptive selector may converge prematurely on a narrow question subset, leaving large portions of course material unpracticed; the student receives inflated confidence signals without broad coverage",
+        "user_or_operator_consequence": "Student believes they have studied comprehensively but underperforms on exam topics the algorithm de-prioritized; operator faces blame for poor academic outcomes",
+        "assumptions": [
+          "The adaptive logic relies on response history alone and has no mandatory coverage floor per topic",
+          "Course material is structured in discrete, separable topics"
+        ],
+        "validation_test": "Seed a test account with alternating correct/incorrect answers on a single topic; after 20 responses check whether questions from other course topics are still surfaced at a meaningful rate"
+      },
+      {
+        "rank": 2,
+        "title": "No Curriculum Alignment Verification",
+        "trigger": "Card content is authored or ingested without a review step tied to the actual course syllabus",
+        "mechanism": "The brief describes no content-vetting workflow; cards may cover outdated, incomplete, or incorrectly framed material, and the adaptive layer will reinforce whatever errors are present by cycling students back to wrong cards",
+        "user_or_operator_consequence": "Students learn incorrect or off-syllabus information; instructors discover discrepancies only at exam time, requiring emergency corrections",
+        "assumptions": [
+          "Card content is created or imported by a third party or the students themselves, not validated by instructors in real time"
+        ],
+        "validation_test": "Take a known course syllabus and cross-check a sample of 20 generated cards against it for factual accuracy and coverage parity; record mismatch rate"
+      },
+      {
+        "rank": 3,
+        "title": "Offline and Low-Connectivity Failure",
+        "trigger": "Student accesses the app in a location with intermittent or no data connection (e.g., commuting)",
+        "mechanism": "The brief does not mention offline caching; if the adaptive logic and card content are fetched server-side, losing connectivity interrupts sessions mid-practice, discards unsaved progress, and may corrupt the response history used for adaptation",
+        "user_or_operator_consequence": "Student loses study session progress; perceived unreliability reduces continued use, especially for students who rely on mobile data",
+        "assumptions": [
+          "Card content and adaptive state are not stored locally on the device between sessions"
+        ],
+        "validation_test": "Enable airplane mode after launching the app and completing five cards; verify whether sessions continue, progress is preserved, and history syncs correctly when connectivity is restored"
+      },
+      {
+        "rank": 4,
+        "title": "Passive Recognition Bias Over Active Recall",
+        "trigger": "Card format defaults to multiple-choice or recognition-style questions because they are easiest to auto-score",
+        "mechanism": "Recognition tasks inflate measured performance; if the algorithm interprets high recognition scores as mastery and reduces repetition of those cards, students are not tested on free-recall ability needed for open-answer or essay exams",
+        "user_or_operator_consequence": "Students feel prepared but cannot reproduce answers without prompts; gap between app performance and actual exam scores damages trust in the product",
+        "assumptions": [
+          "The app's question format is primarily recognition-based, not production-based; the brief does not specify question types"
+        ],
+        "validation_test": "Administer a matched set of recognition-format and free-recall questions on the same material to a pilot cohort; compare scores to an in-person exam result to measure divergence"
+      },
+      {
+        "rank": 5,
+        "title": "No Instructor Visibility or Override",
+        "trigger": "An instructor wants to add, remove, or reweight cards based on a mid-semester syllabus change",
+        "mechanism": "The brief describes no instructor-facing tooling or admin interface; without a management layer, syllabus changes cannot propagate to the deck, and the adaptive algorithm continues reinforcing now-irrelevant content",
+        "user_or_operator_consequence": "Students study deprecated material up to exam date; operator receives complaints from both students and faculty but has no rapid remediation path",
+        "assumptions": [
+          "The product is deployed in a formal course context where instructors bear responsibility for content accuracy"
+        ],
+        "validation_test": "Attempt to edit, retire, or flag a card after initial deck publication using only documented operator workflows; measure time-to-update and whether the adaptive history is correctly reset for affected cards"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_16_20",
+    "batch_product_ids": [
+      "b50_16_tutor_cards",
+      "b50_17_lab_checkout",
+      "b50_18_parent_translation",
+      "b50_19_exam_proctor",
+      "b50_20_intern_match"
+    ],
+    "source_name": "Pasted markdown(20261208-151023).md",
+    "library_file_id": "libfile_0830854bdedc81919c5518a49c7ab4b4",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_16_20.json",
+    "source_snapshot_sha256": "1031caad4b42946b677a3b5fbd0181e805ea8411bae44a50b483e0719bf421e1",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "HTML entity decoding (Markdown encoding artifacts)",
+      "Removed Markdown hard-break backslashes",
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

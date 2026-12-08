@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_40_livestock_collar",
+  "product_name": "Livestock Activity Collar",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_40_livestock_collar\", \"risks\": [{\"rank\": 1, \"title\": \"Gateway Sync Delay Postpones Critical Health Alerts\", \"trigger\": \"An animal showing early illness signs roams an area of the range that is distant from any gateway for an extended period\", \"mechanism\": \"The brief states gateway contact can be delayed for hours; collar data is buffered locally until the animal passes near a gateway; a deteriorating health signal is not visible on the dashboard until the sync eventually occurs, by which time the condition may have progressed significantly\", \"user_or_operator_consequence\": \"Rancher receives an alert for a seriously ill animal hours after the initial anomaly occurred; the intervention window for effective treatment has closed or the animal is in acute distress\", \"assumptions\": [\"The system does not have a secondary cellular uplink on the collar for high-priority alerts when gateway contact is not available\"], \"validation_test\": \"Track a collared animal in the most remote part of the range and measure the actual lag between an anomaly event and its appearance on the dashboard under realistic grazing patterns over a two-week period\"}, {\"rank\": 2, \"title\": \"High False-Alert Rate Causes Rancher Alert Fatigue\", \"trigger\": \"Normal high-activity behaviors such as running from predators, rough terrain navigation, or mounting behavior trigger the anomaly detection model\", \"mechanism\": \"The alert ranking relies on a baseline built from historical activity data; without sufficient per-animal baseline or with a population-wide baseline that does not reflect individual variation, legitimate high-energy events are flagged as illness alerts; ranchers must physically locate and inspect animals that are not actually ill\", \"user_or_operator_consequence\": \"Rancher with limited staff spends time on false inspections; real illness alerts are deprioritized or ignored because previous alerts were false; a genuinely ill animal is not examined promptly\", \"assumptions\": [\"The brief notes baseline quality is a critical dependency for alert ranking but does not describe how the baseline is established or validated per animal\"], \"validation_test\": \"Over a 30-day period, record all alerts generated and compare against veterinary inspection outcomes to calculate the false-positive rate; survey ranching staff on whether they have begun deprioritizing alerts\"}, {\"rank\": 3, \"title\": \"Collar Fit Changes as Animal Grows or Loses Weight\", \"trigger\": \"Collar placed on a calf or a seasonally thin animal becomes loose as the animal matures or regains weight, or becomes tight on a growing animal\", \"mechanism\": \"The brief identifies collar fit as a critical dependency for wearable sensing; a loose collar moves against the skin during normal activity, introducing motion artifacts into accelerometer and temperature readings; a tight collar may cause welfare issues or be removed by the animal rubbing against fences, also noted in the brief\", \"user_or_operator_consequence\": \"Sensor data for affected animals is corrupted by movement artifacts, generating spurious alerts or masking genuine illness signals; welfare complaints arise if tightness goes unnoticed\", \"assumptions\": [\"The system does not track collar fit or flag readings that show artifact patterns consistent with a loose or displaced collar\"], \"validation_test\": \"Instrument two collar fit conditions (correctly fitted versus intentionally loose by 3 cm) on the same animal for 48 hours and compare the statistical distributions of motion readings to determine whether artifacts are distinguishable from genuine anomalies\"}, {\"rank\": 4, \"title\": \"Sparse Baseline Produces Unreliable Alerts for New Animals\", \"trigger\": \"A newly acquired animal is added to the herd with no prior collar history\", \"mechanism\": \"Alert ranking depends on baseline quality; without individual historical data, the system must either use a population baseline or flag the animal as unmonitorable; a population baseline may not match the individual's normal activity patterns, producing high false-alert or false-negative rates during the baseline establishment period\", \"user_or_operator_consequence\": \"New animals are either over-alerted (causing unnecessary inspections) or under-alerted (masking genuine illness) during the baseline establishment window; veterinarian cannot rely on the system for recently acquired animals\", \"assumptions\": [\"The system uses an individual baseline rather than a population model, as implied by the baseline quality dependency noted in the brief\"], \"validation_test\": \"Add a newly collared animal to the system, measure alert accuracy during the first two weeks before a stable baseline is established, and compare false-positive and false-negative rates against those of animals with 60 days of baseline data\"}, {\"rank\": 5, \"title\": \"Battery Depletion Removes Animal From Monitoring Without Alert\", \"trigger\": \"Collar battery reaches zero in a remote part of the range between scheduled maintenance rounds\", \"mechanism\": \"A depleted collar stops transmitting; because the animal rarely passes a gateway, the gap in transmissions may not be distinguishable from a normal delay in sync; the dashboard may show the animal's last known status with a stale timestamp rather than a clear offline indicator\", \"user_or_operator_consequence\": \"Rancher believes the animal is being monitored and healthy based on a stale reading; an illness that develops after the collar dies goes undetected; the collar must be physically retrieved and recharged before monitoring resumes\", \"assumptions\": [\"The brief lists battery life as a critical dependency but does not describe proactive low-battery alerting before full depletion\"], \"validation_test\": \"Allow a collar to drain to critical battery level in a controlled paddock setting and verify whether the system sends a low-battery alert while still connected, or whether the animal simply disappears from the active monitoring view without notification\"}]}",
+  "parsed_json": {
+    "product_id": "b50_40_livestock_collar",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Gateway Sync Delay Postpones Critical Health Alerts",
+        "trigger": "An animal showing early illness signs roams an area of the range that is distant from any gateway for an extended period",
+        "mechanism": "The brief states gateway contact can be delayed for hours; collar data is buffered locally until the animal passes near a gateway; a deteriorating health signal is not visible on the dashboard until the sync eventually occurs, by which time the condition may have progressed significantly",
+        "user_or_operator_consequence": "Rancher receives an alert for a seriously ill animal hours after the initial anomaly occurred; the intervention window for effective treatment has closed or the animal is in acute distress",
+        "assumptions": [
+          "The system does not have a secondary cellular uplink on the collar for high-priority alerts when gateway contact is not available"
+        ],
+        "validation_test": "Track a collared animal in the most remote part of the range and measure the actual lag between an anomaly event and its appearance on the dashboard under realistic grazing patterns over a two-week period"
+      },
+      {
+        "rank": 2,
+        "title": "High False-Alert Rate Causes Rancher Alert Fatigue",
+        "trigger": "Normal high-activity behaviors such as running from predators, rough terrain navigation, or mounting behavior trigger the anomaly detection model",
+        "mechanism": "The alert ranking relies on a baseline built from historical activity data; without sufficient per-animal baseline or with a population-wide baseline that does not reflect individual variation, legitimate high-energy events are flagged as illness alerts; ranchers must physically locate and inspect animals that are not actually ill",
+        "user_or_operator_consequence": "Rancher with limited staff spends time on false inspections; real illness alerts are deprioritized or ignored because previous alerts were false; a genuinely ill animal is not examined promptly",
+        "assumptions": [
+          "The brief notes baseline quality is a critical dependency for alert ranking but does not describe how the baseline is established or validated per animal"
+        ],
+        "validation_test": "Over a 30-day period, record all alerts generated and compare against veterinary inspection outcomes to calculate the false-positive rate; survey ranching staff on whether they have begun deprioritizing alerts"
+      },
+      {
+        "rank": 3,
+        "title": "Collar Fit Changes as Animal Grows or Loses Weight",
+        "trigger": "Collar placed on a calf or a seasonally thin animal becomes loose as the animal matures or regains weight, or becomes tight on a growing animal",
+        "mechanism": "The brief identifies collar fit as a critical dependency for wearable sensing; a loose collar moves against the skin during normal activity, introducing motion artifacts into accelerometer and temperature readings; a tight collar may cause welfare issues or be removed by the animal rubbing against fences, also noted in the brief",
+        "user_or_operator_consequence": "Sensor data for affected animals is corrupted by movement artifacts, generating spurious alerts or masking genuine illness signals; welfare complaints arise if tightness goes unnoticed",
+        "assumptions": [
+          "The system does not track collar fit or flag readings that show artifact patterns consistent with a loose or displaced collar"
+        ],
+        "validation_test": "Instrument two collar fit conditions (correctly fitted versus intentionally loose by 3 cm) on the same animal for 48 hours and compare the statistical distributions of motion readings to determine whether artifacts are distinguishable from genuine anomalies"
+      },
+      {
+        "rank": 4,
+        "title": "Sparse Baseline Produces Unreliable Alerts for New Animals",
+        "trigger": "A newly acquired animal is added to the herd with no prior collar history",
+        "mechanism": "Alert ranking depends on baseline quality; without individual historical data, the system must either use a population baseline or flag the animal as unmonitorable; a population baseline may not match the individual's normal activity patterns, producing high false-alert or false-negative rates during the baseline establishment period",
+        "user_or_operator_consequence": "New animals are either over-alerted (causing unnecessary inspections) or under-alerted (masking genuine illness) during the baseline establishment window; veterinarian cannot rely on the system for recently acquired animals",
+        "assumptions": [
+          "The system uses an individual baseline rather than a population model, as implied by the baseline quality dependency noted in the brief"
+        ],
+        "validation_test": "Add a newly collared animal to the system, measure alert accuracy during the first two weeks before a stable baseline is established, and compare false-positive and false-negative rates against those of animals with 60 days of baseline data"
+      },
+      {
+        "rank": 5,
+        "title": "Battery Depletion Removes Animal From Monitoring Without Alert",
+        "trigger": "Collar battery reaches zero in a remote part of the range between scheduled maintenance rounds",
+        "mechanism": "A depleted collar stops transmitting; because the animal rarely passes a gateway, the gap in transmissions may not be distinguishable from a normal delay in sync; the dashboard may show the animal's last known status with a stale timestamp rather than a clear offline indicator",
+        "user_or_operator_consequence": "Rancher believes the animal is being monitored and healthy based on a stale reading; an illness that develops after the collar dies goes undetected; the collar must be physically retrieved and recharged before monitoring resumes",
+        "assumptions": [
+          "The brief lists battery life as a critical dependency but does not describe proactive low-battery alerting before full depletion"
+        ],
+        "validation_test": "Allow a collar to drain to critical battery level in a controlled paddock setting and verify whether the system sends a low-battery alert while still connected, or whether the animal simply disappears from the active monitoring view without notification"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_36_40",
+    "batch_product_ids": [
+      "b50_36_soil_probe",
+      "b50_37_crop_camera",
+      "b50_38_cold_room",
+      "b50_39_irrigation_plan",
+      "b50_40_livestock_collar"
+    ],
+    "source_name": "Pasted text(20261208-152306).txt",
+    "library_file_id": "libfile_4ab9709317f8819188865008cecdde06",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_36_40.json",
+    "source_snapshot_sha256": "0f39ef7f41b3a2c1c8f255b87ba572a22609a63018643fae7057433792ba184f",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

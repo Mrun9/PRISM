@@ -1,0 +1,1544 @@
+{
+  "product_id": "b50_50_water_quality",
+  "product_name": "Public Water Quality Dashboard",
+  "started_at": "2026-12-08T16:35:59.111016+00:00",
+  "completed_at": "2026-12-08T16:36:58.554800+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 59.353614807128906,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "air quality index complaints data accuracy OR weather forecasting trust issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "water quality monitoring system complaints inaccurate data OR public health dashboard false alarms",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Residents will trust the accuracy of the data presented on the dashboard. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Public Water Quality Dashboard Residents will trust the accuracy of the data presented on the dashboard.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Public Water Quality Dashboard Utility analysts will be able to keep up with the volume of lab results and publish them in a timely manner.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Public Water Quality Dashboard Residents will regularly check the dashboard for updates on water quality.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Public Water Quality Dashboard Residents with limited internet access will be able to access the dashboard through alternative means.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "air quality index complaints data accuracy OR weather forecasting trust issues",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "water quality monitoring system complaints inaccurate data OR public health dashboard false alarms",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Residents will trust the accuracy of the data presented on the dashboard. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+    "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+    "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 3,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 12121,
+    "completion_tokens": 10500,
+    "total_tokens": 22621,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_50_water_quality\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparen\",\n      \"trigger\": \"Validate: Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparen\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparen\\\", how many of 10 completed controlled trials exhibit \\\"Inaccurate or outdated data is displayed on the dashboard\\\" when testing the assumption \\\"Residents will trust the accuracy of the data presented on the dashboard.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparen\\\", how many of 10 completed controlled trials exhibit \\\"Inaccurate or outdated data is displayed on the dashboard\\\" when testing the assumption \\\"Residents will trust the accuracy of the data presented on the dashboard.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will trust the accuracy of the data presented on the dashboard.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Residents; event: Notice discrepancies in water quality data; observe: Question the reliability of the dashboard. 2. Actor: Utility analysts; event: Fail to properly upload or update lab readings; observe: Inaccurate or outdated data is displayed on the dashboard. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Inaccurate or outdated data is displayed on the dashboard\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.\",\n      \"trigger\": \"Validate: Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.\\\", how many of 10 completed controlled trials exhibit \\\"Increased uncertainty and potential health risks\\\" when testing the assumption \\\"Utility analysts will be able to keep up with the volume of lab results and publish them in a timely manner.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.\\\", how many of 10 completed controlled trials exhibit \\\"Increased uncertainty and potential health risks\\\" when testing the assumption \\\"Utility analysts will be able to keep up with the volume of lab results and publish them in a timely manner.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Utility analysts will be able to keep up with the volume of lab results and publish them in a timely manner.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Utility analysts; event: Inundated with a high volume of lab results; observe: Delays in processing and publishing results. 2. Actor: Residents; event: Lack access to up-to-date water quality information; observe: Increased uncertainty and potential health risks. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased uncertainty and potential health risks\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited interne\",\n      \"trigger\": \"Validate: Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited interne\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited interne\\\", how many of 10 completed controlled trials exhibit \\\"Residents do not know to check the dashboard for updates\\\" when testing the assumption \\\"Residents will regularly check the dashboard for updates on water quality.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited interne\\\", how many of 10 completed controlled trials exhibit \\\"Residents do not know to check the dashboard for updates\\\" when testing the assumption \\\"Residents will regularly check the dashboard for updates on water quality.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will regularly check the dashboard for updates on water quality.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Residents; event: Limited internet access hinders dashboard usage; observe: Residents are unable to regularly check the dashboard for updates. 2. Actor: Residents; event: Lack of awareness about the dashboard's existence or purpose; observe: Residents do not know to check the dashboard for updates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Residents do not know to check the dashboard for updates\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Residents with limited internet access cannot access the dashboard through alternative means.\",\n      \"trigger\": \"Validate: Residents with limited internet access cannot access the dashboard through alternative means.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents with limited internet access cannot access the dashboard through alternative means.\\\", how many of 10 completed controlled trials exhibit \\\"Finds no suitable alternative due to lack of infrastructure or support\\\" when testing the assumption \\\"Residents with limited internet access will be able to access the dashboard through alternative means.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents with limited internet access cannot access the dashboard through alternative means.\\\", how many of 10 completed controlled trials exhibit \\\"Finds no suitable alternative due to lack of infrastructure or support\\\" when testing the assumption \\\"Residents with limited internet access will be able to access the dashboard through alternative means.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents with limited internet access will be able to access the dashboard through alternative means.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Tries to access the dashboard with limited internet; observe: Cannot access the dashboard due to internet limitations. 2. Actor: Resident; event: Seeks alternative means to access the dashboard; observe: Finds no suitable alternative due to lack of infrastructure or support. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Finds no suitable alternative due to lack of infrastructure or support\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Residual Risk 5\",\n      \"trigger\": \"Unexpected boundary condition\",\n      \"mechanism\": \"System experiences unhandled operating state\",\n      \"user_or_operator_consequence\": \"Operational degradation\",\n      \"assumptions\": [\n        \"Normal operating assumptions may be violated\"\n      ],\n      \"validation_test\": \"Boundary stress test\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_50_water_quality_cc2fbdde_h_2",
+        "product_id": "b50_50_water_quality",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Residents will trust the accuracy of the data presented on the dashboard.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_50_water_quality_feature_1",
+          "b50_50_water_quality_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_50_water_quality_cc2fbdde_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_50_water_quality_cc2fbdde_h_4",
+        "product_id": "b50_50_water_quality",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "Utility analysts will be able to keep up with the volume of lab results and publish them in a timely manner.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_50_water_quality_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_50_water_quality_cc2fbdde_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_50_water_quality_cc2fbdde_h_1",
+        "product_id": "b50_50_water_quality",
+        "category": "USER_BEHAVIOR",
+        "statement": "Residents will regularly check the dashboard for updates on water quality.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_50_water_quality_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_50_water_quality_cc2fbdde_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_50_water_quality_cc2fbdde_h_3",
+        "product_id": "b50_50_water_quality",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Residents with limited internet access will be able to access the dashboard through alternative means.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_50_water_quality_feature_2",
+          "b50_50_water_quality_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_50_water_quality_cc2fbdde_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparency in data collection and publication.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Residents",
+            "event": "Notice discrepancies in water quality data",
+            "consequence": "Question the reliability of the dashboard",
+            "impact": "Decreased trust in the dashboard",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Utility analysts",
+            "event": "Fail to properly upload or update lab readings",
+            "consequence": "Inaccurate or outdated data is displayed on the dashboard",
+            "impact": "Residents lose faith in the dashboard's accuracy",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_dc289d032b2f7caec8b76609",
+          "psg_8634248381b0dec8",
+          "psg_f8e6379349b07686"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Utility analysts",
+            "event": "Inundated with a high volume of lab results",
+            "consequence": "Delays in processing and publishing results",
+            "impact": "Reduced timeliness of water quality information",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Residents",
+            "event": "Lack access to up-to-date water quality information",
+            "consequence": "Increased uncertainty and potential health risks",
+            "impact": "Eroded trust in the Public Water Quality Dashboard",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_a3f2750460c901d13a2187d1"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited internet access.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Residents",
+            "event": "Limited internet access hinders dashboard usage",
+            "consequence": "Residents are unable to regularly check the dashboard for updates",
+            "impact": "Reduced awareness of water quality issues",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Residents",
+            "event": "Lack of awareness about the dashboard's existence or purpose",
+            "consequence": "Residents do not know to check the dashboard for updates",
+            "impact": "Reduced usage and effectiveness of the dashboard",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_c025766afc1ed1106db7f9bf"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Residents with limited internet access cannot access the dashboard through alternative means.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Resident",
+            "event": "Tries to access the dashboard with limited internet",
+            "consequence": "Cannot access the dashboard due to internet limitations",
+            "impact": "Cannot view important water quality information",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Resident",
+            "event": "Seeks alternative means to access the dashboard",
+            "consequence": "Finds no suitable alternative due to lack of infrastructure or support",
+            "impact": "Remains uninformed about water quality",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_6511a8150e5c29970ac722e1"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_50_water_quality_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_2",
+        "title": "Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparen",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Notice discrepancies in water quality data",
+            "actor": "Residents",
+            "direct_consequence": "Question the reliability of the dashboard",
+            "emotional_or_friction_impact": "Decreased trust in the dashboard",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fail to properly upload or update lab readings",
+            "actor": "Utility analysts",
+            "direct_consequence": "Inaccurate or outdated data is displayed on the dashboard",
+            "emotional_or_friction_impact": "Residents lose faith in the dashboard's accuracy",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8559999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_dc289d032b2f7caec8b76609",
+          "psg_8634248381b0dec8",
+          "psg_f8e6379349b07686"
+        ]
+      },
+      {
+        "id": "b50_50_water_quality_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_4",
+        "title": "Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Inundated with a high volume of lab results",
+            "actor": "Utility analysts",
+            "direct_consequence": "Delays in processing and publishing results",
+            "emotional_or_friction_impact": "Reduced timeliness of water quality information",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Lack access to up-to-date water quality information",
+            "actor": "Residents",
+            "direct_consequence": "Increased uncertainty and potential health risks",
+            "emotional_or_friction_impact": "Eroded trust in the Public Water Quality Dashboard",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8135,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_a3f2750460c901d13a2187d1"
+        ]
+      },
+      {
+        "id": "b50_50_water_quality_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_1",
+        "title": "Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited interne",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Limited internet access hinders dashboard usage",
+            "actor": "Residents",
+            "direct_consequence": "Residents are unable to regularly check the dashboard for updates",
+            "emotional_or_friction_impact": "Reduced awareness of water quality issues",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Lack of awareness about the dashboard's existence or purpose",
+            "actor": "Residents",
+            "direct_consequence": "Residents do not know to check the dashboard for updates",
+            "emotional_or_friction_impact": "Reduced usage and effectiveness of the dashboard",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7060000000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_c025766afc1ed1106db7f9bf"
+        ]
+      },
+      {
+        "id": "b50_50_water_quality_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_3",
+        "title": "Residents with limited internet access cannot access the dashboard through alternative means.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Tries to access the dashboard with limited internet",
+            "actor": "Resident",
+            "direct_consequence": "Cannot access the dashboard due to internet limitations",
+            "emotional_or_friction_impact": "Cannot view important water quality information",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Seeks alternative means to access the dashboard",
+            "actor": "Resident",
+            "direct_consequence": "Finds no suitable alternative due to lack of infrastructure or support",
+            "emotional_or_friction_impact": "Remains uninformed about water quality",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.656,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_6511a8150e5c29970ac722e1"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_50_water_quality_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_dc289d032b2f7caec8b76609",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/healthclick.co.uk",
+              "title_or_context": "Trustpilot (Health Click): Website fine, Voss water competively priced but delivery woeful",
+              "content": "Website fine, Voss water competively priced but delivery woeful Website fine and the Voss water I ordered was competitively priced. The issue was delayed delivery. After 9 days (and no communication) I contacted Healthclick by email and received a lovely response saying they’d had issues with Hermes and would chase. On day 12 I contacted them again to cancel, no response this time and the water turned up. Given the reviews on Trustpilot I would hesitate to order from this company. I’m now waiting for a partial refund, I don’t hold out much hope.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "9b0682b8f3d40038",
+              "harvested_at": "2026-11-16T14:01:48.908961Z"
+            },
+            {
+              "id": "psg_8634248381b0dec8",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+              "title_or_context": "[Direct] PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+              "content": "l see a notification within this Weather app at the top of the screen. The notification will link to the NWS alert text, which contains a link to NCDAQ’s Air Quality Portal. This is a great integration that helps us to disseminate more detailed information to the public. Consider these Scenarios Let’s revisit something we mentioned in the beginning of this blog series. Why would your phone’s Weather app say your local Air Quality Index is Code Red when we, the North Carolina Division of Air Quality (NCDAQ), have only issued a Code Orange Alert? In this scenario, Breezometer’s algorithm is expecting the real-time air quality at your exact location to be Code Red, based on a number of different variables and inputs. This may be accurate and you can take action to protect your health. EPA’s review of health studies on fine particulate matter have, however, resulted in a 24-hour short-term exposure standard. In other words, the standards are based on the health effects that someone might experience with 24 hours of PM2.5 exposure. Let’s say that on this particular day, NCDAQ forecasters know that a cold front will sweep through in the afternoon and lower the 24-hour PM2.5 average to Code Orange in your county, hence the lower alert category. This type of scenario is a common reason that your short-term air quality data may appear higher than the daily forecast. Alternatively, you m",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.41,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "c541da6bbcb6ca4e",
+              "harvested_at": "2026-12-08T16:36:19.908130Z"
+            },
+            {
+              "id": "psg_f8e6379349b07686",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+              "title_or_context": "[Direct] AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+              "content": "ity standards to protect public health. Of these, ground-level ozone and airborne particles are the two pollutants that pose the greatest threat to human health. AirNow is a partnership of the EPA, NOAA, National Park Service, NASA, Centers for Disease Control, and tribal, state, and local air quality agencies. Interactive Map: AirNow Air Quality Index (AQI) Map AirNow reports air quality using the official U.S. Air Quality Index (AQI), a color-coded index designed to communicate whether air quality is healthy or unhealthy. This map displays the AQI at sensors across the U.S. alongside the current U.S. Drought Monitor. Air quality data are updated daily at 10 a.m. Eastern. Source(s): AirNow Legend Air Quality Good Close AQI 0 to 50: Good Air quality is satisfactory, and air pollution poses little or no risk. Learn more. Moderate Close AQI 51 to 100: Moderate Air quality is acceptable. However, there may be a risk for some people, particularly those who are unusually sensitive to air pollution. Learn more. Unhealthy for Sensitive Groups Close AQI 101 to 150: Unhealthy for Sensitive Groups Members of sensitive groups may experience health effects. The general public is less likely to be affected. Learn more. Unhealthy Close AQI 151 to 200: Unhealthy Some members of the general public may experience health effects; members of sensitive groups may experience more serious health eff",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.36,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "91b48b6ea7f9041a",
+              "harvested_at": "2026-12-08T16:36:19.908180Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_dc289d032b2f7caec8b76609",
+          "psg_8634248381b0dec8",
+          "psg_f8e6379349b07686"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_50_water_quality_prism_trajectory_1",
+            "detail": "Unknown: Notice discrepancies in water quality data. Direct consequence: Question the reliability of the dashboard; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_50_water_quality_prism_trajectory_1",
+            "detail": "Unknown: Fail to properly upload or update lab readings. Direct consequence: Inaccurate or outdated data is displayed on the dashboard; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_50_water_quality_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_a3f2750460c901d13a2187d1",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B08CZTNV9K",
+              "title_or_context": "Decent Utility Sink Faucet - No Lift Rod Assembly to Control Water Stopper",
+              "content": "When I saw this faucet I got it with the intention of installing in our guest bathroom.  Unfortunately once it arrived I quickly realized it had no lift rod assembly (what normally leads to the Clevis Strap, Pivot Rod, then the water stopper) which allows for the sink to be filled by lifting the rod causing the stopper to seal the drain.  I assume this may be more standard in the US as nearly every residential bath faucet I have ever installed here has this.  This set does have a pop up drain which is manually operated but not via the typical rod feature.<br /><br />After recognizing this product lacked the lift rod assembly I chose to install it on our utility tub that does not utilize the same type of system to stop water going down the drain.<br /><br />This faucet looks ok but the pull out faucet is definitely not made of nickel or stainless steel but rather is plastic.  It’s ok for being able to rinse items and move the water source around to reach even hard to get to areas.<br /><br />While every other piece is made out of metal the spray head is plastic.  While this isn’t inherently a flaw it is important to note.  We have used this faucet nearly daily for over 2 months without any issues.  In my experience plastic plumbing fixtures do not hold up near as long as metal but time will tell on this aspect.<br /><br />The faucet head can be pulled around 9” away from the base which is a decent distance but depending on your installation it may or may not be far enough.  Since we installed this on an extra deep utility sink it doesn’t reach the bottom but it gets as far as we have needed.<br /><br />This is a decent product though I don’t think it should be advertised as a bathroom sink faucet as that leads many of us to think it has capabilities that it does not.  In terms of price and functionality this has been an excellent faucet.  Installation was straightforward and I had no issues with that.<br /><br />This is a faucet I found reasonable for this price point if installed in utility sinks or anywhere that a lift rod assembly is not required.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "d6b92f0e0d2b4fb0",
+              "harvested_at": "2026-11-16T13:59:41.299269Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_a3f2750460c901d13a2187d1"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_50_water_quality_prism_trajectory_2",
+            "detail": "Unknown: Inundated with a high volume of lab results. Direct consequence: Delays in processing and publishing results; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_50_water_quality_prism_trajectory_2",
+            "detail": "Unknown: Lack access to up-to-date water quality information. Direct consequence: Increased uncertainty and potential health risks; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_50_water_quality_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_c025766afc1ed1106db7f9bf",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B000XXWS40",
+              "title_or_context": "Flooded Kitchen - Water Damage",
+              "content": "We purchased this a week ago and installed it easily.  This morning, we woke up to a flooded kitchen.  Sometime during the night, the water dispenser valve failed.  Water was shooting out the dispenser all night causing the kitchen to flood.  Water drained through the floor and soaked the basement.  The basement looked like we had a rain shower inside.  We will probably have to replace our kitchen flooring and cabinets due to water damage.<br /><br />While most people have not had issues with this valve, if failed disastrously for us.  I am not going to take a chance and ask for a questionable replacement.<br /><br />I have a feeling this is a knockoff which LOOKS like the original, but is sub standard quality.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "e816558635653247",
+              "harvested_at": "2026-11-16T13:59:41.258210Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_c025766afc1ed1106db7f9bf"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_50_water_quality_prism_trajectory_3",
+            "detail": "Unknown: Limited internet access hinders dashboard usage. Direct consequence: Residents are unable to regularly check the dashboard for updates; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_50_water_quality_prism_trajectory_3",
+            "detail": "Unknown: Lack of awareness about the dashboard's existence or purpose. Direct consequence: Residents do not know to check the dashboard for updates; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_50_water_quality_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_6511a8150e5c29970ac722e1",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+              "title_or_context": "Support Ticket #8115: Problem with Investments Dashboard (medium)",
+              "content": "Problem with Investments Dashboard Hello Customer Support, I would like to inform you about an issue I am encountering with the investments dashboard. The specific problem is that the dashboard has frozen and stopped loading data visuals. I believe this might be due to inadequate Google Cloud resources. I have already attempted restarting my MacBook Air and verifying my internet connection, yet the problem continues. I would greatly appreciate your assistance in looking into this and providing a solution at your earliest convenience. If you require any further details, please do not hesitate to ask. Thank you for your time and support. I eagerly await your response.",
+              "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c255860b74a9e76d",
+              "harvested_at": "2026-11-16T14:03:29.606146Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_6511a8150e5c29970ac722e1"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_50_water_quality_prism_trajectory_4",
+            "detail": "Unknown: Tries to access the dashboard with limited internet. Direct consequence: Cannot access the dashboard due to internet limitations; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_50_water_quality_prism_trajectory_4",
+            "detail": "Unknown: Seeks alternative means to access the dashboard. Direct consequence: Finds no suitable alternative due to lack of infrastructure or support; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "complete",
+    "recovery_issues": [],
+    "budget_usage": {
+      "model_calls": 7,
+      "retry_attempts": 0,
+      "prompt_tokens": 12121,
+      "completion_tokens": 10500,
+      "evidence_tokens": 1946,
+      "cumulative_evidence_tokens": 1946,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 52.23,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_50_water_quality",
+      "product_name": "Public Water Quality Dashboard",
+      "generated_at": "2026-12-08T16:36:58.542149Z",
+      "executive_summary": "4 assumptions supplied; 4 unique scenario hypotheses from 4 explored branches. 0/4 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_50_water_quality_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Notice discrepancies in water quality data. Direct consequence: Question the reliability of the dashboard; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fail to properly upload or update lab readings. Direct consequence: Inaccurate or outdated data is displayed on the dashboard; Cited passage not supplied or step uncited\nb50_50_water_quality_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Inundated with a high volume of lab results. Direct consequence: Delays in processing and publishing results; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Lack access to up-to-date water quality information. Direct consequence: Increased uncertainty and potential health risks; Cited passage not supplied or step uncited\nb50_50_water_quality_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Limited internet access hinders dashboard usage. Direct consequence: Residents are unable to regularly check the dashboard for updates; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Lack of awareness about the dashboard's existence or purpose. Direct consequence: Residents do not know to check the dashboard for updates; Cited passage not supplied or step uncited\nb50_50_water_quality_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Tries to access the dashboard with limited internet. Direct consequence: Cannot access the dashboard due to internet limitations; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Seeks alternative means to access the dashboard. Direct consequence: Finds no suitable alternative due to lack of infrastructure or support; Cited passage not supplied or step uncited",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_50_water_quality_cc2fbdde_h_2",
+          "product_id": "b50_50_water_quality",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Residents will trust the accuracy of the data presented on the dashboard.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_50_water_quality_feature_1",
+            "b50_50_water_quality_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_50_water_quality_cc2fbdde_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_50_water_quality_cc2fbdde_h_4",
+          "product_id": "b50_50_water_quality",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "Utility analysts will be able to keep up with the volume of lab results and publish them in a timely manner.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_50_water_quality_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_50_water_quality_cc2fbdde_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_50_water_quality_cc2fbdde_h_1",
+          "product_id": "b50_50_water_quality",
+          "category": "USER_BEHAVIOR",
+          "statement": "Residents will regularly check the dashboard for updates on water quality.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_50_water_quality_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_50_water_quality_cc2fbdde_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_50_water_quality_cc2fbdde_h_3",
+          "product_id": "b50_50_water_quality",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Residents with limited internet access will be able to access the dashboard through alternative means.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_50_water_quality_feature_2",
+            "b50_50_water_quality_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_50_water_quality_cc2fbdde_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_6511a8150e5c29970ac722e1",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+          "title_or_context": "Support Ticket #8115: Problem with Investments Dashboard (medium)",
+          "content": "Problem with Investments Dashboard Hello Customer Support, I would like to inform you about an issue I am encountering with the investments dashboard. The specific problem is that the dashboard has frozen and stopped loading data visuals. I believe this might be due to inadequate Google Cloud resources. I have already attempted restarting my MacBook Air and verifying my internet connection, yet the problem continues. I would greatly appreciate your assistance in looking into this and providing a solution at your earliest convenience. If you require any further details, please do not hesitate to ask. Thank you for your time and support. I eagerly await your response.",
+          "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c255860b74a9e76d",
+          "harvested_at": "2026-11-16T14:03:29.606146Z"
+        },
+        {
+          "id": "psg_f8e6379349b07686",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+          "title_or_context": "[Direct] AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+          "content": "ity standards to protect public health. Of these, ground-level ozone and airborne particles are the two pollutants that pose the greatest threat to human health. AirNow is a partnership of the EPA, NOAA, National Park Service, NASA, Centers for Disease Control, and tribal, state, and local air quality agencies. Interactive Map: AirNow Air Quality Index (AQI) Map AirNow reports air quality using the official U.S. Air Quality Index (AQI), a color-coded index designed to communicate whether air quality is healthy or unhealthy. This map displays the AQI at sensors across the U.S. alongside the current U.S. Drought Monitor. Air quality data are updated daily at 10 a.m. Eastern. Source(s): AirNow Legend Air Quality Good Close AQI 0 to 50: Good Air quality is satisfactory, and air pollution poses little or no risk. Learn more. Moderate Close AQI 51 to 100: Moderate Air quality is acceptable. However, there may be a risk for some people, particularly those who are unusually sensitive to air pollution. Learn more. Unhealthy for Sensitive Groups Close AQI 101 to 150: Unhealthy for Sensitive Groups Members of sensitive groups may experience health effects. The general public is less likely to be affected. Learn more. Unhealthy Close AQI 151 to 200: Unhealthy Some members of the general public may experience health effects; members of sensitive groups may experience more serious health eff",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.36,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "91b48b6ea7f9041a",
+          "harvested_at": "2026-12-08T16:36:19.908180Z"
+        },
+        {
+          "id": "catalog_dc289d032b2f7caec8b76609",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/healthclick.co.uk",
+          "title_or_context": "Trustpilot (Health Click): Website fine, Voss water competively priced but delivery woeful",
+          "content": "Website fine, Voss water competively priced but delivery woeful Website fine and the Voss water I ordered was competitively priced. The issue was delayed delivery. After 9 days (and no communication) I contacted Healthclick by email and received a lovely response saying they’d had issues with Hermes and would chase. On day 12 I contacted them again to cancel, no response this time and the water turned up. Given the reviews on Trustpilot I would hesitate to order from this company. I’m now waiting for a partial refund, I don’t hold out much hope.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "9b0682b8f3d40038",
+          "harvested_at": "2026-11-16T14:01:48.908961Z"
+        },
+        {
+          "id": "catalog_a3f2750460c901d13a2187d1",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B08CZTNV9K",
+          "title_or_context": "Decent Utility Sink Faucet - No Lift Rod Assembly to Control Water Stopper",
+          "content": "When I saw this faucet I got it with the intention of installing in our guest bathroom.  Unfortunately once it arrived I quickly realized it had no lift rod assembly (what normally leads to the Clevis Strap, Pivot Rod, then the water stopper) which allows for the sink to be filled by lifting the rod causing the stopper to seal the drain.  I assume this may be more standard in the US as nearly every residential bath faucet I have ever installed here has this.  This set does have a pop up drain which is manually operated but not via the typical rod feature.<br /><br />After recognizing this product lacked the lift rod assembly I chose to install it on our utility tub that does not utilize the same type of system to stop water going down the drain.<br /><br />This faucet looks ok but the pull out faucet is definitely not made of nickel or stainless steel but rather is plastic.  It’s ok for being able to rinse items and move the water source around to reach even hard to get to areas.<br /><br />While every other piece is made out of metal the spray head is plastic.  While this isn’t inherently a flaw it is important to note.  We have used this faucet nearly daily for over 2 months without any issues.  In my experience plastic plumbing fixtures do not hold up near as long as metal but time will tell on this aspect.<br /><br />The faucet head can be pulled around 9” away from the base which is a decent distance but depending on your installation it may or may not be far enough.  Since we installed this on an extra deep utility sink it doesn’t reach the bottom but it gets as far as we have needed.<br /><br />This is a decent product though I don’t think it should be advertised as a bathroom sink faucet as that leads many of us to think it has capabilities that it does not.  In terms of price and functionality this has been an excellent faucet.  Installation was straightforward and I had no issues with that.<br /><br />This is a faucet I found reasonable for this price point if installed in utility sinks or anywhere that a lift rod assembly is not required.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "d6b92f0e0d2b4fb0",
+          "harvested_at": "2026-11-16T13:59:41.299269Z"
+        },
+        {
+          "id": "psg_8634248381b0dec8",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+          "title_or_context": "[Direct] PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+          "content": "l see a notification within this Weather app at the top of the screen. The notification will link to the NWS alert text, which contains a link to NCDAQ’s Air Quality Portal. This is a great integration that helps us to disseminate more detailed information to the public. Consider these Scenarios Let’s revisit something we mentioned in the beginning of this blog series. Why would your phone’s Weather app say your local Air Quality Index is Code Red when we, the North Carolina Division of Air Quality (NCDAQ), have only issued a Code Orange Alert? In this scenario, Breezometer’s algorithm is expecting the real-time air quality at your exact location to be Code Red, based on a number of different variables and inputs. This may be accurate and you can take action to protect your health. EPA’s review of health studies on fine particulate matter have, however, resulted in a 24-hour short-term exposure standard. In other words, the standards are based on the health effects that someone might experience with 24 hours of PM2.5 exposure. Let’s say that on this particular day, NCDAQ forecasters know that a cold front will sweep through in the afternoon and lower the 24-hour PM2.5 average to Code Orange in your county, hence the lower alert category. This type of scenario is a common reason that your short-term air quality data may appear higher than the daily forecast. Alternatively, you m",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.41,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "c541da6bbcb6ca4e",
+          "harvested_at": "2026-12-08T16:36:19.908130Z"
+        },
+        {
+          "id": "catalog_c025766afc1ed1106db7f9bf",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B000XXWS40",
+          "title_or_context": "Flooded Kitchen - Water Damage",
+          "content": "We purchased this a week ago and installed it easily.  This morning, we woke up to a flooded kitchen.  Sometime during the night, the water dispenser valve failed.  Water was shooting out the dispenser all night causing the kitchen to flood.  Water drained through the floor and soaked the basement.  The basement looked like we had a rain shower inside.  We will probably have to replace our kitchen flooring and cabinets due to water damage.<br /><br />While most people have not had issues with this valve, if failed disastrously for us.  I am not going to take a chance and ask for a questionable replacement.<br /><br />I have a feeling this is a knockoff which LOOKS like the original, but is sub standard quality.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "e816558635653247",
+          "harvested_at": "2026-11-16T13:59:41.258210Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_50_water_quality_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_2",
+          "title": "Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparen",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Notice discrepancies in water quality data",
+              "actor": "Residents",
+              "direct_consequence": "Question the reliability of the dashboard",
+              "emotional_or_friction_impact": "Decreased trust in the dashboard",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fail to properly upload or update lab readings",
+              "actor": "Utility analysts",
+              "direct_consequence": "Inaccurate or outdated data is displayed on the dashboard",
+              "emotional_or_friction_impact": "Residents lose faith in the dashboard's accuracy",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8559999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_dc289d032b2f7caec8b76609",
+            "psg_8634248381b0dec8",
+            "psg_f8e6379349b07686"
+          ]
+        },
+        {
+          "id": "b50_50_water_quality_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_4",
+          "title": "Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Inundated with a high volume of lab results",
+              "actor": "Utility analysts",
+              "direct_consequence": "Delays in processing and publishing results",
+              "emotional_or_friction_impact": "Reduced timeliness of water quality information",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Lack access to up-to-date water quality information",
+              "actor": "Residents",
+              "direct_consequence": "Increased uncertainty and potential health risks",
+              "emotional_or_friction_impact": "Eroded trust in the Public Water Quality Dashboard",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8135,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_a3f2750460c901d13a2187d1"
+          ]
+        },
+        {
+          "id": "b50_50_water_quality_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_1",
+          "title": "Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited interne",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Limited internet access hinders dashboard usage",
+              "actor": "Residents",
+              "direct_consequence": "Residents are unable to regularly check the dashboard for updates",
+              "emotional_or_friction_impact": "Reduced awareness of water quality issues",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Lack of awareness about the dashboard's existence or purpose",
+              "actor": "Residents",
+              "direct_consequence": "Residents do not know to check the dashboard for updates",
+              "emotional_or_friction_impact": "Reduced usage and effectiveness of the dashboard",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7060000000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_c025766afc1ed1106db7f9bf"
+          ]
+        },
+        {
+          "id": "b50_50_water_quality_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_3",
+          "title": "Residents with limited internet access cannot access the dashboard through alternative means.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Tries to access the dashboard with limited internet",
+              "actor": "Resident",
+              "direct_consequence": "Cannot access the dashboard due to internet limitations",
+              "emotional_or_friction_impact": "Cannot view important water quality information",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Seeks alternative means to access the dashboard",
+              "actor": "Resident",
+              "direct_consequence": "Finds no suitable alternative due to lack of infrastructure or support",
+              "emotional_or_friction_impact": "Remains uninformed about water quality",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.656,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_6511a8150e5c29970ac722e1"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-8d2aa1705906fcb57f2b",
+          "title": "Validate: Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparen",
+          "question_to_validate": "Under the supplied scenario \"Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparen\", how many of 10 completed controlled trials exhibit \"Inaccurate or outdated data is displayed on the dashboard\" when testing the assumption \"Residents will trust the accuracy of the data presented on the dashboard.\"?",
+          "associated_trajectory_id": "b50_50_water_quality_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Inaccurate or outdated data is displayed on the dashboard\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-8d2aa1705906fcb57f2b",
+            "target_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_2",
+            "title": "Proposed screening test: Residents may not trust the accuracy of the data presented on the dashboard due to inconsistencies or lack of transparen",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will trust the accuracy of the data presented on the dashboard.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Residents; event: Notice discrepancies in water quality data; observe: Question the reliability of the dashboard. 2. Actor: Utility analysts; event: Fail to properly upload or update lab readings; observe: Inaccurate or outdated data is displayed on the dashboard. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Inaccurate or outdated data is displayed on the dashboard\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Inaccurate or outdated data is displayed on the dashboard\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-883e821c3c619e749c1e",
+          "title": "Validate: Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.",
+          "question_to_validate": "Under the supplied scenario \"Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.\", how many of 10 completed controlled trials exhibit \"Increased uncertainty and potential health risks\" when testing the assumption \"Utility analysts will be able to keep up with the volume of lab results and publish them in a timely manner.\"?",
+          "associated_trajectory_id": "b50_50_water_quality_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Increased uncertainty and potential health risks\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-883e821c3c619e749c1e",
+            "target_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_4",
+            "title": "Proposed screening test: Utility analysts are unable to keep up with the volume of lab results, leading to delayed publication.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Utility analysts will be able to keep up with the volume of lab results and publish them in a timely manner.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Utility analysts; event: Inundated with a high volume of lab results; observe: Delays in processing and publishing results. 2. Actor: Residents; event: Lack access to up-to-date water quality information; observe: Increased uncertainty and potential health risks. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased uncertainty and potential health risks\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased uncertainty and potential health risks\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-0e1d65eaa737d6aab1c4",
+          "title": "Validate: Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited interne",
+          "question_to_validate": "Under the supplied scenario \"Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited interne\", how many of 10 completed controlled trials exhibit \"Residents do not know to check the dashboard for updates\" when testing the assumption \"Residents will regularly check the dashboard for updates on water quality.\"?",
+          "associated_trajectory_id": "b50_50_water_quality_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Residents do not know to check the dashboard for updates\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-0e1d65eaa737d6aab1c4",
+            "target_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_1",
+            "title": "Proposed screening test: Residents may not regularly check the dashboard for updates on water quality due to lack of awareness or limited interne",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will regularly check the dashboard for updates on water quality.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Residents; event: Limited internet access hinders dashboard usage; observe: Residents are unable to regularly check the dashboard for updates. 2. Actor: Residents; event: Lack of awareness about the dashboard's existence or purpose; observe: Residents do not know to check the dashboard for updates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Residents do not know to check the dashboard for updates\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Residents do not know to check the dashboard for updates\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-52e7384e4c8be745d3c8",
+          "title": "Validate: Residents with limited internet access cannot access the dashboard through alternative means.",
+          "question_to_validate": "Under the supplied scenario \"Residents with limited internet access cannot access the dashboard through alternative means.\", how many of 10 completed controlled trials exhibit \"Finds no suitable alternative due to lack of infrastructure or support\" when testing the assumption \"Residents with limited internet access will be able to access the dashboard through alternative means.\"?",
+          "associated_trajectory_id": "b50_50_water_quality_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Finds no suitable alternative due to lack of infrastructure or support\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-52e7384e4c8be745d3c8",
+            "target_assumption_id": "asm_b50_50_water_quality_cc2fbdde_h_3",
+            "title": "Proposed screening test: Residents with limited internet access cannot access the dashboard through alternative means.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents with limited internet access will be able to access the dashboard through alternative means.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Tries to access the dashboard with limited internet; observe: Cannot access the dashboard due to internet limitations. 2. Actor: Resident; event: Seeks alternative means to access the dashboard; observe: Finds no suitable alternative due to lack of infrastructure or support. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Finds no suitable alternative due to lack of infrastructure or support\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Finds no suitable alternative due to lack of infrastructure or support\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_50_water_quality_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_50_water_quality_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_50_water_quality_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_50_water_quality_prism_trajectory_4",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_dc289d032b2f7caec8b76609",
+        "source_url": "https://uk.trustpilot.com/review/healthclick.co.uk",
+        "title": "Trustpilot (Health Click): Website fine, Voss water competively priced but delivery woeful",
+        "exact_text": "Website fine, Voss water competively priced but delivery woeful Website fine and the Voss water I ordered was competitively priced. The issue was delayed delivery. After 9 days (and no communication) I contacted Healthclick by email and received a lovely response saying they’d had issues with Hermes and would chase. On day 12 I contacted them again to cancel, no response this time and the water turned up. Given the reviews on Trustpilot I would hesitate to order from this company. I’m now waiting for a partial refund, I don’t hold out much hope.",
+        "content_hash": "68af56062ec3a3d3dfe38fdb56a0ca9e62b424fa32e233e45723570771717fe4",
+        "fetched_at": "2026-12-08T16:36:27.506559Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "psg_8634248381b0dec8",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "l see a notification within this Weather app at the top of the screen. The notification will link to the NWS alert text, which contains a link to NCDAQ’s Air Quality Portal. This is a great integration that helps us to disseminate more detailed information to the public. Consider these Scenarios Let’s revisit something we mentioned in the beginning of this blog series. Why would your phone’s Weather app say your local Air Quality Index is Code Red when we, the North Carolina Division of Air Quality (NCDAQ), have only issued a Code Orange Alert? In this scenario, Breezometer’s algorithm is expecting the real-time air quality at your exact location to be Code Red, based on a number of different variables and inputs. This may be accurate and you can take action to protect your health. EPA’s review of health studies on fine particulate matter have, however, resulted in a 24-hour short-term exposure standard. In other words, the standards are based on the health effects that someone might experience with 24 hours of PM2.5 exposure. Let’s say that on this particular day, NCDAQ forecasters know that a cold front will sweep through in the afternoon and lower the 24-hour PM2.5 average to Code Orange in your county, hence the lower alert category. This type of scenario is a common reason that your short-term air quality data may appear higher than the daily forecast. Alternatively, you m",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.897884Z",
+        "relevance_score": 0.41,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 328,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "psg_f8e6379349b07686",
+        "source_url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "title": "AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+        "exact_text": "ity standards to protect public health. Of these, ground-level ozone and airborne particles are the two pollutants that pose the greatest threat to human health. AirNow is a partnership of the EPA, NOAA, National Park Service, NASA, Centers for Disease Control, and tribal, state, and local air quality agencies. Interactive Map: AirNow Air Quality Index (AQI) Map AirNow reports air quality using the official U.S. Air Quality Index (AQI), a color-coded index designed to communicate whether air quality is healthy or unhealthy. This map displays the AQI at sensors across the U.S. alongside the current U.S. Drought Monitor. Air quality data are updated daily at 10 a.m. Eastern. Source(s): AirNow Legend Air Quality Good Close AQI 0 to 50: Good Air quality is satisfactory, and air pollution poses little or no risk. Learn more. Moderate Close AQI 51 to 100: Moderate Air quality is acceptable. However, there may be a risk for some people, particularly those who are unusually sensitive to air pollution. Learn more. Unhealthy for Sensitive Groups Close AQI 101 to 150: Unhealthy for Sensitive Groups Members of sensitive groups may experience health effects. The general public is less likely to be affected. Learn more. Unhealthy Close AQI 151 to 200: Unhealthy Some members of the general public may experience health effects; members of sensitive groups may experience more serious health eff",
+        "content_hash": "b211c51501cf55cade44265ab89d822ecae1fdcbeae081e6eb2e8a248b9420c7",
+        "fetched_at": "2026-12-08T16:36:19.906382Z",
+        "relevance_score": 0.36,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 325,
+        "source_domain": "drought.gov"
+      },
+      {
+        "passage_id": "psg_989df2772057e719",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "de Orange in your county, hence the lower alert category. This type of scenario is a common reason that your short-term air quality data may appear higher than the daily forecast. Alternatively, you may notice the opposite situation. In this scenario, let’s say your PurpleAir monitor reads Code Green early in the morning. But, you open your Weather app and see a special NWS message with a Code Orange Air Quality Alert from NCDAQ. You want more information, so you go to the forecast discussion and learn that there is an active wildfire in your county, just to the north of your city. Over the next few hours, the winds will shift in such a way that the smoke will inundate your location, and the 24-hour PM2.5 average is expected to net out in the Code Orange range. This type of scenario is a common reason that your short-term air quality data may appear lower than the daily forecast. There are any number of scenarios like this that may account for the discrepancies that you see in your air quality resources. Summary of Data Sources for PM2.5 in North Carolina NCDAQ is your source for official, vetted air quality data each hour of the day. The NCDAQ forecast will give you an idea of what the air quality will be in the next three days, and is produced by professional meteorologists with years of experience who can take into account multiple factors like current observations, meteorol",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.898860Z",
+        "relevance_score": 0.36,
+        "evidence_relationship": "Background",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 324,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "catalog_a3f2750460c901d13a2187d1",
+        "source_url": "https://www.amazon.com/dp/B08CZTNV9K",
+        "title": "Decent Utility Sink Faucet - No Lift Rod Assembly to Control Water Stopper",
+        "exact_text": "When I saw this faucet I got it with the intention of installing in our guest bathroom.  Unfortunately once it arrived I quickly realized it had no lift rod assembly (what normally leads to the Clevis Strap, Pivot Rod, then the water stopper) which allows for the sink to be filled by lifting the rod causing the stopper to seal the drain.  I assume this may be more standard in the US as nearly every residential bath faucet I have ever installed here has this.  This set does have a pop up drain which is manually operated but not via the typical rod feature.<br /><br />After recognizing this product lacked the lift rod assembly I chose to install it on our utility tub that does not utilize the same type of system to stop water going down the drain.<br /><br />This faucet looks ok but the pull out faucet is definitely not made of nickel or stainless steel but rather is plastic.  It’s ok for being able to rinse items and move the water source around to reach even hard to get to areas.<br /><br />While every other piece is made out of metal the spray head is plastic.  While this isn’t inherently a flaw it is important to note.  We have used this faucet nearly daily for over 2 months without any issues.  In my experience plastic plumbing fixtures do not hold up near as long as metal but time will tell on this aspect.<br /><br />The faucet head can be pulled around 9” away from the base which is a decent distance but depending on your installation it may or may not be far enough.  Since we installed this on an extra deep utility sink it doesn’t reach the bottom but it gets as far as we have needed.<br /><br />This is a decent product though I don’t think it should be advertised as a bathroom sink faucet as that leads many of us to think it has capabilities that it does not.  In terms of price and functionality this has been an excellent faucet.  Installation was straightforward and I had no issues with that.<br /><br />This is a faucet I found reasonable for this price point if installed in utility sinks or anywhere that a lift rod assembly is not required.",
+        "content_hash": "57974048c7b04c06d7d5beee9b410e55c89e712b45f5c6372e6f2a3575333370",
+        "fetched_at": "2026-12-08T16:36:36.341457Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_c025766afc1ed1106db7f9bf",
+        "source_url": "https://www.amazon.com/dp/B000XXWS40",
+        "title": "Flooded Kitchen - Water Damage",
+        "exact_text": "We purchased this a week ago and installed it easily.  This morning, we woke up to a flooded kitchen.  Sometime during the night, the water dispenser valve failed.  Water was shooting out the dispenser all night causing the kitchen to flood.  Water drained through the floor and soaked the basement.  The basement looked like we had a rain shower inside.  We will probably have to replace our kitchen flooring and cabinets due to water damage.<br /><br />While most people have not had issues with this valve, if failed disastrously for us.  I am not going to take a chance and ask for a questionable replacement.<br /><br />I have a feeling this is a knockoff which LOOKS like the original, but is sub standard quality.",
+        "content_hash": "05d2924802187b2fcf7e122d586704c4db25cbb927ab4a2cea75ce270c083d36",
+        "fetched_at": "2026-12-08T16:36:44.009683Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_6511a8150e5c29970ac722e1",
+        "source_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title": "Support Ticket #8115: Problem with Investments Dashboard (medium)",
+        "exact_text": "Problem with Investments Dashboard Hello Customer Support, I would like to inform you about an issue I am encountering with the investments dashboard. The specific problem is that the dashboard has frozen and stopped loading data visuals. I believe this might be due to inadequate Google Cloud resources. I have already attempted restarting my MacBook Air and verifying my internet connection, yet the problem continues. I would greatly appreciate your assistance in looking into this and providing a solution at your earliest convenience. If you require any further details, please do not hesitate to ask. Thank you for your time and support. I eagerly await your response.",
+        "content_hash": "ff57a4a6b367e497a50c43d4f662f262478f3d8859926fcb0a707311ed728d17",
+        "fetched_at": "2026-12-08T16:36:51.410012Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "huggingface.co"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_51b87265d740c6c6",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "own calibration and maintenance historyAirNow/ NowCastAlgorithm uses observations and statisticsHourly averageNowCast AQIAttempts to relay AQI information to the public for air pollution events happening on shorter-than-24-hour timeframesStatistical projection of the day’s 24-hour AQI Only accounts for past air quality Data is not “real-time”AirNow’s Fire and Smoke MapAlgorithm uses observations and statisticsHourly averageNowCast AQIShows NCDAQ monitors (“Permanent/Temporary Monitors”) and PurpleAir monitors (“Low-Cost Sensors”) in the same map together for high spatial coverage Also displays fires and smoke plumes, short-term trends, and actions you can take to protect your health Correction factor applied for PurpleAir’s tendency to bias high Smoke Outlooks include detailed information and forecasts for areas of concernNowCast AQI is displayed instead of measured concentrations; monitor/sensor concentration data is difficult to find Smoke Outlook forecasts may or may not match NCDAQ forecasts (potential for conflicting info) Data is not “real-time”Apple’s Weather App (via BreezoMeter)Algorithm uses observations, models and machine-learningReal-timeU.S. EPA AQICan give you a general rating of air pollution for your location in real-timeProprietary algorithm, the exact details of which are not publicly available Shows dominant pollutant; no way to select a specific pollutant P",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.902362Z",
+        "relevance_score": 0.36,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 309,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "psg_d24e9595c817af10",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "tions. The other thing to note is that Breezometer does not provide an AQI for each pollutant, but rather produces a hybrid output for all relevant pollutants. The AQI shown in the app also depends on which county the user is located within. For example, any user located in the U.S. will see a number on the EPA’s AQI scale, but it will represent the dominant pollutant, which could be fine particulates, ozone, or another pollutant. Breezometer has also created their own AQI scale, the “BAQI“, in which a value of zero represents poor air quality and 100 represents excellent air quality. This can be very confusing and is the opposite of the EPA’s AQI scale which is utilized by the majority of the air quality community, where lower values represent good air quality and higher values represent hazardous air quality. Although this is arguably the most readily accessible data in terms of its ubiquitous presence on iPhones, iPads, etc., it also should be used only as a general reference to current conditions. It is a tool in the toolbox but use it with caution. We do also want to point out here that when NCDAQ issues an Air Quality Action Day via the National Weather Service (NWS), you will see a notification within this Weather app at the top of the screen. The notification will link to the NWS alert text, which contains a link to NCDAQ’s Air Quality Portal. This is a great integratio",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.896813Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 327,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "psg_5432ac1ccebb0989",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "o understand the information at hand. Hopefully this has helped to clarify 1) why you might see conflicting information at any given time and 2) how to use these resources together to make decisions for you and your family. We still hope that for North Carolina air quality data and forecasts you will rely first and foremost on the Air Quality Portal and the robust, high quality data available through it, but we do understand the need for additional information during air quality events and when conditions are changing rapidly. The following table summarizes the strengths and limitations of all the data sources discussed in this blog series. PM2.5 DATA SOURCEHow is data collected or produced?Time Scale(s)Units of MeasurementSTRENGTHSLIMITATIONSNCDAQ Forecast and DiscussionProduced daily by a team of experienced meteorologists24-hour average (midnight to midnight)U.S. EPA AQI (“Air Quality Index”)Takes into account all available data including but not limited to current observations and trends, satellite imagery, meteorological and photochemical models, etc. to craft the best-possible forecast Detailed information and descriptions of current and future air quality conditions written by real people 365 days a yearCounty-level spatial coverage AQI forecast is daily, not “real-time” NCDAQ DataMeasured on regulatory monitorsHourly average or current daily average for concentration da",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.900739Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 308,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "psg_c3f9afefd4b36818",
+        "source_url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "title": "AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+        "exact_text": "ws Upcoming Webinars & Events Past Events Local Drought Information Get timely updates on local drought conditions, outlooks, and impacts from NIDIS and its partners. Sign Up for NIDIS Emails Regional Drought Status Updates National Weather Service Drought Information Statements Mobile Social Site Section Data & Maps AirNow: Air Quality Index Monitoring and Forecasts Associated Agencies U.S. Environmental Protection Agency (EPA), National Oceanic and Atmospheric Administration (NOAA), National Park Service, National Aeronautics and Space Administration (NASA), Centers for Disease Control and Prevention, U.S. Forest Service, U.S. Department of State Data Coverage North America Period of Record Current conditions, forecasts File Format csv json xml AirNow is a one-stop source for air quality data. AirNow reports air quality using the official U.S. Air Quality Index (AQI), a color-coded index designed to communicate whether air quality is healthy or unhealthy. The AQI is calculated for four major air pollutants regulated by the Clean Air Act: ground level ozone, particle pollution, carbon monoxide, and sulfur dioxide. For each of these pollutants, EPA has established national air quality standards to protect public health. Of these, ground-level ozone and airborne particles are the two pollutants that pose the greatest threat to human health. AirNow is a partnership of the EPA, NO",
+        "content_hash": "b211c51501cf55cade44265ab89d822ecae1fdcbeae081e6eb2e8a248b9420c7",
+        "fetched_at": "2026-12-08T16:36:19.905755Z",
+        "relevance_score": 0.3,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 313,
+        "source_domain": "drought.gov"
+      },
+      {
+        "passage_id": "psg_f969f8f1b810131a",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "t the air quality will be in the next three days, and is produced by professional meteorologists with years of experience who can take into account multiple factors like current observations, meteorology, and location-specific characteristics and pollution trends. However, the NCDAQ monitoring network may not cover your specific area, and/or you may want to know what your air quality is at a more precise moment in time. In that case, you can supplement the official data with low-cost sensor data, like PurpleAir. This information also represents real measured observations but keep in mind that it has not gone through a rigorous quality assurance process and the raw sensor data tends to bias higher than reality. Next, you can take a look at the Fire and Smoke map, AirNow or your Weather app, but keep in mind here that these numbers are largely based on algorithms and machine learning, and do not represent actual measured concentrations but instead a statistical “best-guess” at air quality conditions. The ultimate goal of all these air quality resources is to protect public health but because of the differences in how pollution is measured or calculated and displayed, it can be hard to understand the information at hand. Hopefully this has helped to clarify 1) why you might see conflicting information at any given time and 2) how to use these resources together to make decisions f",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.899897Z",
+        "relevance_score": 0.29,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 315,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "psg_53c09d39a9e7a0ea",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "ral rating of air pollution for your location in real-timeProprietary algorithm, the exact details of which are not publicly available Shows dominant pollutant; no way to select a specific pollutant Published in Air Quality Blog. PM2.5 Data Discrepancies Explained – Part 4 of 5 A Strengthened PM2.5 Standard is Here Search for: Search Recent Posts Rapid Reaction: The Stratosphere Makes a Surprise Visit? Prescribed Burning and Air Quality 2025 Ozone Season Comes and Goes Quietly Rapid Reaction: Celebratory Fireworks Lead to Brief Smoky Conditions in the Triangle AIR Tool Upgrades Enhance Data Access and Awareness Recent Comments Archives May 2026 February 2026 December 2025 October 2025 June 2025 June 2024 April 2024 March 2024 January 2024 June 2023 May 2023 March 2023 November 2022 May 2022 March 2022 February 2022 August 2021 July 2021 June 2021 May 2021 April 2021 October 2018 August 2014 Categories Air Quality Blog Meta Log in Entries feed Comments feed WordPress.org Air Quality Portal Copyright © 2026 · NC State University · Accessibility · Privacy · University Policies · Log in",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.903016Z",
+        "relevance_score": 0.29,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 241,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "psg_51e9810c24c64c4c",
+        "source_url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "title": "AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+        "exact_text": "s well as information on fires, smoke plume locations, and special statements about smoke issued by various sources. Interactive Map of Air Quality: Interactive map showing data for air quality monitors in the U.S., Canada, and Mexico, including current conditions and forecasts. National Maps: National maps showing current air quality conditions and air quality forecasts for the U.S. Air Data: Access outdoor air quality data collected from state, local and tribal monitoring agencies across the United States. Documentation About AirNow About the Data How to Use the AirNow Website Metadata AirNow Metadata Download Data Download data from AirNow via the AirNow API. Download Air Quality Index (AQI) data from Drought.gov via the NOAA/NCEI Directory or our Google Cloud Storage. Both are publicly accessible, but the latter requires logging in with a Google account. JSON, GeoJSON, and CSV files are available, labeled \"epaairnow.\" Partner(s) National Oceanic and Atmospheric Administration (NOAA) U.S. Forest Service National Park Service U.S. Environmental Protection Agency (EPA) National Aeronautics and Space Administration (NASA) Centers for Disease Control and Prevention (CDC) Representative Image Go to AirNow Tool Metadata Stay Connected Subscribe to NIDIS emails for the latest regional drought updates, webinars, and news. Or, sign up to receive drought alerts when the U.S. Drought M",
+        "content_hash": "b211c51501cf55cade44265ab89d822ecae1fdcbeae081e6eb2e8a248b9420c7",
+        "fetched_at": "2026-12-08T16:36:19.907655Z",
+        "relevance_score": 0.29,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 317,
+        "source_domain": "drought.gov"
+      },
+      {
+        "passage_id": "psg_fcff24d154045207",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "by real people 365 days a yearCounty-level spatial coverage AQI forecast is daily, not “real-time” NCDAQ DataMeasured on regulatory monitorsHourly average or current daily average for concentration data 24-hour average value for AQI dataµg/m3 (“micrograms per cubic meter”) for current or past days U.S. EPA AQI for past daysMonitors are installed, calibrated, maintained and audited by a dedicated team of NCDAQ staff Measures using filter media, the most accurate method Data goes through rigorous quality assurance processes AIR Tool displays fires and smoke plumes in addition to measurements AIR Tool displays the official AQI number used in regulatory reportingLimited spatial coverage of monitoring stations Cost prohibitive Data is not “real-time”PurpleAirMeasured on low-cost sensorsReal-time 10-min 30-min 1-hour 6-hour 1-day 1-week 1-month 1-year U.S. EPA AQI or µg/m3, depending on what is selectedWide spatial coverage “Real-time” data is refreshed every 2 minutes Can apply a conversion factor to account for sensor biases Uses a laser to count particles, which are less accurate and typically read higher than regulatory monitors Can be installed incorrectly or located improperly Unknown calibration and maintenance historyAirNow/ NowCastAlgorithm uses observations and statisticsHourly averageNowCast AQIAttempts to relay AQI information to the public for air pollution events happen",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.901563Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 313,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "psg_b4a371e88f7eb2cc",
+        "source_url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "title": "AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+        "exact_text": "Skip to main content An official website of the United States government Here’s how you know Here's how you know The .gov means it’s official. Federal government websites often end in .gov or .mil. Before sharing sensitive information, make sure you’re on a federal government site. The site is secure. The https:// ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely. Drought.gov National Integrated Drought Information System Open Search Bar Menu Query Search Query Search Close Mobile Branding Drought.gov National Integrated Drought Information System Data and Maps Find Data Current Conditions Drought Impacts Historical Information Outlooks and Forecasts All Data Explore More Current Conditions Agriculture Fire Paleoclimate Public Health Snow Drought Soil Moisture Temperature & Precipitation Vegetation Water Supply By Sector Agriculture Ecosystems Energy Hazard Planning & Preparedness Manufacturing Navigation and Transportation Public Health Recreation and Tourism Water Utilities Wildfire Management By Location Select a Location Location Search Select a State StateAlabamaAlaskaArizonaArkansasCaliforniaColoradoConnecticutDelawareFloridaGeorgiaHawaiiIdahoIllinoisIndianaIowaKansasKentuckyLouisianaMaineMarylandMassachusettsMichiganMinnesotaMississippiMissouriMontanaNebraskaNevadaNew HampshireNew JerseyNew",
+        "content_hash": "b211c51501cf55cade44265ab89d822ecae1fdcbeae081e6eb2e8a248b9420c7",
+        "fetched_at": "2026-12-08T16:36:19.903900Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 279,
+        "source_domain": "drought.gov"
+      },
+      {
+        "passage_id": "psg_d3b7862b368bbc34",
+        "source_url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "title": "AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+        "exact_text": "be affected. Learn more. Unhealthy Close AQI 151 to 200: Unhealthy Some members of the general public may experience health effects; members of sensitive groups may experience more serious health effects. Learn more. Very Unhealthy Close AQI 201 to 300: Very Unhealthy Health alert: The risk of health effects is increased for everyone. Learn more. Hazardous Close AQI >301: Hazardous Health warning of emergency conditions: everyone is more likely to be affected. Learn more. About AirNow reports air quality using the official U.S. Air Quality Index (AQI), a color-coded index designed to communicate whether air quality is healthy or unhealthy. This map displays the AQI at sensors across the U.S. alongside the current U.S. Drought Monitor. Air quality data are updated daily at 10 a.m. Eastern. Source(s): AirNow Updates On Drought.gov, Air Quality Index maps are updated daily at 10 a.m. Eastern. View hourly air quality information from AirNow. Updates Daily at 10 am ET: 12/08/26 Access AirNow: Home page for EPA's AirNow tool. Fire and Smoke Map: Interactive map displaying information on ground level air quality monitors recording fine particulates (PM2.5) from smoke and other sources, as well as information on fires, smoke plume locations, and special statements about smoke issued by various sources. Interactive Map of Air Quality: Interactive map showing data for air quality monito",
+        "content_hash": "b211c51501cf55cade44265ab89d822ecae1fdcbeae081e6eb2e8a248b9420c7",
+        "fetched_at": "2026-12-08T16:36:19.907009Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 327,
+        "source_domain": "drought.gov"
+      },
+      {
+        "passage_id": "psg_3e5a634ca308c409",
+        "source_url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "title": "AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+        "exact_text": "ht Historical Drought Monitoring Drought Resources for Teachers and Students Drought Research in Action Funding Opportunities National Coordinated Soil Moisture Monitoring Network Understanding Upper Missouri River Basin Soil Moisture and Snowpack Resources for Soil Moisture Network Operators NIDIS Drought and Wildland Fire Nexus (NDAWN) Drought Assessment in a Changing Climate Communicating About Drought Drought Relief, Recovery, and Support About What is NIDIS? NIDIS is a multi-agency partnership that coordinates drought monitoring, forecasting, planning, and information at national, state, and local levels across the country. About NIDIS Who We Are Partners Tribal Engagement About the U.S. Drought Portal Integrated Information Systems What is Drought Early Warning? A drought early warning system (DEWS) utilizes new and existing networks of federal, tribal, state, local, and academic partners to make climate and drought science accessible and useful for decision makers and stakeholders. Drought Early Warning Drought Early Warning Activities News and Events News & Events View the latest drought-related news, upcoming events, and recordings and summaries of past webinars. Latest News Upcoming Webinars & Events Past Events Local Drought Information Get timely updates on local drought conditions, outlooks, and impacts from NIDIS and its partners. Sign Up for NIDIS Emails Regional",
+        "content_hash": "b211c51501cf55cade44265ab89d822ecae1fdcbeae081e6eb2e8a248b9420c7",
+        "fetched_at": "2026-12-08T16:36:19.905084Z",
+        "relevance_score": 0.18,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 299,
+        "source_domain": "drought.gov"
+      },
+      {
+        "passage_id": "psg_34a9416e9bbf3745",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "Skip to content Air Quality Portal Toggle navigation Home About Education Air Quality Blog Data & Tools Ambient Information Reporter Forecast Discussion Ozone Design Value Predictor Wind Rose Tool NC DAQ Model Guidance View All More Resources DAQ Forecast Center (FB) NC Air Awareness EnviroFlash Forecast Emails Open Burning Buncombe Co. Air Quality Triad Air Quality Mecklenburg Co. Air Quality NC DAQ View All Search Search for: Search April 2, 2024 | Air Quality Blog PM2.5 Data Discrepancies Explained – Part 5 of 5 By Sara Kreuser and Bradley McLamb This multi-part blog series highlights several common sources of PM2.5 data with the intent not to endorse or dismiss any particular platform, but to suggest how to use these various tools together to assess your local air quality conditions, while recognizing their individual strengths and limitations. Find the other parts here: Part 1, Part 2, Part 3, Part 4. Weather App (Breezometer) People using Apple products are almost certainly familiar with the Weather app, which comes by default on the Apple operating system. This app utilizes air quality data from Breezometer, a Google company. The Air Quality widget within the Weather App on iPhone. Exactly how this air quality data is calculated is by far the most complicated, and also proprietary, of the data sources mentioned in this blog; it is essentially a black box algorithm fed by",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.894969Z",
+        "relevance_score": 0.17,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 314,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "psg_37edd333d959a4a2",
+        "source_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "exact_text": "iPhone. Exactly how this air quality data is calculated is by far the most complicated, and also proprietary, of the data sources mentioned in this blog; it is essentially a black box algorithm fed by “real-time traffic data, official governmental sensors’ information, low-cost local sensors network, satellite data, weather forecast and meteorological information, reports on active fires, land cover, sophisticated algorithms, multiple models and machine-learning techniques” that outputs an AQI number. According to Breezometer’s website, “The end result is real-time air quality information accurate up to a resolution of 5 meters/16 feet.” There are a couple things to consider when using this data. The AQI you see in this app is an ever-changing instantaneous estimation and cannot be extrapolated to a 24-hour period. Be wary of any statements by individuals or media that assess the entire day’s air quality using this app. Additionally, because there are so many inputs and the exact calculation methodology is proprietary, any number of inaccuracies in the assumptions of the models or machine-learning algorithms could result in a very different conclusion compared to measured concentrations. The other thing to note is that Breezometer does not provide an AQI for each pollutant, but rather produces a hybrid output for all relevant pollutants. The AQI shown in the app also depends on",
+        "content_hash": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "fetched_at": "2026-12-08T16:36:19.895795Z",
+        "relevance_score": 0.17,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 316,
+        "source_domain": "airquality.climate.ncsu.edu"
+      },
+      {
+        "passage_id": "psg_60eeb5fddd5efbb7",
+        "source_url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "title": "AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+        "exact_text": "ive Image Go to AirNow Tool Metadata Stay Connected Subscribe to NIDIS emails for the latest regional drought updates, webinars, and news. Or, sign up to receive drought alerts when the U.S. Drought Monitor or U.S. Drought Outlook updates for your city/zip code. Sign Up For Emails Drought.gov National Integrated Drought Information System A multi-agency partnership that coordinates drought monitoring, forecasting, planning, and information at national, state, and local scales. Feedback Help Improve This Site ✖Close Contact Us Satisfaction Survey Data Download Footer Submenu Accessibility Disclaimer FOIA Information Quality Protecting Your Privacy USA.gov",
+        "content_hash": "b211c51501cf55cade44265ab89d822ecae1fdcbeae081e6eb2e8a248b9420c7",
+        "fetched_at": "2026-12-08T16:36:19.908037Z",
+        "relevance_score": 0.17,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 147,
+        "source_domain": "drought.gov"
+      },
+      {
+        "passage_id": "psg_611e07759a24cb35",
+        "source_url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "title": "AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+        "exact_text": "radoConnecticutDelawareFloridaGeorgiaHawaiiIdahoIllinoisIndianaIowaKansasKentuckyLouisianaMaineMarylandMassachusettsMichiganMinnesotaMississippiMissouriMontanaNebraskaNevadaNew HampshireNew JerseyNew MexicoNew YorkNorth CarolinaNorth DakotaOhioOklahomaOregonPennsylvaniaPuerto RicoRhode IslandSouth CarolinaSouth DakotaTennesseeTexasU.S. Affiliated Pacific IslandsU.S. Virgin IslandsUtahVermontVirginiaWashingtonWest VirginiaWisconsinWyoming Browse by scale International National Tribal Watershed Regional State County Local Browse by Regional Drought Early Warning System (DEWS) California-Nevada Intermountain West Mid-Atlantic Midwest Missouri River Basin Northeast Pacific Northwest Southeast Southern Plains Research and Learn Science & Reports NIDIS supports drought research through advancing the scientific understanding of the mechanisms that lead to drought as well as improving the coordination and delivery of drought information. Advancing Drought Early Warning through Interdisciplinary Research Featured Reports and Outlooks All Documents and Reports What is Drought? Drought Basics Short-Term vs Long-Term Drought Ecological Drought Flash Drought Snow Drought Soil Moisture and Drought Historical Drought Monitoring Drought Resources for Teachers and Students Drought Research in Action Funding Opportunities National Coordinated Soil Moisture Monitoring Network Understanding Upper",
+        "content_hash": "b211c51501cf55cade44265ab89d822ecae1fdcbeae081e6eb2e8a248b9420c7",
+        "fetched_at": "2026-12-08T16:36:19.904491Z",
+        "relevance_score": 0.12,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 264,
+        "source_domain": "drought.gov"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Notice discrepancies in water quality data. Direct consequence: Question the reliability of the dashboard",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Fail to properly upload or update lab readings. Direct consequence: Inaccurate or outdated data is displayed on the dashboard",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Inundated with a high volume of lab results. Direct consequence: Delays in processing and publishing results",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Lack access to up-to-date water quality information. Direct consequence: Increased uncertainty and potential health risks",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Limited internet access hinders dashboard usage. Direct consequence: Residents are unable to regularly check the dashboard for updates",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Lack of awareness about the dashboard's existence or purpose. Direct consequence: Residents do not know to check the dashboard for updates",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Tries to access the dashboard with limited internet. Direct consequence: Cannot access the dashboard due to internet limitations",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_50_water_quality_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Seeks alternative means to access the dashboard. Direct consequence: Finds no suitable alternative due to lack of infrastructure or support",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 2,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Public Water Quality Dashboard Residents will trust the accuracy of the data presented on the dashboard.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Public Water Quality Dashboard Utility analysts will be able to keep up with the volume of lab results and publish them in a timely manner.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Public Water Quality Dashboard Residents will regularly check the dashboard for updates on water quality.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Public Water Quality Dashboard Residents with limited internet access will be able to access the dashboard through alternative means.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_dc289d032b2f7caec8b76609",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/healthclick.co.uk",
+        "title_or_context": "Trustpilot (Health Click): Website fine, Voss water competively priced but delivery woeful",
+        "content": "Website fine, Voss water competively priced but delivery woeful Website fine and the Voss water I ordered was competitively priced. The issue was delayed delivery. After 9 days (and no communication) I contacted Healthclick by email and received a lovely response saying they’d had issues with Hermes and would chase. On day 12 I contacted them again to cancel, no response this time and the water turned up. Given the reviews on Trustpilot I would hesitate to order from this company. I’m now waiting for a partial refund, I don’t hold out much hope.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "9b0682b8f3d40038",
+        "harvested_at": "2026-11-16T14:01:48.908961Z"
+      },
+      {
+        "id": "catalog_a3f2750460c901d13a2187d1",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B08CZTNV9K",
+        "title_or_context": "Decent Utility Sink Faucet - No Lift Rod Assembly to Control Water Stopper",
+        "content": "When I saw this faucet I got it with the intention of installing in our guest bathroom.  Unfortunately once it arrived I quickly realized it had no lift rod assembly (what normally leads to the Clevis Strap, Pivot Rod, then the water stopper) which allows for the sink to be filled by lifting the rod causing the stopper to seal the drain.  I assume this may be more standard in the US as nearly every residential bath faucet I have ever installed here has this.  This set does have a pop up drain which is manually operated but not via the typical rod feature.<br /><br />After recognizing this product lacked the lift rod assembly I chose to install it on our utility tub that does not utilize the same type of system to stop water going down the drain.<br /><br />This faucet looks ok but the pull out faucet is definitely not made of nickel or stainless steel but rather is plastic.  It’s ok for being able to rinse items and move the water source around to reach even hard to get to areas.<br /><br />While every other piece is made out of metal the spray head is plastic.  While this isn’t inherently a flaw it is important to note.  We have used this faucet nearly daily for over 2 months without any issues.  In my experience plastic plumbing fixtures do not hold up near as long as metal but time will tell on this aspect.<br /><br />The faucet head can be pulled around 9” away from the base which is a decent distance but depending on your installation it may or may not be far enough.  Since we installed this on an extra deep utility sink it doesn’t reach the bottom but it gets as far as we have needed.<br /><br />This is a decent product though I don’t think it should be advertised as a bathroom sink faucet as that leads many of us to think it has capabilities that it does not.  In terms of price and functionality this has been an excellent faucet.  Installation was straightforward and I had no issues with that.<br /><br />This is a faucet I found reasonable for this price point if installed in utility sinks or anywhere that a lift rod assembly is not required.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "d6b92f0e0d2b4fb0",
+        "harvested_at": "2026-11-16T13:59:41.299269Z"
+      },
+      {
+        "id": "catalog_c025766afc1ed1106db7f9bf",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B000XXWS40",
+        "title_or_context": "Flooded Kitchen - Water Damage",
+        "content": "We purchased this a week ago and installed it easily.  This morning, we woke up to a flooded kitchen.  Sometime during the night, the water dispenser valve failed.  Water was shooting out the dispenser all night causing the kitchen to flood.  Water drained through the floor and soaked the basement.  The basement looked like we had a rain shower inside.  We will probably have to replace our kitchen flooring and cabinets due to water damage.<br /><br />While most people have not had issues with this valve, if failed disastrously for us.  I am not going to take a chance and ask for a questionable replacement.<br /><br />I have a feeling this is a knockoff which LOOKS like the original, but is sub standard quality.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "e816558635653247",
+        "harvested_at": "2026-11-16T13:59:41.258210Z"
+      },
+      {
+        "id": "catalog_6511a8150e5c29970ac722e1",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title_or_context": "Support Ticket #8115: Problem with Investments Dashboard (medium)",
+        "content": "Problem with Investments Dashboard Hello Customer Support, I would like to inform you about an issue I am encountering with the investments dashboard. The specific problem is that the dashboard has frozen and stopped loading data visuals. I believe this might be due to inadequate Google Cloud resources. I have already attempted restarting my MacBook Air and verifying my internet connection, yet the problem continues. I would greatly appreciate your assistance in looking into this and providing a solution at your earliest convenience. If you require any further details, please do not hesitate to ask. Thank you for your time and support. I eagerly await your response.",
+        "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c255860b74a9e76d",
+        "harvested_at": "2026-11-16T14:03:29.606146Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_8634248381b0dec8",
+        "query": "air quality index complaints data accuracy OR weather forecasting trust issues",
+        "requested_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "[Direct] PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "excerpt": "l see a notification within this Weather app at the top of the screen. The notification will link to the NWS alert text, which contains a link to NCDAQ’s Air Quality Portal. This is a great integration that helps us to disseminate more detailed information to the public. Consider these Scenarios Let’s revisit something we mentioned in the beginning of this blog series. Why would your phone’s Weather app say your local Air Quality Index is Code Red when we, the North Carolina Division of Air Quality (NCDAQ), have only issued a Code Orange Alert? In this scenario, Breezometer’s algorithm is expecting the real-time air quality at your exact location to be Code Red, based on a number of different variables and inputs. This may be accurate and you can take action to protect your health. EPA’s review of health studies on fine particulate matter have, however, resulted in a 24-hour short-term exposure standard. In other words, the standards are based on the health effects that someone might experience with 24 hours of PM2.5 exposure. Let’s say that on this particular day, NCDAQ forecasters know that a cold front will sweep through in the afternoon and lower the 24-hour PM2.5 average to Code Orange in your county, hence the lower alert category. This type of scenario is a common reason that your short-term air quality data may appear higher than the daily forecast. Alternatively, you m",
+        "fetched_at": "2026-12-08T16:36:19.897884+00:00",
+        "text_sha256": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_f8e6379349b07686",
+        "query": "air quality index complaints data accuracy OR weather forecasting trust issues",
+        "requested_url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "url": "https://www.drought.gov/data-maps-tools/airnow-air-quality-index-monitoring-and-forecasts",
+        "title": "[Direct] AirNow: Air Quality Index Monitoring and Forecasts | Drought.gov Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov X account Drought.gov YouTube account Drought.gov Facebook account Drought.gov Instagram account Drought.gov LinkedIn account Drought.gov Twitter account Drought.gov Youtube account Drought.gov Facebook account. Drought.gov Instagram account. Drought.gov LinkedIn account. Drought.gov X account. Drought.gov YouTube account.",
+        "excerpt": "ity standards to protect public health. Of these, ground-level ozone and airborne particles are the two pollutants that pose the greatest threat to human health. AirNow is a partnership of the EPA, NOAA, National Park Service, NASA, Centers for Disease Control, and tribal, state, and local air quality agencies. Interactive Map: AirNow Air Quality Index (AQI) Map AirNow reports air quality using the official U.S. Air Quality Index (AQI), a color-coded index designed to communicate whether air quality is healthy or unhealthy. This map displays the AQI at sensors across the U.S. alongside the current U.S. Drought Monitor. Air quality data are updated daily at 10 a.m. Eastern. Source(s): AirNow Legend Air Quality Good Close AQI 0 to 50: Good Air quality is satisfactory, and air pollution poses little or no risk. Learn more. Moderate Close AQI 51 to 100: Moderate Air quality is acceptable. However, there may be a risk for some people, particularly those who are unusually sensitive to air pollution. Learn more. Unhealthy for Sensitive Groups Close AQI 101 to 150: Unhealthy for Sensitive Groups Members of sensitive groups may experience health effects. The general public is less likely to be affected. Learn more. Unhealthy Close AQI 151 to 200: Unhealthy Some members of the general public may experience health effects; members of sensitive groups may experience more serious health eff",
+        "fetched_at": "2026-12-08T16:36:19.906382+00:00",
+        "text_sha256": "b211c51501cf55cade44265ab89d822ecae1fdcbeae081e6eb2e8a248b9420c7",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_989df2772057e719",
+        "query": "air quality index complaints data accuracy OR weather forecasting trust issues",
+        "requested_url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "url": "https://airquality.climate.ncsu.edu/2024/04/02/pm2-5-data-discrepancies-explained-part-5-of-5/",
+        "title": "[Background] PM2.5 Data Discrepancies Explained – Part 5 of 5 - Air Quality Portal",
+        "excerpt": "de Orange in your county, hence the lower alert category. This type of scenario is a common reason that your short-term air quality data may appear higher than the daily forecast. Alternatively, you may notice the opposite situation. In this scenario, let’s say your PurpleAir monitor reads Code Green early in the morning. But, you open your Weather app and see a special NWS message with a Code Orange Air Quality Alert from NCDAQ. You want more information, so you go to the forecast discussion and learn that there is an active wildfire in your county, just to the north of your city. Over the next few hours, the winds will shift in such a way that the smoke will inundate your location, and the 24-hour PM2.5 average is expected to net out in the Code Orange range. This type of scenario is a common reason that your short-term air quality data may appear lower than the daily forecast. There are any number of scenarios like this that may account for the discrepancies that you see in your air quality resources. Summary of Data Sources for PM2.5 in North Carolina NCDAQ is your source for official, vetted air quality data each hour of the day. The NCDAQ forecast will give you an idea of what the air quality will be in the next three days, and is produced by professional meteorologists with years of experience who can take into account multiple factors like current observations, meteorol",
+        "fetched_at": "2026-12-08T16:36:19.898860+00:00",
+        "text_sha256": "5ce4a212006834a852112bdd50662c2df5ad831f5c565090a3e67e5e178a9b6b",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Background"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "air quality index complaints data accuracy OR weather forecasting trust issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "water quality monitoring system complaints inaccurate data OR public health dashboard false alarms",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Residents will trust the accuracy of the data presented on the dashboard. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

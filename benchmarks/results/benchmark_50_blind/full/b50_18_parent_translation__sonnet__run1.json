@@ -1,0 +1,111 @@
+{
+  "product_id": "b50_18_parent_translation",
+  "product_name": "School Message Translator",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_18_parent_translation\", \"risks\": [{\"rank\": 1, \"title\": \"Mistranslation of Urgent Safety Notices\", \"trigger\": \"Staff send a time-sensitive closure or safety alert containing local idioms, school-specific abbreviations, or proper nouns\", \"mechanism\": \"Machine translation without domain tuning or human review produces a structurally plausible but semantically incorrect translation; the error is invisible to staff who do not read the target language and to the system, which has no described review or confidence-flagging layer\", \"user_or_operator_consequence\": \"Parents receive an incorrect or confusing emergency message; children are picked up late, sent to the wrong location, or parents fail to act on a safety alert; operator faces legal and reputational liability\", \"assumptions\": [\"Translation is fully automated with no human post-editing step for urgent notices; the brief does not describe any confidence scoring or flagging mechanism\"], \"validation_test\": \"Submit a notice containing a school-specific term, an acronym, and a conditional instruction (e.g., 'If the PBIS board is red, please use the east entrance') to the translation pipeline; have a fluent speaker in the target language assess accuracy and ambiguity of the output\"}, {\"rank\": 2, \"title\": \"Language Preference Not Set or Outdated\", \"trigger\": \"A parent never selects a preferred language during onboarding, or their preference was set for a different household member's language\", \"mechanism\": \"If the system defaults to the school's primary language when no preference is recorded, non-English-speaking parents receive untranslated messages; no described mechanism prompts preference re-confirmation or detects a mismatch\", \"user_or_operator_consequence\": \"The parents most in need of translation receive none; school believes all families have been reached, creating a false sense of inclusive communication\", \"assumptions\": [\"Language preference is a voluntary one-time selection and is not verified or prompted on each message receipt\"], \"validation_test\": \"Create a parent account without setting a language preference; send a school notice and confirm which language version is delivered; then set a preference and verify it is applied to subsequent messages\"}, {\"rank\": 3, \"title\": \"SMS Delivery Failure for Low-Connectivity Families\", \"trigger\": \"A parent's mobile number is prepaid, changed, or temporarily inactive when an urgent notice is sent\", \"mechanism\": \"SMS delivery failures are silent to the school unless the system tracks delivery receipts and surfaces them to staff; the brief does not describe bounce handling or fallback channels; the message is never received\", \"user_or_operator_consequence\": \"Parent misses a schedule change or closure notice; the school has no prompt to follow up; the parent only discovers the missed communication through a third party or when picking up a child at the wrong time\", \"assumptions\": [\"The SMS delivery channel does not expose delivery receipts to school staff or trigger any re-attempt or alert workflow\"], \"validation_test\": \"Send a test notice to a known inactive SMS number; confirm whether the system logs a delivery failure, surfaces it to a staff member, or attempts an alternative delivery channel (e.g., app push or email)\"}, {\"rank\": 4, \"title\": \"Staff Authoring Quality Degrades Translation\", \"trigger\": \"A staff member writes an announcement with grammatical errors, run-on sentences, or ambiguous pronoun references\", \"mechanism\": \"Machine translation models amplify source-text ambiguity; a poorly structured source sentence may produce multiple plausible but divergent translations; no authoring guidance or pre-send quality check is described\", \"user_or_operator_consequence\": \"Translated messages are confusing or contradictory even though the system functioned as designed; parents distrust translated communications generally, reducing engagement\", \"assumptions\": [\"The system translates source text as written without any source-language clarity check or rewriting step\"], \"validation_test\": \"Submit a notice with a known ambiguous pronoun ('They said to bring it') and an intentional grammatical error; evaluate whether the translated output in two target languages is coherent and unambiguous\"}, {\"rank\": 5, \"title\": \"Unsupported Language Gap\", \"trigger\": \"A newly enrolled family speaks a language not in the system's supported list\", \"mechanism\": \"The brief does not state which or how many languages are supported; if a family's language is unavailable, the product silently falls back to the default language or omits delivery entirely; no alert notifies staff of the gap\", \"user_or_operator_consequence\": \"Family remains unserved; school may not know the gap exists; compliance obligations for families with limited English proficiency may not be met\", \"assumptions\": [\"The supported language set is fixed at launch and not dynamically expandable by school staff\"], \"validation_test\": \"Attempt to set a parent account preference to a low-resource language not commonly supported (e.g., Somali or Tigrinya); verify whether the system rejects the selection, silently defaults to another language, or successfully queues a translated message\"}]}",
+  "parsed_json": {
+    "product_id": "b50_18_parent_translation",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Mistranslation of Urgent Safety Notices",
+        "trigger": "Staff send a time-sensitive closure or safety alert containing local idioms, school-specific abbreviations, or proper nouns",
+        "mechanism": "Machine translation without domain tuning or human review produces a structurally plausible but semantically incorrect translation; the error is invisible to staff who do not read the target language and to the system, which has no described review or confidence-flagging layer",
+        "user_or_operator_consequence": "Parents receive an incorrect or confusing emergency message; children are picked up late, sent to the wrong location, or parents fail to act on a safety alert; operator faces legal and reputational liability",
+        "assumptions": [
+          "Translation is fully automated with no human post-editing step for urgent notices; the brief does not describe any confidence scoring or flagging mechanism"
+        ],
+        "validation_test": "Submit a notice containing a school-specific term, an acronym, and a conditional instruction (e.g., 'If the PBIS board is red, please use the east entrance') to the translation pipeline; have a fluent speaker in the target language assess accuracy and ambiguity of the output"
+      },
+      {
+        "rank": 2,
+        "title": "Language Preference Not Set or Outdated",
+        "trigger": "A parent never selects a preferred language during onboarding, or their preference was set for a different household member's language",
+        "mechanism": "If the system defaults to the school's primary language when no preference is recorded, non-English-speaking parents receive untranslated messages; no described mechanism prompts preference re-confirmation or detects a mismatch",
+        "user_or_operator_consequence": "The parents most in need of translation receive none; school believes all families have been reached, creating a false sense of inclusive communication",
+        "assumptions": [
+          "Language preference is a voluntary one-time selection and is not verified or prompted on each message receipt"
+        ],
+        "validation_test": "Create a parent account without setting a language preference; send a school notice and confirm which language version is delivered; then set a preference and verify it is applied to subsequent messages"
+      },
+      {
+        "rank": 3,
+        "title": "SMS Delivery Failure for Low-Connectivity Families",
+        "trigger": "A parent's mobile number is prepaid, changed, or temporarily inactive when an urgent notice is sent",
+        "mechanism": "SMS delivery failures are silent to the school unless the system tracks delivery receipts and surfaces them to staff; the brief does not describe bounce handling or fallback channels; the message is never received",
+        "user_or_operator_consequence": "Parent misses a schedule change or closure notice; the school has no prompt to follow up; the parent only discovers the missed communication through a third party or when picking up a child at the wrong time",
+        "assumptions": [
+          "The SMS delivery channel does not expose delivery receipts to school staff or trigger any re-attempt or alert workflow"
+        ],
+        "validation_test": "Send a test notice to a known inactive SMS number; confirm whether the system logs a delivery failure, surfaces it to a staff member, or attempts an alternative delivery channel (e.g., app push or email)"
+      },
+      {
+        "rank": 4,
+        "title": "Staff Authoring Quality Degrades Translation",
+        "trigger": "A staff member writes an announcement with grammatical errors, run-on sentences, or ambiguous pronoun references",
+        "mechanism": "Machine translation models amplify source-text ambiguity; a poorly structured source sentence may produce multiple plausible but divergent translations; no authoring guidance or pre-send quality check is described",
+        "user_or_operator_consequence": "Translated messages are confusing or contradictory even though the system functioned as designed; parents distrust translated communications generally, reducing engagement",
+        "assumptions": [
+          "The system translates source text as written without any source-language clarity check or rewriting step"
+        ],
+        "validation_test": "Submit a notice with a known ambiguous pronoun ('They said to bring it') and an intentional grammatical error; evaluate whether the translated output in two target languages is coherent and unambiguous"
+      },
+      {
+        "rank": 5,
+        "title": "Unsupported Language Gap",
+        "trigger": "A newly enrolled family speaks a language not in the system's supported list",
+        "mechanism": "The brief does not state which or how many languages are supported; if a family's language is unavailable, the product silently falls back to the default language or omits delivery entirely; no alert notifies staff of the gap",
+        "user_or_operator_consequence": "Family remains unserved; school may not know the gap exists; compliance obligations for families with limited English proficiency may not be met",
+        "assumptions": [
+          "The supported language set is fixed at launch and not dynamically expandable by school staff"
+        ],
+        "validation_test": "Attempt to set a parent account preference to a low-resource language not commonly supported (e.g., Somali or Tigrinya); verify whether the system rejects the selection, silently defaults to another language, or successfully queues a translated message"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_16_20",
+    "batch_product_ids": [
+      "b50_16_tutor_cards",
+      "b50_17_lab_checkout",
+      "b50_18_parent_translation",
+      "b50_19_exam_proctor",
+      "b50_20_intern_match"
+    ],
+    "source_name": "Pasted markdown(20261208-151023).md",
+    "library_file_id": "libfile_0830854bdedc81919c5518a49c7ab4b4",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_16_20.json",
+    "source_snapshot_sha256": "1031caad4b42946b677a3b5fbd0181e805ea8411bae44a50b483e0719bf421e1",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "HTML entity decoding (Markdown encoding artifacts)",
+      "Removed Markdown hard-break backslashes",
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

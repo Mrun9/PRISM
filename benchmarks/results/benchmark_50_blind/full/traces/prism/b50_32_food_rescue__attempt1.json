@@ -1,0 +1,1349 @@
+{
+  "product_id": "b50_32_food_rescue",
+  "product_name": "Surplus Meal Pickup",
+  "started_at": "2026-12-08T16:11:46.496785+00:00",
+  "completed_at": "2026-12-08T16:13:02.265743+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 75.52424907684326,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "food delivery pickup complaints near closing time or grocery pickup timing issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Customers will travel to the restaurant near closing time to collect their meals. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "Grubhub/UberEats/Instacart pickup issues near closing time OR food delivery timing problems",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Surplus Meal Pickup Customers will travel to the restaurant near closing time to collect their meals.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Surplus Meal Pickup Restaurants will accurately report their leftover meals in the app's inventory listing.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Surplus Meal Pickup Customers will trust the quality and safety of the surprise meals.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Surplus Meal Pickup Customers will be able to easily find and navigate to the restaurant to collect their meals, especially near closing time.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "food delivery pickup complaints near closing time or grocery pickup timing issues",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Customers will travel to the restaurant near closing time to collect their meals. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "Grubhub/UberEats/Instacart pickup issues near closing time OR food delivery timing problems",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [],
+  "evidence_retrieval_counts": {
+    "web_sources": 0,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 11736,
+    "completion_tokens": 12000,
+    "total_tokens": 23736,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_32_food_rescue\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of moti\",\n      \"trigger\": \"Validate: Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of moti\",\n      \"mechanism\": \"Under the supplied scenario \\\"Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of moti\\\", how many of 10 completed controlled trials exhibit \\\"Increased food waste and potential losses\\\" when testing the assumption \\\"Customers will travel to the restaurant near closing time to collect their meals.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of moti\\\", how many of 10 completed controlled trials exhibit \\\"Increased food waste and potential losses\\\" when testing the assumption \\\"Customers will travel to the restaurant near closing time to collect their meals.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Customers will travel to the restaurant near closing time to collect their meals.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Fails to arrive at the restaurant near closing time; observe: Meal collection is missed or delayed. 2. Actor: Restaurant staff; event: Has to deal with uncollected meals; observe: Increased food waste and potential losses. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased food waste and potential losses\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.\",\n      \"trigger\": \"Validate: Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.\\\", how many of 10 completed controlled trials exhibit \\\"Increased stress and decreased morale\\\" when testing the assumption \\\"Customers will travel to the restaurant near closing time to collect their meals.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.\\\", how many of 10 completed controlled trials exhibit \\\"Increased stress and decreased morale\\\" when testing the assumption \\\"Customers will travel to the restaurant near closing time to collect their meals.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Customers will travel to the restaurant near closing time to collect their meals.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Experiences chaos or disorganization at the restaurant; observe: Frustration and dissatisfaction with the meal collection process. 2. Actor: Restaurant staff; event: Struggles to manage meal collection efficiently; observe: Increased stress and decreased morale. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased stress and decreased morale\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect informat\",\n      \"trigger\": \"Validate: Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect informat\",\n      \"mechanism\": \"Under the supplied scenario \\\"Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect informat\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the app and its restaurant partners\\\" when testing the assumption \\\"Restaurants will accurately report their leftover meals in the app's inventory listing.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect informat\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the app and its restaurant partners\\\" when testing the assumption \\\"Restaurants will accurately report their leftover meals in the app's inventory listing.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Restaurants will accurately report their leftover meals in the app's inventory listing.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Restaurants; event: Fail to accurately report leftover meals; observe: Incorrect information is displayed to customers. 2. Actor: Customers; event: Discover incorrect information; observe: Loss of trust in the app and its restaurant partners. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Loss of trust in the app and its restaurant partners\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.\",\n      \"trigger\": \"Validate: Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.\\\", how many of 10 completed controlled trials exhibit \\\"Increased skepticism towards new products\\\" when testing the assumption \\\"Customers will trust the quality and safety of the surprise meals.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.\\\", how many of 10 completed controlled trials exhibit \\\"Increased skepticism towards new products\\\" when testing the assumption \\\"Customers will trust the quality and safety of the surprise meals.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Customers will trust the quality and safety of the surprise meals.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Uncertain quality and safety of surprise meals; observe: Lack of trust in the product. 2. Actor: Customer; event: Previous experiences with low-quality products; observe: Increased skepticism towards new products. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased skepticism towards new products\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.\",\n      \"trigger\": \"Validate: Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.\\\", how many of 10 completed controlled trials exhibit \\\"Meal is no longer available for pickup\\\" when testing the assumption \\\"Customers will be able to easily find and navigate to the restaurant to collect their meals, especially near closing time.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.\\\", how many of 10 completed controlled trials exhibit \\\"Meal is no longer available for pickup\\\" when testing the assumption \\\"Customers will be able to easily find and navigate to the restaurant to collect their meals, especially near closing time.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Customers will be able to easily find and navigate to the restaurant to collect their meals, especially near closing time.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Tries to find the restaurant near closing time; observe: Gets lost or has difficulty locating the restaurant. 2. Actor: Customer; event: Arrives at the restaurant after closing time; observe: Meal is no longer available for pickup. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Meal is no longer available for pickup\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_32_food_rescue_9a105de5_h_1",
+        "product_id": "b50_32_food_rescue",
+        "category": "USER_BEHAVIOR",
+        "statement": "Customers will travel to the restaurant near closing time to collect their meals.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_32_food_rescue_feature_1",
+          "b50_32_food_rescue_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_32_food_rescue_9a105de5_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_32_food_rescue_9a105de5_h_3",
+        "product_id": "b50_32_food_rescue",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "Restaurants will accurately report their leftover meals in the app's inventory listing.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_32_food_rescue_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_32_food_rescue_9a105de5_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_32_food_rescue_9a105de5_h_2",
+        "product_id": "b50_32_food_rescue",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Customers will trust the quality and safety of the surprise meals.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_32_food_rescue_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_32_food_rescue_9a105de5_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_32_food_rescue_9a105de5_h_4",
+        "product_id": "b50_32_food_rescue",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Customers will be able to easily find and navigate to the restaurant to collect their meals, especially near closing time.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_32_food_rescue_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_32_food_rescue_9a105de5_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of motivation.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Customer",
+            "event": "Fails to arrive at the restaurant near closing time",
+            "consequence": "Meal collection is missed or delayed",
+            "impact": "Customer dissatisfaction and potential loss of business",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Restaurant staff",
+            "event": "Has to deal with uncollected meals",
+            "consequence": "Increased food waste and potential losses",
+            "impact": "Negative impact on restaurant's bottom line",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Customer",
+            "event": "Experiences chaos or disorganization at the restaurant",
+            "consequence": "Frustration and dissatisfaction with the meal collection process",
+            "impact": "Negative review or word-of-mouth",
+            "supporting_passage_ids": [
+              "catalog_3c7bf504540c3f2222ef387c"
+            ]
+          },
+          {
+            "actor": "Restaurant staff",
+            "event": "Struggles to manage meal collection efficiently",
+            "consequence": "Increased stress and decreased morale",
+            "impact": "Decreased productivity and potential staff turnover",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_3c7bf504540c3f2222ef387c"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect information being displayed to customers.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Restaurants",
+            "event": "Fail to accurately report leftover meals",
+            "consequence": "Incorrect information is displayed to customers",
+            "impact": "Customers may not receive the meals they expect, leading to dissatisfaction and potential churn",
+            "supporting_passage_ids": [
+              "catalog_7f55e1fa111256202af901c5"
+            ]
+          },
+          {
+            "actor": "Customers",
+            "event": "Discover incorrect information",
+            "consequence": "Loss of trust in the app and its restaurant partners",
+            "impact": "Decreased customer loyalty and potential negative reviews",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_7f55e1fa111256202af901c5"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Customer",
+            "event": "Uncertain quality and safety of surprise meals",
+            "consequence": "Lack of trust in the product",
+            "impact": "Low adoption rates",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Customer",
+            "event": "Previous experiences with low-quality products",
+            "consequence": "Increased skepticism towards new products",
+            "impact": "Reduced willingness to try surprise meals",
+            "supporting_passage_ids": [
+              "catalog_840444e0c2b0fe432f9a998f"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_840444e0c2b0fe432f9a998f"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Customer",
+            "event": "Tries to find the restaurant near closing time",
+            "consequence": "Gets lost or has difficulty locating the restaurant",
+            "impact": "Frustration and potential abandonment of meal pickup",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Customer",
+            "event": "Arrives at the restaurant after closing time",
+            "consequence": "Meal is no longer available for pickup",
+            "impact": "Disappointment and potential negative review",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_eb445a922f166ecd78868a16"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_32_food_rescue_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_1",
+        "title": "Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of moti",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to arrive at the restaurant near closing time",
+            "actor": "Customer",
+            "direct_consequence": "Meal collection is missed or delayed",
+            "emotional_or_friction_impact": "Customer dissatisfaction and potential loss of business",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Has to deal with uncollected meals",
+            "actor": "Restaurant staff",
+            "direct_consequence": "Increased food waste and potential losses",
+            "emotional_or_friction_impact": "Negative impact on restaurant's bottom line",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.71225,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_32_food_rescue_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_1",
+        "title": "Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Experiences chaos or disorganization at the restaurant",
+            "actor": "Customer",
+            "direct_consequence": "Frustration and dissatisfaction with the meal collection process",
+            "emotional_or_friction_impact": "Negative review or word-of-mouth",
+            "supporting_passage_ids": [
+              "catalog_3c7bf504540c3f2222ef387c"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Struggles to manage meal collection efficiently",
+            "actor": "Restaurant staff",
+            "direct_consequence": "Increased stress and decreased morale",
+            "emotional_or_friction_impact": "Decreased productivity and potential staff turnover",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8122499999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_3c7bf504540c3f2222ef387c"
+        ]
+      },
+      {
+        "id": "b50_32_food_rescue_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_3",
+        "title": "Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect informat",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fail to accurately report leftover meals",
+            "actor": "Restaurants",
+            "direct_consequence": "Incorrect information is displayed to customers",
+            "emotional_or_friction_impact": "Customers may not receive the meals they expect, leading to dissatisfaction and potential churn",
+            "supporting_passage_ids": [
+              "catalog_7f55e1fa111256202af901c5"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Discover incorrect information",
+            "actor": "Customers",
+            "direct_consequence": "Loss of trust in the app and its restaurant partners",
+            "emotional_or_friction_impact": "Decreased customer loyalty and potential negative reviews",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.76225,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_7f55e1fa111256202af901c5"
+        ]
+      },
+      {
+        "id": "b50_32_food_rescue_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_2",
+        "title": "Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Uncertain quality and safety of surprise meals",
+            "actor": "Customer",
+            "direct_consequence": "Lack of trust in the product",
+            "emotional_or_friction_impact": "Low adoption rates",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Previous experiences with low-quality products",
+            "actor": "Customer",
+            "direct_consequence": "Increased skepticism towards new products",
+            "emotional_or_friction_impact": "Reduced willingness to try surprise meals",
+            "supporting_passage_ids": [
+              "catalog_840444e0c2b0fe432f9a998f"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.7945,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_840444e0c2b0fe432f9a998f"
+        ]
+      },
+      {
+        "id": "b50_32_food_rescue_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_4",
+        "title": "Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Tries to find the restaurant near closing time",
+            "actor": "Customer",
+            "direct_consequence": "Gets lost or has difficulty locating the restaurant",
+            "emotional_or_friction_impact": "Frustration and potential abandonment of meal pickup",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Arrives at the restaurant after closing time",
+            "actor": "Customer",
+            "direct_consequence": "Meal is no longer available for pickup",
+            "emotional_or_friction_impact": "Disappointment and potential negative review",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.61225,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_eb445a922f166ecd78868a16"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_32_food_rescue_prism_trajectory_1",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_1",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_1",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_1",
+            "detail": "Unknown: Fails to arrive at the restaurant near closing time. Direct consequence: Meal collection is missed or delayed; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_1",
+            "detail": "Unknown: Has to deal with uncollected meals. Direct consequence: Increased food waste and potential losses; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_32_food_rescue_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_3c7bf504540c3f2222ef387c",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/www.avis.co.uk",
+              "title_or_context": "Trustpilot (Avis): Overcharged by €140, chaotic at Airport pickup",
+              "content": "Overcharged by €140, chaotic at Airport pickup Chaotic airport at Milan Malpensa Airport, it took 55 minutes from arriving at the Avis desk to actually picking up the car. I got a flat tyre when travelling in Italy and I called up the Avis helpline, they said that a free callout will be provided. The person who attended the callout changed the tyre to the temporary tyre and stated it would be free of charge. The next day I took the car to a tyre garage and I got the original tyre fixed and replaced it, and then returned the car. After returning the car Avis sent me an invoice for €140 in additional charges. I was charged for a towing fee and for an 'Airport Surchage'. I called Avis customer service in the UK for an explanation, the staff member was very rude and confrontational and he kept cutting me off mid sentence, he got frustrated and hung the phone up. I have emailed Avis and I am awaiting to hear back from them. In future I will a pay little more for Hertz, Enterprise or Europcar, I never had issues with those companies.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c9acfd2b02812b41",
+              "harvested_at": "2026-11-16T14:01:48.907007Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_3c7bf504540c3f2222ef387c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_2",
+            "detail": "Unknown: Struggles to manage meal collection efficiently. Direct consequence: Increased stress and decreased morale; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_2",
+            "detail": "Unknown: Experiences chaos or disorganization at the restaurant. Direct consequence: Frustration and dissatisfaction with the meal collection process; The passage does not mention a restaurant or meal collection process, so the claim cannot be verified.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_32_food_rescue_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_7f55e1fa111256202af901c5",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/10761",
+              "title_or_context": "CFPB Complaint #10761 - Their investigation did not fix an error on your report",
+              "content": "Hello, I have been disputing this incorrect information on my credit profile for a certain account and they are not removing it. It has hindered me from ownership and At this point, I'm seeking damages. Below I will have the letter I sent to all the credit reporting agencies and they failed to delete this inaccurate and misleading information from my consumer report, and it's not FAIR! THE REPORTING OF THIS ACCOUNT IS AGAINST YOU'LL LAWS AND RULES OF REPORTING ACCURATELY!\n\n-The Date Open is listed inaccurately - The Date of the last Activity is incorrect across the board.\n\n-The Date of Last payment How can this be reported accurately? if on every reporting agency it shows different dates and misleading information. I've been reporting this for months and months. \n\nI'm tired of this, CFPB I need this removed its hindering me! \nXXXX send back this same generated letter that they following the rules, and their investigation is Verified? HOW IS THAT? IF EVERYTHING IS DIFFERENT ACROSS THE BOARD? \n\nXXXX and Equifax never send responses. or if they do they send a stalling letter instead of actual results. I NEED THIS DELETED.",
+              "domain": "FINTECH_AND_SERVICE_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "ced3a8af0b3fe569",
+              "harvested_at": "2026-11-16T14:02:14.498733Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_7f55e1fa111256202af901c5"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_3",
+            "detail": "Unknown: Discover incorrect information. Direct consequence: Loss of trust in the app and its restaurant partners; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_3",
+            "detail": "Unknown: Fail to accurately report leftover meals. Direct consequence: Incorrect information is displayed to customers; The passage discusses credit reporting and inaccurate information, but does not mention leftover meals or customers, so the claim cannot be verified.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_32_food_rescue_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_840444e0c2b0fe432f9a998f",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/www.esntls.co",
+              "title_or_context": "Trustpilot (Esntls): They have quality fabrics but any kind…",
+              "content": "They have quality fabrics but any kind… They have quality fabrics but any kind of stitching gluing of anything that can rip or tear will tear. I've had torn Pockets and busted buttons. I've tried to cancel an order once and they had me flagged as spam so they never received my emails till a month later where they finally issued me a refund. The shirts and shorts the stuff they always made are good tho",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c0309b65245c8199",
+              "harvested_at": "2026-11-16T14:01:48.906329Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_840444e0c2b0fe432f9a998f"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_4",
+            "detail": "Unknown: Uncertain quality and safety of surprise meals. Direct consequence: Lack of trust in the product; Cited passage not supplied or step uncited",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_32_food_rescue_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_eb445a922f166ecd78868a16",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0BR666G4B",
+              "title_or_context": "Not sturdy. Tears easily during jobs previous brand could handle. Extremely disappointed.",
+              "content": "Use this product to protect skin for cleaning, dishes, painting, etc. Tried this brand & find myself extremely disapointed with results: tear very easily, fingertip portion rips off in situations that previous brand  could easily handle. Definitely  will not order again.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "bf267614909d8146",
+              "harvested_at": "2026-11-16T13:59:41.315361Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_eb445a922f166ecd78868a16"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_5",
+            "detail": "Unknown: Tries to find the restaurant near closing time. Direct consequence: Gets lost or has difficulty locating the restaurant; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_32_food_rescue_prism_trajectory_5",
+            "detail": "Unknown: Arrives at the restaurant after closing time. Direct consequence: Meal is no longer available for pickup; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 11736,
+      "completion_tokens": 12000,
+      "evidence_tokens": 1455,
+      "cumulative_evidence_tokens": 1455,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 63.147,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_32_food_rescue",
+      "product_name": "Surplus Meal Pickup",
+      "generated_at": "2026-12-08T16:13:02.253185Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 0/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_32_food_rescue_prism_trajectory_1: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fails to arrive at the restaurant near closing time. Direct consequence: Meal collection is missed or delayed; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Has to deal with uncollected meals. Direct consequence: Increased food waste and potential losses; Cited passage not supplied or step uncited\nb50_32_food_rescue_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Struggles to manage meal collection efficiently. Direct consequence: Increased stress and decreased morale; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences chaos or disorganization at the restaurant. Direct consequence: Frustration and dissatisfaction with the meal collection process; The passage does not mention a restaurant or meal collection process, so the claim cannot be verified.\nb50_32_food_rescue_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Discover incorrect information. Direct consequence: Loss of trust in the app and its restaurant partners; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fail to accurately report leftover meals. Direct consequence: Incorrect information is displayed to customers; The passage discusses credit reporting and inaccurate information, but does not mention leftover meals or customers, so the claim cannot be verified.\nb50_32_food_rescue_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Uncertain quality and safety of surprise meals. Direct consequence: Lack of trust in the product; Cited passage not supplied or step uncited\nb50_32_food_rescue_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Tries to find the restaurant near closing time. Direct consequence: Gets lost or has difficulty locating the restaurant; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Arrives at the restaurant after closing time. Direct consequence: Meal is no longer available for pickup; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_32_food_rescue_9a105de5_h_1",
+          "product_id": "b50_32_food_rescue",
+          "category": "USER_BEHAVIOR",
+          "statement": "Customers will travel to the restaurant near closing time to collect their meals.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_32_food_rescue_feature_1",
+            "b50_32_food_rescue_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_32_food_rescue_9a105de5_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_32_food_rescue_9a105de5_h_3",
+          "product_id": "b50_32_food_rescue",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "Restaurants will accurately report their leftover meals in the app's inventory listing.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_32_food_rescue_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_32_food_rescue_9a105de5_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_32_food_rescue_9a105de5_h_2",
+          "product_id": "b50_32_food_rescue",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Customers will trust the quality and safety of the surprise meals.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_32_food_rescue_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_32_food_rescue_9a105de5_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_32_food_rescue_9a105de5_h_4",
+          "product_id": "b50_32_food_rescue",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Customers will be able to easily find and navigate to the restaurant to collect their meals, especially near closing time.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_32_food_rescue_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_32_food_rescue_9a105de5_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_eb445a922f166ecd78868a16",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0BR666G4B",
+          "title_or_context": "Not sturdy. Tears easily during jobs previous brand could handle. Extremely disappointed.",
+          "content": "Use this product to protect skin for cleaning, dishes, painting, etc. Tried this brand & find myself extremely disapointed with results: tear very easily, fingertip portion rips off in situations that previous brand  could easily handle. Definitely  will not order again.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "bf267614909d8146",
+          "harvested_at": "2026-11-16T13:59:41.315361Z"
+        },
+        {
+          "id": "catalog_840444e0c2b0fe432f9a998f",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/www.esntls.co",
+          "title_or_context": "Trustpilot (Esntls): They have quality fabrics but any kind…",
+          "content": "They have quality fabrics but any kind… They have quality fabrics but any kind of stitching gluing of anything that can rip or tear will tear. I've had torn Pockets and busted buttons. I've tried to cancel an order once and they had me flagged as spam so they never received my emails till a month later where they finally issued me a refund. The shirts and shorts the stuff they always made are good tho",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c0309b65245c8199",
+          "harvested_at": "2026-11-16T14:01:48.906329Z"
+        },
+        {
+          "id": "catalog_7f55e1fa111256202af901c5",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/10761",
+          "title_or_context": "CFPB Complaint #10761 - Their investigation did not fix an error on your report",
+          "content": "Hello, I have been disputing this incorrect information on my credit profile for a certain account and they are not removing it. It has hindered me from ownership and At this point, I'm seeking damages. Below I will have the letter I sent to all the credit reporting agencies and they failed to delete this inaccurate and misleading information from my consumer report, and it's not FAIR! THE REPORTING OF THIS ACCOUNT IS AGAINST YOU'LL LAWS AND RULES OF REPORTING ACCURATELY!\n\n-The Date Open is listed inaccurately - The Date of the last Activity is incorrect across the board.\n\n-The Date of Last payment How can this be reported accurately? if on every reporting agency it shows different dates and misleading information. I've been reporting this for months and months. \n\nI'm tired of this, CFPB I need this removed its hindering me! \nXXXX send back this same generated letter that they following the rules, and their investigation is Verified? HOW IS THAT? IF EVERYTHING IS DIFFERENT ACROSS THE BOARD? \n\nXXXX and Equifax never send responses. or if they do they send a stalling letter instead of actual results. I NEED THIS DELETED.",
+          "domain": "FINTECH_AND_SERVICE_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "ced3a8af0b3fe569",
+          "harvested_at": "2026-11-16T14:02:14.498733Z"
+        },
+        {
+          "id": "catalog_3c7bf504540c3f2222ef387c",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/www.avis.co.uk",
+          "title_or_context": "Trustpilot (Avis): Overcharged by €140, chaotic at Airport pickup",
+          "content": "Overcharged by €140, chaotic at Airport pickup Chaotic airport at Milan Malpensa Airport, it took 55 minutes from arriving at the Avis desk to actually picking up the car. I got a flat tyre when travelling in Italy and I called up the Avis helpline, they said that a free callout will be provided. The person who attended the callout changed the tyre to the temporary tyre and stated it would be free of charge. The next day I took the car to a tyre garage and I got the original tyre fixed and replaced it, and then returned the car. After returning the car Avis sent me an invoice for €140 in additional charges. I was charged for a towing fee and for an 'Airport Surchage'. I called Avis customer service in the UK for an explanation, the staff member was very rude and confrontational and he kept cutting me off mid sentence, he got frustrated and hung the phone up. I have emailed Avis and I am awaiting to hear back from them. In future I will a pay little more for Hertz, Enterprise or Europcar, I never had issues with those companies.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c9acfd2b02812b41",
+          "harvested_at": "2026-11-16T14:01:48.907007Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_32_food_rescue_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_1",
+          "title": "Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of moti",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to arrive at the restaurant near closing time",
+              "actor": "Customer",
+              "direct_consequence": "Meal collection is missed or delayed",
+              "emotional_or_friction_impact": "Customer dissatisfaction and potential loss of business",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Has to deal with uncollected meals",
+              "actor": "Restaurant staff",
+              "direct_consequence": "Increased food waste and potential losses",
+              "emotional_or_friction_impact": "Negative impact on restaurant's bottom line",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.71225,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_32_food_rescue_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_1",
+          "title": "Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Experiences chaos or disorganization at the restaurant",
+              "actor": "Customer",
+              "direct_consequence": "Frustration and dissatisfaction with the meal collection process",
+              "emotional_or_friction_impact": "Negative review or word-of-mouth",
+              "supporting_passage_ids": [
+                "catalog_3c7bf504540c3f2222ef387c"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Struggles to manage meal collection efficiently",
+              "actor": "Restaurant staff",
+              "direct_consequence": "Increased stress and decreased morale",
+              "emotional_or_friction_impact": "Decreased productivity and potential staff turnover",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8122499999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_3c7bf504540c3f2222ef387c"
+          ]
+        },
+        {
+          "id": "b50_32_food_rescue_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_3",
+          "title": "Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect informat",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fail to accurately report leftover meals",
+              "actor": "Restaurants",
+              "direct_consequence": "Incorrect information is displayed to customers",
+              "emotional_or_friction_impact": "Customers may not receive the meals they expect, leading to dissatisfaction and potential churn",
+              "supporting_passage_ids": [
+                "catalog_7f55e1fa111256202af901c5"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Discover incorrect information",
+              "actor": "Customers",
+              "direct_consequence": "Loss of trust in the app and its restaurant partners",
+              "emotional_or_friction_impact": "Decreased customer loyalty and potential negative reviews",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.76225,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_7f55e1fa111256202af901c5"
+          ]
+        },
+        {
+          "id": "b50_32_food_rescue_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_2",
+          "title": "Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Uncertain quality and safety of surprise meals",
+              "actor": "Customer",
+              "direct_consequence": "Lack of trust in the product",
+              "emotional_or_friction_impact": "Low adoption rates",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Previous experiences with low-quality products",
+              "actor": "Customer",
+              "direct_consequence": "Increased skepticism towards new products",
+              "emotional_or_friction_impact": "Reduced willingness to try surprise meals",
+              "supporting_passage_ids": [
+                "catalog_840444e0c2b0fe432f9a998f"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.7945,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_840444e0c2b0fe432f9a998f"
+          ]
+        },
+        {
+          "id": "b50_32_food_rescue_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_4",
+          "title": "Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Tries to find the restaurant near closing time",
+              "actor": "Customer",
+              "direct_consequence": "Gets lost or has difficulty locating the restaurant",
+              "emotional_or_friction_impact": "Frustration and potential abandonment of meal pickup",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Arrives at the restaurant after closing time",
+              "actor": "Customer",
+              "direct_consequence": "Meal is no longer available for pickup",
+              "emotional_or_friction_impact": "Disappointment and potential negative review",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.61225,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_eb445a922f166ecd78868a16"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-39d894f1cb60d15c1227",
+          "title": "Validate: Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of moti",
+          "question_to_validate": "Under the supplied scenario \"Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of moti\", how many of 10 completed controlled trials exhibit \"Increased food waste and potential losses\" when testing the assumption \"Customers will travel to the restaurant near closing time to collect their meals.\"?",
+          "associated_trajectory_id": "b50_32_food_rescue_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Increased food waste and potential losses\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-39d894f1cb60d15c1227",
+            "target_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_1",
+            "title": "Proposed screening test: Customers may not travel to the restaurant near closing time to collect their meals due to inconvenience or lack of moti",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Customers will travel to the restaurant near closing time to collect their meals.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Fails to arrive at the restaurant near closing time; observe: Meal collection is missed or delayed. 2. Actor: Restaurant staff; event: Has to deal with uncollected meals; observe: Increased food waste and potential losses. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased food waste and potential losses\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased food waste and potential losses\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-6713ae22f0426b0a5f02",
+          "title": "Validate: Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.",
+          "question_to_validate": "Under the supplied scenario \"Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.\", how many of 10 completed controlled trials exhibit \"Increased stress and decreased morale\" when testing the assumption \"Customers will travel to the restaurant near closing time to collect their meals.\"?",
+          "associated_trajectory_id": "b50_32_food_rescue_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Increased stress and decreased morale\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-6713ae22f0426b0a5f02",
+            "target_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_1",
+            "title": "Proposed screening test: Customers may have a poor experience with meal collection due to chaotic or disorganized restaurant operations.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Customers will travel to the restaurant near closing time to collect their meals.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Experiences chaos or disorganization at the restaurant; observe: Frustration and dissatisfaction with the meal collection process. 2. Actor: Restaurant staff; event: Struggles to manage meal collection efficiently; observe: Increased stress and decreased morale. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased stress and decreased morale\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased stress and decreased morale\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-2c4f9aac26a3db5629d6",
+          "title": "Validate: Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect informat",
+          "question_to_validate": "Under the supplied scenario \"Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect informat\", how many of 10 completed controlled trials exhibit \"Loss of trust in the app and its restaurant partners\" when testing the assumption \"Restaurants will accurately report their leftover meals in the app's inventory listing.\"?",
+          "associated_trajectory_id": "b50_32_food_rescue_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Loss of trust in the app and its restaurant partners\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-2c4f9aac26a3db5629d6",
+            "target_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_3",
+            "title": "Proposed screening test: Restaurants may not accurately report their leftover meals in the app's inventory listing, leading to incorrect informat",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Restaurants will accurately report their leftover meals in the app's inventory listing.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Restaurants; event: Fail to accurately report leftover meals; observe: Incorrect information is displayed to customers. 2. Actor: Customers; event: Discover incorrect information; observe: Loss of trust in the app and its restaurant partners. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Loss of trust in the app and its restaurant partners\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Loss of trust in the app and its restaurant partners\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-ab96f4f5dad1ca65799b",
+          "title": "Validate: Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.",
+          "question_to_validate": "Under the supplied scenario \"Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.\", how many of 10 completed controlled trials exhibit \"Increased skepticism towards new products\" when testing the assumption \"Customers will trust the quality and safety of the surprise meals.\"?",
+          "associated_trajectory_id": "b50_32_food_rescue_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Increased skepticism towards new products\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-ab96f4f5dad1ca65799b",
+            "target_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_2",
+            "title": "Proposed screening test: Customers may not trust the quality and safety of the surprise meals, leading to low adoption rates.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Customers will trust the quality and safety of the surprise meals.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Uncertain quality and safety of surprise meals; observe: Lack of trust in the product. 2. Actor: Customer; event: Previous experiences with low-quality products; observe: Increased skepticism towards new products. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased skepticism towards new products\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased skepticism towards new products\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-9914e226a2f68870aff9",
+          "title": "Validate: Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.",
+          "question_to_validate": "Under the supplied scenario \"Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.\", how many of 10 completed controlled trials exhibit \"Meal is no longer available for pickup\" when testing the assumption \"Customers will be able to easily find and navigate to the restaurant to collect their meals, especially near closing time.\"?",
+          "associated_trajectory_id": "b50_32_food_rescue_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Meal is no longer available for pickup\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-9914e226a2f68870aff9",
+            "target_assumption_id": "asm_b50_32_food_rescue_9a105de5_h_4",
+            "title": "Proposed screening test: Customers may struggle to find and navigate to the restaurant near closing time, leading to a poor user experience.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Customers will be able to easily find and navigate to the restaurant to collect their meals, especially near closing time.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Tries to find the restaurant near closing time; observe: Gets lost or has difficulty locating the restaurant. 2. Actor: Customer; event: Arrives at the restaurant after closing time; observe: Meal is no longer available for pickup. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Meal is no longer available for pickup\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Meal is no longer available for pickup\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_32_food_rescue_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_32_food_rescue_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_32_food_rescue_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_32_food_rescue_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_32_food_rescue_prism_trajectory_5",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_3c7bf504540c3f2222ef387c",
+        "source_url": "https://uk.trustpilot.com/review/www.avis.co.uk",
+        "title": "Trustpilot (Avis): Overcharged by €140, chaotic at Airport pickup",
+        "exact_text": "Overcharged by €140, chaotic at Airport pickup Chaotic airport at Milan Malpensa Airport, it took 55 minutes from arriving at the Avis desk to actually picking up the car. I got a flat tyre when travelling in Italy and I called up the Avis helpline, they said that a free callout will be provided. The person who attended the callout changed the tyre to the temporary tyre and stated it would be free of charge. The next day I took the car to a tyre garage and I got the original tyre fixed and replaced it, and then returned the car. After returning the car Avis sent me an invoice for €140 in additional charges. I was charged for a towing fee and for an 'Airport Surchage'. I called Avis customer service in the UK for an explanation, the staff member was very rude and confrontational and he kept cutting me off mid sentence, he got frustrated and hung the phone up. I have emailed Avis and I am awaiting to hear back from them. In future I will a pay little more for Hertz, Enterprise or Europcar, I never had issues with those companies.",
+        "content_hash": "359a8803d475686838a239623bad38022f438dc84775d85c0c18bd5456661bd6",
+        "fetched_at": "2026-12-08T16:12:13.612190Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_7f55e1fa111256202af901c5",
+        "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/10761",
+        "title": "CFPB Complaint #10761 - Their investigation did not fix an error on your report",
+        "exact_text": "Hello, I have been disputing this incorrect information on my credit profile for a certain account and they are not removing it. It has hindered me from ownership and At this point, I'm seeking damages. Below I will have the letter I sent to all the credit reporting agencies and they failed to delete this inaccurate and misleading information from my consumer report, and it's not FAIR! THE REPORTING OF THIS ACCOUNT IS AGAINST YOU'LL LAWS AND RULES OF REPORTING ACCURATELY!\n\n-The Date Open is listed inaccurately - The Date of the last Activity is incorrect across the board.\n\n-The Date of Last payment How can this be reported accurately? if on every reporting agency it shows different dates and misleading information. I've been reporting this for months and months. \n\nI'm tired of this, CFPB I need this removed its hindering me! \nXXXX send back this same generated letter that they following the rules, and their investigation is Verified? HOW IS THAT? IF EVERYTHING IS DIFFERENT ACROSS THE BOARD? \n\nXXXX and Equifax never send responses. or if they do they send a stalling letter instead of actual results. I NEED THIS DELETED.",
+        "content_hash": "7abec8decca3560a1f9ed4bdd5843a393031f5b5a0a44cb6cca7df6b4ae809ff",
+        "fetched_at": "2026-12-08T16:12:26.839026Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "consumerfinance.gov"
+      },
+      {
+        "passage_id": "catalog_840444e0c2b0fe432f9a998f",
+        "source_url": "https://uk.trustpilot.com/review/www.esntls.co",
+        "title": "Trustpilot (Esntls): They have quality fabrics but any kind…",
+        "exact_text": "They have quality fabrics but any kind… They have quality fabrics but any kind of stitching gluing of anything that can rip or tear will tear. I've had torn Pockets and busted buttons. I've tried to cancel an order once and they had me flagged as spam so they never received my emails till a month later where they finally issued me a refund. The shirts and shorts the stuff they always made are good tho",
+        "content_hash": "45535cdfef455a62c5b68ea763278ab7904416b80c1dceebe17089d9f538c0cb",
+        "fetched_at": "2026-12-08T16:12:35.373525Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_eb445a922f166ecd78868a16",
+        "source_url": "https://www.amazon.com/dp/B0BR666G4B",
+        "title": "Not sturdy. Tears easily during jobs previous brand could handle. Extremely disappointed.",
+        "exact_text": "Use this product to protect skin for cleaning, dishes, painting, etc. Tried this brand & find myself extremely disapointed with results: tear very easily, fingertip portion rips off in situations that previous brand  could easily handle. Definitely  will not order again.",
+        "content_hash": "9793c2f5d4505ea0ffdfccccd213337776f27ee2cf3e1b5cee6dbe11e89dfaaa",
+        "fetched_at": "2026-12-08T16:12:42.827701Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Fails to arrive at the restaurant near closing time. Direct consequence: Meal collection is missed or delayed",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Has to deal with uncollected meals. Direct consequence: Increased food waste and potential losses",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Struggles to manage meal collection efficiently. Direct consequence: Increased stress and decreased morale",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Discover incorrect information. Direct consequence: Loss of trust in the app and its restaurant partners",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Uncertain quality and safety of surprise meals. Direct consequence: Lack of trust in the product",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Tries to find the restaurant near closing time. Direct consequence: Gets lost or has difficulty locating the restaurant",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Arrives at the restaurant after closing time. Direct consequence: Meal is no longer available for pickup",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Experiences chaos or disorganization at the restaurant. Direct consequence: Frustration and dissatisfaction with the meal collection process",
+        "passage_id": "catalog_3c7bf504540c3f2222ef387c",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention a restaurant or meal collection process, so the claim cannot be verified."
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Fail to accurately report leftover meals. Direct consequence: Incorrect information is displayed to customers",
+        "passage_id": "catalog_7f55e1fa111256202af901c5",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses credit reporting and inaccurate information, but does not mention leftover meals or customers, so the claim cannot be verified."
+      },
+      {
+        "trajectory_id": "b50_32_food_rescue_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Previous experiences with low-quality products. Direct consequence: Increased skepticism towards new products",
+        "passage_id": "catalog_840444e0c2b0fe432f9a998f",
+        "verdict": "Supported",
+        "supporting_quote": "They have quality fabrics but any kind of stitching gluing of anything that can rip or tear will tear.",
+        "rationale": "The passage mentions previous experiences with low-quality products, specifically stitching and gluing issues, which supports the claim of increased skepticism towards new products."
+      }
+    ],
+    "claim_support_rate": 0.1,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Surplus Meal Pickup Customers will travel to the restaurant near closing time to collect their meals.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Surplus Meal Pickup Restaurants will accurately report their leftover meals in the app's inventory listing.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Surplus Meal Pickup Customers will trust the quality and safety of the surprise meals.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Surplus Meal Pickup Customers will be able to easily find and navigate to the restaurant to collect their meals, especially near closing time.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_3c7bf504540c3f2222ef387c",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/www.avis.co.uk",
+        "title_or_context": "Trustpilot (Avis): Overcharged by €140, chaotic at Airport pickup",
+        "content": "Overcharged by €140, chaotic at Airport pickup Chaotic airport at Milan Malpensa Airport, it took 55 minutes from arriving at the Avis desk to actually picking up the car. I got a flat tyre when travelling in Italy and I called up the Avis helpline, they said that a free callout will be provided. The person who attended the callout changed the tyre to the temporary tyre and stated it would be free of charge. The next day I took the car to a tyre garage and I got the original tyre fixed and replaced it, and then returned the car. After returning the car Avis sent me an invoice for €140 in additional charges. I was charged for a towing fee and for an 'Airport Surchage'. I called Avis customer service in the UK for an explanation, the staff member was very rude and confrontational and he kept cutting me off mid sentence, he got frustrated and hung the phone up. I have emailed Avis and I am awaiting to hear back from them. In future I will a pay little more for Hertz, Enterprise or Europcar, I never had issues with those companies.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c9acfd2b02812b41",
+        "harvested_at": "2026-11-16T14:01:48.907007Z"
+      },
+      {
+        "id": "catalog_7f55e1fa111256202af901c5",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/10761",
+        "title_or_context": "CFPB Complaint #10761 - Their investigation did not fix an error on your report",
+        "content": "Hello, I have been disputing this incorrect information on my credit profile for a certain account and they are not removing it. It has hindered me from ownership and At this point, I'm seeking damages. Below I will have the letter I sent to all the credit reporting agencies and they failed to delete this inaccurate and misleading information from my consumer report, and it's not FAIR! THE REPORTING OF THIS ACCOUNT IS AGAINST YOU'LL LAWS AND RULES OF REPORTING ACCURATELY!\n\n-The Date Open is listed inaccurately - The Date of the last Activity is incorrect across the board.\n\n-The Date of Last payment How can this be reported accurately? if on every reporting agency it shows different dates and misleading information. I've been reporting this for months and months. \n\nI'm tired of this, CFPB I need this removed its hindering me! \nXXXX send back this same generated letter that they following the rules, and their investigation is Verified? HOW IS THAT? IF EVERYTHING IS DIFFERENT ACROSS THE BOARD? \n\nXXXX and Equifax never send responses. or if they do they send a stalling letter instead of actual results. I NEED THIS DELETED.",
+        "domain": "FINTECH_AND_SERVICE_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "ced3a8af0b3fe569",
+        "harvested_at": "2026-11-16T14:02:14.498733Z"
+      },
+      {
+        "id": "catalog_840444e0c2b0fe432f9a998f",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/www.esntls.co",
+        "title_or_context": "Trustpilot (Esntls): They have quality fabrics but any kind…",
+        "content": "They have quality fabrics but any kind… They have quality fabrics but any kind of stitching gluing of anything that can rip or tear will tear. I've had torn Pockets and busted buttons. I've tried to cancel an order once and they had me flagged as spam so they never received my emails till a month later where they finally issued me a refund. The shirts and shorts the stuff they always made are good tho",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c0309b65245c8199",
+        "harvested_at": "2026-11-16T14:01:48.906329Z"
+      },
+      {
+        "id": "catalog_eb445a922f166ecd78868a16",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0BR666G4B",
+        "title_or_context": "Not sturdy. Tears easily during jobs previous brand could handle. Extremely disappointed.",
+        "content": "Use this product to protect skin for cleaning, dishes, painting, etc. Tried this brand & find myself extremely disapointed with results: tear very easily, fingertip portion rips off in situations that previous brand  could easily handle. Definitely  will not order again.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "bf267614909d8146",
+        "harvested_at": "2026-11-16T13:59:41.315361Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "food delivery pickup complaints near closing time or grocery pickup timing issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Customers will travel to the restaurant near closing time to collect their meals. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "Grubhub/UberEats/Instacart pickup issues near closing time OR food delivery timing problems",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.quora.com/If-you-schedule-a-food-pickup-order-for-later-does-the-restaurant-make-your-food-early-and-leave-it-sitting-in-the-fridge-or-heater-until-you-get-there",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      },
+      {
+        "url": "https://www.reddit.com/r/PetPeeves/comments/1osw5jh/grocery_pickup_getting_delayed_15_minutes_before/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

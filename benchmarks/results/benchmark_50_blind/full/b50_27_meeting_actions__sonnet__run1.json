@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_27_meeting_actions",
+  "product_name": "Meeting Action Tracker",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_27_meeting_actions\", \"risks\": [{\"rank\": 1, \"title\": \"Tentative Decisions Extracted as Firm Action Items\", \"trigger\": \"Notes contain hedged or conditional language such as 'we might assign this to Sarah' or 'consider revisiting budget next week'\", \"mechanism\": \"The extraction feature parses informal language for task-like phrases; tentative or exploratory statements structurally resemble commitments and are likely extracted as assigned action items, since the operational context explicitly notes that notes contain tentative decisions\", \"user_or_operator_consequence\": \"Team members receive reminders for tasks that were never actually decided; owners dispute responsibility, deadlines are missed for real commitments that were buried among false positives, and trust in the tool erodes\", \"assumptions\": [\"The extraction feature uses text pattern matching or an NLP model without a human confirmation step before items are assigned\"], \"validation_test\": \"Submit meeting notes containing three clearly tentative statements and three firm commitments; count how many of each category appear in the extracted action item list and whether any disambiguation prompt is offered\"}, {\"rank\": 2, \"title\": \"Incorrect or Missing Owner Assignment\", \"trigger\": \"Notes reference a person ambiguously (e.g., 'the design team will handle this' or 'John' when multiple Johns are in the organization)\", \"mechanism\": \"The assignment step maps extracted items to owners, but ambiguous references cannot be reliably resolved without org-chart integration or user confirmation; the system either assigns to the wrong person or leaves the item unowned\", \"user_or_operator_consequence\": \"Action items land in the wrong person's queue or in no one's queue; real work is not completed, and the team lead only discovers the gap at the next meeting or when a deadline passes\", \"assumptions\": [\"The system is not described as integrating with an identity directory or org chart; disambiguation behavior is unknown and assumed unreliable for informal references\"], \"validation_test\": \"Upload notes referencing 'the marketing team,' an ambiguous first name, and a full unique name; verify which of the three receives a correctly assigned item and whether the system flags the ambiguous cases for human review\"}, {\"rank\": 3, \"title\": \"Duplicate Action Items Across Recurring Meetings\", \"trigger\": \"The same unresolved action item appears in notes for multiple consecutive meetings\", \"mechanism\": \"Each meeting's notes are processed independently; without a deduplication check against existing open items, the tool creates a new action item each time the same task is mentioned, multiplying reminders and cluttering the tracker\", \"user_or_operator_consequence\": \"Owners receive redundant reminders for the same task; the tracker becomes noisy and unreliable, reducing engagement, and the team lead cannot distinguish genuinely new items from carryovers\", \"assumptions\": [\"No cross-meeting deduplication or linkage to previously extracted items is described; assumed absent\"], \"validation_test\": \"Submit two sets of notes from consecutive meetings both referencing the same unresolved task with slightly different wording; check whether the system creates one linked item or two independent duplicates\"}, {\"rank\": 4, \"title\": \"Reminder Delivery Without Completion Tracking\", \"trigger\": \"A due date passes for an action item that was never marked complete\", \"mechanism\": \"The reminder feature notifies owners before deadlines, but if there is no mechanism for owners to record completion and no escalation when items remain open past due, the tool's accountability loop is broken; the team lead receives no signal that work is overdue\", \"user_or_operator_consequence\": \"Deadlines pass silently; the team lead must manually chase each item at the next meeting, negating the tool's value, and repeat offenders are not surfaced systematically\", \"assumptions\": [\"No overdue escalation, completion confirmation, or status reporting to the team lead is described; assumed absent\"], \"validation_test\": \"Create an action item with a due date set to yesterday and leave it unresolved; check whether the team lead account receives an overdue alert and whether the item appears flagged in any dashboard view\"}, {\"rank\": 5, \"title\": \"Notes Format Incompatibility Causing Missed Items\", \"trigger\": \"Notes are uploaded in an unsupported format (e.g., handwritten scan, slide deck, audio transcript) or use heavy abbreviations and jargon\", \"mechanism\": \"The extraction feature is described as parsing 'uploaded notes' without specifying accepted formats; unstructured, non-text, or domain-jargon-heavy input degrades extraction accuracy, causing genuine action items to be silently skipped\", \"user_or_operator_consequence\": \"Real commitments are not captured; teams believe the tracker is complete when items are missing, leading to unexecuted decisions and failed deliverables\", \"assumptions\": [\"Accepted input formats are unspecified; OCR or audio transcription capability is assumed absent unless stated\"], \"validation_test\": \"Upload three note sets: plain text, a lightly formatted PDF, and an image scan of handwritten notes; compare the number and accuracy of extracted items across all three to identify format-driven drop-off\"}]}",
+  "parsed_json": {
+    "product_id": "b50_27_meeting_actions",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Tentative Decisions Extracted as Firm Action Items",
+        "trigger": "Notes contain hedged or conditional language such as 'we might assign this to Sarah' or 'consider revisiting budget next week'",
+        "mechanism": "The extraction feature parses informal language for task-like phrases; tentative or exploratory statements structurally resemble commitments and are likely extracted as assigned action items, since the operational context explicitly notes that notes contain tentative decisions",
+        "user_or_operator_consequence": "Team members receive reminders for tasks that were never actually decided; owners dispute responsibility, deadlines are missed for real commitments that were buried among false positives, and trust in the tool erodes",
+        "assumptions": [
+          "The extraction feature uses text pattern matching or an NLP model without a human confirmation step before items are assigned"
+        ],
+        "validation_test": "Submit meeting notes containing three clearly tentative statements and three firm commitments; count how many of each category appear in the extracted action item list and whether any disambiguation prompt is offered"
+      },
+      {
+        "rank": 2,
+        "title": "Incorrect or Missing Owner Assignment",
+        "trigger": "Notes reference a person ambiguously (e.g., 'the design team will handle this' or 'John' when multiple Johns are in the organization)",
+        "mechanism": "The assignment step maps extracted items to owners, but ambiguous references cannot be reliably resolved without org-chart integration or user confirmation; the system either assigns to the wrong person or leaves the item unowned",
+        "user_or_operator_consequence": "Action items land in the wrong person's queue or in no one's queue; real work is not completed, and the team lead only discovers the gap at the next meeting or when a deadline passes",
+        "assumptions": [
+          "The system is not described as integrating with an identity directory or org chart; disambiguation behavior is unknown and assumed unreliable for informal references"
+        ],
+        "validation_test": "Upload notes referencing 'the marketing team,' an ambiguous first name, and a full unique name; verify which of the three receives a correctly assigned item and whether the system flags the ambiguous cases for human review"
+      },
+      {
+        "rank": 3,
+        "title": "Duplicate Action Items Across Recurring Meetings",
+        "trigger": "The same unresolved action item appears in notes for multiple consecutive meetings",
+        "mechanism": "Each meeting's notes are processed independently; without a deduplication check against existing open items, the tool creates a new action item each time the same task is mentioned, multiplying reminders and cluttering the tracker",
+        "user_or_operator_consequence": "Owners receive redundant reminders for the same task; the tracker becomes noisy and unreliable, reducing engagement, and the team lead cannot distinguish genuinely new items from carryovers",
+        "assumptions": [
+          "No cross-meeting deduplication or linkage to previously extracted items is described; assumed absent"
+        ],
+        "validation_test": "Submit two sets of notes from consecutive meetings both referencing the same unresolved task with slightly different wording; check whether the system creates one linked item or two independent duplicates"
+      },
+      {
+        "rank": 4,
+        "title": "Reminder Delivery Without Completion Tracking",
+        "trigger": "A due date passes for an action item that was never marked complete",
+        "mechanism": "The reminder feature notifies owners before deadlines, but if there is no mechanism for owners to record completion and no escalation when items remain open past due, the tool's accountability loop is broken; the team lead receives no signal that work is overdue",
+        "user_or_operator_consequence": "Deadlines pass silently; the team lead must manually chase each item at the next meeting, negating the tool's value, and repeat offenders are not surfaced systematically",
+        "assumptions": [
+          "No overdue escalation, completion confirmation, or status reporting to the team lead is described; assumed absent"
+        ],
+        "validation_test": "Create an action item with a due date set to yesterday and leave it unresolved; check whether the team lead account receives an overdue alert and whether the item appears flagged in any dashboard view"
+      },
+      {
+        "rank": 5,
+        "title": "Notes Format Incompatibility Causing Missed Items",
+        "trigger": "Notes are uploaded in an unsupported format (e.g., handwritten scan, slide deck, audio transcript) or use heavy abbreviations and jargon",
+        "mechanism": "The extraction feature is described as parsing 'uploaded notes' without specifying accepted formats; unstructured, non-text, or domain-jargon-heavy input degrades extraction accuracy, causing genuine action items to be silently skipped",
+        "user_or_operator_consequence": "Real commitments are not captured; teams believe the tracker is complete when items are missing, leading to unexecuted decisions and failed deliverables",
+        "assumptions": [
+          "Accepted input formats are unspecified; OCR or audio transcription capability is assumed absent unless stated"
+        ],
+        "validation_test": "Upload three note sets: plain text, a lightly formatted PDF, and an image scan of handwritten notes; compare the number and accuracy of extracted items across all three to identify format-driven drop-off"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_26_30",
+    "batch_product_ids": [
+      "b50_26_shift_swap",
+      "b50_27_meeting_actions",
+      "b50_28_access_request",
+      "b50_29_qa_triage",
+      "b50_30_field_inspect"
+    ],
+    "source_name": "Pasted text(20261208-151942).txt",
+    "library_file_id": "libfile_409ffb0487bc8191b3cb37daddf26b4c",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_26_30.json",
+    "source_snapshot_sha256": "1f15a53fa26f4d221f7b424d9ffe51dbb4724ea6dbf24a2133f176fb6875d1c0",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

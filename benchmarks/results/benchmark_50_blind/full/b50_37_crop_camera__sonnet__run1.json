@@ -1,0 +1,110 @@
+{
+  "product_id": "b50_37_crop_camera",
+  "product_name": "Crop Disease Photo Checker",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_37_crop_camera\", \"risks\": [{\"rank\": 1, \"title\": \"Visually Similar Symptoms Cause Misidentification\", \"trigger\": \"A grower photographs a leaf showing symptoms that overlap across multiple diseases, nutrient deficiencies, or pest damage\", \"mechanism\": \"The photo analysis classifier returns a plausible but incorrect primary cause; the brief explicitly notes that multiple pests and nutrient issues can look similar in a photo, so the model may rank the wrong diagnosis first\", \"user_or_operator_consequence\": \"Grower applies an incorrect treatment—wrong fungicide, pesticide, or fertilizer—wasting input costs and potentially worsening the actual condition or creating chemical resistance\", \"assumptions\": [\"The app does not ask for contextual metadata such as crop variety, soil test results, or regional disease pressure to narrow the differential\"], \"validation_test\": \"Compile a set of 50 leaf photos with confirmed laboratory diagnoses covering conditions known to look similar; run each through the app and measure top-1 and top-3 accuracy against the confirmed diagnosis\"}, {\"rank\": 2, \"title\": \"Poor Outdoor Lighting Degrades Photo Quality\", \"trigger\": \"Grower captures photos in harsh midday sun, overcast glare, or low morning light\", \"mechanism\": \"High contrast shadows, overexposed areas, or insufficient light cause the image to lack the color and texture detail needed for accurate classification; the app still returns a result without flagging image inadequacy\", \"user_or_operator_consequence\": \"Analysis output is unreliable but presented with the same confidence as a high-quality image; grower acts on a low-quality diagnosis\", \"assumptions\": [\"The app does not perform image quality gating before analysis\", \"Growers operate in uncontrolled field lighting conditions\"], \"validation_test\": \"Photograph the same set of diseased leaves under five lighting conditions (direct sun, overcast, backlighting, shade, dusk) and compare diagnostic accuracy across conditions to establish a minimum acceptable image quality threshold\"}, {\"rank\": 3, \"title\": \"Field Log Data Accumulates Without Actionable Summary\", \"trigger\": \"Grower logs findings across many plots over a full growing season\", \"mechanism\": \"The field log stores individual entries by plot but provides no aggregation, trend detection, or recurrence alerting; the grower must manually review entries to notice a spreading disease pattern\", \"user_or_operator_consequence\": \"Early warning of a spreading disease outbreak is missed; by the time the grower notices, the problem has spread to adjacent plots and intervention costs are higher\", \"assumptions\": [\"The field log feature described in the brief stores records but no automated pattern analysis over logged entries is mentioned\"], \"validation_test\": \"Simulate a scenario where the same disease is logged in adjacent plots over a two-week period and verify whether the app surfaces any trend, recurrence alert, or cross-plot summary to the grower\"}, {\"rank\": 4, \"title\": \"Offline Field Conditions Block Photo Submission\", \"trigger\": \"Grower is in a remote field area without cellular or Wi-Fi connectivity when a disease symptom is discovered\", \"mechanism\": \"If the app requires an active connection to perform photo analysis (server-side model), the grower cannot receive a diagnosis at the moment of discovery; if photos are queued for later analysis, the moment of urgency has passed before results arrive\", \"user_or_operator_consequence\": \"Grower either delays treatment while waiting to return to connectivity, or makes an uninformed judgment in the field, reducing the value of the tool\", \"assumptions\": [\"The brief does not specify whether the photo analysis model runs on-device or on a server\"], \"validation_test\": \"Enable airplane mode on a test device, attempt to capture and analyze a leaf photo, and document whether a diagnosis is returned immediately, queued for later, or fails with an error\"}, {\"rank\": 5, \"title\": \"Overconfident Output Displaces Expert Consultation\", \"trigger\": \"App returns a confident-sounding diagnosis for a rare or serious disease requiring laboratory confirmation\", \"mechanism\": \"Growers treat the app's suggestion as a definitive diagnosis rather than a screening input; they apply treatments without lab confirmation or agronomist review for conditions where misidentification has high consequences\", \"user_or_operator_consequence\": \"Serious disease goes untreated because a superficially similar but less threatening diagnosis was accepted; or expensive prophylactic treatment is applied unnecessarily based on an incorrect identification\", \"assumptions\": [\"The app does not qualify its output with confidence levels or recommend lab confirmation for specific high-stakes conditions\"], \"validation_test\": \"Show 20 growers an app diagnosis result and ask them whether they would apply treatment immediately or seek confirmation; measure the proportion intending to act without further verification as an indicator of overreliance risk\"}]}",
+  "parsed_json": {
+    "product_id": "b50_37_crop_camera",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Visually Similar Symptoms Cause Misidentification",
+        "trigger": "A grower photographs a leaf showing symptoms that overlap across multiple diseases, nutrient deficiencies, or pest damage",
+        "mechanism": "The photo analysis classifier returns a plausible but incorrect primary cause; the brief explicitly notes that multiple pests and nutrient issues can look similar in a photo, so the model may rank the wrong diagnosis first",
+        "user_or_operator_consequence": "Grower applies an incorrect treatment—wrong fungicide, pesticide, or fertilizer—wasting input costs and potentially worsening the actual condition or creating chemical resistance",
+        "assumptions": [
+          "The app does not ask for contextual metadata such as crop variety, soil test results, or regional disease pressure to narrow the differential"
+        ],
+        "validation_test": "Compile a set of 50 leaf photos with confirmed laboratory diagnoses covering conditions known to look similar; run each through the app and measure top-1 and top-3 accuracy against the confirmed diagnosis"
+      },
+      {
+        "rank": 2,
+        "title": "Poor Outdoor Lighting Degrades Photo Quality",
+        "trigger": "Grower captures photos in harsh midday sun, overcast glare, or low morning light",
+        "mechanism": "High contrast shadows, overexposed areas, or insufficient light cause the image to lack the color and texture detail needed for accurate classification; the app still returns a result without flagging image inadequacy",
+        "user_or_operator_consequence": "Analysis output is unreliable but presented with the same confidence as a high-quality image; grower acts on a low-quality diagnosis",
+        "assumptions": [
+          "The app does not perform image quality gating before analysis",
+          "Growers operate in uncontrolled field lighting conditions"
+        ],
+        "validation_test": "Photograph the same set of diseased leaves under five lighting conditions (direct sun, overcast, backlighting, shade, dusk) and compare diagnostic accuracy across conditions to establish a minimum acceptable image quality threshold"
+      },
+      {
+        "rank": 3,
+        "title": "Field Log Data Accumulates Without Actionable Summary",
+        "trigger": "Grower logs findings across many plots over a full growing season",
+        "mechanism": "The field log stores individual entries by plot but provides no aggregation, trend detection, or recurrence alerting; the grower must manually review entries to notice a spreading disease pattern",
+        "user_or_operator_consequence": "Early warning of a spreading disease outbreak is missed; by the time the grower notices, the problem has spread to adjacent plots and intervention costs are higher",
+        "assumptions": [
+          "The field log feature described in the brief stores records but no automated pattern analysis over logged entries is mentioned"
+        ],
+        "validation_test": "Simulate a scenario where the same disease is logged in adjacent plots over a two-week period and verify whether the app surfaces any trend, recurrence alert, or cross-plot summary to the grower"
+      },
+      {
+        "rank": 4,
+        "title": "Offline Field Conditions Block Photo Submission",
+        "trigger": "Grower is in a remote field area without cellular or Wi-Fi connectivity when a disease symptom is discovered",
+        "mechanism": "If the app requires an active connection to perform photo analysis (server-side model), the grower cannot receive a diagnosis at the moment of discovery; if photos are queued for later analysis, the moment of urgency has passed before results arrive",
+        "user_or_operator_consequence": "Grower either delays treatment while waiting to return to connectivity, or makes an uninformed judgment in the field, reducing the value of the tool",
+        "assumptions": [
+          "The brief does not specify whether the photo analysis model runs on-device or on a server"
+        ],
+        "validation_test": "Enable airplane mode on a test device, attempt to capture and analyze a leaf photo, and document whether a diagnosis is returned immediately, queued for later, or fails with an error"
+      },
+      {
+        "rank": 5,
+        "title": "Overconfident Output Displaces Expert Consultation",
+        "trigger": "App returns a confident-sounding diagnosis for a rare or serious disease requiring laboratory confirmation",
+        "mechanism": "Growers treat the app's suggestion as a definitive diagnosis rather than a screening input; they apply treatments without lab confirmation or agronomist review for conditions where misidentification has high consequences",
+        "user_or_operator_consequence": "Serious disease goes untreated because a superficially similar but less threatening diagnosis was accepted; or expensive prophylactic treatment is applied unnecessarily based on an incorrect identification",
+        "assumptions": [
+          "The app does not qualify its output with confidence levels or recommend lab confirmation for specific high-stakes conditions"
+        ],
+        "validation_test": "Show 20 growers an app diagnosis result and ask them whether they would apply treatment immediately or seek confirmation; measure the proportion intending to act without further verification as an indicator of overreliance risk"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_36_40",
+    "batch_product_ids": [
+      "b50_36_soil_probe",
+      "b50_37_crop_camera",
+      "b50_38_cold_room",
+      "b50_39_irrigation_plan",
+      "b50_40_livestock_collar"
+    ],
+    "source_name": "Pasted text(20261208-152306).txt",
+    "library_file_id": "libfile_4ab9709317f8819188865008cecdde06",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_36_40.json",
+    "source_snapshot_sha256": "0f39ef7f41b3a2c1c8f255b87ba572a22609a63018643fae7057433792ba184f",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

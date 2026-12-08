@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_44_heat_pump",
+  "product_name": "Heat-Pump Savings Controller",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_44_heat_pump\", \"risks\": [{\"rank\": 1, \"title\": \"Comfort Failure During Cold Snap\", \"trigger\": \"Outdoor temperatures drop sharply and reduce heat-pump efficiency below the level the preheat plan assumed\", \"mechanism\": \"The brief explicitly notes that cold snaps reduce heat-pump efficiency. The preheat plan is designed around normal operating conditions and thermal response. During a cold snap, the heat pump may be unable to reach or maintain the preheated temperature target, and the building will cool below the comfort setpoint before peak-price periods end. The controller may continue to follow the schedule even as the indoor temperature falls.\", \"user_or_operator_consequence\": \"Residents experience unacceptable cold in their home during the period they expected to be comfortable, reducing trust in the product and generating override requests or complaints.\", \"assumptions\": [\"The preheat plan does not dynamically adjust its target temperature or duration based on real-time outdoor temperature or measured heat-pump output capacity.\"], \"validation_test\": \"Set a preheat schedule under normal conditions, then run the same schedule during a measured cold-snap event and log the actual indoor temperature achieved versus the target at the end of the preheat window.\"}, {\"rank\": 2, \"title\": \"Stale Tariff Data Leading to Wrong Scheduling\", \"trigger\": \"The electricity price schedule used by the controller is outdated because the daily data feed was delayed or failed\", \"mechanism\": \"The price schedule feature lists tariff accuracy as a critical dependency and the brief states price data arrives daily. If the feed is delayed or malformed, the controller will schedule heating based on yesterday's or a default price pattern. In markets with time-varying tariffs, peak prices can shift or change, so the controller may run the heat pump during expensive periods or suppress it during cheap ones.\", \"user_or_operator_consequence\": \"Residents receive higher electricity bills than expected, defeating the product's core value proposition of shifting costs to cheaper periods.\", \"assumptions\": [\"The controller falls back to the last known price schedule rather than alerting the resident or defaulting to a continuous-comfort mode when fresh data is unavailable.\"], \"validation_test\": \"Interrupt the tariff data feed for 24 hours and monitor whether the controller sends a notification to the resident, falls back to a safe default, or silently operates on stale data.\"}, {\"rank\": 3, \"title\": \"Insufficient Insulation Invalidating Preheat Strategy\", \"trigger\": \"The controller preheats a poorly insulated home but the stored heat dissipates before the high-price period ends\", \"mechanism\": \"The brief acknowledges that homes differ in insulation. The preheat plan depends on building thermal response as a critical dependency. If thermal response time is not measured or calibrated for a specific home, the controller may apply a generic preheat duration that is adequate for well-insulated homes but insufficient for leaky ones. The building cools rapidly after preheating, requiring the heat pump to run again during peak pricing.\", \"user_or_operator_consequence\": \"Residents in poorly insulated homes see no bill savings and reduced comfort, while assuming the product is functioning correctly because no error is displayed.\", \"assumptions\": [\"The installer configures a thermal response profile but it is based on estimated or default values rather than a measured calibration run.\"], \"validation_test\": \"Deploy the controller in homes across a range of insulation ratings, measure actual indoor temperature retention over a 4-hour post-preheat window, and compare outcomes across insulation levels.\"}, {\"rank\": 4, \"title\": \"Manual Override Defeating Learning Model\", \"trigger\": \"A resident frequently uses the manual override to restore their preferred temperature, causing the occupancy and comfort learning to reflect override patterns rather than baseline preferences\", \"mechanism\": \"The controller learns occupancy and indoor temperature preferences to schedule preheating. If residents regularly override schedules—especially during the initial weeks of deployment when the learning model is still building a baseline—the system may learn that comfort corrections are routine and fail to converge on a stable preheat strategy.\", \"user_or_operator_consequence\": \"The controller never delivers reliable savings because its schedule oscillates between learned patterns and manual corrections; residents experience the product as unpredictable and either over-ride it continuously or abandon it.\", \"assumptions\": [\"The learning algorithm does not distinguish between overrides caused by comfort failure and overrides caused by resident preference changes.\"], \"validation_test\": \"Instruct a test group of residents to override the schedule at least once daily for two weeks and measure whether the controller's scheduled setpoints converge, diverge, or remain stable compared to a control group with no overrides.\"}, {\"rank\": 5, \"title\": \"Installer Misconfiguration of Capacity Parameters\", \"trigger\": \"An installer enters incorrect heat-pump capacity or sensor placement during commissioning\", \"mechanism\": \"The preheat plan depends on heat-pump capacity as a critical dependency. If the installer enters a capacity value that overstates the system's output—or places sensors in unrepresentative locations—the controller will schedule preheat durations that are either too short (leaving the home cold) or too long (wasting energy). There is no described mechanism to detect or flag misconfiguration after installation.\", \"user_or_operator_consequence\": \"Every subsequent scheduling cycle inherits the error; the resident experiences chronic comfort shortfalls or unexpectedly high bills without any indication that the root cause is a configuration mistake rather than a product limitation.\", \"assumptions\": [\"The app does not validate installer-entered capacity values against measured performance data during a commissioning test cycle.\"], \"validation_test\": \"Deliberately enter a heat-pump capacity value 50% above actual during commissioning, run the system for one week, and measure the gap between scheduled preheat target and actual achieved indoor temperature.\"}]}",
+  "parsed_json": {
+    "product_id": "b50_44_heat_pump",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Comfort Failure During Cold Snap",
+        "trigger": "Outdoor temperatures drop sharply and reduce heat-pump efficiency below the level the preheat plan assumed",
+        "mechanism": "The brief explicitly notes that cold snaps reduce heat-pump efficiency. The preheat plan is designed around normal operating conditions and thermal response. During a cold snap, the heat pump may be unable to reach or maintain the preheated temperature target, and the building will cool below the comfort setpoint before peak-price periods end. The controller may continue to follow the schedule even as the indoor temperature falls.",
+        "user_or_operator_consequence": "Residents experience unacceptable cold in their home during the period they expected to be comfortable, reducing trust in the product and generating override requests or complaints.",
+        "assumptions": [
+          "The preheat plan does not dynamically adjust its target temperature or duration based on real-time outdoor temperature or measured heat-pump output capacity."
+        ],
+        "validation_test": "Set a preheat schedule under normal conditions, then run the same schedule during a measured cold-snap event and log the actual indoor temperature achieved versus the target at the end of the preheat window."
+      },
+      {
+        "rank": 2,
+        "title": "Stale Tariff Data Leading to Wrong Scheduling",
+        "trigger": "The electricity price schedule used by the controller is outdated because the daily data feed was delayed or failed",
+        "mechanism": "The price schedule feature lists tariff accuracy as a critical dependency and the brief states price data arrives daily. If the feed is delayed or malformed, the controller will schedule heating based on yesterday's or a default price pattern. In markets with time-varying tariffs, peak prices can shift or change, so the controller may run the heat pump during expensive periods or suppress it during cheap ones.",
+        "user_or_operator_consequence": "Residents receive higher electricity bills than expected, defeating the product's core value proposition of shifting costs to cheaper periods.",
+        "assumptions": [
+          "The controller falls back to the last known price schedule rather than alerting the resident or defaulting to a continuous-comfort mode when fresh data is unavailable."
+        ],
+        "validation_test": "Interrupt the tariff data feed for 24 hours and monitor whether the controller sends a notification to the resident, falls back to a safe default, or silently operates on stale data."
+      },
+      {
+        "rank": 3,
+        "title": "Insufficient Insulation Invalidating Preheat Strategy",
+        "trigger": "The controller preheats a poorly insulated home but the stored heat dissipates before the high-price period ends",
+        "mechanism": "The brief acknowledges that homes differ in insulation. The preheat plan depends on building thermal response as a critical dependency. If thermal response time is not measured or calibrated for a specific home, the controller may apply a generic preheat duration that is adequate for well-insulated homes but insufficient for leaky ones. The building cools rapidly after preheating, requiring the heat pump to run again during peak pricing.",
+        "user_or_operator_consequence": "Residents in poorly insulated homes see no bill savings and reduced comfort, while assuming the product is functioning correctly because no error is displayed.",
+        "assumptions": [
+          "The installer configures a thermal response profile but it is based on estimated or default values rather than a measured calibration run."
+        ],
+        "validation_test": "Deploy the controller in homes across a range of insulation ratings, measure actual indoor temperature retention over a 4-hour post-preheat window, and compare outcomes across insulation levels."
+      },
+      {
+        "rank": 4,
+        "title": "Manual Override Defeating Learning Model",
+        "trigger": "A resident frequently uses the manual override to restore their preferred temperature, causing the occupancy and comfort learning to reflect override patterns rather than baseline preferences",
+        "mechanism": "The controller learns occupancy and indoor temperature preferences to schedule preheating. If residents regularly override schedules—especially during the initial weeks of deployment when the learning model is still building a baseline—the system may learn that comfort corrections are routine and fail to converge on a stable preheat strategy.",
+        "user_or_operator_consequence": "The controller never delivers reliable savings because its schedule oscillates between learned patterns and manual corrections; residents experience the product as unpredictable and either over-ride it continuously or abandon it.",
+        "assumptions": [
+          "The learning algorithm does not distinguish between overrides caused by comfort failure and overrides caused by resident preference changes."
+        ],
+        "validation_test": "Instruct a test group of residents to override the schedule at least once daily for two weeks and measure whether the controller's scheduled setpoints converge, diverge, or remain stable compared to a control group with no overrides."
+      },
+      {
+        "rank": 5,
+        "title": "Installer Misconfiguration of Capacity Parameters",
+        "trigger": "An installer enters incorrect heat-pump capacity or sensor placement during commissioning",
+        "mechanism": "The preheat plan depends on heat-pump capacity as a critical dependency. If the installer enters a capacity value that overstates the system's output—or places sensors in unrepresentative locations—the controller will schedule preheat durations that are either too short (leaving the home cold) or too long (wasting energy). There is no described mechanism to detect or flag misconfiguration after installation.",
+        "user_or_operator_consequence": "Every subsequent scheduling cycle inherits the error; the resident experiences chronic comfort shortfalls or unexpectedly high bills without any indication that the root cause is a configuration mistake rather than a product limitation.",
+        "assumptions": [
+          "The app does not validate installer-entered capacity values against measured performance data during a commissioning test cycle."
+        ],
+        "validation_test": "Deliberately enter a heat-pump capacity value 50% above actual during commissioning, run the system for one week, and measure the gap between scheduled preheat target and actual achieved indoor temperature."
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_41_45",
+    "batch_product_ids": [
+      "b50_41_solar_share",
+      "b50_42_battery_backup",
+      "b50_43_flood_text",
+      "b50_44_heat_pump",
+      "b50_45_waste_sort"
+    ],
+    "source_name": "Pasted text(20261208-152335).txt",
+    "library_file_id": "libfile_b7593bbc0f2c81919127ddef38c1a827",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_41_45.json",
+    "source_snapshot_sha256": "b1c9d4c8a79b6692f0793874da421f8596b00af0b23d9fb52295a04c9067930f",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

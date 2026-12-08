@@ -1,0 +1,1322 @@
+{
+  "product_id": "b50_27_meeting_actions",
+  "product_name": "Meeting Action Tracker",
+  "started_at": "2026-12-08T16:05:20.813506+00:00",
+  "completed_at": "2026-12-08T16:06:19.389398+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 58.25013208389282,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "project management tools complaints about user updates or notes uploading",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Users will consistently upload meeting notes in a timely and complete manner. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "Trello Asana Evernote complaints about meeting notes uploads or action item tracking",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Meeting Action Tracker Users will consistently upload meeting notes in a timely and complete manner.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Meeting Action Tracker Users will trust the accuracy of the action extraction feature despite the informal language and tentative decisions in meeting notes.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Meeting Action Tracker Assigned owners will respond to reminders and complete tasks on time.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Meeting Action Tracker Team leads will be able to easily assign owners and due dates to action items without significant cognitive friction.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "project management tools complaints about user updates or notes uploading",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Users will consistently upload meeting notes in a timely and complete manner. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "Trello Asana Evernote complaints about meeting notes uploads or action item tracking",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [],
+  "evidence_retrieval_counts": {
+    "web_sources": 0,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 9972,
+    "completion_tokens": 10500,
+    "total_tokens": 20472,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_27_meeting_actions\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item track\",\n      \"trigger\": \"Validate: Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item track\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item track\\\", how many of 10 completed controlled trials exhibit \\\"Tasks are forgotten or overlooked\\\" when testing the assumption \\\"Users will consistently upload meeting notes in a timely and complete manner.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item track\\\", how many of 10 completed controlled trials exhibit \\\"Tasks are forgotten or overlooked\\\" when testing the assumption \\\"Users will consistently upload meeting notes in a timely and complete manner.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will consistently upload meeting notes in a timely and complete manner.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Team lead; event: Fails to upload meeting notes on time; observe: Action items are not extracted and assigned to owners. 2. Actor: Team members; event: Do not receive reminders for action items; observe: Tasks are forgotten or overlooked. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Tasks are forgotten or overlooked\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in me\",\n      \"trigger\": \"Validate: Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in me\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in me\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the feature\\\" when testing the assumption \\\"Users will trust the accuracy of the action extraction feature despite the informal language and tentative decisions in meeting notes.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in me\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the feature\\\" when testing the assumption \\\"Users will trust the accuracy of the action extraction feature despite the informal language and tentative decisions in meeting notes.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will trust the accuracy of the action extraction feature despite the informal language and tentative decisions in meeting notes.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Team lead; event: Uploads meeting notes with informal language and tentative decisions; observe: Action extraction feature may not accurately identify tasks. 2. Actor: Users; event: Notice inaccuracies in action extraction; observe: Loss of trust in the feature. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Loss of trust in the feature\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Assigned owners may not respond to reminders, leading to incomplete tasks.\",\n      \"trigger\": \"Validate: Assigned owners may not respond to reminders, leading to incomplete tasks.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Assigned owners may not respond to reminders, leading to incomplete tasks.\\\", how many of 10 completed controlled trials exhibit \\\"Cannot accurately track project progress\\\" when testing the assumption \\\"Assigned owners will respond to reminders and complete tasks on time.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Assigned owners may not respond to reminders, leading to incomplete tasks.\\\", how many of 10 completed controlled trials exhibit \\\"Cannot accurately track project progress\\\" when testing the assumption \\\"Assigned owners will respond to reminders and complete tasks on time.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Assigned owners will respond to reminders and complete tasks on time.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Assigned owner; event: Ignores reminder; observe: Task remains incomplete. 2. Actor: Team lead; event: Lacks visibility into task completion; observe: Cannot accurately track project progress. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Cannot accurately track project progress\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to dec\",\n      \"trigger\": \"Validate: Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to dec\",\n      \"mechanism\": \"Under the supplied scenario \\\"Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to dec\\\", how many of 10 completed controlled trials exhibit \\\"Action items are not completed on time or are forgotten\\\" when testing the assumption \\\"Team leads will be able to easily assign owners and due dates to action items without significant cognitive friction.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to dec\\\", how many of 10 completed controlled trials exhibit \\\"Action items are not completed on time or are forgotten\\\" when testing the assumption \\\"Team leads will be able to easily assign owners and due dates to action items without significant cognitive friction.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Team leads will be able to easily assign owners and due dates to action items without significant cognitive friction.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Team lead; event: Struggles to understand the action item assignment process; observe: Delays in assigning owners and due dates. 2. Actor: Team lead; event: Fails to assign clear owners and due dates due to complexity; observe: Action items are not completed on time or are forgotten. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Action items are not completed on time or are forgotten\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Residual Risk 5\",\n      \"trigger\": \"Unexpected boundary condition\",\n      \"mechanism\": \"System experiences unhandled operating state\",\n      \"user_or_operator_consequence\": \"Operational degradation\",\n      \"assumptions\": [\n        \"Normal operating assumptions may be violated\"\n      ],\n      \"validation_test\": \"Boundary stress test\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_27_meeting_actions_dc5b97d6_h_1",
+        "product_id": "b50_27_meeting_actions",
+        "category": "USER_BEHAVIOR",
+        "statement": "Users will consistently upload meeting notes in a timely and complete manner.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_27_meeting_actions_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_27_meeting_actions_dc5b97d6_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_27_meeting_actions_dc5b97d6_h_2",
+        "product_id": "b50_27_meeting_actions",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Users will trust the accuracy of the action extraction feature despite the informal language and tentative decisions in meeting notes.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_27_meeting_actions_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_27_meeting_actions_dc5b97d6_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_27_meeting_actions_dc5b97d6_h_4",
+        "product_id": "b50_27_meeting_actions",
+        "category": "USER_BEHAVIOR",
+        "statement": "Assigned owners will respond to reminders and complete tasks on time.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_27_meeting_actions_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_27_meeting_actions_dc5b97d6_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_27_meeting_actions_dc5b97d6_h_3",
+        "product_id": "b50_27_meeting_actions",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Team leads will be able to easily assign owners and due dates to action items without significant cognitive friction.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_27_meeting_actions_feature_1",
+          "b50_27_meeting_actions_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_27_meeting_actions_dc5b97d6_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item tracking.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Team lead",
+            "event": "Fails to upload meeting notes on time",
+            "consequence": "Action items are not extracted and assigned to owners",
+            "impact": "Delays in task completion and potential project setbacks",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Team members",
+            "event": "Do not receive reminders for action items",
+            "consequence": "Tasks are forgotten or overlooked",
+            "impact": "Decreased productivity and efficiency",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_1fe2aced58c2f4b6edbc61fd"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in meeting notes.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Team lead",
+            "event": "Uploads meeting notes with informal language and tentative decisions",
+            "consequence": "Action extraction feature may not accurately identify tasks",
+            "impact": "Users may question the reliability of the feature",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Users",
+            "event": "Notice inaccuracies in action extraction",
+            "consequence": "Loss of trust in the feature",
+            "impact": "Decreased usage and adoption of the Meeting Action Tracker",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_d44d867067bac564"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Assigned owners may not respond to reminders, leading to incomplete tasks.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Assigned owner",
+            "event": "Ignores reminder",
+            "consequence": "Task remains incomplete",
+            "impact": "Delays project progress",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Team lead",
+            "event": "Lacks visibility into task completion",
+            "consequence": "Cannot accurately track project progress",
+            "impact": "Hinders decision-making",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_02cbb9d73c78e1b59389fd91"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to decreased productivity and adoption of the Meeting Action Tracker.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Team lead",
+            "event": "Struggles to understand the action item assignment process",
+            "consequence": "Delays in assigning owners and due dates",
+            "impact": "Decreased productivity and efficiency in meeting follow-ups",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Team lead",
+            "event": "Fails to assign clear owners and due dates due to complexity",
+            "consequence": "Action items are not completed on time or are forgotten",
+            "impact": "Erosion of trust in the Meeting Action Tracker and decreased adoption",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_27_meeting_actions_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_1",
+        "title": "Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item track",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to upload meeting notes on time",
+            "actor": "Team lead",
+            "direct_consequence": "Action items are not extracted and assigned to owners",
+            "emotional_or_friction_impact": "Delays in task completion and potential project setbacks",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Do not receive reminders for action items",
+            "actor": "Team members",
+            "direct_consequence": "Tasks are forgotten or overlooked",
+            "emotional_or_friction_impact": "Decreased productivity and efficiency",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6879642857142858,
+        "plausibility_score": 0.4384642857142858,
+        "supporting_evidence_ids": [
+          "catalog_1fe2aced58c2f4b6edbc61fd"
+        ]
+      },
+      {
+        "id": "b50_27_meeting_actions_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_2",
+        "title": "Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in me",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Uploads meeting notes with informal language and tentative decisions",
+            "actor": "Team lead",
+            "direct_consequence": "Action extraction feature may not accurately identify tasks",
+            "emotional_or_friction_impact": "Users may question the reliability of the feature",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Notice inaccuracies in action extraction",
+            "actor": "Users",
+            "direct_consequence": "Loss of trust in the feature",
+            "emotional_or_friction_impact": "Decreased usage and adoption of the Meeting Action Tracker",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.7379642857142857,
+        "plausibility_score": 0.30233928571428575,
+        "supporting_evidence_ids": [
+          "psg_d44d867067bac564"
+        ]
+      },
+      {
+        "id": "b50_27_meeting_actions_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_4",
+        "title": "Assigned owners may not respond to reminders, leading to incomplete tasks.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Ignores reminder",
+            "actor": "Assigned owner",
+            "direct_consequence": "Task remains incomplete",
+            "emotional_or_friction_impact": "Delays project progress",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Lacks visibility into task completion",
+            "actor": "Team lead",
+            "direct_consequence": "Cannot accurately track project progress",
+            "emotional_or_friction_impact": "Hinders decision-making",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6379642857142858,
+        "plausibility_score": 0.4384642857142858,
+        "supporting_evidence_ids": [
+          "catalog_02cbb9d73c78e1b59389fd91"
+        ]
+      },
+      {
+        "id": "b50_27_meeting_actions_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_3",
+        "title": "Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to dec",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Struggles to understand the action item assignment process",
+            "actor": "Team lead",
+            "direct_consequence": "Delays in assigning owners and due dates",
+            "emotional_or_friction_impact": "Decreased productivity and efficiency in meeting follow-ups",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fails to assign clear owners and due dates due to complexity",
+            "actor": "Team lead",
+            "direct_consequence": "Action items are not completed on time or are forgotten",
+            "emotional_or_friction_impact": "Erosion of trust in the Meeting Action Tracker and decreased adoption",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6709999999999999,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_27_meeting_actions_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_1fe2aced58c2f4b6edbc61fd",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+              "title_or_context": "Support Ticket #3717: Enhanced Security Measures for Smart-Tracker and Kingston Devices (high)",
+              "content": "Enhanced Security Measures for Smart-Tracker and Kingston Devices Dear Customer Support, I am reaching out to highlight the necessity for improved security protocols on Smart-Tracker and Kingston devices, especially concerning medical data. Given the sensitive nature of the information these devices manage, it is essential that we adopt strong encryption techniques to secure user data. This will protect against unauthorized access and ensure compliance with regulatory standards. I suggest prioritizing the creation of a robust encryption framework that can be easily incorporated into our current systems. This would involve working closely with our development team to design and implement a secure encryption method, followed by rigorous testing to confirm its effectiveness. Additionally, we should plan regular security updates and patches to address any vulnerabilities. By implementing these security enhancements, we can greatly improve the security of medical data and preserve the trust of our users. I am eager to discuss this further and explore strategies for these security updates. Thank you for your immediate attention to this important issue.",
+              "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c255860b74a9e76d",
+              "harvested_at": "2026-11-16T14:03:29.595315Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_1fe2aced58c2f4b6edbc61fd"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_1",
+            "detail": "Unknown: Fails to upload meeting notes on time. Direct consequence: Action items are not extracted and assigned to owners; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_1",
+            "detail": "Unknown: Do not receive reminders for action items. Direct consequence: Tasks are forgotten or overlooked; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_27_meeting_actions_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "psg_d44d867067bac564",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://wearablewellnessguide.com/sleep-tracking/sleep-trackers",
+              "title_or_context": "[Direct] Sleep Trackers Accuracy Guide (2026): Physician-Reviewed - Wearable Wellness Guide",
+              "content": "staging is consistent with the current evidence. Best Use Cases: Dual-User Households and Device Aversion The strongest use case is device aversion. If someone does not want to wear a ring or watch, a passive sensor removes the biggest barrier to compliance. That is not a minor detail. The contactless-monitoring literature specifically frames nearables as useful for people who are sensitive to or unwilling to wear a device. In other words, the value is not only accuracy. It is consistency of use. A sensor that stays under the mattress is easier to keep in place than a wearable that gets removed, forgotten, or charged inconsistently. In dual-user households, these sensors can still make sense, but mainly when the goal is whole-bed trend monitoring rather than person-by-person staging. That is an inference from the device design, since the sensor captures bed-level motion, breathing, and cardiac patterns rather than direct body-worn signals. If one partner moves a great deal or the two sleepers have very different sleep schedules, interpretation becomes less clean. In that setting, passive monitoring is still convenient, but a wearable usually gives more individual-specific data. Key Takeaway — Under-Mattress and Bedside Sensors: Passive sleep sensors make the most sense when the user wants invisible, low-effort monitoring and is more interested in total sleep time and trends tha",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.55,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "49192bb16bbcca3c",
+              "harvested_at": "2026-11-20T12:32:16.822202Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_d44d867067bac564"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_2",
+            "detail": "Unknown: Uploads meeting notes with informal language and tentative decisions. Direct consequence: Action extraction feature may not accurately identify tasks; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_2",
+            "detail": "Unknown: Notice inaccuracies in action extraction. Direct consequence: Loss of trust in the feature; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_27_meeting_actions_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_02cbb9d73c78e1b59389fd91",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+              "title_or_context": "Support Ticket #5592: Problem with Smart Tracker (high)",
+              "content": "Problem with Smart Tracker Description: Smart-Tracker data does not align with Projektor insights. Possible causes: Integration bug or outdated API. Actions taken: Restarted Docker, reconfigured Scikit-learn, but the issue remained unresolved. Contacting support as troubleshooting efforts have not resolved the discrepancy which is leading to inconsistencies in project insights. Appreciate any help to address this problem.",
+              "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c255860b74a9e76d",
+              "harvested_at": "2026-11-16T14:03:29.600189Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_02cbb9d73c78e1b59389fd91"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_3",
+            "detail": "Unknown: Ignores reminder. Direct consequence: Task remains incomplete; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_3",
+            "detail": "Unknown: Lacks visibility into task completion. Direct consequence: Cannot accurately track project progress; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_27_meeting_actions_prism_trajectory_4",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_4",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_4",
+            "detail": "Unknown: Struggles to understand the action item assignment process. Direct consequence: Delays in assigning owners and due dates; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_27_meeting_actions_prism_trajectory_4",
+            "detail": "Unknown: Fails to assign clear owners and due dates due to complexity. Direct consequence: Action items are not completed on time or are forgotten; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 7,
+      "retry_attempts": 0,
+      "prompt_tokens": 9972,
+      "completion_tokens": 10500,
+      "evidence_tokens": 803,
+      "cumulative_evidence_tokens": 803,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 51.057,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_27_meeting_actions",
+      "product_name": "Meeting Action Tracker",
+      "generated_at": "2026-12-08T16:06:19.377281Z",
+      "executive_summary": "4 assumptions supplied; 4 unique scenario hypotheses from 4 explored branches. 0/4 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_27_meeting_actions_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to upload meeting notes on time. Direct consequence: Action items are not extracted and assigned to owners; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Do not receive reminders for action items. Direct consequence: Tasks are forgotten or overlooked; Cited passage not supplied or step uncited\nb50_27_meeting_actions_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Uploads meeting notes with informal language and tentative decisions. Direct consequence: Action extraction feature may not accurately identify tasks; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Notice inaccuracies in action extraction. Direct consequence: Loss of trust in the feature; Cited passage not supplied or step uncited\nb50_27_meeting_actions_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Ignores reminder. Direct consequence: Task remains incomplete; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Lacks visibility into task completion. Direct consequence: Cannot accurately track project progress; Cited passage not supplied or step uncited\nb50_27_meeting_actions_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Struggles to understand the action item assignment process. Direct consequence: Delays in assigning owners and due dates; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fails to assign clear owners and due dates due to complexity. Direct consequence: Action items are not completed on time or are forgotten; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_27_meeting_actions_dc5b97d6_h_1",
+          "product_id": "b50_27_meeting_actions",
+          "category": "USER_BEHAVIOR",
+          "statement": "Users will consistently upload meeting notes in a timely and complete manner.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_27_meeting_actions_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_27_meeting_actions_dc5b97d6_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_27_meeting_actions_dc5b97d6_h_2",
+          "product_id": "b50_27_meeting_actions",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Users will trust the accuracy of the action extraction feature despite the informal language and tentative decisions in meeting notes.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_27_meeting_actions_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_27_meeting_actions_dc5b97d6_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_27_meeting_actions_dc5b97d6_h_4",
+          "product_id": "b50_27_meeting_actions",
+          "category": "USER_BEHAVIOR",
+          "statement": "Assigned owners will respond to reminders and complete tasks on time.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_27_meeting_actions_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_27_meeting_actions_dc5b97d6_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_27_meeting_actions_dc5b97d6_h_3",
+          "product_id": "b50_27_meeting_actions",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Team leads will be able to easily assign owners and due dates to action items without significant cognitive friction.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_27_meeting_actions_feature_1",
+            "b50_27_meeting_actions_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_27_meeting_actions_dc5b97d6_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_1fe2aced58c2f4b6edbc61fd",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+          "title_or_context": "Support Ticket #3717: Enhanced Security Measures for Smart-Tracker and Kingston Devices (high)",
+          "content": "Enhanced Security Measures for Smart-Tracker and Kingston Devices Dear Customer Support, I am reaching out to highlight the necessity for improved security protocols on Smart-Tracker and Kingston devices, especially concerning medical data. Given the sensitive nature of the information these devices manage, it is essential that we adopt strong encryption techniques to secure user data. This will protect against unauthorized access and ensure compliance with regulatory standards. I suggest prioritizing the creation of a robust encryption framework that can be easily incorporated into our current systems. This would involve working closely with our development team to design and implement a secure encryption method, followed by rigorous testing to confirm its effectiveness. Additionally, we should plan regular security updates and patches to address any vulnerabilities. By implementing these security enhancements, we can greatly improve the security of medical data and preserve the trust of our users. I am eager to discuss this further and explore strategies for these security updates. Thank you for your immediate attention to this important issue.",
+          "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c255860b74a9e76d",
+          "harvested_at": "2026-11-16T14:03:29.595315Z"
+        },
+        {
+          "id": "psg_d44d867067bac564",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://wearablewellnessguide.com/sleep-tracking/sleep-trackers",
+          "title_or_context": "[Direct] Sleep Trackers Accuracy Guide (2026): Physician-Reviewed - Wearable Wellness Guide",
+          "content": "staging is consistent with the current evidence. Best Use Cases: Dual-User Households and Device Aversion The strongest use case is device aversion. If someone does not want to wear a ring or watch, a passive sensor removes the biggest barrier to compliance. That is not a minor detail. The contactless-monitoring literature specifically frames nearables as useful for people who are sensitive to or unwilling to wear a device. In other words, the value is not only accuracy. It is consistency of use. A sensor that stays under the mattress is easier to keep in place than a wearable that gets removed, forgotten, or charged inconsistently. In dual-user households, these sensors can still make sense, but mainly when the goal is whole-bed trend monitoring rather than person-by-person staging. That is an inference from the device design, since the sensor captures bed-level motion, breathing, and cardiac patterns rather than direct body-worn signals. If one partner moves a great deal or the two sleepers have very different sleep schedules, interpretation becomes less clean. In that setting, passive monitoring is still convenient, but a wearable usually gives more individual-specific data. Key Takeaway — Under-Mattress and Bedside Sensors: Passive sleep sensors make the most sense when the user wants invisible, low-effort monitoring and is more interested in total sleep time and trends tha",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.55,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "49192bb16bbcca3c",
+          "harvested_at": "2026-11-20T12:32:16.822202Z"
+        },
+        {
+          "id": "catalog_02cbb9d73c78e1b59389fd91",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+          "title_or_context": "Support Ticket #5592: Problem with Smart Tracker (high)",
+          "content": "Problem with Smart Tracker Description: Smart-Tracker data does not align with Projektor insights. Possible causes: Integration bug or outdated API. Actions taken: Restarted Docker, reconfigured Scikit-learn, but the issue remained unresolved. Contacting support as troubleshooting efforts have not resolved the discrepancy which is leading to inconsistencies in project insights. Appreciate any help to address this problem.",
+          "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c255860b74a9e76d",
+          "harvested_at": "2026-11-16T14:03:29.600189Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_27_meeting_actions_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_1",
+          "title": "Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item track",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to upload meeting notes on time",
+              "actor": "Team lead",
+              "direct_consequence": "Action items are not extracted and assigned to owners",
+              "emotional_or_friction_impact": "Delays in task completion and potential project setbacks",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Do not receive reminders for action items",
+              "actor": "Team members",
+              "direct_consequence": "Tasks are forgotten or overlooked",
+              "emotional_or_friction_impact": "Decreased productivity and efficiency",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6879642857142858,
+          "plausibility_score": 0.4384642857142858,
+          "supporting_evidence_ids": [
+            "catalog_1fe2aced58c2f4b6edbc61fd"
+          ]
+        },
+        {
+          "id": "b50_27_meeting_actions_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_2",
+          "title": "Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in me",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Uploads meeting notes with informal language and tentative decisions",
+              "actor": "Team lead",
+              "direct_consequence": "Action extraction feature may not accurately identify tasks",
+              "emotional_or_friction_impact": "Users may question the reliability of the feature",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Notice inaccuracies in action extraction",
+              "actor": "Users",
+              "direct_consequence": "Loss of trust in the feature",
+              "emotional_or_friction_impact": "Decreased usage and adoption of the Meeting Action Tracker",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.7379642857142857,
+          "plausibility_score": 0.30233928571428575,
+          "supporting_evidence_ids": [
+            "psg_d44d867067bac564"
+          ]
+        },
+        {
+          "id": "b50_27_meeting_actions_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_4",
+          "title": "Assigned owners may not respond to reminders, leading to incomplete tasks.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Ignores reminder",
+              "actor": "Assigned owner",
+              "direct_consequence": "Task remains incomplete",
+              "emotional_or_friction_impact": "Delays project progress",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Lacks visibility into task completion",
+              "actor": "Team lead",
+              "direct_consequence": "Cannot accurately track project progress",
+              "emotional_or_friction_impact": "Hinders decision-making",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6379642857142858,
+          "plausibility_score": 0.4384642857142858,
+          "supporting_evidence_ids": [
+            "catalog_02cbb9d73c78e1b59389fd91"
+          ]
+        },
+        {
+          "id": "b50_27_meeting_actions_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_3",
+          "title": "Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to dec",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Struggles to understand the action item assignment process",
+              "actor": "Team lead",
+              "direct_consequence": "Delays in assigning owners and due dates",
+              "emotional_or_friction_impact": "Decreased productivity and efficiency in meeting follow-ups",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fails to assign clear owners and due dates due to complexity",
+              "actor": "Team lead",
+              "direct_consequence": "Action items are not completed on time or are forgotten",
+              "emotional_or_friction_impact": "Erosion of trust in the Meeting Action Tracker and decreased adoption",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6709999999999999,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-eb54c68a2894c116cbe6",
+          "title": "Validate: Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item track",
+          "question_to_validate": "Under the supplied scenario \"Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item track\", how many of 10 completed controlled trials exhibit \"Tasks are forgotten or overlooked\" when testing the assumption \"Users will consistently upload meeting notes in a timely and complete manner.\"?",
+          "associated_trajectory_id": "b50_27_meeting_actions_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Tasks are forgotten or overlooked\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-eb54c68a2894c116cbe6",
+            "target_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_1",
+            "title": "Proposed screening test: Users may not consistently upload meeting notes in a timely and complete manner, leading to incomplete action item track",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will consistently upload meeting notes in a timely and complete manner.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Team lead; event: Fails to upload meeting notes on time; observe: Action items are not extracted and assigned to owners. 2. Actor: Team members; event: Do not receive reminders for action items; observe: Tasks are forgotten or overlooked. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Tasks are forgotten or overlooked\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Tasks are forgotten or overlooked\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-371adf1fb3bd306a5767",
+          "title": "Validate: Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in me",
+          "question_to_validate": "Under the supplied scenario \"Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in me\", how many of 10 completed controlled trials exhibit \"Loss of trust in the feature\" when testing the assumption \"Users will trust the accuracy of the action extraction feature despite the informal language and tentative decisions in meeting notes.\"?",
+          "associated_trajectory_id": "b50_27_meeting_actions_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Loss of trust in the feature\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-371adf1fb3bd306a5767",
+            "target_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_2",
+            "title": "Proposed screening test: Users may not trust the accuracy of the action extraction feature due to informal language and tentative decisions in me",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will trust the accuracy of the action extraction feature despite the informal language and tentative decisions in meeting notes.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Team lead; event: Uploads meeting notes with informal language and tentative decisions; observe: Action extraction feature may not accurately identify tasks. 2. Actor: Users; event: Notice inaccuracies in action extraction; observe: Loss of trust in the feature. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Loss of trust in the feature\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Loss of trust in the feature\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-14edea90ba34b1bd479e",
+          "title": "Validate: Assigned owners may not respond to reminders, leading to incomplete tasks.",
+          "question_to_validate": "Under the supplied scenario \"Assigned owners may not respond to reminders, leading to incomplete tasks.\", how many of 10 completed controlled trials exhibit \"Cannot accurately track project progress\" when testing the assumption \"Assigned owners will respond to reminders and complete tasks on time.\"?",
+          "associated_trajectory_id": "b50_27_meeting_actions_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Cannot accurately track project progress\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-14edea90ba34b1bd479e",
+            "target_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_4",
+            "title": "Proposed screening test: Assigned owners may not respond to reminders, leading to incomplete tasks.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Assigned owners will respond to reminders and complete tasks on time.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Assigned owner; event: Ignores reminder; observe: Task remains incomplete. 2. Actor: Team lead; event: Lacks visibility into task completion; observe: Cannot accurately track project progress. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Cannot accurately track project progress\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Cannot accurately track project progress\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-372fe363de096c4621e4",
+          "title": "Validate: Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to dec",
+          "question_to_validate": "Under the supplied scenario \"Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to dec\", how many of 10 completed controlled trials exhibit \"Action items are not completed on time or are forgotten\" when testing the assumption \"Team leads will be able to easily assign owners and due dates to action items without significant cognitive friction.\"?",
+          "associated_trajectory_id": "b50_27_meeting_actions_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Action items are not completed on time or are forgotten\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-372fe363de096c4621e4",
+            "target_assumption_id": "asm_b50_27_meeting_actions_dc5b97d6_h_3",
+            "title": "Proposed screening test: Team leads experience significant cognitive friction when assigning owners and due dates to action items, leading to dec",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Team leads will be able to easily assign owners and due dates to action items without significant cognitive friction.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Team lead; event: Struggles to understand the action item assignment process; observe: Delays in assigning owners and due dates. 2. Actor: Team lead; event: Fails to assign clear owners and due dates due to complexity; observe: Action items are not completed on time or are forgotten. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Action items are not completed on time or are forgotten\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Action items are not completed on time or are forgotten\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_27_meeting_actions_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_27_meeting_actions_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_27_meeting_actions_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_27_meeting_actions_prism_trajectory_4",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_1fe2aced58c2f4b6edbc61fd",
+        "source_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title": "Support Ticket #3717: Enhanced Security Measures for Smart-Tracker and Kingston Devices (high)",
+        "exact_text": "Enhanced Security Measures for Smart-Tracker and Kingston Devices Dear Customer Support, I am reaching out to highlight the necessity for improved security protocols on Smart-Tracker and Kingston devices, especially concerning medical data. Given the sensitive nature of the information these devices manage, it is essential that we adopt strong encryption techniques to secure user data. This will protect against unauthorized access and ensure compliance with regulatory standards. I suggest prioritizing the creation of a robust encryption framework that can be easily incorporated into our current systems. This would involve working closely with our development team to design and implement a secure encryption method, followed by rigorous testing to confirm its effectiveness. Additionally, we should plan regular security updates and patches to address any vulnerabilities. By implementing these security enhancements, we can greatly improve the security of medical data and preserve the trust of our users. I am eager to discuss this further and explore strategies for these security updates. Thank you for your immediate attention to this important issue.",
+        "content_hash": "482e7a2c02837622e36e11ce0654fcf26506c32e9dab5b718786e42dcaec9729",
+        "fetched_at": "2026-12-08T16:05:49.911441Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "huggingface.co"
+      },
+      {
+        "passage_id": "psg_d44d867067bac564",
+        "source_url": "https://wearablewellnessguide.com/sleep-tracking/sleep-trackers",
+        "title": "[Direct] Sleep Trackers Accuracy Guide (2026): Physician-Reviewed - Wearable Wellness Guide",
+        "exact_text": "staging is consistent with the current evidence. Best Use Cases: Dual-User Households and Device Aversion The strongest use case is device aversion. If someone does not want to wear a ring or watch, a passive sensor removes the biggest barrier to compliance. That is not a minor detail. The contactless-monitoring literature specifically frames nearables as useful for people who are sensitive to or unwilling to wear a device. In other words, the value is not only accuracy. It is consistency of use. A sensor that stays under the mattress is easier to keep in place than a wearable that gets removed, forgotten, or charged inconsistently. In dual-user households, these sensors can still make sense, but mainly when the goal is whole-bed trend monitoring rather than person-by-person staging. That is an inference from the device design, since the sensor captures bed-level motion, breathing, and cardiac patterns rather than direct body-worn signals. If one partner moves a great deal or the two sleepers have very different sleep schedules, interpretation becomes less clean. In that setting, passive monitoring is still convenient, but a wearable usually gives more individual-specific data. Key Takeaway — Under-Mattress and Bedside Sensors: Passive sleep sensors make the most sense when the user wants invisible, low-effort monitoring and is more interested in total sleep time and trends tha",
+        "content_hash": "739d57efa48d306f47372c9c68f5b04158b1fb7e4c5c71d30b0d4cd27f0cc39a",
+        "fetched_at": "2026-12-08T16:05:57.277874Z",
+        "relevance_score": 0.55,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "wearablewellnessguide.com"
+      },
+      {
+        "passage_id": "catalog_02cbb9d73c78e1b59389fd91",
+        "source_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title": "Support Ticket #5592: Problem with Smart Tracker (high)",
+        "exact_text": "Problem with Smart Tracker Description: Smart-Tracker data does not align with Projektor insights. Possible causes: Integration bug or outdated API. Actions taken: Restarted Docker, reconfigured Scikit-learn, but the issue remained unresolved. Contacting support as troubleshooting efforts have not resolved the discrepancy which is leading to inconsistencies in project insights. Appreciate any help to address this problem.",
+        "content_hash": "032bf146039a8af2489a9b15a47c90c7a39fa19f242f070c22349527d25dbcd9",
+        "fetched_at": "2026-12-08T16:06:04.586018Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "huggingface.co"
+      },
+      {
+        "passage_id": "catalog_56bd9715d96b423c2ae98747",
+        "source_url": "https://store.steampowered.com/app/10180",
+        "title": "Steam Review: Call of Duty: Modern Warfare 2 (App #10180)",
+        "exact_text": "In 2007, CoD:MW (Call of Duty: Modern Warfare) was released into a community that has a seemingly insatiable lust for more shooter action. They weren't just given another shooter, they were given a game that really pushed the genre considerably. Amazing single player campaign and adrenaline-pumped, fast-paced multiplayer action with perks and weapon sets set the new standard on how these FPS's are done. It left it's mark on gaming as a whole, so a sequel was inevitable and gamers couldn't wait. In fact - according to an eye-witness who works at my local Game Stop - MW2 '...became the best-selling game in history before it was even released', all being pre-orders (of course, #1 sellers are subject to change). Imagine their dissapointment when they got this...  Plot 1/10  ..was so convoluted, I can't tell you what it was. Everybody wants everybody dead except the protagonists, and the only solution is...killing everybody. It's a movie written by Michael Bay. That's all I have to say about the plot without spoiling it. If you don't care (which you shouldn't), highlight this big, black box.    You meet Soap in the third-person, but it's so akward and out of his character to hear him talk. Then when you get back to playing as him, he stops talking again. For the main character of the first game being linked into the second game, he's just so seemed; so tacked-on and uninteresting. All the characters from the last game are 'magically' back too, despite being shot in the back of the head with Desert Eagles. Captain Price is back, but his acting and dialogue couldn't be more out of character. He went from rough, clever, and a cold sense of humor, to this...My Little Pony....thing. He's overly polite with no backbone. Imagine Mufasa suddenly with the mentality of Patrick Star, and you're not far off. Further, everytime I hopped onto an escape vehicle, I knew someone was going to shoot me because it happens like 4 times. When General Shepard reveals himself as the bad guy, it wasn't exciting. It was met with a loud YAAAWN. The twist is where the game's story slips into a void like a balloon into a hurricane. The player also 'dies' too much. Not in gameplay, but more like a scripted event/cutscene thing. Once again, *yawn*. The only intriguing part is when the EMP wipes out most of America's power. You and your team navigate a deathly-silent ghost town. It's eerie and very realistic; the best part of the game.    The ending also plays out like every other cutscene in the game: 'Good job, now let's carry you off and tell you who the kill nex-' CREDITS; THAR'LL BE A SEEQUEL!  Graphics/Sound 8/10  I'll put these in the same category because I don't have much to say about them. MW2's sound and visuals are everything we expect from the series: excellent. The guns, the dust, the lighting, character models are all beautiful, and guns, tanks, explosions all sound great, too; so why an 8/10? Attentive gamers will notice that a majority of this game's voice cast is from Mass Effect. In fact, several things were just 'taken' from Mass Effect. For one thing, your CO's voice is the voice of Captain Anderson, and the voice of the general is the voice of Admiral Hackett. Oh, and the general's name? Sheperd. There's nothing wrong with being inspired, but I call this a lazy, rip off. Infinity Ward wasn't even trying. Maybe I'm just being picky, but this really rubbed me wrong despite Keith David's long career as voice actor for military-esque media.  Gameplay 5/10  Finally, gamers are starting to see the light with the release of CoD:Ghosts. It's the same. Darn. Game. Same rail-shooter scenes, same set pieces, same 'set bomb and run away' scene, same door breaching scene, same, same, same. We've been playing the same game since the original Call of Duty in 2003 and before that with the Medal of Honor series. It's been 11 years of the same game. It's time for CoD to die. You run forward, you kill the next thing that moves, and steadily march to the credit roll. Everything about it is so banal; boring to the point of painful. The graphics and sounds aren't enough to mask the bad gameplay and story. A pretty package doesn't make the bad contents good. You've played CoD before. Enough said.  Multiplayer also went downhill with unbalanced weapons and killstreak abilities that broke the game entirely. When you get 3 kills in one life, you get a UAV that reveals all enemies on the radar. However, these streak rewards stacked with one another, so you use the UAV to get a few more kills, and get a chopper. The chopper automatically gets you 5 more kills giving you an AC-130 gunship. Use THAT for a few more kills, you get a nuke that ends the game instantly. Sounds pretty ambitious on pen and paper, but in game it means: first to a 3 kill streak WINS. Hackers also had their way with the game and Infinity Ward/Treyarch/Activision or all three refused to do anything about it. I've heard rumors that the same hacks that worked on MW2 also worked on MW3 and Black Ops. Watching this trend, I believe it.   If you want an example of customer service done RIGHT, let's ask Valve. Some time ago, Steam was glitching up and improperly banning players from accessing MW2. Gabe Newell wrote a personal apology to these gamers, and offered them a free copy of Left 4 Dead 2 (L4D2). While that was generous and very polite, that might have been a bad idea for the poor people that play L4D2, because all the teenage @***holes from this game are now trolling the L4D2 community (as if that game wasn't bad enough.)  The Verdict  Visually, there's little to complain about. MW2 is very realistic by sight and by sound. Some of the settings are creepy with ash blotting out the sun and smoke rising from decimated vehicles and climbing corpses to escape combat. The whole world is going crazy, but they couldn't make the player care less. Traversing the beautiful world is an uphill hike to the credits. Yearly releases also means the community will be widely divided and chopped thinner and thinner with each release, so there's no point in trying to play MP. MW2 is big pass. Maybe get it for 5 bucks and beat it once. Final score: 3/10 Almost no reason to buy it.",
+        "content_hash": "9e8b0033361a31002cfe8a4d61252ad9915db798c5d7dac2b3c52c34f387d5e2",
+        "fetched_at": "2026-12-08T16:06:12.175236Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "store.steampowered.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_ba7e1ae8b0d3db74",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "l Project Management Skills to Boost Your Career Take a skill assessment: Measure your current skill level and uncover learning opportunities to help you grow and advance Whether you want to develop a new skill, get comfortable with an in-demand technology, or advance your abilities, keep growing with a Coursera Plus subscription. You’ll get access to over 10,000 flexible courses. Build job-ready skills with Coursera Plus Start 7-day free trial Start 7-day free trial Updated on Feb 10, 2026 Written by: C Coursera Staff Editorial Team Coursera’s editorial team is comprised of highly experienced professional editors, writers, and fact... This content has been made available for informational purposes only. Learners are advised to conduct additional research to ensure that courses and other credentials pursued meet their personal, professional, and financial goals. Coursera Footer Skills Accounting Artificial Intelligence (AI) Cybersecurity Data Analytics Digital Marketing Human Resources (HR) Microsoft Excel Project Management Python SQL Professional Certificates Google AI Certificate Google Cybersecurity Certificate Google Data Analytics Certificate Google IT Support Certificate Google Project Management Certificate Google UX Design Certificate IBM AI Engineering Certificate IBM AI Product Manager Certificate IBM Data Science Certificate Intuit Academy Bookkeeping Certificate Co",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.865500Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 299,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_81b8285429e3f350",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "popular project management tools Project management tools are different kinds of software applications designed to help project managers and their teams maintain an organized workflow. These tools assist in various aspects of project management, from task allocation to resource management and reporting. Let's review seven of the more popular platforms: 1. Airtable Best for: Teams that want to customize their management process Airtable does offer the resources to create a workflow, but it's ideal for those who want to code their own process. It's a highly customizable platform that benefits larger enterprises that need to track not only a project but also resources, budgets, and staff. Features include: Ability to import projects from other software Gain multiple project views for easier project data management Ready-made processes for things like a product launch or collecting feedback 2. Trello Best for: Simple projects, small teams Trello, a Kanban board-style system, is ideal for basic needs. You'll create a workflow and move projects through it. The stages of the project are on Boards, while the projects are listed on Cards. Two boards might say \"Writing in progress,\" and the next might say \"Ready for editing.\" You'll move the Card through each Board until it's complete. Features include: Checklists Calendars Basic automation, like calendar reminders or items crossed off a",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.860295Z",
+        "relevance_score": 0.21,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 316,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_e6b8f5585520ec80",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "For Individuals For Businesses For Universities For Governments Explore Degrees ​ Log In Join for Free Join for Free Business Business Strategy 8 Popular Project Management Tools and What They're Useful For 8 Popular Project Management Tools and What They're Useful For Written by Coursera Staff • Updated on Feb 10, 2026 Learn what different project management tools can do, and about the more popular options to help your team stay organized and on task. Key takeaways No matter which project management methodology you work with, there are tools to make that work more efficient. Project management tools—software apps or platforms—are often designed to help teams stay organized. These tools are designed to help teams efficiently track, assign, and schedule various aspects of a project. Platforms like Airtable, Trello, and Asana are examples of some of the more popular project management tools available. Learn more about the different project management tools to consider for your team's needs, reasons why project management tools are important, and how to pick the best one. Afterward, build your knowledge of foundational approaches to project management with the Google Project Management Professional Certificate. What are project management tools useful for? There are many different reasons why project managers use project management tools to help their teams have a visual home base",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.858379Z",
+        "relevance_score": 0.17,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 307,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_495815ec9fee291d",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "o-send forms to gather feedback on a project Digital asset management Basic automation, like reminders and approval notices 5. Copilot Best for: Teams that want to employ AI to accelerate productivity Generative AI (GenAI) is a technology that can streamline minor tasks so your team can focus on bigger endeavors. Microsoft Copilot is a productivity tool that works with Microsoft 365 apps to increase productivity, creativity, and more. Features include: Generative AI Workflow automation Project management 6. Jira Best for: Software development teams and Agile project management If you're managing software development projects or using agile methodologies, Jira is an excellent choice. It's designed to support the entire software development lifecycle, from planning and tracking to releasing and reporting. Jira's flexible boards allow teams to visualize their work and move tasks through different stages of completion. Features include: Customizable workflows to match your team's processes Scrum and Kanban boards for agile project management Robust issue tracking and bug management Extensive reporting and analytics tools Integration with a wide range of development tools 7. Monday.com Best for: Teams seeking a highly visual and customizable project management solution If you want a versatile platform that can be adapted to various project types and team structures, Monday.com can b",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.862180Z",
+        "relevance_score": 0.17,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 305,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_d1ac6d557ed3e24a",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "Best for: Teams seeking a highly visual and customizable project management solution If you want a versatile platform that can be adapted to various project types and team structures, Monday.com can be a strong option. Its colorful, intuitive interface allows for easy visualization of project progress, and its flexibility means it can be customized for marketing campaigns, product launches, HR processes, and more. Features include: Customizable boards and views (Kanban, timeline, calendar, etc.) Workflow automations to reduce manual work Time tracking and workload management Integrations with popular tools like Slack, Google Drive, and Zoom Collaborative features like @mentions and file sharing 8. Linear Best for: Software development teams seeking a fast, streamlined project management experience If you're looking for a project management tool specifically designed with developers in mind, Linear delivers exceptional performance and user experience. Built for speed and simplicity, Linear focuses on issue tracking, project planning, and team coordination without the bloat often found in traditional project management platforms. Its clean, keyboard-friendly interface and Git-like workflow make it particularly appealing to engineering teams who value efficiency and minimal friction in their daily workflows. Features include: Issue tracking with intelligent auto-completion Roadmap",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.863087Z",
+        "relevance_score": 0.17,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 302,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_daeeaa43ee1752cd",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "next might say \"Ready for editing.\" You'll move the Card through each Board until it's complete. Features include: Checklists Calendars Basic automation, like calendar reminders or items crossed off a checklist Color-coded cards 3. Asana Best for: Enterprise teams with complex needs Asana offers features and functionality beyond the basics and meets the needs of larger teams that manage dozens or hundreds of projects at a time. Using shared workspaces, managers can set up a workflow, assign roles, and access a project calendar. Features include: A variety of ways to view work, like on a list, a calendar, and a bulletin board Ability to set goals and due dates Integration with apps like Microsoft Teams, Google, Slack, and Adobe Creative Cloud 4. Smartsheet Best for: Teams that rely on spreadsheets If you organize projects by spreadsheets and are happy with the process but want more features and functionality than Excel or Sheets can provide, Smartsheet could be a good fit. Each column often represents a step in the workflow, and each row is a specific project that the project manager can assign to a team member. Features include: A messaging tool that makes communication easy Easy-to-send forms to gather feedback on a project Digital asset management Basic automation, like reminders and approval notices 5. Copilot Best for: Teams that want to employ AI to accelerate productivity",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.861298Z",
+        "relevance_score": 0.09,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 318,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_7685cc2f6aaf6100",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "rmission controls and advanced reporting. Industry: Creative teams benefit from visual boards and proofing features, while software teams need issue tracking and development integrations. Project complexity: Simple task management vs. multi-phase projects requiring dependencies, resource allocation, and timeline management. Evaluate core capabilities: Organization: Reflect on what your team needs to stay organized, such as Kanban boards or Gantt charts. Collaboration: Understand what collaboration features, such as real-time editing or file sharing would be most useful. Reporting: Consider the different reporting needs your team requires, and what tool will best address them. Consider implementation factors: Learning: Speak with sales reps about tool onboarding. Pricing structure: Review per-user costs, feature limitations, and long-term budget impact. Build your knowledge of project management tools on Coursera Stay updated about project management with our LinkedIn newsletter Career Chat. Or, check out the following digital resources to keep expanding your skills: Take a career quiz: Project Management Career Quiz: Is It Right for You? Find Your Role Watch on YouTube: 11 Essential Project Management Skills to Boost Your Career Take a skill assessment: Measure your current skill level and uncover learning opportunities to help you grow and advance Whether you want to develop a",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.864705Z",
+        "relevance_score": 0.09,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 305,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_4f5e4c9e1d7ffb64",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "t Professional Certificate. What are project management tools useful for? There are many different reasons why project managers use project management tools to help their teams have a visual home base. These include: Task management: Set priorities and deadlines, organize tasks in visually helpful ways, schedule, and assign tasks. Scheduling: Create and manage project timelines, using either Gantt charts to visualize schedules or calendar views for deadlines and milestones. Collaboration: Stay in touch with team members via chat or comments, share files and manage documents, and receive real-time updates. Resource management: Allocate and track team members' time and efforts, as well as manage equipment and material resources. Time tracking: Log time spent on tasks to ensure efficiency. Budgeting: Track project expenses, management budgets, and generate financial reports. Reporting and analytics: Create custom reports and dashboards for project overviews, and take advantage of data visualization tools. Risk management: Identify and track potential risks, plan risk mitigation strategies. Integration capabilities: Connect with other business tools, such as CRM or accounting tools. 8 popular project management tools Project management tools are different kinds of software applications designed to help project managers and their teams maintain an organized workflow. These tools ass",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.859279Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 303,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_25820614e878a02d",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "rkflow make it particularly appealing to engineering teams who value efficiency and minimal friction in their daily workflows. Features include: Issue tracking with intelligent auto-completion Roadmap planning with timeline views and milestone tracking GitHub, GitLab, and Slack integrations Advanced filtering and search capabilities Team cycles and sprint planning tools Real-time collaboration and notification system There are also numerous AI project management tools, which identify patterns from past projects and offer data-driven suggestions based on those patterns. These either add AI functionality to some of the tools already discussed, or are completely new apps designed to reduce project risk, accelerate timelines, and help teams operate more efficiently. How to choose the right project management software for your needs The key to choosing the best project management software for your needs is matching your specific workflow requirements with the right feature set. Here's a strategic approach to making the best choice for your team: Assess your team structure and workflow: Team size: Small teams often prefer simple, intuitive tools, while larger organizations need robust permission controls and advanced reporting. Industry: Creative teams benefit from visual boards and proofing features, while software teams need issue tracking and development integrations. Project comp",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.863891Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 298,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_ad462bead039cf71",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "gle Project Management Certificate Google UX Design Certificate IBM AI Engineering Certificate IBM AI Product Manager Certificate IBM Data Science Certificate Intuit Academy Bookkeeping Certificate Courses & Specializations AI Essentials Specialization AI For Business Specialization AI For Everyone Course AI in Healthcare Specialization Deep Learning Specialization Excel Skills for Business Specialization Financial Markets Course Machine Learning Specialization Prompt Engineering for ChatGPT Course Python for Everybody Specialization Career Resources Career Aptitude Test CAPM Certification Requirements CompTIA A+ Certification Requirements CompTIA Security+ Certification Requirements Essential IT Certifications High-Income Skills to Learn How to Learn Artificial Intelligence PMP Certification Requirements Popular Cybersecurity Certifications Share your Coursera learning story Coursera About Leadership Careers Catalog Coursera Plus Professional Certificates Degrees For Enterprise For Government For Campus Become a Partner Udemy Community Learners Partners Beta Testers Free Courses Blog The Coursera Podcast Tech Blog Social Impact More Press Investors Terms Privacy Help Accessibility Contact Articles Directory Affiliates Modern Slavery Statement Do Not Sell/Share Learn Anywhere © 2026 Coursera Inc. All rights reserved.",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.866218Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 264,
+        "source_domain": "coursera.org"
+      },
+      {
+        "passage_id": "psg_7c25bf12fcae756d",
+        "source_url": "https://www.coursera.org/articles/project-management-tools",
+        "title": "8 Popular Project Management Tools and What They're Useful For | Coursera",
+        "exact_text": "Contact Articles Directory Affiliates Modern Slavery Statement Do Not Sell/Share Learn Anywhere © 2026 Coursera Inc. All rights reserved.",
+        "content_hash": "ac0b93deeb87ef30c3fda61454e891ad26551f7d6634a6f5f8d9e6f219d7a51d",
+        "fetched_at": "2026-12-08T16:05:42.866388Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 30,
+        "source_domain": "coursera.org"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Fails to upload meeting notes on time. Direct consequence: Action items are not extracted and assigned to owners",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Do not receive reminders for action items. Direct consequence: Tasks are forgotten or overlooked",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Uploads meeting notes with informal language and tentative decisions. Direct consequence: Action extraction feature may not accurately identify tasks",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Notice inaccuracies in action extraction. Direct consequence: Loss of trust in the feature",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Ignores reminder. Direct consequence: Task remains incomplete",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Lacks visibility into task completion. Direct consequence: Cannot accurately track project progress",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Struggles to understand the action item assignment process. Direct consequence: Delays in assigning owners and due dates",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_27_meeting_actions_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Fails to assign clear owners and due dates due to complexity. Direct consequence: Action items are not completed on time or are forgotten",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Meeting Action Tracker Users will consistently upload meeting notes in a timely and complete manner.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Meeting Action Tracker Users will trust the accuracy of the action extraction feature despite the informal language and tentative decisions in meeting notes.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Meeting Action Tracker Assigned owners will respond to reminders and complete tasks on time.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Meeting Action Tracker Team leads will be able to easily assign owners and due dates to action items without significant cognitive friction.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_1fe2aced58c2f4b6edbc61fd",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title_or_context": "Support Ticket #3717: Enhanced Security Measures for Smart-Tracker and Kingston Devices (high)",
+        "content": "Enhanced Security Measures for Smart-Tracker and Kingston Devices Dear Customer Support, I am reaching out to highlight the necessity for improved security protocols on Smart-Tracker and Kingston devices, especially concerning medical data. Given the sensitive nature of the information these devices manage, it is essential that we adopt strong encryption techniques to secure user data. This will protect against unauthorized access and ensure compliance with regulatory standards. I suggest prioritizing the creation of a robust encryption framework that can be easily incorporated into our current systems. This would involve working closely with our development team to design and implement a secure encryption method, followed by rigorous testing to confirm its effectiveness. Additionally, we should plan regular security updates and patches to address any vulnerabilities. By implementing these security enhancements, we can greatly improve the security of medical data and preserve the trust of our users. I am eager to discuss this further and explore strategies for these security updates. Thank you for your immediate attention to this important issue.",
+        "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c255860b74a9e76d",
+        "harvested_at": "2026-11-16T14:03:29.595315Z"
+      },
+      {
+        "id": "psg_d44d867067bac564",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://wearablewellnessguide.com/sleep-tracking/sleep-trackers",
+        "title_or_context": "[Direct] Sleep Trackers Accuracy Guide (2026): Physician-Reviewed - Wearable Wellness Guide",
+        "content": "staging is consistent with the current evidence. Best Use Cases: Dual-User Households and Device Aversion The strongest use case is device aversion. If someone does not want to wear a ring or watch, a passive sensor removes the biggest barrier to compliance. That is not a minor detail. The contactless-monitoring literature specifically frames nearables as useful for people who are sensitive to or unwilling to wear a device. In other words, the value is not only accuracy. It is consistency of use. A sensor that stays under the mattress is easier to keep in place than a wearable that gets removed, forgotten, or charged inconsistently. In dual-user households, these sensors can still make sense, but mainly when the goal is whole-bed trend monitoring rather than person-by-person staging. That is an inference from the device design, since the sensor captures bed-level motion, breathing, and cardiac patterns rather than direct body-worn signals. If one partner moves a great deal or the two sleepers have very different sleep schedules, interpretation becomes less clean. In that setting, passive monitoring is still convenient, but a wearable usually gives more individual-specific data. Key Takeaway — Under-Mattress and Bedside Sensors: Passive sleep sensors make the most sense when the user wants invisible, low-effort monitoring and is more interested in total sleep time and trends tha",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.55,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "49192bb16bbcca3c",
+        "harvested_at": "2026-11-20T12:32:16.822202Z"
+      },
+      {
+        "id": "catalog_02cbb9d73c78e1b59389fd91",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title_or_context": "Support Ticket #5592: Problem with Smart Tracker (high)",
+        "content": "Problem with Smart Tracker Description: Smart-Tracker data does not align with Projektor insights. Possible causes: Integration bug or outdated API. Actions taken: Restarted Docker, reconfigured Scikit-learn, but the issue remained unresolved. Contacting support as troubleshooting efforts have not resolved the discrepancy which is leading to inconsistencies in project insights. Appreciate any help to address this problem.",
+        "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c255860b74a9e76d",
+        "harvested_at": "2026-11-16T14:03:29.600189Z"
+      },
+      {
+        "id": "catalog_56bd9715d96b423c2ae98747",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://store.steampowered.com/app/10180",
+        "title_or_context": "Steam Review: Call of Duty: Modern Warfare 2 (App #10180)",
+        "content": "In 2007, CoD:MW (Call of Duty: Modern Warfare) was released into a community that has a seemingly insatiable lust for more shooter action. They weren't just given another shooter, they were given a game that really pushed the genre considerably. Amazing single player campaign and adrenaline-pumped, fast-paced multiplayer action with perks and weapon sets set the new standard on how these FPS's are done. It left it's mark on gaming as a whole, so a sequel was inevitable and gamers couldn't wait. In fact - according to an eye-witness who works at my local Game Stop - MW2 '...became the best-selling game in history before it was even released', all being pre-orders (of course, #1 sellers are subject to change). Imagine their dissapointment when they got this...  Plot 1/10  ..was so convoluted, I can't tell you what it was. Everybody wants everybody dead except the protagonists, and the only solution is...killing everybody. It's a movie written by Michael Bay. That's all I have to say about the plot without spoiling it. If you don't care (which you shouldn't), highlight this big, black box.    You meet Soap in the third-person, but it's so akward and out of his character to hear him talk. Then when you get back to playing as him, he stops talking again. For the main character of the first game being linked into the second game, he's just so seemed; so tacked-on and uninteresting. All the characters from the last game are 'magically' back too, despite being shot in the back of the head with Desert Eagles. Captain Price is back, but his acting and dialogue couldn't be more out of character. He went from rough, clever, and a cold sense of humor, to this...My Little Pony....thing. He's overly polite with no backbone. Imagine Mufasa suddenly with the mentality of Patrick Star, and you're not far off. Further, everytime I hopped onto an escape vehicle, I knew someone was going to shoot me because it happens like 4 times. When General Shepard reveals himself as the bad guy, it wasn't exciting. It was met with a loud YAAAWN. The twist is where the game's story slips into a void like a balloon into a hurricane. The player also 'dies' too much. Not in gameplay, but more like a scripted event/cutscene thing. Once again, *yawn*. The only intriguing part is when the EMP wipes out most of America's power. You and your team navigate a deathly-silent ghost town. It's eerie and very realistic; the best part of the game.    The ending also plays out like every other cutscene in the game: 'Good job, now let's carry you off and tell you who the kill nex-' CREDITS; THAR'LL BE A SEEQUEL!  Graphics/Sound 8/10  I'll put these in the same category because I don't have much to say about them. MW2's sound and visuals are everything we expect from the series: excellent. The guns, the dust, the lighting, character models are all beautiful, and guns, tanks, explosions all sound great, too; so why an 8/10? Attentive gamers will notice that a majority of this game's voice cast is from Mass Effect. In fact, several things were just 'taken' from Mass Effect. For one thing, your CO's voice is the voice of Captain Anderson, and the voice of the general is the voice of Admiral Hackett. Oh, and the general's name? Sheperd. There's nothing wrong with being inspired, but I call this a lazy, rip off. Infinity Ward wasn't even trying. Maybe I'm just being picky, but this really rubbed me wrong despite Keith David's long career as voice actor for military-esque media.  Gameplay 5/10  Finally, gamers are starting to see the light with the release of CoD:Ghosts. It's the same. Darn. Game. Same rail-shooter scenes, same set pieces, same 'set bomb and run away' scene, same door breaching scene, same, same, same. We've been playing the same game since the original Call of Duty in 2003 and before that with the Medal of Honor series. It's been 11 years of the same game. It's time for CoD to die. You run forward, you kill the next thing that moves, and steadily march to the credit roll. Everything about it is so banal; boring to the point of painful. The graphics and sounds aren't enough to mask the bad gameplay and story. A pretty package doesn't make the bad contents good. You've played CoD before. Enough said.  Multiplayer also went downhill with unbalanced weapons and killstreak abilities that broke the game entirely. When you get 3 kills in one life, you get a UAV that reveals all enemies on the radar. However, these streak rewards stacked with one another, so you use the UAV to get a few more kills, and get a chopper. The chopper automatically gets you 5 more kills giving you an AC-130 gunship. Use THAT for a few more kills, you get a nuke that ends the game instantly. Sounds pretty ambitious on pen and paper, but in game it means: first to a 3 kill streak WINS. Hackers also had their way with the game and Infinity Ward/Treyarch/Activision or all three refused to do anything about it. I've heard rumors that the same hacks that worked on MW2 also worked on MW3 and Black Ops. Watching this trend, I believe it.   If you want an example of customer service done RIGHT, let's ask Valve. Some time ago, Steam was glitching up and improperly banning players from accessing MW2. Gabe Newell wrote a personal apology to these gamers, and offered them a free copy of Left 4 Dead 2 (L4D2). While that was generous and very polite, that might have been a bad idea for the poor people that play L4D2, because all the teenage @***holes from this game are now trolling the L4D2 community (as if that game wasn't bad enough.)  The Verdict  Visually, there's little to complain about. MW2 is very realistic by sight and by sound. Some of the settings are creepy with ash blotting out the sun and smoke rising from decimated vehicles and climbing corpses to escape combat. The whole world is going crazy, but they couldn't make the player care less. Traversing the beautiful world is an uphill hike to the credits. Yearly releases also means the community will be widely divided and chopped thinner and thinner with each release, so there's no point in trying to play MP. MW2 is big pass. Maybe get it for 5 bucks and beat it once. Final score: 3/10 Almost no reason to buy it.",
+        "domain": "DESKTOP_SOFTWARE_AND_GRAPHICS_DRIVERS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "28401ebdab0d119b",
+        "harvested_at": "2026-11-16T14:03:51.245294Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "project management tools complaints about user updates or notes uploading",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Users will consistently upload meeting notes in a timely and complete manner. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "Trello Asana Evernote complaints about meeting notes uploads or action item tracking",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.wrike.com/project-management-guide/faq/what-are-project-management-tools/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

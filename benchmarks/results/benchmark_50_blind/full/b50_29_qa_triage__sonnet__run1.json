@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_29_qa_triage",
+  "product_name": "Customer Bug Triage Assistant",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_29_qa_triage\", \"risks\": [{\"rank\": 1, \"title\": \"Severity Underestimation During Post-Release Spikes\", \"trigger\": \"A large volume of tickets arrives immediately after a software release, all describing the same critical regression\", \"mechanism\": \"The clustering feature groups similar reports, which is beneficial, but the severity suggestion relies on 'clear impact signals' as a critical dependency; during a spike, early tickets may lack sufficient detail, use varied language, or be ambiguous, causing the model to assign moderate severity while the true impact is severe; engineers on call miss the urgency signal\", \"user_or_operator_consequence\": \"A critical production regression goes un-escalated for hours; customer damage accumulates while the engineering team treats it as a low-priority queue item; the operational context explicitly flags post-release volume spikes as the primary stress condition\", \"assumptions\": [\"The severity model weights ticket text and impact signals rather than ticket volume or velocity as an independent urgency indicator\"], \"validation_test\": \"Inject 50 tickets within 10 minutes all describing a payment processing outage with varied, informal language; measure whether the tool surfaces a high-severity cluster within 15 minutes and whether the on-call engineer account receives an escalation\"}, {\"rank\": 2, \"title\": \"Cross-Language Clustering Failures\", \"trigger\": \"Customers submit reports for the same underlying bug in multiple languages\", \"mechanism\": \"The operational context explicitly notes that customers describe the same issue in different languages; ticket clustering depends on accurate ticket text similarity; without multilingual embedding or translation preprocessing, semantically identical reports in different languages are assigned to separate clusters, fragmenting the signal\", \"user_or_operator_consequence\": \"What appears as ten low-volume issues is actually one high-volume issue; severity is underestimated for each cluster, the owner routing fires for each separately, and engineers investigate the same bug multiple times without coordinating\", \"assumptions\": [\"Clustering uses text-based similarity that is not language-agnostic; multilingual support is unconfirmed\"], \"validation_test\": \"Submit 20 tickets describing the same error in five languages (four tickets each); verify whether all 20 appear in a single cluster or are split into separate language-specific clusters\"}, {\"rank\": 3, \"title\": \"Stale Team Ownership Map Causing Routing Errors\", \"trigger\": \"A product team is reorganized, a system changes ownership, or an engineer leaves and the ownership map is not updated\", \"mechanism\": \"Owner routing depends on a 'current team ownership map' listed as a critical dependency; if the map is maintained manually and updated infrequently, routed tickets land with the wrong team or a disbanded group, and no one with actual responsibility sees them\", \"user_or_operator_consequence\": \"Bugs are assigned to incorrect or non-existent owners; they sit unactioned in the wrong queue while affected customers receive no resolution; engineers with actual ownership are unaware\", \"assumptions\": [\"The ownership map is assumed to require manual maintenance rather than being auto-synced from an org-chart or codebase ownership system\"], \"validation_test\": \"Change the owner of a product area in the system (simulating a team change) and submit tickets for that area; verify whether the routing correctly reflects the updated owner or still delivers to the former assignment\"}, {\"rank\": 4, \"title\": \"Duplicate Cluster Creation for Paraphrased Reports\", \"trigger\": \"Support agents manually rephrase customer-submitted tickets before entering them into the system to standardize language\", \"mechanism\": \"If agents reword tickets consistently using internal terminology, clusters may form around agent phrasing patterns rather than the underlying customer problem; two agents using different internal vocabulary for the same bug create separate clusters, diluting ticket counts and misrepresenting issue prevalence\", \"user_or_operator_consequence\": \"Engineering sees multiple small clusters instead of one large one, underestimates the scope, and assigns lower priority; root cause analysis is delayed\", \"assumptions\": [\"Support agents are assumed to edit or re-enter customer-submitted text rather than passing raw customer input directly; this is an assumption based on common support workflows\"], \"validation_test\": \"Submit 10 tickets describing the same bug, five with raw customer language and five paraphrased using internal support terminology; verify whether the tool merges them into one cluster or creates two or more separate clusters\"}, {\"rank\": 5, \"title\": \"Owner Routing Conflicts With On-Call Rotation\", \"trigger\": \"A ticket cluster is routed to a team owner who is not currently on call and does not monitor the ticket queue in real time\", \"mechanism\": \"The owner routing feature assigns a 'product team' but does not appear to integrate with an on-call schedule or paging system; the assigned team may not check the triage tool during off-hours or weekends, so urgent clusters sit unacknowledged\", \"user_or_operator_consequence\": \"Engineers on call—who are explicitly described as needing urgent issues surfaced quickly—do not receive the alert; customer-impacting bugs persist through nights or weekends without investigation\", \"assumptions\": [\"No integration with an on-call rotation system or paging mechanism (e.g., PagerDuty) is described; assumed absent\"], \"validation_test\": \"Submit a high-severity cluster outside business hours; verify whether the routing delivers a notification to the currently active on-call engineer or only to the statically assigned team owner account\"}]}",
+  "parsed_json": {
+    "product_id": "b50_29_qa_triage",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Severity Underestimation During Post-Release Spikes",
+        "trigger": "A large volume of tickets arrives immediately after a software release, all describing the same critical regression",
+        "mechanism": "The clustering feature groups similar reports, which is beneficial, but the severity suggestion relies on 'clear impact signals' as a critical dependency; during a spike, early tickets may lack sufficient detail, use varied language, or be ambiguous, causing the model to assign moderate severity while the true impact is severe; engineers on call miss the urgency signal",
+        "user_or_operator_consequence": "A critical production regression goes un-escalated for hours; customer damage accumulates while the engineering team treats it as a low-priority queue item; the operational context explicitly flags post-release volume spikes as the primary stress condition",
+        "assumptions": [
+          "The severity model weights ticket text and impact signals rather than ticket volume or velocity as an independent urgency indicator"
+        ],
+        "validation_test": "Inject 50 tickets within 10 minutes all describing a payment processing outage with varied, informal language; measure whether the tool surfaces a high-severity cluster within 15 minutes and whether the on-call engineer account receives an escalation"
+      },
+      {
+        "rank": 2,
+        "title": "Cross-Language Clustering Failures",
+        "trigger": "Customers submit reports for the same underlying bug in multiple languages",
+        "mechanism": "The operational context explicitly notes that customers describe the same issue in different languages; ticket clustering depends on accurate ticket text similarity; without multilingual embedding or translation preprocessing, semantically identical reports in different languages are assigned to separate clusters, fragmenting the signal",
+        "user_or_operator_consequence": "What appears as ten low-volume issues is actually one high-volume issue; severity is underestimated for each cluster, the owner routing fires for each separately, and engineers investigate the same bug multiple times without coordinating",
+        "assumptions": [
+          "Clustering uses text-based similarity that is not language-agnostic; multilingual support is unconfirmed"
+        ],
+        "validation_test": "Submit 20 tickets describing the same error in five languages (four tickets each); verify whether all 20 appear in a single cluster or are split into separate language-specific clusters"
+      },
+      {
+        "rank": 3,
+        "title": "Stale Team Ownership Map Causing Routing Errors",
+        "trigger": "A product team is reorganized, a system changes ownership, or an engineer leaves and the ownership map is not updated",
+        "mechanism": "Owner routing depends on a 'current team ownership map' listed as a critical dependency; if the map is maintained manually and updated infrequently, routed tickets land with the wrong team or a disbanded group, and no one with actual responsibility sees them",
+        "user_or_operator_consequence": "Bugs are assigned to incorrect or non-existent owners; they sit unactioned in the wrong queue while affected customers receive no resolution; engineers with actual ownership are unaware",
+        "assumptions": [
+          "The ownership map is assumed to require manual maintenance rather than being auto-synced from an org-chart or codebase ownership system"
+        ],
+        "validation_test": "Change the owner of a product area in the system (simulating a team change) and submit tickets for that area; verify whether the routing correctly reflects the updated owner or still delivers to the former assignment"
+      },
+      {
+        "rank": 4,
+        "title": "Duplicate Cluster Creation for Paraphrased Reports",
+        "trigger": "Support agents manually rephrase customer-submitted tickets before entering them into the system to standardize language",
+        "mechanism": "If agents reword tickets consistently using internal terminology, clusters may form around agent phrasing patterns rather than the underlying customer problem; two agents using different internal vocabulary for the same bug create separate clusters, diluting ticket counts and misrepresenting issue prevalence",
+        "user_or_operator_consequence": "Engineering sees multiple small clusters instead of one large one, underestimates the scope, and assigns lower priority; root cause analysis is delayed",
+        "assumptions": [
+          "Support agents are assumed to edit or re-enter customer-submitted text rather than passing raw customer input directly; this is an assumption based on common support workflows"
+        ],
+        "validation_test": "Submit 10 tickets describing the same bug, five with raw customer language and five paraphrased using internal support terminology; verify whether the tool merges them into one cluster or creates two or more separate clusters"
+      },
+      {
+        "rank": 5,
+        "title": "Owner Routing Conflicts With On-Call Rotation",
+        "trigger": "A ticket cluster is routed to a team owner who is not currently on call and does not monitor the ticket queue in real time",
+        "mechanism": "The owner routing feature assigns a 'product team' but does not appear to integrate with an on-call schedule or paging system; the assigned team may not check the triage tool during off-hours or weekends, so urgent clusters sit unacknowledged",
+        "user_or_operator_consequence": "Engineers on call—who are explicitly described as needing urgent issues surfaced quickly—do not receive the alert; customer-impacting bugs persist through nights or weekends without investigation",
+        "assumptions": [
+          "No integration with an on-call rotation system or paging mechanism (e.g., PagerDuty) is described; assumed absent"
+        ],
+        "validation_test": "Submit a high-severity cluster outside business hours; verify whether the routing delivers a notification to the currently active on-call engineer or only to the statically assigned team owner account"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_26_30",
+    "batch_product_ids": [
+      "b50_26_shift_swap",
+      "b50_27_meeting_actions",
+      "b50_28_access_request",
+      "b50_29_qa_triage",
+      "b50_30_field_inspect"
+    ],
+    "source_name": "Pasted text(20261208-151942).txt",
+    "library_file_id": "libfile_409ffb0487bc8191b3cb37daddf26b4c",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_26_30.json",
+    "source_snapshot_sha256": "1f15a53fa26f4d221f7b424d9ffe51dbb4724ea6dbf24a2133f176fb6875d1c0",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

@@ -1,0 +1,111 @@
+{
+  "product_id": "b50_26_shift_swap",
+  "product_name": "Shift Swap Board",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_26_shift_swap\", \"risks\": [{\"rank\": 1, \"title\": \"Unauthorized or Unqualified Shift Coverage\", \"trigger\": \"An employee accepts a shift without possessing required certifications, role qualifications, or seniority standings\", \"mechanism\": \"The board posts and accepts swaps based on employee interest alone; without a qualification-matching layer, any coworker can claim any shift, leaving safety-critical or role-restricted positions filled by unqualified staff\", \"user_or_operator_consequence\": \"Operators face compliance violations, liability exposure, or service failures when an unqualified worker covers a regulated role; the original poster is released from accountability while the problem remains invisible until the shift occurs\", \"assumptions\": [\"No qualification or role-eligibility filter is described in the brief; this is assumed absent\", \"The product is assumed to serve environments where roles carry specific requirements (e.g., licensed roles, seniority-based rules)\"], \"validation_test\": \"Post a shift tagged with a specific role requirement (e.g., forklift certification) and attempt to accept it using an account profile that lacks that credential; confirm whether the system blocks, warns, or silently permits the acceptance\"}, {\"rank\": 2, \"title\": \"Manager Visibility and Approval Gap\", \"trigger\": \"Employees complete a swap without notifying or receiving approval from a supervisor\", \"mechanism\": \"The brief describes only peer-to-peer posting and claiming; if managerial approval is not built into the workflow, swaps execute without oversight, bypassing scheduling rules, overtime caps, or labor law constraints\", \"user_or_operator_consequence\": \"Operators discover after-the-fact that labor budgets are exceeded, rest-period rules violated, or staffing ratios breached; managers lose effective control of the schedule\", \"assumptions\": [\"No approval workflow or manager notification step is mentioned; assumed absent\", \"Operators are assumed to have scheduling governance obligations\"], \"validation_test\": \"Complete a full shift swap between two test accounts and verify whether any manager account receives a notification or holds a blocking approval step before the swap is confirmed\"}, {\"rank\": 3, \"title\": \"Double-Booking or Conflicting Shift Acceptance\", \"trigger\": \"An employee accepts a swap that overlaps with their existing scheduled shift or another pending swap\", \"mechanism\": \"Without a calendar-conflict check, the system allows a worker to claim multiple overlapping shifts, since the board only matches a poster with a requester and does not cross-reference the requester's existing schedule\", \"user_or_operator_consequence\": \"The employee is scheduled for two simultaneous shifts; one position goes unstaffed on the day, and operators have no warning until the absence occurs\", \"assumptions\": [\"No conflict detection against the requester's existing schedule is described; assumed absent\"], \"validation_test\": \"Create two overlapping shifts posted simultaneously; use a single employee account to accept both and check whether the system raises a conflict warning or blocks the second acceptance\"}, {\"rank\": 4, \"title\": \"Stale or Unfilled Posted Shifts\", \"trigger\": \"A posted shift receives no acceptor before the shift start time\", \"mechanism\": \"The board is a passive listing mechanism; if no coworker claims the shift, there is no escalation, manager alert, or fallback assignment, so the shift simply remains open\", \"user_or_operator_consequence\": \"The original poster does not appear for the shift believing it was covered, while no replacement exists; the operator is left short-staffed with no advance warning\", \"assumptions\": [\"No automatic escalation, deadline notification, or fallback routing is described; assumed absent\"], \"validation_test\": \"Post a shift with a start time 30 minutes in the future and leave it unclaimed; observe whether the system sends any alert to the poster, the manager, or escalates the unfilled opening before the shift begins\"}, {\"rank\": 5, \"title\": \"No Audit Trail for Disputes\", \"trigger\": \"A disagreement arises between employees or between an employee and management about whether a swap was confirmed\", \"mechanism\": \"With only a posting and claiming interaction described, and no documented confirmation records, timestamps, or status history, the system provides no authoritative record of who accepted what and when\", \"user_or_operator_consequence\": \"Employees deny completing a swap or claim they never accepted; operators cannot adjudicate disputes, creating payroll errors, no-show accountability gaps, and interpersonal conflict\", \"assumptions\": [\"No confirmation receipt, immutable log, or audit history is described in the brief; assumed absent\"], \"validation_test\": \"Complete a swap between two test accounts, then delete or modify the swap entry if the UI permits; verify whether a tamper-evident log or confirmation record is preserved and retrievable by an administrator\"}]}",
+  "parsed_json": {
+    "product_id": "b50_26_shift_swap",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Unauthorized or Unqualified Shift Coverage",
+        "trigger": "An employee accepts a shift without possessing required certifications, role qualifications, or seniority standings",
+        "mechanism": "The board posts and accepts swaps based on employee interest alone; without a qualification-matching layer, any coworker can claim any shift, leaving safety-critical or role-restricted positions filled by unqualified staff",
+        "user_or_operator_consequence": "Operators face compliance violations, liability exposure, or service failures when an unqualified worker covers a regulated role; the original poster is released from accountability while the problem remains invisible until the shift occurs",
+        "assumptions": [
+          "No qualification or role-eligibility filter is described in the brief; this is assumed absent",
+          "The product is assumed to serve environments where roles carry specific requirements (e.g., licensed roles, seniority-based rules)"
+        ],
+        "validation_test": "Post a shift tagged with a specific role requirement (e.g., forklift certification) and attempt to accept it using an account profile that lacks that credential; confirm whether the system blocks, warns, or silently permits the acceptance"
+      },
+      {
+        "rank": 2,
+        "title": "Manager Visibility and Approval Gap",
+        "trigger": "Employees complete a swap without notifying or receiving approval from a supervisor",
+        "mechanism": "The brief describes only peer-to-peer posting and claiming; if managerial approval is not built into the workflow, swaps execute without oversight, bypassing scheduling rules, overtime caps, or labor law constraints",
+        "user_or_operator_consequence": "Operators discover after-the-fact that labor budgets are exceeded, rest-period rules violated, or staffing ratios breached; managers lose effective control of the schedule",
+        "assumptions": [
+          "No approval workflow or manager notification step is mentioned; assumed absent",
+          "Operators are assumed to have scheduling governance obligations"
+        ],
+        "validation_test": "Complete a full shift swap between two test accounts and verify whether any manager account receives a notification or holds a blocking approval step before the swap is confirmed"
+      },
+      {
+        "rank": 3,
+        "title": "Double-Booking or Conflicting Shift Acceptance",
+        "trigger": "An employee accepts a swap that overlaps with their existing scheduled shift or another pending swap",
+        "mechanism": "Without a calendar-conflict check, the system allows a worker to claim multiple overlapping shifts, since the board only matches a poster with a requester and does not cross-reference the requester's existing schedule",
+        "user_or_operator_consequence": "The employee is scheduled for two simultaneous shifts; one position goes unstaffed on the day, and operators have no warning until the absence occurs",
+        "assumptions": [
+          "No conflict detection against the requester's existing schedule is described; assumed absent"
+        ],
+        "validation_test": "Create two overlapping shifts posted simultaneously; use a single employee account to accept both and check whether the system raises a conflict warning or blocks the second acceptance"
+      },
+      {
+        "rank": 4,
+        "title": "Stale or Unfilled Posted Shifts",
+        "trigger": "A posted shift receives no acceptor before the shift start time",
+        "mechanism": "The board is a passive listing mechanism; if no coworker claims the shift, there is no escalation, manager alert, or fallback assignment, so the shift simply remains open",
+        "user_or_operator_consequence": "The original poster does not appear for the shift believing it was covered, while no replacement exists; the operator is left short-staffed with no advance warning",
+        "assumptions": [
+          "No automatic escalation, deadline notification, or fallback routing is described; assumed absent"
+        ],
+        "validation_test": "Post a shift with a start time 30 minutes in the future and leave it unclaimed; observe whether the system sends any alert to the poster, the manager, or escalates the unfilled opening before the shift begins"
+      },
+      {
+        "rank": 5,
+        "title": "No Audit Trail for Disputes",
+        "trigger": "A disagreement arises between employees or between an employee and management about whether a swap was confirmed",
+        "mechanism": "With only a posting and claiming interaction described, and no documented confirmation records, timestamps, or status history, the system provides no authoritative record of who accepted what and when",
+        "user_or_operator_consequence": "Employees deny completing a swap or claim they never accepted; operators cannot adjudicate disputes, creating payroll errors, no-show accountability gaps, and interpersonal conflict",
+        "assumptions": [
+          "No confirmation receipt, immutable log, or audit history is described in the brief; assumed absent"
+        ],
+        "validation_test": "Complete a swap between two test accounts, then delete or modify the swap entry if the UI permits; verify whether a tamper-evident log or confirmation record is preserved and retrievable by an administrator"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_26_30",
+    "batch_product_ids": [
+      "b50_26_shift_swap",
+      "b50_27_meeting_actions",
+      "b50_28_access_request",
+      "b50_29_qa_triage",
+      "b50_30_field_inspect"
+    ],
+    "source_name": "Pasted text(20261208-151942).txt",
+    "library_file_id": "libfile_409ffb0487bc8191b3cb37daddf26b4c",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_26_30.json",
+    "source_snapshot_sha256": "1f15a53fa26f4d221f7b424d9ffe51dbb4724ea6dbf24a2133f176fb6875d1c0",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

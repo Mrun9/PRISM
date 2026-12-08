@@ -1,0 +1,110 @@
+{
+  "product_id": "b50_46_permit_portal",
+  "product_name": "Small Permit Portal",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_46_permit_portal\", \"risks\": [{\"rank\": 1, \"title\": \"Status Display Without Actionable Meaning\", \"trigger\": \"Applicant submits a permit request and the portal shows a status such as 'Under Review' for days or weeks with no further detail\", \"mechanism\": \"Because the brief describes only submission and status display with no mention of reviewer messaging, comment threads, or estimated timelines, the portal cannot communicate why a review is stalled, what documents are missing, or what the applicant must do next; applicants see a frozen status and have no recourse inside the product\", \"user_or_operator_consequence\": \"Applicants repeatedly contact the municipal office by phone or in person to get information the portal was meant to replace, negating the efficiency benefit and creating a support burden for staff\", \"assumptions\": [\"The portal has no inline messaging or reviewer comment feature, as none is described\"], \"validation_test\": \"Submit a test application, deliberately omit a required document, and record whether the portal surfaces a specific rejection reason or simply transitions to a generic status; if only a generic status appears, the failure mechanism is confirmed\"}, {\"rank\": 2, \"title\": \"Undefined Permit Scope Causes Out-of-Scope Submissions\", \"trigger\": \"A resident submits a request for a permit type the portal does not handle (e.g., structural additions or electrical work) because the portal's eligibility boundary is unclear\", \"mechanism\": \"The brief describes the portal as handling 'common' home improvement permits but provides no scope definition, eligibility checker, or upfront exclusion list; a resident with low digital literacy submits an ineligible request, it stalls in an unrouted queue, and neither party is notified promptly\", \"user_or_operator_consequence\": \"The applicant loses time waiting for a permit that will never be issued through this channel; the municipality accumulates out-of-scope submissions that clog the review queue\", \"assumptions\": [\"The portal accepts free-form or lightly categorised submissions without a hard permit-type gate\", \"Municipal staff do not have a rapid rejection workflow\"], \"validation_test\": \"Attempt to submit a request for a clearly out-of-scope permit type (e.g., a full structural demolition) and observe whether the portal rejects it immediately with guidance or accepts and queues it silently\"}, {\"rank\": 3, \"title\": \"No Document Upload Capability Blocks Completion\", \"trigger\": \"A reviewer requires supporting documents (site plan, contractor license) that cannot be attached because the portal provides only a text-based request form\", \"mechanism\": \"The brief mentions only 'submit a request and see review status' with no reference to file attachment; if document submission is required by the municipality's permit process and absent from the portal, the application is structurally incomplete at submission\", \"user_or_operator_consequence\": \"Every application requiring supplementary documents must be followed up out-of-band by email or in person, making the portal a partial solution that still requires traditional office contact to finalise\", \"assumptions\": [\"The municipality's permit review process requires at least some supporting documents for the described permit types\"], \"validation_test\": \"Walk through a real residential deck-permit checklist from a comparable municipality and confirm whether each required document can be attached in the portal; count how many required items have no portal upload path\"}, {\"rank\": 4, \"title\": \"No Authentication or Identity Verification Enables Fraudulent Submissions\", \"trigger\": \"An actor submits a permit application on behalf of a property they do not own, or submits multiple conflicting applications for the same address\", \"mechanism\": \"The brief does not mention account creation, identity verification, or property-ownership validation; without these controls, any person can file for any address, and the municipality has no automated way to detect ownership mismatch or duplicate filings at submission time\", \"user_or_operator_consequence\": \"A property owner could be surprised by an active permit on their home filed without consent; the municipality may issue permits for work the property owner did not authorise, creating legal and liability exposure\", \"assumptions\": [\"The portal allows submission without verified authentication tied to property ownership records\"], \"validation_test\": \"Attempt to submit a permit request using a randomly chosen valid address other than one's own and record whether the portal challenges ownership or proceeds to queue the application\"}, {\"rank\": 5, \"title\": \"No Notification on Status Change Leaves Applicant Uninformed\", \"trigger\": \"A reviewer approves or rejects the permit but the applicant does not check the portal proactively\", \"mechanism\": \"The brief describes only submission and status viewing; there is no mention of email, SMS, or push notification upon a status change; applicants who do not poll the portal regularly will miss approvals and time-sensitive rejection windows\", \"user_or_operator_consequence\": \"Approved permits may expire before the applicant notices; rejected applications are not corrected within appeal windows; the portal fails its core promise of reducing unnecessary office visits because residents still need to call in to learn outcomes\", \"assumptions\": [\"The portal has no outbound notification mechanism, as none is described\"], \"validation_test\": \"Submit a test application, have a reviewer change its status, and measure how long a passive applicant who has not re-opened the portal would remain unaware of the change\"}]}",
+  "parsed_json": {
+    "product_id": "b50_46_permit_portal",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Status Display Without Actionable Meaning",
+        "trigger": "Applicant submits a permit request and the portal shows a status such as 'Under Review' for days or weeks with no further detail",
+        "mechanism": "Because the brief describes only submission and status display with no mention of reviewer messaging, comment threads, or estimated timelines, the portal cannot communicate why a review is stalled, what documents are missing, or what the applicant must do next; applicants see a frozen status and have no recourse inside the product",
+        "user_or_operator_consequence": "Applicants repeatedly contact the municipal office by phone or in person to get information the portal was meant to replace, negating the efficiency benefit and creating a support burden for staff",
+        "assumptions": [
+          "The portal has no inline messaging or reviewer comment feature, as none is described"
+        ],
+        "validation_test": "Submit a test application, deliberately omit a required document, and record whether the portal surfaces a specific rejection reason or simply transitions to a generic status; if only a generic status appears, the failure mechanism is confirmed"
+      },
+      {
+        "rank": 2,
+        "title": "Undefined Permit Scope Causes Out-of-Scope Submissions",
+        "trigger": "A resident submits a request for a permit type the portal does not handle (e.g., structural additions or electrical work) because the portal's eligibility boundary is unclear",
+        "mechanism": "The brief describes the portal as handling 'common' home improvement permits but provides no scope definition, eligibility checker, or upfront exclusion list; a resident with low digital literacy submits an ineligible request, it stalls in an unrouted queue, and neither party is notified promptly",
+        "user_or_operator_consequence": "The applicant loses time waiting for a permit that will never be issued through this channel; the municipality accumulates out-of-scope submissions that clog the review queue",
+        "assumptions": [
+          "The portal accepts free-form or lightly categorised submissions without a hard permit-type gate",
+          "Municipal staff do not have a rapid rejection workflow"
+        ],
+        "validation_test": "Attempt to submit a request for a clearly out-of-scope permit type (e.g., a full structural demolition) and observe whether the portal rejects it immediately with guidance or accepts and queues it silently"
+      },
+      {
+        "rank": 3,
+        "title": "No Document Upload Capability Blocks Completion",
+        "trigger": "A reviewer requires supporting documents (site plan, contractor license) that cannot be attached because the portal provides only a text-based request form",
+        "mechanism": "The brief mentions only 'submit a request and see review status' with no reference to file attachment; if document submission is required by the municipality's permit process and absent from the portal, the application is structurally incomplete at submission",
+        "user_or_operator_consequence": "Every application requiring supplementary documents must be followed up out-of-band by email or in person, making the portal a partial solution that still requires traditional office contact to finalise",
+        "assumptions": [
+          "The municipality's permit review process requires at least some supporting documents for the described permit types"
+        ],
+        "validation_test": "Walk through a real residential deck-permit checklist from a comparable municipality and confirm whether each required document can be attached in the portal; count how many required items have no portal upload path"
+      },
+      {
+        "rank": 4,
+        "title": "No Authentication or Identity Verification Enables Fraudulent Submissions",
+        "trigger": "An actor submits a permit application on behalf of a property they do not own, or submits multiple conflicting applications for the same address",
+        "mechanism": "The brief does not mention account creation, identity verification, or property-ownership validation; without these controls, any person can file for any address, and the municipality has no automated way to detect ownership mismatch or duplicate filings at submission time",
+        "user_or_operator_consequence": "A property owner could be surprised by an active permit on their home filed without consent; the municipality may issue permits for work the property owner did not authorise, creating legal and liability exposure",
+        "assumptions": [
+          "The portal allows submission without verified authentication tied to property ownership records"
+        ],
+        "validation_test": "Attempt to submit a permit request using a randomly chosen valid address other than one's own and record whether the portal challenges ownership or proceeds to queue the application"
+      },
+      {
+        "rank": 5,
+        "title": "No Notification on Status Change Leaves Applicant Uninformed",
+        "trigger": "A reviewer approves or rejects the permit but the applicant does not check the portal proactively",
+        "mechanism": "The brief describes only submission and status viewing; there is no mention of email, SMS, or push notification upon a status change; applicants who do not poll the portal regularly will miss approvals and time-sensitive rejection windows",
+        "user_or_operator_consequence": "Approved permits may expire before the applicant notices; rejected applications are not corrected within appeal windows; the portal fails its core promise of reducing unnecessary office visits because residents still need to call in to learn outcomes",
+        "assumptions": [
+          "The portal has no outbound notification mechanism, as none is described"
+        ],
+        "validation_test": "Submit a test application, have a reviewer change its status, and measure how long a passive applicant who has not re-opened the portal would remain unaware of the change"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_46_50",
+    "batch_product_ids": [
+      "b50_46_permit_portal",
+      "b50_47_library_pickup",
+      "b50_48_transit_wallet",
+      "b50_49_shelter_capacity",
+      "b50_50_water_quality"
+    ],
+    "source_name": "Pasted markdown(20261208-152352).md",
+    "library_file_id": "libfile_b1d4ae5525e4819187e13181f71deb2b",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_46_50.json",
+    "source_snapshot_sha256": "24248624c136557639cb65b273aa3d676e42af904c7d33d8913ceaa272595ea7",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

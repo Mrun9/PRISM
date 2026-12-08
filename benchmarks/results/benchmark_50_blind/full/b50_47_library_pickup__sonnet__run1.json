@@ -1,0 +1,111 @@
+{
+  "product_id": "b50_47_library_pickup",
+  "product_name": "Library Hold Pickup",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_47_library_pickup\", \"risks\": [{\"rank\": 1, \"title\": \"Pickup Window Expires While Item Is Still Needed\", \"trigger\": \"A patron receives a hold-ready notification but cannot visit the library within the assigned pickup window due to work schedule, illness, or transport constraints\", \"mechanism\": \"The brief states that patrons receive a pickup window and collect from a self-service shelf, but describes no mechanism for patrons to extend, reschedule, or pause the window; if the item is returned to circulation after expiry, the patron must re-queue and potentially wait again\", \"user_or_operator_consequence\": \"Patrons who travel to the branch after the window expires find their item absent with no self-service remedy; trust in the system erodes and the product fails its convenience promise for patrons with inflexible schedules\", \"assumptions\": [\"Window duration is fixed and not adjustable by the patron through the app\", \"Branch staff do not hold items beyond the window without a separate manual request\"], \"validation_test\": \"Set a short test pickup window, allow it to expire without collection, then visit the shelf and record whether the item is still present and whether the app provides an extension option\"}, {\"rank\": 2, \"title\": \"Self-Service Shelf Has No Visible Locating Aid\", \"trigger\": \"A patron arrives during a busy period and the self-service shelf holds many items for different patrons\", \"mechanism\": \"The brief describes 'confirming collection by scanning a code' but does not describe how the patron locates their specific item on the shelf before scanning; if items are not individually labelled with patron-visible identifiers, patrons may scan randomly, inadvertently pick up wrong items, or take excessive time searching\", \"user_or_operator_consequence\": \"Incorrect pickups mean another patron's hold goes uncollected; the patron whose item was taken must wait for the error to be resolved; branch staff face increased exception handling\", \"assumptions\": [\"Items on the shelf are not individually labelled with a patron-visible identifier such as an order number visible from outside any privacy sleeve\"], \"validation_test\": \"Place ten mock hold items on the shelf labelled only with internal barcodes, ask a test patron to locate and scan their specific item without staff assistance, and measure both accuracy and time-to-retrieve\"}, {\"rank\": 3, \"title\": \"Notification Arrives After Shelf Space Is Exhausted\", \"trigger\": \"High-demand periods (e.g., school term start) fill the self-service shelf before all ready-notification recipients can collect\", \"mechanism\": \"The brief notes that shelf capacity varies by branch but does not describe a capacity-aware queueing mechanism; if items are placed and notifications sent when the shelf is already full, either items overflow to unstated storage or the system sends notifications for items that cannot yet be shelved\", \"user_or_operator_consequence\": \"Patrons act on a 'ready for pickup' notification and arrive to find their item is not on the shelf, requiring staff intervention; the notification loses credibility\", \"assumptions\": [\"The system sends a pickup notification at the moment of shelving without first checking available shelf space\", \"No overflow or staged-shelving workflow is built into the product\"], \"validation_test\": \"Simulate a full shelf scenario by filling all slots, then trigger a new hold-ready event and observe whether the system queues the notification until a slot opens or sends it immediately\"}, {\"rank\": 4, \"title\": \"Scan-Code Checkout Fails on Low-Contrast or Small Screens\", \"trigger\": \"A patron with an older phone or accessibility needs attempts to display the pickup code at the self-service scanner\", \"mechanism\": \"The brief describes confirming collection by scanning a code but provides no detail on code format, screen brightness requirements, or fallback for failed scans; if the scanner requires a high-contrast QR code on a bright screen and the patron's phone displays a dim or low-resolution image, the scan fails and no self-service fallback exists\", \"user_or_operator_consequence\": \"The patron cannot complete a contactless pickup without staff help, defeating the self-service purpose and creating a queue at the desk; patrons with accessibility needs or older devices are disproportionately affected\", \"assumptions\": [\"No alphanumeric fallback code or manual patron-ID entry is provided at the self-service point\"], \"validation_test\": \"Attempt checkout using a phone set to minimum screen brightness and an older-model device, record scan success rate, and confirm whether any non-screen fallback is offered\"}, {\"rank\": 5, \"title\": \"No Grace Period or Late-Arrival Recovery for After-Hours Visits\", \"trigger\": \"A patron who works late arrives minutes after branch closing within a notified pickup window\", \"mechanism\": \"The brief notes that opening hours vary by branch but does not describe how the system reconciles a pickup window that spans a branch-closed period; if the window is calculated without reference to actual branch hours, patrons receive a valid-looking window that includes hours the branch is closed\", \"user_or_operator_consequence\": \"Patrons travel to the branch during a window the app shows as valid, find the branch closed, and must attempt collection on another day, potentially after the window expires; this is particularly harmful for patrons who have only narrow availability\", \"assumptions\": [\"The pickup window calculation is not constrained to actual branch opening hours\"], \"validation_test\": \"Set a pickup window that deliberately straddles a branch closing time, check whether the app displays the branch-closed segment of the window as unavailable, and confirm whether the window is automatically extended to the next open period\"}]}",
+  "parsed_json": {
+    "product_id": "b50_47_library_pickup",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Pickup Window Expires While Item Is Still Needed",
+        "trigger": "A patron receives a hold-ready notification but cannot visit the library within the assigned pickup window due to work schedule, illness, or transport constraints",
+        "mechanism": "The brief states that patrons receive a pickup window and collect from a self-service shelf, but describes no mechanism for patrons to extend, reschedule, or pause the window; if the item is returned to circulation after expiry, the patron must re-queue and potentially wait again",
+        "user_or_operator_consequence": "Patrons who travel to the branch after the window expires find their item absent with no self-service remedy; trust in the system erodes and the product fails its convenience promise for patrons with inflexible schedules",
+        "assumptions": [
+          "Window duration is fixed and not adjustable by the patron through the app",
+          "Branch staff do not hold items beyond the window without a separate manual request"
+        ],
+        "validation_test": "Set a short test pickup window, allow it to expire without collection, then visit the shelf and record whether the item is still present and whether the app provides an extension option"
+      },
+      {
+        "rank": 2,
+        "title": "Self-Service Shelf Has No Visible Locating Aid",
+        "trigger": "A patron arrives during a busy period and the self-service shelf holds many items for different patrons",
+        "mechanism": "The brief describes 'confirming collection by scanning a code' but does not describe how the patron locates their specific item on the shelf before scanning; if items are not individually labelled with patron-visible identifiers, patrons may scan randomly, inadvertently pick up wrong items, or take excessive time searching",
+        "user_or_operator_consequence": "Incorrect pickups mean another patron's hold goes uncollected; the patron whose item was taken must wait for the error to be resolved; branch staff face increased exception handling",
+        "assumptions": [
+          "Items on the shelf are not individually labelled with a patron-visible identifier such as an order number visible from outside any privacy sleeve"
+        ],
+        "validation_test": "Place ten mock hold items on the shelf labelled only with internal barcodes, ask a test patron to locate and scan their specific item without staff assistance, and measure both accuracy and time-to-retrieve"
+      },
+      {
+        "rank": 3,
+        "title": "Notification Arrives After Shelf Space Is Exhausted",
+        "trigger": "High-demand periods (e.g., school term start) fill the self-service shelf before all ready-notification recipients can collect",
+        "mechanism": "The brief notes that shelf capacity varies by branch but does not describe a capacity-aware queueing mechanism; if items are placed and notifications sent when the shelf is already full, either items overflow to unstated storage or the system sends notifications for items that cannot yet be shelved",
+        "user_or_operator_consequence": "Patrons act on a 'ready for pickup' notification and arrive to find their item is not on the shelf, requiring staff intervention; the notification loses credibility",
+        "assumptions": [
+          "The system sends a pickup notification at the moment of shelving without first checking available shelf space",
+          "No overflow or staged-shelving workflow is built into the product"
+        ],
+        "validation_test": "Simulate a full shelf scenario by filling all slots, then trigger a new hold-ready event and observe whether the system queues the notification until a slot opens or sends it immediately"
+      },
+      {
+        "rank": 4,
+        "title": "Scan-Code Checkout Fails on Low-Contrast or Small Screens",
+        "trigger": "A patron with an older phone or accessibility needs attempts to display the pickup code at the self-service scanner",
+        "mechanism": "The brief describes confirming collection by scanning a code but provides no detail on code format, screen brightness requirements, or fallback for failed scans; if the scanner requires a high-contrast QR code on a bright screen and the patron's phone displays a dim or low-resolution image, the scan fails and no self-service fallback exists",
+        "user_or_operator_consequence": "The patron cannot complete a contactless pickup without staff help, defeating the self-service purpose and creating a queue at the desk; patrons with accessibility needs or older devices are disproportionately affected",
+        "assumptions": [
+          "No alphanumeric fallback code or manual patron-ID entry is provided at the self-service point"
+        ],
+        "validation_test": "Attempt checkout using a phone set to minimum screen brightness and an older-model device, record scan success rate, and confirm whether any non-screen fallback is offered"
+      },
+      {
+        "rank": 5,
+        "title": "No Grace Period or Late-Arrival Recovery for After-Hours Visits",
+        "trigger": "A patron who works late arrives minutes after branch closing within a notified pickup window",
+        "mechanism": "The brief notes that opening hours vary by branch but does not describe how the system reconciles a pickup window that spans a branch-closed period; if the window is calculated without reference to actual branch hours, patrons receive a valid-looking window that includes hours the branch is closed",
+        "user_or_operator_consequence": "Patrons travel to the branch during a window the app shows as valid, find the branch closed, and must attempt collection on another day, potentially after the window expires; this is particularly harmful for patrons who have only narrow availability",
+        "assumptions": [
+          "The pickup window calculation is not constrained to actual branch opening hours"
+        ],
+        "validation_test": "Set a pickup window that deliberately straddles a branch closing time, check whether the app displays the branch-closed segment of the window as unavailable, and confirm whether the window is automatically extended to the next open period"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_46_50",
+    "batch_product_ids": [
+      "b50_46_permit_portal",
+      "b50_47_library_pickup",
+      "b50_48_transit_wallet",
+      "b50_49_shelter_capacity",
+      "b50_50_water_quality"
+    ],
+    "source_name": "Pasted markdown(20261208-152352).md",
+    "library_file_id": "libfile_b1d4ae5525e4819187e13181f71deb2b",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_46_50.json",
+    "source_snapshot_sha256": "24248624c136557639cb65b273aa3d676e42af904c7d33d8913ceaa272595ea7",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

@@ -1,0 +1,111 @@
+{
+  "product_id": "b50_21_roundup_save",
+  "product_name": "Round-Up Savings App",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_21_roundup_save\", \"risks\": [{\"rank\": 1, \"title\": \"Overdraft from Accumulated Round-Ups\", \"trigger\": \"Multiple purchases occur in a short window and the aggregated round-up transfer is initiated when the linked account balance is low\", \"mechanism\": \"Round-up amounts are small individually but can accumulate into a transfer that exceeds the available balance, triggering an overdraft or a failed transfer that incurs bank fees\", \"user_or_operator_consequence\": \"User incurs overdraft fees or the savings transfer is declined, eroding trust and potentially costing more than the savings accumulated\", \"assumptions\": [\"Round-ups are batched and transferred periodically rather than immediately after each transaction\", \"The app does not check available balance before initiating a transfer\"], \"validation_test\": \"Link a test account with a near-zero balance, make five small purchases in one day, and observe whether the batch transfer succeeds, fails, or triggers an overdraft fee\"}, {\"rank\": 2, \"title\": \"Stale Transaction Feed Causing Double Round-Ups\", \"trigger\": \"The connected payment account API delivers duplicate or delayed transaction records\", \"mechanism\": \"The app processes the same purchase twice, rounding up and transferring funds for a single transaction on two separate occasions\", \"user_or_operator_consequence\": \"More money is moved to savings than the user authorized, potentially causing a shortfall in the spending account\", \"assumptions\": [\"The app relies on a third-party bank data aggregator that may replay or re-deliver transactions under certain conditions\"], \"validation_test\": \"Simulate a webhook replay or duplicate transaction event in a staging environment and verify the deduplication logic prevents a second round-up for the same transaction ID\"}, {\"rank\": 3, \"title\": \"Goal Completion Leaves Funds Stranded\", \"trigger\": \"A user reaches their stated savings goal\", \"mechanism\": \"If the product lacks a clear automatic disbursement or explicit next-step flow, accumulated savings remain in an intermediate account while round-ups may continue, with no clear path to access funds\", \"user_or_operator_consequence\": \"User cannot easily retrieve their saved money or does not realize continued debits are occurring post-goal, leading to confusion and support escalation\", \"assumptions\": [\"The brief mentions a savings goal but does not specify how or when funds are disbursed upon completion\"], \"validation_test\": \"Create a goal with a small target, complete it through test transactions, and document the user journey required to withdraw the funds\"}, {\"rank\": 4, \"title\": \"Account Disconnection Goes Unnoticed\", \"trigger\": \"The linked payment account token expires or is revoked by the bank\", \"mechanism\": \"The app silently stops receiving transaction data; round-ups cease but the user believes saving is continuing, and no alert is sent\", \"user_or_operator_consequence\": \"User assumes progress toward the savings goal is ongoing, discovers weeks later that nothing has been saved, and loses confidence in the product\", \"assumptions\": [\"Token-based bank connectivity is used and tokens have limited lifespans\", \"The brief does not mention reconnection alerts\"], \"validation_test\": \"Revoke the OAuth token for a connected test account and check whether the app surfaces a visible in-app or push notification within 24 hours\"}, {\"rank\": 5, \"title\": \"Round-Up Calculation Mismatch with Actual Charge\", \"trigger\": \"A merchant posts a final charge that differs from the authorization amount (e.g., restaurant tips, fuel pumps, pre-authorizations)\", \"mechanism\": \"The app rounds up the authorization amount rather than the final settled amount, so the round-up transferred does not correspond to the real purchase, and may be calculated a second time when the settlement posts\", \"user_or_operator_consequence\": \"Incorrect or duplicated round-up amounts are transferred, reducing user trust in the app's accuracy and potentially overdrawing the spending account\", \"assumptions\": [\"The app reads both authorization and settlement events from the transaction feed\"], \"validation_test\": \"Simulate a fuel-pump pre-authorization of a fixed amount followed by a differing settled charge and verify only one correctly calculated round-up is transferred based on the settled amount\"}]}",
+  "parsed_json": {
+    "product_id": "b50_21_roundup_save",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Overdraft from Accumulated Round-Ups",
+        "trigger": "Multiple purchases occur in a short window and the aggregated round-up transfer is initiated when the linked account balance is low",
+        "mechanism": "Round-up amounts are small individually but can accumulate into a transfer that exceeds the available balance, triggering an overdraft or a failed transfer that incurs bank fees",
+        "user_or_operator_consequence": "User incurs overdraft fees or the savings transfer is declined, eroding trust and potentially costing more than the savings accumulated",
+        "assumptions": [
+          "Round-ups are batched and transferred periodically rather than immediately after each transaction",
+          "The app does not check available balance before initiating a transfer"
+        ],
+        "validation_test": "Link a test account with a near-zero balance, make five small purchases in one day, and observe whether the batch transfer succeeds, fails, or triggers an overdraft fee"
+      },
+      {
+        "rank": 2,
+        "title": "Stale Transaction Feed Causing Double Round-Ups",
+        "trigger": "The connected payment account API delivers duplicate or delayed transaction records",
+        "mechanism": "The app processes the same purchase twice, rounding up and transferring funds for a single transaction on two separate occasions",
+        "user_or_operator_consequence": "More money is moved to savings than the user authorized, potentially causing a shortfall in the spending account",
+        "assumptions": [
+          "The app relies on a third-party bank data aggregator that may replay or re-deliver transactions under certain conditions"
+        ],
+        "validation_test": "Simulate a webhook replay or duplicate transaction event in a staging environment and verify the deduplication logic prevents a second round-up for the same transaction ID"
+      },
+      {
+        "rank": 3,
+        "title": "Goal Completion Leaves Funds Stranded",
+        "trigger": "A user reaches their stated savings goal",
+        "mechanism": "If the product lacks a clear automatic disbursement or explicit next-step flow, accumulated savings remain in an intermediate account while round-ups may continue, with no clear path to access funds",
+        "user_or_operator_consequence": "User cannot easily retrieve their saved money or does not realize continued debits are occurring post-goal, leading to confusion and support escalation",
+        "assumptions": [
+          "The brief mentions a savings goal but does not specify how or when funds are disbursed upon completion"
+        ],
+        "validation_test": "Create a goal with a small target, complete it through test transactions, and document the user journey required to withdraw the funds"
+      },
+      {
+        "rank": 4,
+        "title": "Account Disconnection Goes Unnoticed",
+        "trigger": "The linked payment account token expires or is revoked by the bank",
+        "mechanism": "The app silently stops receiving transaction data; round-ups cease but the user believes saving is continuing, and no alert is sent",
+        "user_or_operator_consequence": "User assumes progress toward the savings goal is ongoing, discovers weeks later that nothing has been saved, and loses confidence in the product",
+        "assumptions": [
+          "Token-based bank connectivity is used and tokens have limited lifespans",
+          "The brief does not mention reconnection alerts"
+        ],
+        "validation_test": "Revoke the OAuth token for a connected test account and check whether the app surfaces a visible in-app or push notification within 24 hours"
+      },
+      {
+        "rank": 5,
+        "title": "Round-Up Calculation Mismatch with Actual Charge",
+        "trigger": "A merchant posts a final charge that differs from the authorization amount (e.g., restaurant tips, fuel pumps, pre-authorizations)",
+        "mechanism": "The app rounds up the authorization amount rather than the final settled amount, so the round-up transferred does not correspond to the real purchase, and may be calculated a second time when the settlement posts",
+        "user_or_operator_consequence": "Incorrect or duplicated round-up amounts are transferred, reducing user trust in the app's accuracy and potentially overdrawing the spending account",
+        "assumptions": [
+          "The app reads both authorization and settlement events from the transaction feed"
+        ],
+        "validation_test": "Simulate a fuel-pump pre-authorization of a fixed amount followed by a differing settled charge and verify only one correctly calculated round-up is transferred based on the settled amount"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_21_25",
+    "batch_product_ids": [
+      "b50_21_roundup_save",
+      "b50_22_invoice_chase",
+      "b50_23_rent_split",
+      "b50_24_prepaid_family",
+      "b50_25_fraud_guard"
+    ],
+    "source_name": "Pasted text(20261208-151357).txt",
+    "library_file_id": "libfile_79a790e93a548191a30fb249a0085251",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_21_25.json",
+    "source_snapshot_sha256": "4070e3ee9e0b234ab07574202824a8550a8f92ae47bb4514d27fb5bb320e3484",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

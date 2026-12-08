@@ -1,0 +1,1661 @@
+{
+  "product_id": "b50_16_tutor_cards",
+  "product_name": "Adaptive Study Cards",
+  "started_at": "2026-12-08T15:49:26.079378+00:00",
+  "completed_at": "2026-12-08T15:51:05.475101+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 98.58967399597168,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "flashcard app user engagement complaints OR Anki Quizlet consistent use studies",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "adaptive study card app consistent use reviews OR complaints OR studies",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Students will consistently use the mobile app to practice course material. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Adaptive Study Cards Students will consistently use the mobile app to practice course material.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Adaptive Study Cards Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Adaptive Study Cards Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "flashcard app user engagement complaints OR Anki Quizlet consistent use studies",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "adaptive study card app consistent use reviews OR complaints OR studies",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Students will consistently use the mobile app to practice course material. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+    "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+    "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 3,
+    "pool_sources": 2
+  },
+  "token_usage": {
+    "prompt_tokens": 11064,
+    "completion_tokens": 10500,
+    "total_tokens": 21564,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_16_tutor_cards\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Students may not consistently use the mobile app to practice course material due to various factors.\",\n      \"trigger\": \"Validate: Students may not consistently use the mobile app to practice course material due to various factors.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students may not consistently use the mobile app to practice course material due to various factors.\\\", how many of 10 completed controlled trials exhibit \\\"Students choose alternative study methods over the app\\\" when testing the assumption \\\"Students will consistently use the mobile app to practice course material.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students may not consistently use the mobile app to practice course material due to various factors.\\\", how many of 10 completed controlled trials exhibit \\\"Students choose alternative study methods over the app\\\" when testing the assumption \\\"Students will consistently use the mobile app to practice course material.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will consistently use the mobile app to practice course material.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Lack of engagement with the app; observe: Students do not practice course material regularly. 2. Actor: Students; event: Preference for other study methods or tools; observe: Students choose alternative study methods over the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Students choose alternative study methods over the app\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: The app's design or functionality may not meet student expectations, leading to disuse.\",\n      \"trigger\": \"Validate: The app's design or functionality may not meet student expectations, leading to disuse.\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app's design or functionality may not meet student expectations, leading to disuse.\\\", how many of 10 completed controlled trials exhibit \\\"Students prefer alternative apps over the given app\\\" when testing the assumption \\\"Students will consistently use the mobile app to practice course material.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app's design or functionality may not meet student expectations, leading to disuse.\\\", how many of 10 completed controlled trials exhibit \\\"Students prefer alternative apps over the given app\\\" when testing the assumption \\\"Students will consistently use the mobile app to practice course material.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will consistently use the mobile app to practice course material.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Difficulty navigating the app or accessing its features; observe: Students become frustrated and disengage from the app. 2. Actor: Students; event: Comparison to other study apps with more features or better design; observe: Students prefer alternative apps over the given app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Students prefer alternative apps over the given app\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions acc\",\n      \"trigger\": \"Validate: Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions acc\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions acc\\\", how many of 10 completed controlled trials exhibit \\\"Students perceive the app as less effective or less trustworthy\\\" when testing the assumption \\\"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions acc\\\", how many of 10 completed controlled trials exhibit \\\"Students perceive the app as less effective or less trustworthy\\\" when testing the assumption \\\"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Students experience inconsistent or inaccurate question difficulty; observe: Students lose trust in the app's assessment capabilities. 2. Actor: Students; event: Students compare the app to other study tools with more transparent assessment methods; observe: Students perceive the app as less effective or less trustworthy. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Students perceive the app as less effective or less trustworthy\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting\",\n      \"trigger\": \"Validate: The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting\\\", how many of 10 completed controlled trials exhibit \\\"Prospective students are deterred from using the app\\\" when testing the assumption \\\"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting\\\", how many of 10 completed controlled trials exhibit \\\"Prospective students are deterred from using the app\\\" when testing the assumption \\\"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Students are unable to understand how the app adjusts question difficulty; observe: Students become skeptical of the app's ability to accurately assess their knowledge. 2. Actor: Prospective students; event: Prospective students read negative reviews and hear negative word-of-mouth; observe: Prospective students are deterred from using the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Prospective students are deterred from using the app\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustra\",\n      \"trigger\": \"Validate: Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustra\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustra\\\", how many of 10 completed controlled trials exhibit \\\"Ineffective use of the feature\\\" when testing the assumption \\\"Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustra\\\", how many of 10 completed controlled trials exhibit \\\"Ineffective use of the feature\\\" when testing the assumption \\\"Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Difficulty navigating the app; observe: Frustration and confusion. 2. Actor: Students; event: Inability to understand how to use the adaptive study cards feature; observe: Ineffective use of the feature. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Ineffective use of the feature\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_16_tutor_cards_c05cb7ff_h_1",
+        "product_id": "b50_16_tutor_cards",
+        "category": "USER_BEHAVIOR",
+        "statement": "Students will consistently use the mobile app to practice course material.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Adaptive Study Cards"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_16_tutor_cards_c05cb7ff_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_16_tutor_cards_c05cb7ff_h_2",
+        "product_id": "b50_16_tutor_cards",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Adaptive Study Cards"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_16_tutor_cards_c05cb7ff_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_16_tutor_cards_c05cb7ff_h_3",
+        "product_id": "b50_16_tutor_cards",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Adaptive Study Cards"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_16_tutor_cards_c05cb7ff_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Students may not consistently use the mobile app to practice course material due to various factors.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Students",
+            "event": "Lack of engagement with the app",
+            "consequence": "Students do not practice course material regularly",
+            "impact": "Reduced effectiveness of the app in achieving its intended purpose",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Students",
+            "event": "Preference for other study methods or tools",
+            "consequence": "Students choose alternative study methods over the app",
+            "impact": "Decreased usage and adoption of the app",
+            "supporting_passage_ids": [
+              "psg_a4df534548e097df",
+              "psg_af484c6a8714f681"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "psg_a4df534548e097df",
+          "psg_af484c6a8714f681"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app's design or functionality may not meet student expectations, leading to disuse.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Students",
+            "event": "Difficulty navigating the app or accessing its features",
+            "consequence": "Students become frustrated and disengage from the app",
+            "impact": "Negative reviews and reduced word-of-mouth recommendations",
+            "supporting_passage_ids": [
+              "psg_af484c6a8714f681"
+            ]
+          },
+          {
+            "actor": "Students",
+            "event": "Comparison to other study apps with more features or better design",
+            "consequence": "Students prefer alternative apps over the given app",
+            "impact": "Loss of market share and revenue",
+            "supporting_passage_ids": [
+              "psg_a4df534548e097df",
+              "psg_af484c6a8714f681"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "psg_a4df534548e097df",
+          "psg_af484c6a8714f681"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly, leading to disuse.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Students",
+            "event": "Students experience inconsistent or inaccurate question difficulty",
+            "consequence": "Students lose trust in the app's assessment capabilities",
+            "impact": "Decreased student engagement and motivation",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Students",
+            "event": "Students compare the app to other study tools with more transparent assessment methods",
+            "consequence": "Students perceive the app as less effective or less trustworthy",
+            "impact": "Increased likelihood of students switching to alternative study tools",
+            "supporting_passage_ids": [
+              "psg_af484c6a8714f681"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "psg_af484c6a8714f681"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting in negative reviews and word-of-mouth.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Students",
+            "event": "Students are unable to understand how the app adjusts question difficulty",
+            "consequence": "Students become skeptical of the app's ability to accurately assess their knowledge",
+            "impact": "Negative reviews and word-of-mouth",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Prospective students",
+            "event": "Prospective students read negative reviews and hear negative word-of-mouth",
+            "consequence": "Prospective students are deterred from using the app",
+            "impact": "Decreased app adoption and revenue",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "FINANCIAL_LOSS"
+      },
+      {
+        "statement": "Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustration and disuse.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Students",
+            "event": "Difficulty navigating the app",
+            "consequence": "Frustration and confusion",
+            "impact": "Decreased engagement with the adaptive study cards feature",
+            "supporting_passage_ids": [
+              "psg_af484c6a8714f681"
+            ]
+          },
+          {
+            "actor": "Students",
+            "event": "Inability to understand how to use the adaptive study cards feature",
+            "consequence": "Ineffective use of the feature",
+            "impact": "Limited learning outcomes and decreased motivation",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_af484c6a8714f681"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app's design may not be intuitive or user-friendly, leading to a negative user experience.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Students",
+            "event": "Encountering a non-intuitive app design",
+            "consequence": "Difficulty using the app",
+            "impact": "Decreased satisfaction with the app",
+            "supporting_passage_ids": [
+              "psg_af484c6a8714f681"
+            ]
+          },
+          {
+            "actor": "Students",
+            "event": "Failing to find necessary features or functions",
+            "consequence": "Frustration and abandonment of the app",
+            "impact": "Negative word-of-mouth and decreased adoption",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_af484c6a8714f681"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_16_tutor_cards_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_1",
+        "title": "Students may not consistently use the mobile app to practice course material due to various factors.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Lack of engagement with the app",
+            "actor": "Students",
+            "direct_consequence": "Students do not practice course material regularly",
+            "emotional_or_friction_impact": "Reduced effectiveness of the app in achieving its intended purpose",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Preference for other study methods or tools",
+            "actor": "Students",
+            "direct_consequence": "Students choose alternative study methods over the app",
+            "emotional_or_friction_impact": "Decreased usage and adoption of the app",
+            "supporting_passage_ids": [
+              "psg_a4df534548e097df",
+              "psg_af484c6a8714f681"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.64425,
+        "plausibility_score": 0.27325,
+        "supporting_evidence_ids": [
+          "psg_a4df534548e097df",
+          "psg_af484c6a8714f681"
+        ]
+      },
+      {
+        "id": "b50_16_tutor_cards_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_1",
+        "title": "The app's design or functionality may not meet student expectations, leading to disuse.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Difficulty navigating the app or accessing its features",
+            "actor": "Students",
+            "direct_consequence": "Students become frustrated and disengage from the app",
+            "emotional_or_friction_impact": "Negative reviews and reduced word-of-mouth recommendations",
+            "supporting_passage_ids": [
+              "psg_af484c6a8714f681"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Comparison to other study apps with more features or better design",
+            "actor": "Students",
+            "direct_consequence": "Students prefer alternative apps over the given app",
+            "emotional_or_friction_impact": "Loss of market share and revenue",
+            "supporting_passage_ids": [
+              "psg_a4df534548e097df",
+              "psg_af484c6a8714f681"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.64425,
+        "plausibility_score": 0.27325,
+        "supporting_evidence_ids": [
+          "psg_a4df534548e097df",
+          "psg_af484c6a8714f681"
+        ]
+      },
+      {
+        "id": "b50_16_tutor_cards_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_2",
+        "title": "Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions acc",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Students experience inconsistent or inaccurate question difficulty",
+            "actor": "Students",
+            "direct_consequence": "Students lose trust in the app's assessment capabilities",
+            "emotional_or_friction_impact": "Decreased student engagement and motivation",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Students compare the app to other study tools with more transparent assessment methods",
+            "actor": "Students",
+            "direct_consequence": "Students perceive the app as less effective or less trustworthy",
+            "emotional_or_friction_impact": "Increased likelihood of students switching to alternative study tools",
+            "supporting_passage_ids": [
+              "psg_af484c6a8714f681"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.60775,
+        "plausibility_score": 0.271,
+        "supporting_evidence_ids": [
+          "psg_af484c6a8714f681"
+        ]
+      },
+      {
+        "id": "b50_16_tutor_cards_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_2",
+        "title": "The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Students are unable to understand how the app adjusts question difficulty",
+            "actor": "Students",
+            "direct_consequence": "Students become skeptical of the app's ability to accurately assess their knowledge",
+            "emotional_or_friction_impact": "Negative reviews and word-of-mouth",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Prospective students read negative reviews and hear negative word-of-mouth",
+            "actor": "Prospective students",
+            "direct_consequence": "Prospective students are deterred from using the app",
+            "emotional_or_friction_impact": "Decreased app adoption and revenue",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "FINANCIAL_LOSS",
+        "severity": 0.79625,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_16_tutor_cards_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_3",
+        "title": "Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustra",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Difficulty navigating the app",
+            "actor": "Students",
+            "direct_consequence": "Frustration and confusion",
+            "emotional_or_friction_impact": "Decreased engagement with the adaptive study cards feature",
+            "supporting_passage_ids": [
+              "psg_af484c6a8714f681"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Inability to understand how to use the adaptive study cards feature",
+            "actor": "Students",
+            "direct_consequence": "Ineffective use of the feature",
+            "emotional_or_friction_impact": "Limited learning outcomes and decreased motivation",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6387499999999999,
+        "plausibility_score": 0.37825,
+        "supporting_evidence_ids": [
+          "psg_af484c6a8714f681"
+        ]
+      },
+      {
+        "id": "b50_16_tutor_cards_prism_trajectory_6",
+        "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_3",
+        "title": "The app's design may not be intuitive or user-friendly, leading to a negative user experience.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Encountering a non-intuitive app design",
+            "actor": "Students",
+            "direct_consequence": "Difficulty using the app",
+            "emotional_or_friction_impact": "Decreased satisfaction with the app",
+            "supporting_passage_ids": [
+              "psg_af484c6a8714f681"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Failing to find necessary features or functions",
+            "actor": "Students",
+            "direct_consequence": "Frustration and abandonment of the app",
+            "emotional_or_friction_impact": "Negative word-of-mouth and decreased adoption",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.54425,
+        "plausibility_score": 0.25749999999999995,
+        "supporting_evidence_ids": [
+          "psg_af484c6a8714f681"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_16_tutor_cards_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "psg_a4df534548e097df",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+              "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+              "content": "l, I would guess that around 50% of students use ANKI actively, myself included. There are many features that make ANKI the perfect flashcard app for learning the endless amounts of facts we need to know in medical school. Pros Integrated spaced repetition — This is one of the best features of ANKI by FAR. If you do all your flashcards consistently, this is one of the most important More powerful — The power of ANKI lies in the statistics you can see with regards to your flashcards, the ability to customise it as much as you want and of course the integrated spaced repetition. Ability to install add-ons — For me, this is the one main reason why I could never imagine switching away from ANKI. There are so many things you can do that are impossible in all other flashcard apps. I’ve written a whole post about my top add ons for medical school, which you can see here. Easy to use offline — As someone who spends a lot of time on the London underground, I find this feature absolutely essential. It means that my flashcards are always accessible and I can study them anywhere and everywhere. This is vital as it means I can use ‘waiting time’ and commute time productively. Tags — Tags are especially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.68,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "9a0b0aab80be01d0",
+              "harvested_at": "2026-12-08T15:49:43.286654Z"
+            },
+            {
+              "id": "psg_af484c6a8714f681",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+              "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+              "content": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.54,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "9a0b0aab80be01d0",
+              "harvested_at": "2026-12-08T15:49:43.286726Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_a4df534548e097df",
+          "psg_af484c6a8714f681"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+            "detail": "Unknown: Lack of engagement with the app. Direct consequence: Students do not practice course material regularly; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+            "detail": "Unknown: Preference for other study methods or tools. Direct consequence: Students choose alternative study methods over the app; The passage discusses the features and benefits of ANKI, but does not mention students choosing alternative study methods over the app.",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+            "detail": "Unknown: Preference for other study methods or tools. Direct consequence: Students choose alternative study methods over the app; The passage discusses the features and benefits of ANKI, but does not mention students choosing alternative study methods over the app.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_16_tutor_cards_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "psg_a4df534548e097df",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+              "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+              "content": "l, I would guess that around 50% of students use ANKI actively, myself included. There are many features that make ANKI the perfect flashcard app for learning the endless amounts of facts we need to know in medical school. Pros Integrated spaced repetition — This is one of the best features of ANKI by FAR. If you do all your flashcards consistently, this is one of the most important More powerful — The power of ANKI lies in the statistics you can see with regards to your flashcards, the ability to customise it as much as you want and of course the integrated spaced repetition. Ability to install add-ons — For me, this is the one main reason why I could never imagine switching away from ANKI. There are so many things you can do that are impossible in all other flashcard apps. I’ve written a whole post about my top add ons for medical school, which you can see here. Easy to use offline — As someone who spends a lot of time on the London underground, I find this feature absolutely essential. It means that my flashcards are always accessible and I can study them anywhere and everywhere. This is vital as it means I can use ‘waiting time’ and commute time productively. Tags — Tags are especially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.68,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "9a0b0aab80be01d0",
+              "harvested_at": "2026-12-08T15:49:43.286654Z"
+            },
+            {
+              "id": "psg_af484c6a8714f681",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+              "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+              "content": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.54,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "9a0b0aab80be01d0",
+              "harvested_at": "2026-12-08T15:49:43.286726Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_a4df534548e097df",
+          "psg_af484c6a8714f681"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+            "detail": "Unknown: Difficulty navigating the app or accessing its features. Direct consequence: Students become frustrated and disengage from the app; The passage mentions that ANKI's design is simple and functional, but does not discuss difficulty navigating the app or student frustration.",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+            "detail": "Unknown: Comparison to other study apps with more features or better design. Direct consequence: Students prefer alternative apps over the given app; The passage discusses the benefits of ANKI, but does not compare it to other study apps or mention student preference for alternative apps.",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+            "detail": "Unknown: Comparison to other study apps with more features or better design. Direct consequence: Students prefer alternative apps over the given app; The passage mentions that some people complain about ANKI's design, but does not discuss comparison to other study apps or student preference for alternative apps.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_16_tutor_cards_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "psg_af484c6a8714f681",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+              "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+              "content": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.54,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "9a0b0aab80be01d0",
+              "harvested_at": "2026-12-08T15:49:43.286726Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_af484c6a8714f681"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_3",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_3",
+            "detail": "Unknown: Students experience inconsistent or inaccurate question difficulty. Direct consequence: Students lose trust in the app's assessment capabilities; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_3",
+            "detail": "Unknown: Students compare the app to other study tools with more transparent assessment methods. Direct consequence: Students perceive the app as less effective or less trustworthy; The passage discusses the features and benefits of ANKI, but does not mention comparison to other study tools with more transparent assessment methods or student perception of the app's effectiveness or trustworthiness.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_16_tutor_cards_prism_trajectory_4",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_4",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_4",
+            "detail": "Unknown: Students are unable to understand how the app adjusts question difficulty. Direct consequence: Students become skeptical of the app's ability to accurately assess their knowledge; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_4",
+            "detail": "Unknown: Prospective students read negative reviews and hear negative word-of-mouth. Direct consequence: Prospective students are deterred from using the app; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_16_tutor_cards_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "psg_af484c6a8714f681",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+              "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+              "content": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.54,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "9a0b0aab80be01d0",
+              "harvested_at": "2026-12-08T15:49:43.286726Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_af484c6a8714f681"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_5",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_5",
+            "detail": "Unknown: Inability to understand how to use the adaptive study cards feature. Direct consequence: Ineffective use of the feature; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_5",
+            "detail": "Unknown: Difficulty navigating the app. Direct consequence: Frustration and confusion; The passage mentions that ANKI's design is simple and functional, but does not discuss difficulty navigating the app or student frustration and confusion.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_6",
+        "assessment": {
+          "subject_id": "b50_16_tutor_cards_prism_trajectory_6",
+          "evidence_items": [
+            {
+              "id": "psg_af484c6a8714f681",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+              "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+              "content": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.54,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "9a0b0aab80be01d0",
+              "harvested_at": "2026-12-08T15:49:43.286726Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_af484c6a8714f681"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_6",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_6",
+            "detail": "Unknown: Failing to find necessary features or functions. Direct consequence: Frustration and abandonment of the app; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_16_tutor_cards_prism_trajectory_6",
+            "detail": "Unknown: Encountering a non-intuitive app design. Direct consequence: Difficulty using the app; The passage mentions that some people complain about ANKI's design, but does not discuss the design being non-intuitive or difficulty using the app.",
+            "step_number": 1
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 7,
+      "retry_attempts": 0,
+      "prompt_tokens": 11064,
+      "completion_tokens": 10500,
+      "evidence_tokens": 2425,
+      "cumulative_evidence_tokens": 2425,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 68.845,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_16_tutor_cards",
+      "product_name": "Adaptive Study Cards",
+      "generated_at": "2026-12-08T15:51:05.464474Z",
+      "executive_summary": "3 assumptions supplied; 6 unique scenario hypotheses from 6 explored branches. 0/6 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_16_tutor_cards_prism_trajectory_1: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Lack of engagement with the app. Direct consequence: Students do not practice course material regularly; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Preference for other study methods or tools. Direct consequence: Students choose alternative study methods over the app; The passage discusses the features and benefits of ANKI, but does not mention students choosing alternative study methods over the app.\nb50_16_tutor_cards_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Difficulty navigating the app or accessing its features. Direct consequence: Students become frustrated and disengage from the app; The passage mentions that ANKI's design is simple and functional, but does not discuss difficulty navigating the app or student frustration.; UNSUPPORTED_CLAIM: Unknown: Comparison to other study apps with more features or better design. Direct consequence: Students prefer alternative apps over the given app; The passage discusses the benefits of ANKI, but does not compare it to other study apps or mention student preference for alternative apps.; UNSUPPORTED_CLAIM: Unknown: Comparison to other study apps with more features or better design. Direct consequence: Students prefer alternative apps over the given app; The passage mentions that some people complain about ANKI's design, but does not discuss comparison to other study apps or student preference for alternative apps.\nb50_16_tutor_cards_prism_trajectory_3: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Students experience inconsistent or inaccurate question difficulty. Direct consequence: Students lose trust in the app's assessment capabilities; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Students compare the app to other study tools with more transparent assessment methods. Direct consequence: Students perceive the app as less effective or less trustworthy; The passage discusses the features and benefits of ANKI, but does not mention comparison to other study tools with more transparent assessment methods or student perception of the app's effectiveness or trustworthiness.\nb50_16_tutor_cards_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Students are unable to understand how the app adjusts question difficulty. Direct consequence: Students become skeptical of the app's ability to accurately assess their knowledge; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Prospective students read negative reviews and hear negative word-of-mouth. Direct consequence: Prospective students are deterred from using the app; Cited passage not supplied or step uncited\nb50_16_tutor_cards_prism_trajectory_5: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Inability to understand how to use the adaptive study cards feature. Direct consequence: Ineffective use of the feature; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Difficulty navigating the app. Direct consequence: Frustration and confusion; The passage mentions that ANKI's design is simple and functional, but does not discuss difficulty navigating the app or student frustration and confusion.\nb50_16_tutor_cards_prism_trajectory_6: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Failing to find necessary features or functions. Direct consequence: Frustration and abandonment of the app; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Encountering a non-intuitive app design. Direct consequence: Difficulty using the app; The passage mentions that some people complain about ANKI's design, but does not discuss the design being non-intuitive or difficulty using the app.\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_16_tutor_cards_c05cb7ff_h_1",
+          "product_id": "b50_16_tutor_cards",
+          "category": "USER_BEHAVIOR",
+          "statement": "Students will consistently use the mobile app to practice course material.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Adaptive Study Cards"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_16_tutor_cards_c05cb7ff_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_16_tutor_cards_c05cb7ff_h_2",
+          "product_id": "b50_16_tutor_cards",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Adaptive Study Cards"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_16_tutor_cards_c05cb7ff_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_16_tutor_cards_c05cb7ff_h_3",
+          "product_id": "b50_16_tutor_cards",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Adaptive Study Cards"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_16_tutor_cards_c05cb7ff_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "psg_af484c6a8714f681",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+          "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+          "content": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.54,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "9a0b0aab80be01d0",
+          "harvested_at": "2026-12-08T15:49:43.286726Z"
+        },
+        {
+          "id": "psg_a4df534548e097df",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+          "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+          "content": "l, I would guess that around 50% of students use ANKI actively, myself included. There are many features that make ANKI the perfect flashcard app for learning the endless amounts of facts we need to know in medical school. Pros Integrated spaced repetition — This is one of the best features of ANKI by FAR. If you do all your flashcards consistently, this is one of the most important More powerful — The power of ANKI lies in the statistics you can see with regards to your flashcards, the ability to customise it as much as you want and of course the integrated spaced repetition. Ability to install add-ons — For me, this is the one main reason why I could never imagine switching away from ANKI. There are so many things you can do that are impossible in all other flashcard apps. I’ve written a whole post about my top add ons for medical school, which you can see here. Easy to use offline — As someone who spends a lot of time on the London underground, I find this feature absolutely essential. It means that my flashcards are always accessible and I can study them anywhere and everywhere. This is vital as it means I can use ‘waiting time’ and commute time productively. Tags — Tags are especially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.68,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "9a0b0aab80be01d0",
+          "harvested_at": "2026-12-08T15:49:43.286654Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_16_tutor_cards_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_1",
+          "title": "Students may not consistently use the mobile app to practice course material due to various factors.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Lack of engagement with the app",
+              "actor": "Students",
+              "direct_consequence": "Students do not practice course material regularly",
+              "emotional_or_friction_impact": "Reduced effectiveness of the app in achieving its intended purpose",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Preference for other study methods or tools",
+              "actor": "Students",
+              "direct_consequence": "Students choose alternative study methods over the app",
+              "emotional_or_friction_impact": "Decreased usage and adoption of the app",
+              "supporting_passage_ids": [
+                "psg_a4df534548e097df",
+                "psg_af484c6a8714f681"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.64425,
+          "plausibility_score": 0.27325,
+          "supporting_evidence_ids": [
+            "psg_a4df534548e097df",
+            "psg_af484c6a8714f681"
+          ]
+        },
+        {
+          "id": "b50_16_tutor_cards_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_1",
+          "title": "The app's design or functionality may not meet student expectations, leading to disuse.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Difficulty navigating the app or accessing its features",
+              "actor": "Students",
+              "direct_consequence": "Students become frustrated and disengage from the app",
+              "emotional_or_friction_impact": "Negative reviews and reduced word-of-mouth recommendations",
+              "supporting_passage_ids": [
+                "psg_af484c6a8714f681"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Comparison to other study apps with more features or better design",
+              "actor": "Students",
+              "direct_consequence": "Students prefer alternative apps over the given app",
+              "emotional_or_friction_impact": "Loss of market share and revenue",
+              "supporting_passage_ids": [
+                "psg_a4df534548e097df",
+                "psg_af484c6a8714f681"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.64425,
+          "plausibility_score": 0.27325,
+          "supporting_evidence_ids": [
+            "psg_a4df534548e097df",
+            "psg_af484c6a8714f681"
+          ]
+        },
+        {
+          "id": "b50_16_tutor_cards_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_2",
+          "title": "Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions acc",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Students experience inconsistent or inaccurate question difficulty",
+              "actor": "Students",
+              "direct_consequence": "Students lose trust in the app's assessment capabilities",
+              "emotional_or_friction_impact": "Decreased student engagement and motivation",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Students compare the app to other study tools with more transparent assessment methods",
+              "actor": "Students",
+              "direct_consequence": "Students perceive the app as less effective or less trustworthy",
+              "emotional_or_friction_impact": "Increased likelihood of students switching to alternative study tools",
+              "supporting_passage_ids": [
+                "psg_af484c6a8714f681"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.60775,
+          "plausibility_score": 0.271,
+          "supporting_evidence_ids": [
+            "psg_af484c6a8714f681"
+          ]
+        },
+        {
+          "id": "b50_16_tutor_cards_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_2",
+          "title": "The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Students are unable to understand how the app adjusts question difficulty",
+              "actor": "Students",
+              "direct_consequence": "Students become skeptical of the app's ability to accurately assess their knowledge",
+              "emotional_or_friction_impact": "Negative reviews and word-of-mouth",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Prospective students read negative reviews and hear negative word-of-mouth",
+              "actor": "Prospective students",
+              "direct_consequence": "Prospective students are deterred from using the app",
+              "emotional_or_friction_impact": "Decreased app adoption and revenue",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "FINANCIAL_LOSS",
+          "severity": 0.79625,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_16_tutor_cards_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_3",
+          "title": "Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustra",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Difficulty navigating the app",
+              "actor": "Students",
+              "direct_consequence": "Frustration and confusion",
+              "emotional_or_friction_impact": "Decreased engagement with the adaptive study cards feature",
+              "supporting_passage_ids": [
+                "psg_af484c6a8714f681"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Inability to understand how to use the adaptive study cards feature",
+              "actor": "Students",
+              "direct_consequence": "Ineffective use of the feature",
+              "emotional_or_friction_impact": "Limited learning outcomes and decreased motivation",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6387499999999999,
+          "plausibility_score": 0.37825,
+          "supporting_evidence_ids": [
+            "psg_af484c6a8714f681"
+          ]
+        },
+        {
+          "id": "b50_16_tutor_cards_prism_trajectory_6",
+          "trigger_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_3",
+          "title": "The app's design may not be intuitive or user-friendly, leading to a negative user experience.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Encountering a non-intuitive app design",
+              "actor": "Students",
+              "direct_consequence": "Difficulty using the app",
+              "emotional_or_friction_impact": "Decreased satisfaction with the app",
+              "supporting_passage_ids": [
+                "psg_af484c6a8714f681"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Failing to find necessary features or functions",
+              "actor": "Students",
+              "direct_consequence": "Frustration and abandonment of the app",
+              "emotional_or_friction_impact": "Negative word-of-mouth and decreased adoption",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.54425,
+          "plausibility_score": 0.25749999999999995,
+          "supporting_evidence_ids": [
+            "psg_af484c6a8714f681"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-e2e549d8bca7847e4ff3",
+          "title": "Validate: Students may not consistently use the mobile app to practice course material due to various factors.",
+          "question_to_validate": "Under the supplied scenario \"Students may not consistently use the mobile app to practice course material due to various factors.\", how many of 10 completed controlled trials exhibit \"Students choose alternative study methods over the app\" when testing the assumption \"Students will consistently use the mobile app to practice course material.\"?",
+          "associated_trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Students choose alternative study methods over the app\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-e2e549d8bca7847e4ff3",
+            "target_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_1",
+            "title": "Proposed screening test: Students may not consistently use the mobile app to practice course material due to various factors.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will consistently use the mobile app to practice course material.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Lack of engagement with the app; observe: Students do not practice course material regularly. 2. Actor: Students; event: Preference for other study methods or tools; observe: Students choose alternative study methods over the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Students choose alternative study methods over the app\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Students choose alternative study methods over the app\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-766b82d9e5de0be92e42",
+          "title": "Validate: The app's design or functionality may not meet student expectations, leading to disuse.",
+          "question_to_validate": "Under the supplied scenario \"The app's design or functionality may not meet student expectations, leading to disuse.\", how many of 10 completed controlled trials exhibit \"Students prefer alternative apps over the given app\" when testing the assumption \"Students will consistently use the mobile app to practice course material.\"?",
+          "associated_trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Students prefer alternative apps over the given app\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-766b82d9e5de0be92e42",
+            "target_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_1",
+            "title": "Proposed screening test: The app's design or functionality may not meet student expectations, leading to disuse.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will consistently use the mobile app to practice course material.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Difficulty navigating the app or accessing its features; observe: Students become frustrated and disengage from the app. 2. Actor: Students; event: Comparison to other study apps with more features or better design; observe: Students prefer alternative apps over the given app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Students prefer alternative apps over the given app\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Students prefer alternative apps over the given app\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-3a70dd4806bc9311f0f9",
+          "title": "Validate: Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions acc",
+          "question_to_validate": "Under the supplied scenario \"Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions acc\", how many of 10 completed controlled trials exhibit \"Students perceive the app as less effective or less trustworthy\" when testing the assumption \"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\"?",
+          "associated_trajectory_id": "b50_16_tutor_cards_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Students perceive the app as less effective or less trustworthy\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-3a70dd4806bc9311f0f9",
+            "target_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_2",
+            "title": "Proposed screening test: Students may not trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions acc",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Students experience inconsistent or inaccurate question difficulty; observe: Students lose trust in the app's assessment capabilities. 2. Actor: Students; event: Students compare the app to other study tools with more transparent assessment methods; observe: Students perceive the app as less effective or less trustworthy. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Students perceive the app as less effective or less trustworthy\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Students perceive the app as less effective or less trustworthy\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-a061ea5a029eace87cdf",
+          "title": "Validate: The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting",
+          "question_to_validate": "Under the supplied scenario \"The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting\", how many of 10 completed controlled trials exhibit \"Prospective students are deterred from using the app\" when testing the assumption \"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\"?",
+          "associated_trajectory_id": "b50_16_tutor_cards_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Prospective students are deterred from using the app\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-a061ea5a029eace87cdf",
+            "target_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_2",
+            "title": "Proposed screening test: The app's lack of transparency in its assessment algorithm may lead to students questioning its effectiveness, resulting",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Students are unable to understand how the app adjusts question difficulty; observe: Students become skeptical of the app's ability to accurately assess their knowledge. 2. Actor: Prospective students; event: Prospective students read negative reviews and hear negative word-of-mouth; observe: Prospective students are deterred from using the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Prospective students are deterred from using the app\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Prospective students are deterred from using the app\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-dbb7b0c651fc97187555",
+          "title": "Validate: Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustra",
+          "question_to_validate": "Under the supplied scenario \"Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustra\", how many of 10 completed controlled trials exhibit \"Ineffective use of the feature\" when testing the assumption \"Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.\"?",
+          "associated_trajectory_id": "b50_16_tutor_cards_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Ineffective use of the feature\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-dbb7b0c651fc97187555",
+            "target_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_3",
+            "title": "Proposed screening test: Students may struggle to navigate the app and understand how to use the adaptive study cards feature, leading to frustra",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Difficulty navigating the app; observe: Frustration and confusion. 2. Actor: Students; event: Inability to understand how to use the adaptive study cards feature; observe: Ineffective use of the feature. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Ineffective use of the feature\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Ineffective use of the feature\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-9f177cf15f84af3b1455",
+          "title": "Validate: The app's design may not be intuitive or user-friendly, leading to a negative user experience.",
+          "question_to_validate": "Under the supplied scenario \"The app's design may not be intuitive or user-friendly, leading to a negative user experience.\", how many of 10 completed controlled trials exhibit \"Frustration and abandonment of the app\" when testing the assumption \"Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.\"?",
+          "associated_trajectory_id": "b50_16_tutor_cards_prism_trajectory_6",
+          "critical_metric": "Trials exhibiting \"Frustration and abandonment of the app\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-9f177cf15f84af3b1455",
+            "target_assumption_id": "asm_b50_16_tutor_cards_c05cb7ff_h_3",
+            "title": "Proposed screening test: The app's design may not be intuitive or user-friendly, leading to a negative user experience.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Encountering a non-intuitive app design; observe: Difficulty using the app. 2. Actor: Students; event: Failing to find necessary features or functions; observe: Frustration and abandonment of the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Frustration and abandonment of the app\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Frustration and abandonment of the app\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_16_tutor_cards_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_16_tutor_cards_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_16_tutor_cards_prism_trajectory_5",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_16_tutor_cards_prism_trajectory_6",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_1423536f1852fb4bdbd25504",
+        "source_url": "https://www.amazon.com/dp/B00OYSK07C",
+        "title": "The locking mechanism broke after very little use.",
+        "exact_text": "The locking mechanism broke after very little use.  It is useless now but looks like new.  I then purchased a Bosch version and have used it continuously.  It cuts better than the Dremel and has lasted.  I used to think highly of Dremel products, but will buy other bands after this.  One more tool company down the drain.",
+        "content_hash": "ca04c518ff986d77bf5c15acb9ab16d0d55935b489954c57ccc89deb57b08542",
+        "fetched_at": "2026-12-08T15:49:51.952891Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_a4df534548e097df",
+        "source_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "exact_text": "l, I would guess that around 50% of students use ANKI actively, myself included. There are many features that make ANKI the perfect flashcard app for learning the endless amounts of facts we need to know in medical school. Pros Integrated spaced repetition — This is one of the best features of ANKI by FAR. If you do all your flashcards consistently, this is one of the most important More powerful — The power of ANKI lies in the statistics you can see with regards to your flashcards, the ability to customise it as much as you want and of course the integrated spaced repetition. Ability to install add-ons — For me, this is the one main reason why I could never imagine switching away from ANKI. There are so many things you can do that are impossible in all other flashcard apps. I’ve written a whole post about my top add ons for medical school, which you can see here. Easy to use offline — As someone who spends a lot of time on the London underground, I find this feature absolutely essential. It means that my flashcards are always accessible and I can study them anywhere and everywhere. This is vital as it means I can use ‘waiting time’ and commute time productively. Tags — Tags are especially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features",
+        "content_hash": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "fetched_at": "2026-12-08T15:49:43.281631Z",
+        "relevance_score": 0.68,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, offline",
+        "token_count": 326,
+        "source_domain": "alliedunin.medium.com"
+      },
+      {
+        "passage_id": "psg_af484c6a8714f681",
+        "source_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "exact_text": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+        "content_hash": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "fetched_at": "2026-12-08T15:49:43.282439Z",
+        "relevance_score": 0.54,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, sync",
+        "token_count": 331,
+        "source_domain": "alliedunin.medium.com"
+      },
+      {
+        "passage_id": "psg_d975735970fa5e44",
+        "source_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "exact_text": "nd is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a flashcard app with better design, there are many ways of customising your ANKI app too! Press enter or click to view image in full size Quizlet Quizlet is probably the most popular flashcard app out there! There are hundreds of resources avaliable within the app from certified teachers and other students. Pros Many different ways to study the same flashcard decks — Quizlet allows you to study the same deck of flashcards in multiple ways, including regular flashcards, quizzes, type the answer, multiple choice questions and even games! This can make studying a lot more fun and enjoyable! Clean and simple design — The design of Quizlet is definitely the best of the three apps on this list. The interface is clean and simple to avoid any distractions! Hundreds of pre-made decks — For me, the fact that Quizlet has so many decks made by other people avaliable is a huge benefit. It allows you to easily look up a topic you want to study and save time on making your own flashcard deck. Of course, you have to be careful as the information is not checked and there many be errors. Cons Free version is fairly restrictive — the paid version gives you a lot of additional features, including spaced",
+        "content_hash": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "fetched_at": "2026-12-08T15:49:43.283568Z",
+        "relevance_score": 0.38,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 324,
+        "source_domain": "alliedunin.medium.com"
+      },
+      {
+        "passage_id": "psg_af484c6a8714f681",
+        "source_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "exact_text": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+        "content_hash": "21b8dd1bf8aef98a0c3335f0fd96885bde7e96ea26bfdddcd98d15d0e6beecb9",
+        "fetched_at": "2026-12-08T15:50:08.436879Z",
+        "relevance_score": 0.54,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "alliedunin.medium.com"
+      },
+      {
+        "passage_id": "psg_af484c6a8714f681",
+        "source_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "exact_text": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+        "content_hash": "21b8dd1bf8aef98a0c3335f0fd96885bde7e96ea26bfdddcd98d15d0e6beecb9",
+        "fetched_at": "2026-12-08T15:50:22.358471Z",
+        "relevance_score": 0.54,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "alliedunin.medium.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_a8619520ba7ef50d",
+        "source_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "exact_text": ", you have to be careful as the information is not checked and there many be errors. Cons Free version is fairly restrictive — the paid version gives you a lot of additional features, including spaced repetition, the ability to incorporate your own pictures, the ability to remove ads and the possibility of creating diagram flashcards. This is one of the main reasons why Hard to customise your study sessions — When reviewing your flashcards there are two main ways to view them, either in the order you added them or in random order. Personally, I don’t like either option because they both mean you are reviewing cards that you know very well. Of course, with spaced repetition this is no longer the case, but this involves upgrading! Press enter or click to view image in full size Brainscape I had never heard of Brainscape before starting medical school, but since first year it has quickly become a favourite of mine. Although I definitely don’t use it as much as ANKI, I’ve found it very useful as a secondary resource. Many students in years above me have made their own flashcard decks on Brainscape, which they share with us younger years. This means that I don’t need to waste time on making my own resources and can instead focus on studying! Pros Integrated spaced repetition — In many ways, I prefer the spaced repetition in Brainscape to ANKI. It asks you to rate each card from 1 to",
+        "content_hash": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "fetched_at": "2026-12-08T15:49:43.284682Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Background",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": null,
+        "token_count": 323,
+        "source_domain": "alliedunin.medium.com"
+      },
+      {
+        "passage_id": "psg_c0bb075740e46dc1",
+        "source_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "exact_text": "Sitemap Open in app Sign up Sign in Get app Write Search Sign up Sign in ANKI Pros Cons Quizlet Pros Cons Brainscape Pros Cons Allie Dunin Medical student, writer, illustrator and content creator based in London. Learning Studying Productivity Memory Improvement Apps ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? Allie Dunin 6 min read · Aug 19, 2023 -- 6 Listen Share There is a huge debate between students about which flashcard app is the best to use. Almost all the other students that I know use flashcards as one of their main study tools, so finding the perfect app is vital! There are three main apps that I see commonly being used and having used all three myself, I thought it would be useful to write a post comparing the pros and cons of each app. Of course, these are all my personal opinions based on my experiences of using the apps and I definitely recommend you try them all out for yourself, but hopefully this post can help you to decide on which ones you might prefer! Press enter or click to view image in full size Photo by Iewek Gnos on Unsplash ANKI ANKI is probably the most popular app used by medical students, especially in the US. In my medical school, I would guess that around 50% of students use ANKI actively, myself included. There are many features that make ANKI the perfect flashcard app for learning the endless amounts of facts we need to k",
+        "content_hash": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "fetched_at": "2026-12-08T15:49:43.280741Z",
+        "relevance_score": 0.31,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 324,
+        "source_domain": "alliedunin.medium.com"
+      },
+      {
+        "passage_id": "psg_1097272c8b98c5f9",
+        "source_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "exact_text": "king my own resources and can instead focus on studying! Pros Integrated spaced repetition — In many ways, I prefer the spaced repetition in Brainscape to ANKI. It asks you to rate each card from 1 to 5 based on how well you knew the answer, which seems more intuitive to me than in ANKI where you answer with ‘Good’ or ‘Easy’ etc.. I also find it very satisfying to see the bar slowly fill in with more blue as you mark more cards as 5 i.e. you know them perfectly. Very user friendly — Brainscape is incredibly easy to use and there are no annoying ads disrupting your study sessions! It’s very nicely designed with bold colours, which makes it a joy to use! Many certified classes — Unlike ANKI and Quizlet, there are hundreds of classes that have been checked by professionals including a whole MCAT folder with many decks! Cons Expensive — although the free version is more than enough if you want to make and study your own flashcards, there are many additional features you can unlock with a premium account. If you decide that Brainscape is the best app for you, I would definitely recommend getting an upgrade on your account! Cannot archive decks — Usually I’m focusing on a few decks, but would still like to have previous ones for future reference. With the way Brainscape organises your decks, you have to scroll through your entire library to find the relevant ones! Press enter or clic",
+        "content_hash": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "fetched_at": "2026-12-08T15:49:43.285751Z",
+        "relevance_score": 0.3,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 326,
+        "source_domain": "alliedunin.medium.com"
+      },
+      {
+        "passage_id": "psg_981374d31ac8a140",
+        "source_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "exact_text": "would still like to have previous ones for future reference. With the way Brainscape organises your decks, you have to scroll through your entire library to find the relevant ones! Press enter or click to view image in full size Overall, I think that all three apps have certain cases in which they excel and others where they fall behind, so they are all worth a try! As a medical student, I would have to say that ANKI is definitely the one I would recommend to anyone studying a content-heavy course or one that is very visual! Instagram: https://www.instagram.com/notesbyallie/ Twitter: https://twitter.com/AllieDunin Medium: https://alliedunin.medium.com/ TikTok: https://www.tiktok.com/@notesbyallie Newsletter: alliedunin.substack.com Learning Studying Productivity Memory Improvement Apps -- -- 6 Written by Allie Dunin 32 followers ·43 following Medical student, writer, illustrator and content creator based in London. Help Status About Careers Press Blog Store Privacy Rules Terms Text to speech",
+        "content_hash": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "fetched_at": "2026-12-08T15:49:43.286540Z",
+        "relevance_score": 0.09,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 238,
+        "source_domain": "alliedunin.medium.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Lack of engagement with the app. Direct consequence: Students do not practice course material regularly",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Students experience inconsistent or inaccurate question difficulty. Direct consequence: Students lose trust in the app's assessment capabilities",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Students are unable to understand how the app adjusts question difficulty. Direct consequence: Students become skeptical of the app's ability to accurately assess their knowledge",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Prospective students read negative reviews and hear negative word-of-mouth. Direct consequence: Prospective students are deterred from using the app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Inability to understand how to use the adaptive study cards feature. Direct consequence: Ineffective use of the feature",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_6",
+        "step_number": 2,
+        "claim": "Failing to find necessary features or functions. Direct consequence: Frustration and abandonment of the app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Preference for other study methods or tools. Direct consequence: Students choose alternative study methods over the app",
+        "passage_id": "psg_a4df534548e097df",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses the features and benefits of ANKI, but does not mention students choosing alternative study methods over the app."
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Preference for other study methods or tools. Direct consequence: Students choose alternative study methods over the app",
+        "passage_id": "psg_af484c6a8714f681",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses the features and benefits of ANKI, but does not mention students choosing alternative study methods over the app."
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Difficulty navigating the app or accessing its features. Direct consequence: Students become frustrated and disengage from the app",
+        "passage_id": "psg_af484c6a8714f681",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions that ANKI's design is simple and functional, but does not discuss difficulty navigating the app or student frustration."
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Comparison to other study apps with more features or better design. Direct consequence: Students prefer alternative apps over the given app",
+        "passage_id": "psg_a4df534548e097df",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses the benefits of ANKI, but does not compare it to other study apps or mention student preference for alternative apps."
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Comparison to other study apps with more features or better design. Direct consequence: Students prefer alternative apps over the given app",
+        "passage_id": "psg_af484c6a8714f681",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions that some people complain about ANKI's design, but does not discuss comparison to other study apps or student preference for alternative apps."
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Students compare the app to other study tools with more transparent assessment methods. Direct consequence: Students perceive the app as less effective or less trustworthy",
+        "passage_id": "psg_af484c6a8714f681",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses the features and benefits of ANKI, but does not mention comparison to other study tools with more transparent assessment methods or student perception of the app's effectiveness or trustworthiness."
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Difficulty navigating the app. Direct consequence: Frustration and confusion",
+        "passage_id": "psg_af484c6a8714f681",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions that ANKI's design is simple and functional, but does not discuss difficulty navigating the app or student frustration and confusion."
+      },
+      {
+        "trajectory_id": "b50_16_tutor_cards_prism_trajectory_6",
+        "step_number": 1,
+        "claim": "Encountering a non-intuitive app design. Direct consequence: Difficulty using the app",
+        "passage_id": "psg_af484c6a8714f681",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions that some people complain about ANKI's design, but does not discuss the design being non-intuitive or difficulty using the app."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 3,
+    "analogous_evidence_count": 3,
+    "pool_queries": [
+      {
+        "query": "Adaptive Study Cards Students will consistently use the mobile app to practice course material.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Adaptive Study Cards Students will trust the app's ability to accurately assess their knowledge and adjust the difficulty of questions accordingly.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Adaptive Study Cards Students will be able to easily navigate the app and understand how to use the adaptive study cards feature.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_1423536f1852fb4bdbd25504",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B00OYSK07C",
+        "title_or_context": "The locking mechanism broke after very little use.",
+        "content": "The locking mechanism broke after very little use.  It is useless now but looks like new.  I then purchased a Bosch version and have used it continuously.  It cuts better than the Dremel and has lasted.  I used to think highly of Dremel products, but will buy other bands after this.  One more tool company down the drain.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "ef14f06d1ebf99a5",
+        "harvested_at": "2026-11-16T13:59:41.302258Z"
+      },
+      {
+        "id": "psg_af484c6a8714f681",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title_or_context": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "content": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.54,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "9a0b0aab80be01d0",
+        "harvested_at": "2026-12-08T15:49:43.286726Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_a4df534548e097df",
+        "query": "flashcard app user engagement complaints OR Anki Quizlet consistent use studies",
+        "requested_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "excerpt": "l, I would guess that around 50% of students use ANKI actively, myself included. There are many features that make ANKI the perfect flashcard app for learning the endless amounts of facts we need to know in medical school. Pros Integrated spaced repetition — This is one of the best features of ANKI by FAR. If you do all your flashcards consistently, this is one of the most important More powerful — The power of ANKI lies in the statistics you can see with regards to your flashcards, the ability to customise it as much as you want and of course the integrated spaced repetition. Ability to install add-ons — For me, this is the one main reason why I could never imagine switching away from ANKI. There are so many things you can do that are impossible in all other flashcard apps. I’ve written a whole post about my top add ons for medical school, which you can see here. Easy to use offline — As someone who spends a lot of time on the London underground, I find this feature absolutely essential. It means that my flashcards are always accessible and I can study them anywhere and everywhere. This is vital as it means I can use ‘waiting time’ and commute time productively. Tags — Tags are especially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features",
+        "fetched_at": "2026-12-08T15:49:43.281631+00:00",
+        "text_sha256": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_af484c6a8714f681",
+        "query": "flashcard app user engagement complaints OR Anki Quizlet consistent use studies",
+        "requested_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "excerpt": "pecially useful if you have a lot of cards and want to be able to find information fast. I would recommend using tags for topics, rather than question type Custom study — This is yet another features that proves how powerful ANKI is! Custom study allows you to filter your decks to increase your new card limit, review ahead, preview new cards or study by card state or tag! Pre-made decks — Although it is usually better to make your own flashcards, the ability to easily import someone else’s flashcards is amazing! It also makes it incredibly simple to share your resources with your friends — sharing is caring! Cons iOS app price — Many students are put off by the price of the iOS app as it is definitely not cheap! However, I would say that it was one of the best purchases I made during medical school — far more valuable than any textbook I bought. Need to remember to sync — This isn’t a huge con for me anymore because I’ve become used to syncing my ANKI account on whatever device I am as soon as I am finished with my flashcards, but it is definitely something that takes some getting used to! Not the prettiest design — Many people complain about the design of ANKI. It is very simple and is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a",
+        "fetched_at": "2026-12-08T15:49:43.282439+00:00",
+        "text_sha256": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_d975735970fa5e44",
+        "query": "flashcard app user engagement complaints OR Anki Quizlet consistent use studies",
+        "requested_url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "url": "https://alliedunin.medium.com/anki-vs-quizlet-vs-brainscape-which-flashcard-app-is-the-best-570f2d3d176f",
+        "title": "[Direct] Medium ANKI vs. Quizlet vs. Brainscape: Which flashcard app is the best? | by Allie Dunin | Medium",
+        "excerpt": "nd is designed for functionality, rather than to look nice. For me, this isn’t a huge con. In fact, I find that the simple design allows me to focus more when studying! For those of you that prefer a flashcard app with better design, there are many ways of customising your ANKI app too! Press enter or click to view image in full size Quizlet Quizlet is probably the most popular flashcard app out there! There are hundreds of resources avaliable within the app from certified teachers and other students. Pros Many different ways to study the same flashcard decks — Quizlet allows you to study the same deck of flashcards in multiple ways, including regular flashcards, quizzes, type the answer, multiple choice questions and even games! This can make studying a lot more fun and enjoyable! Clean and simple design — The design of Quizlet is definitely the best of the three apps on this list. The interface is clean and simple to avoid any distractions! Hundreds of pre-made decks — For me, the fact that Quizlet has so many decks made by other people avaliable is a huge benefit. It allows you to easily look up a topic you want to study and save time on making your own flashcard deck. Of course, you have to be careful as the information is not checked and there many be errors. Cons Free version is fairly restrictive — the paid version gives you a lot of additional features, including spaced",
+        "fetched_at": "2026-12-08T15:49:43.283568+00:00",
+        "text_sha256": "ccdf0933de65559490838b03e57c5acf836a6c4be21e3f4a25641743c5b1dcc7",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "flashcard app user engagement complaints OR Anki Quizlet consistent use studies",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "adaptive study card app consistent use reviews OR complaints OR studies",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Students will consistently use the mobile app to practice course material. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.reddit.com/r/studentsph/comments/1an95hc/what_app_or_flashcards_or_site_do_you_use_for/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

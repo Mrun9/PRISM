@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_34_used_electronics",
+  "product_name": "Used Electronics Exchange",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_34_used_electronics\", \"risks\": [{\"rank\": 1, \"title\": \"Condition report does not reflect item at time of delivery\", \"trigger\": \"A device is damaged during shipment or the seller ships a different device than the one diagnostics were run on\", \"mechanism\": \"The condition report captures hardware state at listing time, not at delivery; shipping can cause physical damage not covered by the diagnostic snapshot; without a tamper-evident or serial-number-matched verification step, sellers can run diagnostics on a working unit and ship a different one\", \"user_or_operator_consequence\": \"Buyer receives a device that does not match the described condition; buyer initiates a dispute; operator must adjudicate without ground-truth evidence linking the shipped device to the condition report\", \"assumptions\": [\"The diagnostic tool captures hardware metrics but does not cryptographically bind results to a device serial number that is verified at delivery\"], \"validation_test\": \"List a device with clean diagnostics, then ship a different device of the same model in poor condition; observe whether the dispute flow can establish that the wrong device was sent and whether the buyer recovers funds\"}, {\"rank\": 2, \"title\": \"Battery degradation between listing and delivery voids key condition claim\", \"trigger\": \"A battery that tests at 85% capacity at listing degrades significantly before the device ships, or the return window is too short to detect slow-emerging degradation\", \"mechanism\": \"The brief explicitly notes that batteries may degrade after listing; battery health is typically the most consequential condition factor for used laptops; if the platform fixes the diagnostic snapshot at listing time without a re-check before shipping, buyers receive a device worse than described\", \"user_or_operator_consequence\": \"Buyer's device runs for fewer hours than the listed battery health implied; buyer attempts a return but the return window may have closed; seller has already received payment\", \"assumptions\": [\"The diagnostic is run once at listing without a mandatory re-run immediately before shipment\"], \"validation_test\": \"List ten devices with marginal batteries (70–80% capacity), wait 30 days before shipping, then re-run diagnostics at shipment and compare to the original listing; measure the percentage that degraded beyond a meaningful threshold and whether buyers were informed\"}, {\"rank\": 3, \"title\": \"Escrow release before buyer has sufficient time to test\", \"trigger\": \"The return window is too short for a buyer to discover intermittent hardware faults (e.g., thermal throttling, intermittent GPU artifacts, Wi-Fi disconnects under load)\", \"mechanism\": \"Many hardware defects only manifest under sustained use or specific conditions; a short return window (e.g., 48–72 hours) may expire before the buyer has used the device enough to detect the problem, causing funds to release to the seller\", \"user_or_operator_consequence\": \"Buyer is stuck with a defective device after escrow release; seller has been paid for a misrepresented product; operator faces negative reviews and potential regulatory scrutiny around consumer protection\", \"assumptions\": [\"The return window is a fixed calendar-day period that begins at delivery rather than at first confirmed use\"], \"validation_test\": \"Purchase a device with a known intermittent fault; record how many hours of use are required to reproduce the fault reliably, and compare that to the return window duration to determine whether the fault would typically surface before the window closes\"}, {\"rank\": 4, \"title\": \"Diagnostic tool incompatibility with certain device models or operating systems\", \"trigger\": \"A seller submits a device running a non-standard OS, with a locked BIOS, or of a model the diagnostic software does not support\", \"mechanism\": \"The brief lists 'diagnostic compatibility' as a critical dependency for the condition report; incompatible devices either generate no report or a partial one; sellers of incompatible devices may still list and sell without a valid condition report, removing the platform's core trust signal\", \"user_or_operator_consequence\": \"Buyer purchases a device without a reliable condition assessment; defects are discovered post-delivery; operator cannot enforce the same quality standard across all listings, creating an uneven trust environment\", \"assumptions\": [\"The platform requires a condition report to list but does not block listings where the diagnostic run is incomplete due to compatibility failure\"], \"validation_test\": \"Attempt to list devices running Linux, ChromeOS, and a locked-BIOS enterprise image; record whether the diagnostic tool produces a complete report for each and whether the platform allows or blocks the listing if the report is absent or partial\"}, {\"rank\": 5, \"title\": \"Cross-region shipment complicates dispute resolution and return logistics\", \"trigger\": \"A buyer and seller are in different regions or countries, making a return economically impractical or legally complex\", \"mechanism\": \"The brief notes that shipments cross regions; return shipping costs for a laptop may be substantial; import duties, customs delays, or carrier restrictions can make a return infeasible within the return window; the buyer may be unable to return the device even with a valid dispute\", \"user_or_operator_consequence\": \"Buyer cannot afford or cannot logistically complete a return; dispute is resolved against the buyer by default; seller retains payment for a misrepresented device; operator faces chargebacks from payment processor\", \"assumptions\": [\"The platform permits cross-region transactions without restricting the dispute or return process to account for shipping practicality\"], \"validation_test\": \"Initiate a cross-region transaction with a device that qualifies for a return; attempt to complete the return within the window and measure total return shipping cost as a percentage of purchase price, and whether customs delays caused the window to expire before the item was received back\"}]}",
+  "parsed_json": {
+    "product_id": "b50_34_used_electronics",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Condition report does not reflect item at time of delivery",
+        "trigger": "A device is damaged during shipment or the seller ships a different device than the one diagnostics were run on",
+        "mechanism": "The condition report captures hardware state at listing time, not at delivery; shipping can cause physical damage not covered by the diagnostic snapshot; without a tamper-evident or serial-number-matched verification step, sellers can run diagnostics on a working unit and ship a different one",
+        "user_or_operator_consequence": "Buyer receives a device that does not match the described condition; buyer initiates a dispute; operator must adjudicate without ground-truth evidence linking the shipped device to the condition report",
+        "assumptions": [
+          "The diagnostic tool captures hardware metrics but does not cryptographically bind results to a device serial number that is verified at delivery"
+        ],
+        "validation_test": "List a device with clean diagnostics, then ship a different device of the same model in poor condition; observe whether the dispute flow can establish that the wrong device was sent and whether the buyer recovers funds"
+      },
+      {
+        "rank": 2,
+        "title": "Battery degradation between listing and delivery voids key condition claim",
+        "trigger": "A battery that tests at 85% capacity at listing degrades significantly before the device ships, or the return window is too short to detect slow-emerging degradation",
+        "mechanism": "The brief explicitly notes that batteries may degrade after listing; battery health is typically the most consequential condition factor for used laptops; if the platform fixes the diagnostic snapshot at listing time without a re-check before shipping, buyers receive a device worse than described",
+        "user_or_operator_consequence": "Buyer's device runs for fewer hours than the listed battery health implied; buyer attempts a return but the return window may have closed; seller has already received payment",
+        "assumptions": [
+          "The diagnostic is run once at listing without a mandatory re-run immediately before shipment"
+        ],
+        "validation_test": "List ten devices with marginal batteries (70–80% capacity), wait 30 days before shipping, then re-run diagnostics at shipment and compare to the original listing; measure the percentage that degraded beyond a meaningful threshold and whether buyers were informed"
+      },
+      {
+        "rank": 3,
+        "title": "Escrow release before buyer has sufficient time to test",
+        "trigger": "The return window is too short for a buyer to discover intermittent hardware faults (e.g., thermal throttling, intermittent GPU artifacts, Wi-Fi disconnects under load)",
+        "mechanism": "Many hardware defects only manifest under sustained use or specific conditions; a short return window (e.g., 48–72 hours) may expire before the buyer has used the device enough to detect the problem, causing funds to release to the seller",
+        "user_or_operator_consequence": "Buyer is stuck with a defective device after escrow release; seller has been paid for a misrepresented product; operator faces negative reviews and potential regulatory scrutiny around consumer protection",
+        "assumptions": [
+          "The return window is a fixed calendar-day period that begins at delivery rather than at first confirmed use"
+        ],
+        "validation_test": "Purchase a device with a known intermittent fault; record how many hours of use are required to reproduce the fault reliably, and compare that to the return window duration to determine whether the fault would typically surface before the window closes"
+      },
+      {
+        "rank": 4,
+        "title": "Diagnostic tool incompatibility with certain device models or operating systems",
+        "trigger": "A seller submits a device running a non-standard OS, with a locked BIOS, or of a model the diagnostic software does not support",
+        "mechanism": "The brief lists 'diagnostic compatibility' as a critical dependency for the condition report; incompatible devices either generate no report or a partial one; sellers of incompatible devices may still list and sell without a valid condition report, removing the platform's core trust signal",
+        "user_or_operator_consequence": "Buyer purchases a device without a reliable condition assessment; defects are discovered post-delivery; operator cannot enforce the same quality standard across all listings, creating an uneven trust environment",
+        "assumptions": [
+          "The platform requires a condition report to list but does not block listings where the diagnostic run is incomplete due to compatibility failure"
+        ],
+        "validation_test": "Attempt to list devices running Linux, ChromeOS, and a locked-BIOS enterprise image; record whether the diagnostic tool produces a complete report for each and whether the platform allows or blocks the listing if the report is absent or partial"
+      },
+      {
+        "rank": 5,
+        "title": "Cross-region shipment complicates dispute resolution and return logistics",
+        "trigger": "A buyer and seller are in different regions or countries, making a return economically impractical or legally complex",
+        "mechanism": "The brief notes that shipments cross regions; return shipping costs for a laptop may be substantial; import duties, customs delays, or carrier restrictions can make a return infeasible within the return window; the buyer may be unable to return the device even with a valid dispute",
+        "user_or_operator_consequence": "Buyer cannot afford or cannot logistically complete a return; dispute is resolved against the buyer by default; seller retains payment for a misrepresented device; operator faces chargebacks from payment processor",
+        "assumptions": [
+          "The platform permits cross-region transactions without restricting the dispute or return process to account for shipping practicality"
+        ],
+        "validation_test": "Initiate a cross-region transaction with a device that qualifies for a return; attempt to complete the return within the window and measure total return shipping cost as a percentage of purchase price, and whether customs delays caused the window to expire before the item was received back"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_31_35",
+    "batch_product_ids": [
+      "b50_31_tool_rental",
+      "b50_32_food_rescue",
+      "b50_33_repair_booking",
+      "b50_34_used_electronics",
+      "b50_35_childcare_exchange"
+    ],
+    "source_name": "Pasted text(20261208-152106).txt",
+    "library_file_id": "libfile_cd01c10451d48191a59aefb343386732",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_31_35.json",
+    "source_snapshot_sha256": "7ac804d29fb8ebe3de1b5cd83158c0b1d640ced92c44ab327fdbd519db3c1036",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

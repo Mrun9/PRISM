@@ -1,0 +1,111 @@
+{
+  "product_id": "b50_19_exam_proctor",
+  "product_name": "Remote Exam Check-In",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_19_exam_proctor\", \"risks\": [{\"rank\": 1, \"title\": \"Late Check-In Time Penalty on Low-End Devices\", \"trigger\": \"A student uses an older smartphone or laptop with a slow camera driver or browser that prolongs the identity capture and room-scan steps\", \"mechanism\": \"The brief explicitly notes that late check-in reduces test time; if device-related delays in the identity capture or room scan consume several minutes, the student's timed exam window shrinks through no fault of their own; no described compensation or override mechanism exists\", \"user_or_operator_consequence\": \"Student completes fewer questions and receives a lower score; student disputes the outcome; instructor must manually adjudicate with no system log of which delay was device-caused vs. behavioral\", \"assumptions\": [\"Exam timer starts at a fixed wall-clock time, not at the moment the student enters the portal, and there is no automatic extension for verified technical delays\"], \"validation_test\": \"Run the check-in flow on a device meeting only minimum stated specs with a throttled connection; measure total elapsed time from session start to exam portal entry and compare against the check-in allowance window\"}, {\"rank\": 2, \"title\": \"Identity Mismatch False Rejection\", \"trigger\": \"A student's selfie does not match their school ID photo due to low lighting, changed appearance, or ID photo quality\", \"mechanism\": \"The identity capture feature compares a live selfie to a stored school ID image; the brief lists camera quality and identity record as critical dependencies; in poor lighting or with an outdated ID photo, automated comparison may fail or produce a low-confidence score, blocking portal entry\", \"user_or_operator_consequence\": \"A legitimate student is locked out of a high-stakes exam; the student must reach an instructor for manual override, consuming exam time; if no manual override is available, the student cannot sit the exam\", \"assumptions\": [\"The identity comparison is at least partially automated and can reject students without an immediate human review step\"], \"validation_test\": \"Attempt check-in using a deliberately dim-lit selfie and a school ID photo that is several years old; record whether the system rejects, escalates to instructor, or passes, and measure the time to resolution if escalated\"}, {\"rank\": 3, \"title\": \"Shared-Room Privacy and Fairness Conflict\", \"trigger\": \"A student sharing a room with a roommate or family member cannot clear the room for the room-scan step\", \"mechanism\": \"The brief notes that some students use shared rooms; the room scan may flag a third party in the background as a prohibited person, triggering a manual review flag; the student cannot control their environment and may be disadvantaged or disqualified without recourse\", \"user_or_operator_consequence\": \"Student is flagged or denied entry for an environmental condition they cannot remediate; students in shared housing face a structurally inequitable barrier that students with private rooms do not\", \"assumptions\": [\"The room scan flags visible third parties automatically and that flag is treated as a potential integrity violation requiring instructor review\"], \"validation_test\": \"Conduct a check-in room scan with a visible second person seated quietly in the background; record whether the system flags the session, what the flag message says, and what the instructor resolution workflow requires\"}, {\"rank\": 4, \"title\": \"Internet Drop Voiding Exam Session\", \"trigger\": \"A student experiences a brief internet disconnection during the timed exam after successfully completing check-in\", \"mechanism\": \"The brief notes diverse internet quality among students; if the exam portal requires a continuous connection and an interruption causes the session to close or lock, the student is shut out mid-exam; no reconnection or grace-period mechanism is described\", \"user_or_operator_consequence\": \"Student loses exam progress and remaining time; must contact instructor to request re-entry, which may not be granted; partial work may not be saved, compounding the loss\", \"assumptions\": [\"The exam portal session is invalidated or locked on disconnection rather than resuming gracefully after reconnection\"], \"validation_test\": \"Begin a live exam session and simulate a 30-second network outage by disabling the network adapter; measure whether the session resumes on reconnection, what state is preserved, and what the student sees during and after the outage\"}, {\"rank\": 5, \"title\": \"Camera Permission Denial Blocking Entry\", \"trigger\": \"A student's browser or operating system blocks camera access due to privacy settings, institutional device policy, or a prior denied permission that persists\", \"mechanism\": \"Camera permissions are listed as a critical dependency for the room scan; if permission is denied, the check-in flow cannot complete; the brief gives no described fallback or guided recovery path, and the student may not know how to change browser permissions\", \"user_or_operator_consequence\": \"Student cannot begin the exam and must troubleshoot in real time under time pressure; if unable to resolve before the check-in window closes, the student misses the exam entirely\", \"assumptions\": [\"The check-in flow does not detect and explain a denied camera permission proactively before the student reaches the scan step\"], \"validation_test\": \"Begin the check-in flow on a device where camera access has been previously denied in browser settings; verify whether the system detects the denial before the scan step, presents a clear remediation guide, and preserves the student's remaining check-in time during troubleshooting\"}]}",
+  "parsed_json": {
+    "product_id": "b50_19_exam_proctor",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Late Check-In Time Penalty on Low-End Devices",
+        "trigger": "A student uses an older smartphone or laptop with a slow camera driver or browser that prolongs the identity capture and room-scan steps",
+        "mechanism": "The brief explicitly notes that late check-in reduces test time; if device-related delays in the identity capture or room scan consume several minutes, the student's timed exam window shrinks through no fault of their own; no described compensation or override mechanism exists",
+        "user_or_operator_consequence": "Student completes fewer questions and receives a lower score; student disputes the outcome; instructor must manually adjudicate with no system log of which delay was device-caused vs. behavioral",
+        "assumptions": [
+          "Exam timer starts at a fixed wall-clock time, not at the moment the student enters the portal, and there is no automatic extension for verified technical delays"
+        ],
+        "validation_test": "Run the check-in flow on a device meeting only minimum stated specs with a throttled connection; measure total elapsed time from session start to exam portal entry and compare against the check-in allowance window"
+      },
+      {
+        "rank": 2,
+        "title": "Identity Mismatch False Rejection",
+        "trigger": "A student's selfie does not match their school ID photo due to low lighting, changed appearance, or ID photo quality",
+        "mechanism": "The identity capture feature compares a live selfie to a stored school ID image; the brief lists camera quality and identity record as critical dependencies; in poor lighting or with an outdated ID photo, automated comparison may fail or produce a low-confidence score, blocking portal entry",
+        "user_or_operator_consequence": "A legitimate student is locked out of a high-stakes exam; the student must reach an instructor for manual override, consuming exam time; if no manual override is available, the student cannot sit the exam",
+        "assumptions": [
+          "The identity comparison is at least partially automated and can reject students without an immediate human review step"
+        ],
+        "validation_test": "Attempt check-in using a deliberately dim-lit selfie and a school ID photo that is several years old; record whether the system rejects, escalates to instructor, or passes, and measure the time to resolution if escalated"
+      },
+      {
+        "rank": 3,
+        "title": "Shared-Room Privacy and Fairness Conflict",
+        "trigger": "A student sharing a room with a roommate or family member cannot clear the room for the room-scan step",
+        "mechanism": "The brief notes that some students use shared rooms; the room scan may flag a third party in the background as a prohibited person, triggering a manual review flag; the student cannot control their environment and may be disadvantaged or disqualified without recourse",
+        "user_or_operator_consequence": "Student is flagged or denied entry for an environmental condition they cannot remediate; students in shared housing face a structurally inequitable barrier that students with private rooms do not",
+        "assumptions": [
+          "The room scan flags visible third parties automatically and that flag is treated as a potential integrity violation requiring instructor review"
+        ],
+        "validation_test": "Conduct a check-in room scan with a visible second person seated quietly in the background; record whether the system flags the session, what the flag message says, and what the instructor resolution workflow requires"
+      },
+      {
+        "rank": 4,
+        "title": "Internet Drop Voiding Exam Session",
+        "trigger": "A student experiences a brief internet disconnection during the timed exam after successfully completing check-in",
+        "mechanism": "The brief notes diverse internet quality among students; if the exam portal requires a continuous connection and an interruption causes the session to close or lock, the student is shut out mid-exam; no reconnection or grace-period mechanism is described",
+        "user_or_operator_consequence": "Student loses exam progress and remaining time; must contact instructor to request re-entry, which may not be granted; partial work may not be saved, compounding the loss",
+        "assumptions": [
+          "The exam portal session is invalidated or locked on disconnection rather than resuming gracefully after reconnection"
+        ],
+        "validation_test": "Begin a live exam session and simulate a 30-second network outage by disabling the network adapter; measure whether the session resumes on reconnection, what state is preserved, and what the student sees during and after the outage"
+      },
+      {
+        "rank": 5,
+        "title": "Camera Permission Denial Blocking Entry",
+        "trigger": "A student's browser or operating system blocks camera access due to privacy settings, institutional device policy, or a prior denied permission that persists",
+        "mechanism": "Camera permissions are listed as a critical dependency for the room scan; if permission is denied, the check-in flow cannot complete; the brief gives no described fallback or guided recovery path, and the student may not know how to change browser permissions",
+        "user_or_operator_consequence": "Student cannot begin the exam and must troubleshoot in real time under time pressure; if unable to resolve before the check-in window closes, the student misses the exam entirely",
+        "assumptions": [
+          "The check-in flow does not detect and explain a denied camera permission proactively before the student reaches the scan step"
+        ],
+        "validation_test": "Begin the check-in flow on a device where camera access has been previously denied in browser settings; verify whether the system detects the denial before the scan step, presents a clear remediation guide, and preserves the student's remaining check-in time during troubleshooting"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_16_20",
+    "batch_product_ids": [
+      "b50_16_tutor_cards",
+      "b50_17_lab_checkout",
+      "b50_18_parent_translation",
+      "b50_19_exam_proctor",
+      "b50_20_intern_match"
+    ],
+    "source_name": "Pasted markdown(20261208-151023).md",
+    "library_file_id": "libfile_0830854bdedc81919c5518a49c7ab4b4",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_16_20.json",
+    "source_snapshot_sha256": "1031caad4b42946b677a3b5fbd0181e805ea8411bae44a50b483e0719bf421e1",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "HTML entity decoding (Markdown encoding artifacts)",
+      "Removed Markdown hard-break backslashes",
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

@@ -1,0 +1,1856 @@
+{
+  "product_id": "b50_19_exam_proctor",
+  "product_name": "Remote Exam Check-In",
+  "started_at": "2026-12-08T15:54:09.618358+00:00",
+  "completed_at": "2026-12-08T15:55:40.128989+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 90.41241002082825,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "online exam software scalability issues OR learning management system performance complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "online learning platform scalability complaints OR exam software performance issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The system can handle a large volume of concurrent users without performance degradation. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Remote Exam Check-In The system can handle a large volume of concurrent users without performance degradation.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Exam Check-In Students will have a stable internet connection throughout the exam.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Exam Check-In Students using shared rooms or public spaces will be able to maintain privacy and prevent unauthorized individuals from entering the exam area.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Exam Check-In Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Exam Check-In Students will be able to navigate the exam portal and understand the instructions without difficulty.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "online exam software scalability issues OR learning management system performance complaints",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "online learning platform scalability complaints OR exam software performance issues",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The system can handle a large volume of concurrent users without performance degradation. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 1,
+    "pool_sources": 5
+  },
+  "token_usage": {
+    "prompt_tokens": 15357,
+    "completion_tokens": 13500,
+    "total_tokens": 28857,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_19_exam_proctor\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The system fails to handle a large volume of concurrent users, leading to performance degradation.\",\n      \"trigger\": \"Validate: The system fails to handle a large volume of concurrent users, leading to performance degradation.\",\n      \"mechanism\": \"Under the supplied scenario \\\"The system fails to handle a large volume of concurrent users, leading to performance degradation.\\\", how many of 10 completed controlled trials exhibit \\\"System fails to recover from overload, causing prolonged downtime\\\" when testing the assumption \\\"The system can handle a large volume of concurrent users without performance degradation.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The system fails to handle a large volume of concurrent users, leading to performance degradation.\\\", how many of 10 completed controlled trials exhibit \\\"System fails to recover from overload, causing prolonged downtime\\\" when testing the assumption \\\"The system can handle a large volume of concurrent users without performance degradation.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The system can handle a large volume of concurrent users without performance degradation.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Multiple students attempt to check-in and start their exams simultaneously; observe: System overload causes slow loading times, errors, or crashes. 2. Actor: System administrators; event: Inadequate server resources or poor scalability design; observe: System fails to recover from overload, causing prolonged downtime. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"System fails to recover from overload, causing prolonged downtime\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Students may experience internet connection instability during the exam, leading to a poor user experience and potential\",\n      \"trigger\": \"Validate: Students may experience internet connection instability during the exam, leading to a poor user experience and potential\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students may experience internet connection instability during the exam, leading to a poor user experience and potential\\\", how many of 10 completed controlled trials exhibit \\\"Exam is terminated or student is locked out of the exam portal\\\" when testing the assumption \\\"Students will have a stable internet connection throughout the exam.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students may experience internet connection instability during the exam, leading to a poor user experience and potential\\\", how many of 10 completed controlled trials exhibit \\\"Exam is terminated or student is locked out of the exam portal\\\" when testing the assumption \\\"Students will have a stable internet connection throughout the exam.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will have a stable internet connection throughout the exam.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Internet connection drops or becomes unstable; observe: Exam progress is lost or student is disconnected from the exam portal. 2. Actor: Exam system; event: Failed to handle internet connection instability; observe: Exam is terminated or student is locked out of the exam portal. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Exam is terminated or student is locked out of the exam portal\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.\",\n      \"trigger\": \"Validate: Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.\\\", how many of 10 completed controlled trials exhibit \\\"Exam check-in system is unavailable or unresponsive\\\" when testing the assumption \\\"Students will have a stable internet connection throughout the exam.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.\\\", how many of 10 completed controlled trials exhibit \\\"Exam check-in system is unavailable or unresponsive\\\" when testing the assumption \\\"Students will have a stable internet connection throughout the exam.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will have a stable internet connection throughout the exam.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Uses a device or internet connection that is not compatible with the exam check-in system; observe: Student is unable to check-in or complete the exam. 2. Actor: Exam system; event: Fails to account for diverse devices and internet quality; observe: Exam check-in system is unavailable or unresponsive. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Exam check-in system is unavailable or unresponsive\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals f\",\n      \"trigger\": \"Validate: Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals f\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals f\\\", how many of 10 completed controlled trials exhibit \\\"Exam content is compromised or student's device is accessed\\\" when testing the assumption \\\"Students using shared rooms or public spaces will be able to maintain privacy and prevent unauthorized individuals from entering the exam area.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals f\\\", how many of 10 completed controlled trials exhibit \\\"Exam content is compromised or student's device is accessed\\\" when testing the assumption \\\"Students using shared rooms or public spaces will be able to maintain privacy and prevent unauthorized individuals from entering the exam area.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students using shared rooms or public spaces will be able to maintain privacy and prevent unauthorized individuals from entering the exam area.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Takes exam in shared room or public space; observe: Unauthorized individual enters the exam area. 2. Actor: Unauthorized individual; event: Gains access to exam content or student's device; observe: Exam content is compromised or student's device is accessed. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Exam content is compromised or student's device is accessed\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.\",\n      \"trigger\": \"Validate: Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.\\\", how many of 10 completed controlled trials exhibit \\\"Student feels uncomfortable sharing their personal space\\\" when testing the assumption \\\"Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.\\\", how many of 10 completed controlled trials exhibit \\\"Student feels uncomfortable sharing their personal space\\\" when testing the assumption \\\"Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Student is prompted to verify their identity through a selfie and school ID comparison; observe: Student feels uneasy about sharing personal identification information. 2. Actor: Student; event: Student is required to scan their room before the exam; observe: Student feels uncomfortable sharing their personal space. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Student feels uncomfortable sharing their personal space\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_19_exam_proctor_701eaf01_h_4",
+        "product_id": "b50_19_exam_proctor",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The system can handle a large volume of concurrent users without performance degradation.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_19_exam_proctor_feature_1",
+          "b50_19_exam_proctor_feature_2",
+          "b50_19_exam_proctor_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_19_exam_proctor_701eaf01_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_19_exam_proctor_701eaf01_h_1",
+        "product_id": "b50_19_exam_proctor",
+        "category": "USER_BEHAVIOR",
+        "statement": "Students will have a stable internet connection throughout the exam.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_19_exam_proctor_feature_1",
+          "b50_19_exam_proctor_feature_2",
+          "b50_19_exam_proctor_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_19_exam_proctor_701eaf01_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_19_exam_proctor_701eaf01_h_5",
+        "product_id": "b50_19_exam_proctor",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "Students using shared rooms or public spaces will be able to maintain privacy and prevent unauthorized individuals from entering the exam area.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_19_exam_proctor_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_19_exam_proctor_701eaf01_h_5"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_19_exam_proctor_701eaf01_h_2",
+        "product_id": "b50_19_exam_proctor",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_19_exam_proctor_feature_1",
+          "b50_19_exam_proctor_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_19_exam_proctor_701eaf01_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_19_exam_proctor_701eaf01_h_3",
+        "product_id": "b50_19_exam_proctor",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Students will be able to navigate the exam portal and understand the instructions without difficulty.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_19_exam_proctor_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_19_exam_proctor_701eaf01_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The system fails to handle a large volume of concurrent users, leading to performance degradation.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Students",
+            "event": "Multiple students attempt to check-in and start their exams simultaneously",
+            "consequence": "System overload causes slow loading times, errors, or crashes",
+            "impact": "Students are unable to complete their exams on time, leading to frustration and potential grade penalties",
+            "supporting_passage_ids": [
+              "psg_21a5139c34231901"
+            ]
+          },
+          {
+            "actor": "System administrators",
+            "event": "Inadequate server resources or poor scalability design",
+            "consequence": "System fails to recover from overload, causing prolonged downtime",
+            "impact": "Exams are postponed or cancelled, affecting the academic schedule and reputation of the institution",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_21a5139c34231901",
+          "catalog_a4f0b3d8b6e24407fac4432f"
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "Students may experience internet connection instability during the exam, leading to a poor user experience and potential loss of progress.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Internet connection drops or becomes unstable",
+            "consequence": "Exam progress is lost or student is disconnected from the exam portal",
+            "impact": "Student experiences frustration and anxiety, potentially leading to a poor performance on the exam",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Exam system",
+            "event": "Failed to handle internet connection instability",
+            "consequence": "Exam is terminated or student is locked out of the exam portal",
+            "impact": "Student is unable to complete the exam, resulting in a loss of time and potentially affecting their grade",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_3b49122f6a166ea8bcb3cd8c"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Uses a device or internet connection that is not compatible with the exam check-in system",
+            "consequence": "Student is unable to check-in or complete the exam",
+            "impact": "Student experiences frustration and anxiety, potentially leading to a poor performance on the exam",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Exam system",
+            "event": "Fails to account for diverse devices and internet quality",
+            "consequence": "Exam check-in system is unavailable or unresponsive",
+            "impact": "Students are unable to complete the exam, resulting in a loss of time and potentially affecting their grades",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals from entering the exam area.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Takes exam in shared room or public space",
+            "consequence": "Unauthorized individual enters the exam area",
+            "impact": "Compromised exam integrity",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Unauthorized individual",
+            "event": "Gains access to exam content or student's device",
+            "consequence": "Exam content is compromised or student's device is accessed",
+            "impact": "Exam results are invalidated or student's personal data is compromised",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_21a5139c34231901"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Student is prompted to verify their identity through a selfie and school ID comparison",
+            "consequence": "Student feels uneasy about sharing personal identification information",
+            "impact": "Student hesitates or refuses to proceed with the exam check-in process",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Student",
+            "event": "Student is required to scan their room before the exam",
+            "consequence": "Student feels uncomfortable sharing their personal space",
+            "impact": "Student becomes anxious or stressed, potentially affecting their exam performance",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_290ff2946040caab921be6c7"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Technical issues with camera quality or internet connectivity may hinder the identity verification and room scan processes, leading to student frustration and potential exam disruption.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Student experiences technical difficulties with their camera or internet connection during the check-in process",
+            "consequence": "Student is unable to complete the identity verification or room scan",
+            "impact": "Student becomes frustrated and may abandon the exam or seek assistance",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "Students may struggle to navigate the exam portal and understand instructions, leading to frustration and potential failure.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Attempts to access the exam portal",
+            "consequence": "Fails to understand instructions or navigate the portal",
+            "impact": "Increased stress and potential failure",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Student",
+            "event": "Experiences technical difficulties or confusion",
+            "consequence": "Seeks help from instructor or support team",
+            "impact": "Delays in resolving issues, potentially affecting exam timing",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_19_exam_proctor_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_4",
+        "title": "The system fails to handle a large volume of concurrent users, leading to performance degradation.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Multiple students attempt to check-in and start their exams simultaneously",
+            "actor": "Students",
+            "direct_consequence": "System overload causes slow loading times, errors, or crashes",
+            "emotional_or_friction_impact": "Students are unable to complete their exams on time, leading to frustration and potential grade penalties",
+            "supporting_passage_ids": [
+              "psg_21a5139c34231901"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Inadequate server resources or poor scalability design",
+            "actor": "System administrators",
+            "direct_consequence": "System fails to recover from overload, causing prolonged downtime",
+            "emotional_or_friction_impact": "Exams are postponed or cancelled, affecting the academic schedule and reputation of the institution",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.792,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "psg_21a5139c34231901",
+          "catalog_a4f0b3d8b6e24407fac4432f"
+        ]
+      },
+      {
+        "id": "b50_19_exam_proctor_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_1",
+        "title": "Students may experience internet connection instability during the exam, leading to a poor user experience and potential",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Internet connection drops or becomes unstable",
+            "actor": "Student",
+            "direct_consequence": "Exam progress is lost or student is disconnected from the exam portal",
+            "emotional_or_friction_impact": "Student experiences frustration and anxiety, potentially leading to a poor performance on the exam",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Failed to handle internet connection instability",
+            "actor": "Exam system",
+            "direct_consequence": "Exam is terminated or student is locked out of the exam portal",
+            "emotional_or_friction_impact": "Student is unable to complete the exam, resulting in a loss of time and potentially affecting their grade",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.756,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_3b49122f6a166ea8bcb3cd8c"
+        ]
+      },
+      {
+        "id": "b50_19_exam_proctor_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_1",
+        "title": "Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Uses a device or internet connection that is not compatible with the exam check-in system",
+            "actor": "Student",
+            "direct_consequence": "Student is unable to check-in or complete the exam",
+            "emotional_or_friction_impact": "Student experiences frustration and anxiety, potentially leading to a poor performance on the exam",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fails to account for diverse devices and internet quality",
+            "actor": "Exam system",
+            "direct_consequence": "Exam check-in system is unavailable or unresponsive",
+            "emotional_or_friction_impact": "Students are unable to complete the exam, resulting in a loss of time and potentially affecting their grades",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.786,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_19_exam_proctor_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_5",
+        "title": "Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals f",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Takes exam in shared room or public space",
+            "actor": "Student",
+            "direct_consequence": "Unauthorized individual enters the exam area",
+            "emotional_or_friction_impact": "Compromised exam integrity",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Gains access to exam content or student's device",
+            "actor": "Unauthorized individual",
+            "direct_consequence": "Exam content is compromised or student's device is accessed",
+            "emotional_or_friction_impact": "Exam results are invalidated or student's personal data is compromised",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8059999999999999,
+        "plausibility_score": 0.417625,
+        "supporting_evidence_ids": [
+          "psg_21a5139c34231901"
+        ]
+      },
+      {
+        "id": "b50_19_exam_proctor_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_2",
+        "title": "Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Student is prompted to verify their identity through a selfie and school ID comparison",
+            "actor": "Student",
+            "direct_consequence": "Student feels uneasy about sharing personal identification information",
+            "emotional_or_friction_impact": "Student hesitates or refuses to proceed with the exam check-in process",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Student is required to scan their room before the exam",
+            "actor": "Student",
+            "direct_consequence": "Student feels uncomfortable sharing their personal space",
+            "emotional_or_friction_impact": "Student becomes anxious or stressed, potentially affecting their exam performance",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8059999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_290ff2946040caab921be6c7"
+        ]
+      },
+      {
+        "id": "b50_19_exam_proctor_prism_trajectory_6",
+        "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_2",
+        "title": "Technical issues with camera quality or internet connectivity may hinder the identity verification and room scan process",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Student experiences technical difficulties with their camera or internet connection during the check-in process",
+            "actor": "Student",
+            "direct_consequence": "Student is unable to complete the identity verification or room scan",
+            "emotional_or_friction_impact": "Student becomes frustrated and may abandon the exam or seek assistance",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.7360000000000001,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_19_exam_proctor_prism_trajectory_7",
+        "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_3",
+        "title": "Students may struggle to navigate the exam portal and understand instructions, leading to frustration and potential fail",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to access the exam portal",
+            "actor": "Student",
+            "direct_consequence": "Fails to understand instructions or navigate the portal",
+            "emotional_or_friction_impact": "Increased stress and potential failure",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences technical difficulties or confusion",
+            "actor": "Student",
+            "direct_consequence": "Seeks help from instructor or support team",
+            "emotional_or_friction_impact": "Delays in resolving issues, potentially affecting exam timing",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.656,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_19_exam_proctor_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "psg_21a5139c34231901",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+              "title_or_context": "[Direct] Exam Management Software vs LMS",
+              "content": "naged at a course level. So, users access all banks associated with a particular course and it’s not possible to restrict access to only specified banks within that course. Additionally, the eSystem’s workflow feature encourages collaboration within teams. It’s easy to see the status of an item or exam. To promote efficiency, team members receive e-mail notifications alerting them to any changes or outstanding actions. Exam blueprinting This is where exam management software comes into its own. Unlike online learning platforms which typically lack this tool, the blueprinting feature within the eSystem provides a visual check of assessment content. It quickly highlights any gaps. For instance, you can blueprint curriculum areas with learning outcomes to ensure that the exam covers all aspects of the syllabus at the appropriate level of difficulty. Used in the same way, it’s also a useful tool to check question bank content. Reliability & Scaling Dedicated exam management software is designed to handle a large number of concurrent users, ensuring that high-stakes exams can be conducted efficiently and with minimal technical issues. Online education platforms typically do not offer this capability. Built for reliability, they can scale to accommodate the needs of institutions with diverse student populations. During the Covid-19 pandemic, the eSystem facilitated Aga Khan Universit",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.49,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "19b2b586d7b9a007",
+              "harvested_at": "2026-12-08T15:54:33.355309Z"
+            },
+            {
+              "id": "catalog_a4f0b3d8b6e24407fac4432f",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B002XYJAE8",
+              "title_or_context": "This oven can't handle the heat",
+              "content": "After testing this oven and being completely disappointed, I spoke with the company and they agreed the oven was defective and was not performing properly.  I returned it and got a replacement.<br /><br />It's exactly the same as the first.<br /><br />After heating the oven to 500F, opening the door for just 2 seconds to insert a pizza drops the temperature to 425F.  This wouldn't be so bad, but the temperature NEVER recovers if food is being cooked.  Opening the door again to turn the pizza (the oven doesn't cook evenly...the left side cooks faster) temperature drops to 350F...too low to bake pizza.  Also, Cadco told me temperature recovery should be 10 degrees per minute. No way!<br />With food in the oven it NEVER recovers.<br /><br />FORGET about cooking more than one item at a time...the temperature drops so low it will never cook.  It might even go to zero and freeze it.<br /><br />Our plan was to use this oven to bake 12-15 pizzas per hour.<br />For this much money I am thoroughly disappointed.  This &#34;commercial&#34; grade oven literally can't handle baking one pizza.<br /><br />For $100 I can buy a Wesco pizza oven that fits in my back seat.  The Cadco was supposed to allow us to put out more volume.  Not gonna happen.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "488102f388207c75",
+              "harvested_at": "2026-11-16T13:59:41.257486Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "psg_21a5139c34231901",
+          "catalog_a4f0b3d8b6e24407fac4432f"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_1",
+            "detail": "Unknown: Inadequate server resources or poor scalability design. Direct consequence: System fails to recover from overload, causing prolonged downtime; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_1",
+            "detail": "Unknown: Multiple students attempt to check-in and start their exams simultaneously. Direct consequence: System overload causes slow loading times, errors, or crashes; The passage discusses the reliability and scaling of dedicated exam management software, stating it can handle a large number of concurrent users, but does not explicitly address the scenario of multiple students checking in and starting exams simultaneously, nor does it mention system overload causing slow loading times, errors, or crashes in this context.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_19_exam_proctor_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_3b49122f6a166ea8bcb3cd8c",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B000LIFB7S",
+              "title_or_context": "Can no longer recommend",
+              "content": "We are very satisfied with the two DIR-655s that we have (at two sites).  They hold up well and cause no problems.  They're fast and stable; they run cool and basically require little or no attention.<br /><br />Two router features that deserve much more discussion than they usually get are the unit's firewall (if any) and its Quality-of-Service (QoS) engine (if any).<br /><br />o  The firewall keeps external probes and hack-attempts out of your network.  You'd be amazed how many probes a home or business broadband connection gets every hour from places like China, Eastern Europe and the Middle East.  They're looking for ways in so they can infect your machines and steal your information.  A router with a good firewall implemented in its firmware is increasingly essential.  Firewalls let internal users establish connections with remote machines, not the other way around.  And the DIR-655's firewall is excellent, a stateful-packet-inspection implementation that is truly industrial-class.  Frankly, I didn't know this when I bought my first unit but was delighted to discover it once I brought it home.  Good stuff.  And, it's compatible with my company's virtual-private-network (VPN) approaches, which can be a real problem for firewalls to accommodate.  My company has used two VPN approaches in the time I've had our DIR-655s, and there have been no issues.<br /><br />o  A good QoS engine prioritizes time-critical Internet traffic such as voice-over-Internet (VoIP).  I did not fully appreciate this until we pulled the plug on our landline and implemented \"roll-your-own VoIP\", saving 90% off our monthly phone costs (see [...] for details).  Only a router with good QoS capabilities will allow phone calls to be clear, crisp and smooth in the face of other Internet traffic.  And the DIR-655 turns out to have a very good QoS engine.  It automatically prioritizes the standard VoIP ports so our phone calls sound as good as a landline even with two teenagers streaming video, cruising Facebook, listening to Pandora, Skyping and FaceTime-ing, etc.  Unfortunately, the marketplace is not yet fully aware of the benefits of a good QoS engine in routers, so it's not a given.  Even Apple's well-regarded and excellent Time Capsule and Airport/Airport Extreme routers don't have it, for example.  But DIR-655 does.<br /><br />The only issue we've ever experienced with the DIR-655s in our years of usage was once when a cell phone got into a conniption loop that had it disassociate and reassociate with the router over and over and over again, many times per minute.  This caused the router to bog down and reboot itself (and who could blame it).  The DIR-655's informative logs helped me diagnose what was going on.  Eventually the phone got straightened out, and the problem went away.<br /><br />UPDATE: I can no longer recommend this router.  The latest firmware is abysmal and ruins what was formerly a good product.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "e826127e0a22b8ac",
+              "harvested_at": "2026-11-16T13:59:41.271598Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_3b49122f6a166ea8bcb3cd8c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_2",
+            "detail": "Unknown: Internet connection drops or becomes unstable. Direct consequence: Exam progress is lost or student is disconnected from the exam portal; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_2",
+            "detail": "Unknown: Failed to handle internet connection instability. Direct consequence: Exam is terminated or student is locked out of the exam portal; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_19_exam_proctor_prism_trajectory_3",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_3",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_3",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_3",
+            "detail": "Unknown: Uses a device or internet connection that is not compatible with the exam check-in system. Direct consequence: Student is unable to check-in or complete the exam; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_3",
+            "detail": "Unknown: Fails to account for diverse devices and internet quality. Direct consequence: Exam check-in system is unavailable or unresponsive; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_19_exam_proctor_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "psg_21a5139c34231901",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+              "title_or_context": "[Direct] Exam Management Software vs LMS",
+              "content": "naged at a course level. So, users access all banks associated with a particular course and it’s not possible to restrict access to only specified banks within that course. Additionally, the eSystem’s workflow feature encourages collaboration within teams. It’s easy to see the status of an item or exam. To promote efficiency, team members receive e-mail notifications alerting them to any changes or outstanding actions. Exam blueprinting This is where exam management software comes into its own. Unlike online learning platforms which typically lack this tool, the blueprinting feature within the eSystem provides a visual check of assessment content. It quickly highlights any gaps. For instance, you can blueprint curriculum areas with learning outcomes to ensure that the exam covers all aspects of the syllabus at the appropriate level of difficulty. Used in the same way, it’s also a useful tool to check question bank content. Reliability & Scaling Dedicated exam management software is designed to handle a large number of concurrent users, ensuring that high-stakes exams can be conducted efficiently and with minimal technical issues. Online education platforms typically do not offer this capability. Built for reliability, they can scale to accommodate the needs of institutions with diverse student populations. During the Covid-19 pandemic, the eSystem facilitated Aga Khan Universit",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.49,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "19b2b586d7b9a007",
+              "harvested_at": "2026-12-08T15:54:33.355309Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_21a5139c34231901"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_4",
+            "detail": "Unknown: Takes exam in shared room or public space. Direct consequence: Unauthorized individual enters the exam area; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_4",
+            "detail": "Unknown: Gains access to exam content or student's device. Direct consequence: Exam content is compromised or student's device is accessed; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_19_exam_proctor_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_290ff2946040caab921be6c7",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/moviefigures.co.uk",
+              "title_or_context": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+              "content": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "7d7b38d6bb542d28",
+              "harvested_at": "2026-11-16T14:01:48.920735Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_290ff2946040caab921be6c7"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_5",
+            "detail": "Unknown: Student is prompted to verify their identity through a selfie and school ID comparison. Direct consequence: Student feels uneasy about sharing personal identification information; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_5",
+            "detail": "Unknown: Student is required to scan their room before the exam. Direct consequence: Student feels uncomfortable sharing their personal space; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_6",
+        "assessment": {
+          "subject_id": "b50_19_exam_proctor_prism_trajectory_6",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_6",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_6",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_6",
+            "detail": "Unknown: Student experiences technical difficulties with their camera or internet connection during the check-in process. Direct consequence: Student is unable to complete the identity verification or room scan; Cited passage not supplied or step uncited",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_7",
+        "assessment": {
+          "subject_id": "b50_19_exam_proctor_prism_trajectory_7",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_7",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_7",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_7",
+            "detail": "Unknown: Attempts to access the exam portal. Direct consequence: Fails to understand instructions or navigate the portal; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_19_exam_proctor_prism_trajectory_7",
+            "detail": "Unknown: Experiences technical difficulties or confusion. Direct consequence: Seeks help from instructor or support team; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 9,
+      "retry_attempts": 0,
+      "prompt_tokens": 15357,
+      "completion_tokens": 13500,
+      "evidence_tokens": 2828,
+      "cumulative_evidence_tokens": 2828,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 84.088,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_19_exam_proctor",
+      "product_name": "Remote Exam Check-In",
+      "generated_at": "2026-12-08T15:55:40.113772Z",
+      "executive_summary": "5 assumptions supplied; 7 unique scenario hypotheses from 7 explored branches. 0/7 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_19_exam_proctor_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Inadequate server resources or poor scalability design. Direct consequence: System fails to recover from overload, causing prolonged downtime; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Multiple students attempt to check-in and start their exams simultaneously. Direct consequence: System overload causes slow loading times, errors, or crashes; The passage discusses the reliability and scaling of dedicated exam management software, stating it can handle a large number of concurrent users, but does not explicitly address the scenario of multiple students checking in and starting exams simultaneously, nor does it mention system overload causing slow loading times, errors, or crashes in this context.\nb50_19_exam_proctor_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Internet connection drops or becomes unstable. Direct consequence: Exam progress is lost or student is disconnected from the exam portal; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Failed to handle internet connection instability. Direct consequence: Exam is terminated or student is locked out of the exam portal; Cited passage not supplied or step uncited\nb50_19_exam_proctor_prism_trajectory_3: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Uses a device or internet connection that is not compatible with the exam check-in system. Direct consequence: Student is unable to check-in or complete the exam; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fails to account for diverse devices and internet quality. Direct consequence: Exam check-in system is unavailable or unresponsive; Cited passage not supplied or step uncited\nb50_19_exam_proctor_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Takes exam in shared room or public space. Direct consequence: Unauthorized individual enters the exam area; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Gains access to exam content or student's device. Direct consequence: Exam content is compromised or student's device is accessed; Cited passage not supplied or step uncited\nb50_19_exam_proctor_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Student is prompted to verify their identity through a selfie and school ID comparison. Direct consequence: Student feels uneasy about sharing personal identification information; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Student is required to scan their room before the exam. Direct consequence: Student feels uncomfortable sharing their personal space; Cited passage not supplied or step uncited\nb50_19_exam_proctor_prism_trajectory_6: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Student experiences technical difficulties with their camera or internet connection during the check-in process. Direct consequence: Student is unable to complete the identity verification or room scan; Cited passage not supplied or step uncited\nb50_19_exam_proctor_prism_trajectory_7: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Attempts to access the exam portal. Direct consequence: Fails to understand instructions or navigate the portal; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences technical difficulties or confusion. Direct consequence: Seeks help from instructor or support team; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_19_exam_proctor_701eaf01_h_4",
+          "product_id": "b50_19_exam_proctor",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The system can handle a large volume of concurrent users without performance degradation.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_19_exam_proctor_feature_1",
+            "b50_19_exam_proctor_feature_2",
+            "b50_19_exam_proctor_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_19_exam_proctor_701eaf01_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_19_exam_proctor_701eaf01_h_1",
+          "product_id": "b50_19_exam_proctor",
+          "category": "USER_BEHAVIOR",
+          "statement": "Students will have a stable internet connection throughout the exam.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_19_exam_proctor_feature_1",
+            "b50_19_exam_proctor_feature_2",
+            "b50_19_exam_proctor_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_19_exam_proctor_701eaf01_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_19_exam_proctor_701eaf01_h_5",
+          "product_id": "b50_19_exam_proctor",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "Students using shared rooms or public spaces will be able to maintain privacy and prevent unauthorized individuals from entering the exam area.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_19_exam_proctor_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_19_exam_proctor_701eaf01_h_5"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_19_exam_proctor_701eaf01_h_2",
+          "product_id": "b50_19_exam_proctor",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_19_exam_proctor_feature_1",
+            "b50_19_exam_proctor_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_19_exam_proctor_701eaf01_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_19_exam_proctor_701eaf01_h_3",
+          "product_id": "b50_19_exam_proctor",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Students will be able to navigate the exam portal and understand the instructions without difficulty.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_19_exam_proctor_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_19_exam_proctor_701eaf01_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_290ff2946040caab921be6c7",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.trustpilot.com/review/moviefigures.co.uk",
+          "title_or_context": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+          "content": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "7d7b38d6bb542d28",
+          "harvested_at": "2026-11-16T14:01:48.920735Z"
+        },
+        {
+          "id": "catalog_3b49122f6a166ea8bcb3cd8c",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B000LIFB7S",
+          "title_or_context": "Can no longer recommend",
+          "content": "We are very satisfied with the two DIR-655s that we have (at two sites).  They hold up well and cause no problems.  They're fast and stable; they run cool and basically require little or no attention.<br /><br />Two router features that deserve much more discussion than they usually get are the unit's firewall (if any) and its Quality-of-Service (QoS) engine (if any).<br /><br />o  The firewall keeps external probes and hack-attempts out of your network.  You'd be amazed how many probes a home or business broadband connection gets every hour from places like China, Eastern Europe and the Middle East.  They're looking for ways in so they can infect your machines and steal your information.  A router with a good firewall implemented in its firmware is increasingly essential.  Firewalls let internal users establish connections with remote machines, not the other way around.  And the DIR-655's firewall is excellent, a stateful-packet-inspection implementation that is truly industrial-class.  Frankly, I didn't know this when I bought my first unit but was delighted to discover it once I brought it home.  Good stuff.  And, it's compatible with my company's virtual-private-network (VPN) approaches, which can be a real problem for firewalls to accommodate.  My company has used two VPN approaches in the time I've had our DIR-655s, and there have been no issues.<br /><br />o  A good QoS engine prioritizes time-critical Internet traffic such as voice-over-Internet (VoIP).  I did not fully appreciate this until we pulled the plug on our landline and implemented \"roll-your-own VoIP\", saving 90% off our monthly phone costs (see [...] for details).  Only a router with good QoS capabilities will allow phone calls to be clear, crisp and smooth in the face of other Internet traffic.  And the DIR-655 turns out to have a very good QoS engine.  It automatically prioritizes the standard VoIP ports so our phone calls sound as good as a landline even with two teenagers streaming video, cruising Facebook, listening to Pandora, Skyping and FaceTime-ing, etc.  Unfortunately, the marketplace is not yet fully aware of the benefits of a good QoS engine in routers, so it's not a given.  Even Apple's well-regarded and excellent Time Capsule and Airport/Airport Extreme routers don't have it, for example.  But DIR-655 does.<br /><br />The only issue we've ever experienced with the DIR-655s in our years of usage was once when a cell phone got into a conniption loop that had it disassociate and reassociate with the router over and over and over again, many times per minute.  This caused the router to bog down and reboot itself (and who could blame it).  The DIR-655's informative logs helped me diagnose what was going on.  Eventually the phone got straightened out, and the problem went away.<br /><br />UPDATE: I can no longer recommend this router.  The latest firmware is abysmal and ruins what was formerly a good product.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "e826127e0a22b8ac",
+          "harvested_at": "2026-11-16T13:59:41.271598Z"
+        },
+        {
+          "id": "psg_21a5139c34231901",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+          "title_or_context": "[Direct] Exam Management Software vs LMS",
+          "content": "naged at a course level. So, users access all banks associated with a particular course and it’s not possible to restrict access to only specified banks within that course. Additionally, the eSystem’s workflow feature encourages collaboration within teams. It’s easy to see the status of an item or exam. To promote efficiency, team members receive e-mail notifications alerting them to any changes or outstanding actions. Exam blueprinting This is where exam management software comes into its own. Unlike online learning platforms which typically lack this tool, the blueprinting feature within the eSystem provides a visual check of assessment content. It quickly highlights any gaps. For instance, you can blueprint curriculum areas with learning outcomes to ensure that the exam covers all aspects of the syllabus at the appropriate level of difficulty. Used in the same way, it’s also a useful tool to check question bank content. Reliability & Scaling Dedicated exam management software is designed to handle a large number of concurrent users, ensuring that high-stakes exams can be conducted efficiently and with minimal technical issues. Online education platforms typically do not offer this capability. Built for reliability, they can scale to accommodate the needs of institutions with diverse student populations. During the Covid-19 pandemic, the eSystem facilitated Aga Khan Universit",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.49,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "19b2b586d7b9a007",
+          "harvested_at": "2026-12-08T15:54:33.355309Z"
+        },
+        {
+          "id": "catalog_a4f0b3d8b6e24407fac4432f",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B002XYJAE8",
+          "title_or_context": "This oven can't handle the heat",
+          "content": "After testing this oven and being completely disappointed, I spoke with the company and they agreed the oven was defective and was not performing properly.  I returned it and got a replacement.<br /><br />It's exactly the same as the first.<br /><br />After heating the oven to 500F, opening the door for just 2 seconds to insert a pizza drops the temperature to 425F.  This wouldn't be so bad, but the temperature NEVER recovers if food is being cooked.  Opening the door again to turn the pizza (the oven doesn't cook evenly...the left side cooks faster) temperature drops to 350F...too low to bake pizza.  Also, Cadco told me temperature recovery should be 10 degrees per minute. No way!<br />With food in the oven it NEVER recovers.<br /><br />FORGET about cooking more than one item at a time...the temperature drops so low it will never cook.  It might even go to zero and freeze it.<br /><br />Our plan was to use this oven to bake 12-15 pizzas per hour.<br />For this much money I am thoroughly disappointed.  This &#34;commercial&#34; grade oven literally can't handle baking one pizza.<br /><br />For $100 I can buy a Wesco pizza oven that fits in my back seat.  The Cadco was supposed to allow us to put out more volume.  Not gonna happen.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "488102f388207c75",
+          "harvested_at": "2026-11-16T13:59:41.257486Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_19_exam_proctor_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_4",
+          "title": "The system fails to handle a large volume of concurrent users, leading to performance degradation.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Multiple students attempt to check-in and start their exams simultaneously",
+              "actor": "Students",
+              "direct_consequence": "System overload causes slow loading times, errors, or crashes",
+              "emotional_or_friction_impact": "Students are unable to complete their exams on time, leading to frustration and potential grade penalties",
+              "supporting_passage_ids": [
+                "psg_21a5139c34231901"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Inadequate server resources or poor scalability design",
+              "actor": "System administrators",
+              "direct_consequence": "System fails to recover from overload, causing prolonged downtime",
+              "emotional_or_friction_impact": "Exams are postponed or cancelled, affecting the academic schedule and reputation of the institution",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.792,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "psg_21a5139c34231901",
+            "catalog_a4f0b3d8b6e24407fac4432f"
+          ]
+        },
+        {
+          "id": "b50_19_exam_proctor_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_1",
+          "title": "Students may experience internet connection instability during the exam, leading to a poor user experience and potential",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Internet connection drops or becomes unstable",
+              "actor": "Student",
+              "direct_consequence": "Exam progress is lost or student is disconnected from the exam portal",
+              "emotional_or_friction_impact": "Student experiences frustration and anxiety, potentially leading to a poor performance on the exam",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Failed to handle internet connection instability",
+              "actor": "Exam system",
+              "direct_consequence": "Exam is terminated or student is locked out of the exam portal",
+              "emotional_or_friction_impact": "Student is unable to complete the exam, resulting in a loss of time and potentially affecting their grade",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.756,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_3b49122f6a166ea8bcb3cd8c"
+          ]
+        },
+        {
+          "id": "b50_19_exam_proctor_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_1",
+          "title": "Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Uses a device or internet connection that is not compatible with the exam check-in system",
+              "actor": "Student",
+              "direct_consequence": "Student is unable to check-in or complete the exam",
+              "emotional_or_friction_impact": "Student experiences frustration and anxiety, potentially leading to a poor performance on the exam",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fails to account for diverse devices and internet quality",
+              "actor": "Exam system",
+              "direct_consequence": "Exam check-in system is unavailable or unresponsive",
+              "emotional_or_friction_impact": "Students are unable to complete the exam, resulting in a loss of time and potentially affecting their grades",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.786,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_19_exam_proctor_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_5",
+          "title": "Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals f",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Takes exam in shared room or public space",
+              "actor": "Student",
+              "direct_consequence": "Unauthorized individual enters the exam area",
+              "emotional_or_friction_impact": "Compromised exam integrity",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Gains access to exam content or student's device",
+              "actor": "Unauthorized individual",
+              "direct_consequence": "Exam content is compromised or student's device is accessed",
+              "emotional_or_friction_impact": "Exam results are invalidated or student's personal data is compromised",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8059999999999999,
+          "plausibility_score": 0.417625,
+          "supporting_evidence_ids": [
+            "psg_21a5139c34231901"
+          ]
+        },
+        {
+          "id": "b50_19_exam_proctor_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_2",
+          "title": "Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Student is prompted to verify their identity through a selfie and school ID comparison",
+              "actor": "Student",
+              "direct_consequence": "Student feels uneasy about sharing personal identification information",
+              "emotional_or_friction_impact": "Student hesitates or refuses to proceed with the exam check-in process",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Student is required to scan their room before the exam",
+              "actor": "Student",
+              "direct_consequence": "Student feels uncomfortable sharing their personal space",
+              "emotional_or_friction_impact": "Student becomes anxious or stressed, potentially affecting their exam performance",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8059999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_290ff2946040caab921be6c7"
+          ]
+        },
+        {
+          "id": "b50_19_exam_proctor_prism_trajectory_6",
+          "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_2",
+          "title": "Technical issues with camera quality or internet connectivity may hinder the identity verification and room scan process",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Student experiences technical difficulties with their camera or internet connection during the check-in process",
+              "actor": "Student",
+              "direct_consequence": "Student is unable to complete the identity verification or room scan",
+              "emotional_or_friction_impact": "Student becomes frustrated and may abandon the exam or seek assistance",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.7360000000000001,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_19_exam_proctor_prism_trajectory_7",
+          "trigger_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_3",
+          "title": "Students may struggle to navigate the exam portal and understand instructions, leading to frustration and potential fail",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to access the exam portal",
+              "actor": "Student",
+              "direct_consequence": "Fails to understand instructions or navigate the portal",
+              "emotional_or_friction_impact": "Increased stress and potential failure",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences technical difficulties or confusion",
+              "actor": "Student",
+              "direct_consequence": "Seeks help from instructor or support team",
+              "emotional_or_friction_impact": "Delays in resolving issues, potentially affecting exam timing",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.656,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-babb61804f81bab2d72a",
+          "title": "Validate: The system fails to handle a large volume of concurrent users, leading to performance degradation.",
+          "question_to_validate": "Under the supplied scenario \"The system fails to handle a large volume of concurrent users, leading to performance degradation.\", how many of 10 completed controlled trials exhibit \"System fails to recover from overload, causing prolonged downtime\" when testing the assumption \"The system can handle a large volume of concurrent users without performance degradation.\"?",
+          "associated_trajectory_id": "b50_19_exam_proctor_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"System fails to recover from overload, causing prolonged downtime\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-babb61804f81bab2d72a",
+            "target_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_4",
+            "title": "Proposed screening test: The system fails to handle a large volume of concurrent users, leading to performance degradation.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The system can handle a large volume of concurrent users without performance degradation.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Students; event: Multiple students attempt to check-in and start their exams simultaneously; observe: System overload causes slow loading times, errors, or crashes. 2. Actor: System administrators; event: Inadequate server resources or poor scalability design; observe: System fails to recover from overload, causing prolonged downtime. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"System fails to recover from overload, causing prolonged downtime\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"System fails to recover from overload, causing prolonged downtime\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-b8070168db19d03bf3a6",
+          "title": "Validate: Students may experience internet connection instability during the exam, leading to a poor user experience and potential",
+          "question_to_validate": "Under the supplied scenario \"Students may experience internet connection instability during the exam, leading to a poor user experience and potential\", how many of 10 completed controlled trials exhibit \"Exam is terminated or student is locked out of the exam portal\" when testing the assumption \"Students will have a stable internet connection throughout the exam.\"?",
+          "associated_trajectory_id": "b50_19_exam_proctor_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Exam is terminated or student is locked out of the exam portal\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-b8070168db19d03bf3a6",
+            "target_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_1",
+            "title": "Proposed screening test: Students may experience internet connection instability during the exam, leading to a poor user experience and potential",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will have a stable internet connection throughout the exam.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Internet connection drops or becomes unstable; observe: Exam progress is lost or student is disconnected from the exam portal. 2. Actor: Exam system; event: Failed to handle internet connection instability; observe: Exam is terminated or student is locked out of the exam portal. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Exam is terminated or student is locked out of the exam portal\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Exam is terminated or student is locked out of the exam portal\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-42b2dfd80164dc82a6b0",
+          "title": "Validate: Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.",
+          "question_to_validate": "Under the supplied scenario \"Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.\", how many of 10 completed controlled trials exhibit \"Exam check-in system is unavailable or unresponsive\" when testing the assumption \"Students will have a stable internet connection throughout the exam.\"?",
+          "associated_trajectory_id": "b50_19_exam_proctor_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Exam check-in system is unavailable or unresponsive\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-42b2dfd80164dc82a6b0",
+            "target_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_1",
+            "title": "Proposed screening test: Diverse devices and internet quality may cause issues with the exam check-in system, leading to delays or failures.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will have a stable internet connection throughout the exam.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Uses a device or internet connection that is not compatible with the exam check-in system; observe: Student is unable to check-in or complete the exam. 2. Actor: Exam system; event: Fails to account for diverse devices and internet quality; observe: Exam check-in system is unavailable or unresponsive. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Exam check-in system is unavailable or unresponsive\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Exam check-in system is unavailable or unresponsive\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-bbc61933ee1639aabbd9",
+          "title": "Validate: Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals f",
+          "question_to_validate": "Under the supplied scenario \"Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals f\", how many of 10 completed controlled trials exhibit \"Exam content is compromised or student's device is accessed\" when testing the assumption \"Students using shared rooms or public spaces will be able to maintain privacy and prevent unauthorized individuals from entering the exam area.\"?",
+          "associated_trajectory_id": "b50_19_exam_proctor_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Exam content is compromised or student's device is accessed\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-bbc61933ee1639aabbd9",
+            "target_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_5",
+            "title": "Proposed screening test: Students using shared rooms or public spaces will not be able to maintain privacy and prevent unauthorized individuals f",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"Students using shared rooms or public spaces will be able to maintain privacy and prevent unauthorized individuals from entering the exam area.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Takes exam in shared room or public space; observe: Unauthorized individual enters the exam area. 2. Actor: Unauthorized individual; event: Gains access to exam content or student's device; observe: Exam content is compromised or student's device is accessed. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Exam content is compromised or student's device is accessed\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Exam content is compromised or student's device is accessed\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-61a4b7183cf01c54b15b",
+          "title": "Validate: Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.",
+          "question_to_validate": "Under the supplied scenario \"Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.\", how many of 10 completed controlled trials exhibit \"Student feels uncomfortable sharing their personal space\" when testing the assumption \"Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.\"?",
+          "associated_trajectory_id": "b50_19_exam_proctor_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Student feels uncomfortable sharing their personal space\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-61a4b7183cf01c54b15b",
+            "target_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_2",
+            "title": "Proposed screening test: Students may not trust the identity verification process, leading to discomfort and potential exam abandonment.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Student is prompted to verify their identity through a selfie and school ID comparison; observe: Student feels uneasy about sharing personal identification information. 2. Actor: Student; event: Student is required to scan their room before the exam; observe: Student feels uncomfortable sharing their personal space. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Student feels uncomfortable sharing their personal space\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Student feels uncomfortable sharing their personal space\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-2ab429029da3524d66c3",
+          "title": "Validate: Technical issues with camera quality or internet connectivity may hinder the identity verification and room scan process",
+          "question_to_validate": "Under the supplied scenario \"Technical issues with camera quality or internet connectivity may hinder the identity verification and room scan process\", how many of 10 completed controlled trials exhibit \"Student is unable to complete the identity verification or room scan\" when testing the assumption \"Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.\"?",
+          "associated_trajectory_id": "b50_19_exam_proctor_prism_trajectory_6",
+          "critical_metric": "Trials exhibiting \"Student is unable to complete the identity verification or room scan\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-2ab429029da3524d66c3",
+            "target_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_2",
+            "title": "Proposed screening test: Technical issues with camera quality or internet connectivity may hinder the identity verification and room scan process",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Student experiences technical difficulties with their camera or internet connection during the check-in process; observe: Student is unable to complete the identity verification or room scan. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Student is unable to complete the identity verification or room scan\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Student is unable to complete the identity verification or room scan\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-516026d7a5c06f75c34a",
+          "title": "Validate: Students may struggle to navigate the exam portal and understand instructions, leading to frustration and potential fail",
+          "question_to_validate": "Under the supplied scenario \"Students may struggle to navigate the exam portal and understand instructions, leading to frustration and potential fail\", how many of 10 completed controlled trials exhibit \"Seeks help from instructor or support team\" when testing the assumption \"Students will be able to navigate the exam portal and understand the instructions without difficulty.\"?",
+          "associated_trajectory_id": "b50_19_exam_proctor_prism_trajectory_7",
+          "critical_metric": "Trials exhibiting \"Seeks help from instructor or support team\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-516026d7a5c06f75c34a",
+            "target_assumption_id": "asm_b50_19_exam_proctor_701eaf01_h_3",
+            "title": "Proposed screening test: Students may struggle to navigate the exam portal and understand instructions, leading to frustration and potential fail",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will be able to navigate the exam portal and understand the instructions without difficulty.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Attempts to access the exam portal; observe: Fails to understand instructions or navigate the portal. 2. Actor: Student; event: Experiences technical difficulties or confusion; observe: Seeks help from instructor or support team. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Seeks help from instructor or support team\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Seeks help from instructor or support team\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_19_exam_proctor_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_19_exam_proctor_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_19_exam_proctor_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_19_exam_proctor_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_19_exam_proctor_prism_trajectory_5",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_19_exam_proctor_prism_trajectory_6",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_19_exam_proctor_prism_trajectory_7",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_a4f0b3d8b6e24407fac4432f",
+        "source_url": "https://www.amazon.com/dp/B002XYJAE8",
+        "title": "This oven can't handle the heat",
+        "exact_text": "After testing this oven and being completely disappointed, I spoke with the company and they agreed the oven was defective and was not performing properly.  I returned it and got a replacement.<br /><br />It's exactly the same as the first.<br /><br />After heating the oven to 500F, opening the door for just 2 seconds to insert a pizza drops the temperature to 425F.  This wouldn't be so bad, but the temperature NEVER recovers if food is being cooked.  Opening the door again to turn the pizza (the oven doesn't cook evenly...the left side cooks faster) temperature drops to 350F...too low to bake pizza.  Also, Cadco told me temperature recovery should be 10 degrees per minute. No way!<br />With food in the oven it NEVER recovers.<br /><br />FORGET about cooking more than one item at a time...the temperature drops so low it will never cook.  It might even go to zero and freeze it.<br /><br />Our plan was to use this oven to bake 12-15 pizzas per hour.<br />For this much money I am thoroughly disappointed.  This &#34;commercial&#34; grade oven literally can't handle baking one pizza.<br /><br />For $100 I can buy a Wesco pizza oven that fits in my back seat.  The Cadco was supposed to allow us to put out more volume.  Not gonna happen.",
+        "content_hash": "76776107fe7fa3576e812f5c3983e6d32c2fabb7a8f64a252de250298dbbea80",
+        "fetched_at": "2026-12-08T15:54:39.794196Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_21a5139c34231901",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "Exam Management Software vs LMS",
+        "exact_text": "naged at a course level. So, users access all banks associated with a particular course and it’s not possible to restrict access to only specified banks within that course. Additionally, the eSystem’s workflow feature encourages collaboration within teams. It’s easy to see the status of an item or exam. To promote efficiency, team members receive e-mail notifications alerting them to any changes or outstanding actions. Exam blueprinting This is where exam management software comes into its own. Unlike online learning platforms which typically lack this tool, the blueprinting feature within the eSystem provides a visual check of assessment content. It quickly highlights any gaps. For instance, you can blueprint curriculum areas with learning outcomes to ensure that the exam covers all aspects of the syllabus at the appropriate level of difficulty. Used in the same way, it’s also a useful tool to check question bank content. Reliability & Scaling Dedicated exam management software is designed to handle a large number of concurrent users, ensuring that high-stakes exams can be conducted efficiently and with minimal technical issues. Online education platforms typically do not offer this capability. Built for reliability, they can scale to accommodate the needs of institutions with diverse student populations. During the Covid-19 pandemic, the eSystem facilitated Aga Khan Universit",
+        "content_hash": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "fetched_at": "2026-12-08T15:54:33.352450Z",
+        "relevance_score": 0.49,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 308,
+        "source_domain": "speedwellsoftware.com"
+      },
+      {
+        "passage_id": "catalog_3b49122f6a166ea8bcb3cd8c",
+        "source_url": "https://www.amazon.com/dp/B000LIFB7S",
+        "title": "Can no longer recommend",
+        "exact_text": "We are very satisfied with the two DIR-655s that we have (at two sites).  They hold up well and cause no problems.  They're fast and stable; they run cool and basically require little or no attention.<br /><br />Two router features that deserve much more discussion than they usually get are the unit's firewall (if any) and its Quality-of-Service (QoS) engine (if any).<br /><br />o  The firewall keeps external probes and hack-attempts out of your network.  You'd be amazed how many probes a home or business broadband connection gets every hour from places like China, Eastern Europe and the Middle East.  They're looking for ways in so they can infect your machines and steal your information.  A router with a good firewall implemented in its firmware is increasingly essential.  Firewalls let internal users establish connections with remote machines, not the other way around.  And the DIR-655's firewall is excellent, a stateful-packet-inspection implementation that is truly industrial-class.  Frankly, I didn't know this when I bought my first unit but was delighted to discover it once I brought it home.  Good stuff.  And, it's compatible with my company's virtual-private-network (VPN) approaches, which can be a real problem for firewalls to accommodate.  My company has used two VPN approaches in the time I've had our DIR-655s, and there have been no issues.<br /><br />o  A good QoS engine prioritizes time-critical Internet traffic such as voice-over-Internet (VoIP).  I did not fully appreciate this until we pulled the plug on our landline and implemented \"roll-your-own VoIP\", saving 90% off our monthly phone costs (see [...] for details).  Only a router with good QoS capabilities will allow phone calls to be clear, crisp and smooth in the face of other Internet traffic.  And the DIR-655 turns out to have a very good QoS engine.  It automatically prioritizes the standard VoIP ports so our phone calls sound as good as a landline even with two teenagers streaming video, cruising Facebook, listening to Pandora, Skyping and FaceTime-ing, etc.  Unfortunately, the marketplace is not yet fully aware of the benefits of a good QoS engine in routers, so it's not a given.  Even Apple's well-regarded and excellent Time Capsule and Airport/Airport Extreme routers don't have it, for example.  But DIR-655 does.<br /><br />The only issue we've ever experienced with the DIR-655s in our years of usage was once when a cell phone got into a conniption loop that had it disassociate and reassociate with the router over and over and over again, many times per minute.  This caused the router to bog down and reboot itself (and who could blame it).  The DIR-655's informative logs helped me diagnose what was going on.  Eventually the phone got straightened out, and the problem went away.<br /><br />UPDATE: I can no longer recommend this router.  The latest firmware is abysmal and ruins what was formerly a good product.",
+        "content_hash": "21603924833c437df6599e30c65fec74e1725728ce3ad7b19a71fcd6225887c5",
+        "fetched_at": "2026-12-08T15:54:49.031294Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_21a5139c34231901",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "[Direct] Exam Management Software vs LMS",
+        "exact_text": "naged at a course level. So, users access all banks associated with a particular course and it’s not possible to restrict access to only specified banks within that course. Additionally, the eSystem’s workflow feature encourages collaboration within teams. It’s easy to see the status of an item or exam. To promote efficiency, team members receive e-mail notifications alerting them to any changes or outstanding actions. Exam blueprinting This is where exam management software comes into its own. Unlike online learning platforms which typically lack this tool, the blueprinting feature within the eSystem provides a visual check of assessment content. It quickly highlights any gaps. For instance, you can blueprint curriculum areas with learning outcomes to ensure that the exam covers all aspects of the syllabus at the appropriate level of difficulty. Used in the same way, it’s also a useful tool to check question bank content. Reliability & Scaling Dedicated exam management software is designed to handle a large number of concurrent users, ensuring that high-stakes exams can be conducted efficiently and with minimal technical issues. Online education platforms typically do not offer this capability. Built for reliability, they can scale to accommodate the needs of institutions with diverse student populations. During the Covid-19 pandemic, the eSystem facilitated Aga Khan Universit",
+        "content_hash": "a34fbd65dfb205b890b9af5e29ff401af27e27cdc9a50855776011d4acfc690f",
+        "fetched_at": "2026-12-08T15:55:04.642014Z",
+        "relevance_score": 0.49,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "speedwellsoftware.com"
+      },
+      {
+        "passage_id": "catalog_290ff2946040caab921be6c7",
+        "source_url": "https://www.trustpilot.com/review/moviefigures.co.uk",
+        "title": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+        "exact_text": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+        "content_hash": "f592ce59208e6bc3541fa8dac00271cc0a819feb9aeeda057bf41891afd1edbf",
+        "fetched_at": "2026-12-08T15:55:14.871002Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_550b1da622728d604b83785c",
+        "source_url": "https://www.amazon.com/dp/B004PLM57Q",
+        "title": "It'll Get You There . . . or Close to There",
+        "exact_text": "There are three big reasons why I'm not crazy about my TomTom VIA 1405TM GPS navigator.  First, it often plots routes requiring a lot of extra driving around, even after I've installed the latest maps.  Second, the touch screen isn't very sensitive, so that an instruction to \"tap\" really means \"press and hold\".  Third, the on-screen navigation displays are kind of clunky, so that extra \"taps\" are needed to cancel operations, select operations, and get traffic information.<br /><br />ROUTES. The routes are something of a problem.  A couple of actual examples:  (1) When I asked for a route from one store to a nearby Safeway store (in a small shopping center), the TomTom ignored a traffic signal that allowed a left turn into the shopping center's parking lot, and routed me around several extra blocks so that I could make a right turn into the same parking lot.  (2) When I intentionally went off route on my way home, the TomTom failed to adjust to my alternate, non-freeway route, and kept giving instructions for returning to the original, freeway route that was now far out of my way.  It was only when I was very close to home that the instructions adjusted to take me home along the alternate route.<br /><br />VOICE INSTRUCTIONS.  Closely related to the routes issue is the quality of the voice instructions.  Usually these tell you to prepare for turns, and to make turns, in plenty of time.  However, on the freeway the voice instructions do not tell you to get out of forced-exit lanes (although the driving map shows the correct lanes), and they frequently tell you to \"keep left\" when all you need to do is continue on down the freeway.  Maybe the voice is worried that you'll take the next exit ramp?  Also, the voice instructions frequently say that you've reached your destination when your destination is only close by (perhaps a half block ahead).  Worse, when you go off route by turning into a parking lot before you've reached the plotted end of your route--a good idea, since your plotted destination is often beyond the last parking lot entrance--the voice instructions become very confusing as they attempt to direct you back to the plotted route.<br /><br />TOUCH SCREEN.  The sensitivity of the touch screen is adequate for general navigation and plotting of routes.  However, because a \"tap\" isn't enough, it's unwise to attempt these operations while you're driving, unless you're stopped in traffic.  The main issue here, is that you can only get \"traffic incident\" and \"delay\" information by touching and holding the appropriate spot on your 3D route screen, so you'll be wanting to check this when driving. (Live traffic information is available on this model when your device is plugged into your car's power or cigarette-lighter socket).<br /><br />NAVIGATION MENUS.  The home screen has a \"drive to\" option that lets you choose a favorite, find a point of interest, or program a new address.  But when you choose a location and route, you must touch the \"Done\" button at the lower right to reach the 3D driving map.  There are many screens that require you to hit \"Done\" or \"Back\" to go elsewhere.  Having to back out of screens is not only clunky, it's unsafe when you're driving (because you have to keep pressing and holding a spot on the small screen).  Some nice menu features are (1)  the Zoom buttons for the maps (but not as useful as they might be because the lack of screen sensitivity makes them unavailable, as a practical matter, when you're driving); (2) the \"exclude part of route\" option (e.g., exclude the freeway) that enables you to plot an alternative to the default route (\"fastest\" is the factory default setting); and (3) the \"route planning\" options for route types (fastest, shortest, bicycle, walking), and ferries, unpaved roads, etc.  A not-so-nice feature is the ease with which you can inadvertently change your Home address or a Favorite address to something that's programmed in that isn't the correct address.<br /><br />SETTING UP.  Setting up the device was a little confusing for me.  My Win7 computer didn't recognize it at first, although my WinXP computer recognized it right away.  Perhaps the device needed some charging, perhaps it needed to be turned on.  I've discovered that it may be necessary to press the \"on\" button several times, or to press and hold the button, to turn it on.  (There's a convenient setting available that will turn the device on and off automatically when you plug it into a power source, but this is not the factory default setting.)  Once you have the device plugged in, you need to go to TomTom's \"get started\" web site to download whatever new software and maps are available.  You will have to create an account, so that you can work from \"My TomTom\".  As I was figuring all this out, the software gave conflicting messages by saying that the device was up to date when it wasn't.  Finally I learned that the TomTom device will show a \"do not disconnect\" warning when it is actually doing an update.<br /><br />BATTERY LIFE.  The TomTom VIA 1405TM display depletes the battery's charge quickly if the device is not connected to a power source (there are battery-saving options that will help with this a little).  When you are driving, you will want to plug it into the car's power socket (an adapter is included, which also enables live traffic information on this model).  In addition, you can charge the battery with the included USB cable by plugging the device into your computer or into a USB wall plug adapter (e.g., [[ASIN:B006GWO5WK Amazon Kindle PowerFast]]).  Because of the short battery life, you will probably need a powerpack (e.g., [[ASIN:B007ZQJ5XU Incredicharge I-8800 Backup Battery Charger]]) if you plan to use this device for bicycling, walking, or bus routes.  The battery icon appears on the 3D map (drive a route) display when the device is disconnected from any power source, but not otherwise.<br /><br />LOCKING-SUCTION-CUP MOUNT.  The device is permanently attached to a locking-suction-cup mount.  You can attach the mount to your car's windshield with the suction cup, or attach the mount to the included adhesive disk (which you attach to your dashboard).  Because I don't trust suction cups on windshields, and don't like having a permanent GPS mount showing in my car, I attached the mount to a portable [[ASIN:B0051FWA7U AmazonBasics GPS Dashboard Mount for TomTom]].  When locked, the suction-cup mount seems to hold quite firmly.<br /><br />COMPARISON TO OTHER NAVIGATION DEVICES.  The only other GPS navigation device that I own is the Verizon Navigator feature on my cell phone ($1.99 a month discounted in a special offer; regular price $4.99 a month).  I think that the Verizon Navigator is quite a bit better than the dedicated TomTom VIA 1405TM device.  The Verizon routes are direct (without including unnecessary extra blocks of driving); the information on bus, walking, and other alternate routes is more accessible;  there is better information on nearby points of interest that are possible destinations; the navigator warns me when I've gone off route, and plots a new, efficient route immediately; the traffic lanes change color in the Navigator display to show congestion when traffic delay information is available; the voice commands are generally clearer; and the onscreen navigation is more intuitive.  Although this TomTom VIA 1405TM model includes lifetime maps (you must activate the feature, using a code provided in the box), it will take many months of using Verizon Navigator before the cost of the feature will equal the cost of the dedicated TomTom GPS device.  Thus a navigator app may be a better choice if you own a smartphone.<br /><br />If you don't own a smartphone, the TomTom VIA 1405TM should work for you, once you get familiar with the updating, the display screens, the route plotting, and the lingo of the voice instructions.  The device will reliably direct you to your destination, or at least to a point close to your destination.  Because the TomTom VIA 1405TM works reasonably well as a GPS navigator, but has its drawbacks, I rate it at 3 stars (\"It's OK\" on the official Amazon scale).",
+        "content_hash": "f31b95517999f7371559b47b28d128261c74631aad67164b41b8b2c084f46be4",
+        "fetched_at": "2026-12-08T15:55:27.117481Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_a14ea60487e5e03b",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "Exam Management Software vs LMS",
+        "exact_text": "Furthermore, online learning platforms are likely to offer a more limited range of question types. Whereas the eSystem has many question styles, including multiple choice, hot spot, short written answer, essay and more. Moreover, it supports OSCE questions – a practical examination common in medical education. So, whilst online learning platforms can handle tests they do not provide the same level of depth and precision that a dedicated exam management software does. What does eSystem Exam Management Software offer? With our innovative eSystem exam management software, you can create, administer, analyse and report on your exams in one easy-to-use integrated assessment platform. Sophisticated question banking At the heart of the eSystem is a sophisticated question banking system that allows you to create, organise and analyse questions. You can have as many banks with as many groups or sub-groups as you need, for example, curriculum areas or learning outcomes. Furthermore, with the granular user permissions, it’s possible to restrict users to only see questions in a single bank. Online learning platforms often do not offer this level of flexibility. Access to banks is generally managed at a course level. So, users access all banks associated with a particular course and it’s not possible to restrict access to only specified banks within that course. Additionally, the eSystem’s",
+        "content_hash": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "fetched_at": "2026-12-08T15:54:33.351418Z",
+        "relevance_score": 0.39,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 313,
+        "source_domain": "speedwellsoftware.com"
+      },
+      {
+        "passage_id": "psg_584d53cbc304d295",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "Exam Management Software vs LMS",
+        "exact_text": "Skip to content Software Question Bank Online Written Exam OSCE Exams Remote OSCE OMR Paper Based Exam AI-Enhanced Assessment Secure Online Exams MCQ Software Services Online Exam Software Training Bureau Exam Design & OMR Printing Optical Mark Recognition (OMR) Scanner Software Software Support & Updates Who it’s for Financial Services Assessment Health & Life Science Assessments Medical Schools Pharmacy Schools Veterinary Education Education Awarding Bodies Resources Blog Case studies Videos About Events & Conferences Get in Touch Book a demo Resources » Exam Management Software vs LMS Exam Management Software vs LMS 28 April 2026 Blog Exam Management Software vs. Learning Management Systems In recent years, a significant digital transformation has occurred in education and assessment. Resulting in a proliferation of technology-driven solutions for delivering educational programs and conducting examinations online. As a result, we increasingly face the question: ‘What is the difference between your exam management software and a learning management system (LMS) or Virtual Learning Environment (VLE) for delivering exams?’ VLEs and LMSs, are collectively known as online learning platforms or online education platforms. They can play a vital role in the educational landscape. If institutions already use one, it’s reasonable to question whether it’s possible to extend its use to",
+        "content_hash": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "fetched_at": "2026-12-08T15:54:33.348151Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 301,
+        "source_domain": "speedwellsoftware.com"
+      },
+      {
+        "passage_id": "psg_3ab89e44d7dd28d9",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "Exam Management Software vs LMS",
+        "exact_text": "is capability. Built for reliability, they can scale to accommodate the needs of institutions with diverse student populations. During the Covid-19 pandemic, the eSystem facilitated Aga Khan University Medical College’s admissions exams. Meaning they were able to seamlessly deliver exams to over 300 candidates in 15 different countries simultaneously. Comprehensive reporting and analysis While online education platforms do offer reporting and analytics, exam management software often provides more extensive and specialised reporting features for in-depth analysis of exam and student performance. With an online education platform, you might expect basic statistical information such as average scores and question performance. However, specialised exam management software is likely the only option to obtain more detailed item analysis, including metrics like difficulty index, question discrimination, and point biserial correlation. Plus, assessors can gain valuable insights through absentee and exam reports. Along with longitudinal reports that allow scrutiny of data trends over time. Conclusion In conclusion, dedicated exam management software and educational learning platforms are both valuable tools in education. However, they cater to different aspects of the learning and assessment process. Choosing the most suitable depends on your specific educational objectives. If the pri",
+        "content_hash": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "fetched_at": "2026-12-08T15:54:33.353264Z",
+        "relevance_score": 0.31,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 295,
+        "source_domain": "speedwellsoftware.com"
+      },
+      {
+        "passage_id": "psg_c3a59b1778741461",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "Exam Management Software vs LMS",
+        "exact_text": "oth valuable tools in education. However, they cater to different aspects of the learning and assessment process. Choosing the most suitable depends on your specific educational objectives. If the primary requirement is for a robust solution to conduct secure high-stakes assessments, then the eSystem exam software is the way to go especially if you intend to run paper exams alongside online exams. On the other hand, if you aim to provide a comprehensive online learning experience, including content delivery, collaboration and communication, then an online learning platform may be more suitable. Ultimately, the decision should align with your institution’s educational goals and strategies. Ready to take the next step? Explore our solutions or get in touch with our team to see how we can support your assessment journey. Book a demo Request a brochure ←Empowering Every Learner: The Importance of Accessibility in Assessment Short Case Scenarios→ More posts Choosing Question Bank Software: A Guide for Higher Education Read more: Choosing Question Bank Software: A Guide for Higher Education Choosing Secure Assessment Software: What Higher Education Institutions Should Consider Read more: Choosing Secure Assessment Software: What Higher Education Institutions Should Consider Import OSCE setup data Read more: Import OSCE setup data Software Software Overview Question Bank Online writte",
+        "content_hash": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "fetched_at": "2026-12-08T15:54:33.354029Z",
+        "relevance_score": 0.26,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 303,
+        "source_domain": "speedwellsoftware.com"
+      },
+      {
+        "passage_id": "psg_2e9fe3c4dbe5015e",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "Exam Management Software vs LMS",
+        "exact_text": "Choosing Secure Assessment Software: What Higher Education Institutions Should Consider Import OSCE setup data Read more: Import OSCE setup data Software Software Overview Question Bank Online written exams OSCEs Remote OSCE OMR AI in Assessment Secure Online Exams Sectors Sectors Overview Financial Services Assessment Life Science Exam Software Medical Schools Pharmacy Schools Veterinary Education Awarding Bodies Resources Blog Case Studies Videos Company About Events Contact Us Speedwell Software Ltd. Si One, Second Floor West Wing Parsons Green, St Ives, PE27 4AA, UK +44 (0)1223 851703 support@speedwellsoftware.com info@speedwellsoftware.com LinkedIn X YouTube Cookie & Privacy Policy App Privacy Policy Terms of Use AI Principles © Speedwell Software Ltd. 2026 Website by mrs.digital Request an OMR scanner brochure Fill in the form and we’ll email the brochure right away! Find out more about Scantron’s iNSIGHT 4ES scanner Name* Job Title* Organisation* Email Address* Phone Number* The data you supply will be used to contact you regarding your enquiry and to communicate relevant technology news. View our Privacy and Cookie Policy Request Brochure Trust the experts with your OMR form printing Our print professionals manage OMR print runs every week – and can help manage the process for you every step of the way. Name* Organisation* Email* Phone Number* Print reference code* Spe",
+        "content_hash": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "fetched_at": "2026-12-08T15:54:33.354901Z",
+        "relevance_score": 0.21,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 309,
+        "source_domain": "speedwellsoftware.com"
+      },
+      {
+        "passage_id": "psg_8ee58e43e17aaee6",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "Exam Management Software vs LMS",
+        "exact_text": "atforms or online education platforms. They can play a vital role in the educational landscape. If institutions already use one, it’s reasonable to question whether it’s possible to extend its use to deliver high-stakes exams online. While both systems have their merits, they serve different purposes and cater to distinct educational needs. In this blog, we’ll explore their differences to help you make an informed choice about what is best for your needs. What are LMSs and VLEs? Both VLEs and LMSs share the common objective of leveraging technology to enhance the educational experience. They do this by providing online platforms for course delivery and promoting interactions among students and educators. The primary distinction between a VLE and a LMS lies in their scope and functionality. VLEs historically focus on course delivery and interaction, while LMSs typically encompass a wider range of administrative and tracking features in addition to content management. It’s worth noting that people frequently use these terms interchangeably, often with significant crossover between the two. It’s not uncommon for both to include features such as discussion boards, chat and video conferencing, plus content management tools and progress tracking. However, one thing is clear; these online learning platforms are versatile tools with a multitude of uses in education. Can they deliver ex",
+        "content_hash": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "fetched_at": "2026-12-08T15:54:33.349151Z",
+        "relevance_score": 0.2,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 309,
+        "source_domain": "speedwellsoftware.com"
+      },
+      {
+        "passage_id": "psg_493aca6aede7b2ba",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "Exam Management Software vs LMS",
+        "exact_text": "encing, plus content management tools and progress tracking. However, one thing is clear; these online learning platforms are versatile tools with a multitude of uses in education. Can they deliver exams? The simple answer is yes, they can. Many institutions use them successfully for creating and administering quizzes and knowledge-checking tests or homework assignments. They offer various question types, automatic marking and often the ability to provide immediate feedback to students. Therefore, they can be useful for formative testing. However, if we ask, ‘Are they best suited for delivering high-stakes online exams?’ then our answer is NO. Although they have the basic capability, these platforms weren’t specifically designed for the sole purpose of exam delivery. They have a broader remit and often lack the comprehensive and specialised tools that dedicated exam management software offers. Exam management systems like the eSystem are purposely developed to address the unique challenges and demands of assessments. They have many features that online education platforms do not, such as sophisticated question banks, blueprinting capability, scalability and detailed exam analytics. Furthermore, online learning platforms are likely to offer a more limited range of question types. Whereas the eSystem has many question styles, including multiple choice, hot spot, short written ans",
+        "content_hash": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "fetched_at": "2026-12-08T15:54:33.350213Z",
+        "relevance_score": 0.14,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 306,
+        "source_domain": "speedwellsoftware.com"
+      },
+      {
+        "passage_id": "psg_7376c6adea3fa7f8",
+        "source_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "Exam Management Software vs LMS",
+        "exact_text": "rm printing Our print professionals manage OMR print runs every week – and can help manage the process for you every step of the way. Name* Organisation* Email* Phone Number* Print reference code* Special Instructions Occasionally we would like to send you marketing emails about product updates and assessment events. Please tick here to opt in.",
+        "content_hash": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "fetched_at": "2026-12-08T15:54:33.355209Z",
+        "relevance_score": 0.08,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 78,
+        "source_domain": "speedwellsoftware.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Inadequate server resources or poor scalability design. Direct consequence: System fails to recover from overload, causing prolonged downtime",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Internet connection drops or becomes unstable. Direct consequence: Exam progress is lost or student is disconnected from the exam portal",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Failed to handle internet connection instability. Direct consequence: Exam is terminated or student is locked out of the exam portal",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Uses a device or internet connection that is not compatible with the exam check-in system. Direct consequence: Student is unable to check-in or complete the exam",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Fails to account for diverse devices and internet quality. Direct consequence: Exam check-in system is unavailable or unresponsive",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Takes exam in shared room or public space. Direct consequence: Unauthorized individual enters the exam area",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Gains access to exam content or student's device. Direct consequence: Exam content is compromised or student's device is accessed",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Student is prompted to verify their identity through a selfie and school ID comparison. Direct consequence: Student feels uneasy about sharing personal identification information",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Student is required to scan their room before the exam. Direct consequence: Student feels uncomfortable sharing their personal space",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_6",
+        "step_number": 1,
+        "claim": "Student experiences technical difficulties with their camera or internet connection during the check-in process. Direct consequence: Student is unable to complete the identity verification or room scan",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_7",
+        "step_number": 1,
+        "claim": "Attempts to access the exam portal. Direct consequence: Fails to understand instructions or navigate the portal",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_7",
+        "step_number": 2,
+        "claim": "Experiences technical difficulties or confusion. Direct consequence: Seeks help from instructor or support team",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_19_exam_proctor_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Multiple students attempt to check-in and start their exams simultaneously. Direct consequence: System overload causes slow loading times, errors, or crashes",
+        "passage_id": "psg_21a5139c34231901",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses the reliability and scaling of dedicated exam management software, stating it can handle a large number of concurrent users, but does not explicitly address the scenario of multiple students checking in and starting exams simultaneously, nor does it mention system overload causing slow loading times, errors, or crashes in this context."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 1,
+    "analogous_evidence_count": 5,
+    "pool_queries": [
+      {
+        "query": "Remote Exam Check-In The system can handle a large volume of concurrent users without performance degradation.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Exam Check-In Students will have a stable internet connection throughout the exam.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Exam Check-In Students using shared rooms or public spaces will be able to maintain privacy and prevent unauthorized individuals from entering the exam area.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Exam Check-In Students will trust the identity verification process and feel comfortable sharing their personal space through room scans.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Exam Check-In Students will be able to navigate the exam portal and understand the instructions without difficulty.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_a4f0b3d8b6e24407fac4432f",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B002XYJAE8",
+        "title_or_context": "This oven can't handle the heat",
+        "content": "After testing this oven and being completely disappointed, I spoke with the company and they agreed the oven was defective and was not performing properly.  I returned it and got a replacement.<br /><br />It's exactly the same as the first.<br /><br />After heating the oven to 500F, opening the door for just 2 seconds to insert a pizza drops the temperature to 425F.  This wouldn't be so bad, but the temperature NEVER recovers if food is being cooked.  Opening the door again to turn the pizza (the oven doesn't cook evenly...the left side cooks faster) temperature drops to 350F...too low to bake pizza.  Also, Cadco told me temperature recovery should be 10 degrees per minute. No way!<br />With food in the oven it NEVER recovers.<br /><br />FORGET about cooking more than one item at a time...the temperature drops so low it will never cook.  It might even go to zero and freeze it.<br /><br />Our plan was to use this oven to bake 12-15 pizzas per hour.<br />For this much money I am thoroughly disappointed.  This &#34;commercial&#34; grade oven literally can't handle baking one pizza.<br /><br />For $100 I can buy a Wesco pizza oven that fits in my back seat.  The Cadco was supposed to allow us to put out more volume.  Not gonna happen.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "488102f388207c75",
+        "harvested_at": "2026-11-16T13:59:41.257486Z"
+      },
+      {
+        "id": "catalog_3b49122f6a166ea8bcb3cd8c",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B000LIFB7S",
+        "title_or_context": "Can no longer recommend",
+        "content": "We are very satisfied with the two DIR-655s that we have (at two sites).  They hold up well and cause no problems.  They're fast and stable; they run cool and basically require little or no attention.<br /><br />Two router features that deserve much more discussion than they usually get are the unit's firewall (if any) and its Quality-of-Service (QoS) engine (if any).<br /><br />o  The firewall keeps external probes and hack-attempts out of your network.  You'd be amazed how many probes a home or business broadband connection gets every hour from places like China, Eastern Europe and the Middle East.  They're looking for ways in so they can infect your machines and steal your information.  A router with a good firewall implemented in its firmware is increasingly essential.  Firewalls let internal users establish connections with remote machines, not the other way around.  And the DIR-655's firewall is excellent, a stateful-packet-inspection implementation that is truly industrial-class.  Frankly, I didn't know this when I bought my first unit but was delighted to discover it once I brought it home.  Good stuff.  And, it's compatible with my company's virtual-private-network (VPN) approaches, which can be a real problem for firewalls to accommodate.  My company has used two VPN approaches in the time I've had our DIR-655s, and there have been no issues.<br /><br />o  A good QoS engine prioritizes time-critical Internet traffic such as voice-over-Internet (VoIP).  I did not fully appreciate this until we pulled the plug on our landline and implemented \"roll-your-own VoIP\", saving 90% off our monthly phone costs (see [...] for details).  Only a router with good QoS capabilities will allow phone calls to be clear, crisp and smooth in the face of other Internet traffic.  And the DIR-655 turns out to have a very good QoS engine.  It automatically prioritizes the standard VoIP ports so our phone calls sound as good as a landline even with two teenagers streaming video, cruising Facebook, listening to Pandora, Skyping and FaceTime-ing, etc.  Unfortunately, the marketplace is not yet fully aware of the benefits of a good QoS engine in routers, so it's not a given.  Even Apple's well-regarded and excellent Time Capsule and Airport/Airport Extreme routers don't have it, for example.  But DIR-655 does.<br /><br />The only issue we've ever experienced with the DIR-655s in our years of usage was once when a cell phone got into a conniption loop that had it disassociate and reassociate with the router over and over and over again, many times per minute.  This caused the router to bog down and reboot itself (and who could blame it).  The DIR-655's informative logs helped me diagnose what was going on.  Eventually the phone got straightened out, and the problem went away.<br /><br />UPDATE: I can no longer recommend this router.  The latest firmware is abysmal and ruins what was formerly a good product.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "e826127e0a22b8ac",
+        "harvested_at": "2026-11-16T13:59:41.271598Z"
+      },
+      {
+        "id": "psg_21a5139c34231901",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title_or_context": "[Direct] Exam Management Software vs LMS",
+        "content": "naged at a course level. So, users access all banks associated with a particular course and it’s not possible to restrict access to only specified banks within that course. Additionally, the eSystem’s workflow feature encourages collaboration within teams. It’s easy to see the status of an item or exam. To promote efficiency, team members receive e-mail notifications alerting them to any changes or outstanding actions. Exam blueprinting This is where exam management software comes into its own. Unlike online learning platforms which typically lack this tool, the blueprinting feature within the eSystem provides a visual check of assessment content. It quickly highlights any gaps. For instance, you can blueprint curriculum areas with learning outcomes to ensure that the exam covers all aspects of the syllabus at the appropriate level of difficulty. Used in the same way, it’s also a useful tool to check question bank content. Reliability & Scaling Dedicated exam management software is designed to handle a large number of concurrent users, ensuring that high-stakes exams can be conducted efficiently and with minimal technical issues. Online education platforms typically do not offer this capability. Built for reliability, they can scale to accommodate the needs of institutions with diverse student populations. During the Covid-19 pandemic, the eSystem facilitated Aga Khan Universit",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.49,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "19b2b586d7b9a007",
+        "harvested_at": "2026-12-08T15:54:33.355309Z"
+      },
+      {
+        "id": "catalog_290ff2946040caab921be6c7",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.trustpilot.com/review/moviefigures.co.uk",
+        "title_or_context": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+        "content": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "7d7b38d6bb542d28",
+        "harvested_at": "2026-11-16T14:01:48.920735Z"
+      },
+      {
+        "id": "catalog_550b1da622728d604b83785c",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B004PLM57Q",
+        "title_or_context": "It'll Get You There . . . or Close to There",
+        "content": "There are three big reasons why I'm not crazy about my TomTom VIA 1405TM GPS navigator.  First, it often plots routes requiring a lot of extra driving around, even after I've installed the latest maps.  Second, the touch screen isn't very sensitive, so that an instruction to \"tap\" really means \"press and hold\".  Third, the on-screen navigation displays are kind of clunky, so that extra \"taps\" are needed to cancel operations, select operations, and get traffic information.<br /><br />ROUTES. The routes are something of a problem.  A couple of actual examples:  (1) When I asked for a route from one store to a nearby Safeway store (in a small shopping center), the TomTom ignored a traffic signal that allowed a left turn into the shopping center's parking lot, and routed me around several extra blocks so that I could make a right turn into the same parking lot.  (2) When I intentionally went off route on my way home, the TomTom failed to adjust to my alternate, non-freeway route, and kept giving instructions for returning to the original, freeway route that was now far out of my way.  It was only when I was very close to home that the instructions adjusted to take me home along the alternate route.<br /><br />VOICE INSTRUCTIONS.  Closely related to the routes issue is the quality of the voice instructions.  Usually these tell you to prepare for turns, and to make turns, in plenty of time.  However, on the freeway the voice instructions do not tell you to get out of forced-exit lanes (although the driving map shows the correct lanes), and they frequently tell you to \"keep left\" when all you need to do is continue on down the freeway.  Maybe the voice is worried that you'll take the next exit ramp?  Also, the voice instructions frequently say that you've reached your destination when your destination is only close by (perhaps a half block ahead).  Worse, when you go off route by turning into a parking lot before you've reached the plotted end of your route--a good idea, since your plotted destination is often beyond the last parking lot entrance--the voice instructions become very confusing as they attempt to direct you back to the plotted route.<br /><br />TOUCH SCREEN.  The sensitivity of the touch screen is adequate for general navigation and plotting of routes.  However, because a \"tap\" isn't enough, it's unwise to attempt these operations while you're driving, unless you're stopped in traffic.  The main issue here, is that you can only get \"traffic incident\" and \"delay\" information by touching and holding the appropriate spot on your 3D route screen, so you'll be wanting to check this when driving. (Live traffic information is available on this model when your device is plugged into your car's power or cigarette-lighter socket).<br /><br />NAVIGATION MENUS.  The home screen has a \"drive to\" option that lets you choose a favorite, find a point of interest, or program a new address.  But when you choose a location and route, you must touch the \"Done\" button at the lower right to reach the 3D driving map.  There are many screens that require you to hit \"Done\" or \"Back\" to go elsewhere.  Having to back out of screens is not only clunky, it's unsafe when you're driving (because you have to keep pressing and holding a spot on the small screen).  Some nice menu features are (1)  the Zoom buttons for the maps (but not as useful as they might be because the lack of screen sensitivity makes them unavailable, as a practical matter, when you're driving); (2) the \"exclude part of route\" option (e.g., exclude the freeway) that enables you to plot an alternative to the default route (\"fastest\" is the factory default setting); and (3) the \"route planning\" options for route types (fastest, shortest, bicycle, walking), and ferries, unpaved roads, etc.  A not-so-nice feature is the ease with which you can inadvertently change your Home address or a Favorite address to something that's programmed in that isn't the correct address.<br /><br />SETTING UP.  Setting up the device was a little confusing for me.  My Win7 computer didn't recognize it at first, although my WinXP computer recognized it right away.  Perhaps the device needed some charging, perhaps it needed to be turned on.  I've discovered that it may be necessary to press the \"on\" button several times, or to press and hold the button, to turn it on.  (There's a convenient setting available that will turn the device on and off automatically when you plug it into a power source, but this is not the factory default setting.)  Once you have the device plugged in, you need to go to TomTom's \"get started\" web site to download whatever new software and maps are available.  You will have to create an account, so that you can work from \"My TomTom\".  As I was figuring all this out, the software gave conflicting messages by saying that the device was up to date when it wasn't.  Finally I learned that the TomTom device will show a \"do not disconnect\" warning when it is actually doing an update.<br /><br />BATTERY LIFE.  The TomTom VIA 1405TM display depletes the battery's charge quickly if the device is not connected to a power source (there are battery-saving options that will help with this a little).  When you are driving, you will want to plug it into the car's power socket (an adapter is included, which also enables live traffic information on this model).  In addition, you can charge the battery with the included USB cable by plugging the device into your computer or into a USB wall plug adapter (e.g., [[ASIN:B006GWO5WK Amazon Kindle PowerFast]]).  Because of the short battery life, you will probably need a powerpack (e.g., [[ASIN:B007ZQJ5XU Incredicharge I-8800 Backup Battery Charger]]) if you plan to use this device for bicycling, walking, or bus routes.  The battery icon appears on the 3D map (drive a route) display when the device is disconnected from any power source, but not otherwise.<br /><br />LOCKING-SUCTION-CUP MOUNT.  The device is permanently attached to a locking-suction-cup mount.  You can attach the mount to your car's windshield with the suction cup, or attach the mount to the included adhesive disk (which you attach to your dashboard).  Because I don't trust suction cups on windshields, and don't like having a permanent GPS mount showing in my car, I attached the mount to a portable [[ASIN:B0051FWA7U AmazonBasics GPS Dashboard Mount for TomTom]].  When locked, the suction-cup mount seems to hold quite firmly.<br /><br />COMPARISON TO OTHER NAVIGATION DEVICES.  The only other GPS navigation device that I own is the Verizon Navigator feature on my cell phone ($1.99 a month discounted in a special offer; regular price $4.99 a month).  I think that the Verizon Navigator is quite a bit better than the dedicated TomTom VIA 1405TM device.  The Verizon routes are direct (without including unnecessary extra blocks of driving); the information on bus, walking, and other alternate routes is more accessible;  there is better information on nearby points of interest that are possible destinations; the navigator warns me when I've gone off route, and plots a new, efficient route immediately; the traffic lanes change color in the Navigator display to show congestion when traffic delay information is available; the voice commands are generally clearer; and the onscreen navigation is more intuitive.  Although this TomTom VIA 1405TM model includes lifetime maps (you must activate the feature, using a code provided in the box), it will take many months of using Verizon Navigator before the cost of the feature will equal the cost of the dedicated TomTom GPS device.  Thus a navigator app may be a better choice if you own a smartphone.<br /><br />If you don't own a smartphone, the TomTom VIA 1405TM should work for you, once you get familiar with the updating, the display screens, the route plotting, and the lingo of the voice instructions.  The device will reliably direct you to your destination, or at least to a point close to your destination.  Because the TomTom VIA 1405TM works reasonably well as a GPS navigator, but has its drawbacks, I rate it at 3 stars (\"It's OK\" on the official Amazon scale).",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "3f18164798be760d",
+        "harvested_at": "2026-11-16T13:59:41.282398Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_21a5139c34231901",
+        "query": "online exam software scalability issues OR learning management system performance complaints",
+        "requested_url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "url": "https://www.speedwellsoftware.com/resources/blog/exam-management-software-vs-learning-management-systems-understanding-the-key-differences/",
+        "title": "[Direct] Exam Management Software vs LMS",
+        "excerpt": "naged at a course level. So, users access all banks associated with a particular course and it’s not possible to restrict access to only specified banks within that course. Additionally, the eSystem’s workflow feature encourages collaboration within teams. It’s easy to see the status of an item or exam. To promote efficiency, team members receive e-mail notifications alerting them to any changes or outstanding actions. Exam blueprinting This is where exam management software comes into its own. Unlike online learning platforms which typically lack this tool, the blueprinting feature within the eSystem provides a visual check of assessment content. It quickly highlights any gaps. For instance, you can blueprint curriculum areas with learning outcomes to ensure that the exam covers all aspects of the syllabus at the appropriate level of difficulty. Used in the same way, it’s also a useful tool to check question bank content. Reliability & Scaling Dedicated exam management software is designed to handle a large number of concurrent users, ensuring that high-stakes exams can be conducted efficiently and with minimal technical issues. Online education platforms typically do not offer this capability. Built for reliability, they can scale to accommodate the needs of institutions with diverse student populations. During the Covid-19 pandemic, the eSystem facilitated Aga Khan Universit",
+        "fetched_at": "2026-12-08T15:54:33.352450+00:00",
+        "text_sha256": "ff41099575c8000711bd3c4f6d2f699cb6afe2d6704556aa3534e3aca5120917",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "online exam software scalability issues OR learning management system performance complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "online learning platform scalability complaints OR exam software performance issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The system can handle a large volume of concurrent users without performance degradation. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.facebook.com/chronicle.of.higher.education/videos/an-apparent-hack-of-the-learning-management-software-canvas-has-ground-exam-seas/1314786240534419/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

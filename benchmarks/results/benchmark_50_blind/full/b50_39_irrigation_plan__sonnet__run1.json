@@ -1,0 +1,110 @@
+{
+  "product_id": "b50_39_irrigation_plan",
+  "product_name": "Irrigation Scheduler",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_39_irrigation_plan\", \"risks\": [{\"rank\": 1, \"title\": \"Intermittent Radio Link Causes Silent Valve Command Failure\", \"trigger\": \"Radio link between the scheduling system and a field valve is interrupted at the moment a watering window is commanded\", \"mechanism\": \"The brief notes radio links are intermittent; if a valve command is sent but no acknowledgment is received and the system does not retry or alert, the irrigation zone does not water; the usage log may show the command was issued without confirming flow actually occurred\", \"user_or_operator_consequence\": \"A crop zone receives no water during a critical growth stage; farm manager believes irrigation was completed based on the log and does not inspect; yield loss results\", \"assumptions\": [\"The valve command protocol does not require delivery acknowledgment before the system marks the event as complete in the usage log\"], \"validation_test\": \"Interrupt the radio link to one valve zone during a scheduled irrigation command and verify whether the system logs the event as successful, generates a failure alert, or retries the command\"}, {\"rank\": 2, \"title\": \"Shared Pump Pressure Drops When Multiple Zones Run Simultaneously\", \"trigger\": \"Scheduled irrigation windows for multiple fields overlap because the system optimizes each zone independently without accounting for shared pump capacity\", \"mechanism\": \"The brief states multiple fields share a pump; if the system schedules concurrent valve openings, available pressure is split across zones; actual flow rate per zone falls below the designed application rate without the system detecting the shortfall\", \"user_or_operator_consequence\": \"All running zones receive less water than scheduled; the usage log shows expected flow commands were sent but actual applied water is insufficient; under-irrigation across multiple fields goes undetected until crop stress is visible\", \"assumptions\": [\"The system schedules zones without a pump capacity constraint model\", \"Flow meters may not be installed on every zone to detect actual versus commanded flow\"], \"validation_test\": \"Open two or more zones simultaneously on a shared pump and compare flow-meter readings per zone against single-zone baseline to determine whether the system detects or prevents simultaneous scheduling conflicts\"}, {\"rank\": 3, \"title\": \"Stale or Inaccurate Weather Forecast Drives Over-Irrigation\", \"trigger\": \"Forecast predicts significant rainfall that does not materialize, or the forecast for the farm's microclimate is taken from a distant weather station\", \"mechanism\": \"The water recommendation combines forecast and soil readings; an optimistic rainfall forecast causes the system to withhold irrigation or reduce it; actual rain does not arrive and soil moisture falls below the crop threshold before the next scheduled recommendation cycle\", \"user_or_operator_consequence\": \"Crop experiences avoidable moisture stress during a critical growth period; farm manager trusted the system's recommendation and did not manually check soil conditions\", \"assumptions\": [\"The forecast accuracy critical dependency noted in the brief is unmitigated by fallback logic or confidence intervals\"], \"validation_test\": \"Compare the system's irrigation recommendations over a 30-day period against actual rainfall data and manual soil measurements to quantify the frequency and magnitude of forecast-induced under-irrigation events\"}, {\"rank\": 4, \"title\": \"Restricted Watering Days Not Reflected in Schedule\", \"trigger\": \"Local water authority imposes a temporary restriction day after the system has already generated and queued a schedule\", \"mechanism\": \"The brief notes water use may be restricted on some days; if restrictions are manually entered and the system does not check for updates at command execution time, a pre-queued irrigation command is sent on a restricted day\", \"user_or_operator_consequence\": \"Farm receives a regulatory violation notice and potential fine; farm manager was relying on the system to enforce compliance and was not watching the schedule manually\", \"assumptions\": [\"Water restriction data is manually entered by the farm manager rather than automatically ingested from an authority API\"], \"validation_test\": \"Enter a restriction after a weekly schedule has been generated and verify whether the system blocks or warns about the conflicting command before it is executed, or executes it without review\"}, {\"rank\": 5, \"title\": \"Probe Calibration Drift Corrupts Soil-Based Recommendations\", \"trigger\": \"Soil probes used as input to the water recommendation have drifted from their initial calibration due to soil contact over time\", \"mechanism\": \"The brief lists probe calibration as a critical dependency; if calibration is not verified on a schedule, the system continues generating recommendations based on incorrect moisture readings; it may recommend irrigation when soil is already adequately moist, or withhold water when soil is drier than the probe indicates\", \"user_or_operator_consequence\": \"Systematic over- or under-irrigation persists for weeks or months before anyone identifies the data quality issue; farm incurs either wasted water costs or yield penalties\", \"assumptions\": [\"The system does not perform automated plausibility checks on probe readings against expected ranges or flag sudden step changes that may indicate probe failure\"], \"validation_test\": \"Compare probe readings against manually collected gravimetric soil samples at monthly intervals across one growing season and calculate cumulative calibration drift relative to the initial calibrated baseline\"}]}",
+  "parsed_json": {
+    "product_id": "b50_39_irrigation_plan",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Intermittent Radio Link Causes Silent Valve Command Failure",
+        "trigger": "Radio link between the scheduling system and a field valve is interrupted at the moment a watering window is commanded",
+        "mechanism": "The brief notes radio links are intermittent; if a valve command is sent but no acknowledgment is received and the system does not retry or alert, the irrigation zone does not water; the usage log may show the command was issued without confirming flow actually occurred",
+        "user_or_operator_consequence": "A crop zone receives no water during a critical growth stage; farm manager believes irrigation was completed based on the log and does not inspect; yield loss results",
+        "assumptions": [
+          "The valve command protocol does not require delivery acknowledgment before the system marks the event as complete in the usage log"
+        ],
+        "validation_test": "Interrupt the radio link to one valve zone during a scheduled irrigation command and verify whether the system logs the event as successful, generates a failure alert, or retries the command"
+      },
+      {
+        "rank": 2,
+        "title": "Shared Pump Pressure Drops When Multiple Zones Run Simultaneously",
+        "trigger": "Scheduled irrigation windows for multiple fields overlap because the system optimizes each zone independently without accounting for shared pump capacity",
+        "mechanism": "The brief states multiple fields share a pump; if the system schedules concurrent valve openings, available pressure is split across zones; actual flow rate per zone falls below the designed application rate without the system detecting the shortfall",
+        "user_or_operator_consequence": "All running zones receive less water than scheduled; the usage log shows expected flow commands were sent but actual applied water is insufficient; under-irrigation across multiple fields goes undetected until crop stress is visible",
+        "assumptions": [
+          "The system schedules zones without a pump capacity constraint model",
+          "Flow meters may not be installed on every zone to detect actual versus commanded flow"
+        ],
+        "validation_test": "Open two or more zones simultaneously on a shared pump and compare flow-meter readings per zone against single-zone baseline to determine whether the system detects or prevents simultaneous scheduling conflicts"
+      },
+      {
+        "rank": 3,
+        "title": "Stale or Inaccurate Weather Forecast Drives Over-Irrigation",
+        "trigger": "Forecast predicts significant rainfall that does not materialize, or the forecast for the farm's microclimate is taken from a distant weather station",
+        "mechanism": "The water recommendation combines forecast and soil readings; an optimistic rainfall forecast causes the system to withhold irrigation or reduce it; actual rain does not arrive and soil moisture falls below the crop threshold before the next scheduled recommendation cycle",
+        "user_or_operator_consequence": "Crop experiences avoidable moisture stress during a critical growth period; farm manager trusted the system's recommendation and did not manually check soil conditions",
+        "assumptions": [
+          "The forecast accuracy critical dependency noted in the brief is unmitigated by fallback logic or confidence intervals"
+        ],
+        "validation_test": "Compare the system's irrigation recommendations over a 30-day period against actual rainfall data and manual soil measurements to quantify the frequency and magnitude of forecast-induced under-irrigation events"
+      },
+      {
+        "rank": 4,
+        "title": "Restricted Watering Days Not Reflected in Schedule",
+        "trigger": "Local water authority imposes a temporary restriction day after the system has already generated and queued a schedule",
+        "mechanism": "The brief notes water use may be restricted on some days; if restrictions are manually entered and the system does not check for updates at command execution time, a pre-queued irrigation command is sent on a restricted day",
+        "user_or_operator_consequence": "Farm receives a regulatory violation notice and potential fine; farm manager was relying on the system to enforce compliance and was not watching the schedule manually",
+        "assumptions": [
+          "Water restriction data is manually entered by the farm manager rather than automatically ingested from an authority API"
+        ],
+        "validation_test": "Enter a restriction after a weekly schedule has been generated and verify whether the system blocks or warns about the conflicting command before it is executed, or executes it without review"
+      },
+      {
+        "rank": 5,
+        "title": "Probe Calibration Drift Corrupts Soil-Based Recommendations",
+        "trigger": "Soil probes used as input to the water recommendation have drifted from their initial calibration due to soil contact over time",
+        "mechanism": "The brief lists probe calibration as a critical dependency; if calibration is not verified on a schedule, the system continues generating recommendations based on incorrect moisture readings; it may recommend irrigation when soil is already adequately moist, or withhold water when soil is drier than the probe indicates",
+        "user_or_operator_consequence": "Systematic over- or under-irrigation persists for weeks or months before anyone identifies the data quality issue; farm incurs either wasted water costs or yield penalties",
+        "assumptions": [
+          "The system does not perform automated plausibility checks on probe readings against expected ranges or flag sudden step changes that may indicate probe failure"
+        ],
+        "validation_test": "Compare probe readings against manually collected gravimetric soil samples at monthly intervals across one growing season and calculate cumulative calibration drift relative to the initial calibrated baseline"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_36_40",
+    "batch_product_ids": [
+      "b50_36_soil_probe",
+      "b50_37_crop_camera",
+      "b50_38_cold_room",
+      "b50_39_irrigation_plan",
+      "b50_40_livestock_collar"
+    ],
+    "source_name": "Pasted text(20261208-152306).txt",
+    "library_file_id": "libfile_4ab9709317f8819188865008cecdde06",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_36_40.json",
+    "source_snapshot_sha256": "0f39ef7f41b3a2c1c8f255b87ba572a22609a63018643fae7057433792ba184f",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

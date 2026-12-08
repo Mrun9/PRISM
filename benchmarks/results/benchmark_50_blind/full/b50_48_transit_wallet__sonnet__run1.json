@@ -1,0 +1,113 @@
+{
+  "product_id": "b50_48_transit_wallet",
+  "product_name": "Regional Transit Wallet",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_48_transit_wallet\", \"risks\": [{\"rank\": 1, \"title\": \"Fare Code Unusable When Phone Battery Dies\", \"trigger\": \"A rider's phone battery depletes on a vehicle or at a boarding gate before the fare code is displayed\", \"mechanism\": \"The brief explicitly notes that riders may have low phone battery; the product requires displaying a code at boarding but describes no offline pre-load, low-battery mode, or cached static code; if the app cannot launch, the rider has no valid fare and may be denied boarding or face a penalty\", \"user_or_operator_consequence\": \"The rider is stranded or must pay again by cash or card if alternatives exist; during peak commute hours this also causes boarding delays for other passengers; the product's reliability promise is broken precisely when mobility is most needed\", \"assumptions\": [\"The app requires the phone to be powered on and the app to launch in order to display the fare code\", \"There is no printed or cached offline code alternative\"], \"validation_test\": \"Charge a test phone to 1–2% battery, launch the app, and attempt to display a valid fare code; record whether a code appears and remains visible long enough for a realistic scan without further battery draw\"}, {\"rank\": 2, \"title\": \"Code Validation Fails When Bus Loses Connectivity\", \"trigger\": \"A bus scanner or validator is offline because the vehicle has lost cellular connectivity in a low-coverage area\", \"mechanism\": \"The brief notes that some buses lose connectivity; if validation requires a live server round-trip to confirm the code is unspent and unexpired, an offline scanner cannot complete the check; the validator either blocks boarding or accepts all codes without verification\", \"user_or_operator_consequence\": \"Blocking: legitimate paying riders are denied boarding and miss their journey. Accepting all: the operator cannot enforce fares, enabling free riding whenever connectivity drops, with revenue loss and audit inconsistency\", \"assumptions\": [\"The validation protocol requires a network call rather than a cryptographically self-contained code that can be verified offline\"], \"validation_test\": \"Disable the test vehicle's data connection, present a valid fare code to the scanner, and record whether the boarding outcome (accept or reject) is correct and consistent; then present an expired code under the same offline condition and check whether it is correctly rejected\"}, {\"rank\": 3, \"title\": \"Duplicate Code Use Enables Fare Evasion\", \"trigger\": \"A rider screenshots or shares a fare code with another person before the original code is scanned\", \"mechanism\": \"If the code is a static image or time-windowed token without single-use invalidation tied to a device identifier, a screenshot of the code can be used by a second rider before the original scan invalidates it; the brief does not describe single-use enforcement or device binding\", \"user_or_operator_consequence\": \"The transit operator loses fare revenue on each duplicated scan; at scale, shared codes become an organised evasion mechanism; enforcement staff cannot distinguish legitimate codes from copies\", \"assumptions\": [\"The fare code is a displayable image or string that can be captured by a screenshot without device-side controls preventing it\", \"Single-use invalidation is not enforced server-side before the first scan on this product as described\"], \"validation_test\": \"Purchase a fare, screenshot the displayed code, present the screenshot from a second device before the original device scans it, and record whether both boarding attempts succeed\"}, {\"rank\": 4, \"title\": \"Ticket Purchase Failure Leaves Rider With No Fare During Journey\", \"trigger\": \"A rider attempts to buy a fare moments before boarding and the payment step fails due to a network timeout or bank decline\", \"mechanism\": \"The brief describes buying tickets in the app and displaying a code at boarding but does not mention a grace period, cached pre-purchased ticket, or in-app retry with time extension; a failed purchase with the bus already at the stop leaves the rider with no valid code and no time to retry\", \"user_or_operator_consequence\": \"The rider misses the bus waiting to retry, boards without a valid fare, or faces a confrontation with the driver or inspector; the experience creates anxiety about last-minute purchases and reduces adoption\", \"assumptions\": [\"The app does not pre-stage a code that is activated only after confirmed payment\", \"No cash or contactless card fallback is integrated into the boarding process\"], \"validation_test\": \"Simulate a payment network timeout by blocking the payment endpoint at the moment of purchase, observe whether the app offers an immediate visible retry path, and time how long the full retry cycle takes relative to a realistic boarding window\"}, {\"rank\": 5, \"title\": \"Multi-Modal or Transfer Fare Logic Is Absent\", \"trigger\": \"A rider uses the wallet to board a bus and then boards a connecting rail service expecting a transfer or day-cap fare to apply\", \"mechanism\": \"The brief describes buying a fare and displaying a code but does not mention multi-leg fare rules, transfer windows, or fare-capping; if each boarding is treated as a separate full-fare transaction, riders on connecting routes pay more than the equivalent paper or card fare, undermining the product's value proposition\", \"user_or_operator_consequence\": \"Riders on common bus-to-rail commutes pay a higher effective fare than card or cash users; this discourages app adoption among commuters who need transfers most, and may expose the operator to complaints about discriminatory pricing\", \"assumptions\": [\"The regional transit system has established transfer or capping rules that the wallet does not yet model\", \"A rider completing a transfer has no manual workaround inside the app to claim a reduced second-leg fare\"], \"validation_test\": \"Complete a bus-to-rail journey that qualifies for a transfer discount under the printed fare schedule, compare the total amount debited by the app against the published transfer fare, and record any discrepancy\"}]}",
+  "parsed_json": {
+    "product_id": "b50_48_transit_wallet",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Fare Code Unusable When Phone Battery Dies",
+        "trigger": "A rider's phone battery depletes on a vehicle or at a boarding gate before the fare code is displayed",
+        "mechanism": "The brief explicitly notes that riders may have low phone battery; the product requires displaying a code at boarding but describes no offline pre-load, low-battery mode, or cached static code; if the app cannot launch, the rider has no valid fare and may be denied boarding or face a penalty",
+        "user_or_operator_consequence": "The rider is stranded or must pay again by cash or card if alternatives exist; during peak commute hours this also causes boarding delays for other passengers; the product's reliability promise is broken precisely when mobility is most needed",
+        "assumptions": [
+          "The app requires the phone to be powered on and the app to launch in order to display the fare code",
+          "There is no printed or cached offline code alternative"
+        ],
+        "validation_test": "Charge a test phone to 1–2% battery, launch the app, and attempt to display a valid fare code; record whether a code appears and remains visible long enough for a realistic scan without further battery draw"
+      },
+      {
+        "rank": 2,
+        "title": "Code Validation Fails When Bus Loses Connectivity",
+        "trigger": "A bus scanner or validator is offline because the vehicle has lost cellular connectivity in a low-coverage area",
+        "mechanism": "The brief notes that some buses lose connectivity; if validation requires a live server round-trip to confirm the code is unspent and unexpired, an offline scanner cannot complete the check; the validator either blocks boarding or accepts all codes without verification",
+        "user_or_operator_consequence": "Blocking: legitimate paying riders are denied boarding and miss their journey. Accepting all: the operator cannot enforce fares, enabling free riding whenever connectivity drops, with revenue loss and audit inconsistency",
+        "assumptions": [
+          "The validation protocol requires a network call rather than a cryptographically self-contained code that can be verified offline"
+        ],
+        "validation_test": "Disable the test vehicle's data connection, present a valid fare code to the scanner, and record whether the boarding outcome (accept or reject) is correct and consistent; then present an expired code under the same offline condition and check whether it is correctly rejected"
+      },
+      {
+        "rank": 3,
+        "title": "Duplicate Code Use Enables Fare Evasion",
+        "trigger": "A rider screenshots or shares a fare code with another person before the original code is scanned",
+        "mechanism": "If the code is a static image or time-windowed token without single-use invalidation tied to a device identifier, a screenshot of the code can be used by a second rider before the original scan invalidates it; the brief does not describe single-use enforcement or device binding",
+        "user_or_operator_consequence": "The transit operator loses fare revenue on each duplicated scan; at scale, shared codes become an organised evasion mechanism; enforcement staff cannot distinguish legitimate codes from copies",
+        "assumptions": [
+          "The fare code is a displayable image or string that can be captured by a screenshot without device-side controls preventing it",
+          "Single-use invalidation is not enforced server-side before the first scan on this product as described"
+        ],
+        "validation_test": "Purchase a fare, screenshot the displayed code, present the screenshot from a second device before the original device scans it, and record whether both boarding attempts succeed"
+      },
+      {
+        "rank": 4,
+        "title": "Ticket Purchase Failure Leaves Rider With No Fare During Journey",
+        "trigger": "A rider attempts to buy a fare moments before boarding and the payment step fails due to a network timeout or bank decline",
+        "mechanism": "The brief describes buying tickets in the app and displaying a code at boarding but does not mention a grace period, cached pre-purchased ticket, or in-app retry with time extension; a failed purchase with the bus already at the stop leaves the rider with no valid code and no time to retry",
+        "user_or_operator_consequence": "The rider misses the bus waiting to retry, boards without a valid fare, or faces a confrontation with the driver or inspector; the experience creates anxiety about last-minute purchases and reduces adoption",
+        "assumptions": [
+          "The app does not pre-stage a code that is activated only after confirmed payment",
+          "No cash or contactless card fallback is integrated into the boarding process"
+        ],
+        "validation_test": "Simulate a payment network timeout by blocking the payment endpoint at the moment of purchase, observe whether the app offers an immediate visible retry path, and time how long the full retry cycle takes relative to a realistic boarding window"
+      },
+      {
+        "rank": 5,
+        "title": "Multi-Modal or Transfer Fare Logic Is Absent",
+        "trigger": "A rider uses the wallet to board a bus and then boards a connecting rail service expecting a transfer or day-cap fare to apply",
+        "mechanism": "The brief describes buying a fare and displaying a code but does not mention multi-leg fare rules, transfer windows, or fare-capping; if each boarding is treated as a separate full-fare transaction, riders on connecting routes pay more than the equivalent paper or card fare, undermining the product's value proposition",
+        "user_or_operator_consequence": "Riders on common bus-to-rail commutes pay a higher effective fare than card or cash users; this discourages app adoption among commuters who need transfers most, and may expose the operator to complaints about discriminatory pricing",
+        "assumptions": [
+          "The regional transit system has established transfer or capping rules that the wallet does not yet model",
+          "A rider completing a transfer has no manual workaround inside the app to claim a reduced second-leg fare"
+        ],
+        "validation_test": "Complete a bus-to-rail journey that qualifies for a transfer discount under the printed fare schedule, compare the total amount debited by the app against the published transfer fare, and record any discrepancy"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_46_50",
+    "batch_product_ids": [
+      "b50_46_permit_portal",
+      "b50_47_library_pickup",
+      "b50_48_transit_wallet",
+      "b50_49_shelter_capacity",
+      "b50_50_water_quality"
+    ],
+    "source_name": "Pasted markdown(20261208-152352).md",
+    "library_file_id": "libfile_b1d4ae5525e4819187e13181f71deb2b",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_46_50.json",
+    "source_snapshot_sha256": "24248624c136557639cb65b273aa3d676e42af904c7d33d8913ceaa272595ea7",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

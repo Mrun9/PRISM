@@ -1,0 +1,1317 @@
+{
+  "product_id": "b50_33_repair_booking",
+  "product_name": "Home Repair Booking",
+  "started_at": "2026-12-08T16:13:02.486901+00:00",
+  "completed_at": "2026-12-08T16:14:35.855750+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 93.2913761138916,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "home repair service reviews inaccurate description or insufficient photos",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "home repair estimate complaints incorrect diagnosis due to poor description or photos",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Home Repair Booking Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Repair Booking Homeowners will trust the estimated cost and time window provided by the service, even if additional work is discovered on arrival.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Repair Booking Homeowners will be able to easily use the job intake and booking features, including uploading photos and selecting a visit window.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Repair Booking Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "home repair service reviews inaccurate description or insufficient photos",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "home repair estimate complaints incorrect diagnosis due to poor description or photos",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [],
+  "evidence_retrieval_counts": {
+    "web_sources": 0,
+    "pool_sources": 2
+  },
+  "token_usage": {
+    "prompt_tokens": 13409,
+    "completion_tokens": 12000,
+    "total_tokens": 25409,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_33_repair_booking\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and\",\n      \"trigger\": \"Validate: Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and\",\n      \"mechanism\": \"Under the supplied scenario \\\"Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and\\\", how many of 10 completed controlled trials exhibit \\\"Homeowner may dispute the additional costs or feel misled\\\" when testing the assumption \\\"Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and\\\", how many of 10 completed controlled trials exhibit \\\"Homeowner may dispute the additional costs or feel misled\\\" when testing the assumption \\\"Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Provides incomplete or inaccurate problem description and photos; observe: Technician may not have enough information to estimate the job correctly. 2. Actor: Technician; event: Arrives at the job site and discovers additional work is needed; observe: Homeowner may dispute the additional costs or feel misled. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Homeowner may dispute the additional costs or feel misled\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is di\",\n      \"trigger\": \"Validate: Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is di\",\n      \"mechanism\": \"Under the supplied scenario \\\"Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is di\\\", how many of 10 completed controlled trials exhibit \\\"Homeowner becomes skeptical of the service's ability to handle issues\\\" when testing the assumption \\\"Homeowners will trust the estimated cost and time window provided by the service, even if additional work is discovered on arrival.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is di\\\", how many of 10 completed controlled trials exhibit \\\"Homeowner becomes skeptical of the service's ability to handle issues\\\" when testing the assumption \\\"Homeowners will trust the estimated cost and time window provided by the service, even if additional work is discovered on arrival.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Homeowners will trust the estimated cost and time window provided by the service, even if additional work is discovered on arrival.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Receives an estimate and chooses a visit window; observe: Additional work is discovered on arrival, changing the initial estimate. 2. Actor: Homeowner; event: Experiences poor after-sales care from a similar service; observe: Homeowner becomes skeptical of the service's ability to handle issues. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Homeowner becomes skeptical of the service's ability to handle issues\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues\",\n      \"trigger\": \"Validate: Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues\",\n      \"mechanism\": \"Under the supplied scenario \\\"Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues\\\", how many of 10 completed controlled trials exhibit \\\"Finds the interface unclear or difficult to navigate\\\" when testing the assumption \\\"Homeowners will be able to easily use the job intake and booking features, including uploading photos and selecting a visit window.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues\\\", how many of 10 completed controlled trials exhibit \\\"Finds the interface unclear or difficult to navigate\\\" when testing the assumption \\\"Homeowners will be able to easily use the job intake and booking features, including uploading photos and selecting a visit window.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Homeowners will be able to easily use the job intake and booking features, including uploading photos and selecting a visit window.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Attempts to upload photos as part of the job intake process; observe: Experiences technical difficulties or finds the process confusing. 2. Actor: Homeowner; event: Tries to select a visit window during the booking process; observe: Finds the interface unclear or difficult to navigate. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Finds the interface unclear or difficult to navigate\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.\",\n      \"trigger\": \"Validate: Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the service\\\" when testing the assumption \\\"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the service\\\" when testing the assumption \\\"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Technician; event: Traveling between jobs; observe: Delayed arrival. 2. Actor: Customer; event: Experiencing delayed arrival; observe: Loss of trust in the service. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Loss of trust in the service\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Inefficient communication and staff changes may lead to unresolved issues and customer frustration.\",\n      \"trigger\": \"Validate: Inefficient communication and staff changes may lead to unresolved issues and customer frustration.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Inefficient communication and staff changes may lead to unresolved issues and customer frustration.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of accountability and follow-up\\\" when testing the assumption \\\"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Inefficient communication and staff changes may lead to unresolved issues and customer frustration.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of accountability and follow-up\\\" when testing the assumption \\\"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Reporting an issue; observe: Unresolved issue due to poor communication. 2. Actor: Company; event: Staff changes; observe: Loss of accountability and follow-up. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Loss of accountability and follow-up\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_33_repair_booking_16d48ccf_h_1",
+        "product_id": "b50_33_repair_booking",
+        "category": "USER_BEHAVIOR",
+        "statement": "Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_33_repair_booking_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_33_repair_booking_16d48ccf_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_33_repair_booking_16d48ccf_h_2",
+        "product_id": "b50_33_repair_booking",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Homeowners will trust the estimated cost and time window provided by the service, even if additional work is discovered on arrival.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_33_repair_booking_feature_1",
+          "b50_33_repair_booking_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_33_repair_booking_16d48ccf_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_33_repair_booking_16d48ccf_h_4",
+        "product_id": "b50_33_repair_booking",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Homeowners will be able to easily use the job intake and booking features, including uploading photos and selecting a visit window.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_33_repair_booking_feature_1",
+          "b50_33_repair_booking_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_33_repair_booking_16d48ccf_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_33_repair_booking_16d48ccf_h_3",
+        "product_id": "b50_33_repair_booking",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_33_repair_booking_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_33_repair_booking_16d48ccf_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and potential disputes.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Homeowner",
+            "event": "Provides incomplete or inaccurate problem description and photos",
+            "consequence": "Technician may not have enough information to estimate the job correctly",
+            "impact": "Potential for incorrect job estimates and disputes",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Technician",
+            "event": "Arrives at the job site and discovers additional work is needed",
+            "consequence": "Homeowner may dispute the additional costs or feel misled",
+            "impact": "Potential for trust erosion and financial loss",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is discovered on arrival.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Homeowner",
+            "event": "Receives an estimate and chooses a visit window",
+            "consequence": "Additional work is discovered on arrival, changing the initial estimate",
+            "impact": "Loss of trust in the service",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          },
+          {
+            "actor": "Homeowner",
+            "event": "Experiences poor after-sales care from a similar service",
+            "consequence": "Homeowner becomes skeptical of the service's ability to handle issues",
+            "impact": "Decreased trust in the service's estimates and time windows",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Homeowner",
+            "event": "Attempts to upload photos as part of the job intake process",
+            "consequence": "Experiences technical difficulties or finds the process confusing",
+            "impact": "Frustration and potential abandonment of the booking process",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Homeowner",
+            "event": "Tries to select a visit window during the booking process",
+            "consequence": "Finds the interface unclear or difficult to navigate",
+            "impact": "Increased time spent on the booking process or failure to complete it",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_db6f70fcbfa2bae39c37c613"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Technician",
+            "event": "Traveling between jobs",
+            "consequence": "Delayed arrival",
+            "impact": "Customer dissatisfaction",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Customer",
+            "event": "Experiencing delayed arrival",
+            "consequence": "Loss of trust in the service",
+            "impact": "Negative review or word-of-mouth",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Inefficient communication and staff changes may lead to unresolved issues and customer frustration.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Customer",
+            "event": "Reporting an issue",
+            "consequence": "Unresolved issue due to poor communication",
+            "impact": "Customer frustration",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          },
+          {
+            "actor": "Company",
+            "event": "Staff changes",
+            "consequence": "Loss of accountability and follow-up",
+            "impact": "Customer dissatisfaction",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_33_repair_booking_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_1",
+        "title": "Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Provides incomplete or inaccurate problem description and photos",
+            "actor": "Homeowner",
+            "direct_consequence": "Technician may not have enough information to estimate the job correctly",
+            "emotional_or_friction_impact": "Potential for incorrect job estimates and disputes",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Arrives at the job site and discovers additional work is needed",
+            "actor": "Technician",
+            "direct_consequence": "Homeowner may dispute the additional costs or feel misled",
+            "emotional_or_friction_impact": "Potential for trust erosion and financial loss",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8634999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ]
+      },
+      {
+        "id": "b50_33_repair_booking_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_2",
+        "title": "Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is di",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Receives an estimate and chooses a visit window",
+            "actor": "Homeowner",
+            "direct_consequence": "Additional work is discovered on arrival, changing the initial estimate",
+            "emotional_or_friction_impact": "Loss of trust in the service",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences poor after-sales care from a similar service",
+            "actor": "Homeowner",
+            "direct_consequence": "Homeowner becomes skeptical of the service's ability to handle issues",
+            "emotional_or_friction_impact": "Decreased trust in the service's estimates and time windows",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8135,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ]
+      },
+      {
+        "id": "b50_33_repair_booking_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_4",
+        "title": "Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to upload photos as part of the job intake process",
+            "actor": "Homeowner",
+            "direct_consequence": "Experiences technical difficulties or finds the process confusing",
+            "emotional_or_friction_impact": "Frustration and potential abandonment of the booking process",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to select a visit window during the booking process",
+            "actor": "Homeowner",
+            "direct_consequence": "Finds the interface unclear or difficult to navigate",
+            "emotional_or_friction_impact": "Increased time spent on the booking process or failure to complete it",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6769999999999999,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_db6f70fcbfa2bae39c37c613"
+        ]
+      },
+      {
+        "id": "b50_33_repair_booking_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_3",
+        "title": "Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Traveling between jobs",
+            "actor": "Technician",
+            "direct_consequence": "Delayed arrival",
+            "emotional_or_friction_impact": "Customer dissatisfaction",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiencing delayed arrival",
+            "actor": "Customer",
+            "direct_consequence": "Loss of trust in the service",
+            "emotional_or_friction_impact": "Negative review or word-of-mouth",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.7559999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ]
+      },
+      {
+        "id": "b50_33_repair_booking_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_3",
+        "title": "Inefficient communication and staff changes may lead to unresolved issues and customer frustration.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Reporting an issue",
+            "actor": "Customer",
+            "direct_consequence": "Unresolved issue due to poor communication",
+            "emotional_or_friction_impact": "Customer frustration",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Staff changes",
+            "actor": "Company",
+            "direct_consequence": "Loss of accountability and follow-up",
+            "emotional_or_friction_impact": "Customer dissatisfaction",
+            "supporting_passage_ids": [
+              "catalog_f48eeef722f95f9a2792f816"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6635,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_33_repair_booking_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_f48eeef722f95f9a2792f816",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/matthew-homes.com",
+              "title_or_context": "Trustpilot (Matthew Homes): Nearly non existing after sales care.",
+              "content": "Nearly non existing after sales care. We were really excited to buy our first home. We thought it will be the best option for our young family with a baby on the way to buy a new build home. Matthew Homes seemed to be a very good choice, nice show home, very friendly sales personnel and a lot of promises that if there was anything that goes wrong they will look after us.…we could not be more wrong!Customer care is very poor. Lack of efficient communication, staff changes all the time and with that any pending queries will die. I just don’t understand it, you buy a mobile phone and if anything goes wrong you will get the best customer service and aftersales care you could ever wished for, but when you buy a house and you spent hundreds of thousands of pounds you just get brushed away and ignored all the time when things are not quite right and they just don’t want to have anything to do with you avoiding any accountability for obvious building mishaps. Squeaky floors in a new home. Leaky extraction fans in bathrooms, which lead to mould on ceilings and stains in bedroom due to poor steam extraction system installation and build-up of water, completely detached from ground manhole cover on the property which are serious H&S hazard just to name a few issues…The worst part about it is, once they eventually (after not turning up once without a phone call) send an Aftersales Manager (with the worst customer service skills, let me add) to the house to complete an inspection of the issues that you may have, he will have no interest in what you have to say, pass the blame on you, will not communicate what the next steps are going to be and then lie in the report with the most unprofessional opinion that he may have, just to avoid any further costs. That so called after sales manager will ignore your emails for weeks and then will not give you any reasonable explanation of the decisions that he/they are making. Even their subcontractors would agree that they are completely unreasonable.So we have ended up repairing stuff paying from our own pocket and it’s still ongoing. Now when you are in the property for more than 2 years they wash their hands from any responsibility and send you off to NHBC. Nearly two years after they have sold last house the common grounds still look like a building site.It's a huge shame as it really does not have to be this way. Mistakes happen, just own up to them and make things right Matthew Homes.Huge disappointment, hopelessness and the feeling of being conned. No thank you.Update 04/04/2023Of course no one had called me.It is even worse that not replying to the feedback at all.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "6ea65771e2fa57b9",
+              "harvested_at": "2026-11-16T14:01:48.906494Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_33_repair_booking_prism_trajectory_1",
+            "detail": "Unknown: Provides incomplete or inaccurate problem description and photos. Direct consequence: Technician may not have enough information to estimate the job correctly; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_33_repair_booking_prism_trajectory_1",
+            "detail": "Unknown: Arrives at the job site and discovers additional work is needed. Direct consequence: Homeowner may dispute the additional costs or feel misled; The passage discusses poor after-sales care and various issues with the home, but does not explicitly mention arriving at a job site or discovering additional work.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_33_repair_booking_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_f48eeef722f95f9a2792f816",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/matthew-homes.com",
+              "title_or_context": "Trustpilot (Matthew Homes): Nearly non existing after sales care.",
+              "content": "Nearly non existing after sales care. We were really excited to buy our first home. We thought it will be the best option for our young family with a baby on the way to buy a new build home. Matthew Homes seemed to be a very good choice, nice show home, very friendly sales personnel and a lot of promises that if there was anything that goes wrong they will look after us.…we could not be more wrong!Customer care is very poor. Lack of efficient communication, staff changes all the time and with that any pending queries will die. I just don’t understand it, you buy a mobile phone and if anything goes wrong you will get the best customer service and aftersales care you could ever wished for, but when you buy a house and you spent hundreds of thousands of pounds you just get brushed away and ignored all the time when things are not quite right and they just don’t want to have anything to do with you avoiding any accountability for obvious building mishaps. Squeaky floors in a new home. Leaky extraction fans in bathrooms, which lead to mould on ceilings and stains in bedroom due to poor steam extraction system installation and build-up of water, completely detached from ground manhole cover on the property which are serious H&S hazard just to name a few issues…The worst part about it is, once they eventually (after not turning up once without a phone call) send an Aftersales Manager (with the worst customer service skills, let me add) to the house to complete an inspection of the issues that you may have, he will have no interest in what you have to say, pass the blame on you, will not communicate what the next steps are going to be and then lie in the report with the most unprofessional opinion that he may have, just to avoid any further costs. That so called after sales manager will ignore your emails for weeks and then will not give you any reasonable explanation of the decisions that he/they are making. Even their subcontractors would agree that they are completely unreasonable.So we have ended up repairing stuff paying from our own pocket and it’s still ongoing. Now when you are in the property for more than 2 years they wash their hands from any responsibility and send you off to NHBC. Nearly two years after they have sold last house the common grounds still look like a building site.It's a huge shame as it really does not have to be this way. Mistakes happen, just own up to them and make things right Matthew Homes.Huge disappointment, hopelessness and the feeling of being conned. No thank you.Update 04/04/2023Of course no one had called me.It is even worse that not replying to the feedback at all.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "6ea65771e2fa57b9",
+              "harvested_at": "2026-11-16T14:01:48.906494Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_33_repair_booking_prism_trajectory_2",
+            "detail": "Unknown: Receives an estimate and chooses a visit window. Direct consequence: Additional work is discovered on arrival, changing the initial estimate; The passage does not mention receiving an estimate or choosing a visit window, and the discovery of additional work is not explicitly linked to a changed initial estimate.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_33_repair_booking_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_db6f70fcbfa2bae39c37c613",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0002YH8AY",
+              "title_or_context": "Not bad for light home use",
+              "content": "HP classifies this as a home/small business all in one.  It is decent at doing most light jobs. It scans nicely and the quality of the color/black and white output is commendable.<br /><br />A great feature is the menory ports.  Simply insert memory card, memory stick, or whatever and it works (at least with my Mac).<br /><br />It also has a USB port on the front which is nice to  hookup addition USB devices to it.<br /><br />The problem I have is that for heavier jobs it doens't cut it. Faxing long documents is tedious.  You have to manually put each single page on the flat bed, push a button, wait for it to scan, and so on.  And if you have a small business like I do, that is out of the question.<br /><br />Also, as someone previously said, paper handling is a major concern.  It is not a printer you can set to print a 30 page document and then walk away from. It is prone to either grabbing 5 sheets at once, or jamming alltogether.<br /><br />If you are going to use this for home use.  Printing occasional documents or photos, scanning photos or documents, great.<br /><br />But if you plan to use this for heavier business apps, I would go for a more rubust All In One.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "4026751be8f71517",
+              "harvested_at": "2026-11-16T13:59:41.333149Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_db6f70fcbfa2bae39c37c613"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_33_repair_booking_prism_trajectory_3",
+            "detail": "Unknown: Attempts to upload photos as part of the job intake process. Direct consequence: Experiences technical difficulties or finds the process confusing; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_33_repair_booking_prism_trajectory_3",
+            "detail": "Unknown: Tries to select a visit window during the booking process. Direct consequence: Finds the interface unclear or difficult to navigate; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_33_repair_booking_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_f48eeef722f95f9a2792f816",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/matthew-homes.com",
+              "title_or_context": "Trustpilot (Matthew Homes): Nearly non existing after sales care.",
+              "content": "Nearly non existing after sales care. We were really excited to buy our first home. We thought it will be the best option for our young family with a baby on the way to buy a new build home. Matthew Homes seemed to be a very good choice, nice show home, very friendly sales personnel and a lot of promises that if there was anything that goes wrong they will look after us.…we could not be more wrong!Customer care is very poor. Lack of efficient communication, staff changes all the time and with that any pending queries will die. I just don’t understand it, you buy a mobile phone and if anything goes wrong you will get the best customer service and aftersales care you could ever wished for, but when you buy a house and you spent hundreds of thousands of pounds you just get brushed away and ignored all the time when things are not quite right and they just don’t want to have anything to do with you avoiding any accountability for obvious building mishaps. Squeaky floors in a new home. Leaky extraction fans in bathrooms, which lead to mould on ceilings and stains in bedroom due to poor steam extraction system installation and build-up of water, completely detached from ground manhole cover on the property which are serious H&S hazard just to name a few issues…The worst part about it is, once they eventually (after not turning up once without a phone call) send an Aftersales Manager (with the worst customer service skills, let me add) to the house to complete an inspection of the issues that you may have, he will have no interest in what you have to say, pass the blame on you, will not communicate what the next steps are going to be and then lie in the report with the most unprofessional opinion that he may have, just to avoid any further costs. That so called after sales manager will ignore your emails for weeks and then will not give you any reasonable explanation of the decisions that he/they are making. Even their subcontractors would agree that they are completely unreasonable.So we have ended up repairing stuff paying from our own pocket and it’s still ongoing. Now when you are in the property for more than 2 years they wash their hands from any responsibility and send you off to NHBC. Nearly two years after they have sold last house the common grounds still look like a building site.It's a huge shame as it really does not have to be this way. Mistakes happen, just own up to them and make things right Matthew Homes.Huge disappointment, hopelessness and the feeling of being conned. No thank you.Update 04/04/2023Of course no one had called me.It is even worse that not replying to the feedback at all.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "6ea65771e2fa57b9",
+              "harvested_at": "2026-11-16T14:01:48.906494Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_33_repair_booking_prism_trajectory_4",
+            "detail": "Unknown: Traveling between jobs. Direct consequence: Delayed arrival; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_33_repair_booking_prism_trajectory_4",
+            "detail": "Unknown: Experiencing delayed arrival. Direct consequence: Loss of trust in the service; The passage mentions that the Aftersales Manager 'eventually (after not turning up once without a phone call)' arrives, but does not explicitly link delayed arrival to a loss of trust in the service.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_33_repair_booking_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_f48eeef722f95f9a2792f816",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/matthew-homes.com",
+              "title_or_context": "Trustpilot (Matthew Homes): Nearly non existing after sales care.",
+              "content": "Nearly non existing after sales care. We were really excited to buy our first home. We thought it will be the best option for our young family with a baby on the way to buy a new build home. Matthew Homes seemed to be a very good choice, nice show home, very friendly sales personnel and a lot of promises that if there was anything that goes wrong they will look after us.…we could not be more wrong!Customer care is very poor. Lack of efficient communication, staff changes all the time and with that any pending queries will die. I just don’t understand it, you buy a mobile phone and if anything goes wrong you will get the best customer service and aftersales care you could ever wished for, but when you buy a house and you spent hundreds of thousands of pounds you just get brushed away and ignored all the time when things are not quite right and they just don’t want to have anything to do with you avoiding any accountability for obvious building mishaps. Squeaky floors in a new home. Leaky extraction fans in bathrooms, which lead to mould on ceilings and stains in bedroom due to poor steam extraction system installation and build-up of water, completely detached from ground manhole cover on the property which are serious H&S hazard just to name a few issues…The worst part about it is, once they eventually (after not turning up once without a phone call) send an Aftersales Manager (with the worst customer service skills, let me add) to the house to complete an inspection of the issues that you may have, he will have no interest in what you have to say, pass the blame on you, will not communicate what the next steps are going to be and then lie in the report with the most unprofessional opinion that he may have, just to avoid any further costs. That so called after sales manager will ignore your emails for weeks and then will not give you any reasonable explanation of the decisions that he/they are making. Even their subcontractors would agree that they are completely unreasonable.So we have ended up repairing stuff paying from our own pocket and it’s still ongoing. Now when you are in the property for more than 2 years they wash their hands from any responsibility and send you off to NHBC. Nearly two years after they have sold last house the common grounds still look like a building site.It's a huge shame as it really does not have to be this way. Mistakes happen, just own up to them and make things right Matthew Homes.Huge disappointment, hopelessness and the feeling of being conned. No thank you.Update 04/04/2023Of course no one had called me.It is even worse that not replying to the feedback at all.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "6ea65771e2fa57b9",
+              "harvested_at": "2026-11-16T14:01:48.906494Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_f48eeef722f95f9a2792f816"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": []
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 13409,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2939,
+      "cumulative_evidence_tokens": 2939,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 67.835,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_33_repair_booking",
+      "product_name": "Home Repair Booking",
+      "generated_at": "2026-12-08T16:14:35.839395Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 1/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_33_repair_booking_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Provides incomplete or inaccurate problem description and photos. Direct consequence: Technician may not have enough information to estimate the job correctly; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Arrives at the job site and discovers additional work is needed. Direct consequence: Homeowner may dispute the additional costs or feel misled; The passage discusses poor after-sales care and various issues with the home, but does not explicitly mention arriving at a job site or discovering additional work.\nb50_33_repair_booking_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Receives an estimate and chooses a visit window. Direct consequence: Additional work is discovered on arrival, changing the initial estimate; The passage does not mention receiving an estimate or choosing a visit window, and the discovery of additional work is not explicitly linked to a changed initial estimate.\nb50_33_repair_booking_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Attempts to upload photos as part of the job intake process. Direct consequence: Experiences technical difficulties or finds the process confusing; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Tries to select a visit window during the booking process. Direct consequence: Finds the interface unclear or difficult to navigate; Cited passage not supplied or step uncited\nb50_33_repair_booking_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Traveling between jobs. Direct consequence: Delayed arrival; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiencing delayed arrival. Direct consequence: Loss of trust in the service; The passage mentions that the Aftersales Manager 'eventually (after not turning up once without a phone call)' arrives, but does not explicitly link delayed arrival to a loss of trust in the service.\nb50_33_repair_booking_prism_trajectory_5: citation-supported hypothesis; audit level ANECDOTAL. Citations resolve to relevant vulnerability evidence.\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_33_repair_booking_16d48ccf_h_1",
+          "product_id": "b50_33_repair_booking",
+          "category": "USER_BEHAVIOR",
+          "statement": "Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_33_repair_booking_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_33_repair_booking_16d48ccf_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_33_repair_booking_16d48ccf_h_2",
+          "product_id": "b50_33_repair_booking",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Homeowners will trust the estimated cost and time window provided by the service, even if additional work is discovered on arrival.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_33_repair_booking_feature_1",
+            "b50_33_repair_booking_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_33_repair_booking_16d48ccf_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_33_repair_booking_16d48ccf_h_4",
+          "product_id": "b50_33_repair_booking",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Homeowners will be able to easily use the job intake and booking features, including uploading photos and selecting a visit window.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_33_repair_booking_feature_1",
+            "b50_33_repair_booking_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_33_repair_booking_16d48ccf_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_33_repair_booking_16d48ccf_h_3",
+          "product_id": "b50_33_repair_booking",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_33_repair_booking_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_33_repair_booking_16d48ccf_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_db6f70fcbfa2bae39c37c613",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0002YH8AY",
+          "title_or_context": "Not bad for light home use",
+          "content": "HP classifies this as a home/small business all in one.  It is decent at doing most light jobs. It scans nicely and the quality of the color/black and white output is commendable.<br /><br />A great feature is the menory ports.  Simply insert memory card, memory stick, or whatever and it works (at least with my Mac).<br /><br />It also has a USB port on the front which is nice to  hookup addition USB devices to it.<br /><br />The problem I have is that for heavier jobs it doens't cut it. Faxing long documents is tedious.  You have to manually put each single page on the flat bed, push a button, wait for it to scan, and so on.  And if you have a small business like I do, that is out of the question.<br /><br />Also, as someone previously said, paper handling is a major concern.  It is not a printer you can set to print a 30 page document and then walk away from. It is prone to either grabbing 5 sheets at once, or jamming alltogether.<br /><br />If you are going to use this for home use.  Printing occasional documents or photos, scanning photos or documents, great.<br /><br />But if you plan to use this for heavier business apps, I would go for a more rubust All In One.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "4026751be8f71517",
+          "harvested_at": "2026-11-16T13:59:41.333149Z"
+        },
+        {
+          "id": "catalog_f48eeef722f95f9a2792f816",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/matthew-homes.com",
+          "title_or_context": "Trustpilot (Matthew Homes): Nearly non existing after sales care.",
+          "content": "Nearly non existing after sales care. We were really excited to buy our first home. We thought it will be the best option for our young family with a baby on the way to buy a new build home. Matthew Homes seemed to be a very good choice, nice show home, very friendly sales personnel and a lot of promises that if there was anything that goes wrong they will look after us.…we could not be more wrong!Customer care is very poor. Lack of efficient communication, staff changes all the time and with that any pending queries will die. I just don’t understand it, you buy a mobile phone and if anything goes wrong you will get the best customer service and aftersales care you could ever wished for, but when you buy a house and you spent hundreds of thousands of pounds you just get brushed away and ignored all the time when things are not quite right and they just don’t want to have anything to do with you avoiding any accountability for obvious building mishaps. Squeaky floors in a new home. Leaky extraction fans in bathrooms, which lead to mould on ceilings and stains in bedroom due to poor steam extraction system installation and build-up of water, completely detached from ground manhole cover on the property which are serious H&S hazard just to name a few issues…The worst part about it is, once they eventually (after not turning up once without a phone call) send an Aftersales Manager (with the worst customer service skills, let me add) to the house to complete an inspection of the issues that you may have, he will have no interest in what you have to say, pass the blame on you, will not communicate what the next steps are going to be and then lie in the report with the most unprofessional opinion that he may have, just to avoid any further costs. That so called after sales manager will ignore your emails for weeks and then will not give you any reasonable explanation of the decisions that he/they are making. Even their subcontractors would agree that they are completely unreasonable.So we have ended up repairing stuff paying from our own pocket and it’s still ongoing. Now when you are in the property for more than 2 years they wash their hands from any responsibility and send you off to NHBC. Nearly two years after they have sold last house the common grounds still look like a building site.It's a huge shame as it really does not have to be this way. Mistakes happen, just own up to them and make things right Matthew Homes.Huge disappointment, hopelessness and the feeling of being conned. No thank you.Update 04/04/2023Of course no one had called me.It is even worse that not replying to the feedback at all.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "6ea65771e2fa57b9",
+          "harvested_at": "2026-11-16T14:01:48.906494Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_33_repair_booking_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_1",
+          "title": "Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Provides incomplete or inaccurate problem description and photos",
+              "actor": "Homeowner",
+              "direct_consequence": "Technician may not have enough information to estimate the job correctly",
+              "emotional_or_friction_impact": "Potential for incorrect job estimates and disputes",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Arrives at the job site and discovers additional work is needed",
+              "actor": "Technician",
+              "direct_consequence": "Homeowner may dispute the additional costs or feel misled",
+              "emotional_or_friction_impact": "Potential for trust erosion and financial loss",
+              "supporting_passage_ids": [
+                "catalog_f48eeef722f95f9a2792f816"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8634999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_f48eeef722f95f9a2792f816"
+          ]
+        },
+        {
+          "id": "b50_33_repair_booking_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_2",
+          "title": "Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is di",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Receives an estimate and chooses a visit window",
+              "actor": "Homeowner",
+              "direct_consequence": "Additional work is discovered on arrival, changing the initial estimate",
+              "emotional_or_friction_impact": "Loss of trust in the service",
+              "supporting_passage_ids": [
+                "catalog_f48eeef722f95f9a2792f816"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences poor after-sales care from a similar service",
+              "actor": "Homeowner",
+              "direct_consequence": "Homeowner becomes skeptical of the service's ability to handle issues",
+              "emotional_or_friction_impact": "Decreased trust in the service's estimates and time windows",
+              "supporting_passage_ids": [
+                "catalog_f48eeef722f95f9a2792f816"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8135,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_f48eeef722f95f9a2792f816"
+          ]
+        },
+        {
+          "id": "b50_33_repair_booking_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_4",
+          "title": "Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to upload photos as part of the job intake process",
+              "actor": "Homeowner",
+              "direct_consequence": "Experiences technical difficulties or finds the process confusing",
+              "emotional_or_friction_impact": "Frustration and potential abandonment of the booking process",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to select a visit window during the booking process",
+              "actor": "Homeowner",
+              "direct_consequence": "Finds the interface unclear or difficult to navigate",
+              "emotional_or_friction_impact": "Increased time spent on the booking process or failure to complete it",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6769999999999999,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_db6f70fcbfa2bae39c37c613"
+          ]
+        },
+        {
+          "id": "b50_33_repair_booking_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_3",
+          "title": "Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Traveling between jobs",
+              "actor": "Technician",
+              "direct_consequence": "Delayed arrival",
+              "emotional_or_friction_impact": "Customer dissatisfaction",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiencing delayed arrival",
+              "actor": "Customer",
+              "direct_consequence": "Loss of trust in the service",
+              "emotional_or_friction_impact": "Negative review or word-of-mouth",
+              "supporting_passage_ids": [
+                "catalog_f48eeef722f95f9a2792f816"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.7559999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_f48eeef722f95f9a2792f816"
+          ]
+        },
+        {
+          "id": "b50_33_repair_booking_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_3",
+          "title": "Inefficient communication and staff changes may lead to unresolved issues and customer frustration.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Reporting an issue",
+              "actor": "Customer",
+              "direct_consequence": "Unresolved issue due to poor communication",
+              "emotional_or_friction_impact": "Customer frustration",
+              "supporting_passage_ids": [
+                "catalog_f48eeef722f95f9a2792f816"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Staff changes",
+              "actor": "Company",
+              "direct_consequence": "Loss of accountability and follow-up",
+              "emotional_or_friction_impact": "Customer dissatisfaction",
+              "supporting_passage_ids": [
+                "catalog_f48eeef722f95f9a2792f816"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6635,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_f48eeef722f95f9a2792f816"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-adb53e392fbc0526c712",
+          "title": "Validate: Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and",
+          "question_to_validate": "Under the supplied scenario \"Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and\", how many of 10 completed controlled trials exhibit \"Homeowner may dispute the additional costs or feel misled\" when testing the assumption \"Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly.\"?",
+          "associated_trajectory_id": "b50_33_repair_booking_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Homeowner may dispute the additional costs or feel misled\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-adb53e392fbc0526c712",
+            "target_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_1",
+            "title": "Proposed screening test: Homeowners may not accurately describe the problem or provide sufficient photos, leading to incorrect job estimates and",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Provides incomplete or inaccurate problem description and photos; observe: Technician may not have enough information to estimate the job correctly. 2. Actor: Technician; event: Arrives at the job site and discovers additional work is needed; observe: Homeowner may dispute the additional costs or feel misled. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Homeowner may dispute the additional costs or feel misled\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Homeowner may dispute the additional costs or feel misled\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-cb0df371a0929a1cf2c4",
+          "title": "Validate: Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is di",
+          "question_to_validate": "Under the supplied scenario \"Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is di\", how many of 10 completed controlled trials exhibit \"Homeowner becomes skeptical of the service's ability to handle issues\" when testing the assumption \"Homeowners will trust the estimated cost and time window provided by the service, even if additional work is discovered on arrival.\"?",
+          "associated_trajectory_id": "b50_33_repair_booking_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Homeowner becomes skeptical of the service's ability to handle issues\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-cb0df371a0929a1cf2c4",
+            "target_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_2",
+            "title": "Proposed screening test: Homeowners may not trust the estimated cost and time window provided by the service, especially if additional work is di",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Homeowners will trust the estimated cost and time window provided by the service, even if additional work is discovered on arrival.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Receives an estimate and chooses a visit window; observe: Additional work is discovered on arrival, changing the initial estimate. 2. Actor: Homeowner; event: Experiences poor after-sales care from a similar service; observe: Homeowner becomes skeptical of the service's ability to handle issues. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Homeowner becomes skeptical of the service's ability to handle issues\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Homeowner becomes skeptical of the service's ability to handle issues\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-fac8e7aa0d397f0c3c7e",
+          "title": "Validate: Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues",
+          "question_to_validate": "Under the supplied scenario \"Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues\", how many of 10 completed controlled trials exhibit \"Finds the interface unclear or difficult to navigate\" when testing the assumption \"Homeowners will be able to easily use the job intake and booking features, including uploading photos and selecting a visit window.\"?",
+          "associated_trajectory_id": "b50_33_repair_booking_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Finds the interface unclear or difficult to navigate\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-fac8e7aa0d397f0c3c7e",
+            "target_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_4",
+            "title": "Proposed screening test: Homeowners may struggle with using the job intake and booking features due to technical difficulties or usability issues",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Homeowners will be able to easily use the job intake and booking features, including uploading photos and selecting a visit window.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Attempts to upload photos as part of the job intake process; observe: Experiences technical difficulties or finds the process confusing. 2. Actor: Homeowner; event: Tries to select a visit window during the booking process; observe: Finds the interface unclear or difficult to navigate. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Finds the interface unclear or difficult to navigate\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Finds the interface unclear or difficult to navigate\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-f05eed17e8b2f32b1672",
+          "title": "Validate: Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.",
+          "question_to_validate": "Under the supplied scenario \"Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.\", how many of 10 completed controlled trials exhibit \"Loss of trust in the service\" when testing the assumption \"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\"?",
+          "associated_trajectory_id": "b50_33_repair_booking_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Loss of trust in the service\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-f05eed17e8b2f32b1672",
+            "target_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_3",
+            "title": "Proposed screening test: Technicians may not arrive within the scheduled visit window due to inefficient travel between jobs.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Technician; event: Traveling between jobs; observe: Delayed arrival. 2. Actor: Customer; event: Experiencing delayed arrival; observe: Loss of trust in the service. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Loss of trust in the service\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Loss of trust in the service\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-572e7f56c526f374b806",
+          "title": "Validate: Inefficient communication and staff changes may lead to unresolved issues and customer frustration.",
+          "question_to_validate": "Under the supplied scenario \"Inefficient communication and staff changes may lead to unresolved issues and customer frustration.\", how many of 10 completed controlled trials exhibit \"Loss of accountability and follow-up\" when testing the assumption \"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\"?",
+          "associated_trajectory_id": "b50_33_repair_booking_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Loss of accountability and follow-up\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-572e7f56c526f374b806",
+            "target_assumption_id": "asm_b50_33_repair_booking_16d48ccf_h_3",
+            "title": "Proposed screening test: Inefficient communication and staff changes may lead to unresolved issues and customer frustration.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Customer; event: Reporting an issue; observe: Unresolved issue due to poor communication. 2. Actor: Company; event: Staff changes; observe: Loss of accountability and follow-up. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Loss of accountability and follow-up\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Loss of accountability and follow-up\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_33_repair_booking_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_33_repair_booking_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_33_repair_booking_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_33_repair_booking_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_33_repair_booking_prism_trajectory_5",
+          "citation_supported": true
+        }
+      ],
+      "grounding_rate": 0.2
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_f48eeef722f95f9a2792f816",
+        "source_url": "https://uk.trustpilot.com/review/matthew-homes.com",
+        "title": "Trustpilot (Matthew Homes): Nearly non existing after sales care.",
+        "exact_text": "Nearly non existing after sales care. We were really excited to buy our first home. We thought it will be the best option for our young family with a baby on the way to buy a new build home. Matthew Homes seemed to be a very good choice, nice show home, very friendly sales personnel and a lot of promises that if there was anything that goes wrong they will look after us.…we could not be more wrong!Customer care is very poor. Lack of efficient communication, staff changes all the time and with that any pending queries will die. I just don’t understand it, you buy a mobile phone and if anything goes wrong you will get the best customer service and aftersales care you could ever wished for, but when you buy a house and you spent hundreds of thousands of pounds you just get brushed away and ignored all the time when things are not quite right and they just don’t want to have anything to do with you avoiding any accountability for obvious building mishaps. Squeaky floors in a new home. Leaky extraction fans in bathrooms, which lead to mould on ceilings and stains in bedroom due to poor steam extraction system installation and build-up of water, completely detached from ground manhole cover on the property which are serious H&S hazard just to name a few issues…The worst part about it is, once they eventually (after not turning up once without a phone call) send an Aftersales Manager (with the worst customer service skills, let me add) to the house to complete an inspection of the issues that you may have, he will have no interest in what you have to say, pass the blame on you, will not communicate what the next steps are going to be and then lie in the report with the most unprofessional opinion that he may have, just to avoid any further costs. That so called after sales manager will ignore your emails for weeks and then will not give you any reasonable explanation of the decisions that he/they are making. Even their subcontractors would agree that they are completely unreasonable.So we have ended up repairing stuff paying from our own pocket and it’s still ongoing. Now when you are in the property for more than 2 years they wash their hands from any responsibility and send you off to NHBC. Nearly two years after they have sold last house the common grounds still look like a building site.It's a huge shame as it really does not have to be this way. Mistakes happen, just own up to them and make things right Matthew Homes.Huge disappointment, hopelessness and the feeling of being conned. No thank you.Update 04/04/2023Of course no one had called me.It is even worse that not replying to the feedback at all.",
+        "content_hash": "13c183d4089a9ee307221e5d2f3810d93f329f007973f53068a178ff07620157",
+        "fetched_at": "2026-12-08T16:13:32.456777Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_f48eeef722f95f9a2792f816",
+        "source_url": "https://uk.trustpilot.com/review/matthew-homes.com",
+        "title": "Trustpilot (Matthew Homes): Nearly non existing after sales care.",
+        "exact_text": "Nearly non existing after sales care. We were really excited to buy our first home. We thought it will be the best option for our young family with a baby on the way to buy a new build home. Matthew Homes seemed to be a very good choice, nice show home, very friendly sales personnel and a lot of promises that if there was anything that goes wrong they will look after us.…we could not be more wrong!Customer care is very poor. Lack of efficient communication, staff changes all the time and with that any pending queries will die. I just don’t understand it, you buy a mobile phone and if anything goes wrong you will get the best customer service and aftersales care you could ever wished for, but when you buy a house and you spent hundreds of thousands of pounds you just get brushed away and ignored all the time when things are not quite right and they just don’t want to have anything to do with you avoiding any accountability for obvious building mishaps. Squeaky floors in a new home. Leaky extraction fans in bathrooms, which lead to mould on ceilings and stains in bedroom due to poor steam extraction system installation and build-up of water, completely detached from ground manhole cover on the property which are serious H&S hazard just to name a few issues…The worst part about it is, once they eventually (after not turning up once without a phone call) send an Aftersales Manager (with the worst customer service skills, let me add) to the house to complete an inspection of the issues that you may have, he will have no interest in what you have to say, pass the blame on you, will not communicate what the next steps are going to be and then lie in the report with the most unprofessional opinion that he may have, just to avoid any further costs. That so called after sales manager will ignore your emails for weeks and then will not give you any reasonable explanation of the decisions that he/they are making. Even their subcontractors would agree that they are completely unreasonable.So we have ended up repairing stuff paying from our own pocket and it’s still ongoing. Now when you are in the property for more than 2 years they wash their hands from any responsibility and send you off to NHBC. Nearly two years after they have sold last house the common grounds still look like a building site.It's a huge shame as it really does not have to be this way. Mistakes happen, just own up to them and make things right Matthew Homes.Huge disappointment, hopelessness and the feeling of being conned. No thank you.Update 04/04/2023Of course no one had called me.It is even worse that not replying to the feedback at all.",
+        "content_hash": "13c183d4089a9ee307221e5d2f3810d93f329f007973f53068a178ff07620157",
+        "fetched_at": "2026-12-08T16:13:40.686006Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_db6f70fcbfa2bae39c37c613",
+        "source_url": "https://www.amazon.com/dp/B0002YH8AY",
+        "title": "Not bad for light home use",
+        "exact_text": "HP classifies this as a home/small business all in one.  It is decent at doing most light jobs. It scans nicely and the quality of the color/black and white output is commendable.<br /><br />A great feature is the menory ports.  Simply insert memory card, memory stick, or whatever and it works (at least with my Mac).<br /><br />It also has a USB port on the front which is nice to  hookup addition USB devices to it.<br /><br />The problem I have is that for heavier jobs it doens't cut it. Faxing long documents is tedious.  You have to manually put each single page on the flat bed, push a button, wait for it to scan, and so on.  And if you have a small business like I do, that is out of the question.<br /><br />Also, as someone previously said, paper handling is a major concern.  It is not a printer you can set to print a 30 page document and then walk away from. It is prone to either grabbing 5 sheets at once, or jamming alltogether.<br /><br />If you are going to use this for home use.  Printing occasional documents or photos, scanning photos or documents, great.<br /><br />But if you plan to use this for heavier business apps, I would go for a more rubust All In One.",
+        "content_hash": "c555985731a0921d9b75f68f80323babae8d7a7343d540d5eb429945316a5551",
+        "fetched_at": "2026-12-08T16:13:49.638943Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_f48eeef722f95f9a2792f816",
+        "source_url": "https://uk.trustpilot.com/review/matthew-homes.com",
+        "title": "Trustpilot (Matthew Homes): Nearly non existing after sales care.",
+        "exact_text": "Nearly non existing after sales care. We were really excited to buy our first home. We thought it will be the best option for our young family with a baby on the way to buy a new build home. Matthew Homes seemed to be a very good choice, nice show home, very friendly sales personnel and a lot of promises that if there was anything that goes wrong they will look after us.…we could not be more wrong!Customer care is very poor. Lack of efficient communication, staff changes all the time and with that any pending queries will die. I just don’t understand it, you buy a mobile phone and if anything goes wrong you will get the best customer service and aftersales care you could ever wished for, but when you buy a house and you spent hundreds of thousands of pounds you just get brushed away and ignored all the time when things are not quite right and they just don’t want to have anything to do with you avoiding any accountability for obvious building mishaps. Squeaky floors in a new home. Leaky extraction fans in bathrooms, which lead to mould on ceilings and stains in bedroom due to poor steam extraction system installation and build-up of water, completely detached from ground manhole cover on the property which are serious H&S hazard just to name a few issues…The worst part about it is, once they eventually (after not turning up once without a phone call) send an Aftersales Manager (with the worst customer service skills, let me add) to the house to complete an inspection of the issues that you may have, he will have no interest in what you have to say, pass the blame on you, will not communicate what the next steps are going to be and then lie in the report with the most unprofessional opinion that he may have, just to avoid any further costs. That so called after sales manager will ignore your emails for weeks and then will not give you any reasonable explanation of the decisions that he/they are making. Even their subcontractors would agree that they are completely unreasonable.So we have ended up repairing stuff paying from our own pocket and it’s still ongoing. Now when you are in the property for more than 2 years they wash their hands from any responsibility and send you off to NHBC. Nearly two years after they have sold last house the common grounds still look like a building site.It's a huge shame as it really does not have to be this way. Mistakes happen, just own up to them and make things right Matthew Homes.Huge disappointment, hopelessness and the feeling of being conned. No thank you.Update 04/04/2023Of course no one had called me.It is even worse that not replying to the feedback at all.",
+        "content_hash": "13c183d4089a9ee307221e5d2f3810d93f329f007973f53068a178ff07620157",
+        "fetched_at": "2026-12-08T16:13:57.365553Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_14d8bec344c77715",
+        "source_url": "https://www.instagram.com/p/Db926_3Fa-m/",
+        "title": "Instagram Instagram Down chevron icon",
+        "exact_text": "Log In Sign Up Meta About Blog Jobs Help API Privacy Consumer Health Privacy Terms Locations Popular Instagram Lite Meta AI Muse Threads Contact Uploading & Non-Users Meta Verified English AfrikaansالعربيةČeštinaDanskDeutschΕλληνικάEnglishEnglish (UK)Español (España)EspañolفارسیSuomiFrançaisעבריתBahasa IndonesiaItaliano日本語한국어Bahasa MelayuNorskNederlandsPolskiPortuguês (Brasil)Português (Portugal)РусскийSvenskaภาษาไทยFilipinoTürkçe中文(简体)中文(台灣)বাংলাગુજરાતીहिन्दीHrvatskiMagyarಕನ್ನಡമലയാളംमराठीनेपालीਪੰਜਾਬੀසිංහලSlovenčinaதமிழ்తెలుగుاردوTiếng Việt中文(香港)БългарскиFrançais (Canada)RomânăСрпскиУкраїнська © 2026 Instagram from Meta",
+        "content_hash": "b55ca42b4a8a761eda3ab36e03fe2ed6c6c26ffda878fa2da8684e1ec88e7bd2",
+        "fetched_at": "2026-12-08T16:13:23.809246Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 145,
+        "source_domain": "instagram.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Provides incomplete or inaccurate problem description and photos. Direct consequence: Technician may not have enough information to estimate the job correctly",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Attempts to upload photos as part of the job intake process. Direct consequence: Experiences technical difficulties or finds the process confusing",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Tries to select a visit window during the booking process. Direct consequence: Finds the interface unclear or difficult to navigate",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Traveling between jobs. Direct consequence: Delayed arrival",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Arrives at the job site and discovers additional work is needed. Direct consequence: Homeowner may dispute the additional costs or feel misled",
+        "passage_id": "catalog_f48eeef722f95f9a2792f816",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses poor after-sales care and various issues with the home, but does not explicitly mention arriving at a job site or discovering additional work."
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Receives an estimate and chooses a visit window. Direct consequence: Additional work is discovered on arrival, changing the initial estimate",
+        "passage_id": "catalog_f48eeef722f95f9a2792f816",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention receiving an estimate or choosing a visit window, and the discovery of additional work is not explicitly linked to a changed initial estimate."
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Experiences poor after-sales care from a similar service. Direct consequence: Homeowner becomes skeptical of the service's ability to handle issues",
+        "passage_id": "catalog_f48eeef722f95f9a2792f816",
+        "verdict": "Supported",
+        "supporting_quote": "Nearly non existing after sales care.",
+        "rationale": "The passage explicitly states that the after-sales care is nearly non-existent, which supports the claim that the homeowner experiences poor after-sales care and becomes skeptical of the service's ability to handle issues."
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Experiencing delayed arrival. Direct consequence: Loss of trust in the service",
+        "passage_id": "catalog_f48eeef722f95f9a2792f816",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions that the Aftersales Manager 'eventually (after not turning up once without a phone call)' arrives, but does not explicitly link delayed arrival to a loss of trust in the service."
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Reporting an issue. Direct consequence: Unresolved issue due to poor communication",
+        "passage_id": "catalog_f48eeef722f95f9a2792f816",
+        "verdict": "Supported",
+        "supporting_quote": "Lack of efficient communication, staff changes all the time and with that any pending queries will die.",
+        "rationale": "The passage explicitly states that there is a lack of efficient communication and that staff changes cause pending queries to be unresolved, which supports the claim that reporting an issue leads to an unresolved issue due to poor communication."
+      },
+      {
+        "trajectory_id": "b50_33_repair_booking_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Staff changes. Direct consequence: Loss of accountability and follow-up",
+        "passage_id": "catalog_f48eeef722f95f9a2792f816",
+        "verdict": "Supported",
+        "supporting_quote": "staff changes all the time and with that any pending queries will die.",
+        "rationale": "The passage explicitly states that staff changes cause pending queries to be unresolved, which supports the claim that staff changes lead to a loss of accountability and follow-up."
+      }
+    ],
+    "claim_support_rate": 0.3,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Home Repair Booking Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Repair Booking Homeowners will trust the estimated cost and time window provided by the service, even if additional work is discovered on arrival.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Repair Booking Homeowners will be able to easily use the job intake and booking features, including uploading photos and selecting a visit window.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Repair Booking Technicians will be able to travel between jobs efficiently and arrive within the scheduled visit window.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_f48eeef722f95f9a2792f816",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/matthew-homes.com",
+        "title_or_context": "Trustpilot (Matthew Homes): Nearly non existing after sales care.",
+        "content": "Nearly non existing after sales care. We were really excited to buy our first home. We thought it will be the best option for our young family with a baby on the way to buy a new build home. Matthew Homes seemed to be a very good choice, nice show home, very friendly sales personnel and a lot of promises that if there was anything that goes wrong they will look after us.…we could not be more wrong!Customer care is very poor. Lack of efficient communication, staff changes all the time and with that any pending queries will die. I just don’t understand it, you buy a mobile phone and if anything goes wrong you will get the best customer service and aftersales care you could ever wished for, but when you buy a house and you spent hundreds of thousands of pounds you just get brushed away and ignored all the time when things are not quite right and they just don’t want to have anything to do with you avoiding any accountability for obvious building mishaps. Squeaky floors in a new home. Leaky extraction fans in bathrooms, which lead to mould on ceilings and stains in bedroom due to poor steam extraction system installation and build-up of water, completely detached from ground manhole cover on the property which are serious H&S hazard just to name a few issues…The worst part about it is, once they eventually (after not turning up once without a phone call) send an Aftersales Manager (with the worst customer service skills, let me add) to the house to complete an inspection of the issues that you may have, he will have no interest in what you have to say, pass the blame on you, will not communicate what the next steps are going to be and then lie in the report with the most unprofessional opinion that he may have, just to avoid any further costs. That so called after sales manager will ignore your emails for weeks and then will not give you any reasonable explanation of the decisions that he/they are making. Even their subcontractors would agree that they are completely unreasonable.So we have ended up repairing stuff paying from our own pocket and it’s still ongoing. Now when you are in the property for more than 2 years they wash their hands from any responsibility and send you off to NHBC. Nearly two years after they have sold last house the common grounds still look like a building site.It's a huge shame as it really does not have to be this way. Mistakes happen, just own up to them and make things right Matthew Homes.Huge disappointment, hopelessness and the feeling of being conned. No thank you.Update 04/04/2023Of course no one had called me.It is even worse that not replying to the feedback at all.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "6ea65771e2fa57b9",
+        "harvested_at": "2026-11-16T14:01:48.906494Z"
+      },
+      {
+        "id": "catalog_db6f70fcbfa2bae39c37c613",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0002YH8AY",
+        "title_or_context": "Not bad for light home use",
+        "content": "HP classifies this as a home/small business all in one.  It is decent at doing most light jobs. It scans nicely and the quality of the color/black and white output is commendable.<br /><br />A great feature is the menory ports.  Simply insert memory card, memory stick, or whatever and it works (at least with my Mac).<br /><br />It also has a USB port on the front which is nice to  hookup addition USB devices to it.<br /><br />The problem I have is that for heavier jobs it doens't cut it. Faxing long documents is tedious.  You have to manually put each single page on the flat bed, push a button, wait for it to scan, and so on.  And if you have a small business like I do, that is out of the question.<br /><br />Also, as someone previously said, paper handling is a major concern.  It is not a printer you can set to print a 30 page document and then walk away from. It is prone to either grabbing 5 sheets at once, or jamming alltogether.<br /><br />If you are going to use this for home use.  Printing occasional documents or photos, scanning photos or documents, great.<br /><br />But if you plan to use this for heavier business apps, I would go for a more rubust All In One.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "4026751be8f71517",
+        "harvested_at": "2026-11-16T13:59:41.333149Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "home repair service reviews inaccurate description or insufficient photos",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Homeowners will accurately describe the problem and provide sufficient photos for a technician to estimate the job correctly. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "home repair estimate complaints incorrect diagnosis due to poor description or photos",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.facebook.com/DASantaBarbara/posts/home-repair-scams-home-repair-scams-in-california-know-the-warning-signsafter-st/862414700162288/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

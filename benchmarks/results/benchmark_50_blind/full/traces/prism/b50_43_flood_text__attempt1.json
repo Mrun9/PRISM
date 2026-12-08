@@ -1,0 +1,1508 @@
+{
+  "product_id": "b50_43_flood_text",
+  "product_name": "Neighborhood Flood Text Alerts",
+  "started_at": "2026-12-08T16:26:58.400747+00:00",
+  "completed_at": "2026-12-08T16:28:12.014246+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 73.5208899974823,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "flood warning system failures during heavy rain OR weather monitoring station outages",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The water-level sensors and cellular service will remain operational during heavy rain events. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "cellular network outages during heavy rain OR water sensor failures in flood-prone areas",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Neighborhood Flood Text Alerts The water-level sensors and cellular service will remain operational during heavy rain events.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Neighborhood Flood Text Alerts Residents will keep their phones charged and with them during heavy rain events.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Neighborhood Flood Text Alerts Residents will trust the accuracy of the flood alerts and take necessary actions.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Neighborhood Flood Text Alerts Residents will be able to easily subscribe to and manage their alert settings.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "flood warning system failures during heavy rain OR weather monitoring station outages",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The water-level sensors and cellular service will remain operational during heavy rain events. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "cellular network outages during heavy rain OR water sensor failures in flood-prone areas",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [],
+  "evidence_retrieval_counts": {
+    "web_sources": 0,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 12879,
+    "completion_tokens": 12000,
+    "total_tokens": 24879,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_43_flood_text\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Aler\",\n      \"trigger\": \"Validate: The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Aler\",\n      \"mechanism\": \"Under the supplied scenario \\\"The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Aler\\\", how many of 10 completed controlled trials exhibit \\\"Prolonged system downtime\\\" when testing the assumption \\\"The water-level sensors and cellular service will remain operational during heavy rain events.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Aler\\\", how many of 10 completed controlled trials exhibit \\\"Prolonged system downtime\\\" when testing the assumption \\\"The water-level sensors and cellular service will remain operational during heavy rain events.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The water-level sensors and cellular service will remain operational during heavy rain events.\\\". Run a tabletop replay with synthetic inputs and a domain reviewer; do not expose participants to the hypothesized hazard. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Heavy rain; event: Disrupts power and cellular service; observe: Water-level sensors and cellular service fail. 2. Actor: System administrators; event: Fail to maintain backup power and communication systems; observe: Prolonged system downtime. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Prolonged system downtime\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.\",\n      \"trigger\": \"Validate: Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.\\\", how many of 10 completed controlled trials exhibit \\\"Cannot receive flood alerts\\\" when testing the assumption \\\"Residents will keep their phones charged and with them during heavy rain events.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.\\\", how many of 10 completed controlled trials exhibit \\\"Cannot receive flood alerts\\\" when testing the assumption \\\"Residents will keep their phones charged and with them during heavy rain events.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will keep their phones charged and with them during heavy rain events.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Fails to keep phone charged; observe: Phone is unusable during heavy rain. 2. Actor: Resident; event: Leaves phone behind during heavy rain; observe: Cannot receive flood alerts. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Cannot receive flood alerts\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.\",\n      \"trigger\": \"Validate: Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the alert system\\\" when testing the assumption \\\"Residents will trust the accuracy of the flood alerts and take necessary actions.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the alert system\\\" when testing the assumption \\\"Residents will trust the accuracy of the flood alerts and take necessary actions.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will trust the accuracy of the flood alerts and take necessary actions.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Receives a flood alert; observe: Ignores the alert due to mistrust. 2. Actor: Resident; event: Experiences a flood event despite receiving an alert; observe: Loss of trust in the alert system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Loss of trust in the alert system\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Residents may not understand the limitations of the flood alert system, leading to misplaced trust.\",\n      \"trigger\": \"Validate: Residents may not understand the limitations of the flood alert system, leading to misplaced trust.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may not understand the limitations of the flood alert system, leading to misplaced trust.\\\", how many of 10 completed controlled trials exhibit \\\"Severe consequences, including property damage or harm to self or others\\\" when testing the assumption \\\"Residents will trust the accuracy of the flood alerts and take necessary actions.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may not understand the limitations of the flood alert system, leading to misplaced trust.\\\", how many of 10 completed controlled trials exhibit \\\"Severe consequences, including property damage or harm to self or others\\\" when testing the assumption \\\"Residents will trust the accuracy of the flood alerts and take necessary actions.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will trust the accuracy of the flood alerts and take necessary actions.\\\". Run a tabletop replay with synthetic inputs and a domain reviewer; do not expose participants to the hypothesized hazard. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Subscribes to the flood alert service; observe: Assumes the system is foolproof. 2. Actor: Resident; event: Experiences a false negative (no alert issued despite flooding); observe: Severe consequences, including property damage or harm to self or others. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Severe consequences, including property damage or harm to self or others\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Residents may struggle to subscribe to and manage their alert settings due to usability issues.\",\n      \"trigger\": \"Validate: Residents may struggle to subscribe to and manage their alert settings due to usability issues.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may struggle to subscribe to and manage their alert settings due to usability issues.\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the complexity of the settings\\\" when testing the assumption \\\"Residents will be able to easily subscribe to and manage their alert settings.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may struggle to subscribe to and manage their alert settings due to usability issues.\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the complexity of the settings\\\" when testing the assumption \\\"Residents will be able to easily subscribe to and manage their alert settings.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will be able to easily subscribe to and manage their alert settings.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Attempts to subscribe to flood alerts; observe: Fails to successfully subscribe due to confusing interface. 2. Actor: Resident; event: Tries to manage alert settings; observe: Becomes frustrated with the complexity of the settings. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Becomes frustrated with the complexity of the settings\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_43_flood_text_11d0ef8e_h_3",
+        "product_id": "b50_43_flood_text",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The water-level sensors and cellular service will remain operational during heavy rain events.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_43_flood_text_feature_1",
+          "b50_43_flood_text_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_43_flood_text_11d0ef8e_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_43_flood_text_11d0ef8e_h_1",
+        "product_id": "b50_43_flood_text",
+        "category": "USER_BEHAVIOR",
+        "statement": "Residents will keep their phones charged and with them during heavy rain events.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_43_flood_text_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_43_flood_text_11d0ef8e_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_43_flood_text_11d0ef8e_h_2",
+        "product_id": "b50_43_flood_text",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Residents will trust the accuracy of the flood alerts and take necessary actions.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_43_flood_text_feature_1",
+          "b50_43_flood_text_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_43_flood_text_11d0ef8e_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_43_flood_text_11d0ef8e_h_4",
+        "product_id": "b50_43_flood_text",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Residents will be able to easily subscribe to and manage their alert settings.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_43_flood_text_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_43_flood_text_11d0ef8e_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Alerts system to malfunction.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Heavy rain",
+            "event": "Disrupts power and cellular service",
+            "consequence": "Water-level sensors and cellular service fail",
+            "impact": "System malfunction",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "System administrators",
+            "event": "Fail to maintain backup power and communication systems",
+            "consequence": "Prolonged system downtime",
+            "impact": "Increased risk of flooding and damage",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_1f0d2fb36ee26900ea497838"
+        ],
+        "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT"
+      },
+      {
+        "statement": "Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Resident",
+            "event": "Fails to keep phone charged",
+            "consequence": "Phone is unusable during heavy rain",
+            "impact": "Misses critical flood alerts",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Resident",
+            "event": "Leaves phone behind during heavy rain",
+            "consequence": "Cannot receive flood alerts",
+            "impact": "Increases risk of encountering flooded roads",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_9cdb09af5be6a149c90f61d9"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Resident",
+            "event": "Receives a flood alert",
+            "consequence": "Ignores the alert due to mistrust",
+            "impact": "Fails to take necessary actions to ensure safety",
+            "supporting_passage_ids": [
+              "catalog_388fda9722a11dd6cb7dfc8a"
+            ]
+          },
+          {
+            "actor": "Resident",
+            "event": "Experiences a flood event despite receiving an alert",
+            "consequence": "Loss of trust in the alert system",
+            "impact": "Decreased reliance on the system for future flood events",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_388fda9722a11dd6cb7dfc8a"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Residents may not understand the limitations of the flood alert system, leading to misplaced trust.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Resident",
+            "event": "Subscribes to the flood alert service",
+            "consequence": "Assumes the system is foolproof",
+            "impact": "Takes unnecessary risks during flood events",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Resident",
+            "event": "Experiences a false negative (no alert issued despite flooding)",
+            "consequence": "Severe consequences, including property damage or harm to self or others",
+            "impact": "Erodes trust in the system and potentially leads to legal or financial repercussions",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT"
+      },
+      {
+        "statement": "Residents may struggle to subscribe to and manage their alert settings due to usability issues.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Resident",
+            "event": "Attempts to subscribe to flood alerts",
+            "consequence": "Fails to successfully subscribe due to confusing interface",
+            "impact": "Misses critical flood warnings",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Resident",
+            "event": "Tries to manage alert settings",
+            "consequence": "Becomes frustrated with the complexity of the settings",
+            "impact": "Disables alerts or unsubscribes altogether",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_c025766afc1ed1106db7f9bf"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Technical issues with the alert system may prevent residents from receiving timely warnings.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "System Administrator",
+            "event": "Fails to maintain the alert system",
+            "consequence": "System experiences technical difficulties",
+            "impact": "Delays or failures in sending alerts to residents",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Resident",
+            "event": "Does not receive a timely alert",
+            "consequence": "Drives through a flooded area unaware of the danger",
+            "impact": "Puts themselves and others at risk",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_c025766afc1ed1106db7f9bf"
+        ],
+        "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_43_flood_text_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_3",
+        "title": "The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Aler",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Disrupts power and cellular service",
+            "actor": "Heavy rain",
+            "direct_consequence": "Water-level sensors and cellular service fail",
+            "emotional_or_friction_impact": "System malfunction",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fail to maintain backup power and communication systems",
+            "actor": "System administrators",
+            "direct_consequence": "Prolonged system downtime",
+            "emotional_or_friction_impact": "Increased risk of flooding and damage",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT",
+        "severity": 0.946,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_1f0d2fb36ee26900ea497838"
+        ]
+      },
+      {
+        "id": "b50_43_flood_text_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_1",
+        "title": "Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to keep phone charged",
+            "actor": "Resident",
+            "direct_consequence": "Phone is unusable during heavy rain",
+            "emotional_or_friction_impact": "Misses critical flood alerts",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Leaves phone behind during heavy rain",
+            "actor": "Resident",
+            "direct_consequence": "Cannot receive flood alerts",
+            "emotional_or_friction_impact": "Increases risk of encountering flooded roads",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.756,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_9cdb09af5be6a149c90f61d9"
+        ]
+      },
+      {
+        "id": "b50_43_flood_text_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_2",
+        "title": "Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Receives a flood alert",
+            "actor": "Resident",
+            "direct_consequence": "Ignores the alert due to mistrust",
+            "emotional_or_friction_impact": "Fails to take necessary actions to ensure safety",
+            "supporting_passage_ids": [
+              "catalog_388fda9722a11dd6cb7dfc8a"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences a flood event despite receiving an alert",
+            "actor": "Resident",
+            "direct_consequence": "Loss of trust in the alert system",
+            "emotional_or_friction_impact": "Decreased reliance on the system for future flood events",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8059999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_388fda9722a11dd6cb7dfc8a"
+        ]
+      },
+      {
+        "id": "b50_43_flood_text_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_2",
+        "title": "Residents may not understand the limitations of the flood alert system, leading to misplaced trust.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Subscribes to the flood alert service",
+            "actor": "Resident",
+            "direct_consequence": "Assumes the system is foolproof",
+            "emotional_or_friction_impact": "Takes unnecessary risks during flood events",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences a false negative (no alert issued despite flooding)",
+            "actor": "Resident",
+            "direct_consequence": "Severe consequences, including property damage or harm to self or others",
+            "emotional_or_friction_impact": "Erodes trust in the system and potentially leads to legal or financial repercussions",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT",
+        "severity": 0.896,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_43_flood_text_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_4",
+        "title": "Residents may struggle to subscribe to and manage their alert settings due to usability issues.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to subscribe to flood alerts",
+            "actor": "Resident",
+            "direct_consequence": "Fails to successfully subscribe due to confusing interface",
+            "emotional_or_friction_impact": "Misses critical flood warnings",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to manage alert settings",
+            "actor": "Resident",
+            "direct_consequence": "Becomes frustrated with the complexity of the settings",
+            "emotional_or_friction_impact": "Disables alerts or unsubscribes altogether",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.662,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_c025766afc1ed1106db7f9bf"
+        ]
+      },
+      {
+        "id": "b50_43_flood_text_prism_trajectory_6",
+        "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_4",
+        "title": "Technical issues with the alert system may prevent residents from receiving timely warnings.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to maintain the alert system",
+            "actor": "System Administrator",
+            "direct_consequence": "System experiences technical difficulties",
+            "emotional_or_friction_impact": "Delays or failures in sending alerts to residents",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Does not receive a timely alert",
+            "actor": "Resident",
+            "direct_consequence": "Drives through a flooded area unaware of the danger",
+            "emotional_or_friction_impact": "Puts themselves and others at risk",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT",
+        "severity": 0.846,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_c025766afc1ed1106db7f9bf"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_43_flood_text_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_1f0d2fb36ee26900ea497838",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0BHTZZLQ5",
+              "title_or_context": "A kitten-sized quiet fountain that is impossible to tell the water level on when in use",
+              "content": "[[VIDEOID:71740acb88127dfac768bd2ee25c5c94]] Since Amazon is combining reviews for different fountains, note that this review is for the PetSafe BUTTERFLY fountain.<br /><br />I have tried over six pet fountains and my favorite, hands down, is the [[ASIN:B000L3XYZ4 Drinkwell Platinum Fountain]]. I have had that one over 13 years and had to only replace the pump once. My cats love it and it has every feature I desire.<br /><br />Now with regard to this one, overall it is a very colorful and quiet fountain. It adds a bit of style to a place. However, it is small and best for kittens more than full grown cats and it is impossible to see the water level when it is in use. After running this over a week, these are the PROS and CONS.<br /><br />PROS:<br />- The small size makes this easy to work with and carry when full of water.<br /><br />- Assembly is super simple.<br /><br />- The teal (bluish green) color is super attractive to me. Even the pump has this color accent.<br /><br />- The fountain is a cute statement piece and has a cool factor to it, even though it is all made of cheap plastic.<br /><br />- I love the butterfly and how quiet the water exits.<br /><br />- Water can be added to the top to refill the fountain or top it off.<br /><br />- It is easy to clean.<br /><br />CONS:<br />- The biggest issue I have is that it is impossible to tell the water level when the fountain is in operation. Since I have three cats, I just add a cup of water every two days or until it looks like the water is going to overflow on top.<br /><br />- My second biggest issue concerns pump failure. If the pump fails, like if the power goes out, there is barely enough water in the top to sustain a pet for more than one day. In my Drinkwell, the well at the bottom holds more water in case of pump failure. Also, gravity would cause more water to come out. Since this fountain pumps up to a tray, that would not be the case here.<br /><br />- This is very small and is more suitable for kittens than cats. As you can see, my three cats tower over this--particularly my 15-pound cat.<br /><br />- The current price of $34.99 is too expensive for this. I would suggest one pay a little more for their [[ASIN:B000L3XYZ4 Drinkwell Platinum Fountain]] in a reservoir size specific to each pet's needs.<br /><br />- This fountain has two disposable replacement items instead of one like in my Drinkwell.  Both the [[ASIN:B00BFGC7RC replacement carbon filter]] and [[ASIN:B0085NVFTE replacement foam filters]] have to be purchased periodically. However, there is nothing stopping me from running this fountain WITHOUT the carbon filter--such as if I already use filtered water. I know my Drinkwell can be run without a filter and I suspect this one can also run that way. If using the carbon filter, I recommend replacing it weekly or bi-weekly as the water will get slimy and foam.<br /><br />- The cardboard box this comes in is incredibly difficult to open. It has to be ripped apart with force and the flaps are glued so tightly, that the box is destroyed just getting to the appliance. This is a big negative for me because if the fountain is DOA (dead on arrival), it is impossible to return it in that box. It is also a big negative because an older person might not have the strength to even get to the product. I do not understand why it cannot be just a simple open and close box like almost every other product on the market.<br /><br />In summary, this fountain is stylish but lacks the basic visibility needed to see when the water level is running low. Its operation is super quiet. The fountain is small and is geared more for kitten-sized animals than adult cats and toy dogs but it is still useable with them. I personally feel one is receiving less value for their money when purchasing this. Nevertheless, it works fine and is cute and stylish even if it is made of cheap plastic. The first CON is my biggest concern with the second one a very close second if one goes away for more than a day and leaves their pet with a fountain such as this.<br /><br />UPDATE 1/10/2020 - I noticed that when the water level is running low, the pump will sound like it is struggling even though the water flow seems the same. Therefore, if the fountain is not as quiet as usual, just add some water to the tray to quiet it down and replace the almost empty reservoir. Petsafe really needs to install a clear window in the base to enable the user to see the water level.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "74a50cb65ddb521c",
+              "harvested_at": "2026-11-16T13:59:41.305135Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_1f0d2fb36ee26900ea497838"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_1",
+            "detail": "Unknown: Disrupts power and cellular service. Direct consequence: Water-level sensors and cellular service fail; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_1",
+            "detail": "Unknown: Fail to maintain backup power and communication systems. Direct consequence: Prolonged system downtime; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_43_flood_text_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_9cdb09af5be6a149c90f61d9",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/www.holisticshop.co.uk",
+              "title_or_context": "Trustpilot (www.holisticshop.co.uk): Disputing that their product broke even though I sent photos",
+              "content": "Disputing that their product broke even though I sent photos I ordered an Abalone Shell which arrived quite badly chipped. I emailed them the photos and offering to keep it if they were willing to refund me a goodwill amount otherwise to provide a free return label. They replied that this is \"how the shell has naturally curled,\" when the inside shiny part is in actual pieces where it has cracked and there is no curl. Let alone that they could have asked for additional photos if they could not see clearly as I appreciate sometimes it is difficult to get the right resolution. They also offered £2 as goodwill WHEN as I type this, they are offering chipped shells on the website HALF PRICE. I highly recommend DO NOT buy from them as if something goes wrong with their order, even if you sent proof, they will deny it right in your face. Extremely poor customer service. I will return my whole order and never again buy from them.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "7f28ff70c7b5b42e",
+              "harvested_at": "2026-11-16T14:01:48.912957Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_9cdb09af5be6a149c90f61d9"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_2",
+            "detail": "Unknown: Fails to keep phone charged. Direct consequence: Phone is unusable during heavy rain; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_2",
+            "detail": "Unknown: Leaves phone behind during heavy rain. Direct consequence: Cannot receive flood alerts; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_43_flood_text_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_388fda9722a11dd6cb7dfc8a",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B08M1JZP9P",
+              "title_or_context": "...The Panda Flooded My Apartment - more than once!",
+              "content": "I waited over a year to write this review. For the first 8 months, the Panda was great. Suddenly after owning the machine for 8 months (Nov. 2020), the unit overflowed and flooded my apartment. I contacted the manufacturer. The manufacturer replied immediately:<br /><br />\"Thank you for emailing us. We are sincerely sorry to hear that there is something wrong with your machine. Please do not worry, your machine has a one year manufacturer warranty, and we will help you with further service.\"<br /><br />The manufacturer knew exactly what the problem was - the vibration of the machine caused the intake hose to dislodge from the machine which caused the machine to flood.<br /><br />Despite a number of suggested \"fixes\" - which included me having to purchase waterproof silicon sealant,  none of the fixes lasted more than a few weeks.<br /><br />My most recent contact with the manufacturer (April 2021) noted the following:<br /><br />\"Thank you for emailing us. Unfortunately, the 1 year warranty of your machine has expired, so we are not able to help you with further warranty service.\"<br /><br />I purchased the Panda in Feb. 2020 - I reported the flooding problem in Nov. 2020 - the flooding has persisted despite the manufacturer's help for 5 months. Now the machine is no longer under warranty.<br /><br />Since they refuse to fix or replace the unit - Each Time I Use the Panda - I have to lift it up and put it in the bath tub - when the unit does flood, I have to pick the Panda up - which is full of water and turn it upside  down to fully drain it.<br /><br />I'm 67 and have a heart condition. This is not a safe option for me. Unfortunately, I live on a limited income and replacing the unit is not within my current means.<br /><br />Let me be clear - there is nothing mechanically wrong with the Panda. The vibration of the machine causes the intake hose to dislodge from the unit. This should have been a simple fix. The fact that the manufacturer immediately knew what caused the flooding indicates that this is not an isolated event.<br /><br />Buyer Be Ware!",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "369fb319525fdbf4",
+              "harvested_at": "2026-11-16T13:59:41.253796Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_388fda9722a11dd6cb7dfc8a"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_3",
+            "detail": "Unknown: Experiences a flood event despite receiving an alert. Direct consequence: Loss of trust in the alert system; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_3",
+            "detail": "Unknown: Receives a flood alert. Direct consequence: Ignores the alert due to mistrust; The passage does not mention receiving a flood alert or ignoring an alert due to mistrust. It discusses a flooding issue with a machine and the manufacturer's response.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_43_flood_text_prism_trajectory_4",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_4",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_4",
+            "detail": "Unknown: Subscribes to the flood alert service. Direct consequence: Assumes the system is foolproof; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_4",
+            "detail": "Unknown: Experiences a false negative (no alert issued despite flooding). Direct consequence: Severe consequences, including property damage or harm to self or others; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_43_flood_text_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_c025766afc1ed1106db7f9bf",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B000XXWS40",
+              "title_or_context": "Flooded Kitchen - Water Damage",
+              "content": "We purchased this a week ago and installed it easily.  This morning, we woke up to a flooded kitchen.  Sometime during the night, the water dispenser valve failed.  Water was shooting out the dispenser all night causing the kitchen to flood.  Water drained through the floor and soaked the basement.  The basement looked like we had a rain shower inside.  We will probably have to replace our kitchen flooring and cabinets due to water damage.<br /><br />While most people have not had issues with this valve, if failed disastrously for us.  I am not going to take a chance and ask for a questionable replacement.<br /><br />I have a feeling this is a knockoff which LOOKS like the original, but is sub standard quality.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "e816558635653247",
+              "harvested_at": "2026-11-16T13:59:41.258210Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_c025766afc1ed1106db7f9bf"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_5",
+            "detail": "Unknown: Attempts to subscribe to flood alerts. Direct consequence: Fails to successfully subscribe due to confusing interface; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_5",
+            "detail": "Unknown: Tries to manage alert settings. Direct consequence: Becomes frustrated with the complexity of the settings; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_6",
+        "assessment": {
+          "subject_id": "b50_43_flood_text_prism_trajectory_6",
+          "evidence_items": [
+            {
+              "id": "catalog_c025766afc1ed1106db7f9bf",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B000XXWS40",
+              "title_or_context": "Flooded Kitchen - Water Damage",
+              "content": "We purchased this a week ago and installed it easily.  This morning, we woke up to a flooded kitchen.  Sometime during the night, the water dispenser valve failed.  Water was shooting out the dispenser all night causing the kitchen to flood.  Water drained through the floor and soaked the basement.  The basement looked like we had a rain shower inside.  We will probably have to replace our kitchen flooring and cabinets due to water damage.<br /><br />While most people have not had issues with this valve, if failed disastrously for us.  I am not going to take a chance and ask for a questionable replacement.<br /><br />I have a feeling this is a knockoff which LOOKS like the original, but is sub standard quality.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "e816558635653247",
+              "harvested_at": "2026-11-16T13:59:41.258210Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_c025766afc1ed1106db7f9bf"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_6",
+            "detail": "Unknown: Fails to maintain the alert system. Direct consequence: System experiences technical difficulties; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_43_flood_text_prism_trajectory_6",
+            "detail": "Unknown: Does not receive a timely alert. Direct consequence: Drives through a flooded area unaware of the danger; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 12879,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2699,
+      "cumulative_evidence_tokens": 2699,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 68.569,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_43_flood_text",
+      "product_name": "Neighborhood Flood Text Alerts",
+      "generated_at": "2026-12-08T16:28:11.993824Z",
+      "executive_summary": "4 assumptions supplied; 6 unique scenario hypotheses from 6 explored branches. 0/6 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_43_flood_text_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Disrupts power and cellular service. Direct consequence: Water-level sensors and cellular service fail; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fail to maintain backup power and communication systems. Direct consequence: Prolonged system downtime; Cited passage not supplied or step uncited\nb50_43_flood_text_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to keep phone charged. Direct consequence: Phone is unusable during heavy rain; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Leaves phone behind during heavy rain. Direct consequence: Cannot receive flood alerts; Cited passage not supplied or step uncited\nb50_43_flood_text_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Experiences a flood event despite receiving an alert. Direct consequence: Loss of trust in the alert system; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Receives a flood alert. Direct consequence: Ignores the alert due to mistrust; The passage does not mention receiving a flood alert or ignoring an alert due to mistrust. It discusses a flooding issue with a machine and the manufacturer's response.\nb50_43_flood_text_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Subscribes to the flood alert service. Direct consequence: Assumes the system is foolproof; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences a false negative (no alert issued despite flooding). Direct consequence: Severe consequences, including property damage or harm to self or others; Cited passage not supplied or step uncited\nb50_43_flood_text_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Attempts to subscribe to flood alerts. Direct consequence: Fails to successfully subscribe due to confusing interface; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Tries to manage alert settings. Direct consequence: Becomes frustrated with the complexity of the settings; Cited passage not supplied or step uncited\nb50_43_flood_text_prism_trajectory_6: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to maintain the alert system. Direct consequence: System experiences technical difficulties; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Does not receive a timely alert. Direct consequence: Drives through a flooded area unaware of the danger; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_43_flood_text_11d0ef8e_h_3",
+          "product_id": "b50_43_flood_text",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The water-level sensors and cellular service will remain operational during heavy rain events.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_43_flood_text_feature_1",
+            "b50_43_flood_text_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_43_flood_text_11d0ef8e_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_43_flood_text_11d0ef8e_h_1",
+          "product_id": "b50_43_flood_text",
+          "category": "USER_BEHAVIOR",
+          "statement": "Residents will keep their phones charged and with them during heavy rain events.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_43_flood_text_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_43_flood_text_11d0ef8e_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_43_flood_text_11d0ef8e_h_2",
+          "product_id": "b50_43_flood_text",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Residents will trust the accuracy of the flood alerts and take necessary actions.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_43_flood_text_feature_1",
+            "b50_43_flood_text_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_43_flood_text_11d0ef8e_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_43_flood_text_11d0ef8e_h_4",
+          "product_id": "b50_43_flood_text",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Residents will be able to easily subscribe to and manage their alert settings.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_43_flood_text_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_43_flood_text_11d0ef8e_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_388fda9722a11dd6cb7dfc8a",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B08M1JZP9P",
+          "title_or_context": "...The Panda Flooded My Apartment - more than once!",
+          "content": "I waited over a year to write this review. For the first 8 months, the Panda was great. Suddenly after owning the machine for 8 months (Nov. 2020), the unit overflowed and flooded my apartment. I contacted the manufacturer. The manufacturer replied immediately:<br /><br />\"Thank you for emailing us. We are sincerely sorry to hear that there is something wrong with your machine. Please do not worry, your machine has a one year manufacturer warranty, and we will help you with further service.\"<br /><br />The manufacturer knew exactly what the problem was - the vibration of the machine caused the intake hose to dislodge from the machine which caused the machine to flood.<br /><br />Despite a number of suggested \"fixes\" - which included me having to purchase waterproof silicon sealant,  none of the fixes lasted more than a few weeks.<br /><br />My most recent contact with the manufacturer (April 2021) noted the following:<br /><br />\"Thank you for emailing us. Unfortunately, the 1 year warranty of your machine has expired, so we are not able to help you with further warranty service.\"<br /><br />I purchased the Panda in Feb. 2020 - I reported the flooding problem in Nov. 2020 - the flooding has persisted despite the manufacturer's help for 5 months. Now the machine is no longer under warranty.<br /><br />Since they refuse to fix or replace the unit - Each Time I Use the Panda - I have to lift it up and put it in the bath tub - when the unit does flood, I have to pick the Panda up - which is full of water and turn it upside  down to fully drain it.<br /><br />I'm 67 and have a heart condition. This is not a safe option for me. Unfortunately, I live on a limited income and replacing the unit is not within my current means.<br /><br />Let me be clear - there is nothing mechanically wrong with the Panda. The vibration of the machine causes the intake hose to dislodge from the unit. This should have been a simple fix. The fact that the manufacturer immediately knew what caused the flooding indicates that this is not an isolated event.<br /><br />Buyer Be Ware!",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "369fb319525fdbf4",
+          "harvested_at": "2026-11-16T13:59:41.253796Z"
+        },
+        {
+          "id": "catalog_1f0d2fb36ee26900ea497838",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0BHTZZLQ5",
+          "title_or_context": "A kitten-sized quiet fountain that is impossible to tell the water level on when in use",
+          "content": "[[VIDEOID:71740acb88127dfac768bd2ee25c5c94]] Since Amazon is combining reviews for different fountains, note that this review is for the PetSafe BUTTERFLY fountain.<br /><br />I have tried over six pet fountains and my favorite, hands down, is the [[ASIN:B000L3XYZ4 Drinkwell Platinum Fountain]]. I have had that one over 13 years and had to only replace the pump once. My cats love it and it has every feature I desire.<br /><br />Now with regard to this one, overall it is a very colorful and quiet fountain. It adds a bit of style to a place. However, it is small and best for kittens more than full grown cats and it is impossible to see the water level when it is in use. After running this over a week, these are the PROS and CONS.<br /><br />PROS:<br />- The small size makes this easy to work with and carry when full of water.<br /><br />- Assembly is super simple.<br /><br />- The teal (bluish green) color is super attractive to me. Even the pump has this color accent.<br /><br />- The fountain is a cute statement piece and has a cool factor to it, even though it is all made of cheap plastic.<br /><br />- I love the butterfly and how quiet the water exits.<br /><br />- Water can be added to the top to refill the fountain or top it off.<br /><br />- It is easy to clean.<br /><br />CONS:<br />- The biggest issue I have is that it is impossible to tell the water level when the fountain is in operation. Since I have three cats, I just add a cup of water every two days or until it looks like the water is going to overflow on top.<br /><br />- My second biggest issue concerns pump failure. If the pump fails, like if the power goes out, there is barely enough water in the top to sustain a pet for more than one day. In my Drinkwell, the well at the bottom holds more water in case of pump failure. Also, gravity would cause more water to come out. Since this fountain pumps up to a tray, that would not be the case here.<br /><br />- This is very small and is more suitable for kittens than cats. As you can see, my three cats tower over this--particularly my 15-pound cat.<br /><br />- The current price of $34.99 is too expensive for this. I would suggest one pay a little more for their [[ASIN:B000L3XYZ4 Drinkwell Platinum Fountain]] in a reservoir size specific to each pet's needs.<br /><br />- This fountain has two disposable replacement items instead of one like in my Drinkwell.  Both the [[ASIN:B00BFGC7RC replacement carbon filter]] and [[ASIN:B0085NVFTE replacement foam filters]] have to be purchased periodically. However, there is nothing stopping me from running this fountain WITHOUT the carbon filter--such as if I already use filtered water. I know my Drinkwell can be run without a filter and I suspect this one can also run that way. If using the carbon filter, I recommend replacing it weekly or bi-weekly as the water will get slimy and foam.<br /><br />- The cardboard box this comes in is incredibly difficult to open. It has to be ripped apart with force and the flaps are glued so tightly, that the box is destroyed just getting to the appliance. This is a big negative for me because if the fountain is DOA (dead on arrival), it is impossible to return it in that box. It is also a big negative because an older person might not have the strength to even get to the product. I do not understand why it cannot be just a simple open and close box like almost every other product on the market.<br /><br />In summary, this fountain is stylish but lacks the basic visibility needed to see when the water level is running low. Its operation is super quiet. The fountain is small and is geared more for kitten-sized animals than adult cats and toy dogs but it is still useable with them. I personally feel one is receiving less value for their money when purchasing this. Nevertheless, it works fine and is cute and stylish even if it is made of cheap plastic. The first CON is my biggest concern with the second one a very close second if one goes away for more than a day and leaves their pet with a fountain such as this.<br /><br />UPDATE 1/10/2020 - I noticed that when the water level is running low, the pump will sound like it is struggling even though the water flow seems the same. Therefore, if the fountain is not as quiet as usual, just add some water to the tray to quiet it down and replace the almost empty reservoir. Petsafe really needs to install a clear window in the base to enable the user to see the water level.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "74a50cb65ddb521c",
+          "harvested_at": "2026-11-16T13:59:41.305135Z"
+        },
+        {
+          "id": "catalog_c025766afc1ed1106db7f9bf",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B000XXWS40",
+          "title_or_context": "Flooded Kitchen - Water Damage",
+          "content": "We purchased this a week ago and installed it easily.  This morning, we woke up to a flooded kitchen.  Sometime during the night, the water dispenser valve failed.  Water was shooting out the dispenser all night causing the kitchen to flood.  Water drained through the floor and soaked the basement.  The basement looked like we had a rain shower inside.  We will probably have to replace our kitchen flooring and cabinets due to water damage.<br /><br />While most people have not had issues with this valve, if failed disastrously for us.  I am not going to take a chance and ask for a questionable replacement.<br /><br />I have a feeling this is a knockoff which LOOKS like the original, but is sub standard quality.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "e816558635653247",
+          "harvested_at": "2026-11-16T13:59:41.258210Z"
+        },
+        {
+          "id": "catalog_9cdb09af5be6a149c90f61d9",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.trustpilot.com/review/www.holisticshop.co.uk",
+          "title_or_context": "Trustpilot (www.holisticshop.co.uk): Disputing that their product broke even though I sent photos",
+          "content": "Disputing that their product broke even though I sent photos I ordered an Abalone Shell which arrived quite badly chipped. I emailed them the photos and offering to keep it if they were willing to refund me a goodwill amount otherwise to provide a free return label. They replied that this is \"how the shell has naturally curled,\" when the inside shiny part is in actual pieces where it has cracked and there is no curl. Let alone that they could have asked for additional photos if they could not see clearly as I appreciate sometimes it is difficult to get the right resolution. They also offered £2 as goodwill WHEN as I type this, they are offering chipped shells on the website HALF PRICE. I highly recommend DO NOT buy from them as if something goes wrong with their order, even if you sent proof, they will deny it right in your face. Extremely poor customer service. I will return my whole order and never again buy from them.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "7f28ff70c7b5b42e",
+          "harvested_at": "2026-11-16T14:01:48.912957Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_43_flood_text_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_3",
+          "title": "The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Aler",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Disrupts power and cellular service",
+              "actor": "Heavy rain",
+              "direct_consequence": "Water-level sensors and cellular service fail",
+              "emotional_or_friction_impact": "System malfunction",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fail to maintain backup power and communication systems",
+              "actor": "System administrators",
+              "direct_consequence": "Prolonged system downtime",
+              "emotional_or_friction_impact": "Increased risk of flooding and damage",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT",
+          "severity": 0.946,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_1f0d2fb36ee26900ea497838"
+          ]
+        },
+        {
+          "id": "b50_43_flood_text_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_1",
+          "title": "Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to keep phone charged",
+              "actor": "Resident",
+              "direct_consequence": "Phone is unusable during heavy rain",
+              "emotional_or_friction_impact": "Misses critical flood alerts",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Leaves phone behind during heavy rain",
+              "actor": "Resident",
+              "direct_consequence": "Cannot receive flood alerts",
+              "emotional_or_friction_impact": "Increases risk of encountering flooded roads",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.756,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_9cdb09af5be6a149c90f61d9"
+          ]
+        },
+        {
+          "id": "b50_43_flood_text_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_2",
+          "title": "Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Receives a flood alert",
+              "actor": "Resident",
+              "direct_consequence": "Ignores the alert due to mistrust",
+              "emotional_or_friction_impact": "Fails to take necessary actions to ensure safety",
+              "supporting_passage_ids": [
+                "catalog_388fda9722a11dd6cb7dfc8a"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences a flood event despite receiving an alert",
+              "actor": "Resident",
+              "direct_consequence": "Loss of trust in the alert system",
+              "emotional_or_friction_impact": "Decreased reliance on the system for future flood events",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8059999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_388fda9722a11dd6cb7dfc8a"
+          ]
+        },
+        {
+          "id": "b50_43_flood_text_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_2",
+          "title": "Residents may not understand the limitations of the flood alert system, leading to misplaced trust.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Subscribes to the flood alert service",
+              "actor": "Resident",
+              "direct_consequence": "Assumes the system is foolproof",
+              "emotional_or_friction_impact": "Takes unnecessary risks during flood events",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences a false negative (no alert issued despite flooding)",
+              "actor": "Resident",
+              "direct_consequence": "Severe consequences, including property damage or harm to self or others",
+              "emotional_or_friction_impact": "Erodes trust in the system and potentially leads to legal or financial repercussions",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT",
+          "severity": 0.896,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_43_flood_text_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_4",
+          "title": "Residents may struggle to subscribe to and manage their alert settings due to usability issues.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to subscribe to flood alerts",
+              "actor": "Resident",
+              "direct_consequence": "Fails to successfully subscribe due to confusing interface",
+              "emotional_or_friction_impact": "Misses critical flood warnings",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to manage alert settings",
+              "actor": "Resident",
+              "direct_consequence": "Becomes frustrated with the complexity of the settings",
+              "emotional_or_friction_impact": "Disables alerts or unsubscribes altogether",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.662,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_c025766afc1ed1106db7f9bf"
+          ]
+        },
+        {
+          "id": "b50_43_flood_text_prism_trajectory_6",
+          "trigger_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_4",
+          "title": "Technical issues with the alert system may prevent residents from receiving timely warnings.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to maintain the alert system",
+              "actor": "System Administrator",
+              "direct_consequence": "System experiences technical difficulties",
+              "emotional_or_friction_impact": "Delays or failures in sending alerts to residents",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Does not receive a timely alert",
+              "actor": "Resident",
+              "direct_consequence": "Drives through a flooded area unaware of the danger",
+              "emotional_or_friction_impact": "Puts themselves and others at risk",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT",
+          "severity": 0.846,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_c025766afc1ed1106db7f9bf"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-3195218b1641e5ca0390",
+          "title": "Validate: The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Aler",
+          "question_to_validate": "Under the supplied scenario \"The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Aler\", how many of 10 completed controlled trials exhibit \"Prolonged system downtime\" when testing the assumption \"The water-level sensors and cellular service will remain operational during heavy rain events.\"?",
+          "associated_trajectory_id": "b50_43_flood_text_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Prolonged system downtime\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-3195218b1641e5ca0390",
+            "target_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_3",
+            "title": "Proposed screening test: The water-level sensors and cellular service may fail during heavy rain events, causing the Neighborhood Flood Text Aler",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The water-level sensors and cellular service will remain operational during heavy rain events.\". Run a tabletop replay with synthetic inputs and a domain reviewer; do not expose participants to the hypothesized hazard. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Heavy rain; event: Disrupts power and cellular service; observe: Water-level sensors and cellular service fail. 2. Actor: System administrators; event: Fail to maintain backup power and communication systems; observe: Prolonged system downtime. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Prolonged system downtime\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 1,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Prolonged system downtime\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-6b719442110a5d725fca",
+          "title": "Validate: Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.",
+          "question_to_validate": "Under the supplied scenario \"Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.\", how many of 10 completed controlled trials exhibit \"Cannot receive flood alerts\" when testing the assumption \"Residents will keep their phones charged and with them during heavy rain events.\"?",
+          "associated_trajectory_id": "b50_43_flood_text_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Cannot receive flood alerts\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-6b719442110a5d725fca",
+            "target_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_1",
+            "title": "Proposed screening test: Residents may not receive flood alerts due to uncharged phones or lack of phone presence during heavy rain events.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will keep their phones charged and with them during heavy rain events.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Fails to keep phone charged; observe: Phone is unusable during heavy rain. 2. Actor: Resident; event: Leaves phone behind during heavy rain; observe: Cannot receive flood alerts. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Cannot receive flood alerts\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Cannot receive flood alerts\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-04d3e412177e11c562c3",
+          "title": "Validate: Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.",
+          "question_to_validate": "Under the supplied scenario \"Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.\", how many of 10 completed controlled trials exhibit \"Loss of trust in the alert system\" when testing the assumption \"Residents will trust the accuracy of the flood alerts and take necessary actions.\"?",
+          "associated_trajectory_id": "b50_43_flood_text_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Loss of trust in the alert system\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-04d3e412177e11c562c3",
+            "target_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_2",
+            "title": "Proposed screening test: Residents may not trust the accuracy of the flood alerts due to past experiences with faulty products or services.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will trust the accuracy of the flood alerts and take necessary actions.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Receives a flood alert; observe: Ignores the alert due to mistrust. 2. Actor: Resident; event: Experiences a flood event despite receiving an alert; observe: Loss of trust in the alert system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Loss of trust in the alert system\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Loss of trust in the alert system\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-70934d6ff27a3c9581a2",
+          "title": "Validate: Residents may not understand the limitations of the flood alert system, leading to misplaced trust.",
+          "question_to_validate": "Under the supplied scenario \"Residents may not understand the limitations of the flood alert system, leading to misplaced trust.\", how many of 10 completed controlled trials exhibit \"Severe consequences, including property damage or harm to self or others\" when testing the assumption \"Residents will trust the accuracy of the flood alerts and take necessary actions.\"?",
+          "associated_trajectory_id": "b50_43_flood_text_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Severe consequences, including property damage or harm to self or others\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-70934d6ff27a3c9581a2",
+            "target_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_2",
+            "title": "Proposed screening test: Residents may not understand the limitations of the flood alert system, leading to misplaced trust.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Residents will trust the accuracy of the flood alerts and take necessary actions.\". Run a tabletop replay with synthetic inputs and a domain reviewer; do not expose participants to the hypothesized hazard. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Subscribes to the flood alert service; observe: Assumes the system is foolproof. 2. Actor: Resident; event: Experiences a false negative (no alert issued despite flooding); observe: Severe consequences, including property damage or harm to self or others. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Severe consequences, including property damage or harm to self or others\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 1,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Severe consequences, including property damage or harm to self or others\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-7f3423fc51f51708e609",
+          "title": "Validate: Residents may struggle to subscribe to and manage their alert settings due to usability issues.",
+          "question_to_validate": "Under the supplied scenario \"Residents may struggle to subscribe to and manage their alert settings due to usability issues.\", how many of 10 completed controlled trials exhibit \"Becomes frustrated with the complexity of the settings\" when testing the assumption \"Residents will be able to easily subscribe to and manage their alert settings.\"?",
+          "associated_trajectory_id": "b50_43_flood_text_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Becomes frustrated with the complexity of the settings\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-7f3423fc51f51708e609",
+            "target_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_4",
+            "title": "Proposed screening test: Residents may struggle to subscribe to and manage their alert settings due to usability issues.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will be able to easily subscribe to and manage their alert settings.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Attempts to subscribe to flood alerts; observe: Fails to successfully subscribe due to confusing interface. 2. Actor: Resident; event: Tries to manage alert settings; observe: Becomes frustrated with the complexity of the settings. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Becomes frustrated with the complexity of the settings\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Becomes frustrated with the complexity of the settings\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-790d3cad3818da0b000d",
+          "title": "Validate: Technical issues with the alert system may prevent residents from receiving timely warnings.",
+          "question_to_validate": "Under the supplied scenario \"Technical issues with the alert system may prevent residents from receiving timely warnings.\", how many of 10 completed controlled trials exhibit \"Drives through a flooded area unaware of the danger\" when testing the assumption \"Residents will be able to easily subscribe to and manage their alert settings.\"?",
+          "associated_trajectory_id": "b50_43_flood_text_prism_trajectory_6",
+          "critical_metric": "Trials exhibiting \"Drives through a flooded area unaware of the danger\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-790d3cad3818da0b000d",
+            "target_assumption_id": "asm_b50_43_flood_text_11d0ef8e_h_4",
+            "title": "Proposed screening test: Technical issues with the alert system may prevent residents from receiving timely warnings.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Residents will be able to easily subscribe to and manage their alert settings.\". Run a tabletop replay with synthetic inputs and a domain reviewer; do not expose participants to the hypothesized hazard. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: System Administrator; event: Fails to maintain the alert system; observe: System experiences technical difficulties. 2. Actor: Resident; event: Does not receive a timely alert; observe: Drives through a flooded area unaware of the danger. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Drives through a flooded area unaware of the danger\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 1,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Drives through a flooded area unaware of the danger\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_43_flood_text_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_43_flood_text_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_43_flood_text_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_43_flood_text_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_43_flood_text_prism_trajectory_5",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_43_flood_text_prism_trajectory_6",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_1f0d2fb36ee26900ea497838",
+        "source_url": "https://www.amazon.com/dp/B0BHTZZLQ5",
+        "title": "A kitten-sized quiet fountain that is impossible to tell the water level on when in use",
+        "exact_text": "[[VIDEOID:71740acb88127dfac768bd2ee25c5c94]] Since Amazon is combining reviews for different fountains, note that this review is for the PetSafe BUTTERFLY fountain.<br /><br />I have tried over six pet fountains and my favorite, hands down, is the [[ASIN:B000L3XYZ4 Drinkwell Platinum Fountain]]. I have had that one over 13 years and had to only replace the pump once. My cats love it and it has every feature I desire.<br /><br />Now with regard to this one, overall it is a very colorful and quiet fountain. It adds a bit of style to a place. However, it is small and best for kittens more than full grown cats and it is impossible to see the water level when it is in use. After running this over a week, these are the PROS and CONS.<br /><br />PROS:<br />- The small size makes this easy to work with and carry when full of water.<br /><br />- Assembly is super simple.<br /><br />- The teal (bluish green) color is super attractive to me. Even the pump has this color accent.<br /><br />- The fountain is a cute statement piece and has a cool factor to it, even though it is all made of cheap plastic.<br /><br />- I love the butterfly and how quiet the water exits.<br /><br />- Water can be added to the top to refill the fountain or top it off.<br /><br />- It is easy to clean.<br /><br />CONS:<br />- The biggest issue I have is that it is impossible to tell the water level when the fountain is in operation. Since I have three cats, I just add a cup of water every two days or until it looks like the water is going to overflow on top.<br /><br />- My second biggest issue concerns pump failure. If the pump fails, like if the power goes out, there is barely enough water in the top to sustain a pet for more than one day. In my Drinkwell, the well at the bottom holds more water in case of pump failure. Also, gravity would cause more water to come out. Since this fountain pumps up to a tray, that would not be the case here.<br /><br />- This is very small and is more suitable for kittens than cats. As you can see, my three cats tower over this--particularly my 15-pound cat.<br /><br />- The current price of $34.99 is too expensive for this. I would suggest one pay a little more for their [[ASIN:B000L3XYZ4 Drinkwell Platinum Fountain]] in a reservoir size specific to each pet's needs.<br /><br />- This fountain has two disposable replacement items instead of one like in my Drinkwell.  Both the [[ASIN:B00BFGC7RC replacement carbon filter]] and [[ASIN:B0085NVFTE replacement foam filters]] have to be purchased periodically. However, there is nothing stopping me from running this fountain WITHOUT the carbon filter--such as if I already use filtered water. I know my Drinkwell can be run without a filter and I suspect this one can also run that way. If using the carbon filter, I recommend replacing it weekly or bi-weekly as the water will get slimy and foam.<br /><br />- The cardboard box this comes in is incredibly difficult to open. It has to be ripped apart with force and the flaps are glued so tightly, that the box is destroyed just getting to the appliance. This is a big negative for me because if the fountain is DOA (dead on arrival), it is impossible to return it in that box. It is also a big negative because an older person might not have the strength to even get to the product. I do not understand why it cannot be just a simple open and close box like almost every other product on the market.<br /><br />In summary, this fountain is stylish but lacks the basic visibility needed to see when the water level is running low. Its operation is super quiet. The fountain is small and is geared more for kitten-sized animals than adult cats and toy dogs but it is still useable with them. I personally feel one is receiving less value for their money when purchasing this. Nevertheless, it works fine and is cute and stylish even if it is made of cheap plastic. The first CON is my biggest concern with the second one a very close second if one goes away for more than a day and leaves their pet with a fountain such as this.<br /><br />UPDATE 1/10/2020 - I noticed that when the water level is running low, the pump will sound like it is struggling even though the water flow seems the same. Therefore, if the fountain is not as quiet as usual, just add some water to the tray to quiet it down and replace the almost empty reservoir. Petsafe really needs to install a clear window in the base to enable the user to see the water level.",
+        "content_hash": "163cdf3343157f5327fce8027727f6b0543c0d9509913469c48fd9194f29004f",
+        "fetched_at": "2026-12-08T16:27:25.121742Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_9cdb09af5be6a149c90f61d9",
+        "source_url": "https://www.trustpilot.com/review/www.holisticshop.co.uk",
+        "title": "Trustpilot (www.holisticshop.co.uk): Disputing that their product broke even though I sent photos",
+        "exact_text": "Disputing that their product broke even though I sent photos I ordered an Abalone Shell which arrived quite badly chipped. I emailed them the photos and offering to keep it if they were willing to refund me a goodwill amount otherwise to provide a free return label. They replied that this is \"how the shell has naturally curled,\" when the inside shiny part is in actual pieces where it has cracked and there is no curl. Let alone that they could have asked for additional photos if they could not see clearly as I appreciate sometimes it is difficult to get the right resolution. They also offered £2 as goodwill WHEN as I type this, they are offering chipped shells on the website HALF PRICE. I highly recommend DO NOT buy from them as if something goes wrong with their order, even if you sent proof, they will deny it right in your face. Extremely poor customer service. I will return my whole order and never again buy from them.",
+        "content_hash": "8105a7b90d580a77a575e8db56ec1d19edcf33809c6543c7e2d8b89fdf2bf5d0",
+        "fetched_at": "2026-12-08T16:27:33.084867Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_388fda9722a11dd6cb7dfc8a",
+        "source_url": "https://www.amazon.com/dp/B08M1JZP9P",
+        "title": "...The Panda Flooded My Apartment - more than once!",
+        "exact_text": "I waited over a year to write this review. For the first 8 months, the Panda was great. Suddenly after owning the machine for 8 months (Nov. 2020), the unit overflowed and flooded my apartment. I contacted the manufacturer. The manufacturer replied immediately:<br /><br />\"Thank you for emailing us. We are sincerely sorry to hear that there is something wrong with your machine. Please do not worry, your machine has a one year manufacturer warranty, and we will help you with further service.\"<br /><br />The manufacturer knew exactly what the problem was - the vibration of the machine caused the intake hose to dislodge from the machine which caused the machine to flood.<br /><br />Despite a number of suggested \"fixes\" - which included me having to purchase waterproof silicon sealant,  none of the fixes lasted more than a few weeks.<br /><br />My most recent contact with the manufacturer (April 2021) noted the following:<br /><br />\"Thank you for emailing us. Unfortunately, the 1 year warranty of your machine has expired, so we are not able to help you with further warranty service.\"<br /><br />I purchased the Panda in Feb. 2020 - I reported the flooding problem in Nov. 2020 - the flooding has persisted despite the manufacturer's help for 5 months. Now the machine is no longer under warranty.<br /><br />Since they refuse to fix or replace the unit - Each Time I Use the Panda - I have to lift it up and put it in the bath tub - when the unit does flood, I have to pick the Panda up - which is full of water and turn it upside  down to fully drain it.<br /><br />I'm 67 and have a heart condition. This is not a safe option for me. Unfortunately, I live on a limited income and replacing the unit is not within my current means.<br /><br />Let me be clear - there is nothing mechanically wrong with the Panda. The vibration of the machine causes the intake hose to dislodge from the unit. This should have been a simple fix. The fact that the manufacturer immediately knew what caused the flooding indicates that this is not an isolated event.<br /><br />Buyer Be Ware!",
+        "content_hash": "56f06fb5f114f046cc68ce747950944b654564ad45d1f485c18cb97efa6f67f9",
+        "fetched_at": "2026-12-08T16:27:40.319002Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_c025766afc1ed1106db7f9bf",
+        "source_url": "https://www.amazon.com/dp/B000XXWS40",
+        "title": "Flooded Kitchen - Water Damage",
+        "exact_text": "We purchased this a week ago and installed it easily.  This morning, we woke up to a flooded kitchen.  Sometime during the night, the water dispenser valve failed.  Water was shooting out the dispenser all night causing the kitchen to flood.  Water drained through the floor and soaked the basement.  The basement looked like we had a rain shower inside.  We will probably have to replace our kitchen flooring and cabinets due to water damage.<br /><br />While most people have not had issues with this valve, if failed disastrously for us.  I am not going to take a chance and ask for a questionable replacement.<br /><br />I have a feeling this is a knockoff which LOOKS like the original, but is sub standard quality.",
+        "content_hash": "05d2924802187b2fcf7e122d586704c4db25cbb927ab4a2cea75ce270c083d36",
+        "fetched_at": "2026-12-08T16:27:54.260941Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Disrupts power and cellular service. Direct consequence: Water-level sensors and cellular service fail",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Fail to maintain backup power and communication systems. Direct consequence: Prolonged system downtime",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fails to keep phone charged. Direct consequence: Phone is unusable during heavy rain",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Leaves phone behind during heavy rain. Direct consequence: Cannot receive flood alerts",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Experiences a flood event despite receiving an alert. Direct consequence: Loss of trust in the alert system",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Subscribes to the flood alert service. Direct consequence: Assumes the system is foolproof",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Experiences a false negative (no alert issued despite flooding). Direct consequence: Severe consequences, including property damage or harm to self or others",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Attempts to subscribe to flood alerts. Direct consequence: Fails to successfully subscribe due to confusing interface",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Tries to manage alert settings. Direct consequence: Becomes frustrated with the complexity of the settings",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_6",
+        "step_number": 1,
+        "claim": "Fails to maintain the alert system. Direct consequence: System experiences technical difficulties",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_6",
+        "step_number": 2,
+        "claim": "Does not receive a timely alert. Direct consequence: Drives through a flooded area unaware of the danger",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_43_flood_text_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Receives a flood alert. Direct consequence: Ignores the alert due to mistrust",
+        "passage_id": "catalog_388fda9722a11dd6cb7dfc8a",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention receiving a flood alert or ignoring an alert due to mistrust. It discusses a flooding issue with a machine and the manufacturer's response."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Neighborhood Flood Text Alerts The water-level sensors and cellular service will remain operational during heavy rain events.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Neighborhood Flood Text Alerts Residents will keep their phones charged and with them during heavy rain events.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Neighborhood Flood Text Alerts Residents will trust the accuracy of the flood alerts and take necessary actions.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Neighborhood Flood Text Alerts Residents will be able to easily subscribe to and manage their alert settings.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_1f0d2fb36ee26900ea497838",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0BHTZZLQ5",
+        "title_or_context": "A kitten-sized quiet fountain that is impossible to tell the water level on when in use",
+        "content": "[[VIDEOID:71740acb88127dfac768bd2ee25c5c94]] Since Amazon is combining reviews for different fountains, note that this review is for the PetSafe BUTTERFLY fountain.<br /><br />I have tried over six pet fountains and my favorite, hands down, is the [[ASIN:B000L3XYZ4 Drinkwell Platinum Fountain]]. I have had that one over 13 years and had to only replace the pump once. My cats love it and it has every feature I desire.<br /><br />Now with regard to this one, overall it is a very colorful and quiet fountain. It adds a bit of style to a place. However, it is small and best for kittens more than full grown cats and it is impossible to see the water level when it is in use. After running this over a week, these are the PROS and CONS.<br /><br />PROS:<br />- The small size makes this easy to work with and carry when full of water.<br /><br />- Assembly is super simple.<br /><br />- The teal (bluish green) color is super attractive to me. Even the pump has this color accent.<br /><br />- The fountain is a cute statement piece and has a cool factor to it, even though it is all made of cheap plastic.<br /><br />- I love the butterfly and how quiet the water exits.<br /><br />- Water can be added to the top to refill the fountain or top it off.<br /><br />- It is easy to clean.<br /><br />CONS:<br />- The biggest issue I have is that it is impossible to tell the water level when the fountain is in operation. Since I have three cats, I just add a cup of water every two days or until it looks like the water is going to overflow on top.<br /><br />- My second biggest issue concerns pump failure. If the pump fails, like if the power goes out, there is barely enough water in the top to sustain a pet for more than one day. In my Drinkwell, the well at the bottom holds more water in case of pump failure. Also, gravity would cause more water to come out. Since this fountain pumps up to a tray, that would not be the case here.<br /><br />- This is very small and is more suitable for kittens than cats. As you can see, my three cats tower over this--particularly my 15-pound cat.<br /><br />- The current price of $34.99 is too expensive for this. I would suggest one pay a little more for their [[ASIN:B000L3XYZ4 Drinkwell Platinum Fountain]] in a reservoir size specific to each pet's needs.<br /><br />- This fountain has two disposable replacement items instead of one like in my Drinkwell.  Both the [[ASIN:B00BFGC7RC replacement carbon filter]] and [[ASIN:B0085NVFTE replacement foam filters]] have to be purchased periodically. However, there is nothing stopping me from running this fountain WITHOUT the carbon filter--such as if I already use filtered water. I know my Drinkwell can be run without a filter and I suspect this one can also run that way. If using the carbon filter, I recommend replacing it weekly or bi-weekly as the water will get slimy and foam.<br /><br />- The cardboard box this comes in is incredibly difficult to open. It has to be ripped apart with force and the flaps are glued so tightly, that the box is destroyed just getting to the appliance. This is a big negative for me because if the fountain is DOA (dead on arrival), it is impossible to return it in that box. It is also a big negative because an older person might not have the strength to even get to the product. I do not understand why it cannot be just a simple open and close box like almost every other product on the market.<br /><br />In summary, this fountain is stylish but lacks the basic visibility needed to see when the water level is running low. Its operation is super quiet. The fountain is small and is geared more for kitten-sized animals than adult cats and toy dogs but it is still useable with them. I personally feel one is receiving less value for their money when purchasing this. Nevertheless, it works fine and is cute and stylish even if it is made of cheap plastic. The first CON is my biggest concern with the second one a very close second if one goes away for more than a day and leaves their pet with a fountain such as this.<br /><br />UPDATE 1/10/2020 - I noticed that when the water level is running low, the pump will sound like it is struggling even though the water flow seems the same. Therefore, if the fountain is not as quiet as usual, just add some water to the tray to quiet it down and replace the almost empty reservoir. Petsafe really needs to install a clear window in the base to enable the user to see the water level.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "74a50cb65ddb521c",
+        "harvested_at": "2026-11-16T13:59:41.305135Z"
+      },
+      {
+        "id": "catalog_9cdb09af5be6a149c90f61d9",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.trustpilot.com/review/www.holisticshop.co.uk",
+        "title_or_context": "Trustpilot (www.holisticshop.co.uk): Disputing that their product broke even though I sent photos",
+        "content": "Disputing that their product broke even though I sent photos I ordered an Abalone Shell which arrived quite badly chipped. I emailed them the photos and offering to keep it if they were willing to refund me a goodwill amount otherwise to provide a free return label. They replied that this is \"how the shell has naturally curled,\" when the inside shiny part is in actual pieces where it has cracked and there is no curl. Let alone that they could have asked for additional photos if they could not see clearly as I appreciate sometimes it is difficult to get the right resolution. They also offered £2 as goodwill WHEN as I type this, they are offering chipped shells on the website HALF PRICE. I highly recommend DO NOT buy from them as if something goes wrong with their order, even if you sent proof, they will deny it right in your face. Extremely poor customer service. I will return my whole order and never again buy from them.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "7f28ff70c7b5b42e",
+        "harvested_at": "2026-11-16T14:01:48.912957Z"
+      },
+      {
+        "id": "catalog_388fda9722a11dd6cb7dfc8a",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B08M1JZP9P",
+        "title_or_context": "...The Panda Flooded My Apartment - more than once!",
+        "content": "I waited over a year to write this review. For the first 8 months, the Panda was great. Suddenly after owning the machine for 8 months (Nov. 2020), the unit overflowed and flooded my apartment. I contacted the manufacturer. The manufacturer replied immediately:<br /><br />\"Thank you for emailing us. We are sincerely sorry to hear that there is something wrong with your machine. Please do not worry, your machine has a one year manufacturer warranty, and we will help you with further service.\"<br /><br />The manufacturer knew exactly what the problem was - the vibration of the machine caused the intake hose to dislodge from the machine which caused the machine to flood.<br /><br />Despite a number of suggested \"fixes\" - which included me having to purchase waterproof silicon sealant,  none of the fixes lasted more than a few weeks.<br /><br />My most recent contact with the manufacturer (April 2021) noted the following:<br /><br />\"Thank you for emailing us. Unfortunately, the 1 year warranty of your machine has expired, so we are not able to help you with further warranty service.\"<br /><br />I purchased the Panda in Feb. 2020 - I reported the flooding problem in Nov. 2020 - the flooding has persisted despite the manufacturer's help for 5 months. Now the machine is no longer under warranty.<br /><br />Since they refuse to fix or replace the unit - Each Time I Use the Panda - I have to lift it up and put it in the bath tub - when the unit does flood, I have to pick the Panda up - which is full of water and turn it upside  down to fully drain it.<br /><br />I'm 67 and have a heart condition. This is not a safe option for me. Unfortunately, I live on a limited income and replacing the unit is not within my current means.<br /><br />Let me be clear - there is nothing mechanically wrong with the Panda. The vibration of the machine causes the intake hose to dislodge from the unit. This should have been a simple fix. The fact that the manufacturer immediately knew what caused the flooding indicates that this is not an isolated event.<br /><br />Buyer Be Ware!",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "369fb319525fdbf4",
+        "harvested_at": "2026-11-16T13:59:41.253796Z"
+      },
+      {
+        "id": "catalog_c025766afc1ed1106db7f9bf",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B000XXWS40",
+        "title_or_context": "Flooded Kitchen - Water Damage",
+        "content": "We purchased this a week ago and installed it easily.  This morning, we woke up to a flooded kitchen.  Sometime during the night, the water dispenser valve failed.  Water was shooting out the dispenser all night causing the kitchen to flood.  Water drained through the floor and soaked the basement.  The basement looked like we had a rain shower inside.  We will probably have to replace our kitchen flooring and cabinets due to water damage.<br /><br />While most people have not had issues with this valve, if failed disastrously for us.  I am not going to take a chance and ask for a questionable replacement.<br /><br />I have a feeling this is a knockoff which LOOKS like the original, but is sub standard quality.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "e816558635653247",
+        "harvested_at": "2026-11-16T13:59:41.258210Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "flood warning system failures during heavy rain OR weather monitoring station outages",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The water-level sensors and cellular service will remain operational during heavy rain events. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "cellular network outages during heavy rain OR water sensor failures in flood-prone areas",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.mta.info/guides/weather-service-guide/storm-flood-hurricane-service",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      },
+      {
+        "url": "https://www.facebook.com/MySA/posts/texas-tv-stations-uncover-the-deadly-failures-of-july-4-flood-warnings-read-more/1348540843977736/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

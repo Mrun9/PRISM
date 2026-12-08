@@ -1,0 +1,1629 @@
+{
+  "product_id": "b50_30_field_inspect",
+  "product_name": "Field Inspection App",
+  "started_at": "2026-12-08T16:08:41.886433+00:00",
+  "completed_at": "2026-12-08T16:10:01.789060+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 79.8090569972992,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "concurrent edit issues in Google Docs or Microsoft Teams data integrity complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "concurrent edit issues in Trello or Asana data integrity complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Field Inspection App The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Field Inspection App Inspectors will consistently log out of the app after their shift, ensuring that their colleagues cannot access their previous reports or edit them.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Field Inspection App Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Field Inspection App Inspectors can efficiently navigate the app and find the necessary features, even in areas with low light or while experiencing fatigue.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "concurrent edit issues in Google Docs or Microsoft Teams data integrity complaints",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "concurrent edit issues in Trello or Asana data integrity complaints",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+    "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+    "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 3,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 13948,
+    "completion_tokens": 12000,
+    "total_tokens": 25948,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_30_field_inspect\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading t\",\n      \"trigger\": \"Validate: The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading t\",\n      \"mechanism\": \"Under the supplied scenario \\\"The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading t\\\", how many of 10 completed controlled trials exhibit \\\"Conflict resolution mechanism fails to handle concurrent edits\\\" when testing the assumption \\\"The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading t\\\", how many of 10 completed controlled trials exhibit \\\"Conflict resolution mechanism fails to handle concurrent edits\\\" when testing the assumption \\\"The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Inspector; event: Makes changes to a report while offline; observe: Changes are stored locally. 2. Actor: Supervisor; event: Makes changes to the same report while offline; observe: Changes are stored locally. 3. Actor: Background sync feature; event: Attempts to sync changes from both Inspector and Supervisor; observe: Conflict resolution mechanism fails to handle concurrent edits. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Conflict resolution mechanism fails to handle concurrent edits\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous re\",\n      \"trigger\": \"Validate: Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous re\",\n      \"mechanism\": \"Under the supplied scenario \\\"Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous re\\\", how many of 10 completed controlled trials exhibit \\\"Inaccurate or misleading information\\\" when testing the assumption \\\"Inspectors will consistently log out of the app after their shift, ensuring that their colleagues cannot access their previous reports or edit them.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous re\\\", how many of 10 completed controlled trials exhibit \\\"Inaccurate or misleading information\\\" when testing the assumption \\\"Inspectors will consistently log out of the app after their shift, ensuring that their colleagues cannot access their previous reports or edit them.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Inspectors will consistently log out of the app after their shift, ensuring that their colleagues cannot access their previous reports or edit them.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Inspector; event: Fails to log out of the app after their shift; observe: Colleagues can access previous reports. 2. Actor: Colleague; event: Edits previous reports; observe: Inaccurate or misleading information. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Inaccurate or misleading information\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks\",\n      \"trigger\": \"Validate: Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks\",\n      \"mechanism\": \"Under the supplied scenario \\\"Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks\\\", how many of 10 completed controlled trials exhibit \\\"Increased time spent on inspections\\\" when testing the assumption \\\"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks\\\", how many of 10 completed controlled trials exhibit \\\"Increased time spent on inspections\\\" when testing the assumption \\\"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Inspector; event: Experiences sync errors or conflicts; observe: Loss of trust in the background sync feature. 2. Actor: Inspector; event: Manually checks for sync status after reconnecting to a network; observe: Increased time spent on inspections. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased time spent on inspections\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring\",\n      \"trigger\": \"Validate: Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring\",\n      \"mechanism\": \"Under the supplied scenario \\\"Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring\\\", how many of 10 completed controlled trials exhibit \\\"Delayed or incorrect repairs\\\" when testing the assumption \\\"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring\\\", how many of 10 completed controlled trials exhibit \\\"Delayed or incorrect repairs\\\" when testing the assumption \\\"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: System; event: Experiences recurring sync issues due to systemic problems; observe: Inspector frustration and decreased trust. 2. Actor: Supervisor; event: Receives incomplete or inaccurate reports due to sync issues; observe: Delayed or incorrect repairs. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Delayed or incorrect repairs\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading t\",\n      \"trigger\": \"Validate: Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading t\",\n      \"mechanism\": \"Under the supplied scenario \\\"Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading t\\\", how many of 10 completed controlled trials exhibit \\\"Reduced attention to detail, slower response times\\\" when testing the assumption \\\"Inspectors can efficiently navigate the app and find the necessary features, even in areas with low light or while experiencing fatigue.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading t\\\", how many of 10 completed controlled trials exhibit \\\"Reduced attention to detail, slower response times\\\" when testing the assumption \\\"Inspectors can efficiently navigate the app and find the necessary features, even in areas with low light or while experiencing fatigue.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Inspectors can efficiently navigate the app and find the necessary features, even in areas with low light or while experiencing fatigue.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Inspector; event: Navigating the app in low light conditions; observe: Difficulty reading or selecting options. 2. Actor: Inspector; event: Experiencing fatigue while using the app; observe: Reduced attention to detail, slower response times. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Reduced attention to detail, slower response times\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_30_field_inspect_d7367b03_h_4",
+        "product_id": "b50_30_field_inspect",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_30_field_inspect_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_30_field_inspect_d7367b03_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_30_field_inspect_d7367b03_h_1",
+        "product_id": "b50_30_field_inspect",
+        "category": "USER_BEHAVIOR",
+        "statement": "Inspectors will consistently log out of the app after their shift, ensuring that their colleagues cannot access their previous reports or edit them.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_30_field_inspect_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_30_field_inspect_d7367b03_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_30_field_inspect_d7367b03_h_2",
+        "product_id": "b50_30_field_inspect",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_30_field_inspect_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_30_field_inspect_d7367b03_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_30_field_inspect_d7367b03_h_3",
+        "product_id": "b50_30_field_inspect",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Inspectors can efficiently navigate the app and find the necessary features, even in areas with low light or while experiencing fatigue.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_30_field_inspect_feature_1",
+          "b50_30_field_inspect_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_30_field_inspect_d7367b03_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading to data integrity issues.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Inspector",
+            "event": "Makes changes to a report while offline",
+            "consequence": "Changes are stored locally",
+            "impact": "Potential for data conflicts when syncing",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Supervisor",
+            "event": "Makes changes to the same report while offline",
+            "consequence": "Changes are stored locally",
+            "impact": "Increased potential for data conflicts when syncing",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Background sync feature",
+            "event": "Attempts to sync changes from both Inspector and Supervisor",
+            "consequence": "Conflict resolution mechanism fails to handle concurrent edits",
+            "impact": "Data integrity issues, potentially resulting in lost or corrupted data",
+            "supporting_passage_ids": [
+              "psg_a5ea7053710a4b32"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_8885e1c950a6c487a4736a37",
+          "psg_a5ea7053710a4b32"
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      },
+      {
+        "statement": "Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous reports.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Inspector",
+            "event": "Fails to log out of the app after their shift",
+            "consequence": "Colleagues can access previous reports",
+            "impact": "Data integrity and privacy concerns",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Colleague",
+            "event": "Edits previous reports",
+            "consequence": "Inaccurate or misleading information",
+            "impact": "Compromised decision-making and potential safety issues",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks and decreased efficiency.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Inspector",
+            "event": "Experiences sync errors or conflicts",
+            "consequence": "Loss of trust in the background sync feature",
+            "impact": "Decreased efficiency due to manual checks",
+            "supporting_passage_ids": [
+              "psg_5091f6ad5259b04f"
+            ]
+          },
+          {
+            "actor": "Inspector",
+            "event": "Manually checks for sync status after reconnecting to a network",
+            "consequence": "Increased time spent on inspections",
+            "impact": "Reduced productivity and potential delays in report submission",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_5091f6ad5259b04f"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring sync issues, leading to inspector frustration and decreased trust.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "System",
+            "event": "Experiences recurring sync issues due to systemic problems",
+            "consequence": "Inspector frustration and decreased trust",
+            "impact": "Decreased efficiency and potential errors in report submission",
+            "supporting_passage_ids": [
+              "psg_5091f6ad5259b04f"
+            ]
+          },
+          {
+            "actor": "Supervisor",
+            "event": "Receives incomplete or inaccurate reports due to sync issues",
+            "consequence": "Delayed or incorrect repairs",
+            "impact": "Reduced customer satisfaction and potential financial losses",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_5091f6ad5259b04f"
+        ],
+        "terminal_outcome": "FINANCIAL_LOSS"
+      },
+      {
+        "statement": "Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading to decreased productivity and potential errors in inspection reports.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Inspector",
+            "event": "Navigating the app in low light conditions",
+            "consequence": "Difficulty reading or selecting options",
+            "impact": "Increased time spent on inspections, potential for incorrect data entry",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Inspector",
+            "event": "Experiencing fatigue while using the app",
+            "consequence": "Reduced attention to detail, slower response times",
+            "impact": "Increased likelihood of errors in inspection reports, decreased overall productivity",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_28518d2e22b58332"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_30_field_inspect_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_4",
+        "title": "The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading t",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Makes changes to a report while offline",
+            "actor": "Inspector",
+            "direct_consequence": "Changes are stored locally",
+            "emotional_or_friction_impact": "Potential for data conflicts when syncing",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Makes changes to the same report while offline",
+            "actor": "Supervisor",
+            "direct_consequence": "Changes are stored locally",
+            "emotional_or_friction_impact": "Increased potential for data conflicts when syncing",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "Attempts to sync changes from both Inspector and Supervisor",
+            "actor": "Background sync feature",
+            "direct_consequence": "Conflict resolution mechanism fails to handle concurrent edits",
+            "emotional_or_friction_impact": "Data integrity issues, potentially resulting in lost or corrupted data",
+            "supporting_passage_ids": [
+              "psg_a5ea7053710a4b32"
+            ]
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.8254999999999999,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_8885e1c950a6c487a4736a37",
+          "psg_a5ea7053710a4b32"
+        ]
+      },
+      {
+        "id": "b50_30_field_inspect_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_1",
+        "title": "Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous re",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to log out of the app after their shift",
+            "actor": "Inspector",
+            "direct_consequence": "Colleagues can access previous reports",
+            "emotional_or_friction_impact": "Data integrity and privacy concerns",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Edits previous reports",
+            "actor": "Colleague",
+            "direct_consequence": "Inaccurate or misleading information",
+            "emotional_or_friction_impact": "Compromised decision-making and potential safety issues",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.853,
+        "plausibility_score": 0.3625,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_30_field_inspect_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_2",
+        "title": "Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Experiences sync errors or conflicts",
+            "actor": "Inspector",
+            "direct_consequence": "Loss of trust in the background sync feature",
+            "emotional_or_friction_impact": "Decreased efficiency due to manual checks",
+            "supporting_passage_ids": [
+              "psg_5091f6ad5259b04f"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Manually checks for sync status after reconnecting to a network",
+            "actor": "Inspector",
+            "direct_consequence": "Increased time spent on inspections",
+            "emotional_or_friction_impact": "Reduced productivity and potential delays in report submission",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7120000000000001,
+        "plausibility_score": 0.374875,
+        "supporting_evidence_ids": [
+          "psg_5091f6ad5259b04f"
+        ]
+      },
+      {
+        "id": "b50_30_field_inspect_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_2",
+        "title": "Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Experiences recurring sync issues due to systemic problems",
+            "actor": "System",
+            "direct_consequence": "Inspector frustration and decreased trust",
+            "emotional_or_friction_impact": "Decreased efficiency and potential errors in report submission",
+            "supporting_passage_ids": [
+              "psg_5091f6ad5259b04f"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Receives incomplete or inaccurate reports due to sync issues",
+            "actor": "Supervisor",
+            "direct_consequence": "Delayed or incorrect repairs",
+            "emotional_or_friction_impact": "Reduced customer satisfaction and potential financial losses",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "FINANCIAL_LOSS",
+        "severity": 0.8057500000000001,
+        "plausibility_score": 0.374875,
+        "supporting_evidence_ids": [
+          "psg_5091f6ad5259b04f"
+        ]
+      },
+      {
+        "id": "b50_30_field_inspect_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_3",
+        "title": "Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading t",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Navigating the app in low light conditions",
+            "actor": "Inspector",
+            "direct_consequence": "Difficulty reading or selecting options",
+            "emotional_or_friction_impact": "Increased time spent on inspections, potential for incorrect data entry",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiencing fatigue while using the app",
+            "actor": "Inspector",
+            "direct_consequence": "Reduced attention to detail, slower response times",
+            "emotional_or_friction_impact": "Increased likelihood of errors in inspection reports, decreased overall productivity",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6529999999999999,
+        "plausibility_score": 0.395125,
+        "supporting_evidence_ids": [
+          "psg_28518d2e22b58332"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_30_field_inspect_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_8885e1c950a6c487a4736a37",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://store.steampowered.com/app/10130",
+              "title_or_context": "Steam Review: TimeShift (App #10130)",
+              "content": "Edit: I finished the game, to check if that review was made too hastly. It is not; I stand by my point: this game sucks, and I am pretty sure that the reason why bad reviews are systematically poorly noted is that there are people who's interest is to sel... erm, downvote bad reviews of that game. DO NOT BUY. IT IS A WASTE OF YOUR MONEY AND TIME.   I expect this review to be poorly noted (around 0%, maybe a bit more if I'm lucky to be read by someone honest), just like ANY other bad review on this game (I won't write here what are my takes on 'why', I let the reader figure out by himself why ALL the bad reviews on this game are poorly noted, whatever they may contain).  This game is not a pretty game. It's from 2007 but looks like it was from the early 2000 (LOTS of bump mapping, low-def textures, bad animations, very low poly models, etc. - I'm, of course, running the game on 'best' settings for everything; and honestly, as pointed out by one of my contacts, it's not due to the engine, which is pretty solid for the epoch, but rather to the lack of artistical direction, and very poor graphical choices). This game isn't a fun game either: the gameplay is utterly repetitive, the immersion is inexistent, there is no challenge either, and the time-based mechanics are interesting for a few minutes at best.  The player is left without any instruction, without any guidance on how to use the controls, without any background story, without anything that can help immerison, or interest: to imagine what playing this game is, just imagine downloading a random indie FPS with funny, unusual controls, with a random map, and stupid A.I., and you'll get close to what that game is.  I haven't played enough to give more insight about that crap, but I surely regret having spent 5 bucks into that. There are PLENTY of better games to buy, from Singularity (that also features some time-control mechanics) to Hard Reboot, and so on. Don't waste your time (especially) or money on that one, not worth it by any extent.",
+              "domain": "DESKTOP_SOFTWARE_AND_GRAPHICS_DRIVERS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c4a4216d55415f21",
+              "harvested_at": "2026-11-16T14:03:51.244244Z"
+            },
+            {
+              "id": "psg_a5ea7053710a4b32",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+              "title_or_context": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+              "content": "d then move them back in small batches. Troubleshooting OneDrive and SharePoint Connections If the basics fail, you need to intervene at the application level. These steps resolve about 80% of persistent sync errors. Check Your OneDrive Status Look at the cloud icon in your system tray (near the clock). Solid Blue: Working normally. Grey with a Slash: Not signed in. Red Circle with White X: Critical error. Click the icon. If you see “Changes looking for a solution,” click the error message. Microsoft 365 typically offers a resolution wizard. It might ask you to choose between the server version or your local version. Be careful here. Verify the “Date Modified” timestamps before you overwrite anything. Reset the OneDrive App Sometimes the application itself gets corrupted. A reset does not delete your data; it simply forces OneDrive to re-scan your library. Press Windows Key + R. Type this command: %localappdata%\\Microsoft\\OneDrive\\onedrive.exe /reset Press Enter. The cloud icon will disappear and reappear after a minute. OneDrive will then compare your local files against the cloud server. This process can take time if you have gigabytes of data, but it effectively clears out “ghost” errors. If you find yourself constantly resetting the app to get work done, you have a deeper configuration issue. This is where professional help becomes necessary. Our team handles these underlyi",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.55,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "70c896ab0fd7ed63",
+              "harvested_at": "2026-12-08T16:09:02.984635Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_8885e1c950a6c487a4736a37",
+          "psg_a5ea7053710a4b32"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_1",
+            "detail": "Unknown: Makes changes to a report while offline. Direct consequence: Changes are stored locally; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_1",
+            "detail": "Unknown: Makes changes to the same report while offline. Direct consequence: Changes are stored locally; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_1",
+            "detail": "Unknown: Attempts to sync changes from both Inspector and Supervisor. Direct consequence: Conflict resolution mechanism fails to handle concurrent edits; The passage discusses troubleshooting OneDrive and SharePoint connections, but does not mention conflict resolution mechanisms or concurrent edits from both Inspector and Supervisor.",
+            "step_number": 3
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_30_field_inspect_prism_trajectory_2",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_2",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_2",
+            "detail": "Unknown: Fails to log out of the app after their shift. Direct consequence: Colleagues can access previous reports; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_2",
+            "detail": "Unknown: Edits previous reports. Direct consequence: Inaccurate or misleading information; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_30_field_inspect_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "psg_5091f6ad5259b04f",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+              "title_or_context": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+              "content": "a local conflict. If your team experiences constant delays during co-authoring, your network throughput might be insufficient for the traffic. Businesses often need to upgrade their infrastructure to handle heavy cloud workflows. Our IT Support team can analyze your network traffic to determine if bandwidth bottlenecks are killing your productivity. Sync vs. Backup: A Dangerous Misconception Many business owners believe that because their files are in OneDrive, they are “backed up.” This is dangerous. Sync is replication. If you accidentally delete a file on your laptop, the sync engine immediately deletes it from the cloud. If a ransomware virus infects your local file, the encrypted (corrupted) version syncs to the cloud, overwriting your good data. You need a true backup solution that captures historical snapshots of your data, separate from the sync cycle. This allows you to roll back to a clean version from yesterday or last week, regardless of what the sync engine did. We emphasize this distinction in our Managed IT services because data loss often happens precisely when users think they are safe. Preventing Future Conflicts with Managed IT Resolving a sync error today does not guarantee it will not happen tomorrow. Recurring sync issues usually point to systemic problems: outdated SharePoint permissions, obsolete OneDrive clients, or unstable network configurations. You",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.51,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "70c896ab0fd7ed63",
+              "harvested_at": "2026-12-08T16:09:02.984777Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_5091f6ad5259b04f"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_3",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_3",
+            "detail": "Unknown: Manually checks for sync status after reconnecting to a network. Direct consequence: Increased time spent on inspections; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_3",
+            "detail": "Unknown: Experiences sync errors or conflicts. Direct consequence: Loss of trust in the background sync feature; The passage mentions sync errors and conflicts, but does not explicitly state that this leads to a loss of trust in the background sync feature.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_30_field_inspect_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "psg_5091f6ad5259b04f",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+              "title_or_context": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+              "content": "a local conflict. If your team experiences constant delays during co-authoring, your network throughput might be insufficient for the traffic. Businesses often need to upgrade their infrastructure to handle heavy cloud workflows. Our IT Support team can analyze your network traffic to determine if bandwidth bottlenecks are killing your productivity. Sync vs. Backup: A Dangerous Misconception Many business owners believe that because their files are in OneDrive, they are “backed up.” This is dangerous. Sync is replication. If you accidentally delete a file on your laptop, the sync engine immediately deletes it from the cloud. If a ransomware virus infects your local file, the encrypted (corrupted) version syncs to the cloud, overwriting your good data. You need a true backup solution that captures historical snapshots of your data, separate from the sync cycle. This allows you to roll back to a clean version from yesterday or last week, regardless of what the sync engine did. We emphasize this distinction in our Managed IT services because data loss often happens precisely when users think they are safe. Preventing Future Conflicts with Managed IT Resolving a sync error today does not guarantee it will not happen tomorrow. Recurring sync issues usually point to systemic problems: outdated SharePoint permissions, obsolete OneDrive clients, or unstable network configurations. You",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.51,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "70c896ab0fd7ed63",
+              "harvested_at": "2026-12-08T16:09:02.984777Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_5091f6ad5259b04f"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_4",
+            "detail": "Unknown: Receives incomplete or inaccurate reports due to sync issues. Direct consequence: Delayed or incorrect repairs; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_4",
+            "detail": "Unknown: Experiences recurring sync issues due to systemic problems. Direct consequence: Inspector frustration and decreased trust; The passage discusses recurring sync issues due to systemic problems, but does not explicitly mention Inspector frustration and decreased trust as a direct consequence.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_30_field_inspect_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "psg_28518d2e22b58332",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://thekitchenappliancedad.com/how-to-disable-the-alarm-on-your-kenmore-freezer-and-when-to-ignore-it/",
+              "title_or_context": "[Direct] How To Disable The Alarm On Your Kenmore Freezer (And When To Ignore It) – The Kitchen Appliance Dad",
+              "content": "Air Fryers Blenders Instant Pots Microwaves Rice Cookers Search for: How To Disable The Alarm On Your Kenmore Freezer (And When To Ignore It) Welcome to another detailed guide from TheKitchenApplianceDad.com. Today, we’re diving into a common issue that many homeowners face with their Kenmore freezers: the relentless beeping of the alarm. While this feature is designed to alert you to potential problems, there are times when you might need to disable it temporarily. Whether it’s a false alarm or a maintenance check, understanding how to manage this feature can save you from unnecessary stress. Understanding the Alarm System in Your Kenmore Freezer Before we discuss how to disable the alarm, it’s important to understand why it exists. Kenmore freezers, like most modern appliances, are equipped with an alarm system to warn users of issues such as rising temperatures and prolonged open doors. These alarms are crucial for preventing food spoilage and maintaining the efficiency of your appliance. When the Alarm Sounds: Common Causes Temperature Fluctuations: If the freezer’s internal temperature rises above a certain threshold, the alarm will sound to alert you. Power Issues: Interruptions in power supply can trigger the alarm. Door Ajar: Leaving the freezer door open for too long will also set off the alarm. Step-by-Step Guide to Disabling the Alarm Disabling the alarm on your Kenm",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.69,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "d480782071efdf17",
+              "harvested_at": "2026-11-20T12:12:09.530803Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_28518d2e22b58332"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_5",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_5",
+            "detail": "Unknown: Navigating the app in low light conditions. Direct consequence: Difficulty reading or selecting options; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_30_field_inspect_prism_trajectory_5",
+            "detail": "Unknown: Experiencing fatigue while using the app. Direct consequence: Reduced attention to detail, slower response times; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 13948,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2727,
+      "cumulative_evidence_tokens": 2727,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 68.098,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_30_field_inspect",
+      "product_name": "Field Inspection App",
+      "generated_at": "2026-12-08T16:10:01.772599Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 0/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_30_field_inspect_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Makes changes to a report while offline. Direct consequence: Changes are stored locally; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Makes changes to the same report while offline. Direct consequence: Changes are stored locally; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Attempts to sync changes from both Inspector and Supervisor. Direct consequence: Conflict resolution mechanism fails to handle concurrent edits; The passage discusses troubleshooting OneDrive and SharePoint connections, but does not mention conflict resolution mechanisms or concurrent edits from both Inspector and Supervisor.\nb50_30_field_inspect_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fails to log out of the app after their shift. Direct consequence: Colleagues can access previous reports; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Edits previous reports. Direct consequence: Inaccurate or misleading information; Cited passage not supplied or step uncited\nb50_30_field_inspect_prism_trajectory_3: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Manually checks for sync status after reconnecting to a network. Direct consequence: Increased time spent on inspections; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences sync errors or conflicts. Direct consequence: Loss of trust in the background sync feature; The passage mentions sync errors and conflicts, but does not explicitly state that this leads to a loss of trust in the background sync feature.\nb50_30_field_inspect_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Receives incomplete or inaccurate reports due to sync issues. Direct consequence: Delayed or incorrect repairs; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences recurring sync issues due to systemic problems. Direct consequence: Inspector frustration and decreased trust; The passage discusses recurring sync issues due to systemic problems, but does not explicitly mention Inspector frustration and decreased trust as a direct consequence.\nb50_30_field_inspect_prism_trajectory_5: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Navigating the app in low light conditions. Direct consequence: Difficulty reading or selecting options; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiencing fatigue while using the app. Direct consequence: Reduced attention to detail, slower response times; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_30_field_inspect_d7367b03_h_4",
+          "product_id": "b50_30_field_inspect",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_30_field_inspect_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_30_field_inspect_d7367b03_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_30_field_inspect_d7367b03_h_1",
+          "product_id": "b50_30_field_inspect",
+          "category": "USER_BEHAVIOR",
+          "statement": "Inspectors will consistently log out of the app after their shift, ensuring that their colleagues cannot access their previous reports or edit them.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_30_field_inspect_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_30_field_inspect_d7367b03_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_30_field_inspect_d7367b03_h_2",
+          "product_id": "b50_30_field_inspect",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_30_field_inspect_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_30_field_inspect_d7367b03_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_30_field_inspect_d7367b03_h_3",
+          "product_id": "b50_30_field_inspect",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Inspectors can efficiently navigate the app and find the necessary features, even in areas with low light or while experiencing fatigue.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_30_field_inspect_feature_1",
+            "b50_30_field_inspect_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_30_field_inspect_d7367b03_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_8885e1c950a6c487a4736a37",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://store.steampowered.com/app/10130",
+          "title_or_context": "Steam Review: TimeShift (App #10130)",
+          "content": "Edit: I finished the game, to check if that review was made too hastly. It is not; I stand by my point: this game sucks, and I am pretty sure that the reason why bad reviews are systematically poorly noted is that there are people who's interest is to sel... erm, downvote bad reviews of that game. DO NOT BUY. IT IS A WASTE OF YOUR MONEY AND TIME.   I expect this review to be poorly noted (around 0%, maybe a bit more if I'm lucky to be read by someone honest), just like ANY other bad review on this game (I won't write here what are my takes on 'why', I let the reader figure out by himself why ALL the bad reviews on this game are poorly noted, whatever they may contain).  This game is not a pretty game. It's from 2007 but looks like it was from the early 2000 (LOTS of bump mapping, low-def textures, bad animations, very low poly models, etc. - I'm, of course, running the game on 'best' settings for everything; and honestly, as pointed out by one of my contacts, it's not due to the engine, which is pretty solid for the epoch, but rather to the lack of artistical direction, and very poor graphical choices). This game isn't a fun game either: the gameplay is utterly repetitive, the immersion is inexistent, there is no challenge either, and the time-based mechanics are interesting for a few minutes at best.  The player is left without any instruction, without any guidance on how to use the controls, without any background story, without anything that can help immerison, or interest: to imagine what playing this game is, just imagine downloading a random indie FPS with funny, unusual controls, with a random map, and stupid A.I., and you'll get close to what that game is.  I haven't played enough to give more insight about that crap, but I surely regret having spent 5 bucks into that. There are PLENTY of better games to buy, from Singularity (that also features some time-control mechanics) to Hard Reboot, and so on. Don't waste your time (especially) or money on that one, not worth it by any extent.",
+          "domain": "DESKTOP_SOFTWARE_AND_GRAPHICS_DRIVERS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c4a4216d55415f21",
+          "harvested_at": "2026-11-16T14:03:51.244244Z"
+        },
+        {
+          "id": "psg_5091f6ad5259b04f",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+          "title_or_context": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+          "content": "a local conflict. If your team experiences constant delays during co-authoring, your network throughput might be insufficient for the traffic. Businesses often need to upgrade their infrastructure to handle heavy cloud workflows. Our IT Support team can analyze your network traffic to determine if bandwidth bottlenecks are killing your productivity. Sync vs. Backup: A Dangerous Misconception Many business owners believe that because their files are in OneDrive, they are “backed up.” This is dangerous. Sync is replication. If you accidentally delete a file on your laptop, the sync engine immediately deletes it from the cloud. If a ransomware virus infects your local file, the encrypted (corrupted) version syncs to the cloud, overwriting your good data. You need a true backup solution that captures historical snapshots of your data, separate from the sync cycle. This allows you to roll back to a clean version from yesterday or last week, regardless of what the sync engine did. We emphasize this distinction in our Managed IT services because data loss often happens precisely when users think they are safe. Preventing Future Conflicts with Managed IT Resolving a sync error today does not guarantee it will not happen tomorrow. Recurring sync issues usually point to systemic problems: outdated SharePoint permissions, obsolete OneDrive clients, or unstable network configurations. You",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.51,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "70c896ab0fd7ed63",
+          "harvested_at": "2026-12-08T16:09:02.984777Z"
+        },
+        {
+          "id": "psg_28518d2e22b58332",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://thekitchenappliancedad.com/how-to-disable-the-alarm-on-your-kenmore-freezer-and-when-to-ignore-it/",
+          "title_or_context": "[Direct] How To Disable The Alarm On Your Kenmore Freezer (And When To Ignore It) – The Kitchen Appliance Dad",
+          "content": "Air Fryers Blenders Instant Pots Microwaves Rice Cookers Search for: How To Disable The Alarm On Your Kenmore Freezer (And When To Ignore It) Welcome to another detailed guide from TheKitchenApplianceDad.com. Today, we’re diving into a common issue that many homeowners face with their Kenmore freezers: the relentless beeping of the alarm. While this feature is designed to alert you to potential problems, there are times when you might need to disable it temporarily. Whether it’s a false alarm or a maintenance check, understanding how to manage this feature can save you from unnecessary stress. Understanding the Alarm System in Your Kenmore Freezer Before we discuss how to disable the alarm, it’s important to understand why it exists. Kenmore freezers, like most modern appliances, are equipped with an alarm system to warn users of issues such as rising temperatures and prolonged open doors. These alarms are crucial for preventing food spoilage and maintaining the efficiency of your appliance. When the Alarm Sounds: Common Causes Temperature Fluctuations: If the freezer’s internal temperature rises above a certain threshold, the alarm will sound to alert you. Power Issues: Interruptions in power supply can trigger the alarm. Door Ajar: Leaving the freezer door open for too long will also set off the alarm. Step-by-Step Guide to Disabling the Alarm Disabling the alarm on your Kenm",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.69,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "d480782071efdf17",
+          "harvested_at": "2026-11-20T12:12:09.530803Z"
+        },
+        {
+          "id": "psg_a5ea7053710a4b32",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+          "title_or_context": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+          "content": "d then move them back in small batches. Troubleshooting OneDrive and SharePoint Connections If the basics fail, you need to intervene at the application level. These steps resolve about 80% of persistent sync errors. Check Your OneDrive Status Look at the cloud icon in your system tray (near the clock). Solid Blue: Working normally. Grey with a Slash: Not signed in. Red Circle with White X: Critical error. Click the icon. If you see “Changes looking for a solution,” click the error message. Microsoft 365 typically offers a resolution wizard. It might ask you to choose between the server version or your local version. Be careful here. Verify the “Date Modified” timestamps before you overwrite anything. Reset the OneDrive App Sometimes the application itself gets corrupted. A reset does not delete your data; it simply forces OneDrive to re-scan your library. Press Windows Key + R. Type this command: %localappdata%\\Microsoft\\OneDrive\\onedrive.exe /reset Press Enter. The cloud icon will disappear and reappear after a minute. OneDrive will then compare your local files against the cloud server. This process can take time if you have gigabytes of data, but it effectively clears out “ghost” errors. If you find yourself constantly resetting the app to get work done, you have a deeper configuration issue. This is where professional help becomes necessary. Our team handles these underlyi",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.55,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "70c896ab0fd7ed63",
+          "harvested_at": "2026-12-08T16:09:02.984635Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_30_field_inspect_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_4",
+          "title": "The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading t",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Makes changes to a report while offline",
+              "actor": "Inspector",
+              "direct_consequence": "Changes are stored locally",
+              "emotional_or_friction_impact": "Potential for data conflicts when syncing",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Makes changes to the same report while offline",
+              "actor": "Supervisor",
+              "direct_consequence": "Changes are stored locally",
+              "emotional_or_friction_impact": "Increased potential for data conflicts when syncing",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "Attempts to sync changes from both Inspector and Supervisor",
+              "actor": "Background sync feature",
+              "direct_consequence": "Conflict resolution mechanism fails to handle concurrent edits",
+              "emotional_or_friction_impact": "Data integrity issues, potentially resulting in lost or corrupted data",
+              "supporting_passage_ids": [
+                "psg_a5ea7053710a4b32"
+              ]
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.8254999999999999,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_8885e1c950a6c487a4736a37",
+            "psg_a5ea7053710a4b32"
+          ]
+        },
+        {
+          "id": "b50_30_field_inspect_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_1",
+          "title": "Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous re",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to log out of the app after their shift",
+              "actor": "Inspector",
+              "direct_consequence": "Colleagues can access previous reports",
+              "emotional_or_friction_impact": "Data integrity and privacy concerns",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Edits previous reports",
+              "actor": "Colleague",
+              "direct_consequence": "Inaccurate or misleading information",
+              "emotional_or_friction_impact": "Compromised decision-making and potential safety issues",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.853,
+          "plausibility_score": 0.3625,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_30_field_inspect_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_2",
+          "title": "Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Experiences sync errors or conflicts",
+              "actor": "Inspector",
+              "direct_consequence": "Loss of trust in the background sync feature",
+              "emotional_or_friction_impact": "Decreased efficiency due to manual checks",
+              "supporting_passage_ids": [
+                "psg_5091f6ad5259b04f"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Manually checks for sync status after reconnecting to a network",
+              "actor": "Inspector",
+              "direct_consequence": "Increased time spent on inspections",
+              "emotional_or_friction_impact": "Reduced productivity and potential delays in report submission",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7120000000000001,
+          "plausibility_score": 0.374875,
+          "supporting_evidence_ids": [
+            "psg_5091f6ad5259b04f"
+          ]
+        },
+        {
+          "id": "b50_30_field_inspect_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_2",
+          "title": "Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Experiences recurring sync issues due to systemic problems",
+              "actor": "System",
+              "direct_consequence": "Inspector frustration and decreased trust",
+              "emotional_or_friction_impact": "Decreased efficiency and potential errors in report submission",
+              "supporting_passage_ids": [
+                "psg_5091f6ad5259b04f"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Receives incomplete or inaccurate reports due to sync issues",
+              "actor": "Supervisor",
+              "direct_consequence": "Delayed or incorrect repairs",
+              "emotional_or_friction_impact": "Reduced customer satisfaction and potential financial losses",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "FINANCIAL_LOSS",
+          "severity": 0.8057500000000001,
+          "plausibility_score": 0.374875,
+          "supporting_evidence_ids": [
+            "psg_5091f6ad5259b04f"
+          ]
+        },
+        {
+          "id": "b50_30_field_inspect_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_3",
+          "title": "Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading t",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Navigating the app in low light conditions",
+              "actor": "Inspector",
+              "direct_consequence": "Difficulty reading or selecting options",
+              "emotional_or_friction_impact": "Increased time spent on inspections, potential for incorrect data entry",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiencing fatigue while using the app",
+              "actor": "Inspector",
+              "direct_consequence": "Reduced attention to detail, slower response times",
+              "emotional_or_friction_impact": "Increased likelihood of errors in inspection reports, decreased overall productivity",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6529999999999999,
+          "plausibility_score": 0.395125,
+          "supporting_evidence_ids": [
+            "psg_28518d2e22b58332"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-2b01438f4fefdaab3360",
+          "title": "Validate: The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading t",
+          "question_to_validate": "Under the supplied scenario \"The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading t\", how many of 10 completed controlled trials exhibit \"Conflict resolution mechanism fails to handle concurrent edits\" when testing the assumption \"The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity.\"?",
+          "associated_trajectory_id": "b50_30_field_inspect_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Conflict resolution mechanism fails to handle concurrent edits\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-2b01438f4fefdaab3360",
+            "target_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_4",
+            "title": "Proposed screening test: The conflict resolution mechanism in the background sync feature fails to handle concurrent edits to a report, leading t",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Inspector; event: Makes changes to a report while offline; observe: Changes are stored locally. 2. Actor: Supervisor; event: Makes changes to the same report while offline; observe: Changes are stored locally. 3. Actor: Background sync feature; event: Attempts to sync changes from both Inspector and Supervisor; observe: Conflict resolution mechanism fails to handle concurrent edits. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Conflict resolution mechanism fails to handle concurrent edits\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Conflict resolution mechanism fails to handle concurrent edits\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-a75ef98f46c0b4395366",
+          "title": "Validate: Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous re",
+          "question_to_validate": "Under the supplied scenario \"Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous re\", how many of 10 completed controlled trials exhibit \"Inaccurate or misleading information\" when testing the assumption \"Inspectors will consistently log out of the app after their shift, ensuring that their colleagues cannot access their previous reports or edit them.\"?",
+          "associated_trajectory_id": "b50_30_field_inspect_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Inaccurate or misleading information\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-a75ef98f46c0b4395366",
+            "target_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_1",
+            "title": "Proposed screening test: Inspectors may not consistently log out of the app after their shift, allowing colleagues to access and edit previous re",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Inspectors will consistently log out of the app after their shift, ensuring that their colleagues cannot access their previous reports or edit them.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Inspector; event: Fails to log out of the app after their shift; observe: Colleagues can access previous reports. 2. Actor: Colleague; event: Edits previous reports; observe: Inaccurate or misleading information. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Inaccurate or misleading information\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Inaccurate or misleading information\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-d8b24c3e8ee9695c56c2",
+          "title": "Validate: Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks",
+          "question_to_validate": "Under the supplied scenario \"Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks\", how many of 10 completed controlled trials exhibit \"Increased time spent on inspections\" when testing the assumption \"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\"?",
+          "associated_trajectory_id": "b50_30_field_inspect_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Increased time spent on inspections\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-d8b24c3e8ee9695c56c2",
+            "target_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_2",
+            "title": "Proposed screening test: Inspectors may not trust the background sync feature due to potential sync errors or conflicts, leading to manual checks",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Inspector; event: Experiences sync errors or conflicts; observe: Loss of trust in the background sync feature. 2. Actor: Inspector; event: Manually checks for sync status after reconnecting to a network; observe: Increased time spent on inspections. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased time spent on inspections\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased time spent on inspections\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-728bfe8983fd6d9eead7",
+          "title": "Validate: Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring",
+          "question_to_validate": "Under the supplied scenario \"Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring\", how many of 10 completed controlled trials exhibit \"Delayed or incorrect repairs\" when testing the assumption \"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\"?",
+          "associated_trajectory_id": "b50_30_field_inspect_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Delayed or incorrect repairs\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-728bfe8983fd6d9eead7",
+            "target_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_2",
+            "title": "Proposed screening test: Systemic problems such as outdated permissions, obsolete clients, or unstable network configurations may cause recurring",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: System; event: Experiences recurring sync issues due to systemic problems; observe: Inspector frustration and decreased trust. 2. Actor: Supervisor; event: Receives incomplete or inaccurate reports due to sync issues; observe: Delayed or incorrect repairs. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Delayed or incorrect repairs\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Delayed or incorrect repairs\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-499c634639ccfba0a9eb",
+          "title": "Validate: Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading t",
+          "question_to_validate": "Under the supplied scenario \"Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading t\", how many of 10 completed controlled trials exhibit \"Reduced attention to detail, slower response times\" when testing the assumption \"Inspectors can efficiently navigate the app and find the necessary features, even in areas with low light or while experiencing fatigue.\"?",
+          "associated_trajectory_id": "b50_30_field_inspect_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Reduced attention to detail, slower response times\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-499c634639ccfba0a9eb",
+            "target_assumption_id": "asm_b50_30_field_inspect_d7367b03_h_3",
+            "title": "Proposed screening test: Inspectors may struggle to navigate the app efficiently in areas with low light or while experiencing fatigue, leading t",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Inspectors can efficiently navigate the app and find the necessary features, even in areas with low light or while experiencing fatigue.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Inspector; event: Navigating the app in low light conditions; observe: Difficulty reading or selecting options. 2. Actor: Inspector; event: Experiencing fatigue while using the app; observe: Reduced attention to detail, slower response times. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Reduced attention to detail, slower response times\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Reduced attention to detail, slower response times\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_30_field_inspect_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_30_field_inspect_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_30_field_inspect_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_30_field_inspect_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_30_field_inspect_prism_trajectory_5",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_8885e1c950a6c487a4736a37",
+        "source_url": "https://store.steampowered.com/app/10130",
+        "title": "Steam Review: TimeShift (App #10130)",
+        "exact_text": "Edit: I finished the game, to check if that review was made too hastly. It is not; I stand by my point: this game sucks, and I am pretty sure that the reason why bad reviews are systematically poorly noted is that there are people who's interest is to sel... erm, downvote bad reviews of that game. DO NOT BUY. IT IS A WASTE OF YOUR MONEY AND TIME.   I expect this review to be poorly noted (around 0%, maybe a bit more if I'm lucky to be read by someone honest), just like ANY other bad review on this game (I won't write here what are my takes on 'why', I let the reader figure out by himself why ALL the bad reviews on this game are poorly noted, whatever they may contain).  This game is not a pretty game. It's from 2007 but looks like it was from the early 2000 (LOTS of bump mapping, low-def textures, bad animations, very low poly models, etc. - I'm, of course, running the game on 'best' settings for everything; and honestly, as pointed out by one of my contacts, it's not due to the engine, which is pretty solid for the epoch, but rather to the lack of artistical direction, and very poor graphical choices). This game isn't a fun game either: the gameplay is utterly repetitive, the immersion is inexistent, there is no challenge either, and the time-based mechanics are interesting for a few minutes at best.  The player is left without any instruction, without any guidance on how to use the controls, without any background story, without anything that can help immerison, or interest: to imagine what playing this game is, just imagine downloading a random indie FPS with funny, unusual controls, with a random map, and stupid A.I., and you'll get close to what that game is.  I haven't played enough to give more insight about that crap, but I surely regret having spent 5 bucks into that. There are PLENTY of better games to buy, from Singularity (that also features some time-control mechanics) to Hard Reboot, and so on. Don't waste your time (especially) or money on that one, not worth it by any extent.",
+        "content_hash": "a9743e2260a6b73fbe757715791be29a33b5475d1e2f3198e47811ad8a65e56a",
+        "fetched_at": "2026-12-08T16:09:09.701487Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "store.steampowered.com"
+      },
+      {
+        "passage_id": "psg_a5ea7053710a4b32",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "d then move them back in small batches. Troubleshooting OneDrive and SharePoint Connections If the basics fail, you need to intervene at the application level. These steps resolve about 80% of persistent sync errors. Check Your OneDrive Status Look at the cloud icon in your system tray (near the clock). Solid Blue: Working normally. Grey with a Slash: Not signed in. Red Circle with White X: Critical error. Click the icon. If you see “Changes looking for a solution,” click the error message. Microsoft 365 typically offers a resolution wizard. It might ask you to choose between the server version or your local version. Be careful here. Verify the “Date Modified” timestamps before you overwrite anything. Reset the OneDrive App Sometimes the application itself gets corrupted. A reset does not delete your data; it simply forces OneDrive to re-scan your library. Press Windows Key + R. Type this command: %localappdata%\\Microsoft\\OneDrive\\onedrive.exe /reset Press Enter. The cloud icon will disappear and reappear after a minute. OneDrive will then compare your local files against the cloud server. This process can take time if you have gigabytes of data, but it effectively clears out “ghost” errors. If you find yourself constantly resetting the app to get work done, you have a deeper configuration issue. This is where professional help becomes necessary. Our team handles these underlyi",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.979108Z",
+        "relevance_score": 0.55,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, corrupt, fail, sync",
+        "token_count": 322,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_98183f1fc8b52cf4",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "t” errors. If you find yourself constantly resetting the app to get work done, you have a deeper configuration issue. This is where professional help becomes necessary. Our team handles these underlying conflicts as part of our Microsoft 365 services, ensuring your team works on a stable platform. Clear Office Upload Cache Office maintains its own separate cache to speed up file opening. This cache sometimes disagrees with OneDrive. Open Word or Excel. Go to File > Options > Save. Scroll to Cache Settings. Click Delete cached files. This forces Office to download the latest fresh copy from the server the next time you open a document. Mastering Co-Authoring Without the Lag Real-time collaboration is the best feature of Microsoft 365, but it is fragile. “Co-authoring lag” occurs when multiple users edit the same paragraph simultaneously. The system struggles to merge the keystrokes. To avoid this: Use the Web App: Word Online and Excel Online sync faster than desktop applications. Assign Sections: Agree that User A works on Page 1 while User B works on Page 5. Turn on AutoSave: Ensure the switch in the top-left corner is “On.” If it is off, you are not co-authoring; you are creating a local conflict. If your team experiences constant delays during co-authoring, your network throughput might be insufficient for the traffic. Businesses often need to upgrade their infrastructure to",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.980127Z",
+        "relevance_score": 0.55,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, cache, sync",
+        "token_count": 322,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_5091f6ad5259b04f",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "a local conflict. If your team experiences constant delays during co-authoring, your network throughput might be insufficient for the traffic. Businesses often need to upgrade their infrastructure to handle heavy cloud workflows. Our IT Support team can analyze your network traffic to determine if bandwidth bottlenecks are killing your productivity. Sync vs. Backup: A Dangerous Misconception Many business owners believe that because their files are in OneDrive, they are “backed up.” This is dangerous. Sync is replication. If you accidentally delete a file on your laptop, the sync engine immediately deletes it from the cloud. If a ransomware virus infects your local file, the encrypted (corrupted) version syncs to the cloud, overwriting your good data. You need a true backup solution that captures historical snapshots of your data, separate from the sync cycle. This allows you to roll back to a clean version from yesterday or last week, regardless of what the sync engine did. We emphasize this distinction in our Managed IT services because data loss often happens precisely when users think they are safe. Preventing Future Conflicts with Managed IT Resolving a sync error today does not guarantee it will not happen tomorrow. Recurring sync issues usually point to systemic problems: outdated SharePoint permissions, obsolete OneDrive clients, or unstable network configurations. You",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.981073Z",
+        "relevance_score": 0.51,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, corrupt, sync",
+        "token_count": 308,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_36013d36a4239273",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8590973/",
+        "title": "[Analogous] Telemedicine for healthcare: Capabilities, features, barriers, and applications - PMC\n         Lock",
+        "exact_text": "m a public network or an unencrypted channel. When a person requires emergency care, this technology can cause the medication to be delayed, mainly because a doctor cannot deliver life-saving care or laboratory tests remotely. State rules differ, and physicians will be unable to practise medicine across state boundaries based on the state in which they are licenced and the state in which the patient resides. Clinicians must also ensure that the telemedicine service they use is safe and severe and compliant with privacy laws. During telemedicine sessions, providers must focus on patient self-reports and necessitate physicians asking further questions to get a complete patient history. If a patient fails to report an important symptom that should have been detected during in-person care, medication could be jeopardised. One of the most significant drawbacks being a lack of availability and affordability. It can be costly for the supplier to set up and manage. Though a valuable and worthwhile facility, telemedicine can be prohibitively expensive for smaller healthcare facilities. Poor communication will also make it impossible to provide reliable care. 8. Future of telemedicine in the healthcare sector In the future, patients will book an appointment with the doctor of their choice after completing a quick and straightforward registration process. Instead of typing, patients will",
+        "content_hash": "ce210b17e5966fbd23e7458b38643d8e78cf3e85c6d9a03f6ed363dd2a36140f",
+        "fetched_at": "2026-12-08T16:09:19.994256Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "pmc.ncbi.nlm.nih.gov"
+      },
+      {
+        "passage_id": "psg_5091f6ad5259b04f",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "a local conflict. If your team experiences constant delays during co-authoring, your network throughput might be insufficient for the traffic. Businesses often need to upgrade their infrastructure to handle heavy cloud workflows. Our IT Support team can analyze your network traffic to determine if bandwidth bottlenecks are killing your productivity. Sync vs. Backup: A Dangerous Misconception Many business owners believe that because their files are in OneDrive, they are “backed up.” This is dangerous. Sync is replication. If you accidentally delete a file on your laptop, the sync engine immediately deletes it from the cloud. If a ransomware virus infects your local file, the encrypted (corrupted) version syncs to the cloud, overwriting your good data. You need a true backup solution that captures historical snapshots of your data, separate from the sync cycle. This allows you to roll back to a clean version from yesterday or last week, regardless of what the sync engine did. We emphasize this distinction in our Managed IT services because data loss often happens precisely when users think they are safe. Preventing Future Conflicts with Managed IT Resolving a sync error today does not guarantee it will not happen tomorrow. Recurring sync issues usually point to systemic problems: outdated SharePoint permissions, obsolete OneDrive clients, or unstable network configurations. You",
+        "content_hash": "77ad92f2a06dc2e9cc147d79fa63ed9ecd60bb9ecaf2369c1e733313e5f67e50",
+        "fetched_at": "2026-12-08T16:09:26.996923Z",
+        "relevance_score": 0.51,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_28518d2e22b58332",
+        "source_url": "https://thekitchenappliancedad.com/how-to-disable-the-alarm-on-your-kenmore-freezer-and-when-to-ignore-it/",
+        "title": "[Direct] How To Disable The Alarm On Your Kenmore Freezer (And When To Ignore It) – The Kitchen Appliance Dad",
+        "exact_text": "Air Fryers Blenders Instant Pots Microwaves Rice Cookers Search for: How To Disable The Alarm On Your Kenmore Freezer (And When To Ignore It) Welcome to another detailed guide from TheKitchenApplianceDad.com. Today, we’re diving into a common issue that many homeowners face with their Kenmore freezers: the relentless beeping of the alarm. While this feature is designed to alert you to potential problems, there are times when you might need to disable it temporarily. Whether it’s a false alarm or a maintenance check, understanding how to manage this feature can save you from unnecessary stress. Understanding the Alarm System in Your Kenmore Freezer Before we discuss how to disable the alarm, it’s important to understand why it exists. Kenmore freezers, like most modern appliances, are equipped with an alarm system to warn users of issues such as rising temperatures and prolonged open doors. These alarms are crucial for preventing food spoilage and maintaining the efficiency of your appliance. When the Alarm Sounds: Common Causes Temperature Fluctuations: If the freezer’s internal temperature rises above a certain threshold, the alarm will sound to alert you. Power Issues: Interruptions in power supply can trigger the alarm. Door Ajar: Leaving the freezer door open for too long will also set off the alarm. Step-by-Step Guide to Disabling the Alarm Disabling the alarm on your Kenm",
+        "content_hash": "e01491bf6a304c292704e52b45740c498edd8d2d720f72188c8c00e6a6382a90",
+        "fetched_at": "2026-12-08T16:09:42.387545Z",
+        "relevance_score": 0.69,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "thekitchenappliancedad.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_057ad8d26f9085c8",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "Skip to content Phone: 208-248-6987 Digline Billpay Residential Business About Blog Board of Directors Who We Are Careers Resources Internet Menu MENU GET CONNECTED NOW Live Updates Thank you to all that attended our Annual Meeting this last Saturday! CALL NOW Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File Key takeaways Sync delays often stem from local cache issues, not just internet connection speeds. “Save a Copy” creates version fragmentation; resolve conflicts immediately instead of duplicating files. OneDrive and SharePoint rely on specific naming conventions; special characters can block uploads indefinitely. Co-authoring requires stable sessions; closing a document prematurely can lock it for other users. Managed IT support prevents recurrence by configuring backend policies that standard users cannot access. You open a critical spreadsheet to make final edits before a client meeting. You see the numbers look wrong. You ask your colleague, “Did you update the Q3 projections?” They insist they did. You look at the screen again. The timestamp says “Modified 2 days ago.” Panic sets in. Your team is looking at two different versions of reality. Microsoft 365 usually offers seamless collaboration, but when it breaks, it breaks operations. Sync errors do not just cause frustration; they create liability. If your finance team works off last w",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.974700Z",
+        "relevance_score": 0.49,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, cache, sync",
+        "token_count": 311,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_cd6e78b4ac9f1eba",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": ". Microsoft 365 usually offers seamless collaboration, but when it breaks, it breaks operations. Sync errors do not just cause frustration; they create liability. If your finance team works off last week’s data while sales pitches this week’s pricing, your business loses credibility. Business owners assume the cloud is magic, but it is actually a complex replication process that requires precise configuration. When that process fails, you need to know exactly how to fix it before you lose data. The Anatomy of a Sync Error Most users blame their internet connection when files fail to update. While connectivity matters, the problem often lies deeper in the mechanics of how OneDrive and SharePoint communicate with your local device. When you edit a file, your computer saves a local cached version. OneDrive then attempts to push that change to the cloud server. If the server rejects the change, or if your computer fails to send it, you enter a state of “sync limbo.” Your computer thinks it is right. The server thinks it is right. This disconnection creates version conflicts. You might see a red “X” on your file explorer or a persistent “Processing changes” message in your taskbar. These are not just glitches. They are warning signs that your data integrity is at risk. Why “Save a Copy” Is the Wrong Move When Microsoft 365 detects a conflict it cannot resolve, it often prompts you t",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.975943Z",
+        "relevance_score": 0.49,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble, cache, fail, glitch",
+        "token_count": 322,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_2b3c6b5e7609f4eb",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "e are not just glitches. They are warning signs that your data integrity is at risk. Why “Save a Copy” Is the Wrong Move When Microsoft 365 detects a conflict it cannot resolve, it often prompts you to “Save a copy.” This seems like a safe bet. You do not want to lose your work. However, selecting this option fractures your file history. You now have Project_Budget.xlsx and Project_Budget_Copy(1).xlsx. Which one is the source of truth? Half your team continues working in the original, while you work in the copy. Merging these distinct streams later takes hours of manual review. Instead of creating copies, you must address the root conflict. Diagnosing Common Sync Blockers Before you reinstall Office or call your ISP, check for these specific triggers. Identifying the exact error state saves time. The “File In Use” Lock SharePoint prevents overwrite accidents by “locking” a file when a user opens it. Usually, this lock releases when they close the document. Sometimes, a session hangs. The server believes User A is still editing, so it blocks User B’s updates. If you see a “File is locked for editing” message, contact the user listed. If they have already closed the file, their local cache may be holding the lock. They need to clear their browser cache or restart their Office application to force the release. Invalid Characters and File Names Microsoft 365 has strict rules about",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.977107Z",
+        "relevance_score": 0.49,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "cache, glitch, sync",
+        "token_count": 327,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_f370e353f21d7583",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "cache may be holding the lock. They need to clear their browser cache or restart their Office application to force the release. Invalid Characters and File Names Microsoft 365 has strict rules about file names. Operating systems like Windows allow certain characters that web-based SharePoint servers reject. Check your file name for these characters: “ (quotation mark) * (asterisk) : (colon) < > (less than/greater than) ? (question mark) / (forward slash) | (pipe) If a folder path is too long (generally over 400 characters), sync will also fail. This happens often in legal or medical firms with deep folder structures. Shortening the file name or moving it up a few directory levels usually resolves this instantly. The “Sync Pending” Trap You might see files with a “sync pending” icon (two circular arrows) that never turns into a green checkmark. This often happens when you try to upload a massive batch of files at once. OneDrive chokes on the volume, not necessarily the file size. Pause the sync client and resume it. This forces the application to re-scan the queue. If that fails, drag the files out of the OneDrive folder to your desktop, wait for the sync to report “Up to date,” and then move them back in small batches. Troubleshooting OneDrive and SharePoint Connections If the basics fail, you need to intervene at the application level. These steps resolve about 80% of persist",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.978102Z",
+        "relevance_score": 0.44,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble, cache, fail, sync",
+        "token_count": 328,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_e1a5f0e07a5a74c4",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "not guarantee it will not happen tomorrow. Recurring sync issues usually point to systemic problems: outdated SharePoint permissions, obsolete OneDrive clients, or unstable network configurations. You cannot rely on individual employees to troubleshoot these complex mechanisms. They need to focus on their jobs, not on repairing database connections. A Managed Service Provider (MSP) takes a proactive approach. We do not just fix the Red X; we monitor the health of your Microsoft 365 tenant. We ensure: Version History settings are configured to retain enough drafts. Permissions are set correctly so users do not lock each other out. Bandwidth is prioritized for business-critical traffic. Technology should reduce stress, not create it. If your team battles with file versions weekly, it is time to look at the infrastructure supporting them. TruLeap provides the IT Support Southern Idaho businesses trust to keep their collaboration tools invisible and effective. Stop asking “Who has the latest version?” and start trusting your data again. Frequently asked questions Why does my OneDrive say “Processing changes” for days? This usually indicates a file is stuck in the upload queue due to a naming violation or an open file lock. It can also happen if you try to sync a file larger than the remaining space on your hard drive. You typically need to pause the sync or move the stuck file out",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.982122Z",
+        "relevance_score": 0.4,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble, sync",
+        "token_count": 313,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_91874762d40f25fe",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "not being saved to the server. Recent Posts IT Consulting vs. a Managed Service Provider: Which Does Your Idaho Business Need? How Much Does a Business Phone System Cost? What Boise and Magic Valley Businesses Should Budget Is Your IT Provider Really Proactive? Four Questions to Ask Before the Next Outage IT Response Times and SLAs: What Idaho Businesses Should Actually Demand Surviving a Cyberattack: Why a Disaster Recovery Checklist Isn’t Enough Digline Billpay Remote Support Residential Services Business Services Blog About Contact Careers Who We Are Idaho: 208-326-4331 Nevada: 775-755-2301 Fax: 208-326-3190 400 Main St. Filer, ID 83328 Documents Acceptable Use Policy Service Agreement Transparency Disclosures & Policies Battery Backup Board Nomination Form (opens in a new tab) (opens in a new tab) (opens in a new tab) (opens in a new tab) 2026 © All Rights Reserved. Sitemap Contact Phone: 208-326-4331 Fax: 208-326-3190 400 Main St., Filer, ID 83328 Documents Acceptable Use Policy Service Agreement Transparency Disclosures & Policies Board Nomination Form Unclaimed Property Scholarships Sharing Success Application SMS Policies Assistance Residential Business About Blog Board of Directors Who We Are Careers Resources Internet Digline Billpay GET CONNECTED NOW Residential Internet Phone Company Info Membership Perks Scholarships Employment Board of Directors Business Services",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.983846Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "battery, ble",
+        "token_count": 312,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_ef8f84cd36884c5a",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "naming violation or an open file lock. It can also happen if you try to sync a file larger than the remaining space on your hard drive. You typically need to pause the sync or move the stuck file out of the folder to clear the queue. Can I recover a file that was overwritten by a sync error? Yes, you can often use the “Version History” feature. Right-click the file in your explorer or the web interface and select Version History to see a list of previous saves. You can restore a version from before the conflict occurred, though you may lose data added after that point. Does SharePoint work better than OneDrive for team files? SharePoint is designed specifically for team access, while OneDrive is better suited for individual drafts. Moving shared department folders to a SharePoint library usually reduces sync conflicts because the permissions and architecture are built for multi-user access. Why do I see a red X on my files? The red X means the file on your computer cannot update to the cloud, or vice versa. This is often caused by a password change that requires you to sign in again, or a file that violates character limits. It requires immediate attention because your changes are not being saved to the server. Recent Posts IT Consulting vs. a Managed Service Provider: Which Does Your Idaho Business Need? How Much Does a Business Phone System Cost? What Boise and Magic Valley B",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.983055Z",
+        "relevance_score": 0.33,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 322,
+        "source_domain": "truleap.net"
+      },
+      {
+        "passage_id": "psg_d1bbfb5002bada3f",
+        "source_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "exact_text": "Directors Who We Are Careers Resources Internet Digline Billpay GET CONNECTED NOW Residential Internet Phone Company Info Membership Perks Scholarships Employment Board of Directors Business Services News & Articles Blog About Contact Careers Who We Are Digline Billpay Digline Billpay Residential Business About Blog Board of Directors Who We Are Careers Resources Internet Our Spring Sale Has Started You can see how this popup was set up in our step-by-step guide: https://wppopupmaker.com/guides/auto-opening-announcement-popups/ × Our Spring Sale Has Started You can see how this popup was set up in our step-by-step guide: https://wppopupmaker.com/guides/auto-opening-announcement-popups/ × **Maintenance Alert** TruLeap Technologies will be performing maintenance December 23rd beginning at 1:00 am. Internet subscribers may lose service for up to 1 hour during this maintenance window. We apologize for any inconvenience this may cause. ×",
+        "content_hash": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "fetched_at": "2026-12-08T16:09:02.984430Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 216,
+        "source_domain": "truleap.net"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Makes changes to a report while offline. Direct consequence: Changes are stored locally",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Makes changes to the same report while offline. Direct consequence: Changes are stored locally",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fails to log out of the app after their shift. Direct consequence: Colleagues can access previous reports",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Edits previous reports. Direct consequence: Inaccurate or misleading information",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Manually checks for sync status after reconnecting to a network. Direct consequence: Increased time spent on inspections",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Receives incomplete or inaccurate reports due to sync issues. Direct consequence: Delayed or incorrect repairs",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Navigating the app in low light conditions. Direct consequence: Difficulty reading or selecting options",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Experiencing fatigue while using the app. Direct consequence: Reduced attention to detail, slower response times",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_1",
+        "step_number": 3,
+        "claim": "Attempts to sync changes from both Inspector and Supervisor. Direct consequence: Conflict resolution mechanism fails to handle concurrent edits",
+        "passage_id": "psg_a5ea7053710a4b32",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses troubleshooting OneDrive and SharePoint connections, but does not mention conflict resolution mechanisms or concurrent edits from both Inspector and Supervisor."
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Experiences sync errors or conflicts. Direct consequence: Loss of trust in the background sync feature",
+        "passage_id": "psg_5091f6ad5259b04f",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions sync errors and conflicts, but does not explicitly state that this leads to a loss of trust in the background sync feature."
+      },
+      {
+        "trajectory_id": "b50_30_field_inspect_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Experiences recurring sync issues due to systemic problems. Direct consequence: Inspector frustration and decreased trust",
+        "passage_id": "psg_5091f6ad5259b04f",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses recurring sync issues due to systemic problems, but does not explicitly mention Inspector frustration and decreased trust as a direct consequence."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 3,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Field Inspection App The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Field Inspection App Inspectors will consistently log out of the app after their shift, ensuring that their colleagues cannot access their previous reports or edit them.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Field Inspection App Inspectors trust the background sync feature to upload their reports correctly and do not manually check for sync status after reconnecting to a network.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Field Inspection App Inspectors can efficiently navigate the app and find the necessary features, even in areas with low light or while experiencing fatigue.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_8885e1c950a6c487a4736a37",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://store.steampowered.com/app/10130",
+        "title_or_context": "Steam Review: TimeShift (App #10130)",
+        "content": "Edit: I finished the game, to check if that review was made too hastly. It is not; I stand by my point: this game sucks, and I am pretty sure that the reason why bad reviews are systematically poorly noted is that there are people who's interest is to sel... erm, downvote bad reviews of that game. DO NOT BUY. IT IS A WASTE OF YOUR MONEY AND TIME.   I expect this review to be poorly noted (around 0%, maybe a bit more if I'm lucky to be read by someone honest), just like ANY other bad review on this game (I won't write here what are my takes on 'why', I let the reader figure out by himself why ALL the bad reviews on this game are poorly noted, whatever they may contain).  This game is not a pretty game. It's from 2007 but looks like it was from the early 2000 (LOTS of bump mapping, low-def textures, bad animations, very low poly models, etc. - I'm, of course, running the game on 'best' settings for everything; and honestly, as pointed out by one of my contacts, it's not due to the engine, which is pretty solid for the epoch, but rather to the lack of artistical direction, and very poor graphical choices). This game isn't a fun game either: the gameplay is utterly repetitive, the immersion is inexistent, there is no challenge either, and the time-based mechanics are interesting for a few minutes at best.  The player is left without any instruction, without any guidance on how to use the controls, without any background story, without anything that can help immerison, or interest: to imagine what playing this game is, just imagine downloading a random indie FPS with funny, unusual controls, with a random map, and stupid A.I., and you'll get close to what that game is.  I haven't played enough to give more insight about that crap, but I surely regret having spent 5 bucks into that. There are PLENTY of better games to buy, from Singularity (that also features some time-control mechanics) to Hard Reboot, and so on. Don't waste your time (especially) or money on that one, not worth it by any extent.",
+        "domain": "DESKTOP_SOFTWARE_AND_GRAPHICS_DRIVERS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c4a4216d55415f21",
+        "harvested_at": "2026-11-16T14:03:51.244244Z"
+      },
+      {
+        "id": "psg_36013d36a4239273",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8590973/",
+        "title_or_context": "[Analogous] Telemedicine for healthcare: Capabilities, features, barriers, and applications - PMC\n         Lock",
+        "content": "m a public network or an unencrypted channel. When a person requires emergency care, this technology can cause the medication to be delayed, mainly because a doctor cannot deliver life-saving care or laboratory tests remotely. State rules differ, and physicians will be unable to practise medicine across state boundaries based on the state in which they are licenced and the state in which the patient resides. Clinicians must also ensure that the telemedicine service they use is safe and severe and compliant with privacy laws. During telemedicine sessions, providers must focus on patient self-reports and necessitate physicians asking further questions to get a complete patient history. If a patient fails to report an important symptom that should have been detected during in-person care, medication could be jeopardised. One of the most significant drawbacks being a lack of availability and affordability. It can be costly for the supplier to set up and manage. Though a valuable and worthwhile facility, telemedicine can be prohibitively expensive for smaller healthcare facilities. Poor communication will also make it impossible to provide reliable care. 8. Future of telemedicine in the healthcare sector In the future, patients will book an appointment with the doctor of their choice after completing a quick and straightforward registration process. Instead of typing, patients will",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.37,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "94f50ac1af8c822c",
+        "harvested_at": "2026-11-20T12:28:38.345431Z"
+      },
+      {
+        "id": "psg_5091f6ad5259b04f",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title_or_context": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "content": "a local conflict. If your team experiences constant delays during co-authoring, your network throughput might be insufficient for the traffic. Businesses often need to upgrade their infrastructure to handle heavy cloud workflows. Our IT Support team can analyze your network traffic to determine if bandwidth bottlenecks are killing your productivity. Sync vs. Backup: A Dangerous Misconception Many business owners believe that because their files are in OneDrive, they are “backed up.” This is dangerous. Sync is replication. If you accidentally delete a file on your laptop, the sync engine immediately deletes it from the cloud. If a ransomware virus infects your local file, the encrypted (corrupted) version syncs to the cloud, overwriting your good data. You need a true backup solution that captures historical snapshots of your data, separate from the sync cycle. This allows you to roll back to a clean version from yesterday or last week, regardless of what the sync engine did. We emphasize this distinction in our Managed IT services because data loss often happens precisely when users think they are safe. Preventing Future Conflicts with Managed IT Resolving a sync error today does not guarantee it will not happen tomorrow. Recurring sync issues usually point to systemic problems: outdated SharePoint permissions, obsolete OneDrive clients, or unstable network configurations. You",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.51,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "70c896ab0fd7ed63",
+        "harvested_at": "2026-12-08T16:09:02.984777Z"
+      },
+      {
+        "id": "psg_28518d2e22b58332",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://thekitchenappliancedad.com/how-to-disable-the-alarm-on-your-kenmore-freezer-and-when-to-ignore-it/",
+        "title_or_context": "[Direct] How To Disable The Alarm On Your Kenmore Freezer (And When To Ignore It) – The Kitchen Appliance Dad",
+        "content": "Air Fryers Blenders Instant Pots Microwaves Rice Cookers Search for: How To Disable The Alarm On Your Kenmore Freezer (And When To Ignore It) Welcome to another detailed guide from TheKitchenApplianceDad.com. Today, we’re diving into a common issue that many homeowners face with their Kenmore freezers: the relentless beeping of the alarm. While this feature is designed to alert you to potential problems, there are times when you might need to disable it temporarily. Whether it’s a false alarm or a maintenance check, understanding how to manage this feature can save you from unnecessary stress. Understanding the Alarm System in Your Kenmore Freezer Before we discuss how to disable the alarm, it’s important to understand why it exists. Kenmore freezers, like most modern appliances, are equipped with an alarm system to warn users of issues such as rising temperatures and prolonged open doors. These alarms are crucial for preventing food spoilage and maintaining the efficiency of your appliance. When the Alarm Sounds: Common Causes Temperature Fluctuations: If the freezer’s internal temperature rises above a certain threshold, the alarm will sound to alert you. Power Issues: Interruptions in power supply can trigger the alarm. Door Ajar: Leaving the freezer door open for too long will also set off the alarm. Step-by-Step Guide to Disabling the Alarm Disabling the alarm on your Kenm",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.69,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "d480782071efdf17",
+        "harvested_at": "2026-11-20T12:12:09.530803Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_a5ea7053710a4b32",
+        "query": "concurrent edit issues in Google Docs or Microsoft Teams data integrity complaints",
+        "requested_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "excerpt": "d then move them back in small batches. Troubleshooting OneDrive and SharePoint Connections If the basics fail, you need to intervene at the application level. These steps resolve about 80% of persistent sync errors. Check Your OneDrive Status Look at the cloud icon in your system tray (near the clock). Solid Blue: Working normally. Grey with a Slash: Not signed in. Red Circle with White X: Critical error. Click the icon. If you see “Changes looking for a solution,” click the error message. Microsoft 365 typically offers a resolution wizard. It might ask you to choose between the server version or your local version. Be careful here. Verify the “Date Modified” timestamps before you overwrite anything. Reset the OneDrive App Sometimes the application itself gets corrupted. A reset does not delete your data; it simply forces OneDrive to re-scan your library. Press Windows Key + R. Type this command: %localappdata%\\Microsoft\\OneDrive\\onedrive.exe /reset Press Enter. The cloud icon will disappear and reappear after a minute. OneDrive will then compare your local files against the cloud server. This process can take time if you have gigabytes of data, but it effectively clears out “ghost” errors. If you find yourself constantly resetting the app to get work done, you have a deeper configuration issue. This is where professional help becomes necessary. Our team handles these underlyi",
+        "fetched_at": "2026-12-08T16:09:02.979108+00:00",
+        "text_sha256": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_98183f1fc8b52cf4",
+        "query": "concurrent edit issues in Google Docs or Microsoft Teams data integrity complaints",
+        "requested_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "excerpt": "t” errors. If you find yourself constantly resetting the app to get work done, you have a deeper configuration issue. This is where professional help becomes necessary. Our team handles these underlying conflicts as part of our Microsoft 365 services, ensuring your team works on a stable platform. Clear Office Upload Cache Office maintains its own separate cache to speed up file opening. This cache sometimes disagrees with OneDrive. Open Word or Excel. Go to File > Options > Save. Scroll to Cache Settings. Click Delete cached files. This forces Office to download the latest fresh copy from the server the next time you open a document. Mastering Co-Authoring Without the Lag Real-time collaboration is the best feature of Microsoft 365, but it is fragile. “Co-authoring lag” occurs when multiple users edit the same paragraph simultaneously. The system struggles to merge the keystrokes. To avoid this: Use the Web App: Word Online and Excel Online sync faster than desktop applications. Assign Sections: Agree that User A works on Page 1 while User B works on Page 5. Turn on AutoSave: Ensure the switch in the top-left corner is “On.” If it is off, you are not co-authoring; you are creating a local conflict. If your team experiences constant delays during co-authoring, your network throughput might be insufficient for the traffic. Businesses often need to upgrade their infrastructure to",
+        "fetched_at": "2026-12-08T16:09:02.980127+00:00",
+        "text_sha256": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_5091f6ad5259b04f",
+        "query": "concurrent edit issues in Google Docs or Microsoft Teams data integrity complaints",
+        "requested_url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "url": "https://truleap.net/microsoft-365-sync-errors-why-your-team-sees-different-versions-of-the-same-file/",
+        "title": "[Direct] Microsoft 365 Sync Errors: Why Your Team Sees Different Versions of the Same File | Truleap Technologies",
+        "excerpt": "a local conflict. If your team experiences constant delays during co-authoring, your network throughput might be insufficient for the traffic. Businesses often need to upgrade their infrastructure to handle heavy cloud workflows. Our IT Support team can analyze your network traffic to determine if bandwidth bottlenecks are killing your productivity. Sync vs. Backup: A Dangerous Misconception Many business owners believe that because their files are in OneDrive, they are “backed up.” This is dangerous. Sync is replication. If you accidentally delete a file on your laptop, the sync engine immediately deletes it from the cloud. If a ransomware virus infects your local file, the encrypted (corrupted) version syncs to the cloud, overwriting your good data. You need a true backup solution that captures historical snapshots of your data, separate from the sync cycle. This allows you to roll back to a clean version from yesterday or last week, regardless of what the sync engine did. We emphasize this distinction in our Managed IT services because data loss often happens precisely when users think they are safe. Preventing Future Conflicts with Managed IT Resolving a sync error today does not guarantee it will not happen tomorrow. Recurring sync issues usually point to systemic problems: outdated SharePoint permissions, obsolete OneDrive clients, or unstable network configurations. You",
+        "fetched_at": "2026-12-08T16:09:02.981073+00:00",
+        "text_sha256": "08b161e047c4ae964f9d67e75d49468035e862a6194f850d4f4950634f2e628f",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "concurrent edit issues in Google Docs or Microsoft Teams data integrity complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "concurrent edit issues in Trello or Asana data integrity complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The conflict resolution mechanism in the background sync feature can handle all possible scenarios of concurrent edits to a report, ensuring data integrity. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://support.google.com/docs/thread/150831183/concurrent-editing-overlaps?hl=en",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

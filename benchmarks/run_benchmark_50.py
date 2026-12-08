@@ -293,7 +293,9 @@ def run_navigator_prompt(
         }
 
 
-def run_prism_research_run(product_dict: dict[str, Any]) -> dict[str, Any]:
+def run_prism_research_run(
+    product_dict: dict[str, Any], evidence_store: Any | None = None
+) -> dict[str, Any]:
     from prism.contracts.product import ProductIdea
     from prism.contracts.budget import RunBudget
     from prism.memory.evidence_store import EvidenceStore
@@ -307,7 +309,7 @@ def run_prism_research_run(product_dict: dict[str, Any]) -> dict[str, Any]:
     provider = NavigatorProvider()
     budget = RunBudget()
     local_pool = _REPO_ROOT / "data" / "prism_evidence.db"
-    store = EvidenceStore(local_pool)
+    store = evidence_store if evidence_store is not None else EvidenceStore(local_pool)
     search_tool = WebSearchTool(backend="serper", max_queries=3, max_pages=2)
     pool_tool = EvidencePoolSearchTool(store)
 

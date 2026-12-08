@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_43_flood_text",
+  "product_name": "Neighborhood Flood Text Alerts",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_43_flood_text\", \"risks\": [{\"rank\": 1, \"title\": \"Alert Delivery Failure During the Flood Event Itself\", \"trigger\": \"Heavy rain that triggers a flood-level alert also disrupts the cellular network, preventing SMS delivery to subscribers\", \"mechanism\": \"The brief explicitly states that heavy rain can disrupt power and cellular service. The SMS alert feature has cellular delivery as an implicit dependency. When both conditions occur simultaneously—the flood scenario the product is designed for—the delivery mechanism may be unavailable precisely when alerts are most needed.\", \"user_or_operator_consequence\": \"Subscribers receive no warning and drive into flooded streets, believing no alert means conditions are safe. This is the highest-consequence failure because it is most likely during the most dangerous events.\", \"assumptions\": [\"No fallback delivery channel (e.g., pre-event warning, offline caching, or non-cellular push) exists beyond SMS.\"], \"validation_test\": \"During a heavy rain event, measure the SMS delivery success rate and latency for test messages sent to subscribers in the affected area and compare to baseline delivery rates in dry conditions.\"}, {\"rank\": 2, \"title\": \"Sensor Power Loss Causing Silent Failure\", \"trigger\": \"The water-level sensor loses mains power during a storm before the water level reaches the trigger threshold\", \"mechanism\": \"The brief notes that heavy rain can disrupt power. If the sensor relies on mains electricity and lacks battery backup, it will go offline before triggering an alert. The system will appear operational to subscribers who have no visibility into sensor health, so they will assume no alert means no flood.\", \"user_or_operator_consequence\": \"A road floods without any alert being sent; subscribers who rely on the absence of an alert as a safety signal are exposed to hazardous conditions.\", \"assumptions\": [\"The water-level sensor is mains-powered and has no independent battery backup or uptime monitoring visible to operators.\"], \"validation_test\": \"Cut mains power to a test sensor and confirm whether the system sends a sensor-offline notification to operators or silently stops generating alerts without any indication of failure.\"}, {\"rank\": 3, \"title\": \"False Positives Causing Subscriber Opt-Out\", \"trigger\": \"The water-level sensor triggers repeatedly from non-flood causes such as storm drain overflow, puddle accumulation, or sensor fouling\", \"mechanism\": \"The brief defines the trigger as detecting rising water near a road but provides no details about trigger thresholds, debounce logic, or false-positive filtering. Without these controls, minor water accumulation—not hazardous to drivers—can generate alerts that train subscribers to ignore or unsubscribe from the service.\", \"user_or_operator_consequence\": \"Alert fatigue leads subscribers to disable notifications; when a genuine dangerous flood occurs, the warning reaches a reduced subscriber base and those who remain may discount it.\", \"assumptions\": [\"The sensor has a single threshold trigger with no multi-sample confirmation or duration requirement before alerting.\"], \"validation_test\": \"Deploy a sensor at a road location and log all trigger events over one rainy season; classify each event as hazardous or non-hazardous based on physical inspection and calculate the false-positive rate.\"}, {\"rank\": 4, \"title\": \"No All-Clear Notification Leaving Subscribers Uncertain\", \"trigger\": \"A flood event subsides but no follow-up message is sent to subscribers\", \"mechanism\": \"The brief describes only a warning alert for rising water. If there is no corresponding all-clear or water-receding message, subscribers do not know when it is safe to use the affected road. They may avoid the route unnecessarily for hours or, conversely, return before conditions are safe.\", \"user_or_operator_consequence\": \"Subscribers either experience prolonged unnecessary route disruption or return to the road prematurely, negating the safety benefit of the original alert.\", \"assumptions\": [\"The system sends only a rising-water alert with no downward-threshold trigger or manual all-clear capability for operators.\"], \"validation_test\": \"After triggering a test alert, allow the simulated water level to drop below threshold and confirm whether an all-clear message is automatically sent and within what time period.\"}, {\"rank\": 5, \"title\": \"Geographic Mismatch Between Sensor Location and Subscriber Routes\", \"trigger\": \"A subscriber receives a flood alert for a sensor location that is not on their actual route\", \"mechanism\": \"The brief states residents subscribe to alerts from sensors near low roads, but it does not describe how subscribers are matched to relevant sensors or how granularly a subscriber can select which sensor's alerts they receive. If subscription is area-wide rather than route-specific, subscribers may receive irrelevant alerts for roads they never use while missing alerts for roads they do use that lack sensors.\", \"user_or_operator_consequence\": \"Relevant alerts are missed by the residents who most need them; irrelevant alerts accelerate opt-out behavior, reducing the system's protective reach over time.\", \"assumptions\": [\"Subscription is managed at a neighborhood or zip-code level rather than at a specific road or sensor level.\"], \"validation_test\": \"Survey subscribers to map which roads they regularly use, then compare their subscribed sensor coverage against those roads to measure the gap between alert coverage and actual travel patterns.\"}]}",
+  "parsed_json": {
+    "product_id": "b50_43_flood_text",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Alert Delivery Failure During the Flood Event Itself",
+        "trigger": "Heavy rain that triggers a flood-level alert also disrupts the cellular network, preventing SMS delivery to subscribers",
+        "mechanism": "The brief explicitly states that heavy rain can disrupt power and cellular service. The SMS alert feature has cellular delivery as an implicit dependency. When both conditions occur simultaneously—the flood scenario the product is designed for—the delivery mechanism may be unavailable precisely when alerts are most needed.",
+        "user_or_operator_consequence": "Subscribers receive no warning and drive into flooded streets, believing no alert means conditions are safe. This is the highest-consequence failure because it is most likely during the most dangerous events.",
+        "assumptions": [
+          "No fallback delivery channel (e.g., pre-event warning, offline caching, or non-cellular push) exists beyond SMS."
+        ],
+        "validation_test": "During a heavy rain event, measure the SMS delivery success rate and latency for test messages sent to subscribers in the affected area and compare to baseline delivery rates in dry conditions."
+      },
+      {
+        "rank": 2,
+        "title": "Sensor Power Loss Causing Silent Failure",
+        "trigger": "The water-level sensor loses mains power during a storm before the water level reaches the trigger threshold",
+        "mechanism": "The brief notes that heavy rain can disrupt power. If the sensor relies on mains electricity and lacks battery backup, it will go offline before triggering an alert. The system will appear operational to subscribers who have no visibility into sensor health, so they will assume no alert means no flood.",
+        "user_or_operator_consequence": "A road floods without any alert being sent; subscribers who rely on the absence of an alert as a safety signal are exposed to hazardous conditions.",
+        "assumptions": [
+          "The water-level sensor is mains-powered and has no independent battery backup or uptime monitoring visible to operators."
+        ],
+        "validation_test": "Cut mains power to a test sensor and confirm whether the system sends a sensor-offline notification to operators or silently stops generating alerts without any indication of failure."
+      },
+      {
+        "rank": 3,
+        "title": "False Positives Causing Subscriber Opt-Out",
+        "trigger": "The water-level sensor triggers repeatedly from non-flood causes such as storm drain overflow, puddle accumulation, or sensor fouling",
+        "mechanism": "The brief defines the trigger as detecting rising water near a road but provides no details about trigger thresholds, debounce logic, or false-positive filtering. Without these controls, minor water accumulation—not hazardous to drivers—can generate alerts that train subscribers to ignore or unsubscribe from the service.",
+        "user_or_operator_consequence": "Alert fatigue leads subscribers to disable notifications; when a genuine dangerous flood occurs, the warning reaches a reduced subscriber base and those who remain may discount it.",
+        "assumptions": [
+          "The sensor has a single threshold trigger with no multi-sample confirmation or duration requirement before alerting."
+        ],
+        "validation_test": "Deploy a sensor at a road location and log all trigger events over one rainy season; classify each event as hazardous or non-hazardous based on physical inspection and calculate the false-positive rate."
+      },
+      {
+        "rank": 4,
+        "title": "No All-Clear Notification Leaving Subscribers Uncertain",
+        "trigger": "A flood event subsides but no follow-up message is sent to subscribers",
+        "mechanism": "The brief describes only a warning alert for rising water. If there is no corresponding all-clear or water-receding message, subscribers do not know when it is safe to use the affected road. They may avoid the route unnecessarily for hours or, conversely, return before conditions are safe.",
+        "user_or_operator_consequence": "Subscribers either experience prolonged unnecessary route disruption or return to the road prematurely, negating the safety benefit of the original alert.",
+        "assumptions": [
+          "The system sends only a rising-water alert with no downward-threshold trigger or manual all-clear capability for operators."
+        ],
+        "validation_test": "After triggering a test alert, allow the simulated water level to drop below threshold and confirm whether an all-clear message is automatically sent and within what time period."
+      },
+      {
+        "rank": 5,
+        "title": "Geographic Mismatch Between Sensor Location and Subscriber Routes",
+        "trigger": "A subscriber receives a flood alert for a sensor location that is not on their actual route",
+        "mechanism": "The brief states residents subscribe to alerts from sensors near low roads, but it does not describe how subscribers are matched to relevant sensors or how granularly a subscriber can select which sensor's alerts they receive. If subscription is area-wide rather than route-specific, subscribers may receive irrelevant alerts for roads they never use while missing alerts for roads they do use that lack sensors.",
+        "user_or_operator_consequence": "Relevant alerts are missed by the residents who most need them; irrelevant alerts accelerate opt-out behavior, reducing the system's protective reach over time.",
+        "assumptions": [
+          "Subscription is managed at a neighborhood or zip-code level rather than at a specific road or sensor level."
+        ],
+        "validation_test": "Survey subscribers to map which roads they regularly use, then compare their subscribed sensor coverage against those roads to measure the gap between alert coverage and actual travel patterns."
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_41_45",
+    "batch_product_ids": [
+      "b50_41_solar_share",
+      "b50_42_battery_backup",
+      "b50_43_flood_text",
+      "b50_44_heat_pump",
+      "b50_45_waste_sort"
+    ],
+    "source_name": "Pasted text(20261208-152335).txt",
+    "library_file_id": "libfile_b7593bbc0f2c81919127ddef38c1a827",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_41_45.json",
+    "source_snapshot_sha256": "b1c9d4c8a79b6692f0793874da421f8596b00af0b23d9fb52295a04c9067930f",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

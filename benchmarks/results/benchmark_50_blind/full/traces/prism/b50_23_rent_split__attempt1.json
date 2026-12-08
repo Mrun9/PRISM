@@ -1,0 +1,2278 @@
+{
+  "product_id": "b50_23_rent_split",
+  "product_name": "Shared Rent Splitter",
+  "started_at": "2026-12-08T15:59:49.156076+00:00",
+  "completed_at": "2026-12-08T16:01:30.138839+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 100.90301990509033,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "roommate rent split apps mid-cycle changes complaints or reviews",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "roommate rent split apps mid-cycle tenant change issues or complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Shared Rent Splitter The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter Housemates will consistently and accurately report changes in their utility usage and tenancy status.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter Housemates will trust the app to correctly calculate their share of the rent and utilities, even when the amounts vary significantly from month to month.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter The app can accurately calculate rent and utility splits when there are variations in utility usage from month to month.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter The app has a robust system for tracking and updating tenancy status and utility usage changes.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter Housemates will be able to easily navigate the app and understand their payment obligations, despite potential variations in tenancy and utility usage.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "roommate rent split apps mid-cycle changes complaints or reviews",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "roommate rent split apps mid-cycle tenant change issues or complaints",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://era.app/articles/how-to-split-rent-with-roommates/",
+    "https://splitpay.com/rent",
+    "https://era.app/articles/how-to-split-rent-with-roommates/"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 3,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 18357,
+    "completion_tokens": 16500,
+    "total_tokens": 34857,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_23_rent_split\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.\",\n      \"trigger\": \"Validate: The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.\\\", how many of 10 completed controlled trials exhibit \\\"The housemate disputes the bill\\\" when testing the assumption \\\"The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.\\\", how many of 10 completed controlled trials exhibit \\\"The housemate disputes the bill\\\" when testing the assumption \\\"The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: A housemate moves out mid-cycle; observe: The app fails to adjust the billing cycle. 2. Actor: App; event: The app attempts to calculate the new rent split; observe: The app produces an incorrect calculation. 3. Actor: Housemate; event: A housemate notices the incorrect bill; observe: The housemate disputes the bill. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"The housemate disputes the bill\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to inco\",\n      \"trigger\": \"Validate: Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to inco\",\n      \"mechanism\": \"Under the supplied scenario \\\"Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to inco\\\", how many of 10 completed controlled trials exhibit \\\"Incorrect rent splits\\\" when testing the assumption \\\"Housemates will consistently and accurately report changes in their utility usage and tenancy status.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to inco\\\", how many of 10 completed controlled trials exhibit \\\"Incorrect rent splits\\\" when testing the assumption \\\"Housemates will consistently and accurately report changes in their utility usage and tenancy status.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Housemates will consistently and accurately report changes in their utility usage and tenancy status.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemates; event: Fail to report changes in utility usage; observe: Incorrect rent splits. 2. Actor: Housemates; event: Fail to report changes in tenancy status; observe: Incorrect rent splits. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Incorrect rent splits\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts fro\",\n      \"trigger\": \"Validate: Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts fro\",\n      \"mechanism\": \"Under the supplied scenario \\\"Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts fro\\\", how many of 10 completed controlled trials exhibit \\\"Feels ignored or undervalued.\\\" when testing the assumption \\\"Housemates will trust the app to correctly calculate their share of the rent and utilities, even when the amounts vary significantly from month to month.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts fro\\\", how many of 10 completed controlled trials exhibit \\\"Feels ignored or undervalued.\\\" when testing the assumption \\\"Housemates will trust the app to correctly calculate their share of the rent and utilities, even when the amounts vary significantly from month to month.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Housemates will trust the app to correctly calculate their share of the rent and utilities, even when the amounts vary significantly from month to month.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: Receives an unexpectedly high or low bill split calculation from the app.; observe: Becomes skeptical of the app's accuracy.. 2. Actor: Housemate; event: Experiences difficulties in getting clarification or support from the app or its developers regarding the calculation.; observe: Feels ignored or undervalued.. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Feels ignored or undervalued.\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.\",\n      \"trigger\": \"Validate: The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.\\\", how many of 10 completed controlled trials exhibit \\\"Incorrect split amounts are generated\\\" when testing the assumption \\\"The app can accurately calculate rent and utility splits when there are variations in utility usage from month to month.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.\\\", how many of 10 completed controlled trials exhibit \\\"Incorrect split amounts are generated\\\" when testing the assumption \\\"The app can accurately calculate rent and utility splits when there are variations in utility usage from month to month.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The app can accurately calculate rent and utility splits when there are variations in utility usage from month to month.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: Variation in utility usage occurs; observe: App's calculation algorithm is unable to accurately split the bill. 2. Actor: App's algorithm; event: Fails to account for variable utility costs; observe: Incorrect split amounts are generated. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Incorrect split amounts are generated\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminde\",\n      \"trigger\": \"Validate: The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminde\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminde\\\", how many of 10 completed controlled trials exhibit \\\"Incorrect utility cost allocations\\\" when testing the assumption \\\"The app has a robust system for tracking and updating tenancy status and utility usage changes.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminde\\\", how many of 10 completed controlled trials exhibit \\\"Incorrect utility cost allocations\\\" when testing the assumption \\\"The app has a robust system for tracking and updating tenancy status and utility usage changes.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The app has a robust system for tracking and updating tenancy status and utility usage changes.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: Tenancy change occurs mid-cycle; observe: App fails to update tenancy status. 2. Actor: App; event: Utility usage changes are not tracked; observe: Incorrect utility cost allocations. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Incorrect utility cost allocations\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_23_rent_split_ca2f94bd_s_1",
+        "product_id": "b50_23_rent_split",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Bill split",
+          "Due reminder"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_23_rent_split_ca2f94bd_s_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_23_rent_split_ca2f94bd_h_1",
+        "product_id": "b50_23_rent_split",
+        "category": "USER_BEHAVIOR",
+        "statement": "Housemates will consistently and accurately report changes in their utility usage and tenancy status.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_23_rent_split_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_23_rent_split_ca2f94bd_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_23_rent_split_ca2f94bd_h_2",
+        "product_id": "b50_23_rent_split",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Housemates will trust the app to correctly calculate their share of the rent and utilities, even when the amounts vary significantly from month to month.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_23_rent_split_feature_1",
+          "b50_23_rent_split_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_23_rent_split_ca2f94bd_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_23_rent_split_ca2f94bd_s_2",
+        "product_id": "b50_23_rent_split",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "The app can accurately calculate rent and utility splits when there are variations in utility usage from month to month.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Bill split"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_23_rent_split_ca2f94bd_s_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_23_rent_split_ca2f94bd_s_3",
+        "product_id": "b50_23_rent_split",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The app has a robust system for tracking and updating tenancy status and utility usage changes.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Bill split",
+          "Due reminder"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_23_rent_split_ca2f94bd_s_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_23_rent_split_ca2f94bd_h_3",
+        "product_id": "b50_23_rent_split",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Housemates will be able to easily navigate the app and understand their payment obligations, despite potential variations in tenancy and utility usage.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_23_rent_split_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_23_rent_split_ca2f94bd_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Housemate",
+            "event": "A housemate moves out mid-cycle",
+            "consequence": "The app fails to adjust the billing cycle",
+            "impact": "Incorrect calculations and billing disputes",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "App",
+            "event": "The app attempts to calculate the new rent split",
+            "consequence": "The app produces an incorrect calculation",
+            "impact": "Housemates receive incorrect bills",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Housemate",
+            "event": "A housemate notices the incorrect bill",
+            "consequence": "The housemate disputes the bill",
+            "impact": "Billing disputes and potential financial loss",
+            "supporting_passage_ids": [
+              "psg_e94f56f2ade0e0d5"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "psg_e94f56f2ade0e0d5"
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      },
+      {
+        "statement": "Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to incorrect rent splits and potential disputes.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Housemates",
+            "event": "Fail to report changes in utility usage",
+            "consequence": "Incorrect rent splits",
+            "impact": "Disputes among housemates",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Housemates",
+            "event": "Fail to report changes in tenancy status",
+            "consequence": "Incorrect rent splits",
+            "impact": "Disputes among housemates",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_e94f56f2ade0e0d5"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts from month to month.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Housemate",
+            "event": "Receives an unexpectedly high or low bill split calculation from the app.",
+            "consequence": "Becomes skeptical of the app's accuracy.",
+            "impact": "Loss of trust in the app.",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Housemate",
+            "event": "Experiences difficulties in getting clarification or support from the app or its developers regarding the calculation.",
+            "consequence": "Feels ignored or undervalued.",
+            "impact": "Further erosion of trust and potential disuse of the app.",
+            "supporting_passage_ids": [
+              "catalog_1adcc8db96665095a901ab85"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_1adcc8db96665095a901ab85"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Housemate",
+            "event": "Variation in utility usage occurs",
+            "consequence": "App's calculation algorithm is unable to accurately split the bill",
+            "impact": "Housemates receive incorrect bills",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "App's algorithm",
+            "event": "Fails to account for variable utility costs",
+            "consequence": "Incorrect split amounts are generated",
+            "impact": "Housemates are overcharged or undercharged",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_95676431cef2aeb5"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminders.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Housemate",
+            "event": "Tenancy change occurs mid-cycle",
+            "consequence": "App fails to update tenancy status",
+            "impact": "Incorrect rent split calculations",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "App",
+            "event": "Utility usage changes are not tracked",
+            "consequence": "Incorrect utility cost allocations",
+            "impact": "Housemates receive incorrect reminders and bills",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_95676431cef2aeb5"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app's lack of robust tracking and updating system leads to operational bottlenecks and financial losses.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "App administrators",
+            "event": "Manual updates are required for tenancy changes and utility usage",
+            "consequence": "Increased administrative burden",
+            "impact": "Operational bottlenecks and potential financial losses",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_95676431cef2aeb5"
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "Housemates may struggle to navigate the app and understand their payment obligations due to variations in tenancy and utility usage.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Housemate",
+            "event": "Variation in tenancy or utility usage occurs",
+            "consequence": "Housemate is unsure of their payment obligations",
+            "impact": "Housemate experiences frustration and confusion",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Housemate",
+            "event": "Housemate attempts to use the app to understand their payment obligations",
+            "consequence": "Housemate finds the app difficult to navigate or understand",
+            "impact": "Housemate abandons the app or makes errors in payment",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_1adcc8db96665095a901ab85"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Housemates may experience delays or errors in payment due to poor communication or lack of clarity from the app.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Housemate",
+            "event": "Housemate relies on the app for payment reminders and instructions",
+            "consequence": "Housemate experiences poor communication or lack of clarity from the app",
+            "impact": "Housemate misses payment deadlines or makes errors in payment",
+            "supporting_passage_ids": [
+              "catalog_1adcc8db96665095a901ab85"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_1adcc8db96665095a901ab85"
+        ],
+        "terminal_outcome": "FINANCIAL_LOSS"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_23_rent_split_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_1",
+        "title": "The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "A housemate moves out mid-cycle",
+            "actor": "Housemate",
+            "direct_consequence": "The app fails to adjust the billing cycle",
+            "emotional_or_friction_impact": "Incorrect calculations and billing disputes",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "The app attempts to calculate the new rent split",
+            "actor": "App",
+            "direct_consequence": "The app produces an incorrect calculation",
+            "emotional_or_friction_impact": "Housemates receive incorrect bills",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "A housemate notices the incorrect bill",
+            "actor": "Housemate",
+            "direct_consequence": "The housemate disputes the bill",
+            "emotional_or_friction_impact": "Billing disputes and potential financial loss",
+            "supporting_passage_ids": [
+              "psg_e94f56f2ade0e0d5"
+            ]
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.7922500000000001,
+        "plausibility_score": 0.370375,
+        "supporting_evidence_ids": [
+          "psg_e94f56f2ade0e0d5"
+        ]
+      },
+      {
+        "id": "b50_23_rent_split_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_1",
+        "title": "Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to inco",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fail to report changes in utility usage",
+            "actor": "Housemates",
+            "direct_consequence": "Incorrect rent splits",
+            "emotional_or_friction_impact": "Disputes among housemates",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fail to report changes in tenancy status",
+            "actor": "Housemates",
+            "direct_consequence": "Incorrect rent splits",
+            "emotional_or_friction_impact": "Disputes among housemates",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.71225,
+        "plausibility_score": 0.370375,
+        "supporting_evidence_ids": [
+          "psg_e94f56f2ade0e0d5"
+        ]
+      },
+      {
+        "id": "b50_23_rent_split_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_2",
+        "title": "Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts fro",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Receives an unexpectedly high or low bill split calculation from the app.",
+            "actor": "Housemate",
+            "direct_consequence": "Becomes skeptical of the app's accuracy.",
+            "emotional_or_friction_impact": "Loss of trust in the app.",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences difficulties in getting clarification or support from the app or its developers regarding the calculation.",
+            "actor": "Housemate",
+            "direct_consequence": "Feels ignored or undervalued.",
+            "emotional_or_friction_impact": "Further erosion of trust and potential disuse of the app.",
+            "supporting_passage_ids": [
+              "catalog_1adcc8db96665095a901ab85"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.7895,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_1adcc8db96665095a901ab85"
+        ]
+      },
+      {
+        "id": "b50_23_rent_split_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_2",
+        "title": "The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Variation in utility usage occurs",
+            "actor": "Housemate",
+            "direct_consequence": "App's calculation algorithm is unable to accurately split the bill",
+            "emotional_or_friction_impact": "Housemates receive incorrect bills",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fails to account for variable utility costs",
+            "actor": "App's algorithm",
+            "direct_consequence": "Incorrect split amounts are generated",
+            "emotional_or_friction_impact": "Housemates are overcharged or undercharged",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.66225,
+        "plausibility_score": 0.367,
+        "supporting_evidence_ids": [
+          "psg_95676431cef2aeb5"
+        ]
+      },
+      {
+        "id": "b50_23_rent_split_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_3",
+        "title": "The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminde",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Tenancy change occurs mid-cycle",
+            "actor": "Housemate",
+            "direct_consequence": "App fails to update tenancy status",
+            "emotional_or_friction_impact": "Incorrect rent split calculations",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Utility usage changes are not tracked",
+            "actor": "App",
+            "direct_consequence": "Incorrect utility cost allocations",
+            "emotional_or_friction_impact": "Housemates receive incorrect reminders and bills",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.66225,
+        "plausibility_score": 0.367,
+        "supporting_evidence_ids": [
+          "psg_95676431cef2aeb5"
+        ]
+      },
+      {
+        "id": "b50_23_rent_split_prism_trajectory_6",
+        "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_3",
+        "title": "The app's lack of robust tracking and updating system leads to operational bottlenecks and financial losses.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Manual updates are required for tenancy changes and utility usage",
+            "actor": "App administrators",
+            "direct_consequence": "Increased administrative burden",
+            "emotional_or_friction_impact": "Operational bottlenecks and potential financial losses",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.7035,
+        "plausibility_score": 0.367,
+        "supporting_evidence_ids": [
+          "psg_95676431cef2aeb5"
+        ]
+      },
+      {
+        "id": "b50_23_rent_split_prism_trajectory_7",
+        "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_3",
+        "title": "Housemates may struggle to navigate the app and understand their payment obligations due to variations in tenancy and ut",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Variation in tenancy or utility usage occurs",
+            "actor": "Housemate",
+            "direct_consequence": "Housemate is unsure of their payment obligations",
+            "emotional_or_friction_impact": "Housemate experiences frustration and confusion",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Housemate attempts to use the app to understand their payment obligations",
+            "actor": "Housemate",
+            "direct_consequence": "Housemate finds the app difficult to navigate or understand",
+            "emotional_or_friction_impact": "Housemate abandons the app or makes errors in payment",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6769999999999999,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_1adcc8db96665095a901ab85"
+        ]
+      },
+      {
+        "id": "b50_23_rent_split_prism_trajectory_8",
+        "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_3",
+        "title": "Housemates may experience delays or errors in payment due to poor communication or lack of clarity from the app.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Housemate relies on the app for payment reminders and instructions",
+            "actor": "Housemate",
+            "direct_consequence": "Housemate experiences poor communication or lack of clarity from the app",
+            "emotional_or_friction_impact": "Housemate misses payment deadlines or makes errors in payment",
+            "supporting_passage_ids": [
+              "catalog_1adcc8db96665095a901ab85"
+            ]
+          }
+        ],
+        "terminal_outcome": "FINANCIAL_LOSS",
+        "severity": 0.647,
+        "plausibility_score": 0.43505000000000005,
+        "supporting_evidence_ids": [
+          "catalog_1adcc8db96665095a901ab85"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_23_rent_split_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "psg_e94f56f2ade0e0d5",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://era.app/articles/how-to-split-rent-with-roommates/",
+              "title_or_context": "[Direct] How to split rent with roommates fairly — Era",
+              "content": "Skip to main content intelligent finance Sign in Get started free Sign in free HomeSolutionsGuidesPricing About ArticlesComparisonsHelp centerFAQ Help /Articles /How to split rent with roommates fairly Written by Era Team Product Published November 11, 2026 Updated November 12, 2026 Guide How to split rent with roommates fairly How to split rent with roommates fairly: equal, by room size or by income, with a worked example, plus the best split rent app and how to settle up from your bank. Start with EraConnect Era to your AI assistant On this page How do you split rent fairly between roommates? How do you split rent by room size? How do you split rent by income? Who pays the landlord, and who pays whom? What is the best split rent app? How do you split utilities, groceries and the deposit? Which Era template fits a shared apartment? How do you keep rent fair when roommates change? Sources Rent is the one bill that every roommate can calculate in their head, which is exactly why it causes the most arguments: an even split feels fair until someone realizes they pay the same for the closet-sized room. Mark Cuban, who shared a three-bedroom Dallas apartment with five roommates at 24, put the six-way split of its $2,388 rent at about $400 each, and he was the one on the floor. The good news is that there are only a few sensible ways to split rent, and once you pick one, a shared spa",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.47,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "324e014a932e6dcc",
+              "harvested_at": "2026-12-08T16:00:14.767989Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_e94f56f2ade0e0d5"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+            "detail": "Unknown: A housemate moves out mid-cycle. Direct consequence: The app fails to adjust the billing cycle; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+            "detail": "Unknown: The app attempts to calculate the new rent split. Direct consequence: The app produces an incorrect calculation; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+            "detail": "Unknown: A housemate notices the incorrect bill. Direct consequence: The housemate disputes the bill; The passage does not mention a housemate noticing an incorrect bill or disputing it.",
+            "step_number": 3
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_23_rent_split_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "psg_e94f56f2ade0e0d5",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://era.app/articles/how-to-split-rent-with-roommates/",
+              "title_or_context": "[Direct] How to split rent with roommates fairly — Era",
+              "content": "Skip to main content intelligent finance Sign in Get started free Sign in free HomeSolutionsGuidesPricing About ArticlesComparisonsHelp centerFAQ Help /Articles /How to split rent with roommates fairly Written by Era Team Product Published November 11, 2026 Updated November 12, 2026 Guide How to split rent with roommates fairly How to split rent with roommates fairly: equal, by room size or by income, with a worked example, plus the best split rent app and how to settle up from your bank. Start with EraConnect Era to your AI assistant On this page How do you split rent fairly between roommates? How do you split rent by room size? How do you split rent by income? Who pays the landlord, and who pays whom? What is the best split rent app? How do you split utilities, groceries and the deposit? Which Era template fits a shared apartment? How do you keep rent fair when roommates change? Sources Rent is the one bill that every roommate can calculate in their head, which is exactly why it causes the most arguments: an even split feels fair until someone realizes they pay the same for the closet-sized room. Mark Cuban, who shared a three-bedroom Dallas apartment with five roommates at 24, put the six-way split of its $2,388 rent at about $400 each, and he was the one on the floor. The good news is that there are only a few sensible ways to split rent, and once you pick one, a shared spa",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.47,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "324e014a932e6dcc",
+              "harvested_at": "2026-12-08T16:00:14.767989Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_e94f56f2ade0e0d5"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_2",
+            "detail": "Unknown: Fail to report changes in utility usage. Direct consequence: Incorrect rent splits; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_2",
+            "detail": "Unknown: Fail to report changes in tenancy status. Direct consequence: Incorrect rent splits; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_23_rent_split_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_1adcc8db96665095a901ab85",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/www.enact.co.uk",
+              "title_or_context": "Trustpilot (Enact Conveyancing): I am currently in the middle of a…",
+              "content": "I am currently in the middle of a… I am currently in the middle of a remortgage with Enact. I wish I had paid someone else to deal with my remortgage and had not be swayed by the free conveyancing through my mortgage provider. We will need to pay for some extra work they are having to do anyway so I should have maybe chosen my own.I am currently finding it very hard to get any communication from Enact and I am chasing them a couple of times a week. I have asked for a call back from my case worker a few times. My husband heard from them once but I’ve asked over the past few weeks and it feels like they are ignoring me. I have a shared equity to be settled in my remortgage and they are not communicating well with this company either. I have had to find out information from the shared equity company that should have been shared with me through Enact. This had delayed in paperwork being complete. They seem very overloaded with different jobs and not able to compete work at a fast speed. I wouldn’t recommend using them if you want to move fast and I’d assume this would really slow down the chain. Luckily we are not in a chain but we did have a deadline to pay back the shared equity. My shared equity company have now extended our finalisation date by another month so we don’t accrue interest. I believe everything had been in place to complete for the past few weeks but no communication from my case worker/ on the tracker since 28th August. I am now concerned this will not be finalised by the September date. It was always made clear to me that this process can be long. I’ve just been really upset with their lack of communication and clarity. I’m hoping I will hear from them soon and complete before my new deadline.Update: I did complete before my deadline and things progressed quickly after my trust pilot review.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "5e288b7174a98d0e",
+              "harvested_at": "2026-11-16T14:01:48.910503Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_1adcc8db96665095a901ab85"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_3",
+            "detail": "Unknown: Receives an unexpectedly high or low bill split calculation from the app.. Direct consequence: Becomes skeptical of the app's accuracy.; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_3",
+            "detail": "Unknown: Experiences difficulties in getting clarification or support from the app or its developers regarding the calculation.. Direct consequence: Feels ignored or undervalued.; The passage discusses difficulties with communication from Enact, but it does not mention an app or its developers, so it does not directly support or contradict the claim.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_23_rent_split_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "psg_95676431cef2aeb5",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://splitpay.com/rent",
+              "title_or_context": "[Direct] Split Your Rent in Two - The Rent App Is Now Split Pay",
+              "content": "g stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. FAQs How does Split Pay work for rent?Can I pay my landlord directly or only through my portal?How do I apply for Split Pay?How do I connect Split Pay to my building's portal?When is my second Split Pay payment due?Do landlords need to approve or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pa",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.44,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "db33ae3adc7c9ace",
+              "harvested_at": "2026-12-08T16:00:14.768044Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_95676431cef2aeb5"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_4",
+            "detail": "Unknown: Variation in utility usage occurs. Direct consequence: App's calculation algorithm is unable to accurately split the bill; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_4",
+            "detail": "Unknown: Fails to account for variable utility costs. Direct consequence: Incorrect split amounts are generated; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_23_rent_split_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "psg_95676431cef2aeb5",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://splitpay.com/rent",
+              "title_or_context": "[Direct] Split Your Rent in Two - The Rent App Is Now Split Pay",
+              "content": "g stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. FAQs How does Split Pay work for rent?Can I pay my landlord directly or only through my portal?How do I apply for Split Pay?How do I connect Split Pay to my building's portal?When is my second Split Pay payment due?Do landlords need to approve or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pa",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.44,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "db33ae3adc7c9ace",
+              "harvested_at": "2026-12-08T16:00:14.768044Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_95676431cef2aeb5"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_5",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_5",
+            "detail": "Unknown: Tenancy change occurs mid-cycle. Direct consequence: App fails to update tenancy status; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_5",
+            "detail": "Unknown: Utility usage changes are not tracked. Direct consequence: Incorrect utility cost allocations; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_6",
+        "assessment": {
+          "subject_id": "b50_23_rent_split_prism_trajectory_6",
+          "evidence_items": [
+            {
+              "id": "psg_95676431cef2aeb5",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://splitpay.com/rent",
+              "title_or_context": "[Direct] Split Your Rent in Two - The Rent App Is Now Split Pay",
+              "content": "g stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. FAQs How does Split Pay work for rent?Can I pay my landlord directly or only through my portal?How do I apply for Split Pay?How do I connect Split Pay to my building's portal?When is my second Split Pay payment due?Do landlords need to approve or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pa",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.44,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "db33ae3adc7c9ace",
+              "harvested_at": "2026-12-08T16:00:14.768044Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_95676431cef2aeb5"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_6",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_6",
+            "detail": "Unknown: Manual updates are required for tenancy changes and utility usage. Direct consequence: Increased administrative burden; Cited passage not supplied or step uncited",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_7",
+        "assessment": {
+          "subject_id": "b50_23_rent_split_prism_trajectory_7",
+          "evidence_items": [
+            {
+              "id": "catalog_1adcc8db96665095a901ab85",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/www.enact.co.uk",
+              "title_or_context": "Trustpilot (Enact Conveyancing): I am currently in the middle of a…",
+              "content": "I am currently in the middle of a… I am currently in the middle of a remortgage with Enact. I wish I had paid someone else to deal with my remortgage and had not be swayed by the free conveyancing through my mortgage provider. We will need to pay for some extra work they are having to do anyway so I should have maybe chosen my own.I am currently finding it very hard to get any communication from Enact and I am chasing them a couple of times a week. I have asked for a call back from my case worker a few times. My husband heard from them once but I’ve asked over the past few weeks and it feels like they are ignoring me. I have a shared equity to be settled in my remortgage and they are not communicating well with this company either. I have had to find out information from the shared equity company that should have been shared with me through Enact. This had delayed in paperwork being complete. They seem very overloaded with different jobs and not able to compete work at a fast speed. I wouldn’t recommend using them if you want to move fast and I’d assume this would really slow down the chain. Luckily we are not in a chain but we did have a deadline to pay back the shared equity. My shared equity company have now extended our finalisation date by another month so we don’t accrue interest. I believe everything had been in place to complete for the past few weeks but no communication from my case worker/ on the tracker since 28th August. I am now concerned this will not be finalised by the September date. It was always made clear to me that this process can be long. I’ve just been really upset with their lack of communication and clarity. I’m hoping I will hear from them soon and complete before my new deadline.Update: I did complete before my deadline and things progressed quickly after my trust pilot review.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "5e288b7174a98d0e",
+              "harvested_at": "2026-11-16T14:01:48.910503Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_1adcc8db96665095a901ab85"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_7",
+            "detail": "Unknown: Variation in tenancy or utility usage occurs. Direct consequence: Housemate is unsure of their payment obligations; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_7",
+            "detail": "Unknown: Housemate attempts to use the app to understand their payment obligations. Direct consequence: Housemate finds the app difficult to navigate or understand; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_8",
+        "assessment": {
+          "subject_id": "b50_23_rent_split_prism_trajectory_8",
+          "evidence_items": [
+            {
+              "id": "catalog_1adcc8db96665095a901ab85",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/www.enact.co.uk",
+              "title_or_context": "Trustpilot (Enact Conveyancing): I am currently in the middle of a…",
+              "content": "I am currently in the middle of a… I am currently in the middle of a remortgage with Enact. I wish I had paid someone else to deal with my remortgage and had not be swayed by the free conveyancing through my mortgage provider. We will need to pay for some extra work they are having to do anyway so I should have maybe chosen my own.I am currently finding it very hard to get any communication from Enact and I am chasing them a couple of times a week. I have asked for a call back from my case worker a few times. My husband heard from them once but I’ve asked over the past few weeks and it feels like they are ignoring me. I have a shared equity to be settled in my remortgage and they are not communicating well with this company either. I have had to find out information from the shared equity company that should have been shared with me through Enact. This had delayed in paperwork being complete. They seem very overloaded with different jobs and not able to compete work at a fast speed. I wouldn’t recommend using them if you want to move fast and I’d assume this would really slow down the chain. Luckily we are not in a chain but we did have a deadline to pay back the shared equity. My shared equity company have now extended our finalisation date by another month so we don’t accrue interest. I believe everything had been in place to complete for the past few weeks but no communication from my case worker/ on the tracker since 28th August. I am now concerned this will not be finalised by the September date. It was always made clear to me that this process can be long. I’ve just been really upset with their lack of communication and clarity. I’m hoping I will hear from them soon and complete before my new deadline.Update: I did complete before my deadline and things progressed quickly after my trust pilot review.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "5e288b7174a98d0e",
+              "harvested_at": "2026-11-16T14:01:48.910503Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_1adcc8db96665095a901ab85"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_23_rent_split_prism_trajectory_8",
+            "detail": "Unknown: Housemate relies on the app for payment reminders and instructions. Direct consequence: Housemate experiences poor communication or lack of clarity from the app; The passage discusses poor communication from Enact, but it does not mention an app providing payment reminders or instructions, so it does not directly support or contradict the claim.",
+            "step_number": 1
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "complete",
+    "recovery_issues": [],
+    "budget_usage": {
+      "model_calls": 11,
+      "retry_attempts": 0,
+      "prompt_tokens": 18357,
+      "completion_tokens": 16500,
+      "evidence_tokens": 3843,
+      "cumulative_evidence_tokens": 3843,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 88.522,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_23_rent_split",
+      "product_name": "Shared Rent Splitter",
+      "generated_at": "2026-12-08T16:01:30.124690Z",
+      "executive_summary": "6 assumptions supplied; 8 unique scenario hypotheses from 8 explored branches. 0/8 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_23_rent_split_prism_trajectory_1: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: A housemate moves out mid-cycle. Direct consequence: The app fails to adjust the billing cycle; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: The app attempts to calculate the new rent split. Direct consequence: The app produces an incorrect calculation; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: A housemate notices the incorrect bill. Direct consequence: The housemate disputes the bill; The passage does not mention a housemate noticing an incorrect bill or disputing it.\nb50_23_rent_split_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fail to report changes in utility usage. Direct consequence: Incorrect rent splits; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fail to report changes in tenancy status. Direct consequence: Incorrect rent splits; Cited passage not supplied or step uncited\nb50_23_rent_split_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Receives an unexpectedly high or low bill split calculation from the app.. Direct consequence: Becomes skeptical of the app's accuracy.; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences difficulties in getting clarification or support from the app or its developers regarding the calculation.. Direct consequence: Feels ignored or undervalued.; The passage discusses difficulties with communication from Enact, but it does not mention an app or its developers, so it does not directly support or contradict the claim.\nb50_23_rent_split_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Variation in utility usage occurs. Direct consequence: App's calculation algorithm is unable to accurately split the bill; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fails to account for variable utility costs. Direct consequence: Incorrect split amounts are generated; Cited passage not supplied or step uncited\nb50_23_rent_split_prism_trajectory_5: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Tenancy change occurs mid-cycle. Direct consequence: App fails to update tenancy status; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Utility usage changes are not tracked. Direct consequence: Incorrect utility cost allocations; Cited passage not supplied or step uncited\nb50_23_rent_split_prism_trajectory_6: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Manual updates are required for tenancy changes and utility usage. Direct consequence: Increased administrative burden; Cited passage not supplied or step uncited\nb50_23_rent_split_prism_trajectory_7: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Variation in tenancy or utility usage occurs. Direct consequence: Housemate is unsure of their payment obligations; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Housemate attempts to use the app to understand their payment obligations. Direct consequence: Housemate finds the app difficult to navigate or understand; Cited passage not supplied or step uncited\nb50_23_rent_split_prism_trajectory_8: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Housemate relies on the app for payment reminders and instructions. Direct consequence: Housemate experiences poor communication or lack of clarity from the app; The passage discusses poor communication from Enact, but it does not mention an app providing payment reminders or instructions, so it does not directly support or contradict the claim.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_23_rent_split_ca2f94bd_s_1",
+          "product_id": "b50_23_rent_split",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Bill split",
+            "Due reminder"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_23_rent_split_ca2f94bd_s_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_23_rent_split_ca2f94bd_h_1",
+          "product_id": "b50_23_rent_split",
+          "category": "USER_BEHAVIOR",
+          "statement": "Housemates will consistently and accurately report changes in their utility usage and tenancy status.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_23_rent_split_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_23_rent_split_ca2f94bd_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_23_rent_split_ca2f94bd_h_2",
+          "product_id": "b50_23_rent_split",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Housemates will trust the app to correctly calculate their share of the rent and utilities, even when the amounts vary significantly from month to month.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_23_rent_split_feature_1",
+            "b50_23_rent_split_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_23_rent_split_ca2f94bd_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_23_rent_split_ca2f94bd_s_2",
+          "product_id": "b50_23_rent_split",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "The app can accurately calculate rent and utility splits when there are variations in utility usage from month to month.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Bill split"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_23_rent_split_ca2f94bd_s_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_23_rent_split_ca2f94bd_s_3",
+          "product_id": "b50_23_rent_split",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The app has a robust system for tracking and updating tenancy status and utility usage changes.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Bill split",
+            "Due reminder"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_23_rent_split_ca2f94bd_s_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_23_rent_split_ca2f94bd_h_3",
+          "product_id": "b50_23_rent_split",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Housemates will be able to easily navigate the app and understand their payment obligations, despite potential variations in tenancy and utility usage.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_23_rent_split_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_23_rent_split_ca2f94bd_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "psg_e94f56f2ade0e0d5",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://era.app/articles/how-to-split-rent-with-roommates/",
+          "title_or_context": "[Direct] How to split rent with roommates fairly — Era",
+          "content": "Skip to main content intelligent finance Sign in Get started free Sign in free HomeSolutionsGuidesPricing About ArticlesComparisonsHelp centerFAQ Help /Articles /How to split rent with roommates fairly Written by Era Team Product Published November 11, 2026 Updated November 12, 2026 Guide How to split rent with roommates fairly How to split rent with roommates fairly: equal, by room size or by income, with a worked example, plus the best split rent app and how to settle up from your bank. Start with EraConnect Era to your AI assistant On this page How do you split rent fairly between roommates? How do you split rent by room size? How do you split rent by income? Who pays the landlord, and who pays whom? What is the best split rent app? How do you split utilities, groceries and the deposit? Which Era template fits a shared apartment? How do you keep rent fair when roommates change? Sources Rent is the one bill that every roommate can calculate in their head, which is exactly why it causes the most arguments: an even split feels fair until someone realizes they pay the same for the closet-sized room. Mark Cuban, who shared a three-bedroom Dallas apartment with five roommates at 24, put the six-way split of its $2,388 rent at about $400 each, and he was the one on the floor. The good news is that there are only a few sensible ways to split rent, and once you pick one, a shared spa",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.47,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "324e014a932e6dcc",
+          "harvested_at": "2026-12-08T16:00:14.767989Z"
+        },
+        {
+          "id": "psg_95676431cef2aeb5",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://splitpay.com/rent",
+          "title_or_context": "[Direct] Split Your Rent in Two - The Rent App Is Now Split Pay",
+          "content": "g stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. FAQs How does Split Pay work for rent?Can I pay my landlord directly or only through my portal?How do I apply for Split Pay?How do I connect Split Pay to my building's portal?When is my second Split Pay payment due?Do landlords need to approve or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pa",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.44,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "db33ae3adc7c9ace",
+          "harvested_at": "2026-12-08T16:00:14.768044Z"
+        },
+        {
+          "id": "catalog_1adcc8db96665095a901ab85",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/www.enact.co.uk",
+          "title_or_context": "Trustpilot (Enact Conveyancing): I am currently in the middle of a…",
+          "content": "I am currently in the middle of a… I am currently in the middle of a remortgage with Enact. I wish I had paid someone else to deal with my remortgage and had not be swayed by the free conveyancing through my mortgage provider. We will need to pay for some extra work they are having to do anyway so I should have maybe chosen my own.I am currently finding it very hard to get any communication from Enact and I am chasing them a couple of times a week. I have asked for a call back from my case worker a few times. My husband heard from them once but I’ve asked over the past few weeks and it feels like they are ignoring me. I have a shared equity to be settled in my remortgage and they are not communicating well with this company either. I have had to find out information from the shared equity company that should have been shared with me through Enact. This had delayed in paperwork being complete. They seem very overloaded with different jobs and not able to compete work at a fast speed. I wouldn’t recommend using them if you want to move fast and I’d assume this would really slow down the chain. Luckily we are not in a chain but we did have a deadline to pay back the shared equity. My shared equity company have now extended our finalisation date by another month so we don’t accrue interest. I believe everything had been in place to complete for the past few weeks but no communication from my case worker/ on the tracker since 28th August. I am now concerned this will not be finalised by the September date. It was always made clear to me that this process can be long. I’ve just been really upset with their lack of communication and clarity. I’m hoping I will hear from them soon and complete before my new deadline.Update: I did complete before my deadline and things progressed quickly after my trust pilot review.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "5e288b7174a98d0e",
+          "harvested_at": "2026-11-16T14:01:48.910503Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_23_rent_split_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_1",
+          "title": "The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "A housemate moves out mid-cycle",
+              "actor": "Housemate",
+              "direct_consequence": "The app fails to adjust the billing cycle",
+              "emotional_or_friction_impact": "Incorrect calculations and billing disputes",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "The app attempts to calculate the new rent split",
+              "actor": "App",
+              "direct_consequence": "The app produces an incorrect calculation",
+              "emotional_or_friction_impact": "Housemates receive incorrect bills",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "A housemate notices the incorrect bill",
+              "actor": "Housemate",
+              "direct_consequence": "The housemate disputes the bill",
+              "emotional_or_friction_impact": "Billing disputes and potential financial loss",
+              "supporting_passage_ids": [
+                "psg_e94f56f2ade0e0d5"
+              ]
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.7922500000000001,
+          "plausibility_score": 0.370375,
+          "supporting_evidence_ids": [
+            "psg_e94f56f2ade0e0d5"
+          ]
+        },
+        {
+          "id": "b50_23_rent_split_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_1",
+          "title": "Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to inco",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fail to report changes in utility usage",
+              "actor": "Housemates",
+              "direct_consequence": "Incorrect rent splits",
+              "emotional_or_friction_impact": "Disputes among housemates",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fail to report changes in tenancy status",
+              "actor": "Housemates",
+              "direct_consequence": "Incorrect rent splits",
+              "emotional_or_friction_impact": "Disputes among housemates",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.71225,
+          "plausibility_score": 0.370375,
+          "supporting_evidence_ids": [
+            "psg_e94f56f2ade0e0d5"
+          ]
+        },
+        {
+          "id": "b50_23_rent_split_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_2",
+          "title": "Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts fro",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Receives an unexpectedly high or low bill split calculation from the app.",
+              "actor": "Housemate",
+              "direct_consequence": "Becomes skeptical of the app's accuracy.",
+              "emotional_or_friction_impact": "Loss of trust in the app.",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences difficulties in getting clarification or support from the app or its developers regarding the calculation.",
+              "actor": "Housemate",
+              "direct_consequence": "Feels ignored or undervalued.",
+              "emotional_or_friction_impact": "Further erosion of trust and potential disuse of the app.",
+              "supporting_passage_ids": [
+                "catalog_1adcc8db96665095a901ab85"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.7895,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_1adcc8db96665095a901ab85"
+          ]
+        },
+        {
+          "id": "b50_23_rent_split_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_2",
+          "title": "The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Variation in utility usage occurs",
+              "actor": "Housemate",
+              "direct_consequence": "App's calculation algorithm is unable to accurately split the bill",
+              "emotional_or_friction_impact": "Housemates receive incorrect bills",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fails to account for variable utility costs",
+              "actor": "App's algorithm",
+              "direct_consequence": "Incorrect split amounts are generated",
+              "emotional_or_friction_impact": "Housemates are overcharged or undercharged",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.66225,
+          "plausibility_score": 0.367,
+          "supporting_evidence_ids": [
+            "psg_95676431cef2aeb5"
+          ]
+        },
+        {
+          "id": "b50_23_rent_split_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_3",
+          "title": "The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminde",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Tenancy change occurs mid-cycle",
+              "actor": "Housemate",
+              "direct_consequence": "App fails to update tenancy status",
+              "emotional_or_friction_impact": "Incorrect rent split calculations",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Utility usage changes are not tracked",
+              "actor": "App",
+              "direct_consequence": "Incorrect utility cost allocations",
+              "emotional_or_friction_impact": "Housemates receive incorrect reminders and bills",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.66225,
+          "plausibility_score": 0.367,
+          "supporting_evidence_ids": [
+            "psg_95676431cef2aeb5"
+          ]
+        },
+        {
+          "id": "b50_23_rent_split_prism_trajectory_6",
+          "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_3",
+          "title": "The app's lack of robust tracking and updating system leads to operational bottlenecks and financial losses.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Manual updates are required for tenancy changes and utility usage",
+              "actor": "App administrators",
+              "direct_consequence": "Increased administrative burden",
+              "emotional_or_friction_impact": "Operational bottlenecks and potential financial losses",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.7035,
+          "plausibility_score": 0.367,
+          "supporting_evidence_ids": [
+            "psg_95676431cef2aeb5"
+          ]
+        },
+        {
+          "id": "b50_23_rent_split_prism_trajectory_7",
+          "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_3",
+          "title": "Housemates may struggle to navigate the app and understand their payment obligations due to variations in tenancy and ut",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Variation in tenancy or utility usage occurs",
+              "actor": "Housemate",
+              "direct_consequence": "Housemate is unsure of their payment obligations",
+              "emotional_or_friction_impact": "Housemate experiences frustration and confusion",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Housemate attempts to use the app to understand their payment obligations",
+              "actor": "Housemate",
+              "direct_consequence": "Housemate finds the app difficult to navigate or understand",
+              "emotional_or_friction_impact": "Housemate abandons the app or makes errors in payment",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6769999999999999,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_1adcc8db96665095a901ab85"
+          ]
+        },
+        {
+          "id": "b50_23_rent_split_prism_trajectory_8",
+          "trigger_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_3",
+          "title": "Housemates may experience delays or errors in payment due to poor communication or lack of clarity from the app.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Housemate relies on the app for payment reminders and instructions",
+              "actor": "Housemate",
+              "direct_consequence": "Housemate experiences poor communication or lack of clarity from the app",
+              "emotional_or_friction_impact": "Housemate misses payment deadlines or makes errors in payment",
+              "supporting_passage_ids": [
+                "catalog_1adcc8db96665095a901ab85"
+              ]
+            }
+          ],
+          "terminal_outcome": "FINANCIAL_LOSS",
+          "severity": 0.647,
+          "plausibility_score": 0.43505000000000005,
+          "supporting_evidence_ids": [
+            "catalog_1adcc8db96665095a901ab85"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-1615170f8f9225b57cf9",
+          "title": "Validate: The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.",
+          "question_to_validate": "Under the supplied scenario \"The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.\", how many of 10 completed controlled trials exhibit \"The housemate disputes the bill\" when testing the assumption \"The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations.\"?",
+          "associated_trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"The housemate disputes the bill\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-1615170f8f9225b57cf9",
+            "target_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_1",
+            "title": "Proposed screening test: The app fails to handle mid-cycle tenancy changes, leading to incorrect calculations and billing disputes.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: A housemate moves out mid-cycle; observe: The app fails to adjust the billing cycle. 2. Actor: App; event: The app attempts to calculate the new rent split; observe: The app produces an incorrect calculation. 3. Actor: Housemate; event: A housemate notices the incorrect bill; observe: The housemate disputes the bill. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"The housemate disputes the bill\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"The housemate disputes the bill\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-89d5a3c6b2fabaeaf6f3",
+          "title": "Validate: Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to inco",
+          "question_to_validate": "Under the supplied scenario \"Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to inco\", how many of 10 completed controlled trials exhibit \"Incorrect rent splits\" when testing the assumption \"Housemates will consistently and accurately report changes in their utility usage and tenancy status.\"?",
+          "associated_trajectory_id": "b50_23_rent_split_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Incorrect rent splits\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-89d5a3c6b2fabaeaf6f3",
+            "target_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_1",
+            "title": "Proposed screening test: Housemates may not consistently and accurately report changes in their utility usage and tenancy status, leading to inco",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Housemates will consistently and accurately report changes in their utility usage and tenancy status.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemates; event: Fail to report changes in utility usage; observe: Incorrect rent splits. 2. Actor: Housemates; event: Fail to report changes in tenancy status; observe: Incorrect rent splits. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Incorrect rent splits\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Incorrect rent splits\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-2dea00986afed3234905",
+          "title": "Validate: Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts fro",
+          "question_to_validate": "Under the supplied scenario \"Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts fro\", how many of 10 completed controlled trials exhibit \"Feels ignored or undervalued.\" when testing the assumption \"Housemates will trust the app to correctly calculate their share of the rent and utilities, even when the amounts vary significantly from month to month.\"?",
+          "associated_trajectory_id": "b50_23_rent_split_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Feels ignored or undervalued.\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-2dea00986afed3234905",
+            "target_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_2",
+            "title": "Proposed screening test: Housemates may not trust the app to correctly calculate their share of the rent and utilities due to varying amounts fro",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Housemates will trust the app to correctly calculate their share of the rent and utilities, even when the amounts vary significantly from month to month.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: Receives an unexpectedly high or low bill split calculation from the app.; observe: Becomes skeptical of the app's accuracy.. 2. Actor: Housemate; event: Experiences difficulties in getting clarification or support from the app or its developers regarding the calculation.; observe: Feels ignored or undervalued.. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Feels ignored or undervalued.\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Feels ignored or undervalued.\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-fdf329fc11106db4184f",
+          "title": "Validate: The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.",
+          "question_to_validate": "Under the supplied scenario \"The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.\", how many of 10 completed controlled trials exhibit \"Incorrect split amounts are generated\" when testing the assumption \"The app can accurately calculate rent and utility splits when there are variations in utility usage from month to month.\"?",
+          "associated_trajectory_id": "b50_23_rent_split_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Incorrect split amounts are generated\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-fdf329fc11106db4184f",
+            "target_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_2",
+            "title": "Proposed screening test: The app fails to accurately calculate rent and utility splits due to variations in utility usage from month to month.",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The app can accurately calculate rent and utility splits when there are variations in utility usage from month to month.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: Variation in utility usage occurs; observe: App's calculation algorithm is unable to accurately split the bill. 2. Actor: App's algorithm; event: Fails to account for variable utility costs; observe: Incorrect split amounts are generated. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Incorrect split amounts are generated\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Incorrect split amounts are generated\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-3e652fb337d6be991492",
+          "title": "Validate: The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminde",
+          "question_to_validate": "Under the supplied scenario \"The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminde\", how many of 10 completed controlled trials exhibit \"Incorrect utility cost allocations\" when testing the assumption \"The app has a robust system for tracking and updating tenancy status and utility usage changes.\"?",
+          "associated_trajectory_id": "b50_23_rent_split_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Incorrect utility cost allocations\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-3e652fb337d6be991492",
+            "target_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_3",
+            "title": "Proposed screening test: The app fails to track and update tenancy status and utility usage changes, leading to incorrect rent splits and reminde",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The app has a robust system for tracking and updating tenancy status and utility usage changes.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: Tenancy change occurs mid-cycle; observe: App fails to update tenancy status. 2. Actor: App; event: Utility usage changes are not tracked; observe: Incorrect utility cost allocations. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Incorrect utility cost allocations\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Incorrect utility cost allocations\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-c4198e296a1cc04ef0c7",
+          "title": "Validate: The app's lack of robust tracking and updating system leads to operational bottlenecks and financial losses.",
+          "question_to_validate": "Under the supplied scenario \"The app's lack of robust tracking and updating system leads to operational bottlenecks and financial losses.\", how many of 10 completed controlled trials exhibit \"Increased administrative burden\" when testing the assumption \"The app has a robust system for tracking and updating tenancy status and utility usage changes.\"?",
+          "associated_trajectory_id": "b50_23_rent_split_prism_trajectory_6",
+          "critical_metric": "Trials exhibiting \"Increased administrative burden\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-c4198e296a1cc04ef0c7",
+            "target_assumption_id": "asm_b50_23_rent_split_ca2f94bd_s_3",
+            "title": "Proposed screening test: The app's lack of robust tracking and updating system leads to operational bottlenecks and financial losses.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The app has a robust system for tracking and updating tenancy status and utility usage changes.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: App administrators; event: Manual updates are required for tenancy changes and utility usage; observe: Increased administrative burden. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased administrative burden\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased administrative burden\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-d4ea5abbf471023143b0",
+          "title": "Validate: Housemates may struggle to navigate the app and understand their payment obligations due to variations in tenancy and ut",
+          "question_to_validate": "Under the supplied scenario \"Housemates may struggle to navigate the app and understand their payment obligations due to variations in tenancy and ut\", how many of 10 completed controlled trials exhibit \"Housemate finds the app difficult to navigate or understand\" when testing the assumption \"Housemates will be able to easily navigate the app and understand their payment obligations, despite potential variations in tenancy and utility usage.\"?",
+          "associated_trajectory_id": "b50_23_rent_split_prism_trajectory_7",
+          "critical_metric": "Trials exhibiting \"Housemate finds the app difficult to navigate or understand\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-d4ea5abbf471023143b0",
+            "target_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_3",
+            "title": "Proposed screening test: Housemates may struggle to navigate the app and understand their payment obligations due to variations in tenancy and ut",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Housemates will be able to easily navigate the app and understand their payment obligations, despite potential variations in tenancy and utility usage.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: Variation in tenancy or utility usage occurs; observe: Housemate is unsure of their payment obligations. 2. Actor: Housemate; event: Housemate attempts to use the app to understand their payment obligations; observe: Housemate finds the app difficult to navigate or understand. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Housemate finds the app difficult to navigate or understand\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Housemate finds the app difficult to navigate or understand\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-52f59f5373e15d3f1931",
+          "title": "Validate: Housemates may experience delays or errors in payment due to poor communication or lack of clarity from the app.",
+          "question_to_validate": "Under the supplied scenario \"Housemates may experience delays or errors in payment due to poor communication or lack of clarity from the app.\", how many of 10 completed controlled trials exhibit \"Housemate experiences poor communication or lack of clarity from the app\" when testing the assumption \"Housemates will be able to easily navigate the app and understand their payment obligations, despite potential variations in tenancy and utility usage.\"?",
+          "associated_trajectory_id": "b50_23_rent_split_prism_trajectory_8",
+          "critical_metric": "Trials exhibiting \"Housemate experiences poor communication or lack of clarity from the app\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-52f59f5373e15d3f1931",
+            "target_assumption_id": "asm_b50_23_rent_split_ca2f94bd_h_3",
+            "title": "Proposed screening test: Housemates may experience delays or errors in payment due to poor communication or lack of clarity from the app.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Housemates will be able to easily navigate the app and understand their payment obligations, despite potential variations in tenancy and utility usage.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Housemate; event: Housemate relies on the app for payment reminders and instructions; observe: Housemate experiences poor communication or lack of clarity from the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Housemate experiences poor communication or lack of clarity from the app\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Housemate experiences poor communication or lack of clarity from the app\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_23_rent_split_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_23_rent_split_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_23_rent_split_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_23_rent_split_prism_trajectory_5",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_23_rent_split_prism_trajectory_6",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_23_rent_split_prism_trajectory_7",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_23_rent_split_prism_trajectory_8",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_fb2bb283fd063b16947a97d4",
+        "source_url": "https://www.amazon.com/dp/B09BKNFXVL",
+        "title": "Swingline Optima Handles the Big Stapling Jobs, Most of the Time",
+        "exact_text": "Stapling is still a necessity in the office and often in the home, but most staplers cannot handle very many sheets of paper and require too hard/swift of a push to get the stapler to work properly. For these purposes, an electric stapler does the trick and the Swingline Optima Stapler is one worth considering when you need to staple lots of paper with little effort.<br /><br />I use staplers in the home, but I use them even more at work and my greatest frustration with regular staplers is that they cannot staple a thick stack of papers. You might be able to make it work, with a really hard, fast push, but mechanical staplers are just not made for this type of task. With the Swingline Optima, the staples are delivered quietly and with little more than a touch. They easily push their way through a large stack of paper and I have found that I no longer need binder clips like I once did. This stapler can attach where my mechanical one could not, so the binder clips can be saved for other uses.<br /><br />This stapler is larger and heavier than most and it does take up more desk space. It has a nice appearance and it does work in most instances. I have, however, had a few problems and one is with staple jams. Not all standard staples work and I don’t like that the manufacturer claims they will work BUT guarantees smooth operation only with the recommended optima staples. Still, the jams are not that frequent to really matter, at least not for me. I can staple twenty times in a row and have only one mishap, so I suppose that isn’t too bad.<br /><br />Stapling will be around as long as paper is around and it is nice to have an electric stapler capable of fastening a large stack of paper with a light touch. I have never put this stapler to the test by attempting to staple 45 sheets, but I have used upward of 30 with satisfactory results. It’s a good product, but it does have some issues and unless one really needs the power of an electric stapler, it may not be worth it. I’m going to give it the middle rating of 3 stars, as I feel it has its share of pros and cons.",
+        "content_hash": "ce70e1e81145a6897a994c287bd046f3e861877c51333ab10690addd8becc4e6",
+        "fetched_at": "2026-12-08T16:00:21.402613Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_e94f56f2ade0e0d5",
+        "source_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "How to split rent with roommates fairly — Era",
+        "exact_text": "Skip to main content intelligent finance Sign in Get started free Sign in free HomeSolutionsGuidesPricing About ArticlesComparisonsHelp centerFAQ Help /Articles /How to split rent with roommates fairly Written by Era Team Product Published November 11, 2026 Updated November 12, 2026 Guide How to split rent with roommates fairly How to split rent with roommates fairly: equal, by room size or by income, with a worked example, plus the best split rent app and how to settle up from your bank. Start with EraConnect Era to your AI assistant On this page How do you split rent fairly between roommates? How do you split rent by room size? How do you split rent by income? Who pays the landlord, and who pays whom? What is the best split rent app? How do you split utilities, groceries and the deposit? Which Era template fits a shared apartment? How do you keep rent fair when roommates change? Sources Rent is the one bill that every roommate can calculate in their head, which is exactly why it causes the most arguments: an even split feels fair until someone realizes they pay the same for the closet-sized room. Mark Cuban, who shared a three-bedroom Dallas apartment with five roommates at 24, put the six-way split of its $2,388 rent at about $400 each, and he was the one on the floor. The good news is that there are only a few sensible ways to split rent, and once you pick one, a shared spa",
+        "content_hash": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "fetched_at": "2026-12-08T16:00:14.762789Z",
+        "relevance_score": 0.47,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 328,
+        "source_domain": "era.app"
+      },
+      {
+        "passage_id": "psg_95676431cef2aeb5",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "g stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. FAQs How does Split Pay work for rent?Can I pay my landlord directly or only through my portal?How do I apply for Split Pay?How do I connect Split Pay to my building's portal?When is my second Split Pay payment due?Do landlords need to approve or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pa",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.760581Z",
+        "relevance_score": 0.44,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 346,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_51243be752ebd4ac",
+        "source_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "How to split rent with roommates fairly — Era",
+        "exact_text": "month so nobody has to ask, and check your lease for whose name it is in, because the person who pays is not always the person the landlord relies on. In Era the rent leaves the paying roommate's account, shows up in the shared space and is split by the rule you chose, so each person can see what they owe and to whom. When a roommate sends their share by Venmo, Zelle or a bank transfer, Era sees the payment in the bank feed and suggests the match that settles it. You confirm it yourself, or ask your assistant to. The walk-through is in settle up with Venmo, Zelle or PayPal in Era. What is the best split rent app? It depends on which split you mean. Flex and Split Pay divide one tenant's rent into two payments across the month, and they pay the landlord in full. Splitwise, Tricount and Era divide a rent between roommates, and Era does it from the bank accounts they share, so rent and utilities arrive without anyone typing them in. Searching for a split rent app mostly turns up the first kind, which is a payment product: Flex says it pays your landlord upfront and you split your own rent in two, and Split Pay says it pays the landlord in full on the due date while you pay it back in two instalments. Both split one tenant's own payments rather than dividing a rent between people. Use a notebook such as Splitwise for a one-off trip and a shared space for a home. If you are choosin",
+        "content_hash": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "fetched_at": "2026-12-08T16:00:14.765201Z",
+        "relevance_score": 0.38,
+        "evidence_relationship": "Background",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 336,
+        "source_domain": "era.app"
+      },
+      {
+        "passage_id": "psg_e94f56f2ade0e0d5",
+        "source_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "[Direct] How to split rent with roommates fairly — Era",
+        "exact_text": "Skip to main content intelligent finance Sign in Get started free Sign in free HomeSolutionsGuidesPricing About ArticlesComparisonsHelp centerFAQ Help /Articles /How to split rent with roommates fairly Written by Era Team Product Published November 11, 2026 Updated November 12, 2026 Guide How to split rent with roommates fairly How to split rent with roommates fairly: equal, by room size or by income, with a worked example, plus the best split rent app and how to settle up from your bank. Start with EraConnect Era to your AI assistant On this page How do you split rent fairly between roommates? How do you split rent by room size? How do you split rent by income? Who pays the landlord, and who pays whom? What is the best split rent app? How do you split utilities, groceries and the deposit? Which Era template fits a shared apartment? How do you keep rent fair when roommates change? Sources Rent is the one bill that every roommate can calculate in their head, which is exactly why it causes the most arguments: an even split feels fair until someone realizes they pay the same for the closet-sized room. Mark Cuban, who shared a three-bedroom Dallas apartment with five roommates at 24, put the six-way split of its $2,388 rent at about $400 each, and he was the one on the floor. The good news is that there are only a few sensible ways to split rent, and once you pick one, a shared spa",
+        "content_hash": "286cf453bd3b7005c34595b8afe76b3a17bbe6e2ab8a67ba605a5bb29394939e",
+        "fetched_at": "2026-12-08T16:00:30.802567Z",
+        "relevance_score": 0.47,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "era.app"
+      },
+      {
+        "passage_id": "catalog_1adcc8db96665095a901ab85",
+        "source_url": "https://uk.trustpilot.com/review/www.enact.co.uk",
+        "title": "Trustpilot (Enact Conveyancing): I am currently in the middle of a…",
+        "exact_text": "I am currently in the middle of a… I am currently in the middle of a remortgage with Enact. I wish I had paid someone else to deal with my remortgage and had not be swayed by the free conveyancing through my mortgage provider. We will need to pay for some extra work they are having to do anyway so I should have maybe chosen my own.I am currently finding it very hard to get any communication from Enact and I am chasing them a couple of times a week. I have asked for a call back from my case worker a few times. My husband heard from them once but I’ve asked over the past few weeks and it feels like they are ignoring me. I have a shared equity to be settled in my remortgage and they are not communicating well with this company either. I have had to find out information from the shared equity company that should have been shared with me through Enact. This had delayed in paperwork being complete. They seem very overloaded with different jobs and not able to compete work at a fast speed. I wouldn’t recommend using them if you want to move fast and I’d assume this would really slow down the chain. Luckily we are not in a chain but we did have a deadline to pay back the shared equity. My shared equity company have now extended our finalisation date by another month so we don’t accrue interest. I believe everything had been in place to complete for the past few weeks but no communication from my case worker/ on the tracker since 28th August. I am now concerned this will not be finalised by the September date. It was always made clear to me that this process can be long. I’ve just been really upset with their lack of communication and clarity. I’m hoping I will hear from them soon and complete before my new deadline.Update: I did complete before my deadline and things progressed quickly after my trust pilot review.",
+        "content_hash": "4108387c9dc9976193de75db10a350c6adc0d11c29f002b5e03476af5e92c6ad",
+        "fetched_at": "2026-12-08T16:00:38.085732Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "psg_95676431cef2aeb5",
+        "source_url": "https://splitpay.com/rent",
+        "title": "[Direct] Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "g stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. FAQs How does Split Pay work for rent?Can I pay my landlord directly or only through my portal?How do I apply for Split Pay?How do I connect Split Pay to my building's portal?When is my second Split Pay payment due?Do landlords need to approve or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pa",
+        "content_hash": "aed07babf1b0298d2bbe5bc99b0ed7e68261c106fd569eb4fc6757ef797b518a",
+        "fetched_at": "2026-12-08T16:00:46.369103Z",
+        "relevance_score": 0.44,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_95676431cef2aeb5",
+        "source_url": "https://splitpay.com/rent",
+        "title": "[Direct] Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "g stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. FAQs How does Split Pay work for rent?Can I pay my landlord directly or only through my portal?How do I apply for Split Pay?How do I connect Split Pay to my building's portal?When is my second Split Pay payment due?Do landlords need to approve or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pa",
+        "content_hash": "aed07babf1b0298d2bbe5bc99b0ed7e68261c106fd569eb4fc6757ef797b518a",
+        "fetched_at": "2026-12-08T16:00:53.732405Z",
+        "relevance_score": 0.44,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "catalog_1adcc8db96665095a901ab85",
+        "source_url": "https://uk.trustpilot.com/review/www.enact.co.uk",
+        "title": "Trustpilot (Enact Conveyancing): I am currently in the middle of a…",
+        "exact_text": "I am currently in the middle of a… I am currently in the middle of a remortgage with Enact. I wish I had paid someone else to deal with my remortgage and had not be swayed by the free conveyancing through my mortgage provider. We will need to pay for some extra work they are having to do anyway so I should have maybe chosen my own.I am currently finding it very hard to get any communication from Enact and I am chasing them a couple of times a week. I have asked for a call back from my case worker a few times. My husband heard from them once but I’ve asked over the past few weeks and it feels like they are ignoring me. I have a shared equity to be settled in my remortgage and they are not communicating well with this company either. I have had to find out information from the shared equity company that should have been shared with me through Enact. This had delayed in paperwork being complete. They seem very overloaded with different jobs and not able to compete work at a fast speed. I wouldn’t recommend using them if you want to move fast and I’d assume this would really slow down the chain. Luckily we are not in a chain but we did have a deadline to pay back the shared equity. My shared equity company have now extended our finalisation date by another month so we don’t accrue interest. I believe everything had been in place to complete for the past few weeks but no communication from my case worker/ on the tracker since 28th August. I am now concerned this will not be finalised by the September date. It was always made clear to me that this process can be long. I’ve just been really upset with their lack of communication and clarity. I’m hoping I will hear from them soon and complete before my new deadline.Update: I did complete before my deadline and things progressed quickly after my trust pilot review.",
+        "content_hash": "4108387c9dc9976193de75db10a350c6adc0d11c29f002b5e03476af5e92c6ad",
+        "fetched_at": "2026-12-08T16:01:04.999521Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_a6f0680dc5abffc3",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "t into two equal payments. Easy to work with, and they work with resident portals. I use it myself, and I work in leasing — I recommend it to residents. JA J Alex This is the best rent split app out there. You’re supplied a routing/checking account for your portal that triggers Split Pay to deduct the first half with a small fee, and the second half two weeks later. T Taddy2.0 I love that they give you a virtual account so it doesn’t look like you’re paying from a third party. Everything stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.757033Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 345,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_5cb6945bbccbc9c9",
+        "source_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "How to split rent with roommates fairly — Era",
+        "exact_text": "ut the six-way split of its $2,388 rent at about $400 each, and he was the one on the floor. The good news is that there are only a few sensible ways to split rent, and once you pick one, a shared space in Era can keep the tally so nobody has to bring it up again. If you want to set that up as you read, create your free Era account and open a space for your place. How do you split rent fairly between roommates? Pick a rule before you argue about numbers. The usual choices are an equal split, a split by room size or features, or a split in proportion to income. Whichever you choose, agree on it in writing with everyone, apply it to the whole rent, and settle utilities and shared extras separately so the rent figure stays simple. An equal split works when the rooms are alike. A split by room size or features works when they are not, and a split by income suits housemates whose earnings differ a lot and who are happy to share that much. Mixing a rule for the room with a rule for the extras usually causes the fewest arguments. How do you split rent by room size? Give each room a share of the rent equal to its share of the total bedroom area, then adjust for features such as a private bathroom or a balcony. The arithmetic is short: divide each room's square footage by the total, and multiply that share by the rent. For a three-bedroom apartment with rent of $3,000, rooms of 180, 150",
+        "content_hash": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "fetched_at": "2026-12-08T16:00:14.763615Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 341,
+        "source_domain": "era.app"
+      },
+      {
+        "passage_id": "psg_865ee3f6b48a6bb0",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "ing my rent and avoiding late fees due to getting paid on random days during the month. A ANW911 I get paid twice a month and my first check used to be totally consumed with rent. Split Pay gave me the financial freedom to actually pay other bills on time without stressing about how to survive until my next check M M_BlackPearl238 This app helps with paycheck-to-paycheck life — I still enjoy my hard-earned money AND pay rent on time without the stress. SV Susan Vlcek They split your rent into two equal payments. Easy to work with, and they work with resident portals. I use it myself, and I work in leasing — I recommend it to residents. JA J Alex This is the best rent split app out there. You’re supplied a routing/checking account for your portal that triggers Split Pay to deduct the first half with a small fee, and the second half two weeks later. T Taddy2.0 I love that they give you a virtual account so it doesn’t look like you’re paying from a third party. Everything stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week t",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.754286Z",
+        "relevance_score": 0.32,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 334,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_5186f96b05446aea",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "ws down for the season! 10/10 recommend. R Rkl2016 This app has been a game changer for helping me pay rent and managing my other bills without having to sacrifice. B Bell_x0 Using this has helped tremendously with paying my rent and avoiding late fees due to getting paid on random days during the month. A ANW911 I get paid twice a month and my first check used to be totally consumed with rent. Split Pay gave me the financial freedom to actually pay other bills on time without stressing about how to survive until my next check M M_BlackPearl238 This app helps with paycheck-to-paycheck life — I still enjoy my hard-earned money AND pay rent on time without the stress. SV Susan Vlcek They split your rent into two equal payments. Easy to work with, and they work with resident portals. I use it myself, and I work in leasing — I recommend it to residents. JA J Alex This is the best rent split app out there. You’re supplied a routing/checking account for your portal that triggers Split Pay to deduct the first half with a small fee, and the second half two weeks later. T Taddy2.0 I love that they give you a virtual account so it doesn’t look like you’re paying from a third party. Everything stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time withou",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.759524Z",
+        "relevance_score": 0.32,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 331,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_ccabdcfb517a934b",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "Get started Sign In Get started Sign In Which bill would you like to split? Rent Mortgage Car payment Other Bills Coming soon Learn More Learn More How it works Safety & security About us Help & FAQs For Landlords Rent day, lighter. Your biggest bill shouldn't wipe out your month. Split Pay breaks rent into two payments on your schedule, so the 1st feels like any other day. Get started Help avoid late fees¹ No credit check² Cancel anytime 1st split payment $1,000 Monthly due date 2nd split payment $1,000 14 days later 4.7 Average rating 4.9 400K+ Downloads 4.9 100K+ Downloads Three steps. About three minutes. Add your rent Connect your accounts Get approved More cash, less pressure, every month. Keep more cash on hand A $2,000 rent payment doesn’t have to mean $2,000 gone on the 1st. Split it into two $1,000 payments, one when rent is due, one two weeks later. You keep more cash on hand for groceries, gas, and everything else. Never pay rent late Late rent can mean fees, awkward landlord texts, or a hit to your rental history. Split Pay sends your landlord the full amount on the due date — every time. You pay us back in two smaller pieces. More peace of mind Your biggest bill of the month, handled. Set it once and stop dreading the 1st. Breathing room is a feature, not a feeling. See what your rent looks like, split. Your rent (before) $2,000 Your rent (after) Monthly due date",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.751290Z",
+        "relevance_score": 0.31,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 343,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_c5cb31231a59f264",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "front. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. Y Yoshi3086 Split Pay already makes paying rent less painful — but a huge shoutout to Edward in customer service who went above and beyond. Give that man a raise. E Egg.with.legs No more shame asking for an extension. Split Pay lets me pay rent w/o stress and manage my other expenses at the same time. Getting approved was one of the best things that happened to me. S Sjboylan “Paying rent is now seamless and stress-free. It’s even helped my credit, which is something I’ve always struggled with. I highly recommend it.” A AlainLV Needed help with getting rent paid on time because my family had been in a bind since life keeps throwing stones. It allo",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.755285Z",
+        "relevance_score": 0.31,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 345,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_72e986dff03ee0a0",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "e month, handled. Set it once and stop dreading the 1st. Breathing room is a feature, not a feeling. See what your rent looks like, split. Your rent (before) $2,000 Your rent (after) Monthly due date $1,000.00* 14 days later $1,000.00 * Split Pay costs $0 per month Easy for you. Easy for your landlord. Split Pay works alongside your existing rent setup, not on top of it. Your landlord receives your full payment on time, the way they already accept it. Rent is due Your normal payment date arrives. Split Pay pays in full We cover the full amount to your landlord on time. You pay 2 installments Half now. Half two weeks later. How Split Pay works We pay your landlord or property manager in full on your rent due date. You pay us back in two installments — half now, half later. Your landlord sees one on-time rent payment. You get breathing room. Works with any landlord Big property management companies, small independent owners, co-ops, condo boards. If you pay rent, we can split it. We pay your landlord by bank transfer or through their tenant portal. What does my landlord see? Your landlord still gets paid in full, on time. There are no changes to how they receive payments. 4.9 Average rating Real renters. Real relief.³ Y Yoshi3086 Split Pay already makes paying rent less painful — but a huge shoutout to Edward in customer service who went above and beyond. Give that man a raise. E",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.752286Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 342,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_d796c843048b57fb",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "rating Real renters. Real relief.³ Y Yoshi3086 Split Pay already makes paying rent less painful — but a huge shoutout to Edward in customer service who went above and beyond. Give that man a raise. E Egg.with.legs No more shame asking for an extension. Split Pay lets me pay rent w/o stress and manage my other expenses at the same time. Getting approved was one of the best things that happened to me. S Sjboylan “Paying rent is now seamless and stress-free. It’s even helped my credit, which is something I’ve always struggled with. I highly recommend it.” A AlainLV Needed help with getting rent paid on time because my family had been in a bind since life keeps throwing stones. It allowed us to get groceries, gas etc in order to make it to the next payday. Thank you Split Pay! M Meliss53 Makes paying rent so stress free while also allowing you to build credit. If it weren’t for this app I would have found myself in a tough spot with paying my rent on time when my job slows down for the season! 10/10 recommend. R Rkl2016 This app has been a game changer for helping me pay rent and managing my other bills without having to sacrifice. B Bell_x0 Using this has helped tremendously with paying my rent and avoiding late fees due to getting paid on random days during the month. A ANW911 I get paid twice a month and my first check used to be totally consumed with rent. Split Pay gave me th",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.753306Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 335,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_6d8c10fba4905c38",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "ich is something I’ve always struggled with. I highly recommend it.” A AlainLV Needed help with getting rent paid on time because my family had been in a bind since life keeps throwing stones. It allowed us to get groceries, gas etc in order to make it to the next payday. Thank you Split Pay! M Meliss53 Makes paying rent so stress free while also allowing you to build credit. If it weren’t for this app I would have found myself in a tough spot with paying my rent on time when my job slows down for the season! 10/10 recommend. R Rkl2016 This app has been a game changer for helping me pay rent and managing my other bills without having to sacrifice. B Bell_x0 Using this has helped tremendously with paying my rent and avoiding late fees due to getting paid on random days during the month. A ANW911 I get paid twice a month and my first check used to be totally consumed with rent. Split Pay gave me the financial freedom to actually pay other bills on time without stressing about how to survive until my next check M M_BlackPearl238 This app helps with paycheck-to-paycheck life — I still enjoy my hard-earned money AND pay rent on time without the stress. SV Susan Vlcek They split your rent into two equal payments. Easy to work with, and they work with resident portals. I use it myself, and I work in leasing — I recommend it to residents. JA J Alex This is the best rent split app out t",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.756135Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 332,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_cb92c7d9ffb9de27",
+        "source_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "How to split rent with roommates fairly — Era",
+        "exact_text": "two instalments. Both split one tenant's own payments rather than dividing a rent between people. Use a notebook such as Splitwise for a one-off trip and a shared space for a home. If you are choosing between notebooks, Splitwise alternatives for couples and housemates compares them side by side. How do you split utilities, groceries and the deposit? Split each by what it is. Utilities and internet are usually divided equally between the people using them, groceries by who actually ate, and a deposit by the same share as the rent, so that it comes back in the same proportions when you move out. In Era you open the transaction and split it between the people it concerns, or between just the two of three roommates who ordered the takeout. The IOUs appear in a list where each person accepts or disputes theirs, and the Who owes whom view keeps a running total. For the full tour, read splitting bills? See who owes whom in one place. Which Era template fits a shared apartment? Start with the Flat share template, which puts who owes whom, spending by category, shared transactions and recent changes in one view. If it is mostly a running tally of IOUs between friends, use Bills and IOUs. Each template is previewed with your own figures before you add it, and it begins as a draft that only you can see. Add the lease to the same space and every roommate can open it, which saves the hunt",
+        "content_hash": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "fetched_at": "2026-12-08T16:00:14.765884Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 327,
+        "source_domain": "era.app"
+      },
+      {
+        "passage_id": "psg_a453e81e1133cef2",
+        "source_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "How to split rent with roommates fairly — Era",
+        "exact_text": "Each template is previewed with your own figures before you add it, and it begins as a draft that only you can see. Add the lease to the same space and every roommate can open it, which saves the hunt through someone's email when the landlord asks a question. The wider picture of a shared household is in a household money dashboard with AI. How do you keep rent fair when roommates change? Write the rule down once, and apply it again whenever someone moves in or out. A new roommate takes the room's share, anyone leaving stops sharing and leaves the space, and the history of who paid what stays in the ledger, so there is nothing to reconstruct from old messages. Era connects accounts across the US, the UK, Canada, France, Germany, Spain, and 40+ countries in all. Sources Business Insider on Mark Cuban's rent split, November 2026, and Entrepreneur's report of his post, 3 November 2026. Flex and Split Pay, checked 12 November 2026. Ready to put this into practice? Era brings your accounts together in one clear view, so you can follow this guide with your own numbers in front of you instead of an example. Start with EraConnect Era to your AI assistant Last updated November 12, 2026 Back to articles Keep reading Guide How to make Claude check your money every week How to make Claude check your money every week: set up a scheduled task with Era Context connected, so a weekly note on y",
+        "content_hash": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "fetched_at": "2026-12-08T16:00:14.766648Z",
+        "relevance_score": 0.25,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 331,
+        "source_domain": "era.app"
+      },
+      {
+        "passage_id": "psg_b6b7f6c375980a3d",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "pprove or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pay work with my building's payment portal?Is my bank info safe with Split Pay?Is Split Pay a loan? Rent day, lighter Set up your first split in under 3 minutes. No credit check², no contracts. Get Started 1. Timely payment depends on meeting eligibility requirements and successful scheduled payments. 2. Eligibility requirements apply. 3. Testimonials reflect individual customer experiences. Results may vary and are not guaranteed. Split your bills into two. Less stress, better timing. PRODUCT Rent Mortgage Car payment How it works Safety & security LEARN MORE About us Careers Help & FAQs Learn about Split Pay For property managers For landlords Reviews FOLLOW US LinkedIn Instagram YouTube TikTok Facebook Rent loans Rent now pay later Flexible rent payment Bimonthly mortgage payment Biweekly mortgage payment Biweekly car payment © 2026 Visible Ideas Inc.Terms of servicePrivacy policy Split Pay™ is a financial technology company, not a bank. Banking services are provided by Evolve Bank & Trust, Members FDIC. Improving your experience with cookies We use cookies to enhance your experience. Your privacy matters to us and we never sell your data. Learn more in our Privacy Policy. Accept",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.761513Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 317,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_5c864d8d43f7ad3a",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "ing late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. Y Yoshi3086 Split Pay already makes paying rent less painful — but a huge shoutout to Edward in customer service who went above and beyond. Give that man a raise. E Egg.with.legs No more shame asking for an extension. Split Pay lets me pay rent w/o stress and manage my other expenses at the same time. Getting approved was one of the best things that happened to me. S Sjboylan “Paying rent is now seamless and stress-free. It’s even helped my credit, which is something I’ve always struggled with. I highly recommend it.” A AlainLV Needed help with getting rent paid on time because my family had been in a bind since life keeps throwing stones. It allowed us to get groceries, gas etc in order to make it to the next payday. Thank you Split Pay! M Meliss53 Makes paying rent so stress free while also allowing you to build credit. If it weren’t for this app I would have found myself in a tough spot with paying my rent on time when my job slows down for the season! 10/10 recommend. R Rkl2016 This app has been a game changer for helping me pay rent and managing my other bills without having to sacrifice. B Bell_x0 Using this has helped tre",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.758361Z",
+        "relevance_score": 0.22,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 341,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_093d1399b6e2760a",
+        "source_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "How to split rent with roommates fairly — Era",
+        "exact_text": "athroom or a balcony. The arithmetic is short: divide each room's square footage by the total, and multiply that share by the rent. For a three-bedroom apartment with rent of $3,000, rooms of 180, 150 and 120 square feet add up to 450. The first room pays 40 percent, or $1,200, the second a third, or $1,000, and the third about 27 percent, or $800. If the largest room also has the bathroom, add a few percent to it and take the same amount off the others. How do you split rent by income? Add up everyone's income, work out each person's share of the total, and apply that share to the rent. It is the fairest rule when incomes differ widely, and it is also the one that needs the most trust, because everybody has to be willing to say what they earn. If two roommates earn $6,000 and $4,000 a month, they cover 60 and 40 percent of a $2,000 rent, which is $1,200 and $800. A common compromise is to split by room size and let anyone who earns much less pay a little less, which keeps the rule simple and the conversation short. Who pays the landlord, and who pays whom? Usually one person pays the landlord in full, and the others pay that person their share. Keep that arrangement the same every month so nobody has to ask, and check your lease for whose name it is in, because the person who pays is not always the person the landlord relies on. In Era the rent leaves the paying roommate's acc",
+        "content_hash": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "fetched_at": "2026-12-08T16:00:14.764436Z",
+        "relevance_score": 0.16,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 351,
+        "source_domain": "era.app"
+      },
+      {
+        "passage_id": "psg_72fef4f29e20fedc",
+        "source_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "How to split rent with roommates fairly — Era",
+        "exact_text": "to articles Keep reading Guide How to make Claude check your money every week How to make Claude check your money every week: set up a scheduled task with Era Context connected, so a weekly note on your spending is waiting for you. Read article Guide My bank isn't listed: other ways to add it Bank not listed in Era? Try another route on the Connect an account screen, import a CSV into a manual account, or upload a statement to your library. Read article Guide My bank says connected but Era shows no accounts Bank connected but no accounts showing in Era? See what a connection that didn't finish looks like, then disconnect and reconnect, or try another route. Read article Era Financial Advisors LLC is an SEC-registered investment adviser (CRD #334404). Registration does not imply a certain level of skill or training. Investment advisory services are discretionary and AI-assisted; they are not a substitute for personalized financial advice. Brokerage and custodial services are provided by Alpaca Securities LLC, a separate entity and member of FINRA/SIPC. Era Thesis and Era Agency accounts are currently available to US residents only; Era Context connects accounts across the US, the UK, Canada, France, Germany, Spain, and 40+ countries in all. Nothing on this website is an offer or solicitation to buy or sell securities. Past performance does not guarantee future results. Please r",
+        "content_hash": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "fetched_at": "2026-12-08T16:00:14.767375Z",
+        "relevance_score": 0.15,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 321,
+        "source_domain": "era.app"
+      },
+      {
+        "passage_id": "psg_b9b6073552cc14bb",
+        "source_url": "https://splitpay.com/rent",
+        "title": "Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "exact_text": "Trust, Members FDIC. Improving your experience with cookies We use cookies to enhance your experience. Your privacy matters to us and we never sell your data. Learn more in our Privacy Policy. Accept Decline",
+        "content_hash": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "fetched_at": "2026-12-08T16:00:14.761743Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 47,
+        "source_domain": "splitpay.com"
+      },
+      {
+        "passage_id": "psg_cb5f8bf1b7b777ce",
+        "source_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "How to split rent with roommates fairly — Era",
+        "exact_text": "K, Canada, France, Germany, Spain, and 40+ countries in all. Nothing on this website is an offer or solicitation to buy or sell securities. Past performance does not guarantee future results. Please review our Form ADV and Form CRS before investing. Guides ArticlesComparisonsHelp centerFAQWhat's newSupport Developers Developer overviewAPI documentationMCP server About AboutReferralsAffiliate program Legal Terms of servicePrivacy policy Connect XLinkedInTikTokRedditInstagram era© 2026 Tinwell Labs Inc. DBA Era 🇺🇸English Choose your country and language 🇺🇸United States EnglishSelectedEspañol 🇬🇧United Kingdom English 🇨🇦Canada EnglishFrançais 🇧🇷Brazil Português 🇯🇵Japan 日本語 🇰🇷South Korea 한국어 🇮🇳India हिन्दी 🇸🇬Singapore English 🇩🇪Germany Deutsch 🇪🇸Spain Español 🇫🇷France Français 🇮🇹Italy Italiano 🇳🇱Netherlands Nederlands",
+        "content_hash": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "fetched_at": "2026-12-08T16:00:14.767890Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 183,
+        "source_domain": "era.app"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "A housemate moves out mid-cycle. Direct consequence: The app fails to adjust the billing cycle",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "The app attempts to calculate the new rent split. Direct consequence: The app produces an incorrect calculation",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fail to report changes in utility usage. Direct consequence: Incorrect rent splits",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Fail to report changes in tenancy status. Direct consequence: Incorrect rent splits",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Receives an unexpectedly high or low bill split calculation from the app.. Direct consequence: Becomes skeptical of the app's accuracy.",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Variation in utility usage occurs. Direct consequence: App's calculation algorithm is unable to accurately split the bill",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Fails to account for variable utility costs. Direct consequence: Incorrect split amounts are generated",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Tenancy change occurs mid-cycle. Direct consequence: App fails to update tenancy status",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Utility usage changes are not tracked. Direct consequence: Incorrect utility cost allocations",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_6",
+        "step_number": 1,
+        "claim": "Manual updates are required for tenancy changes and utility usage. Direct consequence: Increased administrative burden",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_7",
+        "step_number": 1,
+        "claim": "Variation in tenancy or utility usage occurs. Direct consequence: Housemate is unsure of their payment obligations",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_7",
+        "step_number": 2,
+        "claim": "Housemate attempts to use the app to understand their payment obligations. Direct consequence: Housemate finds the app difficult to navigate or understand",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_1",
+        "step_number": 3,
+        "claim": "A housemate notices the incorrect bill. Direct consequence: The housemate disputes the bill",
+        "passage_id": "psg_e94f56f2ade0e0d5",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention a housemate noticing an incorrect bill or disputing it."
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Experiences difficulties in getting clarification or support from the app or its developers regarding the calculation.. Direct consequence: Feels ignored or undervalued.",
+        "passage_id": "catalog_1adcc8db96665095a901ab85",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses difficulties with communication from Enact, but it does not mention an app or its developers, so it does not directly support or contradict the claim."
+      },
+      {
+        "trajectory_id": "b50_23_rent_split_prism_trajectory_8",
+        "step_number": 1,
+        "claim": "Housemate relies on the app for payment reminders and instructions. Direct consequence: Housemate experiences poor communication or lack of clarity from the app",
+        "passage_id": "catalog_1adcc8db96665095a901ab85",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses poor communication from Enact, but it does not mention an app providing payment reminders or instructions, so it does not directly support or contradict the claim."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 2,
+    "analogous_evidence_count": 6,
+    "pool_queries": [
+      {
+        "query": "Shared Rent Splitter The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter Housemates will consistently and accurately report changes in their utility usage and tenancy status.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter Housemates will trust the app to correctly calculate their share of the rent and utilities, even when the amounts vary significantly from month to month.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter The app can accurately calculate rent and utility splits when there are variations in utility usage from month to month.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter The app has a robust system for tracking and updating tenancy status and utility usage changes.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Rent Splitter Housemates will be able to easily navigate the app and understand their payment obligations, despite potential variations in tenancy and utility usage.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_fb2bb283fd063b16947a97d4",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B09BKNFXVL",
+        "title_or_context": "Swingline Optima Handles the Big Stapling Jobs, Most of the Time",
+        "content": "Stapling is still a necessity in the office and often in the home, but most staplers cannot handle very many sheets of paper and require too hard/swift of a push to get the stapler to work properly. For these purposes, an electric stapler does the trick and the Swingline Optima Stapler is one worth considering when you need to staple lots of paper with little effort.<br /><br />I use staplers in the home, but I use them even more at work and my greatest frustration with regular staplers is that they cannot staple a thick stack of papers. You might be able to make it work, with a really hard, fast push, but mechanical staplers are just not made for this type of task. With the Swingline Optima, the staples are delivered quietly and with little more than a touch. They easily push their way through a large stack of paper and I have found that I no longer need binder clips like I once did. This stapler can attach where my mechanical one could not, so the binder clips can be saved for other uses.<br /><br />This stapler is larger and heavier than most and it does take up more desk space. It has a nice appearance and it does work in most instances. I have, however, had a few problems and one is with staple jams. Not all standard staples work and I don’t like that the manufacturer claims they will work BUT guarantees smooth operation only with the recommended optima staples. Still, the jams are not that frequent to really matter, at least not for me. I can staple twenty times in a row and have only one mishap, so I suppose that isn’t too bad.<br /><br />Stapling will be around as long as paper is around and it is nice to have an electric stapler capable of fastening a large stack of paper with a light touch. I have never put this stapler to the test by attempting to staple 45 sheets, but I have used upward of 30 with satisfactory results. It’s a good product, but it does have some issues and unless one really needs the power of an electric stapler, it may not be worth it. I’m going to give it the middle rating of 3 stars, as I feel it has its share of pros and cons.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "bb7b31904aae76d6",
+        "harvested_at": "2026-11-16T13:59:41.326089Z"
+      },
+      {
+        "id": "psg_e94f56f2ade0e0d5",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title_or_context": "[Direct] How to split rent with roommates fairly — Era",
+        "content": "Skip to main content intelligent finance Sign in Get started free Sign in free HomeSolutionsGuidesPricing About ArticlesComparisonsHelp centerFAQ Help /Articles /How to split rent with roommates fairly Written by Era Team Product Published November 11, 2026 Updated November 12, 2026 Guide How to split rent with roommates fairly How to split rent with roommates fairly: equal, by room size or by income, with a worked example, plus the best split rent app and how to settle up from your bank. Start with EraConnect Era to your AI assistant On this page How do you split rent fairly between roommates? How do you split rent by room size? How do you split rent by income? Who pays the landlord, and who pays whom? What is the best split rent app? How do you split utilities, groceries and the deposit? Which Era template fits a shared apartment? How do you keep rent fair when roommates change? Sources Rent is the one bill that every roommate can calculate in their head, which is exactly why it causes the most arguments: an even split feels fair until someone realizes they pay the same for the closet-sized room. Mark Cuban, who shared a three-bedroom Dallas apartment with five roommates at 24, put the six-way split of its $2,388 rent at about $400 each, and he was the one on the floor. The good news is that there are only a few sensible ways to split rent, and once you pick one, a shared spa",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.47,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "324e014a932e6dcc",
+        "harvested_at": "2026-12-08T16:00:14.767989Z"
+      },
+      {
+        "id": "catalog_1adcc8db96665095a901ab85",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/www.enact.co.uk",
+        "title_or_context": "Trustpilot (Enact Conveyancing): I am currently in the middle of a…",
+        "content": "I am currently in the middle of a… I am currently in the middle of a remortgage with Enact. I wish I had paid someone else to deal with my remortgage and had not be swayed by the free conveyancing through my mortgage provider. We will need to pay for some extra work they are having to do anyway so I should have maybe chosen my own.I am currently finding it very hard to get any communication from Enact and I am chasing them a couple of times a week. I have asked for a call back from my case worker a few times. My husband heard from them once but I’ve asked over the past few weeks and it feels like they are ignoring me. I have a shared equity to be settled in my remortgage and they are not communicating well with this company either. I have had to find out information from the shared equity company that should have been shared with me through Enact. This had delayed in paperwork being complete. They seem very overloaded with different jobs and not able to compete work at a fast speed. I wouldn’t recommend using them if you want to move fast and I’d assume this would really slow down the chain. Luckily we are not in a chain but we did have a deadline to pay back the shared equity. My shared equity company have now extended our finalisation date by another month so we don’t accrue interest. I believe everything had been in place to complete for the past few weeks but no communication from my case worker/ on the tracker since 28th August. I am now concerned this will not be finalised by the September date. It was always made clear to me that this process can be long. I’ve just been really upset with their lack of communication and clarity. I’m hoping I will hear from them soon and complete before my new deadline.Update: I did complete before my deadline and things progressed quickly after my trust pilot review.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "5e288b7174a98d0e",
+        "harvested_at": "2026-11-16T14:01:48.910503Z"
+      },
+      {
+        "id": "psg_95676431cef2aeb5",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://splitpay.com/rent",
+        "title_or_context": "[Direct] Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "content": "g stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. FAQs How does Split Pay work for rent?Can I pay my landlord directly or only through my portal?How do I apply for Split Pay?How do I connect Split Pay to my building's portal?When is my second Split Pay payment due?Do landlords need to approve or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pa",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.44,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "db33ae3adc7c9ace",
+        "harvested_at": "2026-12-08T16:00:14.768044Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_e94f56f2ade0e0d5",
+        "query": "roommate rent split apps mid-cycle changes complaints or reviews",
+        "requested_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "[Direct] How to split rent with roommates fairly — Era",
+        "excerpt": "Skip to main content intelligent finance Sign in Get started free Sign in free HomeSolutionsGuidesPricing About ArticlesComparisonsHelp centerFAQ Help /Articles /How to split rent with roommates fairly Written by Era Team Product Published November 11, 2026 Updated November 12, 2026 Guide How to split rent with roommates fairly How to split rent with roommates fairly: equal, by room size or by income, with a worked example, plus the best split rent app and how to settle up from your bank. Start with EraConnect Era to your AI assistant On this page How do you split rent fairly between roommates? How do you split rent by room size? How do you split rent by income? Who pays the landlord, and who pays whom? What is the best split rent app? How do you split utilities, groceries and the deposit? Which Era template fits a shared apartment? How do you keep rent fair when roommates change? Sources Rent is the one bill that every roommate can calculate in their head, which is exactly why it causes the most arguments: an even split feels fair until someone realizes they pay the same for the closet-sized room. Mark Cuban, who shared a three-bedroom Dallas apartment with five roommates at 24, put the six-way split of its $2,388 rent at about $400 each, and he was the one on the floor. The good news is that there are only a few sensible ways to split rent, and once you pick one, a shared spa",
+        "fetched_at": "2026-12-08T16:00:14.762789+00:00",
+        "text_sha256": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_95676431cef2aeb5",
+        "query": "roommate rent split apps mid-cycle changes complaints or reviews",
+        "requested_url": "https://splitpay.com/rent",
+        "url": "https://splitpay.com/rent",
+        "title": "[Direct] Split Your Rent in Two - The Rent App Is Now Split Pay",
+        "excerpt": "g stays seamless with my landlord. JS John Surrency Great app — helps tremendously. Always on time, and I can pay between both checks each month. G guyseattle Split Pay lets me pay rent on time without paying it all upfront. I have more money left after rent, and I’m building credit at the same time. J jayflow562334 My credit is fair and I have a solid job, but sometimes life happens and I just need an extra week to cover rent. The app approved me for a high amount — and it beats paying a $75 late fee. T TheLois70 Split Pay has made paying rent stress-free. I’m able to manage my monthly bills much better since using it. OF Olga Flores Split Pay means I don’t worry about rent being paid on time or paying late fees if I don’t have all the money. It’s really made my life easier. G Geo1084 Y’all are truly a lifesaver!! My rent all-in nearly a third of my monthly income. Splitting it in half leaves me a buffer to live on and put a little money away too. FAQs How does Split Pay work for rent?Can I pay my landlord directly or only through my portal?How do I apply for Split Pay?How do I connect Split Pay to my building's portal?When is my second Split Pay payment due?Do landlords need to approve or sign up for Split Pay?Are there fees for using Split Pay on rent?Does Split Pay help me build credit with my rent?Will Split Pay keep me from getting hit with late fees on rent?Does Split Pa",
+        "fetched_at": "2026-12-08T16:00:14.760581+00:00",
+        "text_sha256": "3cc4a26367ef57f745ecb98865c4a8367a83c380044eb4faf92917e74c41e0a1",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_51243be752ebd4ac",
+        "query": "roommate rent split apps mid-cycle changes complaints or reviews",
+        "requested_url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "url": "https://era.app/articles/how-to-split-rent-with-roommates/",
+        "title": "[Background] How to split rent with roommates fairly — Era",
+        "excerpt": "month so nobody has to ask, and check your lease for whose name it is in, because the person who pays is not always the person the landlord relies on. In Era the rent leaves the paying roommate's account, shows up in the shared space and is split by the rule you chose, so each person can see what they owe and to whom. When a roommate sends their share by Venmo, Zelle or a bank transfer, Era sees the payment in the bank feed and suggests the match that settles it. You confirm it yourself, or ask your assistant to. The walk-through is in settle up with Venmo, Zelle or PayPal in Era. What is the best split rent app? It depends on which split you mean. Flex and Split Pay divide one tenant's rent into two payments across the month, and they pay the landlord in full. Splitwise, Tricount and Era divide a rent between roommates, and Era does it from the bank accounts they share, so rent and utilities arrive without anyone typing them in. Searching for a split rent app mostly turns up the first kind, which is a payment product: Flex says it pays your landlord upfront and you split your own rent in two, and Split Pay says it pays the landlord in full on the due date while you pay it back in two instalments. Both split one tenant's own payments rather than dividing a rent between people. Use a notebook such as Splitwise for a one-off trip and a shared space for a home. If you are choosin",
+        "fetched_at": "2026-12-08T16:00:14.765201+00:00",
+        "text_sha256": "6bf5d865dfd5c3561bbdf893483fe92bb45d3860acd889c7172dc06db62ade78",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Background"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "roommate rent split apps mid-cycle changes complaints or reviews",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "roommate rent split apps mid-cycle tenant change issues or complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The app can handle mid-cycle tenancy changes without disrupting the billing cycle or causing incorrect calculations. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

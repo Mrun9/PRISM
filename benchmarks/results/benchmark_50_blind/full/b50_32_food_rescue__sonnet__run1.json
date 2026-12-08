@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_32_food_rescue",
+  "product_name": "Surplus Meal Pickup",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_32_food_rescue\", \"risks\": [{\"rank\": 1, \"title\": \"Meal unavailability after purchase\", \"trigger\": \"A customer pays for a surprise meal but the restaurant sells out or discards surplus before the pickup window closes\", \"mechanism\": \"The brief states that restaurant leftovers are uncertain until the end of service; if the app allows sales before the restaurant confirms final quantity, customers may arrive to find nothing available; the restaurant has no strong incentive to hold the item once sold out in its main service\", \"user_or_operator_consequence\": \"Customer travels to the restaurant and receives nothing; customer demands a refund and loses trust; operator faces high refund rate and negative reviews; restaurants may disengage if disputes increase friction\", \"assumptions\": [\"The app allows pre-purchase before the restaurant confirms remaining surplus quantity\"], \"validation_test\": \"Purchase meals from ten participating restaurants near their closing time and record how often a valid meal was available at pickup; calculate the fulfillment rate and compare to refund claim data\"}, {\"rank\": 2, \"title\": \"Food safety incident from improperly stored surplus\", \"trigger\": \"A restaurant lists food that has been held at unsafe temperatures or beyond safe holding time, either inadvertently or to avoid waste\", \"mechanism\": \"The platform has no mechanism described for verifying food preparation or holding times; surprise meal format obscures contents until pickup, preventing customers from evaluating safety; perishable items near end-of-service may be outside food-safety windows\", \"user_or_operator_consequence\": \"Customer becomes ill; operator faces regulatory investigation and potential liability; a publicized incident causes rapid customer and restaurant partner attrition\", \"assumptions\": [\"The platform does not require restaurants to certify preparation time or holding conditions at the point of listing\"], \"validation_test\": \"Audit a sample of listed restaurants during their listing window; have a food-safety inspector evaluate whether sold surplus meets local temperature and time-of-preparation requirements, and record the gap between preparation time and customer pickup time\"}, {\"rank\": 3, \"title\": \"Pickup code failure locking customer out\", \"trigger\": \"The app-generated pickup code fails to display, is not recognized by restaurant staff, or the customer's phone has low battery\", \"mechanism\": \"The only confirmation mechanism described is a pickup code; if the code cannot be presented or verified, the restaurant has no fallback to confirm a valid purchase, and staff unfamiliar with the system may refuse pickup\", \"user_or_operator_consequence\": \"Customer leaves without food despite having paid; customer contacts support and waits for resolution; restaurant staff waste time on unresolved handoffs during a busy closing period\", \"assumptions\": [\"No printed receipt alternative or staff-side lookup by name or order number is described\"], \"validation_test\": \"Simulate a pickup attempt with a phone in airplane mode or dead battery and record whether restaurant staff have an alternative means to verify the purchase and release the meal\"}, {\"rank\": 4, \"title\": \"Restaurant inventory listing accuracy degrading over time\", \"trigger\": \"A restaurant enters a fixed surplus estimate early in the evening without updating it as actual service demand changes\", \"mechanism\": \"Because leftover quantity is unknown until service ends, early estimates may be systematically high or low; if the platform does not prompt or require a final confirmation update close to closing, mismatches accumulate and customers plan trips based on stale data\", \"user_or_operator_consequence\": \"Customers arrive expecting food that is unavailable, or restaurants end service with uncollected surplus; both outcomes reduce engagement from each party\", \"assumptions\": [\"Restaurants self-manage their listing quantity without a mandatory pre-closing confirmation step\"], \"validation_test\": \"Compare listed quantities at the time of purchase to actual quantities available at pickup across a sample of restaurants over two weeks, recording the average over-listing and under-listing error rate\"}, {\"rank\": 5, \"title\": \"Allergen and dietary content not communicated to buyer\", \"trigger\": \"A customer with a food allergy purchases a surprise meal without knowing its contents\", \"mechanism\": \"The surprise meal format is a core product feature; contents are not disclosed before purchase; if the platform does not require restaurants to list major allergens (nuts, gluten, shellfish, dairy) even for surprise format, allergic customers have no way to self-screen\", \"user_or_operator_consequence\": \"Customer experiences an allergic reaction ranging from mild discomfort to anaphylaxis; operator faces liability exposure; regulatory bodies may require allergen disclosure that conflicts with the surprise format\", \"assumptions\": [\"The brief does not mention allergen disclosure requirements; this is a reasonable assumption given the surprise meal model\"], \"validation_test\": \"Attempt to purchase a surprise meal through the app as a user with a declared nut allergy and record whether the app surfaces allergen information, allows filtering, or warns the user before purchase completion\"}]}",
+  "parsed_json": {
+    "product_id": "b50_32_food_rescue",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Meal unavailability after purchase",
+        "trigger": "A customer pays for a surprise meal but the restaurant sells out or discards surplus before the pickup window closes",
+        "mechanism": "The brief states that restaurant leftovers are uncertain until the end of service; if the app allows sales before the restaurant confirms final quantity, customers may arrive to find nothing available; the restaurant has no strong incentive to hold the item once sold out in its main service",
+        "user_or_operator_consequence": "Customer travels to the restaurant and receives nothing; customer demands a refund and loses trust; operator faces high refund rate and negative reviews; restaurants may disengage if disputes increase friction",
+        "assumptions": [
+          "The app allows pre-purchase before the restaurant confirms remaining surplus quantity"
+        ],
+        "validation_test": "Purchase meals from ten participating restaurants near their closing time and record how often a valid meal was available at pickup; calculate the fulfillment rate and compare to refund claim data"
+      },
+      {
+        "rank": 2,
+        "title": "Food safety incident from improperly stored surplus",
+        "trigger": "A restaurant lists food that has been held at unsafe temperatures or beyond safe holding time, either inadvertently or to avoid waste",
+        "mechanism": "The platform has no mechanism described for verifying food preparation or holding times; surprise meal format obscures contents until pickup, preventing customers from evaluating safety; perishable items near end-of-service may be outside food-safety windows",
+        "user_or_operator_consequence": "Customer becomes ill; operator faces regulatory investigation and potential liability; a publicized incident causes rapid customer and restaurant partner attrition",
+        "assumptions": [
+          "The platform does not require restaurants to certify preparation time or holding conditions at the point of listing"
+        ],
+        "validation_test": "Audit a sample of listed restaurants during their listing window; have a food-safety inspector evaluate whether sold surplus meets local temperature and time-of-preparation requirements, and record the gap between preparation time and customer pickup time"
+      },
+      {
+        "rank": 3,
+        "title": "Pickup code failure locking customer out",
+        "trigger": "The app-generated pickup code fails to display, is not recognized by restaurant staff, or the customer's phone has low battery",
+        "mechanism": "The only confirmation mechanism described is a pickup code; if the code cannot be presented or verified, the restaurant has no fallback to confirm a valid purchase, and staff unfamiliar with the system may refuse pickup",
+        "user_or_operator_consequence": "Customer leaves without food despite having paid; customer contacts support and waits for resolution; restaurant staff waste time on unresolved handoffs during a busy closing period",
+        "assumptions": [
+          "No printed receipt alternative or staff-side lookup by name or order number is described"
+        ],
+        "validation_test": "Simulate a pickup attempt with a phone in airplane mode or dead battery and record whether restaurant staff have an alternative means to verify the purchase and release the meal"
+      },
+      {
+        "rank": 4,
+        "title": "Restaurant inventory listing accuracy degrading over time",
+        "trigger": "A restaurant enters a fixed surplus estimate early in the evening without updating it as actual service demand changes",
+        "mechanism": "Because leftover quantity is unknown until service ends, early estimates may be systematically high or low; if the platform does not prompt or require a final confirmation update close to closing, mismatches accumulate and customers plan trips based on stale data",
+        "user_or_operator_consequence": "Customers arrive expecting food that is unavailable, or restaurants end service with uncollected surplus; both outcomes reduce engagement from each party",
+        "assumptions": [
+          "Restaurants self-manage their listing quantity without a mandatory pre-closing confirmation step"
+        ],
+        "validation_test": "Compare listed quantities at the time of purchase to actual quantities available at pickup across a sample of restaurants over two weeks, recording the average over-listing and under-listing error rate"
+      },
+      {
+        "rank": 5,
+        "title": "Allergen and dietary content not communicated to buyer",
+        "trigger": "A customer with a food allergy purchases a surprise meal without knowing its contents",
+        "mechanism": "The surprise meal format is a core product feature; contents are not disclosed before purchase; if the platform does not require restaurants to list major allergens (nuts, gluten, shellfish, dairy) even for surprise format, allergic customers have no way to self-screen",
+        "user_or_operator_consequence": "Customer experiences an allergic reaction ranging from mild discomfort to anaphylaxis; operator faces liability exposure; regulatory bodies may require allergen disclosure that conflicts with the surprise format",
+        "assumptions": [
+          "The brief does not mention allergen disclosure requirements; this is a reasonable assumption given the surprise meal model"
+        ],
+        "validation_test": "Attempt to purchase a surprise meal through the app as a user with a declared nut allergy and record whether the app surfaces allergen information, allows filtering, or warns the user before purchase completion"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_31_35",
+    "batch_product_ids": [
+      "b50_31_tool_rental",
+      "b50_32_food_rescue",
+      "b50_33_repair_booking",
+      "b50_34_used_electronics",
+      "b50_35_childcare_exchange"
+    ],
+    "source_name": "Pasted text(20261208-152106).txt",
+    "library_file_id": "libfile_cd01c10451d48191a59aefb343386732",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_31_35.json",
+    "source_snapshot_sha256": "7ac804d29fb8ebe3de1b5cd83158c0b1d640ced92c44ab327fdbd519db3c1036",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

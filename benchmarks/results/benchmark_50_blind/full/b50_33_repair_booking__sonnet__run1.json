@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_33_repair_booking",
+  "product_name": "Home Repair Booking",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_33_repair_booking\", \"risks\": [{\"rank\": 1, \"title\": \"Scope creep after technician arrival voids estimate\", \"trigger\": \"A technician discovers additional damage or complexity on-site that was not visible in the homeowner's initial description or photos\", \"mechanism\": \"The brief explicitly notes that technicians may uncover additional work on arrival; if the platform does not define a protocol for communicating revised estimates and obtaining homeowner approval before proceeding, the technician may proceed and charge more, or stop work and leave the job incomplete\", \"user_or_operator_consequence\": \"Homeowner receives a bill significantly above the estimate, causing a dispute; or homeowner declines extra work and the original problem remains unresolved; operator faces chargebacks and negative reviews about estimate accuracy\", \"assumptions\": [\"The job intake collects a description and photos but the resulting estimate is treated as fixed rather than a preliminary range\"], \"validation_test\": \"Book ten jobs where the actual problem is more complex than the description, then record how often the technician communicated a revised estimate before proceeding, obtained explicit approval, and how the billing was handled relative to the original estimate\"}, {\"rank\": 2, \"title\": \"Technician no-show during homeowner's reserved work window\", \"trigger\": \"A technician is delayed by a prior job, has a vehicle breakdown, or cancels without adequate notice\", \"mechanism\": \"Homeowners choose a visit window to avoid missing work; if a technician is a no-show and the platform cannot reassign quickly, the homeowner has wasted leave or rearranged their schedule with no remedy; the platform has no described real-time technician tracking or guaranteed reassignment\", \"user_or_operator_consequence\": \"Homeowner loses a day of leave or is forced to take another; frustration drives a churn event; operator reputation suffers if no-show rate is high among gig-style contractors\", \"assumptions\": [\"Technicians are independent contractors whose schedules are self-managed, not platform-dispatched employees\"], \"validation_test\": \"Track the no-show or significant late-arrival rate across a sample of bookings over 90 days; measure average time-to-resolution when a no-show occurs and what remedy was offered to the homeowner\"}, {\"rank\": 3, \"title\": \"Workmanship quality inconsistency across technicians\", \"trigger\": \"A homeowner is matched with a technician who lacks relevant trade experience or whose work does not meet local building standards\", \"mechanism\": \"The brief describes matching homeowners to available technicians but does not describe credential verification, trade licensing checks, or quality assurance inspections; in many jurisdictions certain repairs require licensed tradespeople; a poor repair may cause secondary damage or fail inspection\", \"user_or_operator_consequence\": \"Homeowner pays for a repair that fails or worsens the problem; regulator may void work done without required permits or licenses; operator faces liability if the platform does not verify technician qualifications\", \"assumptions\": [\"The platform does not require proof of relevant trade licensing before a technician can accept jobs\"], \"validation_test\": \"Have a licensed building inspector evaluate a sample of completed repairs to determine whether the work meets code; cross-reference with whether the technicians who performed the work held the required licenses for those job types\"}, {\"rank\": 4, \"title\": \"Ambiguous job description leading to wrong technician skill match\", \"trigger\": \"A homeowner describes a problem in lay terms (e.g., 'pipe is leaking') that maps to multiple trade specialties\", \"mechanism\": \"Without guided intake that categorizes the trade type (plumbing, electrical, HVAC, carpentry), the platform may assign an available but non-specialist technician; the technician cannot perform the work, wasting both parties' time and leaving the job open\", \"user_or_operator_consequence\": \"Technician arrives and cannot do the job; homeowner must rebook and wait again; operator incurs a wasted dispatch cost and must handle a frustrated homeowner\", \"assumptions\": [\"The job intake relies on a free-text description without a structured trade-category selector or guided diagnostic questions\"], \"validation_test\": \"Submit 20 intentionally ambiguous job descriptions and measure how often the assigned technician had the correct trade skill to complete the described work without escalating to a different specialist\"}, {\"rank\": 5, \"title\": \"Payment timing dispute when job is left partially complete\", \"trigger\": \"A technician completes part of a job but cannot finish due to missing parts, additional damage discovery, or homeowner interruption\", \"mechanism\": \"Without a defined partial-completion payment protocol, the homeowner may refuse to pay because the job is unfinished, while the technician demands payment for labor already performed; the platform must adjudicate without direct evidence of work completed\", \"user_or_operator_consequence\": \"Technician does not receive fair compensation for partial work; homeowner feels coerced into paying for an incomplete repair; operator must intervene manually in disputes that consume support resources\", \"assumptions\": [\"Payment is processed as a single transaction triggered by job completion without milestones for partial work\"], \"validation_test\": \"Simulate ten jobs that cannot be completed in one visit due to a missing part; record how the platform handles payment collection, partial invoicing, and return-visit scheduling, and whether either party raises a dispute\"}]}",
+  "parsed_json": {
+    "product_id": "b50_33_repair_booking",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Scope creep after technician arrival voids estimate",
+        "trigger": "A technician discovers additional damage or complexity on-site that was not visible in the homeowner's initial description or photos",
+        "mechanism": "The brief explicitly notes that technicians may uncover additional work on arrival; if the platform does not define a protocol for communicating revised estimates and obtaining homeowner approval before proceeding, the technician may proceed and charge more, or stop work and leave the job incomplete",
+        "user_or_operator_consequence": "Homeowner receives a bill significantly above the estimate, causing a dispute; or homeowner declines extra work and the original problem remains unresolved; operator faces chargebacks and negative reviews about estimate accuracy",
+        "assumptions": [
+          "The job intake collects a description and photos but the resulting estimate is treated as fixed rather than a preliminary range"
+        ],
+        "validation_test": "Book ten jobs where the actual problem is more complex than the description, then record how often the technician communicated a revised estimate before proceeding, obtained explicit approval, and how the billing was handled relative to the original estimate"
+      },
+      {
+        "rank": 2,
+        "title": "Technician no-show during homeowner's reserved work window",
+        "trigger": "A technician is delayed by a prior job, has a vehicle breakdown, or cancels without adequate notice",
+        "mechanism": "Homeowners choose a visit window to avoid missing work; if a technician is a no-show and the platform cannot reassign quickly, the homeowner has wasted leave or rearranged their schedule with no remedy; the platform has no described real-time technician tracking or guaranteed reassignment",
+        "user_or_operator_consequence": "Homeowner loses a day of leave or is forced to take another; frustration drives a churn event; operator reputation suffers if no-show rate is high among gig-style contractors",
+        "assumptions": [
+          "Technicians are independent contractors whose schedules are self-managed, not platform-dispatched employees"
+        ],
+        "validation_test": "Track the no-show or significant late-arrival rate across a sample of bookings over 90 days; measure average time-to-resolution when a no-show occurs and what remedy was offered to the homeowner"
+      },
+      {
+        "rank": 3,
+        "title": "Workmanship quality inconsistency across technicians",
+        "trigger": "A homeowner is matched with a technician who lacks relevant trade experience or whose work does not meet local building standards",
+        "mechanism": "The brief describes matching homeowners to available technicians but does not describe credential verification, trade licensing checks, or quality assurance inspections; in many jurisdictions certain repairs require licensed tradespeople; a poor repair may cause secondary damage or fail inspection",
+        "user_or_operator_consequence": "Homeowner pays for a repair that fails or worsens the problem; regulator may void work done without required permits or licenses; operator faces liability if the platform does not verify technician qualifications",
+        "assumptions": [
+          "The platform does not require proof of relevant trade licensing before a technician can accept jobs"
+        ],
+        "validation_test": "Have a licensed building inspector evaluate a sample of completed repairs to determine whether the work meets code; cross-reference with whether the technicians who performed the work held the required licenses for those job types"
+      },
+      {
+        "rank": 4,
+        "title": "Ambiguous job description leading to wrong technician skill match",
+        "trigger": "A homeowner describes a problem in lay terms (e.g., 'pipe is leaking') that maps to multiple trade specialties",
+        "mechanism": "Without guided intake that categorizes the trade type (plumbing, electrical, HVAC, carpentry), the platform may assign an available but non-specialist technician; the technician cannot perform the work, wasting both parties' time and leaving the job open",
+        "user_or_operator_consequence": "Technician arrives and cannot do the job; homeowner must rebook and wait again; operator incurs a wasted dispatch cost and must handle a frustrated homeowner",
+        "assumptions": [
+          "The job intake relies on a free-text description without a structured trade-category selector or guided diagnostic questions"
+        ],
+        "validation_test": "Submit 20 intentionally ambiguous job descriptions and measure how often the assigned technician had the correct trade skill to complete the described work without escalating to a different specialist"
+      },
+      {
+        "rank": 5,
+        "title": "Payment timing dispute when job is left partially complete",
+        "trigger": "A technician completes part of a job but cannot finish due to missing parts, additional damage discovery, or homeowner interruption",
+        "mechanism": "Without a defined partial-completion payment protocol, the homeowner may refuse to pay because the job is unfinished, while the technician demands payment for labor already performed; the platform must adjudicate without direct evidence of work completed",
+        "user_or_operator_consequence": "Technician does not receive fair compensation for partial work; homeowner feels coerced into paying for an incomplete repair; operator must intervene manually in disputes that consume support resources",
+        "assumptions": [
+          "Payment is processed as a single transaction triggered by job completion without milestones for partial work"
+        ],
+        "validation_test": "Simulate ten jobs that cannot be completed in one visit due to a missing part; record how the platform handles payment collection, partial invoicing, and return-visit scheduling, and whether either party raises a dispute"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_31_35",
+    "batch_product_ids": [
+      "b50_31_tool_rental",
+      "b50_32_food_rescue",
+      "b50_33_repair_booking",
+      "b50_34_used_electronics",
+      "b50_35_childcare_exchange"
+    ],
+    "source_name": "Pasted text(20261208-152106).txt",
+    "library_file_id": "libfile_cd01c10451d48191a59aefb343386732",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_31_35.json",
+    "source_snapshot_sha256": "7ac804d29fb8ebe3de1b5cd83158c0b1d640ced92c44ab327fdbd519db3c1036",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

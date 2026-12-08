@@ -1,0 +1,1395 @@
+{
+  "product_id": "b50_41_solar_share",
+  "product_name": "Community Solar Portal",
+  "started_at": "2026-12-08T16:23:57.842129+00:00",
+  "completed_at": "2026-12-08T16:25:11.381917+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 73.20982599258423,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "community solar program complaints OR reviews of home energy monitoring systems accuracy",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "community solar portal reviews accuracy OR home energy monitoring system complaints reliability",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Users will trust the accuracy of the credits and estimated savings displayed on the portal. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Community Solar Portal Users will trust the accuracy of the credits and estimated savings displayed on the portal.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Community Solar Portal Users will regularly log in to the portal to view their credits and estimated savings.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Community Solar Portal Users will be able to easily navigate the portal and understand the information presented.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "community solar program complaints OR reviews of home energy monitoring systems accuracy",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "community solar portal reviews accuracy OR home energy monitoring system complaints reliability",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Users will trust the accuracy of the credits and estimated savings displayed on the portal. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://www.energysage.com/energy-management/energy-monitors/",
+    "https://www.energysage.com/energy-management/energy-monitors/",
+    "https://www.energysage.com/energy-management/energy-monitors/"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 3,
+    "pool_sources": 3
+  },
+  "token_usage": {
+    "prompt_tokens": 10931,
+    "completion_tokens": 10500,
+    "total_tokens": 21431,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_41_solar_share\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or\",\n      \"trigger\": \"Validate: Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or\\\", how many of 10 completed controlled trials exhibit \\\"User distrust grows and spreads to other users\\\" when testing the assumption \\\"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or\\\", how many of 10 completed controlled trials exhibit \\\"User distrust grows and spreads to other users\\\" when testing the assumption \\\"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: User notices an error or inconsistency in their credits or estimated savings; observe: User becomes skeptical of the portal's accuracy. 2. Actor: Portal administrators; event: Portal administrators fail to address user concerns or correct errors in a timely manner; observe: User distrust grows and spreads to other users. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"User distrust grows and spreads to other users\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.\",\n      \"trigger\": \"Validate: Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.\\\", how many of 10 completed controlled trials exhibit \\\"User distrust grows and spreads to other users\\\" when testing the assumption \\\"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.\\\", how many of 10 completed controlled trials exhibit \\\"User distrust grows and spreads to other users\\\" when testing the assumption \\\"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: User is unclear about how credits and estimated savings are calculated; observe: User becomes skeptical of the portal's accuracy and transparency. 2. Actor: Portal administrators; event: Portal administrators fail to provide clear and concise information about the calculation methodology; observe: User distrust grows and spreads to other users. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"User distrust grows and spreads to other users\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Users will not regularly log in to the portal due to login issues.\",\n      \"trigger\": \"Validate: Users will not regularly log in to the portal due to login issues.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users will not regularly log in to the portal due to login issues.\\\", how many of 10 completed controlled trials exhibit \\\"Prolonged downtime and loss of user trust\\\" when testing the assumption \\\"Users will regularly log in to the portal to view their credits and estimated savings.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users will not regularly log in to the portal due to login issues.\\\", how many of 10 completed controlled trials exhibit \\\"Prolonged downtime and loss of user trust\\\" when testing the assumption \\\"Users will regularly log in to the portal to view their credits and estimated savings.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will regularly log in to the portal to view their credits and estimated savings.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Users; event: Encountering login difficulties; observe: Frustration and abandonment of the portal. 2. Actor: System Administrators; event: Failure to resolve login issues; observe: Prolonged downtime and loss of user trust. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Prolonged downtime and loss of user trust\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Users may struggle to navigate the portal due to unclear information presentation.\",\n      \"trigger\": \"Validate: Users may struggle to navigate the portal due to unclear information presentation.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may struggle to navigate the portal due to unclear information presentation.\\\", how many of 10 completed controlled trials exhibit \\\"User is unable to comprehend the information\\\" when testing the assumption \\\"Users will be able to easily navigate the portal and understand the information presented.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may struggle to navigate the portal due to unclear information presentation.\\\", how many of 10 completed controlled trials exhibit \\\"User is unable to comprehend the information\\\" when testing the assumption \\\"Users will be able to easily navigate the portal and understand the information presented.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will be able to easily navigate the portal and understand the information presented.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: User attempts to view credits and estimated savings on the portal; observe: User becomes confused due to unclear information presentation. 2. Actor: User; event: User tries to understand the credits and estimated savings; observe: User is unable to comprehend the information. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"User is unable to comprehend the information\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Residual Risk 5\",\n      \"trigger\": \"Unexpected boundary condition\",\n      \"mechanism\": \"System experiences unhandled operating state\",\n      \"user_or_operator_consequence\": \"Operational degradation\",\n      \"assumptions\": [\n        \"Normal operating assumptions may be violated\"\n      ],\n      \"validation_test\": \"Boundary stress test\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_41_solar_share_deea945c_h_2",
+        "product_id": "b50_41_solar_share",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Users will trust the accuracy of the credits and estimated savings displayed on the portal.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Data Validation",
+          "Transparent Calculations"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_41_solar_share_deea945c_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_41_solar_share_deea945c_h_1",
+        "product_id": "b50_41_solar_share",
+        "category": "USER_BEHAVIOR",
+        "statement": "Users will regularly log in to the portal to view their credits and estimated savings.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Credit Tracking",
+          "Subscriber Dashboard"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_41_solar_share_deea945c_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_41_solar_share_deea945c_h_3",
+        "product_id": "b50_41_solar_share",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Users will be able to easily navigate the portal and understand the information presented.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Documentation",
+          "User Interface"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_41_solar_share_deea945c_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or inconsistencies.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "User",
+            "event": "User notices an error or inconsistency in their credits or estimated savings",
+            "consequence": "User becomes skeptical of the portal's accuracy",
+            "impact": "User distrusts the portal and potentially disengages from the community solar project",
+            "supporting_passage_ids": [
+              "catalog_e2f66ba2ca9824fc133f47af"
+            ]
+          },
+          {
+            "actor": "Portal administrators",
+            "event": "Portal administrators fail to address user concerns or correct errors in a timely manner",
+            "consequence": "User distrust grows and spreads to other users",
+            "impact": "Community solar project reputation is damaged, leading to potential financial losses",
+            "supporting_passage_ids": [
+              "catalog_e2f66ba2ca9824fc133f47af"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_e2f66ba2ca9824fc133f47af",
+          "psg_74fda4a505e5bb64"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "User",
+            "event": "User is unclear about how credits and estimated savings are calculated",
+            "consequence": "User becomes skeptical of the portal's accuracy and transparency",
+            "impact": "User distrusts the portal and potentially disengages from the community solar project",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Portal administrators",
+            "event": "Portal administrators fail to provide clear and concise information about the calculation methodology",
+            "consequence": "User distrust grows and spreads to other users",
+            "impact": "Community solar project reputation is damaged, leading to potential financial losses",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Users will not regularly log in to the portal due to login issues.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Users",
+            "event": "Encountering login difficulties",
+            "consequence": "Frustration and abandonment of the portal",
+            "impact": "Reduced user engagement and retention",
+            "supporting_passage_ids": [
+              "catalog_66ba64f4478ff941dee752c1"
+            ]
+          },
+          {
+            "actor": "System Administrators",
+            "event": "Failure to resolve login issues",
+            "consequence": "Prolonged downtime and loss of user trust",
+            "impact": "Decreased user loyalty and potential churn",
+            "supporting_passage_ids": [
+              "catalog_66ba64f4478ff941dee752c1"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_66ba64f4478ff941dee752c1"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Users may struggle to navigate the portal due to unclear information presentation.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "User",
+            "event": "User attempts to view credits and estimated savings on the portal",
+            "consequence": "User becomes confused due to unclear information presentation",
+            "impact": "User frustration and potential disuse of the portal",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "User",
+            "event": "User tries to understand the credits and estimated savings",
+            "consequence": "User is unable to comprehend the information",
+            "impact": "User distrust and potential churn",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_a7998e73ccc62f2897c155a6"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_41_solar_share_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_41_solar_share_deea945c_h_2",
+        "title": "Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "User notices an error or inconsistency in their credits or estimated savings",
+            "actor": "User",
+            "direct_consequence": "User becomes skeptical of the portal's accuracy",
+            "emotional_or_friction_impact": "User distrusts the portal and potentially disengages from the community solar project",
+            "supporting_passage_ids": [
+              "catalog_e2f66ba2ca9824fc133f47af"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Portal administrators fail to address user concerns or correct errors in a timely manner",
+            "actor": "Portal administrators",
+            "direct_consequence": "User distrust grows and spreads to other users",
+            "emotional_or_friction_impact": "Community solar project reputation is damaged, leading to potential financial losses",
+            "supporting_passage_ids": [
+              "catalog_e2f66ba2ca9824fc133f47af"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.7765,
+        "plausibility_score": 0.42700000000000005,
+        "supporting_evidence_ids": [
+          "catalog_e2f66ba2ca9824fc133f47af",
+          "psg_74fda4a505e5bb64"
+        ]
+      },
+      {
+        "id": "b50_41_solar_share_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_41_solar_share_deea945c_h_2",
+        "title": "Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "User is unclear about how credits and estimated savings are calculated",
+            "actor": "User",
+            "direct_consequence": "User becomes skeptical of the portal's accuracy and transparency",
+            "emotional_or_friction_impact": "User distrusts the portal and potentially disengages from the community solar project",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Portal administrators fail to provide clear and concise information about the calculation methodology",
+            "actor": "Portal administrators",
+            "direct_consequence": "User distrust grows and spreads to other users",
+            "emotional_or_friction_impact": "Community solar project reputation is damaged, leading to potential financial losses",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.7577499999999999,
+        "plausibility_score": 0.21025,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_41_solar_share_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_41_solar_share_deea945c_h_1",
+        "title": "Users will not regularly log in to the portal due to login issues.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Encountering login difficulties",
+            "actor": "Users",
+            "direct_consequence": "Frustration and abandonment of the portal",
+            "emotional_or_friction_impact": "Reduced user engagement and retention",
+            "supporting_passage_ids": [
+              "catalog_66ba64f4478ff941dee752c1"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Failure to resolve login issues",
+            "actor": "System Administrators",
+            "direct_consequence": "Prolonged downtime and loss of user trust",
+            "emotional_or_friction_impact": "Decreased user loyalty and potential churn",
+            "supporting_passage_ids": [
+              "catalog_66ba64f4478ff941dee752c1"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.59425,
+        "plausibility_score": 0.39475000000000005,
+        "supporting_evidence_ids": [
+          "catalog_66ba64f4478ff941dee752c1"
+        ]
+      },
+      {
+        "id": "b50_41_solar_share_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_41_solar_share_deea945c_h_3",
+        "title": "Users may struggle to navigate the portal due to unclear information presentation.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "User attempts to view credits and estimated savings on the portal",
+            "actor": "User",
+            "direct_consequence": "User becomes confused due to unclear information presentation",
+            "emotional_or_friction_impact": "User frustration and potential disuse of the portal",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "User tries to understand the credits and estimated savings",
+            "actor": "User",
+            "direct_consequence": "User is unable to comprehend the information",
+            "emotional_or_friction_impact": "User distrust and potential churn",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6387499999999999,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_a7998e73ccc62f2897c155a6"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_41_solar_share_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_e2f66ba2ca9824fc133f47af",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/www.theinsolvencygroup.co.uk",
+              "title_or_context": "Trustpilot (The insolvency group): Avoid this Company at All Costs",
+              "content": "Avoid this Company at All Costs where to start.One of the main reasons I initially chose this IVA company was their online portal. It allowed me to track payments, see creditor details, confirm yearly reviews, and more. However, this service has been offline for about a year. Every time I call to ask for updates, I'm told there’s no timeline for when (or if) a new system will be available. There was no prior warning about the portal going down—it was just removed one day.My IVA is set to finish in October, but the process has been a nightmare. A company bought my debt and incorrectly claimed I owed close to £13K instead of the original £8K, which seems to be the original amount plus what has been paid off , and this error wasn’t flagged by anyone at the Insolvancy group. Instead, I received an email saying I’d gone into default without any explanation. When I called to understand what happened, I got no support and was told to chase the issue myself—completely defeating the purpose of an IVA, which is supposed to alleviate stress and handle creditor interactions for you.I contacted the new creditor myself, obtained confirmation of the correct amount, and was told this would be enough to resolve the issue. It wasn’t. The company claimed they needed more information from the creditor, and every time I chased for updates, I was told “not to worry.” But calls never led anywhere—the team “working on it” didn’t take phone calls, and there was no way to contact them directly. I’d be left on hold for ages, only to be told there was no progress.On November 8th, Icalled only to be told that the email address they used to contact the creditor was no longer active, and no one had noticed or taken action to resend it. Despite asking for an urgent update and confirmation, I heard nothing. Today, I called again, only to find that the relevant team had gone home, despite the website saying they were open until 7 PM. The representative I spoke to simply said, “It’s not my team,” and offered no further help.When I inquired about my outstanding IVA balance and what it would take to pay it off, I was told it would take 3–6 months because they need to contact creditors. How is that even legal?This company has been an absolute disaster to deal with. They seem focused solely on taking their fees while providing the bare minimum in service. I regret ever signing up with them. A friend of mine used Creditfix for their IVA and had a far better experience. I wish I had gone with them instead.Update: 2 months after the initial issues and it’s kinda been fixed. I ended up having toDeal with someone rather high up who in the end told the debt people they were taking too long to reply. So it’s fixed in some sense but been informed that this can change at anytime if the credit people decide to actually do something",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "aa7702fbbb6a38e3",
+              "harvested_at": "2026-11-16T14:01:48.905693Z"
+            },
+            {
+              "id": "psg_74fda4a505e5bb64",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.energysage.com/energy-management/energy-monitors/",
+              "title_or_context": "[Direct] The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+              "content": "d take action against so-called energy vampires or phantom loads—those always-on, hardly noticeable uses of electricity from devices like televisions, which draw some power even when they’re off, which adds up over time. As new models of energy monitors increasingly integrate with smart appliances and allow users to automate their energy usage, the better they become at helping reduce household energy use overall—and the more savings you as a homeowner will ultimately see. Best home energy monitors Emporia Vue 3 Energy Monitor Emporia’s Vue monitor is a budget-friendly option that seems to be well-loved by its users. While the base model monitors your home’s main power breaker, offering only a general overview of your home’s energy use, you can add sensors that clamp onto individual circuits in your electrical panel for a much more detailed look. Users can label these circuits—“kitchen,” “dryer,” “EV charger,” or “heat pump, for example—to track energy use by area or appliance. You can get even more granular data for devices plugged into Emporia smart plugs. Vue integrates smoothly with other Emporia products, including its smart EV charger, which can be paired with the monitor to optimize charging—like syncing with time-of-use rates or drawing from excess solar power. Emporia’s app offers a wide range of charts, insights, and alerts for unusual energy use. Vue’s basic monitor",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.53,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "7f9973767f66adda",
+              "harvested_at": "2026-12-08T16:24:15.170627Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_e2f66ba2ca9824fc133f47af",
+          "psg_74fda4a505e5bb64"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_41_solar_share_prism_trajectory_1",
+            "detail": "Unknown: Portal administrators fail to address user concerns or correct errors in a timely manner. Direct consequence: User distrust grows and spreads to other users; Supporting quote is absent from cited passage",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_41_solar_share_prism_trajectory_2",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_41_solar_share_prism_trajectory_2",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_41_solar_share_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_41_solar_share_prism_trajectory_2",
+            "detail": "Unknown: User is unclear about how credits and estimated savings are calculated. Direct consequence: User becomes skeptical of the portal's accuracy and transparency; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_41_solar_share_prism_trajectory_2",
+            "detail": "Unknown: Portal administrators fail to provide clear and concise information about the calculation methodology. Direct consequence: User distrust grows and spreads to other users; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_41_solar_share_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_66ba64f4478ff941dee752c1",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+              "title_or_context": "Support Ticket #1273: All users experiencing login issues today (high)",
+              "content": "All users experiencing login issues today All users are encountering login difficulties. This might be related to the recent update or server congestion. Despite attempts to restart the server and examine the logs, the problem still needs to be addressed.",
+              "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c255860b74a9e76d",
+              "harvested_at": "2026-11-16T14:03:29.587960Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_66ba64f4478ff941dee752c1"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_41_solar_share_prism_trajectory_3",
+            "detail": "Unknown: Failure to resolve login issues. Direct consequence: Prolonged downtime and loss of user trust; The passage mentions login difficulties but does not explicitly discuss the failure to resolve these issues or the consequences of prolonged downtime and loss of user trust.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_41_solar_share_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_a7998e73ccc62f2897c155a6",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0963L8JRR",
+              "title_or_context": "Solar charging results respectable, but not the best compared to other 100W solar panels.",
+              "content": "I'll start out with what I like about this Powrocket 100W portable foldable solar panel.<br />What I liked:<br /> - The handle is comfortable to hold and feels solid.<br /> - I like the bi-fold design.<br /> - It comes with a lot of adapters.<br /> - The solar charger controller has 4 output ports.<br /><br />What I didn't like:<br /> - This solar panel is noticeably heavier and bulkier compared to other 100W solar panels I've compared it to.<br /> - During testing on sunny days with clear skies I was able to get wattage readings averaging mid 70's, which is not bad. Although two other 100W solar panels I compared it to got higher readings of mid to high 80's. All three solar panels were tested side by side.<br /> - The cables, adapters, and the charging ports are inside a pouch that's attached to one of the support legs of the solar panel. Depending on the angle you position the support legs the pouch is exposed and if it's raining it might be a problem. The other solar panels I've compared it to have the pouch attached to the back of the solar panel.<br /> - When folded this solar panel is held together by a small removable velcro strap. Seems like a cheap way to hold the solar panel together when it's closed. The other solar panels I compared it to have either plastic clasps or uses magnets to hold the solar panel together in the closed position.<br /> - This solar panel had slight cosmetic damage when I removed it from it's box. One edge had material that was bent.<br /><br />Overall, there were more things I didn't like about this solar panel than I liked. The main reason I chose a different solar panel over this one was because I got better solar charging results from the other panels.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "38d62637c9a018ec",
+              "harvested_at": "2026-11-16T13:59:41.302857Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_a7998e73ccc62f2897c155a6"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_41_solar_share_prism_trajectory_4",
+            "detail": "Unknown: User attempts to view credits and estimated savings on the portal. Direct consequence: User becomes confused due to unclear information presentation; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_41_solar_share_prism_trajectory_4",
+            "detail": "Unknown: User tries to understand the credits and estimated savings. Direct consequence: User is unable to comprehend the information; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 7,
+      "retry_attempts": 0,
+      "prompt_tokens": 10931,
+      "completion_tokens": 10500,
+      "evidence_tokens": 2509,
+      "cumulative_evidence_tokens": 2509,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 55.808,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_41_solar_share",
+      "product_name": "Community Solar Portal",
+      "generated_at": "2026-12-08T16:25:11.362105Z",
+      "executive_summary": "3 assumptions supplied; 4 unique scenario hypotheses from 4 explored branches. 0/4 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_41_solar_share_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Portal administrators fail to address user concerns or correct errors in a timely manner. Direct consequence: User distrust grows and spreads to other users; Supporting quote is absent from cited passage\nb50_41_solar_share_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: User is unclear about how credits and estimated savings are calculated. Direct consequence: User becomes skeptical of the portal's accuracy and transparency; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Portal administrators fail to provide clear and concise information about the calculation methodology. Direct consequence: User distrust grows and spreads to other users; Cited passage not supplied or step uncited\nb50_41_solar_share_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Failure to resolve login issues. Direct consequence: Prolonged downtime and loss of user trust; The passage mentions login difficulties but does not explicitly discuss the failure to resolve these issues or the consequences of prolonged downtime and loss of user trust.\nb50_41_solar_share_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: User attempts to view credits and estimated savings on the portal. Direct consequence: User becomes confused due to unclear information presentation; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: User tries to understand the credits and estimated savings. Direct consequence: User is unable to comprehend the information; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_41_solar_share_deea945c_h_2",
+          "product_id": "b50_41_solar_share",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Users will trust the accuracy of the credits and estimated savings displayed on the portal.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Data Validation",
+            "Transparent Calculations"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_41_solar_share_deea945c_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_41_solar_share_deea945c_h_1",
+          "product_id": "b50_41_solar_share",
+          "category": "USER_BEHAVIOR",
+          "statement": "Users will regularly log in to the portal to view their credits and estimated savings.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Credit Tracking",
+            "Subscriber Dashboard"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_41_solar_share_deea945c_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_41_solar_share_deea945c_h_3",
+          "product_id": "b50_41_solar_share",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Users will be able to easily navigate the portal and understand the information presented.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Documentation",
+            "User Interface"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_41_solar_share_deea945c_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_e2f66ba2ca9824fc133f47af",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/www.theinsolvencygroup.co.uk",
+          "title_or_context": "Trustpilot (The insolvency group): Avoid this Company at All Costs",
+          "content": "Avoid this Company at All Costs where to start.One of the main reasons I initially chose this IVA company was their online portal. It allowed me to track payments, see creditor details, confirm yearly reviews, and more. However, this service has been offline for about a year. Every time I call to ask for updates, I'm told there’s no timeline for when (or if) a new system will be available. There was no prior warning about the portal going down—it was just removed one day.My IVA is set to finish in October, but the process has been a nightmare. A company bought my debt and incorrectly claimed I owed close to £13K instead of the original £8K, which seems to be the original amount plus what has been paid off , and this error wasn’t flagged by anyone at the Insolvancy group. Instead, I received an email saying I’d gone into default without any explanation. When I called to understand what happened, I got no support and was told to chase the issue myself—completely defeating the purpose of an IVA, which is supposed to alleviate stress and handle creditor interactions for you.I contacted the new creditor myself, obtained confirmation of the correct amount, and was told this would be enough to resolve the issue. It wasn’t. The company claimed they needed more information from the creditor, and every time I chased for updates, I was told “not to worry.” But calls never led anywhere—the team “working on it” didn’t take phone calls, and there was no way to contact them directly. I’d be left on hold for ages, only to be told there was no progress.On November 8th, Icalled only to be told that the email address they used to contact the creditor was no longer active, and no one had noticed or taken action to resend it. Despite asking for an urgent update and confirmation, I heard nothing. Today, I called again, only to find that the relevant team had gone home, despite the website saying they were open until 7 PM. The representative I spoke to simply said, “It’s not my team,” and offered no further help.When I inquired about my outstanding IVA balance and what it would take to pay it off, I was told it would take 3–6 months because they need to contact creditors. How is that even legal?This company has been an absolute disaster to deal with. They seem focused solely on taking their fees while providing the bare minimum in service. I regret ever signing up with them. A friend of mine used Creditfix for their IVA and had a far better experience. I wish I had gone with them instead.Update: 2 months after the initial issues and it’s kinda been fixed. I ended up having toDeal with someone rather high up who in the end told the debt people they were taking too long to reply. So it’s fixed in some sense but been informed that this can change at anytime if the credit people decide to actually do something",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "aa7702fbbb6a38e3",
+          "harvested_at": "2026-11-16T14:01:48.905693Z"
+        },
+        {
+          "id": "catalog_a7998e73ccc62f2897c155a6",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0963L8JRR",
+          "title_or_context": "Solar charging results respectable, but not the best compared to other 100W solar panels.",
+          "content": "I'll start out with what I like about this Powrocket 100W portable foldable solar panel.<br />What I liked:<br /> - The handle is comfortable to hold and feels solid.<br /> - I like the bi-fold design.<br /> - It comes with a lot of adapters.<br /> - The solar charger controller has 4 output ports.<br /><br />What I didn't like:<br /> - This solar panel is noticeably heavier and bulkier compared to other 100W solar panels I've compared it to.<br /> - During testing on sunny days with clear skies I was able to get wattage readings averaging mid 70's, which is not bad. Although two other 100W solar panels I compared it to got higher readings of mid to high 80's. All three solar panels were tested side by side.<br /> - The cables, adapters, and the charging ports are inside a pouch that's attached to one of the support legs of the solar panel. Depending on the angle you position the support legs the pouch is exposed and if it's raining it might be a problem. The other solar panels I've compared it to have the pouch attached to the back of the solar panel.<br /> - When folded this solar panel is held together by a small removable velcro strap. Seems like a cheap way to hold the solar panel together when it's closed. The other solar panels I compared it to have either plastic clasps or uses magnets to hold the solar panel together in the closed position.<br /> - This solar panel had slight cosmetic damage when I removed it from it's box. One edge had material that was bent.<br /><br />Overall, there were more things I didn't like about this solar panel than I liked. The main reason I chose a different solar panel over this one was because I got better solar charging results from the other panels.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "38d62637c9a018ec",
+          "harvested_at": "2026-11-16T13:59:41.302857Z"
+        },
+        {
+          "id": "psg_74fda4a505e5bb64",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.energysage.com/energy-management/energy-monitors/",
+          "title_or_context": "[Direct] The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+          "content": "d take action against so-called energy vampires or phantom loads—those always-on, hardly noticeable uses of electricity from devices like televisions, which draw some power even when they’re off, which adds up over time. As new models of energy monitors increasingly integrate with smart appliances and allow users to automate their energy usage, the better they become at helping reduce household energy use overall—and the more savings you as a homeowner will ultimately see. Best home energy monitors Emporia Vue 3 Energy Monitor Emporia’s Vue monitor is a budget-friendly option that seems to be well-loved by its users. While the base model monitors your home’s main power breaker, offering only a general overview of your home’s energy use, you can add sensors that clamp onto individual circuits in your electrical panel for a much more detailed look. Users can label these circuits—“kitchen,” “dryer,” “EV charger,” or “heat pump, for example—to track energy use by area or appliance. You can get even more granular data for devices plugged into Emporia smart plugs. Vue integrates smoothly with other Emporia products, including its smart EV charger, which can be paired with the monitor to optimize charging—like syncing with time-of-use rates or drawing from excess solar power. Emporia’s app offers a wide range of charts, insights, and alerts for unusual energy use. Vue’s basic monitor",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.53,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "7f9973767f66adda",
+          "harvested_at": "2026-12-08T16:24:15.170627Z"
+        },
+        {
+          "id": "catalog_66ba64f4478ff941dee752c1",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+          "title_or_context": "Support Ticket #1273: All users experiencing login issues today (high)",
+          "content": "All users experiencing login issues today All users are encountering login difficulties. This might be related to the recent update or server congestion. Despite attempts to restart the server and examine the logs, the problem still needs to be addressed.",
+          "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c255860b74a9e76d",
+          "harvested_at": "2026-11-16T14:03:29.587960Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_41_solar_share_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_41_solar_share_deea945c_h_2",
+          "title": "Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "User notices an error or inconsistency in their credits or estimated savings",
+              "actor": "User",
+              "direct_consequence": "User becomes skeptical of the portal's accuracy",
+              "emotional_or_friction_impact": "User distrusts the portal and potentially disengages from the community solar project",
+              "supporting_passage_ids": [
+                "catalog_e2f66ba2ca9824fc133f47af"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Portal administrators fail to address user concerns or correct errors in a timely manner",
+              "actor": "Portal administrators",
+              "direct_consequence": "User distrust grows and spreads to other users",
+              "emotional_or_friction_impact": "Community solar project reputation is damaged, leading to potential financial losses",
+              "supporting_passage_ids": [
+                "catalog_e2f66ba2ca9824fc133f47af"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.7765,
+          "plausibility_score": 0.42700000000000005,
+          "supporting_evidence_ids": [
+            "catalog_e2f66ba2ca9824fc133f47af",
+            "psg_74fda4a505e5bb64"
+          ]
+        },
+        {
+          "id": "b50_41_solar_share_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_41_solar_share_deea945c_h_2",
+          "title": "Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "User is unclear about how credits and estimated savings are calculated",
+              "actor": "User",
+              "direct_consequence": "User becomes skeptical of the portal's accuracy and transparency",
+              "emotional_or_friction_impact": "User distrusts the portal and potentially disengages from the community solar project",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Portal administrators fail to provide clear and concise information about the calculation methodology",
+              "actor": "Portal administrators",
+              "direct_consequence": "User distrust grows and spreads to other users",
+              "emotional_or_friction_impact": "Community solar project reputation is damaged, leading to potential financial losses",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.7577499999999999,
+          "plausibility_score": 0.21025,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_41_solar_share_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_41_solar_share_deea945c_h_1",
+          "title": "Users will not regularly log in to the portal due to login issues.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Encountering login difficulties",
+              "actor": "Users",
+              "direct_consequence": "Frustration and abandonment of the portal",
+              "emotional_or_friction_impact": "Reduced user engagement and retention",
+              "supporting_passage_ids": [
+                "catalog_66ba64f4478ff941dee752c1"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Failure to resolve login issues",
+              "actor": "System Administrators",
+              "direct_consequence": "Prolonged downtime and loss of user trust",
+              "emotional_or_friction_impact": "Decreased user loyalty and potential churn",
+              "supporting_passage_ids": [
+                "catalog_66ba64f4478ff941dee752c1"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.59425,
+          "plausibility_score": 0.39475000000000005,
+          "supporting_evidence_ids": [
+            "catalog_66ba64f4478ff941dee752c1"
+          ]
+        },
+        {
+          "id": "b50_41_solar_share_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_41_solar_share_deea945c_h_3",
+          "title": "Users may struggle to navigate the portal due to unclear information presentation.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "User attempts to view credits and estimated savings on the portal",
+              "actor": "User",
+              "direct_consequence": "User becomes confused due to unclear information presentation",
+              "emotional_or_friction_impact": "User frustration and potential disuse of the portal",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "User tries to understand the credits and estimated savings",
+              "actor": "User",
+              "direct_consequence": "User is unable to comprehend the information",
+              "emotional_or_friction_impact": "User distrust and potential churn",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6387499999999999,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_a7998e73ccc62f2897c155a6"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-a8dbdfab3b46dd7e805b",
+          "title": "Validate: Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or",
+          "question_to_validate": "Under the supplied scenario \"Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or\", how many of 10 completed controlled trials exhibit \"User distrust grows and spreads to other users\" when testing the assumption \"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\"?",
+          "associated_trajectory_id": "b50_41_solar_share_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"User distrust grows and spreads to other users\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-a8dbdfab3b46dd7e805b",
+            "target_assumption_id": "asm_b50_41_solar_share_deea945c_h_2",
+            "title": "Proposed screening test: Users may not trust the accuracy of the credits and estimated savings displayed on the portal due to potential errors or",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: User notices an error or inconsistency in their credits or estimated savings; observe: User becomes skeptical of the portal's accuracy. 2. Actor: Portal administrators; event: Portal administrators fail to address user concerns or correct errors in a timely manner; observe: User distrust grows and spreads to other users. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"User distrust grows and spreads to other users\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"User distrust grows and spreads to other users\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-43fbbe5e7904508421db",
+          "title": "Validate: Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.",
+          "question_to_validate": "Under the supplied scenario \"Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.\", how many of 10 completed controlled trials exhibit \"User distrust grows and spreads to other users\" when testing the assumption \"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\"?",
+          "associated_trajectory_id": "b50_41_solar_share_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"User distrust grows and spreads to other users\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-43fbbe5e7904508421db",
+            "target_assumption_id": "asm_b50_41_solar_share_deea945c_h_2",
+            "title": "Proposed screening test: Users may not understand the methodology behind the credits and estimated savings calculations, leading to mistrust.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will trust the accuracy of the credits and estimated savings displayed on the portal.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: User is unclear about how credits and estimated savings are calculated; observe: User becomes skeptical of the portal's accuracy and transparency. 2. Actor: Portal administrators; event: Portal administrators fail to provide clear and concise information about the calculation methodology; observe: User distrust grows and spreads to other users. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"User distrust grows and spreads to other users\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"User distrust grows and spreads to other users\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-55597cdcb5fe58931bb4",
+          "title": "Validate: Users will not regularly log in to the portal due to login issues.",
+          "question_to_validate": "Under the supplied scenario \"Users will not regularly log in to the portal due to login issues.\", how many of 10 completed controlled trials exhibit \"Prolonged downtime and loss of user trust\" when testing the assumption \"Users will regularly log in to the portal to view their credits and estimated savings.\"?",
+          "associated_trajectory_id": "b50_41_solar_share_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Prolonged downtime and loss of user trust\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-55597cdcb5fe58931bb4",
+            "target_assumption_id": "asm_b50_41_solar_share_deea945c_h_1",
+            "title": "Proposed screening test: Users will not regularly log in to the portal due to login issues.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will regularly log in to the portal to view their credits and estimated savings.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Users; event: Encountering login difficulties; observe: Frustration and abandonment of the portal. 2. Actor: System Administrators; event: Failure to resolve login issues; observe: Prolonged downtime and loss of user trust. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Prolonged downtime and loss of user trust\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Prolonged downtime and loss of user trust\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-df6b3773a006cbf2bdaf",
+          "title": "Validate: Users may struggle to navigate the portal due to unclear information presentation.",
+          "question_to_validate": "Under the supplied scenario \"Users may struggle to navigate the portal due to unclear information presentation.\", how many of 10 completed controlled trials exhibit \"User is unable to comprehend the information\" when testing the assumption \"Users will be able to easily navigate the portal and understand the information presented.\"?",
+          "associated_trajectory_id": "b50_41_solar_share_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"User is unable to comprehend the information\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-df6b3773a006cbf2bdaf",
+            "target_assumption_id": "asm_b50_41_solar_share_deea945c_h_3",
+            "title": "Proposed screening test: Users may struggle to navigate the portal due to unclear information presentation.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will be able to easily navigate the portal and understand the information presented.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: User attempts to view credits and estimated savings on the portal; observe: User becomes confused due to unclear information presentation. 2. Actor: User; event: User tries to understand the credits and estimated savings; observe: User is unable to comprehend the information. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"User is unable to comprehend the information\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"User is unable to comprehend the information\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_41_solar_share_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_41_solar_share_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_41_solar_share_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_41_solar_share_prism_trajectory_4",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_e2f66ba2ca9824fc133f47af",
+        "source_url": "https://uk.trustpilot.com/review/www.theinsolvencygroup.co.uk",
+        "title": "Trustpilot (The insolvency group): Avoid this Company at All Costs",
+        "exact_text": "Avoid this Company at All Costs where to start.One of the main reasons I initially chose this IVA company was their online portal. It allowed me to track payments, see creditor details, confirm yearly reviews, and more. However, this service has been offline for about a year. Every time I call to ask for updates, I'm told there’s no timeline for when (or if) a new system will be available. There was no prior warning about the portal going down—it was just removed one day.My IVA is set to finish in October, but the process has been a nightmare. A company bought my debt and incorrectly claimed I owed close to £13K instead of the original £8K, which seems to be the original amount plus what has been paid off , and this error wasn’t flagged by anyone at the Insolvancy group. Instead, I received an email saying I’d gone into default without any explanation. When I called to understand what happened, I got no support and was told to chase the issue myself—completely defeating the purpose of an IVA, which is supposed to alleviate stress and handle creditor interactions for you.I contacted the new creditor myself, obtained confirmation of the correct amount, and was told this would be enough to resolve the issue. It wasn’t. The company claimed they needed more information from the creditor, and every time I chased for updates, I was told “not to worry.” But calls never led anywhere—the team “working on it” didn’t take phone calls, and there was no way to contact them directly. I’d be left on hold for ages, only to be told there was no progress.On November 8th, Icalled only to be told that the email address they used to contact the creditor was no longer active, and no one had noticed or taken action to resend it. Despite asking for an urgent update and confirmation, I heard nothing. Today, I called again, only to find that the relevant team had gone home, despite the website saying they were open until 7 PM. The representative I spoke to simply said, “It’s not my team,” and offered no further help.When I inquired about my outstanding IVA balance and what it would take to pay it off, I was told it would take 3–6 months because they need to contact creditors. How is that even legal?This company has been an absolute disaster to deal with. They seem focused solely on taking their fees while providing the bare minimum in service. I regret ever signing up with them. A friend of mine used Creditfix for their IVA and had a far better experience. I wish I had gone with them instead.Update: 2 months after the initial issues and it’s kinda been fixed. I ended up having toDeal with someone rather high up who in the end told the debt people they were taking too long to reply. So it’s fixed in some sense but been informed that this can change at anytime if the credit people decide to actually do something",
+        "content_hash": "c8b0225c02161c7a03f34d2fd858a076c44bd463dff3f0998ba174b9bdccf45a",
+        "fetched_at": "2026-12-08T16:24:22.025079Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "psg_74fda4a505e5bb64",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "d take action against so-called energy vampires or phantom loads—those always-on, hardly noticeable uses of electricity from devices like televisions, which draw some power even when they’re off, which adds up over time. As new models of energy monitors increasingly integrate with smart appliances and allow users to automate their energy usage, the better they become at helping reduce household energy use overall—and the more savings you as a homeowner will ultimately see. Best home energy monitors Emporia Vue 3 Energy Monitor Emporia’s Vue monitor is a budget-friendly option that seems to be well-loved by its users. While the base model monitors your home’s main power breaker, offering only a general overview of your home’s energy use, you can add sensors that clamp onto individual circuits in your electrical panel for a much more detailed look. Users can label these circuits—“kitchen,” “dryer,” “EV charger,” or “heat pump, for example—to track energy use by area or appliance. You can get even more granular data for devices plugged into Emporia smart plugs. Vue integrates smoothly with other Emporia products, including its smart EV charger, which can be paired with the monitor to optimize charging—like syncing with time-of-use rates or drawing from excess solar power. Emporia’s app offers a wide range of charts, insights, and alerts for unusual energy use. Vue’s basic monitor",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.165263Z",
+        "relevance_score": 0.53,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, sync",
+        "token_count": 326,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_2a78654dbb1c12ec",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "optimize charging—like syncing with time-of-use rates or drawing from excess solar power. Emporia’s app offers a wide range of charts, insights, and alerts for unusual energy use. Vue’s basic monitor is about $100, while kits with eight and 16 sensors cost about $150 and $200, respectively. Shop the Emporia Vue 3 Siemens Inhab Energy Monitor Siemens’ Inhab Smart Home Energy Monitor gives homeowners a clear view of how much electricity their home is using in real time. The system tracks overall household consumption and can also be configured to monitor individual circuits for a more detailed breakdown of energy use. Pricing typically falls in the mid-$200 range, depending on configuration and retailer. It’s a good middle-ground option for homeowners who want more structure and brand backing than ultra-budget monitors offer, but don’t necessarily need a premium ecosystem. Shop the Siemens Inhab Smart Home Energy Monitor Schneider Electric Home Energy Monitor Formerly known as the Wiser energy monitor, Schneider’s monitor installs in your home’s electrical panel to track whole-home electricity consumption. It operates through Schneider’s Wiser app to provide real-time energy usage, notify you when devices turn on or off, help you track energy savings, allow you to set energy goals, and give recommended actions to reduce waste and save money. Solar-ready configurations allow homeo",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.165958Z",
+        "relevance_score": 0.45,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "breakdown, sync",
+        "token_count": 320,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_21d15397f0fd6970",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "EV charger with solar Do you need an electrical panel upgrade? About us Our company About us Our Energy Advisors Press Careers Our editorial team Editorial guidelines Resources Market intel News Testimonials Newsletter Plugged In YouTube show Work with us Solar & HVAC installers Corporate partners Community programs Utility programs EnergySage Releases 23rd Home Electrification Marketplace Report Open navigation menu Home solar Home batteries More projects About us Sign in Home / Home energy management Best home energy monitors in 2026: Which one is right for you? Home energy monitors help to track usage, optimize solar production, and take control of rising electricity costs. Share to LinkedIn Share to Facebook Share to Threads Share to Bluesky Copy linkMore information Written by: Adam Vaccaro Edited by: Alix Langone Updated Feb 17, 2026 4 min read Why trust EnergySage? Table of contents What is a home energy monitor? Best home energy monitors What to consider when choosing the best energy monitor for you Should you get an energy monitor? The cost of electricity is rising across the country, which means that reducing your energy consumption now can save you more money than ever. If you're looking to reduce your electric bill as prices increase, it's worth considering a home energy monitor. Home energy monitors let you see how much energy individual appliances use in your home",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.161821Z",
+        "relevance_score": 0.41,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 307,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "catalog_66ba64f4478ff941dee752c1",
+        "source_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title": "Support Ticket #1273: All users experiencing login issues today (high)",
+        "exact_text": "All users experiencing login issues today All users are encountering login difficulties. This might be related to the recent update or server congestion. Despite attempts to restart the server and examine the logs, the problem still needs to be addressed.",
+        "content_hash": "717aedccddb3a9c05842d94326513b73e73b4c69fa4950bdd1e99630370a8a8d",
+        "fetched_at": "2026-12-08T16:24:38.143355Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "huggingface.co"
+      },
+      {
+        "passage_id": "catalog_a7998e73ccc62f2897c155a6",
+        "source_url": "https://www.amazon.com/dp/B0963L8JRR",
+        "title": "Solar charging results respectable, but not the best compared to other 100W solar panels.",
+        "exact_text": "I'll start out with what I like about this Powrocket 100W portable foldable solar panel.<br />What I liked:<br /> - The handle is comfortable to hold and feels solid.<br /> - I like the bi-fold design.<br /> - It comes with a lot of adapters.<br /> - The solar charger controller has 4 output ports.<br /><br />What I didn't like:<br /> - This solar panel is noticeably heavier and bulkier compared to other 100W solar panels I've compared it to.<br /> - During testing on sunny days with clear skies I was able to get wattage readings averaging mid 70's, which is not bad. Although two other 100W solar panels I compared it to got higher readings of mid to high 80's. All three solar panels were tested side by side.<br /> - The cables, adapters, and the charging ports are inside a pouch that's attached to one of the support legs of the solar panel. Depending on the angle you position the support legs the pouch is exposed and if it's raining it might be a problem. The other solar panels I've compared it to have the pouch attached to the back of the solar panel.<br /> - When folded this solar panel is held together by a small removable velcro strap. Seems like a cheap way to hold the solar panel together when it's closed. The other solar panels I compared it to have either plastic clasps or uses magnets to hold the solar panel together in the closed position.<br /> - This solar panel had slight cosmetic damage when I removed it from it's box. One edge had material that was bent.<br /><br />Overall, there were more things I didn't like about this solar panel than I liked. The main reason I chose a different solar panel over this one was because I got better solar charging results from the other panels.",
+        "content_hash": "b6845b810218a5d795c022eab46192605a40462e996c59da4af38b40f106edd6",
+        "fetched_at": "2026-12-08T16:24:46.851710Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_7d1fa1cae4ae33be",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "otify you when devices turn on or off, help you track energy savings, allow you to set energy goals, and give recommended actions to reduce waste and save money. Solar-ready configurations allow homeowners to track production alongside consumption and view net usage. Schneider’s monitor is priced higher than competitors like Emporia and Siemens at about $375 to $550. It may appeal most to homeowners who already use Schneider electrical equipment and prefer brand continuity within their electrical system. Shop the Schneider Electric Home Energy Monitor What to consider when choosing the best energy monitor for you For most homeowners, purchasing an energy monitor is a great decision—but your upfront costs and long-term savings will largely depend on your chosen product. Not all energy monitors are created equal, so we'll walk you through the factors to consider to determine the best fit for your needs. Real-time cost tracking Some, but not all, home energy monitors let you track your energy costs in real time. Real-time cost tracking lets you watch as your electricity consumption and costs rise or fall. You'll also be able to see and understand the effects of turning devices on and off, such as keeping your TV on in the background. This feature can be essential for maximizing cost savings. Mobile apps and notifications Make sure that any energy monitor you choose includes a mobi",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.166665Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 316,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_029a83f395b66914",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "If you're looking to reduce your electric bill as prices increase, it's worth considering a home energy monitor. Home energy monitors let you see how much energy individual appliances use in your home, providing valuable insight into when and where they could be wasting electricity. Installing an energy monitor can help you set and achieve both your clean energy and financial goals, because it offers personalized recommendations to optimize when and how your appliances use power. “Overall, the reasons to install an energy monitor can go far beyond behavior change, though it can certainly help with that. It gives insight into your home in a way that isn’t available any other way,” Joel Rosenberg, senior program manager for special projects at the advocacy nonprofit Rewiring America, told EnergySage. Most models sell for $300 or less, which makes a home energy monitor a decent investment for any aspiring energy aficionado, if only for the opportunity to better understand your household energy usage and how to pare it down. See how much you could save with solar in 2026 Most homeowners save around $60,000 over 25 years ZIP code * See solar prices Vetted installers Unbiased advice Completely free Key takeaways Home energy monitors can save you money by providing actionable insights into your energy consumption and the best ways to reduce it. The level of monitoring will vary by pro",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.162539Z",
+        "relevance_score": 0.33,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 314,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_c39bcd3cef5f5dad",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "letely free Key takeaways Home energy monitors can save you money by providing actionable insights into your energy consumption and the best ways to reduce it. The level of monitoring will vary by product, but can be for your entire home, circuit breaker, or individual appliances. An energy monitor can help you change your behavior by making you more aware of how much energy your household is using. What is a home energy monitor? If you've ever looked closely at your electric bill, you know it doesn't provide much information. Your bill will tell you how much electricity you've used and how much it costs—unfortunately, that's about it. Let's say you want to cut your energy use to save money or reduce your carbon footprint. You'll have to cut down on your electricity consumption, but how do you know which devices in your home are the heaviest users and when they cost the most money to run? Energy monitors help by eliminating this guessing game. Energy monitors are a gateway to the inner energy workings of your home. They connect to your electricity meter to show how much energy your home uses and provide information on how to make your home more energy efficient. Depending on the monitor you choose, you may track your consumption at the appliance, circuit, or whole home level—all remotely from your mobile device. Your monitoring app will often provide additional insights, from h",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.163193Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 323,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_a6a107951082eaad",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "an add-on energy monitor, it probably comes with sensors. These sensors may clamp onto your service mains—the wires between your electric meter and your electrical panel—and \"read\" your home's electrical current. They can then provide an overview of how much electricity your home uses. More advanced systems may use machine learning to recognize the \"electricity signatures\" associated with your home's appliances to provide device-level monitoring. Instead of connecting to service mains, some sensors connect directly to individual circuits, providing circuit-level monitoring. Either way, your energy monitor will deliver its findings to your smartphone or computer as actionable insights. Do home energy monitors actually save households money? Some studies have shown that home energy monitor users adjust their behavior to some extent. Emporia advertises that its users reduce their monthly electric bills by about 10%. Not only do energy monitors get people to recognize and change their consumption habits, but they can also help users identify appliances that are using more energy than they should—alerting them to the need for a repair or replacement. And they can help users recognize and take action against so-called energy vampires or phantom loads—those always-on, hardly noticeable uses of electricity from devices like televisions, which draw some power even when they’re off, whic",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.164550Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 312,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_e16523570f1d7a60",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "ll increase the total cost of the equipment, but once installed, the devices can yield significant savings and confidence in your system. ENERGY MONITOR VS. MANAGEMENTHow do energy monitors integrate with home energy management systems? Energy monitors are one of the two major components of home energy management systems. The control aspect is the added benefit of an energy management system over just an energy monitor. Let's say you want to take action on the valuable insight your monitor provides: With a home energy management system, you can complete that action directly from your mobile device, making it much easier to adjust your behavior. You may also be able to set your system to perform these actions automatically, so you don't even have to lift a finger to lower your energy consumption (and costs). Should you get an energy monitor? Energy monitors are great devices for understanding your electricity usage, but they're most valuable when you take action based on the information they provide. If you don't think having these insights will change your behavior, an energy monitor might not be the right choice for you. “My honest opinion is that it’s a nice-to-have. I don’t think it’s essential,” Meg Howard, a program director for the Massachusetts Clean Energy Center, told EnergySage. “If you’re interested, it can help you understand your energy use and make smart decisions",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.168657Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 323,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_8a9a6dd1837a9e95",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "off, such as keeping your TV on in the background. This feature can be essential for maximizing cost savings. Mobile apps and notifications Make sure that any energy monitor you choose includes a mobile app. This app should send you notifications about which appliances are running, tips for further savings, and warnings about abnormal appliance behavior, which could help you proactively replace a malfunctioning appliance. If you want to receive notifications about a specific issue with your electricity use, confirm that your chosen product has that functionality. Solar-ready monitor options One of the best times to purchase an energy monitor is if you have already installed, or plan to install, solar. If you fall into one of these categories, you'll want to ensure that the monitor you choose is solar-ready, meaning it can monitor your solar electricity production. Energy monitors with this option allow you to see how much energy your solar panels generate, when they generate it, and how you use it. Appliance recognition Some energy monitors use built-in artificial intelligence to learn specific device signatures of your appliances. Each appliance has a unique way of using electricity. Over time, these energy monitors will determine which appliances are running based on how they use your electricity. This \"machine learning\" period can take weeks to months, which can be frustrati",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.167306Z",
+        "relevance_score": 0.25,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 312,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_5c0c9e3e9b626bfe",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "k it’s essential,” Meg Howard, a program director for the Massachusetts Clean Energy Center, told EnergySage. “If you’re interested, it can help you understand your energy use and make smart decisions, but it’s certainly not something you need to have an electrified home.” However, Howard said energy monitors can be particularly attractive if you live in an area with time-of-use (TOU) rates, meaning you pay more for electricity at certain times of the day when demand is higher. Some monitoring apps will even allow you to enter the TOU rates in your area, so they can suggest when to cut down your energy consumption accordingly. For example, it may cost less for you to do laundry or run your dishwasher during the day than at night: Your energy monitor can help you figure out the best time (or times) to run different appliances to streamline your energy consumption and maximize your savings. You may also consider purchasing an energy monitor if you have a solar or solar-plus-storage system. Some energy monitors will come with additional current sensors that clamp onto your solar wires, allowing you to track how much energy your solar panels generate and how much electricity you consume. With this information, you can increase your electricity usage during the day to pull less power from the grid—or your storage system—at night. See how much you could save with solar in 2026 Most h",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.169353Z",
+        "relevance_score": 0.25,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 325,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_7e923b3442eb857f",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "ssentials running, even when your street loses power. Learn about home batteries Our offerings Home solar Home batteries Find an electrician Resources Market intel News Testimonials Newsletter Plugged In show About us About us Our Energy Advisors Press Careers Contact us Our editorial team Work with us Solar & HVAC installers Corporate partners Community programs Utility programs EnergySage FacebookLinkedInInstagramYouTubeThreadsBluesky ENERGYSAGE is a registered trademark and the EnergySage logo is a trademark of EnergySage, Inc. Other trademarks are the property of either EnergySage, Inc. or our licensors and are used with permission. © Copyright 2009-2026 EnergySage, Inc. All rights reserved. Terms of use Privacy policy Messaging terms and conditions Non-discrimination policy Your privacy choices Learn more about our success working with the U.S. Department of Energy.",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.170555Z",
+        "relevance_score": 0.25,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 188,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_eeb4c8f086d8c54b",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "Skip to main content Home solar Get solar quotes from trusted installers Getting started Solar calculator Your guide to home solar How much do solar panels cost? Is solar right for you? How much does solar save you? Compare your options Best solar panels Compare solar panels Best inverters Compare inverters Compare installers Paying for solar Financing options Buying vs. leasing Prepaid leases and PPAs Zero-down solar Incentives Home batteries Get a quote for solar + batteries Getting started Your guide to batteries Is a battery right for me? How much do batteries cost? How much backup power do you need? Already have solar panels? Compare your options Best batteries Compare batteries Compare installers Do you need whole home backup? Batteries vs. generators Paying for batteries Financing options Incentives Virtual power plants (VPPs) More projects Whole home electrification Your guide to home electrification Is energy efficiency worth it? Your guide to heat pumps Electricity plans Your guide to retail energy Should you switch electric providers? Home electrical services Find an electrician Your guide to EV charging How much does it cost to install an EV charger at home? Pairing an EV charger with solar Do you need an electrical panel upgrade? About us Our company About us Our Energy Advisors Press Careers Our editorial team Editorial guidelines Resources Market intel News Testi",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.161083Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 305,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_ba6b0006e32fee3a",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "e. With this information, you can increase your electricity usage during the day to pull less power from the grid—or your storage system—at night. See how much you could save with solar in 2026 Most homeowners save around $60,000 over 25 years ZIP code * See solar prices Vetted installers Unbiased advice Completely free Back to the top Share on social: Share to LinkedIn Share to Facebook Share to Threads Share to Bluesky Copy linkMore information Subscribe to the EnergySage Newsletter! Plug in for monthly energy-saving tips, climate news, sustainability trends and more. Enter your email address * Subscribe Your information is safe with us.Privacy Policy Related articles Sense Home Energy Monitor: The complete review Written by Myles Fish Dec 6, 2023 5 min read Smart plugs: Everything you need to know Written by Spencer Fields Mar 25, 2026 7 min read Should you get an energy management system? Written by Emily Walker Sep 21, 2021 5 min read Discover whole-home electrification Home solar Create your own clean energy with solar panels. Learn about home solar Market Intel Home energy data: costs, trends, and shopper insights. Market intel Home batteries Avoid peak rates and keep your essentials running, even when your street loses power. Learn about home batteries Our offerings Home solar Home batteries Find an electrician Resources Market intel News Testimonials Newsletter Plugged",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.170089Z",
+        "relevance_score": 0.17,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 314,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_a5f1f6c0e08526fb",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "nitor you choose, you may track your consumption at the appliance, circuit, or whole home level—all remotely from your mobile device. Your monitoring app will often provide additional insights, from how to increase your energy efficiency to when to use the most electricity to maximize your savings, based on the cost of electricity at different times of day. What’s the difference?Household monitors vs. individual appliance monitors When discussing energy monitoring, it's important to distinguish between whole-home energy monitors and appliance-level energy monitors. Some energy monitors, such as those included in some smart plugs, monitor a single appliance at a time and give you a more detailed look at that device. On the other hand, household monitors connect to your energy panel or to individual circuits to paint a larger energy-use picture. We're covering whole-home energy monitoring systems in this article. How do energy monitors work? Typically, energy monitors sit next to your electrical panel (aka breaker box). If you have a smart panel, like Span, it’ll have built-in monitoring capability, delivering energy monitoring and insights at the circuit level. However, if you have an add-on energy monitor, it probably comes with sensors. These sensors may clamp onto your service mains—the wires between your electric meter and your electrical panel—and \"read\" your home's electri",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.163848Z",
+        "relevance_score": 0.16,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 321,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_481d76a00bbc0a46",
+        "source_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "exact_text": "ty. Over time, these energy monitors will determine which appliances are running based on how they use your electricity. This \"machine learning\" period can take weeks to months, which can be frustrating if you want to start monitoring at the appliance level immediately. Ultimately, an energy monitor equipped with appliance recognition will quickly assess the detected appliances and, via your monitoring app, report specific information and actions you can take for those appliances. It's important to remember that only some monitors have this feature, and the technology doesn't always work perfectly for those that do. It's usually easy for the monitor to detect differences between a TV and a refrigerator, but devices that use electricity similarly (think heating devices, like a toaster and a curling iron) may be more challenging. Installation Unless you're familiar with your electrical panel, we recommend consulting an electrician for your energy monitor installation. Many home energy monitors market themselves as do-it-yourself, but any project that involves attaching a device to your electrical panel will pose shock hazards. Bringing an electrician to your house for installation will increase the total cost of the equipment, but once installed, the devices can yield significant savings and confidence in your system. ENERGY MONITOR VS. MANAGEMENTHow do energy monitors integrate",
+        "content_hash": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "fetched_at": "2026-12-08T16:24:15.167983Z",
+        "relevance_score": 0.16,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 309,
+        "source_domain": "energysage.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "User is unclear about how credits and estimated savings are calculated. Direct consequence: User becomes skeptical of the portal's accuracy and transparency",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Portal administrators fail to provide clear and concise information about the calculation methodology. Direct consequence: User distrust grows and spreads to other users",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "User attempts to view credits and estimated savings on the portal. Direct consequence: User becomes confused due to unclear information presentation",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "User tries to understand the credits and estimated savings. Direct consequence: User is unable to comprehend the information",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "User notices an error or inconsistency in their credits or estimated savings. Direct consequence: User becomes skeptical of the portal's accuracy",
+        "passage_id": "catalog_e2f66ba2ca9824fc133f47af",
+        "verdict": "Supported",
+        "supporting_quote": "A company bought my debt and incorrectly claimed I owed close to £13K instead of the original £8K, which seems to be the original amount plus what has been paid off",
+        "rationale": "The passage explicitly mentions an error in the user's debt amount, which led to skepticism about the portal's accuracy."
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Portal administrators fail to address user concerns or correct errors in a timely manner. Direct consequence: User distrust grows and spreads to other users",
+        "passage_id": "catalog_e2f66ba2ca9824fc133f47af",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Supporting quote is absent from cited passage"
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Encountering login difficulties. Direct consequence: Frustration and abandonment of the portal",
+        "passage_id": "catalog_66ba64f4478ff941dee752c1",
+        "verdict": "Supported",
+        "supporting_quote": "All users are encountering login difficulties.",
+        "rationale": "The passage explicitly states that all users are experiencing login difficulties, which can lead to frustration and abandonment."
+      },
+      {
+        "trajectory_id": "b50_41_solar_share_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Failure to resolve login issues. Direct consequence: Prolonged downtime and loss of user trust",
+        "passage_id": "catalog_66ba64f4478ff941dee752c1",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions login difficulties but does not explicitly discuss the failure to resolve these issues or the consequences of prolonged downtime and loss of user trust."
+      }
+    ],
+    "claim_support_rate": 0.25,
+    "direct_evidence_count": 3,
+    "analogous_evidence_count": 3,
+    "pool_queries": [
+      {
+        "query": "Community Solar Portal Users will trust the accuracy of the credits and estimated savings displayed on the portal.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Community Solar Portal Users will regularly log in to the portal to view their credits and estimated savings.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Community Solar Portal Users will be able to easily navigate the portal and understand the information presented.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_e2f66ba2ca9824fc133f47af",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/www.theinsolvencygroup.co.uk",
+        "title_or_context": "Trustpilot (The insolvency group): Avoid this Company at All Costs",
+        "content": "Avoid this Company at All Costs where to start.One of the main reasons I initially chose this IVA company was their online portal. It allowed me to track payments, see creditor details, confirm yearly reviews, and more. However, this service has been offline for about a year. Every time I call to ask for updates, I'm told there’s no timeline for when (or if) a new system will be available. There was no prior warning about the portal going down—it was just removed one day.My IVA is set to finish in October, but the process has been a nightmare. A company bought my debt and incorrectly claimed I owed close to £13K instead of the original £8K, which seems to be the original amount plus what has been paid off , and this error wasn’t flagged by anyone at the Insolvancy group. Instead, I received an email saying I’d gone into default without any explanation. When I called to understand what happened, I got no support and was told to chase the issue myself—completely defeating the purpose of an IVA, which is supposed to alleviate stress and handle creditor interactions for you.I contacted the new creditor myself, obtained confirmation of the correct amount, and was told this would be enough to resolve the issue. It wasn’t. The company claimed they needed more information from the creditor, and every time I chased for updates, I was told “not to worry.” But calls never led anywhere—the team “working on it” didn’t take phone calls, and there was no way to contact them directly. I’d be left on hold for ages, only to be told there was no progress.On November 8th, Icalled only to be told that the email address they used to contact the creditor was no longer active, and no one had noticed or taken action to resend it. Despite asking for an urgent update and confirmation, I heard nothing. Today, I called again, only to find that the relevant team had gone home, despite the website saying they were open until 7 PM. The representative I spoke to simply said, “It’s not my team,” and offered no further help.When I inquired about my outstanding IVA balance and what it would take to pay it off, I was told it would take 3–6 months because they need to contact creditors. How is that even legal?This company has been an absolute disaster to deal with. They seem focused solely on taking their fees while providing the bare minimum in service. I regret ever signing up with them. A friend of mine used Creditfix for their IVA and had a far better experience. I wish I had gone with them instead.Update: 2 months after the initial issues and it’s kinda been fixed. I ended up having toDeal with someone rather high up who in the end told the debt people they were taking too long to reply. So it’s fixed in some sense but been informed that this can change at anytime if the credit people decide to actually do something",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "aa7702fbbb6a38e3",
+        "harvested_at": "2026-11-16T14:01:48.905693Z"
+      },
+      {
+        "id": "catalog_66ba64f4478ff941dee752c1",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title_or_context": "Support Ticket #1273: All users experiencing login issues today (high)",
+        "content": "All users experiencing login issues today All users are encountering login difficulties. This might be related to the recent update or server congestion. Despite attempts to restart the server and examine the logs, the problem still needs to be addressed.",
+        "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c255860b74a9e76d",
+        "harvested_at": "2026-11-16T14:03:29.587960Z"
+      },
+      {
+        "id": "catalog_a7998e73ccc62f2897c155a6",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0963L8JRR",
+        "title_or_context": "Solar charging results respectable, but not the best compared to other 100W solar panels.",
+        "content": "I'll start out with what I like about this Powrocket 100W portable foldable solar panel.<br />What I liked:<br /> - The handle is comfortable to hold and feels solid.<br /> - I like the bi-fold design.<br /> - It comes with a lot of adapters.<br /> - The solar charger controller has 4 output ports.<br /><br />What I didn't like:<br /> - This solar panel is noticeably heavier and bulkier compared to other 100W solar panels I've compared it to.<br /> - During testing on sunny days with clear skies I was able to get wattage readings averaging mid 70's, which is not bad. Although two other 100W solar panels I compared it to got higher readings of mid to high 80's. All three solar panels were tested side by side.<br /> - The cables, adapters, and the charging ports are inside a pouch that's attached to one of the support legs of the solar panel. Depending on the angle you position the support legs the pouch is exposed and if it's raining it might be a problem. The other solar panels I've compared it to have the pouch attached to the back of the solar panel.<br /> - When folded this solar panel is held together by a small removable velcro strap. Seems like a cheap way to hold the solar panel together when it's closed. The other solar panels I compared it to have either plastic clasps or uses magnets to hold the solar panel together in the closed position.<br /> - This solar panel had slight cosmetic damage when I removed it from it's box. One edge had material that was bent.<br /><br />Overall, there were more things I didn't like about this solar panel than I liked. The main reason I chose a different solar panel over this one was because I got better solar charging results from the other panels.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "38d62637c9a018ec",
+        "harvested_at": "2026-11-16T13:59:41.302857Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_74fda4a505e5bb64",
+        "query": "community solar program complaints OR reviews of home energy monitoring systems accuracy",
+        "requested_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "[Direct] The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "excerpt": "d take action against so-called energy vampires or phantom loads—those always-on, hardly noticeable uses of electricity from devices like televisions, which draw some power even when they’re off, which adds up over time. As new models of energy monitors increasingly integrate with smart appliances and allow users to automate their energy usage, the better they become at helping reduce household energy use overall—and the more savings you as a homeowner will ultimately see. Best home energy monitors Emporia Vue 3 Energy Monitor Emporia’s Vue monitor is a budget-friendly option that seems to be well-loved by its users. While the base model monitors your home’s main power breaker, offering only a general overview of your home’s energy use, you can add sensors that clamp onto individual circuits in your electrical panel for a much more detailed look. Users can label these circuits—“kitchen,” “dryer,” “EV charger,” or “heat pump, for example—to track energy use by area or appliance. You can get even more granular data for devices plugged into Emporia smart plugs. Vue integrates smoothly with other Emporia products, including its smart EV charger, which can be paired with the monitor to optimize charging—like syncing with time-of-use rates or drawing from excess solar power. Emporia’s app offers a wide range of charts, insights, and alerts for unusual energy use. Vue’s basic monitor",
+        "fetched_at": "2026-12-08T16:24:15.165263+00:00",
+        "text_sha256": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_2a78654dbb1c12ec",
+        "query": "community solar program complaints OR reviews of home energy monitoring systems accuracy",
+        "requested_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "[Direct] The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "excerpt": "optimize charging—like syncing with time-of-use rates or drawing from excess solar power. Emporia’s app offers a wide range of charts, insights, and alerts for unusual energy use. Vue’s basic monitor is about $100, while kits with eight and 16 sensors cost about $150 and $200, respectively. Shop the Emporia Vue 3 Siemens Inhab Energy Monitor Siemens’ Inhab Smart Home Energy Monitor gives homeowners a clear view of how much electricity their home is using in real time. The system tracks overall household consumption and can also be configured to monitor individual circuits for a more detailed breakdown of energy use. Pricing typically falls in the mid-$200 range, depending on configuration and retailer. It’s a good middle-ground option for homeowners who want more structure and brand backing than ultra-budget monitors offer, but don’t necessarily need a premium ecosystem. Shop the Siemens Inhab Smart Home Energy Monitor Schneider Electric Home Energy Monitor Formerly known as the Wiser energy monitor, Schneider’s monitor installs in your home’s electrical panel to track whole-home electricity consumption. It operates through Schneider’s Wiser app to provide real-time energy usage, notify you when devices turn on or off, help you track energy savings, allow you to set energy goals, and give recommended actions to reduce waste and save money. Solar-ready configurations allow homeo",
+        "fetched_at": "2026-12-08T16:24:15.165958+00:00",
+        "text_sha256": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_21d15397f0fd6970",
+        "query": "community solar program complaints OR reviews of home energy monitoring systems accuracy",
+        "requested_url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "url": "https://www.energysage.com/energy-management/energy-monitors/",
+        "title": "[Direct] The Best Home Energy Monitors (2026) | EnergySage EnergySage EnergySage",
+        "excerpt": "EV charger with solar Do you need an electrical panel upgrade? About us Our company About us Our Energy Advisors Press Careers Our editorial team Editorial guidelines Resources Market intel News Testimonials Newsletter Plugged In YouTube show Work with us Solar & HVAC installers Corporate partners Community programs Utility programs EnergySage Releases 23rd Home Electrification Marketplace Report Open navigation menu Home solar Home batteries More projects About us Sign in Home / Home energy management Best home energy monitors in 2026: Which one is right for you? Home energy monitors help to track usage, optimize solar production, and take control of rising electricity costs. Share to LinkedIn Share to Facebook Share to Threads Share to Bluesky Copy linkMore information Written by: Adam Vaccaro Edited by: Alix Langone Updated Feb 17, 2026 4 min read Why trust EnergySage? Table of contents What is a home energy monitor? Best home energy monitors What to consider when choosing the best energy monitor for you Should you get an energy monitor? The cost of electricity is rising across the country, which means that reducing your energy consumption now can save you more money than ever. If you're looking to reduce your electric bill as prices increase, it's worth considering a home energy monitor. Home energy monitors let you see how much energy individual appliances use in your home",
+        "fetched_at": "2026-12-08T16:24:15.161821+00:00",
+        "text_sha256": "a1f10db4e8a1bd7eb0c77cb442716167eed5dd6db818f7e1748683d0571ef056",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "community solar program complaints OR reviews of home energy monitoring systems accuracy",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "community solar portal reviews accuracy OR home energy monitoring system complaints reliability",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Users will trust the accuracy of the credits and estimated savings displayed on the portal. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.consumeraffairs.com/solar-energy/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

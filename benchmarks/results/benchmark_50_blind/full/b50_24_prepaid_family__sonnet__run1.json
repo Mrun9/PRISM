@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_24_prepaid_family",
+  "product_name": "Family Prepaid Card",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_24_prepaid_family\", \"risks\": [{\"rank\": 1, \"title\": \"Offline Transit Terminal Bypasses Spending Rules\", \"trigger\": \"Teen uses the card at an offline transit terminal that processes the transaction without real-time authorization\", \"mechanism\": \"The brief explicitly names offline transit terminals as a known operational condition; offline terminals do not query the card processor for category or balance checks, so a transaction in a blocked merchant category is approved locally and only posted later\", \"user_or_operator_consequence\": \"Guardian's spending category rules are silently bypassed; blocked purchases succeed and are only visible after the fact, undermining the core control proposition\", \"assumptions\": [\"Spending rules enforcement depends on real-time authorization checks with the card processor\"], \"validation_test\": \"Simulate an offline authorization (using a test terminal in store-and-forward mode) for a transaction in a blocked merchant category and verify whether the transaction is later declined during settlement or posts to the account\"}, {\"rank\": 2, \"title\": \"Merchant Misclassification Permits Unintended Purchases\", \"trigger\": \"A merchant is assigned an incorrect or overly broad Merchant Category Code (MCC) by the card network\", \"mechanism\": \"The spending rules feature lists merchant classification as a critical dependency; if a disallowed category merchant uses an MCC that falls under an allowed category (e.g., a gaming store coded as general retail), the block does not fire\", \"user_or_operator_consequence\": \"Teen completes a purchase the guardian intended to block; guardian sees the transaction and loses trust in the control mechanism\", \"assumptions\": [\"Spending rules rely solely on MCC codes as reported by the acquiring bank, with no secondary classification layer\"], \"validation_test\": \"Identify a merchant known to operate under a broad or mismatched MCC, set a block for the intended category, attempt a purchase at that merchant, and confirm whether the transaction is blocked or approved\"}, {\"rank\": 3, \"title\": \"Top-Up Settlement Delay Causes Card Decline at Critical Moment\", \"trigger\": \"Guardian initiates a top-up but bank transfer settlement takes one to two business days\", \"mechanism\": \"The top-up feature lists bank transfer settlement as a critical dependency; funds are not credited to the card balance until settlement completes, so the teen's card shows insufficient funds when the guardian believes money has been added\", \"user_or_operator_consequence\": \"Teen's card is declined for a transit fare or essential purchase; guardian is unaware because their banking app shows the transfer as sent; teen is stranded or embarrassed\", \"assumptions\": [\"Top-ups use bank transfer (ACH or equivalent) rather than instant card-to-card crediting\"], \"validation_test\": \"Initiate a top-up from a bank account, attempt a card purchase before the transfer settles, and measure the time between initiation and when funds appear as spendable on the teen's card\"}, {\"rank\": 4, \"title\": \"Multiple Guardians Issue Conflicting Rules\", \"trigger\": \"Two guardians who manage one card set contradictory spending rules or one guardian revokes a top-up made by the other\", \"mechanism\": \"The brief confirms multiple guardians may manage one card; without a conflict-resolution or primary-guardian hierarchy, the most recent write may silently overwrite the other guardian's configuration\", \"user_or_operator_consequence\": \"One guardian's carefully configured limits are unknowingly overridden by the other; purchases the first guardian intended to block are allowed, and disputes between guardians cannot be resolved through the app\", \"assumptions\": [\"Both guardians have equal write permissions with no audit trail or change notification between them\"], \"validation_test\": \"Create two guardian accounts managing one card, have each set a conflicting category rule simultaneously, and verify whether the app enforces one rule, the other, or raises a conflict alert visible to both guardians\"}, {\"rank\": 5, \"title\": \"Delayed Card Processor Update Shows Wrong Balance\", \"trigger\": \"A pending transaction is reflected in the bank's ledger but the card processor update that syncs to the app is delayed\", \"mechanism\": \"The balance sync feature lists card processor updates as a critical dependency; if updates are delayed, both guardian and teen apps show a stale balance that is higher than the true available amount, leading to confident attempted purchases that are declined\", \"user_or_operator_consequence\": \"Teen attempts a purchase based on the displayed balance, card is declined at point of sale, causing embarrassment; guardian cannot understand why the decline occurred given the balance shown in the app\", \"assumptions\": [\"The app displays balance from a processor data push rather than a real-time query at the moment the teen opens the app\"], \"validation_test\": \"Make a purchase, immediately check the displayed balance in both apps before the processor update propagates, and measure the latency between transaction completion and accurate balance reflection\"}]}",
+  "parsed_json": {
+    "product_id": "b50_24_prepaid_family",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Offline Transit Terminal Bypasses Spending Rules",
+        "trigger": "Teen uses the card at an offline transit terminal that processes the transaction without real-time authorization",
+        "mechanism": "The brief explicitly names offline transit terminals as a known operational condition; offline terminals do not query the card processor for category or balance checks, so a transaction in a blocked merchant category is approved locally and only posted later",
+        "user_or_operator_consequence": "Guardian's spending category rules are silently bypassed; blocked purchases succeed and are only visible after the fact, undermining the core control proposition",
+        "assumptions": [
+          "Spending rules enforcement depends on real-time authorization checks with the card processor"
+        ],
+        "validation_test": "Simulate an offline authorization (using a test terminal in store-and-forward mode) for a transaction in a blocked merchant category and verify whether the transaction is later declined during settlement or posts to the account"
+      },
+      {
+        "rank": 2,
+        "title": "Merchant Misclassification Permits Unintended Purchases",
+        "trigger": "A merchant is assigned an incorrect or overly broad Merchant Category Code (MCC) by the card network",
+        "mechanism": "The spending rules feature lists merchant classification as a critical dependency; if a disallowed category merchant uses an MCC that falls under an allowed category (e.g., a gaming store coded as general retail), the block does not fire",
+        "user_or_operator_consequence": "Teen completes a purchase the guardian intended to block; guardian sees the transaction and loses trust in the control mechanism",
+        "assumptions": [
+          "Spending rules rely solely on MCC codes as reported by the acquiring bank, with no secondary classification layer"
+        ],
+        "validation_test": "Identify a merchant known to operate under a broad or mismatched MCC, set a block for the intended category, attempt a purchase at that merchant, and confirm whether the transaction is blocked or approved"
+      },
+      {
+        "rank": 3,
+        "title": "Top-Up Settlement Delay Causes Card Decline at Critical Moment",
+        "trigger": "Guardian initiates a top-up but bank transfer settlement takes one to two business days",
+        "mechanism": "The top-up feature lists bank transfer settlement as a critical dependency; funds are not credited to the card balance until settlement completes, so the teen's card shows insufficient funds when the guardian believes money has been added",
+        "user_or_operator_consequence": "Teen's card is declined for a transit fare or essential purchase; guardian is unaware because their banking app shows the transfer as sent; teen is stranded or embarrassed",
+        "assumptions": [
+          "Top-ups use bank transfer (ACH or equivalent) rather than instant card-to-card crediting"
+        ],
+        "validation_test": "Initiate a top-up from a bank account, attempt a card purchase before the transfer settles, and measure the time between initiation and when funds appear as spendable on the teen's card"
+      },
+      {
+        "rank": 4,
+        "title": "Multiple Guardians Issue Conflicting Rules",
+        "trigger": "Two guardians who manage one card set contradictory spending rules or one guardian revokes a top-up made by the other",
+        "mechanism": "The brief confirms multiple guardians may manage one card; without a conflict-resolution or primary-guardian hierarchy, the most recent write may silently overwrite the other guardian's configuration",
+        "user_or_operator_consequence": "One guardian's carefully configured limits are unknowingly overridden by the other; purchases the first guardian intended to block are allowed, and disputes between guardians cannot be resolved through the app",
+        "assumptions": [
+          "Both guardians have equal write permissions with no audit trail or change notification between them"
+        ],
+        "validation_test": "Create two guardian accounts managing one card, have each set a conflicting category rule simultaneously, and verify whether the app enforces one rule, the other, or raises a conflict alert visible to both guardians"
+      },
+      {
+        "rank": 5,
+        "title": "Delayed Card Processor Update Shows Wrong Balance",
+        "trigger": "A pending transaction is reflected in the bank's ledger but the card processor update that syncs to the app is delayed",
+        "mechanism": "The balance sync feature lists card processor updates as a critical dependency; if updates are delayed, both guardian and teen apps show a stale balance that is higher than the true available amount, leading to confident attempted purchases that are declined",
+        "user_or_operator_consequence": "Teen attempts a purchase based on the displayed balance, card is declined at point of sale, causing embarrassment; guardian cannot understand why the decline occurred given the balance shown in the app",
+        "assumptions": [
+          "The app displays balance from a processor data push rather than a real-time query at the moment the teen opens the app"
+        ],
+        "validation_test": "Make a purchase, immediately check the displayed balance in both apps before the processor update propagates, and measure the latency between transaction completion and accurate balance reflection"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_21_25",
+    "batch_product_ids": [
+      "b50_21_roundup_save",
+      "b50_22_invoice_chase",
+      "b50_23_rent_split",
+      "b50_24_prepaid_family",
+      "b50_25_fraud_guard"
+    ],
+    "source_name": "Pasted text(20261208-151357).txt",
+    "library_file_id": "libfile_79a790e93a548191a30fb249a0085251",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_21_25.json",
+    "source_snapshot_sha256": "4070e3ee9e0b234ab07574202824a8550a8f92ae47bb4514d27fb5bb320e3484",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

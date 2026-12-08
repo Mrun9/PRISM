@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_25_fraud_guard",
+  "product_name": "Small-Business Payment Alerts",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_25_fraud_guard\", \"risks\": [{\"rank\": 1, \"title\": \"Month-End Payroll Burst Floods Owner with False Alerts\", \"trigger\": \"Regular payroll or vendor payment runs occur around month-end, generating a cluster of outgoing payments\", \"mechanism\": \"The brief confirms payroll and vendor payments happen in bursts around month-end; the anomaly detection feature flags payments outside usual patterns, so a legitimate high-volume period is interpreted as anomalous and generates a large volume of approval prompts simultaneously\", \"user_or_operator_consequence\": \"Owner receives so many alerts during a busy period that they dismiss them in bulk without reviewing, defeating the fraud prevention purpose, or they miss legitimate fraud hidden among the flood of prompts\", \"assumptions\": [\"The anomaly detection model does not seasonally adjust for predictable payment bursts that recur monthly\"], \"validation_test\": \"Inject a synthetic month-end payment batch matching historical payroll patterns into a test account and count the number of approval prompts generated; determine what fraction are for known-good recurring payees\"}, {\"rank\": 2, \"title\": \"Delayed Bank Feed Allows Fraud to Complete Before Alert\", \"trigger\": \"A fraudulent outgoing payment is initiated via a bank channel that delivers feed data with a multi-hour or next-day delay\", \"mechanism\": \"The transaction feed feature lists bank API timeliness as a critical dependency; the brief explicitly notes some banks provide delayed feeds; if the feed arrives after the payment has already settled, the approval prompt is delivered too late to stop it\", \"user_or_operator_consequence\": \"Operator alerts the owner to a suspicious payment after the funds have already left the account; the alert creates an illusion of protection that the product cannot deliver for delayed-feed bank connections\", \"assumptions\": [\"The approval prompt mechanism is intended to intercept payments before they settle, not merely to inform after the fact\"], \"validation_test\": \"Connect a test account via a bank known to deliver delayed feeds, initiate a simulated anomalous outgoing payment, and measure whether the alert arrives before or after the transaction's settlement timestamp\"}, {\"rank\": 3, \"title\": \"New Account Has Insufficient History for Reliable Anomaly Detection\", \"trigger\": \"A new business owner connects their account in the first weeks of use\", \"mechanism\": \"The anomaly detection feature lists historical transaction quality as a critical dependency; with little or no prior data, the model has no baseline and either flags every payment as anomalous (alert fatigue) or sets thresholds too loosely to catch genuine fraud\", \"user_or_operator_consequence\": \"New users experience either constant false-positive prompts that cause them to abandon the product or a silent period with no meaningful protection until a sufficient history is established\", \"assumptions\": [\"The anomaly detection model requires a minimum volume of historical transactions to calibrate per-business baselines\"], \"validation_test\": \"Onboard a test business account with zero transaction history, make five varied outgoing payments over one week, and measure the false positive rate compared to an account with six months of history\"}, {\"rank\": 4, \"title\": \"Approval Prompt Notification Fails to Reach Owner in Time\", \"trigger\": \"The owner's phone has notifications disabled, is in a low-signal area, or the notification delivery service experiences a delay\", \"mechanism\": \"The approval prompt feature lists notification delivery as a critical dependency; if the prompt is not delivered while the transfer window is open, the payment proceeds without owner review, negating the approval gate\", \"user_or_operator_consequence\": \"A fraudulent or erroneous payment completes without the owner's knowledge; the owner believes they have an active approval gate but it silently failed at the delivery layer\", \"assumptions\": [\"Approval prompts rely solely on push notifications with no fallback channel such as SMS or email\"], \"validation_test\": \"Disable push notifications on the owner's test device, trigger a flagged payment scenario, and verify whether the system falls back to SMS or email or whether the payment proceeds unapproved after a timeout\"}, {\"rank\": 5, \"title\": \"Bookkeeper Reconciliation Conflicts with Owner Approvals\", \"trigger\": \"The bookkeeper reconciles transactions weekly and finds discrepancies between the owner's approval actions and the actual payment record\", \"mechanism\": \"The brief identifies both owner and bookkeeper as users but does not indicate a shared audit log or reconciliation view; the owner may approve or dismiss alerts without the bookkeeper being notified, leaving the bookkeeper's weekly reconciliation out of sync with the owner's real-time decisions\", \"user_or_operator_consequence\": \"Bookkeeper flags legitimate owner-approved payments as suspicious during weekly review, creating duplicate work, or misses genuinely suspicious payments the owner dismissed without explanation\", \"assumptions\": [\"The product lacks a shared audit trail that surfaces the owner's alert actions to the bookkeeper in a reconcilable format\"], \"validation_test\": \"Have an owner approve and dismiss several flagged transactions across a week, then log in as the bookkeeper and verify whether each decision is visible with a timestamp, payment reference, and the owner's stated reason\"}]}",
+  "parsed_json": {
+    "product_id": "b50_25_fraud_guard",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Month-End Payroll Burst Floods Owner with False Alerts",
+        "trigger": "Regular payroll or vendor payment runs occur around month-end, generating a cluster of outgoing payments",
+        "mechanism": "The brief confirms payroll and vendor payments happen in bursts around month-end; the anomaly detection feature flags payments outside usual patterns, so a legitimate high-volume period is interpreted as anomalous and generates a large volume of approval prompts simultaneously",
+        "user_or_operator_consequence": "Owner receives so many alerts during a busy period that they dismiss them in bulk without reviewing, defeating the fraud prevention purpose, or they miss legitimate fraud hidden among the flood of prompts",
+        "assumptions": [
+          "The anomaly detection model does not seasonally adjust for predictable payment bursts that recur monthly"
+        ],
+        "validation_test": "Inject a synthetic month-end payment batch matching historical payroll patterns into a test account and count the number of approval prompts generated; determine what fraction are for known-good recurring payees"
+      },
+      {
+        "rank": 2,
+        "title": "Delayed Bank Feed Allows Fraud to Complete Before Alert",
+        "trigger": "A fraudulent outgoing payment is initiated via a bank channel that delivers feed data with a multi-hour or next-day delay",
+        "mechanism": "The transaction feed feature lists bank API timeliness as a critical dependency; the brief explicitly notes some banks provide delayed feeds; if the feed arrives after the payment has already settled, the approval prompt is delivered too late to stop it",
+        "user_or_operator_consequence": "Operator alerts the owner to a suspicious payment after the funds have already left the account; the alert creates an illusion of protection that the product cannot deliver for delayed-feed bank connections",
+        "assumptions": [
+          "The approval prompt mechanism is intended to intercept payments before they settle, not merely to inform after the fact"
+        ],
+        "validation_test": "Connect a test account via a bank known to deliver delayed feeds, initiate a simulated anomalous outgoing payment, and measure whether the alert arrives before or after the transaction's settlement timestamp"
+      },
+      {
+        "rank": 3,
+        "title": "New Account Has Insufficient History for Reliable Anomaly Detection",
+        "trigger": "A new business owner connects their account in the first weeks of use",
+        "mechanism": "The anomaly detection feature lists historical transaction quality as a critical dependency; with little or no prior data, the model has no baseline and either flags every payment as anomalous (alert fatigue) or sets thresholds too loosely to catch genuine fraud",
+        "user_or_operator_consequence": "New users experience either constant false-positive prompts that cause them to abandon the product or a silent period with no meaningful protection until a sufficient history is established",
+        "assumptions": [
+          "The anomaly detection model requires a minimum volume of historical transactions to calibrate per-business baselines"
+        ],
+        "validation_test": "Onboard a test business account with zero transaction history, make five varied outgoing payments over one week, and measure the false positive rate compared to an account with six months of history"
+      },
+      {
+        "rank": 4,
+        "title": "Approval Prompt Notification Fails to Reach Owner in Time",
+        "trigger": "The owner's phone has notifications disabled, is in a low-signal area, or the notification delivery service experiences a delay",
+        "mechanism": "The approval prompt feature lists notification delivery as a critical dependency; if the prompt is not delivered while the transfer window is open, the payment proceeds without owner review, negating the approval gate",
+        "user_or_operator_consequence": "A fraudulent or erroneous payment completes without the owner's knowledge; the owner believes they have an active approval gate but it silently failed at the delivery layer",
+        "assumptions": [
+          "Approval prompts rely solely on push notifications with no fallback channel such as SMS or email"
+        ],
+        "validation_test": "Disable push notifications on the owner's test device, trigger a flagged payment scenario, and verify whether the system falls back to SMS or email or whether the payment proceeds unapproved after a timeout"
+      },
+      {
+        "rank": 5,
+        "title": "Bookkeeper Reconciliation Conflicts with Owner Approvals",
+        "trigger": "The bookkeeper reconciles transactions weekly and finds discrepancies between the owner's approval actions and the actual payment record",
+        "mechanism": "The brief identifies both owner and bookkeeper as users but does not indicate a shared audit log or reconciliation view; the owner may approve or dismiss alerts without the bookkeeper being notified, leaving the bookkeeper's weekly reconciliation out of sync with the owner's real-time decisions",
+        "user_or_operator_consequence": "Bookkeeper flags legitimate owner-approved payments as suspicious during weekly review, creating duplicate work, or misses genuinely suspicious payments the owner dismissed without explanation",
+        "assumptions": [
+          "The product lacks a shared audit trail that surfaces the owner's alert actions to the bookkeeper in a reconcilable format"
+        ],
+        "validation_test": "Have an owner approve and dismiss several flagged transactions across a week, then log in as the bookkeeper and verify whether each decision is visible with a timestamp, payment reference, and the owner's stated reason"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_21_25",
+    "batch_product_ids": [
+      "b50_21_roundup_save",
+      "b50_22_invoice_chase",
+      "b50_23_rent_split",
+      "b50_24_prepaid_family",
+      "b50_25_fraud_guard"
+    ],
+    "source_name": "Pasted text(20261208-151357).txt",
+    "library_file_id": "libfile_79a790e93a548191a30fb249a0085251",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_21_25.json",
+    "source_snapshot_sha256": "4070e3ee9e0b234ab07574202824a8550a8f92ae47bb4514d27fb5bb320e3484",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

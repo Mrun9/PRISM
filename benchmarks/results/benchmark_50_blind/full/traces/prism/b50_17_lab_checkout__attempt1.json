@@ -1,0 +1,1158 @@
+{
+  "product_id": "b50_17_lab_checkout",
+  "product_name": "Lab Equipment Checkout",
+  "started_at": "2026-12-08T15:51:05.690930+00:00",
+  "completed_at": "2026-12-08T15:52:13.282165+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 67.25893783569336,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "library book return damage reporting issues OR tool rental return condition disputes",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Students will accurately report the condition of the equipment when returning it. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "equipment rental return condition reporting accuracy OR bike sharing damage reporting issues OR car sharing return condition disputes",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Lab Equipment Checkout Students will accurately report the condition of the equipment when returning it.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Lab Equipment Checkout Teaching assistants will consistently track and update the equipment's return status in a timely manner.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Lab Equipment Checkout Students will trust the reservation system to hold the equipment for the specified pickup window.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Lab Equipment Checkout Students will be able to easily find and reserve the equipment they need using the checkout tool.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "library book return damage reporting issues OR tool rental return condition disputes",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Students will accurately report the condition of the equipment when returning it. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "equipment rental return condition reporting accuracy OR bike sharing damage reporting issues OR car sharing return condition disputes",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [],
+  "evidence_retrieval_counts": {
+    "web_sources": 0,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 11994,
+    "completion_tokens": 12000,
+    "total_tokens": 23994,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_17_lab_checkout\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and p\",\n      \"trigger\": \"Validate: Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and p\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and p\\\", how many of 10 completed controlled trials exhibit \\\"Makes incorrect decisions about equipment availability and maintenance\\\" when testing the assumption \\\"Students will accurately report the condition of the equipment when returning it.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and p\\\", how many of 10 completed controlled trials exhibit \\\"Makes incorrect decisions about equipment availability and maintenance\\\" when testing the assumption \\\"Students will accurately report the condition of the equipment when returning it.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will accurately report the condition of the equipment when returning it.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Returns equipment without accurately reporting its condition; observe: Equipment condition is not updated correctly in the system. 2. Actor: Teaching Assistant; event: Relies on inaccurate equipment condition reports; observe: Makes incorrect decisions about equipment availability and maintenance. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Makes incorrect decisions about equipment availability and maintenance\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to e\",\n      \"trigger\": \"Validate: Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to e\",\n      \"mechanism\": \"Under the supplied scenario \\\"Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to e\\\", how many of 10 completed controlled trials exhibit \\\"Delayed or failed assignments\\\" when testing the assumption \\\"Teaching assistants will consistently track and update the equipment's return status in a timely manner.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to e\\\", how many of 10 completed controlled trials exhibit \\\"Delayed or failed assignments\\\" when testing the assumption \\\"Teaching assistants will consistently track and update the equipment's return status in a timely manner.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Teaching assistants will consistently track and update the equipment's return status in a timely manner.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Teaching assistants; event: Fail to update equipment return status; observe: Equipment availability discrepancies. 2. Actor: Students; event: Reserve equipment that is not available due to tracking errors; observe: Delayed or failed assignments. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Delayed or failed assignments\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experien\",\n      \"trigger\": \"Validate: Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experien\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experien\\\", how many of 10 completed controlled trials exhibit \\\"Loses trust in the system\\\" when testing the assumption \\\"Students will trust the reservation system to hold the equipment for the specified pickup window.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experien\\\", how many of 10 completed controlled trials exhibit \\\"Loses trust in the system\\\" when testing the assumption \\\"Students will trust the reservation system to hold the equipment for the specified pickup window.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will trust the reservation system to hold the equipment for the specified pickup window.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Has a bad experience with an unreliable booking system in the past; observe: Becomes skeptical of reservation systems. 2. Actor: Student; event: Encounters an issue with the lab equipment reservation system (e.g., equipment not available at pickup time); observe: Loses trust in the system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Loses trust in the system\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and de\",\n      \"trigger\": \"Validate: Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and de\",\n      \"mechanism\": \"Under the supplied scenario \\\"Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and de\\\", how many of 10 completed controlled trials exhibit \\\"Spends excessive time troubleshooting or manually handling equipment reservations\\\" when testing the assumption \\\"Students will be able to easily find and reserve the equipment they need using the checkout tool.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and de\\\", how many of 10 completed controlled trials exhibit \\\"Spends excessive time troubleshooting or manually handling equipment reservations\\\" when testing the assumption \\\"Students will be able to easily find and reserve the equipment they need using the checkout tool.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Students will be able to easily find and reserve the equipment they need using the checkout tool.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Attempts to reserve equipment using the checkout tool; observe: Fails to find the needed equipment or encounters difficulties during the reservation process. 2. Actor: Teaching Assistant; event: Tries to assist the student with the reservation process; observe: Spends excessive time troubleshooting or manually handling equipment reservations. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Spends excessive time troubleshooting or manually handling equipment reservations\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Residual Risk 5\",\n      \"trigger\": \"Unexpected boundary condition\",\n      \"mechanism\": \"System experiences unhandled operating state\",\n      \"user_or_operator_consequence\": \"Operational degradation\",\n      \"assumptions\": [\n        \"Normal operating assumptions may be violated\"\n      ],\n      \"validation_test\": \"Boundary stress test\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_17_lab_checkout_254acdb0_h_1",
+        "product_id": "b50_17_lab_checkout",
+        "category": "USER_BEHAVIOR",
+        "statement": "Students will accurately report the condition of the equipment when returning it.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_17_lab_checkout_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_17_lab_checkout_254acdb0_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_17_lab_checkout_254acdb0_h_3",
+        "product_id": "b50_17_lab_checkout",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "Teaching assistants will consistently track and update the equipment's return status in a timely manner.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_17_lab_checkout_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_17_lab_checkout_254acdb0_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_17_lab_checkout_254acdb0_h_2",
+        "product_id": "b50_17_lab_checkout",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Students will trust the reservation system to hold the equipment for the specified pickup window.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_17_lab_checkout_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_17_lab_checkout_254acdb0_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_17_lab_checkout_254acdb0_h_4",
+        "product_id": "b50_17_lab_checkout",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Students will be able to easily find and reserve the equipment they need using the checkout tool.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_17_lab_checkout_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_17_lab_checkout_254acdb0_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and potential disputes.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Returns equipment without accurately reporting its condition",
+            "consequence": "Equipment condition is not updated correctly in the system",
+            "impact": "Teaching assistants and other students may not be aware of the equipment's true condition, potentially leading to equipment damage or loss",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Teaching Assistant",
+            "event": "Relies on inaccurate equipment condition reports",
+            "consequence": "Makes incorrect decisions about equipment availability and maintenance",
+            "impact": "Equipment may not be properly maintained, leading to further damage or malfunction",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_1266a856f2d91aa9a20533df"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to equipment availability discrepancies and potential losses.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Teaching assistants",
+            "event": "Fail to update equipment return status",
+            "consequence": "Equipment availability discrepancies",
+            "impact": "Inaccurate tracking of equipment",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Students",
+            "event": "Reserve equipment that is not available due to tracking errors",
+            "consequence": "Delayed or failed assignments",
+            "impact": "Negative impact on student performance and experience",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experiences with unreliable booking systems.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Has a bad experience with an unreliable booking system in the past",
+            "consequence": "Becomes skeptical of reservation systems",
+            "impact": "May not trust the lab equipment reservation system",
+            "supporting_passage_ids": [
+              "catalog_79e7eafdedae005712cf8c40"
+            ]
+          },
+          {
+            "actor": "Student",
+            "event": "Encounters an issue with the lab equipment reservation system (e.g., equipment not available at pickup time)",
+            "consequence": "Loses trust in the system",
+            "impact": "May choose not to use the system or abandon their reservation",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_79e7eafdedae005712cf8c40"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and decreased adoption.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Student",
+            "event": "Attempts to reserve equipment using the checkout tool",
+            "consequence": "Fails to find the needed equipment or encounters difficulties during the reservation process",
+            "impact": "Becomes frustrated and is less likely to use the tool",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Teaching Assistant",
+            "event": "Tries to assist the student with the reservation process",
+            "consequence": "Spends excessive time troubleshooting or manually handling equipment reservations",
+            "impact": "Decreased productivity and increased workload",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_b2fe83a37f7ba4fdbdb2ee46"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_17_lab_checkout_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_1",
+        "title": "Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and p",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Returns equipment without accurately reporting its condition",
+            "actor": "Student",
+            "direct_consequence": "Equipment condition is not updated correctly in the system",
+            "emotional_or_friction_impact": "Teaching assistants and other students may not be aware of the equipment's true condition, potentially leading to equipment damage or loss",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Relies on inaccurate equipment condition reports",
+            "actor": "Teaching Assistant",
+            "direct_consequence": "Makes incorrect decisions about equipment availability and maintenance",
+            "emotional_or_friction_impact": "Equipment may not be properly maintained, leading to further damage or malfunction",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8122499999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_1266a856f2d91aa9a20533df"
+        ]
+      },
+      {
+        "id": "b50_17_lab_checkout_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_3",
+        "title": "Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to e",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fail to update equipment return status",
+            "actor": "Teaching assistants",
+            "direct_consequence": "Equipment availability discrepancies",
+            "emotional_or_friction_impact": "Inaccurate tracking of equipment",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Reserve equipment that is not available due to tracking errors",
+            "actor": "Students",
+            "direct_consequence": "Delayed or failed assignments",
+            "emotional_or_friction_impact": "Negative impact on student performance and experience",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.7110000000000001,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_17_lab_checkout_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_2",
+        "title": "Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experien",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Has a bad experience with an unreliable booking system in the past",
+            "actor": "Student",
+            "direct_consequence": "Becomes skeptical of reservation systems",
+            "emotional_or_friction_impact": "May not trust the lab equipment reservation system",
+            "supporting_passage_ids": [
+              "catalog_79e7eafdedae005712cf8c40"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Encounters an issue with the lab equipment reservation system (e.g., equipment not available at pickup time)",
+            "actor": "Student",
+            "direct_consequence": "Loses trust in the system",
+            "emotional_or_friction_impact": "May choose not to use the system or abandon their reservation",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.76225,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_79e7eafdedae005712cf8c40"
+        ]
+      },
+      {
+        "id": "b50_17_lab_checkout_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_4",
+        "title": "Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and de",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to reserve equipment using the checkout tool",
+            "actor": "Student",
+            "direct_consequence": "Fails to find the needed equipment or encounters difficulties during the reservation process",
+            "emotional_or_friction_impact": "Becomes frustrated and is less likely to use the tool",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to assist the student with the reservation process",
+            "actor": "Teaching Assistant",
+            "direct_consequence": "Spends excessive time troubleshooting or manually handling equipment reservations",
+            "emotional_or_friction_impact": "Decreased productivity and increased workload",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6635,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_b2fe83a37f7ba4fdbdb2ee46"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_17_lab_checkout_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_1266a856f2d91aa9a20533df",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/5510",
+              "title_or_context": "CFPB Complaint #5510 - Other problem getting your report or credit score",
+              "content": "I have spoken with Several representatives spending multiple hours and time trying to get Equifax to accurately report and release my credit history. Equifax has continued to misrepresent me in will not accurately update my account. I have sent in the information that I have confirmation for. Every time I speak with a representative I am told something different. I have been working with Equifax since XXXX to correct this issue and I have asked to speak with Managers or higher up but for whatever reason Equifax 's no longer has a manager to assist the CSR. I was told by the CSR that I needed to speak with him or get nothing. He refused to cancel the online profile to protect my credit as I don't want it because it is not reporting accurate information. Equifax continues to send out letters stating that I am not creditworthy I have no credit score and no credit history, when in fact this is NOT true. However when I log in to myequifax.com its shows am credit score and good credit history, yet the report the total opposite to potential creditors which in turn I'm denied credit. They have admitted that my credit file is has something going on with it I have been told its been corrected but as of today it is not correct and the workers representing Equifax refuse to fix this therefore Equifax is actively and knowing defaming my character by NOT reporting my TRUE and REAL credit history.",
+              "domain": "FINTECH_AND_SERVICE_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "e82930099852f34a",
+              "harvested_at": "2026-11-16T14:02:14.489097Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_1266a856f2d91aa9a20533df"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_17_lab_checkout_prism_trajectory_1",
+            "detail": "Unknown: Returns equipment without accurately reporting its condition. Direct consequence: Equipment condition is not updated correctly in the system; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_17_lab_checkout_prism_trajectory_1",
+            "detail": "Unknown: Relies on inaccurate equipment condition reports. Direct consequence: Makes incorrect decisions about equipment availability and maintenance; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_17_lab_checkout_prism_trajectory_2",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_17_lab_checkout_prism_trajectory_2",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_17_lab_checkout_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_17_lab_checkout_prism_trajectory_2",
+            "detail": "Unknown: Fail to update equipment return status. Direct consequence: Equipment availability discrepancies; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_17_lab_checkout_prism_trajectory_2",
+            "detail": "Unknown: Reserve equipment that is not available due to tracking errors. Direct consequence: Delayed or failed assignments; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_17_lab_checkout_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_79e7eafdedae005712cf8c40",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/budgetair.com/en_us",
+              "title_or_context": "Trustpilot (budgetair.com/en_us): Probably one of the worst customer…",
+              "content": "Probably one of the worst customer… Probably one of the worst customer service experiences with an booking company. First email was responded to a full day later which was useless as I was already on one of the flights. Every responses was from a different person who addressed me as “Dear sir/madam”, which being my name is John seemed like it was a automated response or a bot. The boarded passes were never available on their website or the app I was instructed to download. I reserved and paid for a window seat on the last flight, as it was over 7 hours, but when I got my boarding pass, I was in the middle seat, in a full row, 10 rows behind were I reserved. When I emailed them, they said they “can only request it and it’s up to the airline availability” so they offer something they can not provide. When I got on the plane, there were several rows and window seats open as Copa completely fills the rear of their planes so there was always availability. They then said they would not refund me for the price of the seat reservation, which I didn’t get and when I became upset about this, refused to respond to me. None of the information they provided about the flights was correct; there were no plugs, they provided no meals (only a small disgusting sandwich on the 7 hour flight) and the seat had little to zero decline. I have traveled through 62 countries, using multiple airlines and travel companies, but this was the worst experience with a travel company and their customer service I’ve ever experienced. I would advise anyone to avoid this company at any cost.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "90b7406f80fe11f7",
+              "harvested_at": "2026-11-16T14:01:48.910459Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_79e7eafdedae005712cf8c40"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_17_lab_checkout_prism_trajectory_3",
+            "detail": "Unknown: Encounters an issue with the lab equipment reservation system (e.g., equipment not available at pickup time). Direct consequence: Loses trust in the system; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_17_lab_checkout_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_b2fe83a37f7ba4fdbdb2ee46",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0C5MJSTY7",
+              "title_or_context": "A simple piece of equipment, but the angle makes it uncomfortable.",
+              "content": "The purpose of push up bars are to give you a full range of motion throughout your exercise.  When doing a bench press, you can bring the bar all the way down to your chest, which is a good range of motion.  Doing a regular push up on the floor, it's not as easy to get that range.  That is unless you have these pushup bars.<br /><br />They are very simple pieces of equipment.  Easy to assemble:  Connect the horizontal legs to the bars and you're done.  They are also easy to use.  Place them farther apart or closer to work on the different parts of the chest.  This is the freedom that separate bars give you as opposed to a push up board with fixed positions.<br /><br />Unfortunately, these bars are not horizontal.  I suppose that it is supposed to make them more ergonomic but I found that it was uncomfortable to bend my wrist at those angles, especially when doing decline/incline push ups or wide push ups.<br /><br />I still use them daily and find them to be acceptable.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "1f099c1c5478fcb4",
+              "harvested_at": "2026-11-16T13:59:41.348305Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_b2fe83a37f7ba4fdbdb2ee46"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_17_lab_checkout_prism_trajectory_4",
+            "detail": "Unknown: Attempts to reserve equipment using the checkout tool. Direct consequence: Fails to find the needed equipment or encounters difficulties during the reservation process; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_17_lab_checkout_prism_trajectory_4",
+            "detail": "Unknown: Tries to assist the student with the reservation process. Direct consequence: Spends excessive time troubleshooting or manually handling equipment reservations; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 11994,
+      "completion_tokens": 12000,
+      "evidence_tokens": 1780,
+      "cumulative_evidence_tokens": 1780,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 61.226,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_17_lab_checkout",
+      "product_name": "Lab Equipment Checkout",
+      "generated_at": "2026-12-08T15:52:13.269007Z",
+      "executive_summary": "4 assumptions supplied; 4 unique scenario hypotheses from 4 explored branches. 0/4 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_17_lab_checkout_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Returns equipment without accurately reporting its condition. Direct consequence: Equipment condition is not updated correctly in the system; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Relies on inaccurate equipment condition reports. Direct consequence: Makes incorrect decisions about equipment availability and maintenance; Cited passage not supplied or step uncited\nb50_17_lab_checkout_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fail to update equipment return status. Direct consequence: Equipment availability discrepancies; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Reserve equipment that is not available due to tracking errors. Direct consequence: Delayed or failed assignments; Cited passage not supplied or step uncited\nb50_17_lab_checkout_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Encounters an issue with the lab equipment reservation system (e.g., equipment not available at pickup time). Direct consequence: Loses trust in the system; Cited passage not supplied or step uncited\nb50_17_lab_checkout_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Attempts to reserve equipment using the checkout tool. Direct consequence: Fails to find the needed equipment or encounters difficulties during the reservation process; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Tries to assist the student with the reservation process. Direct consequence: Spends excessive time troubleshooting or manually handling equipment reservations; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_17_lab_checkout_254acdb0_h_1",
+          "product_id": "b50_17_lab_checkout",
+          "category": "USER_BEHAVIOR",
+          "statement": "Students will accurately report the condition of the equipment when returning it.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_17_lab_checkout_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_17_lab_checkout_254acdb0_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_17_lab_checkout_254acdb0_h_3",
+          "product_id": "b50_17_lab_checkout",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "Teaching assistants will consistently track and update the equipment's return status in a timely manner.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_17_lab_checkout_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_17_lab_checkout_254acdb0_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_17_lab_checkout_254acdb0_h_2",
+          "product_id": "b50_17_lab_checkout",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Students will trust the reservation system to hold the equipment for the specified pickup window.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_17_lab_checkout_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_17_lab_checkout_254acdb0_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_17_lab_checkout_254acdb0_h_4",
+          "product_id": "b50_17_lab_checkout",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Students will be able to easily find and reserve the equipment they need using the checkout tool.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_17_lab_checkout_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_17_lab_checkout_254acdb0_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_79e7eafdedae005712cf8c40",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/budgetair.com/en_us",
+          "title_or_context": "Trustpilot (budgetair.com/en_us): Probably one of the worst customer…",
+          "content": "Probably one of the worst customer… Probably one of the worst customer service experiences with an booking company. First email was responded to a full day later which was useless as I was already on one of the flights. Every responses was from a different person who addressed me as “Dear sir/madam”, which being my name is John seemed like it was a automated response or a bot. The boarded passes were never available on their website or the app I was instructed to download. I reserved and paid for a window seat on the last flight, as it was over 7 hours, but when I got my boarding pass, I was in the middle seat, in a full row, 10 rows behind were I reserved. When I emailed them, they said they “can only request it and it’s up to the airline availability” so they offer something they can not provide. When I got on the plane, there were several rows and window seats open as Copa completely fills the rear of their planes so there was always availability. They then said they would not refund me for the price of the seat reservation, which I didn’t get and when I became upset about this, refused to respond to me. None of the information they provided about the flights was correct; there were no plugs, they provided no meals (only a small disgusting sandwich on the 7 hour flight) and the seat had little to zero decline. I have traveled through 62 countries, using multiple airlines and travel companies, but this was the worst experience with a travel company and their customer service I’ve ever experienced. I would advise anyone to avoid this company at any cost.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "90b7406f80fe11f7",
+          "harvested_at": "2026-11-16T14:01:48.910459Z"
+        },
+        {
+          "id": "catalog_b2fe83a37f7ba4fdbdb2ee46",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0C5MJSTY7",
+          "title_or_context": "A simple piece of equipment, but the angle makes it uncomfortable.",
+          "content": "The purpose of push up bars are to give you a full range of motion throughout your exercise.  When doing a bench press, you can bring the bar all the way down to your chest, which is a good range of motion.  Doing a regular push up on the floor, it's not as easy to get that range.  That is unless you have these pushup bars.<br /><br />They are very simple pieces of equipment.  Easy to assemble:  Connect the horizontal legs to the bars and you're done.  They are also easy to use.  Place them farther apart or closer to work on the different parts of the chest.  This is the freedom that separate bars give you as opposed to a push up board with fixed positions.<br /><br />Unfortunately, these bars are not horizontal.  I suppose that it is supposed to make them more ergonomic but I found that it was uncomfortable to bend my wrist at those angles, especially when doing decline/incline push ups or wide push ups.<br /><br />I still use them daily and find them to be acceptable.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "1f099c1c5478fcb4",
+          "harvested_at": "2026-11-16T13:59:41.348305Z"
+        },
+        {
+          "id": "catalog_1266a856f2d91aa9a20533df",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/5510",
+          "title_or_context": "CFPB Complaint #5510 - Other problem getting your report or credit score",
+          "content": "I have spoken with Several representatives spending multiple hours and time trying to get Equifax to accurately report and release my credit history. Equifax has continued to misrepresent me in will not accurately update my account. I have sent in the information that I have confirmation for. Every time I speak with a representative I am told something different. I have been working with Equifax since XXXX to correct this issue and I have asked to speak with Managers or higher up but for whatever reason Equifax 's no longer has a manager to assist the CSR. I was told by the CSR that I needed to speak with him or get nothing. He refused to cancel the online profile to protect my credit as I don't want it because it is not reporting accurate information. Equifax continues to send out letters stating that I am not creditworthy I have no credit score and no credit history, when in fact this is NOT true. However when I log in to myequifax.com its shows am credit score and good credit history, yet the report the total opposite to potential creditors which in turn I'm denied credit. They have admitted that my credit file is has something going on with it I have been told its been corrected but as of today it is not correct and the workers representing Equifax refuse to fix this therefore Equifax is actively and knowing defaming my character by NOT reporting my TRUE and REAL credit history.",
+          "domain": "FINTECH_AND_SERVICE_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "e82930099852f34a",
+          "harvested_at": "2026-11-16T14:02:14.489097Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_17_lab_checkout_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_1",
+          "title": "Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and p",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Returns equipment without accurately reporting its condition",
+              "actor": "Student",
+              "direct_consequence": "Equipment condition is not updated correctly in the system",
+              "emotional_or_friction_impact": "Teaching assistants and other students may not be aware of the equipment's true condition, potentially leading to equipment damage or loss",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Relies on inaccurate equipment condition reports",
+              "actor": "Teaching Assistant",
+              "direct_consequence": "Makes incorrect decisions about equipment availability and maintenance",
+              "emotional_or_friction_impact": "Equipment may not be properly maintained, leading to further damage or malfunction",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8122499999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_1266a856f2d91aa9a20533df"
+          ]
+        },
+        {
+          "id": "b50_17_lab_checkout_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_3",
+          "title": "Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to e",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fail to update equipment return status",
+              "actor": "Teaching assistants",
+              "direct_consequence": "Equipment availability discrepancies",
+              "emotional_or_friction_impact": "Inaccurate tracking of equipment",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Reserve equipment that is not available due to tracking errors",
+              "actor": "Students",
+              "direct_consequence": "Delayed or failed assignments",
+              "emotional_or_friction_impact": "Negative impact on student performance and experience",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.7110000000000001,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_17_lab_checkout_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_2",
+          "title": "Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experien",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Has a bad experience with an unreliable booking system in the past",
+              "actor": "Student",
+              "direct_consequence": "Becomes skeptical of reservation systems",
+              "emotional_or_friction_impact": "May not trust the lab equipment reservation system",
+              "supporting_passage_ids": [
+                "catalog_79e7eafdedae005712cf8c40"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Encounters an issue with the lab equipment reservation system (e.g., equipment not available at pickup time)",
+              "actor": "Student",
+              "direct_consequence": "Loses trust in the system",
+              "emotional_or_friction_impact": "May choose not to use the system or abandon their reservation",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.76225,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_79e7eafdedae005712cf8c40"
+          ]
+        },
+        {
+          "id": "b50_17_lab_checkout_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_4",
+          "title": "Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and de",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to reserve equipment using the checkout tool",
+              "actor": "Student",
+              "direct_consequence": "Fails to find the needed equipment or encounters difficulties during the reservation process",
+              "emotional_or_friction_impact": "Becomes frustrated and is less likely to use the tool",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to assist the student with the reservation process",
+              "actor": "Teaching Assistant",
+              "direct_consequence": "Spends excessive time troubleshooting or manually handling equipment reservations",
+              "emotional_or_friction_impact": "Decreased productivity and increased workload",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6635,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_b2fe83a37f7ba4fdbdb2ee46"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-c900df0cc8c6c44ce886",
+          "title": "Validate: Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and p",
+          "question_to_validate": "Under the supplied scenario \"Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and p\", how many of 10 completed controlled trials exhibit \"Makes incorrect decisions about equipment availability and maintenance\" when testing the assumption \"Students will accurately report the condition of the equipment when returning it.\"?",
+          "associated_trajectory_id": "b50_17_lab_checkout_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Makes incorrect decisions about equipment availability and maintenance\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-c900df0cc8c6c44ce886",
+            "target_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_1",
+            "title": "Proposed screening test: Students may not accurately report the condition of the equipment when returning it, leading to incorrect tracking and p",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will accurately report the condition of the equipment when returning it.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Returns equipment without accurately reporting its condition; observe: Equipment condition is not updated correctly in the system. 2. Actor: Teaching Assistant; event: Relies on inaccurate equipment condition reports; observe: Makes incorrect decisions about equipment availability and maintenance. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Makes incorrect decisions about equipment availability and maintenance\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Makes incorrect decisions about equipment availability and maintenance\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-3350708fd8a69d934b22",
+          "title": "Validate: Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to e",
+          "question_to_validate": "Under the supplied scenario \"Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to e\", how many of 10 completed controlled trials exhibit \"Delayed or failed assignments\" when testing the assumption \"Teaching assistants will consistently track and update the equipment's return status in a timely manner.\"?",
+          "associated_trajectory_id": "b50_17_lab_checkout_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Delayed or failed assignments\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-3350708fd8a69d934b22",
+            "target_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_3",
+            "title": "Proposed screening test: Teaching assistants may not consistently track and update the equipment's return status in a timely manner, leading to e",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Teaching assistants will consistently track and update the equipment's return status in a timely manner.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Teaching assistants; event: Fail to update equipment return status; observe: Equipment availability discrepancies. 2. Actor: Students; event: Reserve equipment that is not available due to tracking errors; observe: Delayed or failed assignments. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Delayed or failed assignments\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Delayed or failed assignments\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-7d08fe93b38aba55ff02",
+          "title": "Validate: Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experien",
+          "question_to_validate": "Under the supplied scenario \"Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experien\", how many of 10 completed controlled trials exhibit \"Loses trust in the system\" when testing the assumption \"Students will trust the reservation system to hold the equipment for the specified pickup window.\"?",
+          "associated_trajectory_id": "b50_17_lab_checkout_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Loses trust in the system\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-7d08fe93b38aba55ff02",
+            "target_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_2",
+            "title": "Proposed screening test: Students may not trust the reservation system to hold the equipment for the specified pickup window due to past experien",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will trust the reservation system to hold the equipment for the specified pickup window.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Has a bad experience with an unreliable booking system in the past; observe: Becomes skeptical of reservation systems. 2. Actor: Student; event: Encounters an issue with the lab equipment reservation system (e.g., equipment not available at pickup time); observe: Loses trust in the system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Loses trust in the system\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Loses trust in the system\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-cc8f0654cb1e0d70ff40",
+          "title": "Validate: Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and de",
+          "question_to_validate": "Under the supplied scenario \"Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and de\", how many of 10 completed controlled trials exhibit \"Spends excessive time troubleshooting or manually handling equipment reservations\" when testing the assumption \"Students will be able to easily find and reserve the equipment they need using the checkout tool.\"?",
+          "associated_trajectory_id": "b50_17_lab_checkout_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Spends excessive time troubleshooting or manually handling equipment reservations\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-cc8f0654cb1e0d70ff40",
+            "target_assumption_id": "asm_b50_17_lab_checkout_254acdb0_h_4",
+            "title": "Proposed screening test: Students may struggle to find and reserve the equipment they need using the checkout tool, leading to frustration and de",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Students will be able to easily find and reserve the equipment they need using the checkout tool.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Student; event: Attempts to reserve equipment using the checkout tool; observe: Fails to find the needed equipment or encounters difficulties during the reservation process. 2. Actor: Teaching Assistant; event: Tries to assist the student with the reservation process; observe: Spends excessive time troubleshooting or manually handling equipment reservations. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Spends excessive time troubleshooting or manually handling equipment reservations\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Spends excessive time troubleshooting or manually handling equipment reservations\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_17_lab_checkout_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_17_lab_checkout_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_17_lab_checkout_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_17_lab_checkout_prism_trajectory_4",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_1266a856f2d91aa9a20533df",
+        "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/5510",
+        "title": "CFPB Complaint #5510 - Other problem getting your report or credit score",
+        "exact_text": "I have spoken with Several representatives spending multiple hours and time trying to get Equifax to accurately report and release my credit history. Equifax has continued to misrepresent me in will not accurately update my account. I have sent in the information that I have confirmation for. Every time I speak with a representative I am told something different. I have been working with Equifax since XXXX to correct this issue and I have asked to speak with Managers or higher up but for whatever reason Equifax 's no longer has a manager to assist the CSR. I was told by the CSR that I needed to speak with him or get nothing. He refused to cancel the online profile to protect my credit as I don't want it because it is not reporting accurate information. Equifax continues to send out letters stating that I am not creditworthy I have no credit score and no credit history, when in fact this is NOT true. However when I log in to myequifax.com its shows am credit score and good credit history, yet the report the total opposite to potential creditors which in turn I'm denied credit. They have admitted that my credit file is has something going on with it I have been told its been corrected but as of today it is not correct and the workers representing Equifax refuse to fix this therefore Equifax is actively and knowing defaming my character by NOT reporting my TRUE and REAL credit history.",
+        "content_hash": "1d14d9105551d3586d63f98bec9615657efacc78cf00cee5f3d51f4dfea5e0f3",
+        "fetched_at": "2026-12-08T15:51:33.838044Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "consumerfinance.gov"
+      },
+      {
+        "passage_id": "psg_0f85460026e88de0",
+        "source_url": "https://wearablewellnessguide.com/sleep-tracking/sleep-trackers",
+        "title": "[Direct] Sleep Trackers Accuracy Guide (2026): Physician-Reviewed - Wearable Wellness Guide",
+        "exact_text": "onsumer SpO2 sensors are not equivalent to clinical pulse oximetry, and wearable-detected desaturations are not a substitute for the Apnea-Hypopnea Index (AHI) generated during a formal polysomnography or home sleep apnea test. Wearable SpO2 data is appropriate as a screening signal — not a diagnostic finding. If your device consistently records SpO2 readings below 90% during sleep, that warrants a physician consultation, not a device upgrade. 📊 Research Finding “A 2024 validation study comparing 11 consumer sleep trackers to polysomnography found that wearable devices demonstrated sensitivity greater than 95% for detecting sleep versus wake states, though specificity for detecting wakefulness was often below 60%.” Multicenter study validating wrist-worn sleep trackers Sleep Tracker Data Interoperability: Apple Health, WHOOP, and Garmin Connect Most major wearables export sleep data to a central health platform. The practical implications: Apple Watch exports to Apple Health; data can be shared with physicians as PDF health records WHOOP operates a closed ecosystem; data is not natively exportable to Apple Health or Google Fit Garmin exports to Garmin Connect and supports Apple Health sync via third-party apps Oura Ring exports to Apple Health and Google Fit; API access is available for developers If you are tracking sleep for clinical purposes — monitoring PAP therapy adherenc",
+        "content_hash": "ee47e6a629136d25f652583cc7ccdf365c946be6029b4918547bc93825a49c57",
+        "fetched_at": "2026-12-08T15:51:43.135666Z",
+        "relevance_score": 0.66,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "wearablewellnessguide.com"
+      },
+      {
+        "passage_id": "catalog_79e7eafdedae005712cf8c40",
+        "source_url": "https://uk.trustpilot.com/review/budgetair.com/en_us",
+        "title": "Trustpilot (budgetair.com/en_us): Probably one of the worst customer…",
+        "exact_text": "Probably one of the worst customer… Probably one of the worst customer service experiences with an booking company. First email was responded to a full day later which was useless as I was already on one of the flights. Every responses was from a different person who addressed me as “Dear sir/madam”, which being my name is John seemed like it was a automated response or a bot. The boarded passes were never available on their website or the app I was instructed to download. I reserved and paid for a window seat on the last flight, as it was over 7 hours, but when I got my boarding pass, I was in the middle seat, in a full row, 10 rows behind were I reserved. When I emailed them, they said they “can only request it and it’s up to the airline availability” so they offer something they can not provide. When I got on the plane, there were several rows and window seats open as Copa completely fills the rear of their planes so there was always availability. They then said they would not refund me for the price of the seat reservation, which I didn’t get and when I became upset about this, refused to respond to me. None of the information they provided about the flights was correct; there were no plugs, they provided no meals (only a small disgusting sandwich on the 7 hour flight) and the seat had little to zero decline. I have traveled through 62 countries, using multiple airlines and travel companies, but this was the worst experience with a travel company and their customer service I’ve ever experienced. I would advise anyone to avoid this company at any cost.",
+        "content_hash": "47b40557a5625488b8d26393c97619f0e6e9edd07ae8685c07e8c5c6cd9559c2",
+        "fetched_at": "2026-12-08T15:51:50.226665Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_b2fe83a37f7ba4fdbdb2ee46",
+        "source_url": "https://www.amazon.com/dp/B0C5MJSTY7",
+        "title": "A simple piece of equipment, but the angle makes it uncomfortable.",
+        "exact_text": "The purpose of push up bars are to give you a full range of motion throughout your exercise.  When doing a bench press, you can bring the bar all the way down to your chest, which is a good range of motion.  Doing a regular push up on the floor, it's not as easy to get that range.  That is unless you have these pushup bars.<br /><br />They are very simple pieces of equipment.  Easy to assemble:  Connect the horizontal legs to the bars and you're done.  They are also easy to use.  Place them farther apart or closer to work on the different parts of the chest.  This is the freedom that separate bars give you as opposed to a push up board with fixed positions.<br /><br />Unfortunately, these bars are not horizontal.  I suppose that it is supposed to make them more ergonomic but I found that it was uncomfortable to bend my wrist at those angles, especially when doing decline/incline push ups or wide push ups.<br /><br />I still use them daily and find them to be acceptable.",
+        "content_hash": "b34b573e4a27b18df4628c289369c1842c45e9406ad051a452b0bcc53403fe0e",
+        "fetched_at": "2026-12-08T15:51:58.558877Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Returns equipment without accurately reporting its condition. Direct consequence: Equipment condition is not updated correctly in the system",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Relies on inaccurate equipment condition reports. Direct consequence: Makes incorrect decisions about equipment availability and maintenance",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fail to update equipment return status. Direct consequence: Equipment availability discrepancies",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Reserve equipment that is not available due to tracking errors. Direct consequence: Delayed or failed assignments",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Encounters an issue with the lab equipment reservation system (e.g., equipment not available at pickup time). Direct consequence: Loses trust in the system",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Attempts to reserve equipment using the checkout tool. Direct consequence: Fails to find the needed equipment or encounters difficulties during the reservation process",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Tries to assist the student with the reservation process. Direct consequence: Spends excessive time troubleshooting or manually handling equipment reservations",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_17_lab_checkout_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Has a bad experience with an unreliable booking system in the past. Direct consequence: Becomes skeptical of reservation systems",
+        "passage_id": "catalog_79e7eafdedae005712cf8c40",
+        "verdict": "Supported",
+        "supporting_quote": "Probably one of the worst customer service experiences with an booking company.",
+        "rationale": "The passage explicitly describes a bad experience with a booking company, which supports the claim of having a bad experience with an unreliable booking system."
+      }
+    ],
+    "claim_support_rate": 0.125,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Lab Equipment Checkout Students will accurately report the condition of the equipment when returning it.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Lab Equipment Checkout Teaching assistants will consistently track and update the equipment's return status in a timely manner.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Lab Equipment Checkout Students will trust the reservation system to hold the equipment for the specified pickup window.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Lab Equipment Checkout Students will be able to easily find and reserve the equipment they need using the checkout tool.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_1266a856f2d91aa9a20533df",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/5510",
+        "title_or_context": "CFPB Complaint #5510 - Other problem getting your report or credit score",
+        "content": "I have spoken with Several representatives spending multiple hours and time trying to get Equifax to accurately report and release my credit history. Equifax has continued to misrepresent me in will not accurately update my account. I have sent in the information that I have confirmation for. Every time I speak with a representative I am told something different. I have been working with Equifax since XXXX to correct this issue and I have asked to speak with Managers or higher up but for whatever reason Equifax 's no longer has a manager to assist the CSR. I was told by the CSR that I needed to speak with him or get nothing. He refused to cancel the online profile to protect my credit as I don't want it because it is not reporting accurate information. Equifax continues to send out letters stating that I am not creditworthy I have no credit score and no credit history, when in fact this is NOT true. However when I log in to myequifax.com its shows am credit score and good credit history, yet the report the total opposite to potential creditors which in turn I'm denied credit. They have admitted that my credit file is has something going on with it I have been told its been corrected but as of today it is not correct and the workers representing Equifax refuse to fix this therefore Equifax is actively and knowing defaming my character by NOT reporting my TRUE and REAL credit history.",
+        "domain": "FINTECH_AND_SERVICE_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "e82930099852f34a",
+        "harvested_at": "2026-11-16T14:02:14.489097Z"
+      },
+      {
+        "id": "psg_0f85460026e88de0",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://wearablewellnessguide.com/sleep-tracking/sleep-trackers",
+        "title_or_context": "[Direct] Sleep Trackers Accuracy Guide (2026): Physician-Reviewed - Wearable Wellness Guide",
+        "content": "onsumer SpO2 sensors are not equivalent to clinical pulse oximetry, and wearable-detected desaturations are not a substitute for the Apnea-Hypopnea Index (AHI) generated during a formal polysomnography or home sleep apnea test. Wearable SpO2 data is appropriate as a screening signal — not a diagnostic finding. If your device consistently records SpO2 readings below 90% during sleep, that warrants a physician consultation, not a device upgrade. 📊 Research Finding “A 2024 validation study comparing 11 consumer sleep trackers to polysomnography found that wearable devices demonstrated sensitivity greater than 95% for detecting sleep versus wake states, though specificity for detecting wakefulness was often below 60%.” Multicenter study validating wrist-worn sleep trackers Sleep Tracker Data Interoperability: Apple Health, WHOOP, and Garmin Connect Most major wearables export sleep data to a central health platform. The practical implications: Apple Watch exports to Apple Health; data can be shared with physicians as PDF health records WHOOP operates a closed ecosystem; data is not natively exportable to Apple Health or Google Fit Garmin exports to Garmin Connect and supports Apple Health sync via third-party apps Oura Ring exports to Apple Health and Google Fit; API access is available for developers If you are tracking sleep for clinical purposes — monitoring PAP therapy adherenc",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.66,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "49192bb16bbcca3c",
+        "harvested_at": "2026-11-20T12:32:16.822154Z"
+      },
+      {
+        "id": "catalog_79e7eafdedae005712cf8c40",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/budgetair.com/en_us",
+        "title_or_context": "Trustpilot (budgetair.com/en_us): Probably one of the worst customer…",
+        "content": "Probably one of the worst customer… Probably one of the worst customer service experiences with an booking company. First email was responded to a full day later which was useless as I was already on one of the flights. Every responses was from a different person who addressed me as “Dear sir/madam”, which being my name is John seemed like it was a automated response or a bot. The boarded passes were never available on their website or the app I was instructed to download. I reserved and paid for a window seat on the last flight, as it was over 7 hours, but when I got my boarding pass, I was in the middle seat, in a full row, 10 rows behind were I reserved. When I emailed them, they said they “can only request it and it’s up to the airline availability” so they offer something they can not provide. When I got on the plane, there were several rows and window seats open as Copa completely fills the rear of their planes so there was always availability. They then said they would not refund me for the price of the seat reservation, which I didn’t get and when I became upset about this, refused to respond to me. None of the information they provided about the flights was correct; there were no plugs, they provided no meals (only a small disgusting sandwich on the 7 hour flight) and the seat had little to zero decline. I have traveled through 62 countries, using multiple airlines and travel companies, but this was the worst experience with a travel company and their customer service I’ve ever experienced. I would advise anyone to avoid this company at any cost.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "90b7406f80fe11f7",
+        "harvested_at": "2026-11-16T14:01:48.910459Z"
+      },
+      {
+        "id": "catalog_b2fe83a37f7ba4fdbdb2ee46",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0C5MJSTY7",
+        "title_or_context": "A simple piece of equipment, but the angle makes it uncomfortable.",
+        "content": "The purpose of push up bars are to give you a full range of motion throughout your exercise.  When doing a bench press, you can bring the bar all the way down to your chest, which is a good range of motion.  Doing a regular push up on the floor, it's not as easy to get that range.  That is unless you have these pushup bars.<br /><br />They are very simple pieces of equipment.  Easy to assemble:  Connect the horizontal legs to the bars and you're done.  They are also easy to use.  Place them farther apart or closer to work on the different parts of the chest.  This is the freedom that separate bars give you as opposed to a push up board with fixed positions.<br /><br />Unfortunately, these bars are not horizontal.  I suppose that it is supposed to make them more ergonomic but I found that it was uncomfortable to bend my wrist at those angles, especially when doing decline/incline push ups or wide push ups.<br /><br />I still use them daily and find them to be acceptable.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "1f099c1c5478fcb4",
+        "harvested_at": "2026-11-16T13:59:41.348305Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "library book return damage reporting issues OR tool rental return condition disputes",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Students will accurately report the condition of the equipment when returning it. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "equipment rental return condition reporting accuracy OR bike sharing damage reporting issues OR car sharing return condition disputes",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.facebook.com/groups/CityOfLewisville/posts/3851028955162959/",
+        "stage": "fetch",
+        "error": "ValueError"
+      },
+      {
+        "url": "https://law.stackexchange.com/questions/107361/how-illegal-is-not-returning-a-library-book",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

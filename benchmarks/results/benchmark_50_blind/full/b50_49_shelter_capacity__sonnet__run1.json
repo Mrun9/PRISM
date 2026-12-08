@@ -1,0 +1,114 @@
+{
+  "product_id": "b50_49_shelter_capacity",
+  "product_name": "Emergency Shelter Capacity Map",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_49_shelter_capacity\", \"risks\": [{\"rank\": 1, \"title\": \"Stale Capacity Data Directs Residents to Full Shelters\", \"trigger\": \"A shelter reaches capacity between staff update cycles during a surge event\", \"mechanism\": \"The brief states that capacity is updated by shelter staff and explicitly notes that capacities change between updates; during a rapidly evolving emergency, staff are occupied with intake and cannot update the system in time; a resident traveling to a shelter shown as 'available' arrives to find it full\", \"user_or_operator_consequence\": \"Displaced residents with minimal friction tolerance (scored 0.02) have already traveled—possibly with children or medical needs—to a shelter that cannot admit them; in severe weather this delay can be life-threatening; they must then consult the map again, re-route, and repeat the journey under stress\", \"assumptions\": [\"No automated or real-time occupancy sensor feeds the capacity counter independently of staff entry\", \"Update frequency during surges is not guaranteed by the product\"], \"validation_test\": \"During a tabletop drill, freeze staff capacity updates for 30 minutes while simulating rapid intake, then compare the displayed capacity against actual headcount and measure the discrepancy a resident acting on the displayed figure would experience\"}, {\"rank\": 2, \"title\": \"Infrastructure Failure Renders Map Inaccessible at Peak Demand\", \"trigger\": \"Power and cellular service fail in the affected area during the emergency that created the shelter need\", \"mechanism\": \"The brief explicitly notes that power and mobile data can fail during the demand-spike conditions (storms) for which the product is designed; a web or app-based map requires both a powered device and data connectivity; residents without battery backup on phones or in areas without signal cannot access the map at all\", \"user_or_operator_consequence\": \"The population most in need of the map—those whose homes have lost power—is precisely the population most likely to have phones with depleted batteries and no connectivity; the product becomes unavailable at the moment of highest criticality\", \"assumptions\": [\"The product is delivered exclusively as a connected digital map with no offline fallback, printed distribution, or radio broadcast integration\", \"No partnership with emergency broadcast systems (radio, TV, reverse-911) is built into the product\"], \"validation_test\": \"Disable all connectivity to a test device simulating a storm-affected user, attempt to load the shelter map, and confirm whether any locally cached or offline version of shelter locations and capacities is accessible\"}, {\"rank\": 3, \"title\": \"Incorrect Accessibility Data Sends Mobility-Impaired Residents to Inaccessible Sites\", \"trigger\": \"A shelter's accessibility attributes are entered incorrectly or become outdated (e.g., a ramp is blocked by storm debris after the data was entered)\", \"mechanism\": \"The brief notes that the accessibility filter depends on accurate site information; during a rapidly deployed emergency, coordinators enter data under time pressure and may mark a site accessible when a key accommodation (working elevator, accessible bathroom, medical cot) is unavailable; a wheelchair user routes to that shelter only to find it unusable\", \"user_or_operator_consequence\": \"A mobility-impaired resident arrives at an inaccessible shelter after a stressful journey, must seek another destination, and may not reach safety in time; the incident also creates legal and reputational exposure for the operating authority\", \"assumptions\": [\"Accessibility attributes are entered manually by coordinators without automated verification\", \"No on-site confirmation mechanism exists to flag accessibility changes in real time\"], \"validation_test\": \"Deliberately enter an incorrect accessibility flag for a test shelter, route a simulated wheelchair-user query to it, and verify whether the system surfaces the shelter as a valid option and whether any secondary confirmation mechanism catches the error before the user departs\"}, {\"rank\": 4, \"title\": \"Directions Routing Fails Along Disaster-Affected Roads\", \"trigger\": \"A resident follows the app's directions to a shelter along a road that has since been closed, flooded, or blocked by debris\", \"mechanism\": \"The directions feature depends on road status as a critical dependency, and the brief acknowledges the operational context of storms; standard map routing data does not update in real time with emergency road closures; if the product uses a generic mapping API without integration to emergency traffic management, it will route residents onto impassable roads\", \"user_or_operator_consequence\": \"Residents drive or walk into flooded streets or blocked routes, increasing their risk; they may become stranded before reaching the shelter; emergency services face additional rescue calls from people who followed map directions into dangerous conditions\", \"assumptions\": [\"The routing feature uses a standard map service not connected to real-time emergency road closure feeds\", \"No warning prompts residents to verify road status independently before departing\"], \"validation_test\": \"Mark a test road as closed in an emergency management system and confirm whether the shelter map's routing feature avoids that road or continues to route traffic through it\"}, {\"rank\": 5, \"title\": \"Simultaneous Coordinator Updates Cause Race-Condition Overwrites\", \"trigger\": \"Two shelter coordinators update the same shelter's capacity simultaneously during a surge, each reading an older value and writing back a different number\", \"mechanism\": \"The brief identifies frequent staff updates as a critical dependency and notes that many coordinators update during surges; without optimistic locking or a last-write-wins audit trail, two coordinators who both read a capacity of 20, then one writes 15 and the other writes 18, leave the displayed value inconsistent with the actual count depending on write order\", \"user_or_operator_consequence\": \"The displayed capacity is incorrect after the conflict; residents make travel decisions based on a number that reflects neither coordinator's actual observation; the operator has no audit trail to reconstruct what happened after the fact\", \"assumptions\": [\"The capacity update interface does not implement record versioning or conflict detection\", \"Multiple coordinators share update access to the same shelter record simultaneously\"], \"validation_test\": \"Have two test coordinators open the update form for the same shelter simultaneously, each reading the same starting value, then submit different values within seconds of each other; record which value persists and whether either coordinator is warned of the conflict\"}]}",
+  "parsed_json": {
+    "product_id": "b50_49_shelter_capacity",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Stale Capacity Data Directs Residents to Full Shelters",
+        "trigger": "A shelter reaches capacity between staff update cycles during a surge event",
+        "mechanism": "The brief states that capacity is updated by shelter staff and explicitly notes that capacities change between updates; during a rapidly evolving emergency, staff are occupied with intake and cannot update the system in time; a resident traveling to a shelter shown as 'available' arrives to find it full",
+        "user_or_operator_consequence": "Displaced residents with minimal friction tolerance (scored 0.02) have already traveled—possibly with children or medical needs—to a shelter that cannot admit them; in severe weather this delay can be life-threatening; they must then consult the map again, re-route, and repeat the journey under stress",
+        "assumptions": [
+          "No automated or real-time occupancy sensor feeds the capacity counter independently of staff entry",
+          "Update frequency during surges is not guaranteed by the product"
+        ],
+        "validation_test": "During a tabletop drill, freeze staff capacity updates for 30 minutes while simulating rapid intake, then compare the displayed capacity against actual headcount and measure the discrepancy a resident acting on the displayed figure would experience"
+      },
+      {
+        "rank": 2,
+        "title": "Infrastructure Failure Renders Map Inaccessible at Peak Demand",
+        "trigger": "Power and cellular service fail in the affected area during the emergency that created the shelter need",
+        "mechanism": "The brief explicitly notes that power and mobile data can fail during the demand-spike conditions (storms) for which the product is designed; a web or app-based map requires both a powered device and data connectivity; residents without battery backup on phones or in areas without signal cannot access the map at all",
+        "user_or_operator_consequence": "The population most in need of the map—those whose homes have lost power—is precisely the population most likely to have phones with depleted batteries and no connectivity; the product becomes unavailable at the moment of highest criticality",
+        "assumptions": [
+          "The product is delivered exclusively as a connected digital map with no offline fallback, printed distribution, or radio broadcast integration",
+          "No partnership with emergency broadcast systems (radio, TV, reverse-911) is built into the product"
+        ],
+        "validation_test": "Disable all connectivity to a test device simulating a storm-affected user, attempt to load the shelter map, and confirm whether any locally cached or offline version of shelter locations and capacities is accessible"
+      },
+      {
+        "rank": 3,
+        "title": "Incorrect Accessibility Data Sends Mobility-Impaired Residents to Inaccessible Sites",
+        "trigger": "A shelter's accessibility attributes are entered incorrectly or become outdated (e.g., a ramp is blocked by storm debris after the data was entered)",
+        "mechanism": "The brief notes that the accessibility filter depends on accurate site information; during a rapidly deployed emergency, coordinators enter data under time pressure and may mark a site accessible when a key accommodation (working elevator, accessible bathroom, medical cot) is unavailable; a wheelchair user routes to that shelter only to find it unusable",
+        "user_or_operator_consequence": "A mobility-impaired resident arrives at an inaccessible shelter after a stressful journey, must seek another destination, and may not reach safety in time; the incident also creates legal and reputational exposure for the operating authority",
+        "assumptions": [
+          "Accessibility attributes are entered manually by coordinators without automated verification",
+          "No on-site confirmation mechanism exists to flag accessibility changes in real time"
+        ],
+        "validation_test": "Deliberately enter an incorrect accessibility flag for a test shelter, route a simulated wheelchair-user query to it, and verify whether the system surfaces the shelter as a valid option and whether any secondary confirmation mechanism catches the error before the user departs"
+      },
+      {
+        "rank": 4,
+        "title": "Directions Routing Fails Along Disaster-Affected Roads",
+        "trigger": "A resident follows the app's directions to a shelter along a road that has since been closed, flooded, or blocked by debris",
+        "mechanism": "The directions feature depends on road status as a critical dependency, and the brief acknowledges the operational context of storms; standard map routing data does not update in real time with emergency road closures; if the product uses a generic mapping API without integration to emergency traffic management, it will route residents onto impassable roads",
+        "user_or_operator_consequence": "Residents drive or walk into flooded streets or blocked routes, increasing their risk; they may become stranded before reaching the shelter; emergency services face additional rescue calls from people who followed map directions into dangerous conditions",
+        "assumptions": [
+          "The routing feature uses a standard map service not connected to real-time emergency road closure feeds",
+          "No warning prompts residents to verify road status independently before departing"
+        ],
+        "validation_test": "Mark a test road as closed in an emergency management system and confirm whether the shelter map's routing feature avoids that road or continues to route traffic through it"
+      },
+      {
+        "rank": 5,
+        "title": "Simultaneous Coordinator Updates Cause Race-Condition Overwrites",
+        "trigger": "Two shelter coordinators update the same shelter's capacity simultaneously during a surge, each reading an older value and writing back a different number",
+        "mechanism": "The brief identifies frequent staff updates as a critical dependency and notes that many coordinators update during surges; without optimistic locking or a last-write-wins audit trail, two coordinators who both read a capacity of 20, then one writes 15 and the other writes 18, leave the displayed value inconsistent with the actual count depending on write order",
+        "user_or_operator_consequence": "The displayed capacity is incorrect after the conflict; residents make travel decisions based on a number that reflects neither coordinator's actual observation; the operator has no audit trail to reconstruct what happened after the fact",
+        "assumptions": [
+          "The capacity update interface does not implement record versioning or conflict detection",
+          "Multiple coordinators share update access to the same shelter record simultaneously"
+        ],
+        "validation_test": "Have two test coordinators open the update form for the same shelter simultaneously, each reading the same starting value, then submit different values within seconds of each other; record which value persists and whether either coordinator is warned of the conflict"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_46_50",
+    "batch_product_ids": [
+      "b50_46_permit_portal",
+      "b50_47_library_pickup",
+      "b50_48_transit_wallet",
+      "b50_49_shelter_capacity",
+      "b50_50_water_quality"
+    ],
+    "source_name": "Pasted markdown(20261208-152352).md",
+    "library_file_id": "libfile_b1d4ae5525e4819187e13181f71deb2b",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_46_50.json",
+    "source_snapshot_sha256": "24248624c136557639cb65b273aa3d676e42af904c7d33d8913ceaa272595ea7",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

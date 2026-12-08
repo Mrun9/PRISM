@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_42_battery_backup",
+  "product_name": "Home Battery Outage App",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_42_battery_backup\", \"risks\": [{\"rank\": 1, \"title\": \"Runtime Estimate Inaccuracy Under High Load\", \"trigger\": \"A homeowner sets a reserve level and relies on the displayed runtime estimate during an actual outage, then the battery depletes much sooner than shown\", \"mechanism\": \"The brief states that household loads vary sharply when heating or cooking appliances run. The runtime estimate feature has no stated dependency on real-time load measurement. If the estimate is based on a static or average load assumption rather than current draw, it will be optimistic when large appliances are running, causing the homeowner to believe they have hours of backup when they have minutes.\", \"user_or_operator_consequence\": \"The homeowner fails to shed load or run a generator in time, resulting in a complete power loss during an outage—potentially affecting medical equipment, food safety, or home security systems.\", \"assumptions\": [\"The runtime estimate does not dynamically update based on measured real-time household consumption.\"], \"validation_test\": \"Set the system to a fixed reserve level, turn on a high-draw appliance (e.g., an electric heater), and compare the displayed runtime estimate to actual time-to-depletion in a controlled discharge test.\"}, {\"rank\": 2, \"title\": \"Reserve Setting Not Honored Due to Sync Failure\", \"trigger\": \"A homeowner sets a reserve percentage in the app but the command does not reach the battery management system before an outage occurs\", \"mechanism\": \"The brief does not describe the communication path between the app and the physical battery hardware. If the reserve setting is transmitted over Wi-Fi or a cloud intermediary and connectivity is unavailable at the moment of configuration, the battery may operate under a previous or default reserve level that does not match the homeowner's intent.\", \"user_or_operator_consequence\": \"The homeowner believes the battery is configured for maximum backup but it depletes to a lower reserve than expected, causing premature loss of power or reduced backup duration.\", \"assumptions\": [\"The app communicates reserve settings to the battery controller via a cloud or local network path that may be unavailable during storm events when outages most often occur.\"], \"validation_test\": \"Disconnect the home's internet connection, change the reserve setting in the app, then trigger a simulated discharge cycle and confirm whether the battery respects the new setting or the prior one.\"}, {\"rank\": 3, \"title\": \"Misleading Estimated Hours Encouraging Complacency\", \"trigger\": \"The homeowner sees a large estimated runtime (e.g., 10 hours) and decides not to prepare alternative heating, lighting, or food preservation measures\", \"mechanism\": \"The runtime estimate is computed from the reserved battery percentage without accounting for unexpected load spikes, battery degradation, or the possibility that essential loads cannot be selectively shed. If the estimate consistently overstates backup time and the homeowner never experiences a discrepancy during normal use, they will not discover the gap until a real outage.\", \"user_or_operator_consequence\": \"During a prolonged outage the homeowner is underprepared—no backup food preservation, no alternative heating plan—resulting in spoiled food, discomfort, or safety hazards.\", \"assumptions\": [\"The app does not display confidence intervals, worst-case scenarios, or degradation warnings alongside the runtime estimate.\"], \"validation_test\": \"Survey homeowners after six months of use to determine whether they took any additional outage preparation steps, and compare their backup plans against the accuracy of the runtime estimates they received.\"}, {\"rank\": 4, \"title\": \"Reserve Setting Confusion for Non-Technical Users\", \"trigger\": \"A homeowner interprets the reserve percentage as a percentage of household daily energy use rather than a percentage of battery capacity\", \"mechanism\": \"The brief describes a reserve setting expressed as a battery percentage, but the app's framing of that setting is unspecified. A user unfamiliar with battery capacity units may set a low reserve percentage thinking it means they will keep more energy available, or vice versa, misconfiguring the system entirely.\", \"user_or_operator_consequence\": \"The battery either discharges too deeply during normal grid-tied operation (shortening battery lifespan) or holds too large a reserve unnecessarily, reducing the energy available for daily self-consumption and increasing electricity bills.\", \"assumptions\": [\"The app presents the reserve setting as a numeric percentage input without inline explanations or plain-language guidance.\"], \"validation_test\": \"Conduct a usability test with five non-technical homeowners: ask them to configure the battery to maintain 'as much backup as possible' and record whether they set the reserve to a high or low percentage.\"}, {\"rank\": 5, \"title\": \"No Alert When Battery Cannot Meet Reserve Target\", \"trigger\": \"The battery's state of health degrades over time and it can no longer physically charge to the homeowner's chosen reserve percentage\", \"mechanism\": \"Battery capacity decreases with age and charge cycles. If the app continues to display a reserve setting and runtime estimate based on nominal capacity rather than current usable capacity, the homeowner will believe the system is performing as configured when it is silently falling short.\", \"user_or_operator_consequence\": \"During an outage the homeowner experiences shorter backup than expected, with no prior warning that the battery's health had degraded, leading to an unexpected and potentially unsafe power loss.\", \"assumptions\": [\"The app does not monitor or display battery state-of-health or warn when actual capacity falls materially below the rated value.\"], \"validation_test\": \"Simulate a battery at 70% of original capacity, set a reserve level that requires more than 70% of rated capacity, and confirm whether the app displays an error, a warning, or silently reports the unachievable setting as active.\"}]}",
+  "parsed_json": {
+    "product_id": "b50_42_battery_backup",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Runtime Estimate Inaccuracy Under High Load",
+        "trigger": "A homeowner sets a reserve level and relies on the displayed runtime estimate during an actual outage, then the battery depletes much sooner than shown",
+        "mechanism": "The brief states that household loads vary sharply when heating or cooking appliances run. The runtime estimate feature has no stated dependency on real-time load measurement. If the estimate is based on a static or average load assumption rather than current draw, it will be optimistic when large appliances are running, causing the homeowner to believe they have hours of backup when they have minutes.",
+        "user_or_operator_consequence": "The homeowner fails to shed load or run a generator in time, resulting in a complete power loss during an outage—potentially affecting medical equipment, food safety, or home security systems.",
+        "assumptions": [
+          "The runtime estimate does not dynamically update based on measured real-time household consumption."
+        ],
+        "validation_test": "Set the system to a fixed reserve level, turn on a high-draw appliance (e.g., an electric heater), and compare the displayed runtime estimate to actual time-to-depletion in a controlled discharge test."
+      },
+      {
+        "rank": 2,
+        "title": "Reserve Setting Not Honored Due to Sync Failure",
+        "trigger": "A homeowner sets a reserve percentage in the app but the command does not reach the battery management system before an outage occurs",
+        "mechanism": "The brief does not describe the communication path between the app and the physical battery hardware. If the reserve setting is transmitted over Wi-Fi or a cloud intermediary and connectivity is unavailable at the moment of configuration, the battery may operate under a previous or default reserve level that does not match the homeowner's intent.",
+        "user_or_operator_consequence": "The homeowner believes the battery is configured for maximum backup but it depletes to a lower reserve than expected, causing premature loss of power or reduced backup duration.",
+        "assumptions": [
+          "The app communicates reserve settings to the battery controller via a cloud or local network path that may be unavailable during storm events when outages most often occur."
+        ],
+        "validation_test": "Disconnect the home's internet connection, change the reserve setting in the app, then trigger a simulated discharge cycle and confirm whether the battery respects the new setting or the prior one."
+      },
+      {
+        "rank": 3,
+        "title": "Misleading Estimated Hours Encouraging Complacency",
+        "trigger": "The homeowner sees a large estimated runtime (e.g., 10 hours) and decides not to prepare alternative heating, lighting, or food preservation measures",
+        "mechanism": "The runtime estimate is computed from the reserved battery percentage without accounting for unexpected load spikes, battery degradation, or the possibility that essential loads cannot be selectively shed. If the estimate consistently overstates backup time and the homeowner never experiences a discrepancy during normal use, they will not discover the gap until a real outage.",
+        "user_or_operator_consequence": "During a prolonged outage the homeowner is underprepared—no backup food preservation, no alternative heating plan—resulting in spoiled food, discomfort, or safety hazards.",
+        "assumptions": [
+          "The app does not display confidence intervals, worst-case scenarios, or degradation warnings alongside the runtime estimate."
+        ],
+        "validation_test": "Survey homeowners after six months of use to determine whether they took any additional outage preparation steps, and compare their backup plans against the accuracy of the runtime estimates they received."
+      },
+      {
+        "rank": 4,
+        "title": "Reserve Setting Confusion for Non-Technical Users",
+        "trigger": "A homeowner interprets the reserve percentage as a percentage of household daily energy use rather than a percentage of battery capacity",
+        "mechanism": "The brief describes a reserve setting expressed as a battery percentage, but the app's framing of that setting is unspecified. A user unfamiliar with battery capacity units may set a low reserve percentage thinking it means they will keep more energy available, or vice versa, misconfiguring the system entirely.",
+        "user_or_operator_consequence": "The battery either discharges too deeply during normal grid-tied operation (shortening battery lifespan) or holds too large a reserve unnecessarily, reducing the energy available for daily self-consumption and increasing electricity bills.",
+        "assumptions": [
+          "The app presents the reserve setting as a numeric percentage input without inline explanations or plain-language guidance."
+        ],
+        "validation_test": "Conduct a usability test with five non-technical homeowners: ask them to configure the battery to maintain 'as much backup as possible' and record whether they set the reserve to a high or low percentage."
+      },
+      {
+        "rank": 5,
+        "title": "No Alert When Battery Cannot Meet Reserve Target",
+        "trigger": "The battery's state of health degrades over time and it can no longer physically charge to the homeowner's chosen reserve percentage",
+        "mechanism": "Battery capacity decreases with age and charge cycles. If the app continues to display a reserve setting and runtime estimate based on nominal capacity rather than current usable capacity, the homeowner will believe the system is performing as configured when it is silently falling short.",
+        "user_or_operator_consequence": "During an outage the homeowner experiences shorter backup than expected, with no prior warning that the battery's health had degraded, leading to an unexpected and potentially unsafe power loss.",
+        "assumptions": [
+          "The app does not monitor or display battery state-of-health or warn when actual capacity falls materially below the rated value."
+        ],
+        "validation_test": "Simulate a battery at 70% of original capacity, set a reserve level that requires more than 70% of rated capacity, and confirm whether the app displays an error, a warning, or silently reports the unachievable setting as active."
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_41_45",
+    "batch_product_ids": [
+      "b50_41_solar_share",
+      "b50_42_battery_backup",
+      "b50_43_flood_text",
+      "b50_44_heat_pump",
+      "b50_45_waste_sort"
+    ],
+    "source_name": "Pasted text(20261208-152335).txt",
+    "library_file_id": "libfile_b7593bbc0f2c81919127ddef38c1a827",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_41_45.json",
+    "source_snapshot_sha256": "b1c9d4c8a79b6692f0793874da421f8596b00af0b23d9fb52295a04c9067930f",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

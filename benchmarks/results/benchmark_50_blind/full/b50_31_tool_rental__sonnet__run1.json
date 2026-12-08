@@ -1,0 +1,109 @@
+{
+  "product_id": "b50_31_tool_rental",
+  "product_name": "Neighborhood Tool Rental",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_31_tool_rental\", \"risks\": [{\"rank\": 1, \"title\": \"Tool condition misrepresentation\", \"trigger\": \"A lender lists a tool as functional but it is damaged, worn, or missing parts at the time of pickup\", \"mechanism\": \"Without a mandatory condition-verification step (photos, standardized checklist, or platform-enforced inspection), borrowers receive tools that do not match the listing description; the platform has no ground truth to adjudicate disputes\", \"user_or_operator_consequence\": \"Borrower cannot complete their task; lender and borrower dispute liability for pre-existing damage; operator faces chargebacks or reputational harm with no documented evidence to resolve the claim\", \"assumptions\": [\"Platform has no built-in photo or condition-logging requirement at checkout or return\"], \"validation_test\": \"Create ten listings with deliberately degraded tools and no photos; have test borrowers attempt to use them and record how often the condition at pickup matched the listing, then attempt to file a dispute and measure resolution time and outcome\"}, {\"rank\": 2, \"title\": \"No-show or late return blocking subsequent rentals\", \"trigger\": \"A borrower keeps a tool beyond the agreed window, voluntarily or because they underestimated job duration\", \"mechanism\": \"Without a hard enforcement mechanism (deposit hold, automated late fee, or return-confirmation scan), the next borrower arrives to find the tool unavailable; the lender has no immediate recourse and the platform cannot reassign the item\", \"user_or_operator_consequence\": \"Downstream borrower's project stalls; lender loses trust in the platform; operator accumulates negative reviews and faces pressure to intervene manually at scale\", \"assumptions\": [\"The brief mentions short rentals but does not describe a deposit, penalty, or return-confirmation feature\"], \"validation_test\": \"In a controlled pilot, create back-to-back bookings for the same tool and observe how often the first borrower returns on time; measure how the platform notifies the second borrower when a return is late and whether the first borrower incurs any automatic consequence\"}, {\"rank\": 3, \"title\": \"Liability gap when a rented tool causes injury or property damage\", \"trigger\": \"A borrowed tool fails mechanically or is used incorrectly and causes personal injury or property damage\", \"mechanism\": \"The platform acts as a marketplace between private individuals; without explicit liability waivers, insurance requirements, or operator-provided coverage, injured parties have no clear entity to hold responsible; lenders may not carry homeowner policy riders for commercial lending activity\", \"user_or_operator_consequence\": \"Injured borrower or third party pursues the lender or platform through civil claims; operator may face regulatory scrutiny; lender's homeowner insurance may deny coverage, exposing them personally\", \"assumptions\": [\"Platform does not mandate proof of insurance from lenders and does not carry its own rental liability policy\"], \"validation_test\": \"Review the user agreement for indemnification scope; simulate a damage claim scenario with legal counsel to identify which party bears liability and whether existing homeowner policies would respond\"}, {\"rank\": 4, \"title\": \"Low supply density making listings unavailable when needed\", \"trigger\": \"A borrower searches for a specific tool type (e.g., tile saw, pipe threader) in a low-population or early-adoption neighborhood\", \"mechanism\": \"A peer marketplace requires simultaneous supply and demand density in the same area; sparse listings force borrowers to travel far or find nothing, reducing platform utility below the threshold that sustains repeat use\", \"user_or_operator_consequence\": \"Borrowers default to purchasing or renting from hardware stores; lenders see no bookings and stop maintaining listings; the marketplace fails to reach the liquidity needed for organic growth\", \"assumptions\": [\"The platform relies on organic peer listing without incentivized seeding of supply in new markets\"], \"validation_test\": \"Launch in two comparable neighborhoods with and without a seeded lender incentive; after 60 days compare search-to-booking conversion rates and listing counts to determine whether organic supply is sufficient to meet demand\"}, {\"rank\": 5, \"title\": \"Identity and trust failure enabling theft\", \"trigger\": \"A bad-faith borrower creates an account with minimal verification, books a high-value tool, and does not return it\", \"mechanism\": \"Without robust identity verification (government ID check, payment hold equal to tool value, or social vouching), the marketplace offers no meaningful deterrent to opportunistic theft; recovering a tool from an anonymous user is impractical\", \"user_or_operator_consequence\": \"Lender loses a tool worth potentially hundreds of dollars; operator must compensate the lender or lose lender trust; pattern of theft suppresses future supply on the platform\", \"assumptions\": [\"Account creation requires only an email address and payment method without identity document verification\"], \"validation_test\": \"Attempt to register with a synthetic identity and book a high-value item; evaluate whether the platform blocks the booking, flags the account, or holds a deposit sufficient to cover replacement cost before the rental is confirmed\"}]}",
+  "parsed_json": {
+    "product_id": "b50_31_tool_rental",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Tool condition misrepresentation",
+        "trigger": "A lender lists a tool as functional but it is damaged, worn, or missing parts at the time of pickup",
+        "mechanism": "Without a mandatory condition-verification step (photos, standardized checklist, or platform-enforced inspection), borrowers receive tools that do not match the listing description; the platform has no ground truth to adjudicate disputes",
+        "user_or_operator_consequence": "Borrower cannot complete their task; lender and borrower dispute liability for pre-existing damage; operator faces chargebacks or reputational harm with no documented evidence to resolve the claim",
+        "assumptions": [
+          "Platform has no built-in photo or condition-logging requirement at checkout or return"
+        ],
+        "validation_test": "Create ten listings with deliberately degraded tools and no photos; have test borrowers attempt to use them and record how often the condition at pickup matched the listing, then attempt to file a dispute and measure resolution time and outcome"
+      },
+      {
+        "rank": 2,
+        "title": "No-show or late return blocking subsequent rentals",
+        "trigger": "A borrower keeps a tool beyond the agreed window, voluntarily or because they underestimated job duration",
+        "mechanism": "Without a hard enforcement mechanism (deposit hold, automated late fee, or return-confirmation scan), the next borrower arrives to find the tool unavailable; the lender has no immediate recourse and the platform cannot reassign the item",
+        "user_or_operator_consequence": "Downstream borrower's project stalls; lender loses trust in the platform; operator accumulates negative reviews and faces pressure to intervene manually at scale",
+        "assumptions": [
+          "The brief mentions short rentals but does not describe a deposit, penalty, or return-confirmation feature"
+        ],
+        "validation_test": "In a controlled pilot, create back-to-back bookings for the same tool and observe how often the first borrower returns on time; measure how the platform notifies the second borrower when a return is late and whether the first borrower incurs any automatic consequence"
+      },
+      {
+        "rank": 3,
+        "title": "Liability gap when a rented tool causes injury or property damage",
+        "trigger": "A borrowed tool fails mechanically or is used incorrectly and causes personal injury or property damage",
+        "mechanism": "The platform acts as a marketplace between private individuals; without explicit liability waivers, insurance requirements, or operator-provided coverage, injured parties have no clear entity to hold responsible; lenders may not carry homeowner policy riders for commercial lending activity",
+        "user_or_operator_consequence": "Injured borrower or third party pursues the lender or platform through civil claims; operator may face regulatory scrutiny; lender's homeowner insurance may deny coverage, exposing them personally",
+        "assumptions": [
+          "Platform does not mandate proof of insurance from lenders and does not carry its own rental liability policy"
+        ],
+        "validation_test": "Review the user agreement for indemnification scope; simulate a damage claim scenario with legal counsel to identify which party bears liability and whether existing homeowner policies would respond"
+      },
+      {
+        "rank": 4,
+        "title": "Low supply density making listings unavailable when needed",
+        "trigger": "A borrower searches for a specific tool type (e.g., tile saw, pipe threader) in a low-population or early-adoption neighborhood",
+        "mechanism": "A peer marketplace requires simultaneous supply and demand density in the same area; sparse listings force borrowers to travel far or find nothing, reducing platform utility below the threshold that sustains repeat use",
+        "user_or_operator_consequence": "Borrowers default to purchasing or renting from hardware stores; lenders see no bookings and stop maintaining listings; the marketplace fails to reach the liquidity needed for organic growth",
+        "assumptions": [
+          "The platform relies on organic peer listing without incentivized seeding of supply in new markets"
+        ],
+        "validation_test": "Launch in two comparable neighborhoods with and without a seeded lender incentive; after 60 days compare search-to-booking conversion rates and listing counts to determine whether organic supply is sufficient to meet demand"
+      },
+      {
+        "rank": 5,
+        "title": "Identity and trust failure enabling theft",
+        "trigger": "A bad-faith borrower creates an account with minimal verification, books a high-value tool, and does not return it",
+        "mechanism": "Without robust identity verification (government ID check, payment hold equal to tool value, or social vouching), the marketplace offers no meaningful deterrent to opportunistic theft; recovering a tool from an anonymous user is impractical",
+        "user_or_operator_consequence": "Lender loses a tool worth potentially hundreds of dollars; operator must compensate the lender or lose lender trust; pattern of theft suppresses future supply on the platform",
+        "assumptions": [
+          "Account creation requires only an email address and payment method without identity document verification"
+        ],
+        "validation_test": "Attempt to register with a synthetic identity and book a high-value item; evaluate whether the platform blocks the booking, flags the account, or holds a deposit sufficient to cover replacement cost before the rental is confirmed"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_31_35",
+    "batch_product_ids": [
+      "b50_31_tool_rental",
+      "b50_32_food_rescue",
+      "b50_33_repair_booking",
+      "b50_34_used_electronics",
+      "b50_35_childcare_exchange"
+    ],
+    "source_name": "Pasted text(20261208-152106).txt",
+    "library_file_id": "libfile_cd01c10451d48191a59aefb343386732",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_31_35.json",
+    "source_snapshot_sha256": "7ac804d29fb8ebe3de1b5cd83158c0b1d640ced92c44ab327fdbd519db3c1036",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

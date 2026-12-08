@@ -1,0 +1,111 @@
+{
+  "product_id": "b50_22_invoice_chase",
+  "product_name": "Contractor Invoice Chaser",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_22_invoice_chase\", \"risks\": [{\"rank\": 1, \"title\": \"Automated Reminder Damages Client Relationship\", \"trigger\": \"A reminder is sent to a client who has already paid but whose payment has not yet been recorded in the app\", \"mechanism\": \"Because contractors reconcile payments manually from bank statements, there is a lag between payment receipt and app status update; the system sends a chasing reminder to a client who paid on time\", \"user_or_operator_consequence\": \"The client receives an accusatory reminder, feels disrespected, and the contractor must apologize, risking the professional relationship and future work\", \"assumptions\": [\"The app does not have automatic bank integration to detect incoming payments in real time\", \"The brief confirms manual reconciliation from bank statements\"], \"validation_test\": \"Mark an invoice as overdue in the app while recording a simulated inbound payment in the bank statement, leave the app status unchanged, and verify whether the scheduled reminder fires to the client\"}, {\"rank\": 2, \"title\": \"Reminder Emails Flagged as Spam\", \"trigger\": \"The app sends email reminders from a shared sending domain used by many contractors\", \"mechanism\": \"High-volume or low-reputation sending infrastructure causes client email providers to route reminders to spam or junk folders, so the client never sees the reminder\", \"user_or_operator_consequence\": \"Invoices remain unpaid despite automated chasing; contractor believes the system is working but payment is not arriving, worsening cash flow\", \"assumptions\": [\"Reminders are sent via email through a shared platform SMTP or third-party sending service\"], \"validation_test\": \"Send test reminder emails from the platform to accounts on major providers (Gmail, Outlook, Yahoo) and inspect spam folder delivery rates across multiple sending days\"}, {\"rank\": 3, \"title\": \"Incorrect Overdue Identification Due to Manual Status Lag\", \"trigger\": \"A contractor receives a partial payment or a payment in a different currency and does not update the invoice status immediately\", \"mechanism\": \"The app's reminder schedule is driven by the invoice due date alone with no nuance for partial payment; it treats the invoice as fully unpaid and sends maximum-urgency reminders\", \"user_or_operator_consequence\": \"Clients receive aggressive reminders for balances they believe are settled or in negotiation, creating disputes and payment friction\", \"assumptions\": [\"The app does not support partial payment recording or payment plan states\", \"Reminder tone escalates over time\"], \"validation_test\": \"Create an invoice, record a partial payment via a manual status entry if supported, and observe whether the reminder cadence and language reflect the outstanding balance or treats the invoice as fully unpaid\"}, {\"rank\": 4, \"title\": \"Reminder Schedule Continues After Invoice Is Disputed\", \"trigger\": \"A client replies to a reminder to dispute the invoice amount or deliverable\", \"mechanism\": \"The app has no mechanism to pause the reminder schedule when a dispute is raised; subsequent automated reminders are sent while the contractor and client are in negotiation\", \"user_or_operator_consequence\": \"The client receives continued chasing emails during an active dispute, escalating tension and potentially causing the client to disengage entirely\", \"assumptions\": [\"The app does not integrate with email replies or provide a dispute-pause feature\"], \"validation_test\": \"Start a reminder schedule for a test invoice, then send a reply email to one of the reminders flagging a dispute, and verify whether the system detects the reply and offers a pause option or continues sending on schedule\"}, {\"rank\": 5, \"title\": \"Missed Invoice Due to Naming or Duplicate Entry\", \"trigger\": \"A contractor creates duplicate invoices for the same client or misspells a client's email address\", \"mechanism\": \"The app tracks invoices by user-entered data without deduplication checks; reminders may go to a wrong address or two invoices for the same job are separately chased, creating confusion\", \"user_or_operator_consequence\": \"Client receives two reminders for the same work and believes they are being overcharged, or reminders go to a wrong address and the real client never receives them\", \"assumptions\": [\"Client contact data is entered manually per invoice with no linked contact book or deduplication\"], \"validation_test\": \"Enter two invoices for the same client with identical amounts but slightly different email addresses, then verify whether the app warns about potential duplicates or silently sends to both addresses\"}]}",
+  "parsed_json": {
+    "product_id": "b50_22_invoice_chase",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Automated Reminder Damages Client Relationship",
+        "trigger": "A reminder is sent to a client who has already paid but whose payment has not yet been recorded in the app",
+        "mechanism": "Because contractors reconcile payments manually from bank statements, there is a lag between payment receipt and app status update; the system sends a chasing reminder to a client who paid on time",
+        "user_or_operator_consequence": "The client receives an accusatory reminder, feels disrespected, and the contractor must apologize, risking the professional relationship and future work",
+        "assumptions": [
+          "The app does not have automatic bank integration to detect incoming payments in real time",
+          "The brief confirms manual reconciliation from bank statements"
+        ],
+        "validation_test": "Mark an invoice as overdue in the app while recording a simulated inbound payment in the bank statement, leave the app status unchanged, and verify whether the scheduled reminder fires to the client"
+      },
+      {
+        "rank": 2,
+        "title": "Reminder Emails Flagged as Spam",
+        "trigger": "The app sends email reminders from a shared sending domain used by many contractors",
+        "mechanism": "High-volume or low-reputation sending infrastructure causes client email providers to route reminders to spam or junk folders, so the client never sees the reminder",
+        "user_or_operator_consequence": "Invoices remain unpaid despite automated chasing; contractor believes the system is working but payment is not arriving, worsening cash flow",
+        "assumptions": [
+          "Reminders are sent via email through a shared platform SMTP or third-party sending service"
+        ],
+        "validation_test": "Send test reminder emails from the platform to accounts on major providers (Gmail, Outlook, Yahoo) and inspect spam folder delivery rates across multiple sending days"
+      },
+      {
+        "rank": 3,
+        "title": "Incorrect Overdue Identification Due to Manual Status Lag",
+        "trigger": "A contractor receives a partial payment or a payment in a different currency and does not update the invoice status immediately",
+        "mechanism": "The app's reminder schedule is driven by the invoice due date alone with no nuance for partial payment; it treats the invoice as fully unpaid and sends maximum-urgency reminders",
+        "user_or_operator_consequence": "Clients receive aggressive reminders for balances they believe are settled or in negotiation, creating disputes and payment friction",
+        "assumptions": [
+          "The app does not support partial payment recording or payment plan states",
+          "Reminder tone escalates over time"
+        ],
+        "validation_test": "Create an invoice, record a partial payment via a manual status entry if supported, and observe whether the reminder cadence and language reflect the outstanding balance or treats the invoice as fully unpaid"
+      },
+      {
+        "rank": 4,
+        "title": "Reminder Schedule Continues After Invoice Is Disputed",
+        "trigger": "A client replies to a reminder to dispute the invoice amount or deliverable",
+        "mechanism": "The app has no mechanism to pause the reminder schedule when a dispute is raised; subsequent automated reminders are sent while the contractor and client are in negotiation",
+        "user_or_operator_consequence": "The client receives continued chasing emails during an active dispute, escalating tension and potentially causing the client to disengage entirely",
+        "assumptions": [
+          "The app does not integrate with email replies or provide a dispute-pause feature"
+        ],
+        "validation_test": "Start a reminder schedule for a test invoice, then send a reply email to one of the reminders flagging a dispute, and verify whether the system detects the reply and offers a pause option or continues sending on schedule"
+      },
+      {
+        "rank": 5,
+        "title": "Missed Invoice Due to Naming or Duplicate Entry",
+        "trigger": "A contractor creates duplicate invoices for the same client or misspells a client's email address",
+        "mechanism": "The app tracks invoices by user-entered data without deduplication checks; reminders may go to a wrong address or two invoices for the same job are separately chased, creating confusion",
+        "user_or_operator_consequence": "Client receives two reminders for the same work and believes they are being overcharged, or reminders go to a wrong address and the real client never receives them",
+        "assumptions": [
+          "Client contact data is entered manually per invoice with no linked contact book or deduplication"
+        ],
+        "validation_test": "Enter two invoices for the same client with identical amounts but slightly different email addresses, then verify whether the app warns about potential duplicates or silently sends to both addresses"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_21_25",
+    "batch_product_ids": [
+      "b50_21_roundup_save",
+      "b50_22_invoice_chase",
+      "b50_23_rent_split",
+      "b50_24_prepaid_family",
+      "b50_25_fraud_guard"
+    ],
+    "source_name": "Pasted text(20261208-151357).txt",
+    "library_file_id": "libfile_79a790e93a548191a30fb249a0085251",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_21_25.json",
+    "source_snapshot_sha256": "4070e3ee9e0b234ab07574202824a8550a8f92ae47bb4514d27fb5bb320e3484",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}

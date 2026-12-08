@@ -1,0 +1,1819 @@
+{
+  "product_id": "b50_34_used_electronics",
+  "product_name": "Used Electronics Exchange",
+  "started_at": "2026-12-08T16:14:36.078815+00:00",
+  "completed_at": "2026-12-08T16:15:48.239069+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 71.83982586860657,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "escrow payment issues on eBay or Etsy or Upwork",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "escrow payment complaints on eBay, Etsy, or Upwork",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The payment processor will reliably hold and release funds according to the platform's escrow rules. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Used Electronics Exchange The payment processor will reliably hold and release funds according to the platform's escrow rules.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Used Electronics Exchange Sellers will honestly disclose device conditions and repair histories.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Used Electronics Exchange The dispute flow will effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Used Electronics Exchange Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "escrow payment issues on eBay or Etsy or Upwork",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "escrow payment complaints on eBay, Etsy, or Upwork",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The payment processor will reliably hold and release funds according to the platform's escrow rules. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 1,
+    "pool_sources": 4
+  },
+  "token_usage": {
+    "prompt_tokens": 13491,
+    "completion_tokens": 12000,
+    "total_tokens": 25491,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_34_used_electronics\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The payment processor fails to hold and release funds according to the platform's escrow rules.\",\n      \"trigger\": \"Validate: The payment processor fails to hold and release funds according to the platform's escrow rules.\",\n      \"mechanism\": \"Under the supplied scenario \\\"The payment processor fails to hold and release funds according to the platform's escrow rules.\\\", how many of 10 completed controlled trials exhibit \\\"Seller loses trust in platform\\\" when testing the assumption \\\"The payment processor will reliably hold and release funds according to the platform's escrow rules.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The payment processor fails to hold and release funds according to the platform's escrow rules.\\\", how many of 10 completed controlled trials exhibit \\\"Seller loses trust in platform\\\" when testing the assumption \\\"The payment processor will reliably hold and release funds according to the platform's escrow rules.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The payment processor will reliably hold and release funds according to the platform's escrow rules.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Payment Processor; event: Fails to hold funds; observe: Buyer does not receive refund. 2. Actor: Seller; event: Does not receive payment; observe: Seller loses trust in platform. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Seller loses trust in platform\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.\",\n      \"trigger\": \"Validate: Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.\\\", how many of 10 completed controlled trials exhibit \\\"The platform's dispute resolution process is triggered\\\" when testing the assumption \\\"Sellers will honestly disclose device conditions and repair histories.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.\\\", how many of 10 completed controlled trials exhibit \\\"The platform's dispute resolution process is triggered\\\" when testing the assumption \\\"Sellers will honestly disclose device conditions and repair histories.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Sellers will honestly disclose device conditions and repair histories.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Seller; event: Fails to disclose device condition or repair history; observe: Buyer receives a device that does not match the description. 2. Actor: Buyer; event: Initiates a dispute through the dispute flow feature; observe: The platform's dispute resolution process is triggered. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"The platform's dispute resolution process is triggered\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear\",\n      \"trigger\": \"Validate: The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear\",\n      \"mechanism\": \"Under the supplied scenario \\\"The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear\\\", how many of 10 completed controlled trials exhibit \\\"Experiences financial loss and decreased trust in the platform\\\" when testing the assumption \\\"The dispute flow will effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear\\\", how many of 10 completed controlled trials exhibit \\\"Experiences financial loss and decreased trust in the platform\\\" when testing the assumption \\\"The dispute flow will effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The dispute flow will effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Buyer; event: Receives a damaged device; observe: Initiates a dispute through the dispute flow. 2. Actor: Dispute flow system; event: Fails to collect sufficient evidence or resolve the dispute efficiently; observe: Buyer experiences frustration and distrust in the platform. 3. Actor: Seller; event: Is not paid due to an unresolved dispute; observe: Experiences financial loss and decreased trust in the platform. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Experiences financial loss and decreased trust in the platform\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degra\",\n      \"trigger\": \"Validate: Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degra\",\n      \"mechanism\": \"Under the supplied scenario \\\"Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degra\\\", how many of 10 completed controlled trials exhibit \\\"Experiences unexpected battery performance issues\\\" when testing the assumption \\\"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degra\\\", how many of 10 completed controlled trials exhibit \\\"Experiences unexpected battery performance issues\\\" when testing the assumption \\\"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Buyer; event: Fails to thoroughly review condition reports; observe: Misunderstands the implications of battery degradation. 2. Actor: Buyer; event: Does not understand the implications of battery degradation; observe: Experiences unexpected battery performance issues. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Experiences unexpected battery performance issues\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.\",\n      \"trigger\": \"Validate: Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.\\\", how many of 10 completed controlled trials exhibit \\\"Buyer is not informed about potential issues\\\" when testing the assumption \\\"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.\\\", how many of 10 completed controlled trials exhibit \\\"Buyer is not informed about potential issues\\\" when testing the assumption \\\"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Buyer; event: Has unrealistic expectations about battery performance; observe: Experiences disappointment and frustration. 2. Actor: Seller; event: Fails to provide clear information about battery degradation; observe: Buyer is not informed about potential issues. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Buyer is not informed about potential issues\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_34_used_electronics_93bde089_h_3",
+        "product_id": "b50_34_used_electronics",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The payment processor will reliably hold and release funds according to the platform's escrow rules.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_34_used_electronics_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_34_used_electronics_93bde089_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_34_used_electronics_93bde089_h_1",
+        "product_id": "b50_34_used_electronics",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Sellers will honestly disclose device conditions and repair histories.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_34_used_electronics_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_34_used_electronics_93bde089_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_34_used_electronics_93bde089_h_4",
+        "product_id": "b50_34_used_electronics",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "The dispute flow will effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_34_used_electronics_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_34_used_electronics_93bde089_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_34_used_electronics_93bde089_h_2",
+        "product_id": "b50_34_used_electronics",
+        "category": "USER_BEHAVIOR",
+        "statement": "Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_34_used_electronics_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_34_used_electronics_93bde089_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The payment processor fails to hold and release funds according to the platform's escrow rules.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Payment Processor",
+            "event": "Fails to hold funds",
+            "consequence": "Buyer does not receive refund",
+            "impact": "Financial loss for buyer",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Seller",
+            "event": "Does not receive payment",
+            "consequence": "Seller loses trust in platform",
+            "impact": "Decreased seller engagement",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_d7f827af32f062d08080ffad",
+          "psg_9dd1bd4ac9c5319f"
+        ],
+        "terminal_outcome": "FINANCIAL_LOSS"
+      },
+      {
+        "statement": "Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Seller",
+            "event": "Fails to disclose device condition or repair history",
+            "consequence": "Buyer receives a device that does not match the description",
+            "impact": "Buyer loses trust in the platform and the seller",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Buyer",
+            "event": "Initiates a dispute through the dispute flow feature",
+            "consequence": "The platform's dispute resolution process is triggered",
+            "impact": "The platform's reputation and trustworthiness are put to the test",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_16d61da37f9be7351dba68d8"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories, leading to user dissatisfaction and potential financial losses.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Buyer",
+            "event": "Receives a damaged device",
+            "consequence": "Initiates a dispute through the dispute flow",
+            "impact": "Potential delay in resolution and financial loss for the buyer",
+            "supporting_passage_ids": [
+              "catalog_99f2a7c7fa9efd12e8fb2a31"
+            ]
+          },
+          {
+            "actor": "Dispute flow system",
+            "event": "Fails to collect sufficient evidence or resolve the dispute efficiently",
+            "consequence": "Buyer experiences frustration and distrust in the platform",
+            "impact": "Negative review and potential user churn",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Seller",
+            "event": "Is not paid due to an unresolved dispute",
+            "consequence": "Experiences financial loss and decreased trust in the platform",
+            "impact": "Potential seller churn and negative word-of-mouth",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_99f2a7c7fa9efd12e8fb2a31"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degradation over time.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Buyer",
+            "event": "Fails to thoroughly review condition reports",
+            "consequence": "Misunderstands the implications of battery degradation",
+            "impact": "Increased likelihood of disputes and returns",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Buyer",
+            "event": "Does not understand the implications of battery degradation",
+            "consequence": "Experiences unexpected battery performance issues",
+            "impact": "Decreased satisfaction and potential for negative reviews",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_3874be3a7b0c5db5c2ecb68e"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Buyer",
+            "event": "Has unrealistic expectations about battery performance",
+            "consequence": "Experiences disappointment and frustration",
+            "impact": "Increased likelihood of negative reviews and disputes",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Seller",
+            "event": "Fails to provide clear information about battery degradation",
+            "consequence": "Buyer is not informed about potential issues",
+            "impact": "Increased likelihood of disputes and returns",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_3874be3a7b0c5db5c2ecb68e"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_34_used_electronics_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_3",
+        "title": "The payment processor fails to hold and release funds according to the platform's escrow rules.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to hold funds",
+            "actor": "Payment Processor",
+            "direct_consequence": "Buyer does not receive refund",
+            "emotional_or_friction_impact": "Financial loss for buyer",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Does not receive payment",
+            "actor": "Seller",
+            "direct_consequence": "Seller loses trust in platform",
+            "emotional_or_friction_impact": "Decreased seller engagement",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "FINANCIAL_LOSS",
+        "severity": 0.8935,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_d7f827af32f062d08080ffad",
+          "psg_9dd1bd4ac9c5319f"
+        ]
+      },
+      {
+        "id": "b50_34_used_electronics_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_1",
+        "title": "Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to disclose device condition or repair history",
+            "actor": "Seller",
+            "direct_consequence": "Buyer receives a device that does not match the description",
+            "emotional_or_friction_impact": "Buyer loses trust in the platform and the seller",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Initiates a dispute through the dispute flow feature",
+            "actor": "Buyer",
+            "direct_consequence": "The platform's dispute resolution process is triggered",
+            "emotional_or_friction_impact": "The platform's reputation and trustworthiness are put to the test",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8122499999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_16d61da37f9be7351dba68d8"
+        ]
+      },
+      {
+        "id": "b50_34_used_electronics_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_4",
+        "title": "The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Receives a damaged device",
+            "actor": "Buyer",
+            "direct_consequence": "Initiates a dispute through the dispute flow",
+            "emotional_or_friction_impact": "Potential delay in resolution and financial loss for the buyer",
+            "supporting_passage_ids": [
+              "catalog_99f2a7c7fa9efd12e8fb2a31"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fails to collect sufficient evidence or resolve the dispute efficiently",
+            "actor": "Dispute flow system",
+            "direct_consequence": "Buyer experiences frustration and distrust in the platform",
+            "emotional_or_friction_impact": "Negative review and potential user churn",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "Is not paid due to an unresolved dispute",
+            "actor": "Seller",
+            "direct_consequence": "Experiences financial loss and decreased trust in the platform",
+            "emotional_or_friction_impact": "Potential seller churn and negative word-of-mouth",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7135,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_99f2a7c7fa9efd12e8fb2a31"
+        ]
+      },
+      {
+        "id": "b50_34_used_electronics_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_2",
+        "title": "Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degra",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to thoroughly review condition reports",
+            "actor": "Buyer",
+            "direct_consequence": "Misunderstands the implications of battery degradation",
+            "emotional_or_friction_impact": "Increased likelihood of disputes and returns",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Does not understand the implications of battery degradation",
+            "actor": "Buyer",
+            "direct_consequence": "Experiences unexpected battery performance issues",
+            "emotional_or_friction_impact": "Decreased satisfaction and potential for negative reviews",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8059999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_3874be3a7b0c5db5c2ecb68e"
+        ]
+      },
+      {
+        "id": "b50_34_used_electronics_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_2",
+        "title": "Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Has unrealistic expectations about battery performance",
+            "actor": "Buyer",
+            "direct_consequence": "Experiences disappointment and frustration",
+            "emotional_or_friction_impact": "Increased likelihood of negative reviews and disputes",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fails to provide clear information about battery degradation",
+            "actor": "Seller",
+            "direct_consequence": "Buyer is not informed about potential issues",
+            "emotional_or_friction_impact": "Increased likelihood of disputes and returns",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8135,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_3874be3a7b0c5db5c2ecb68e"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_34_used_electronics_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_d7f827af32f062d08080ffad",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B07956325Y",
+              "title_or_context": "Can't remotely tighten the ruler for its actual purpose, or it will never tighten again at all",
+              "content": "This product seems like an excellent idea, but everything about it is supremely CHEAP.<br /><br />First time using mine and the rulers aren't straight, they have warped vertically or horizontally sitting on my shelf, at room temperature.<br /><br />The screws that are supposed to hold it place could not be flimsier.  Multiple completely failed the very first time I used it.  If you tighten them at all, like the lightest mid-level of tightness (where the rulers can still easily lose their angle), the flimsy putty like plastic threads shave off and now you can't even tighten it halfway.<br /><br />So... don't attempt to tighten the ruler to use it for its purpose, or it will no longer tighten at all.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "a14569f3b135a845",
+              "harvested_at": "2026-11-16T13:59:41.301063Z"
+            },
+            {
+              "id": "psg_9dd1bd4ac9c5319f",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+              "title_or_context": "[Direct] 🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+              "content": "statements? 🤔 Did “Payment Escrow Inc.” pop up after this change? 👇 Drop a comment below, let’s make sure everyone in our network knows this is safe and official. View C2PA information 1 Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in More Relevant Posts Syed Mohammad Hussain Zaidi - Upwork 9mo Report this post Everyone is posting about the new update from Upwork regarding the removal of Specialized Profiles. But as freelancers, especially those who have there own profile not work as a bidder, it’s important not just to react to updates it’s important to understand the reason behind them. When you understand the why, you can adapt early and position your profile to shine accordingly. So after I saw the update, I spent some time reading multiple discussions and Articles perspectives in the Upwork Community. Based on that, here’s what I believe is really happening behind this change. Over the past few years, the hiring behavior on Upwork has clearly shifted. Many clients no longer prefer to post a job and go through dozens sometimes hundreds of proposals. Instead, they prefer to search for freelancers directly, review their profiles and portfolios, and then send invitations to the right expert. This approach is faster, simpler, and often more reliable for clients. Because of this shift, Upwork seems to be moving toward a simpler and more focused pro",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.38,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "ba090faac7d8b40a",
+              "harvested_at": "2026-12-08T16:14:55.891497Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_d7f827af32f062d08080ffad",
+          "psg_9dd1bd4ac9c5319f"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_1",
+            "detail": "Unknown: Fails to hold funds. Direct consequence: Buyer does not receive refund; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_1",
+            "detail": "Unknown: Does not receive payment. Direct consequence: Seller loses trust in platform; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_34_used_electronics_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_16d61da37f9be7351dba68d8",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://open.fda.gov/apis/device/event/2032227-2020-110278",
+              "title_or_context": "openFDA Device Event 2032227-2020-110278",
+              "content": "(B)(4). CURRENTLY IT IS UNKNOWN WHETHER OR NOT THE DEVICE MAY HAVE CAUSED OR CONTRIBUTED TO THE EVENT AS NO PRODUCT HAS BEEN RETURNED. THE DEVICE WILL BE RETURNED FOR ANALYSIS AND FURTHER INFORMATION WILL FOLLOW ONCE THE ANALYSIS HAS BEEN COMPLETED. NO CONCLUSION CAN BE DRAWN AT THIS TIME. THE INSULIN PUMP INVOLVED IN THIS EVENT IS THE 640G INSULIN INFUSION PUMP, WHICH IS NOT MARKETED IN THE UNITED STATES. HOWEVER, THE DEVICE IS SIMILAR TO THE PARADIGM REAL-TIME INSULIN INFUSION PUMP, WHICH IS MARKETED IN THE UNITED STATES. INFORMATION RECEIVED BY MEDTRONIC INDICATED THAT THE RETAINER RING WAS BROKEN AND THE RESERVOIR WAS NOT ABLE TO LOCK IN PLACE WHEN INSERTED INTO THE INSULIN PUMP. THE CUSTOMER ALSO REPORTED THAT THE INSULIN PUMP WAS NOT WATERPROOF. NO HARM REQUIRING MEDICAL INTERVENTION WAS REPORTED. THE INSULIN PUMP WILL BE RETURNED FOR ANALYSIS. PUMP RECEIVED WITH MISSING RETAINER RING. UNABLE TO PERFORM DISPLACEMENT TEST OR LOCK A TEST P-CAP INTO THE RESERVOIR COMPARTMENT DUE TO MISSING RETAINER RING. THE FOLLOWING WERE NOTED DURING VISUAL INSPECTION: MISSING RETAINER, MISSING RESERVOIR TUBE O-RING, BROKEN RESERVOIR TUBE LIP, CRACKED CASE CORNER OF THE BELT CLIP RAILS NEAR THE BATTERY COMPARTMENT AND CRACKED SELECT BUTTON KEYPAD OVERLAY. UNIT DAMAGE WAS CONFIRMED FOR RETAINER RING. HOWEVER, OTHER COSMETIC DAMAGE WAS NOTED. MEDTRONIC, INC. (MEDTRONIC) IS SUBMITTING THIS REPORT TO COMPLY WITH 21 C.F.R. PART 803, THE MEDICAL DEVICE REPORTING REGULATION. THIS REPORT IS BASED UPON INFORMATION OBTAINED BY MEDTRONIC, WHICH THE COMPANY MAY NOT HAVE BEEN ABLE TO FULLY INVESTIGATE OR VERIFY PRIOR TO THE DATE THE REPORT WAS REQUIRED BY THE FDA. MEDTRONIC HAS MADE REASONABLE EFFORTS TO OBTAIN MORE COMPLETE INFORMATION IN THE TIME ALLOTTED AND HAS PROVIDED AS MUCH INFORMATION AS IS AVAILABLE TO THE COMPANY AS OF THE SUBMISSION DATE THIS REPORT. THIS REPORT DOES NOT CONSTITUTE AN ADMISSION OR A CONCLUSION BY FDA, MEDTRONIC, OR ITS EMPLOYEES THAT THE DEVICE, MEDTRONIC, OR ITS EMPLOYEES CAUSED OR CONTRIBUTED TO THE EVENT DESCRIBED IN THE REPORT. IN PARTICULAR, THIS REPORT DOES NOT CONSTITUTE AN ADMISSION BY ANYONE THAT THE PRODUCT DESCRIBED IN THIS REPORT HAS ANY \"DEFECTS\" OR HAS \"MALFUNCTIONED\". THESE WORDS ARE INCLUDED IN THE FDA 3500A FORM AND ARE FIXED ITEMS FOR SELECTION CREATED BY THE FDA, TO CATEGORIZE THE TYPE OF EVENT SOLELY FOR THE PURPOSE OF REPORTING PURSUANT TO PART 803. MEDTRONIC OBJECTS TO THE USE OF THESE WORDS AND OTHERS LIKE IT BECAUSE OF THE LACK OF DEFINITION AND THE CONNOTATIONS IMPLIED BY THESE TERMS. THIS STATEMENT SHOULD BE INCLUDED WITH ANY INFORMATION OR REPORT DISCLOSED TO THE PUBLIC UNDER THE FREEDOM OF INFORMATION ACT. INFORMATION HAS BEEN ADDED WHICH WAS MISSED IN THE INITIAL REPORT. THE INFORMATION HAS BEEN PROVIDED IN SECTION B5 OF THIS REPORT. INFORMATION PROVIDED IN THE INITIAL REPORT IN SECTION H6 UNDER MEDICAL DEVICE PROBLEM CODE 4001 (PATIENT DEVICE INTERACTION PROBLEM) WAS INCORRECT AND NOT REQUIRED. KINDLY IGNORE. MEDICAL DEVICE PROBLEM CODE 1069 HAS BEEN ADDED AND PROVIDED WITH THIS REPORT IN SECTION H6. IT WAS REPORTED THAT RETAINER RING DAMAGE. THIS REPORT IS PART OF A RETROSPECTIVE REVIEW AND REMEDIATION EFFORTS IN RESPONSE TO A WARNING LETTER. UPDATED H9: Z-0958-2020. MEDTRONIC, INC. (MEDTRONIC) IS SUBMITTING THIS REPORT TO COMPLY WITH 21 C.F.R. PART 803, THE MEDICAL DEVICE REPORTING REGULATION. THIS REPORT IS BASED UPON INFORMATION OBTAINED BY MEDTRONIC, WHICH THE COMPANY MAY NOT HAVE BEEN ABLE TO FULLY INVESTIGATE OR VERIFY PRIOR TO THE DATE THE REPORT WAS REQUIRED BY THE FDA. MEDTRONIC HAS MADE REASONABLE EFFORTS TO OBTAIN MORE COMPLETE INFORMATION IN THE TIME ALLOTTED AND HAS PROVIDED AS MUCH INFORMATION AS IS AVAILABLE TO THE COMPANY AS OF THE SUBMISSION DATE THIS REPORT. THIS REPORT DOES NOT CONSTITUTE AN ADMISSION OR A CONCLUSION BY FDA, MEDTRONIC, OR ITS EMPLOYEES THAT THE DEVICE, MEDTRONIC, OR ITS EMPLOYEES CAUSED OR CONTRIBUTED TO THE EVENT DESCRIBED IN THE REPORT. IN PARTICULAR, THIS REPORT DOES NOT CONSTITUTE AN ADMISSION BY ANYONE THAT THE PRODUCT DESCRIBED IN THIS REPORT HAS ANY \"DEFECTS\" OR HAS \"MALFUNCTIONED\". THESE WORDS ARE INCLUDED IN THE FDA 3500A FORM AND ARE FIXED ITEMS FOR SELECTION CREATED BY THE FDA, TO CATEGORIZE THE TYPE OF EVENT SOLELY FOR THE PURPOSE OF REPORTING PURSUANT TO PART 803. MEDTRONIC OBJECTS TO THE USE OF THESE WORDS AND OTHERS LIKE IT BECAUSE OF THE LACK OF DEFINITION AND THE CONNOTATIONS IMPLIED BY THESE TERMS. THIS STATEMENT SHOULD BE INCLUDED WITH ANY INFORMATION OR REPORT DISCLOSED TO THE PUBLIC UNDER THE FREEDOM OF INFORMATION ACT.",
+              "domain": "WEARABLES_AND_DIGITAL_HEALTH",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "88092fbe5793153b",
+              "harvested_at": "2026-11-16T14:02:38.656527Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_16d61da37f9be7351dba68d8"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_2",
+            "detail": "Unknown: Fails to disclose device condition or repair history. Direct consequence: Buyer receives a device that does not match the description; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_2",
+            "detail": "Unknown: Initiates a dispute through the dispute flow feature. Direct consequence: The platform's dispute resolution process is triggered; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_34_used_electronics_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_99f2a7c7fa9efd12e8fb2a31",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B00KA82ZFA",
+              "title_or_context": "but will have to weigh the reward or do I just repair it like we did today",
+              "content": "Box came today, no damage to box, BUT inside one of the arms was bent, and it appeared before it was painted, the plastic cover by the wheel is damaged, STATED ON  box, it was shipped from Windsor VA, to Amazon logistics, Carlisle Pa.<br /><br />Quality Control in my opinion did not happen, or it would not have been shipped.<br /><br />I was planning on buying two more, but will have to weigh the reward or do I just repair it like we did today.<br /><br />Would not purchase another one, since the chairs only fit on the bottom rungs,  Given two stars only, have not heard from anyone",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "cddceaff15072b92",
+              "harvested_at": "2026-11-16T13:59:41.328912Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_99f2a7c7fa9efd12e8fb2a31"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_3",
+            "detail": "Unknown: Fails to collect sufficient evidence or resolve the dispute efficiently. Direct consequence: Buyer experiences frustration and distrust in the platform; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_3",
+            "detail": "Unknown: Is not paid due to an unresolved dispute. Direct consequence: Experiences financial loss and decreased trust in the platform; Cited passage not supplied or step uncited",
+            "step_number": 3
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_3",
+            "detail": "Unknown: Receives a damaged device. Direct consequence: Initiates a dispute through the dispute flow; The passage describes a damaged device but does not explicitly mention initiating a dispute through the dispute flow.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_34_used_electronics_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_3874be3a7b0c5db5c2ecb68e",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/longevita.co.uk",
+              "title_or_context": "Trustpilot (longevita.co.uk): No wonder no negative reviews, £5000 fine in terms and conditions",
+              "content": "No wonder no negative reviews, £5000 fine in terms and conditions Horrible company. I first engaged with Longevita on Monday 16th October, having received a quotation for treatment plan via email & then a quick phone call on the same day which they call a ‘consultation’.It’s not a consultation at all - the people at the end of the line are simply a bookings team & know nothing about the procedure itself, so can’t answer questions.Having told them that I’d been referred to them by someone who had undergone a procedure with them, they took the plaudits & failed to make clear that they themselves are not the service provider, and instead a middle man who will book you in with a surgeon/clinic whom you’ve been able to conduct no research whatsoever, let alone speak to.After my ‘consultation’ phone call, I was hurried into paying the deposit & within an hour of my call, whilst busy running my own business, they were messaging me hurrying me to make the payment to avoid losing the booking slot - so I did.At no point had they made me aware of their terms and conditions, so I simply saw this as a holding deposit of sorts. The next day I received their terms and conditions which I was requested to sign, at which point I saw numerous clauses which meant I would never go ahead with this company.Firstly they remove all liability for themselves, as they’re not the service provider, just a middle man. Secondly, they install a clause to ensure nonnegative reviews from customers, with a £5000 penalty for anyone who has mouths the company online or otherwise. Massive red flags.Within 24 hours of being rushed to make the deposit, I contacted them to ask for my deposit back, since they’d effectively breached their own agenda terms by not clearly providing me with the terms and conditions before paying the deposit.They refused my request, which seems utterly ridiculous given that no time/costs would've been incurred within the 24 hour period.I’ll now open a HM tribunal & courts case to get my deposit back from what seems to be a scam artist, meat factory like, business.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "ddcdcd02ee34601d",
+              "harvested_at": "2026-11-16T14:01:48.919279Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_3874be3a7b0c5db5c2ecb68e"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_4",
+            "detail": "Unknown: Fails to thoroughly review condition reports. Direct consequence: Misunderstands the implications of battery degradation; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_4",
+            "detail": "Unknown: Does not understand the implications of battery degradation. Direct consequence: Experiences unexpected battery performance issues; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_34_used_electronics_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_3874be3a7b0c5db5c2ecb68e",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/longevita.co.uk",
+              "title_or_context": "Trustpilot (longevita.co.uk): No wonder no negative reviews, £5000 fine in terms and conditions",
+              "content": "No wonder no negative reviews, £5000 fine in terms and conditions Horrible company. I first engaged with Longevita on Monday 16th October, having received a quotation for treatment plan via email & then a quick phone call on the same day which they call a ‘consultation’.It’s not a consultation at all - the people at the end of the line are simply a bookings team & know nothing about the procedure itself, so can’t answer questions.Having told them that I’d been referred to them by someone who had undergone a procedure with them, they took the plaudits & failed to make clear that they themselves are not the service provider, and instead a middle man who will book you in with a surgeon/clinic whom you’ve been able to conduct no research whatsoever, let alone speak to.After my ‘consultation’ phone call, I was hurried into paying the deposit & within an hour of my call, whilst busy running my own business, they were messaging me hurrying me to make the payment to avoid losing the booking slot - so I did.At no point had they made me aware of their terms and conditions, so I simply saw this as a holding deposit of sorts. The next day I received their terms and conditions which I was requested to sign, at which point I saw numerous clauses which meant I would never go ahead with this company.Firstly they remove all liability for themselves, as they’re not the service provider, just a middle man. Secondly, they install a clause to ensure nonnegative reviews from customers, with a £5000 penalty for anyone who has mouths the company online or otherwise. Massive red flags.Within 24 hours of being rushed to make the deposit, I contacted them to ask for my deposit back, since they’d effectively breached their own agenda terms by not clearly providing me with the terms and conditions before paying the deposit.They refused my request, which seems utterly ridiculous given that no time/costs would've been incurred within the 24 hour period.I’ll now open a HM tribunal & courts case to get my deposit back from what seems to be a scam artist, meat factory like, business.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "ddcdcd02ee34601d",
+              "harvested_at": "2026-11-16T14:01:48.919279Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_3874be3a7b0c5db5c2ecb68e"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_5",
+            "detail": "Unknown: Has unrealistic expectations about battery performance. Direct consequence: Experiences disappointment and frustration; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_34_used_electronics_prism_trajectory_5",
+            "detail": "Unknown: Fails to provide clear information about battery degradation. Direct consequence: Buyer is not informed about potential issues; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 13491,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2562,
+      "cumulative_evidence_tokens": 2562,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 67.259,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_34_used_electronics",
+      "product_name": "Used Electronics Exchange",
+      "generated_at": "2026-12-08T16:15:48.230673Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 0/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_34_used_electronics_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to hold funds. Direct consequence: Buyer does not receive refund; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Does not receive payment. Direct consequence: Seller loses trust in platform; Cited passage not supplied or step uncited\nb50_34_used_electronics_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to disclose device condition or repair history. Direct consequence: Buyer receives a device that does not match the description; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Initiates a dispute through the dispute flow feature. Direct consequence: The platform's dispute resolution process is triggered; Cited passage not supplied or step uncited\nb50_34_used_electronics_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to collect sufficient evidence or resolve the dispute efficiently. Direct consequence: Buyer experiences frustration and distrust in the platform; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Is not paid due to an unresolved dispute. Direct consequence: Experiences financial loss and decreased trust in the platform; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Receives a damaged device. Direct consequence: Initiates a dispute through the dispute flow; The passage describes a damaged device but does not explicitly mention initiating a dispute through the dispute flow.\nb50_34_used_electronics_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to thoroughly review condition reports. Direct consequence: Misunderstands the implications of battery degradation; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Does not understand the implications of battery degradation. Direct consequence: Experiences unexpected battery performance issues; Cited passage not supplied or step uncited\nb50_34_used_electronics_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Has unrealistic expectations about battery performance. Direct consequence: Experiences disappointment and frustration; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fails to provide clear information about battery degradation. Direct consequence: Buyer is not informed about potential issues; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_34_used_electronics_93bde089_h_3",
+          "product_id": "b50_34_used_electronics",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The payment processor will reliably hold and release funds according to the platform's escrow rules.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_34_used_electronics_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_34_used_electronics_93bde089_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_34_used_electronics_93bde089_h_1",
+          "product_id": "b50_34_used_electronics",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Sellers will honestly disclose device conditions and repair histories.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_34_used_electronics_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_34_used_electronics_93bde089_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_34_used_electronics_93bde089_h_4",
+          "product_id": "b50_34_used_electronics",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "The dispute flow will effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_34_used_electronics_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_34_used_electronics_93bde089_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_34_used_electronics_93bde089_h_2",
+          "product_id": "b50_34_used_electronics",
+          "category": "USER_BEHAVIOR",
+          "statement": "Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_34_used_electronics_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_34_used_electronics_93bde089_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "psg_9dd1bd4ac9c5319f",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+          "title_or_context": "[Direct] 🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+          "content": "statements? 🤔 Did “Payment Escrow Inc.” pop up after this change? 👇 Drop a comment below, let’s make sure everyone in our network knows this is safe and official. View C2PA information 1 Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in More Relevant Posts Syed Mohammad Hussain Zaidi - Upwork 9mo Report this post Everyone is posting about the new update from Upwork regarding the removal of Specialized Profiles. But as freelancers, especially those who have there own profile not work as a bidder, it’s important not just to react to updates it’s important to understand the reason behind them. When you understand the why, you can adapt early and position your profile to shine accordingly. So after I saw the update, I spent some time reading multiple discussions and Articles perspectives in the Upwork Community. Based on that, here’s what I believe is really happening behind this change. Over the past few years, the hiring behavior on Upwork has clearly shifted. Many clients no longer prefer to post a job and go through dozens sometimes hundreds of proposals. Instead, they prefer to search for freelancers directly, review their profiles and portfolios, and then send invitations to the right expert. This approach is faster, simpler, and often more reliable for clients. Because of this shift, Upwork seems to be moving toward a simpler and more focused pro",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.38,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "ba090faac7d8b40a",
+          "harvested_at": "2026-12-08T16:14:55.891497Z"
+        },
+        {
+          "id": "catalog_d7f827af32f062d08080ffad",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B07956325Y",
+          "title_or_context": "Can't remotely tighten the ruler for its actual purpose, or it will never tighten again at all",
+          "content": "This product seems like an excellent idea, but everything about it is supremely CHEAP.<br /><br />First time using mine and the rulers aren't straight, they have warped vertically or horizontally sitting on my shelf, at room temperature.<br /><br />The screws that are supposed to hold it place could not be flimsier.  Multiple completely failed the very first time I used it.  If you tighten them at all, like the lightest mid-level of tightness (where the rulers can still easily lose their angle), the flimsy putty like plastic threads shave off and now you can't even tighten it halfway.<br /><br />So... don't attempt to tighten the ruler to use it for its purpose, or it will no longer tighten at all.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "a14569f3b135a845",
+          "harvested_at": "2026-11-16T13:59:41.301063Z"
+        },
+        {
+          "id": "catalog_16d61da37f9be7351dba68d8",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://open.fda.gov/apis/device/event/2032227-2020-110278",
+          "title_or_context": "openFDA Device Event 2032227-2020-110278",
+          "content": "(B)(4). CURRENTLY IT IS UNKNOWN WHETHER OR NOT THE DEVICE MAY HAVE CAUSED OR CONTRIBUTED TO THE EVENT AS NO PRODUCT HAS BEEN RETURNED. THE DEVICE WILL BE RETURNED FOR ANALYSIS AND FURTHER INFORMATION WILL FOLLOW ONCE THE ANALYSIS HAS BEEN COMPLETED. NO CONCLUSION CAN BE DRAWN AT THIS TIME. THE INSULIN PUMP INVOLVED IN THIS EVENT IS THE 640G INSULIN INFUSION PUMP, WHICH IS NOT MARKETED IN THE UNITED STATES. HOWEVER, THE DEVICE IS SIMILAR TO THE PARADIGM REAL-TIME INSULIN INFUSION PUMP, WHICH IS MARKETED IN THE UNITED STATES. INFORMATION RECEIVED BY MEDTRONIC INDICATED THAT THE RETAINER RING WAS BROKEN AND THE RESERVOIR WAS NOT ABLE TO LOCK IN PLACE WHEN INSERTED INTO THE INSULIN PUMP. THE CUSTOMER ALSO REPORTED THAT THE INSULIN PUMP WAS NOT WATERPROOF. NO HARM REQUIRING MEDICAL INTERVENTION WAS REPORTED. THE INSULIN PUMP WILL BE RETURNED FOR ANALYSIS. PUMP RECEIVED WITH MISSING RETAINER RING. UNABLE TO PERFORM DISPLACEMENT TEST OR LOCK A TEST P-CAP INTO THE RESERVOIR COMPARTMENT DUE TO MISSING RETAINER RING. THE FOLLOWING WERE NOTED DURING VISUAL INSPECTION: MISSING RETAINER, MISSING RESERVOIR TUBE O-RING, BROKEN RESERVOIR TUBE LIP, CRACKED CASE CORNER OF THE BELT CLIP RAILS NEAR THE BATTERY COMPARTMENT AND CRACKED SELECT BUTTON KEYPAD OVERLAY. UNIT DAMAGE WAS CONFIRMED FOR RETAINER RING. HOWEVER, OTHER COSMETIC DAMAGE WAS NOTED. MEDTRONIC, INC. (MEDTRONIC) IS SUBMITTING THIS REPORT TO COMPLY WITH 21 C.F.R. PART 803, THE MEDICAL DEVICE REPORTING REGULATION. THIS REPORT IS BASED UPON INFORMATION OBTAINED BY MEDTRONIC, WHICH THE COMPANY MAY NOT HAVE BEEN ABLE TO FULLY INVESTIGATE OR VERIFY PRIOR TO THE DATE THE REPORT WAS REQUIRED BY THE FDA. MEDTRONIC HAS MADE REASONABLE EFFORTS TO OBTAIN MORE COMPLETE INFORMATION IN THE TIME ALLOTTED AND HAS PROVIDED AS MUCH INFORMATION AS IS AVAILABLE TO THE COMPANY AS OF THE SUBMISSION DATE THIS REPORT. THIS REPORT DOES NOT CONSTITUTE AN ADMISSION OR A CONCLUSION BY FDA, MEDTRONIC, OR ITS EMPLOYEES THAT THE DEVICE, MEDTRONIC, OR ITS EMPLOYEES CAUSED OR CONTRIBUTED TO THE EVENT DESCRIBED IN THE REPORT. IN PARTICULAR, THIS REPORT DOES NOT CONSTITUTE AN ADMISSION BY ANYONE THAT THE PRODUCT DESCRIBED IN THIS REPORT HAS ANY \"DEFECTS\" OR HAS \"MALFUNCTIONED\". THESE WORDS ARE INCLUDED IN THE FDA 3500A FORM AND ARE FIXED ITEMS FOR SELECTION CREATED BY THE FDA, TO CATEGORIZE THE TYPE OF EVENT SOLELY FOR THE PURPOSE OF REPORTING PURSUANT TO PART 803. MEDTRONIC OBJECTS TO THE USE OF THESE WORDS AND OTHERS LIKE IT BECAUSE OF THE LACK OF DEFINITION AND THE CONNOTATIONS IMPLIED BY THESE TERMS. THIS STATEMENT SHOULD BE INCLUDED WITH ANY INFORMATION OR REPORT DISCLOSED TO THE PUBLIC UNDER THE FREEDOM OF INFORMATION ACT. INFORMATION HAS BEEN ADDED WHICH WAS MISSED IN THE INITIAL REPORT. THE INFORMATION HAS BEEN PROVIDED IN SECTION B5 OF THIS REPORT. INFORMATION PROVIDED IN THE INITIAL REPORT IN SECTION H6 UNDER MEDICAL DEVICE PROBLEM CODE 4001 (PATIENT DEVICE INTERACTION PROBLEM) WAS INCORRECT AND NOT REQUIRED. KINDLY IGNORE. MEDICAL DEVICE PROBLEM CODE 1069 HAS BEEN ADDED AND PROVIDED WITH THIS REPORT IN SECTION H6. IT WAS REPORTED THAT RETAINER RING DAMAGE. THIS REPORT IS PART OF A RETROSPECTIVE REVIEW AND REMEDIATION EFFORTS IN RESPONSE TO A WARNING LETTER. UPDATED H9: Z-0958-2020. MEDTRONIC, INC. (MEDTRONIC) IS SUBMITTING THIS REPORT TO COMPLY WITH 21 C.F.R. PART 803, THE MEDICAL DEVICE REPORTING REGULATION. THIS REPORT IS BASED UPON INFORMATION OBTAINED BY MEDTRONIC, WHICH THE COMPANY MAY NOT HAVE BEEN ABLE TO FULLY INVESTIGATE OR VERIFY PRIOR TO THE DATE THE REPORT WAS REQUIRED BY THE FDA. MEDTRONIC HAS MADE REASONABLE EFFORTS TO OBTAIN MORE COMPLETE INFORMATION IN THE TIME ALLOTTED AND HAS PROVIDED AS MUCH INFORMATION AS IS AVAILABLE TO THE COMPANY AS OF THE SUBMISSION DATE THIS REPORT. THIS REPORT DOES NOT CONSTITUTE AN ADMISSION OR A CONCLUSION BY FDA, MEDTRONIC, OR ITS EMPLOYEES THAT THE DEVICE, MEDTRONIC, OR ITS EMPLOYEES CAUSED OR CONTRIBUTED TO THE EVENT DESCRIBED IN THE REPORT. IN PARTICULAR, THIS REPORT DOES NOT CONSTITUTE AN ADMISSION BY ANYONE THAT THE PRODUCT DESCRIBED IN THIS REPORT HAS ANY \"DEFECTS\" OR HAS \"MALFUNCTIONED\". THESE WORDS ARE INCLUDED IN THE FDA 3500A FORM AND ARE FIXED ITEMS FOR SELECTION CREATED BY THE FDA, TO CATEGORIZE THE TYPE OF EVENT SOLELY FOR THE PURPOSE OF REPORTING PURSUANT TO PART 803. MEDTRONIC OBJECTS TO THE USE OF THESE WORDS AND OTHERS LIKE IT BECAUSE OF THE LACK OF DEFINITION AND THE CONNOTATIONS IMPLIED BY THESE TERMS. THIS STATEMENT SHOULD BE INCLUDED WITH ANY INFORMATION OR REPORT DISCLOSED TO THE PUBLIC UNDER THE FREEDOM OF INFORMATION ACT.",
+          "domain": "WEARABLES_AND_DIGITAL_HEALTH",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "88092fbe5793153b",
+          "harvested_at": "2026-11-16T14:02:38.656527Z"
+        },
+        {
+          "id": "catalog_3874be3a7b0c5db5c2ecb68e",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.trustpilot.com/review/longevita.co.uk",
+          "title_or_context": "Trustpilot (longevita.co.uk): No wonder no negative reviews, £5000 fine in terms and conditions",
+          "content": "No wonder no negative reviews, £5000 fine in terms and conditions Horrible company. I first engaged with Longevita on Monday 16th October, having received a quotation for treatment plan via email & then a quick phone call on the same day which they call a ‘consultation’.It’s not a consultation at all - the people at the end of the line are simply a bookings team & know nothing about the procedure itself, so can’t answer questions.Having told them that I’d been referred to them by someone who had undergone a procedure with them, they took the plaudits & failed to make clear that they themselves are not the service provider, and instead a middle man who will book you in with a surgeon/clinic whom you’ve been able to conduct no research whatsoever, let alone speak to.After my ‘consultation’ phone call, I was hurried into paying the deposit & within an hour of my call, whilst busy running my own business, they were messaging me hurrying me to make the payment to avoid losing the booking slot - so I did.At no point had they made me aware of their terms and conditions, so I simply saw this as a holding deposit of sorts. The next day I received their terms and conditions which I was requested to sign, at which point I saw numerous clauses which meant I would never go ahead with this company.Firstly they remove all liability for themselves, as they’re not the service provider, just a middle man. Secondly, they install a clause to ensure nonnegative reviews from customers, with a £5000 penalty for anyone who has mouths the company online or otherwise. Massive red flags.Within 24 hours of being rushed to make the deposit, I contacted them to ask for my deposit back, since they’d effectively breached their own agenda terms by not clearly providing me with the terms and conditions before paying the deposit.They refused my request, which seems utterly ridiculous given that no time/costs would've been incurred within the 24 hour period.I’ll now open a HM tribunal & courts case to get my deposit back from what seems to be a scam artist, meat factory like, business.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "ddcdcd02ee34601d",
+          "harvested_at": "2026-11-16T14:01:48.919279Z"
+        },
+        {
+          "id": "catalog_99f2a7c7fa9efd12e8fb2a31",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B00KA82ZFA",
+          "title_or_context": "but will have to weigh the reward or do I just repair it like we did today",
+          "content": "Box came today, no damage to box, BUT inside one of the arms was bent, and it appeared before it was painted, the plastic cover by the wheel is damaged, STATED ON  box, it was shipped from Windsor VA, to Amazon logistics, Carlisle Pa.<br /><br />Quality Control in my opinion did not happen, or it would not have been shipped.<br /><br />I was planning on buying two more, but will have to weigh the reward or do I just repair it like we did today.<br /><br />Would not purchase another one, since the chairs only fit on the bottom rungs,  Given two stars only, have not heard from anyone",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "cddceaff15072b92",
+          "harvested_at": "2026-11-16T13:59:41.328912Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_34_used_electronics_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_3",
+          "title": "The payment processor fails to hold and release funds according to the platform's escrow rules.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to hold funds",
+              "actor": "Payment Processor",
+              "direct_consequence": "Buyer does not receive refund",
+              "emotional_or_friction_impact": "Financial loss for buyer",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Does not receive payment",
+              "actor": "Seller",
+              "direct_consequence": "Seller loses trust in platform",
+              "emotional_or_friction_impact": "Decreased seller engagement",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "FINANCIAL_LOSS",
+          "severity": 0.8935,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_d7f827af32f062d08080ffad",
+            "psg_9dd1bd4ac9c5319f"
+          ]
+        },
+        {
+          "id": "b50_34_used_electronics_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_1",
+          "title": "Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to disclose device condition or repair history",
+              "actor": "Seller",
+              "direct_consequence": "Buyer receives a device that does not match the description",
+              "emotional_or_friction_impact": "Buyer loses trust in the platform and the seller",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Initiates a dispute through the dispute flow feature",
+              "actor": "Buyer",
+              "direct_consequence": "The platform's dispute resolution process is triggered",
+              "emotional_or_friction_impact": "The platform's reputation and trustworthiness are put to the test",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8122499999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_16d61da37f9be7351dba68d8"
+          ]
+        },
+        {
+          "id": "b50_34_used_electronics_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_4",
+          "title": "The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Receives a damaged device",
+              "actor": "Buyer",
+              "direct_consequence": "Initiates a dispute through the dispute flow",
+              "emotional_or_friction_impact": "Potential delay in resolution and financial loss for the buyer",
+              "supporting_passage_ids": [
+                "catalog_99f2a7c7fa9efd12e8fb2a31"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fails to collect sufficient evidence or resolve the dispute efficiently",
+              "actor": "Dispute flow system",
+              "direct_consequence": "Buyer experiences frustration and distrust in the platform",
+              "emotional_or_friction_impact": "Negative review and potential user churn",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "Is not paid due to an unresolved dispute",
+              "actor": "Seller",
+              "direct_consequence": "Experiences financial loss and decreased trust in the platform",
+              "emotional_or_friction_impact": "Potential seller churn and negative word-of-mouth",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7135,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_99f2a7c7fa9efd12e8fb2a31"
+          ]
+        },
+        {
+          "id": "b50_34_used_electronics_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_2",
+          "title": "Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degra",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to thoroughly review condition reports",
+              "actor": "Buyer",
+              "direct_consequence": "Misunderstands the implications of battery degradation",
+              "emotional_or_friction_impact": "Increased likelihood of disputes and returns",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Does not understand the implications of battery degradation",
+              "actor": "Buyer",
+              "direct_consequence": "Experiences unexpected battery performance issues",
+              "emotional_or_friction_impact": "Decreased satisfaction and potential for negative reviews",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8059999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_3874be3a7b0c5db5c2ecb68e"
+          ]
+        },
+        {
+          "id": "b50_34_used_electronics_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_34_used_electronics_93bde089_h_2",
+          "title": "Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Has unrealistic expectations about battery performance",
+              "actor": "Buyer",
+              "direct_consequence": "Experiences disappointment and frustration",
+              "emotional_or_friction_impact": "Increased likelihood of negative reviews and disputes",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fails to provide clear information about battery degradation",
+              "actor": "Seller",
+              "direct_consequence": "Buyer is not informed about potential issues",
+              "emotional_or_friction_impact": "Increased likelihood of disputes and returns",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8135,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_3874be3a7b0c5db5c2ecb68e"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-b6f7a31149ab3359fd9f",
+          "title": "Validate: The payment processor fails to hold and release funds according to the platform's escrow rules.",
+          "question_to_validate": "Under the supplied scenario \"The payment processor fails to hold and release funds according to the platform's escrow rules.\", how many of 10 completed controlled trials exhibit \"Seller loses trust in platform\" when testing the assumption \"The payment processor will reliably hold and release funds according to the platform's escrow rules.\"?",
+          "associated_trajectory_id": "b50_34_used_electronics_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Seller loses trust in platform\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-b6f7a31149ab3359fd9f",
+            "target_assumption_id": "asm_b50_34_used_electronics_93bde089_h_3",
+            "title": "Proposed screening test: The payment processor fails to hold and release funds according to the platform's escrow rules.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The payment processor will reliably hold and release funds according to the platform's escrow rules.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Payment Processor; event: Fails to hold funds; observe: Buyer does not receive refund. 2. Actor: Seller; event: Does not receive payment; observe: Seller loses trust in platform. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Seller loses trust in platform\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Seller loses trust in platform\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-b8147dd72f4a53704e75",
+          "title": "Validate: Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.",
+          "question_to_validate": "Under the supplied scenario \"Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.\", how many of 10 completed controlled trials exhibit \"The platform's dispute resolution process is triggered\" when testing the assumption \"Sellers will honestly disclose device conditions and repair histories.\"?",
+          "associated_trajectory_id": "b50_34_used_electronics_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"The platform's dispute resolution process is triggered\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-b8147dd72f4a53704e75",
+            "target_assumption_id": "asm_b50_34_used_electronics_93bde089_h_1",
+            "title": "Proposed screening test: Sellers may not honestly disclose device conditions and repair histories, leading to disputes and trust erosion.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Sellers will honestly disclose device conditions and repair histories.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Seller; event: Fails to disclose device condition or repair history; observe: Buyer receives a device that does not match the description. 2. Actor: Buyer; event: Initiates a dispute through the dispute flow feature; observe: The platform's dispute resolution process is triggered. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"The platform's dispute resolution process is triggered\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"The platform's dispute resolution process is triggered\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-46df8f858e9e46a29b3e",
+          "title": "Validate: The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear",
+          "question_to_validate": "Under the supplied scenario \"The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear\", how many of 10 completed controlled trials exhibit \"Experiences financial loss and decreased trust in the platform\" when testing the assumption \"The dispute flow will effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories.\"?",
+          "associated_trajectory_id": "b50_34_used_electronics_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Experiences financial loss and decreased trust in the platform\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-46df8f858e9e46a29b3e",
+            "target_assumption_id": "asm_b50_34_used_electronics_93bde089_h_4",
+            "title": "Proposed screening test: The dispute flow may not effectively handle edge cases, such as devices damaged during shipping or devices with unclear",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The dispute flow will effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Buyer; event: Receives a damaged device; observe: Initiates a dispute through the dispute flow. 2. Actor: Dispute flow system; event: Fails to collect sufficient evidence or resolve the dispute efficiently; observe: Buyer experiences frustration and distrust in the platform. 3. Actor: Seller; event: Is not paid due to an unresolved dispute; observe: Experiences financial loss and decreased trust in the platform. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Experiences financial loss and decreased trust in the platform\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Experiences financial loss and decreased trust in the platform\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-b1351827cf97360b3613",
+          "title": "Validate: Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degra",
+          "question_to_validate": "Under the supplied scenario \"Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degra\", how many of 10 completed controlled trials exhibit \"Experiences unexpected battery performance issues\" when testing the assumption \"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\"?",
+          "associated_trajectory_id": "b50_34_used_electronics_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Experiences unexpected battery performance issues\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-b1351827cf97360b3613",
+            "target_assumption_id": "asm_b50_34_used_electronics_93bde089_h_2",
+            "title": "Proposed screening test: Buyers may not thoroughly review condition reports, leading to misunderstandings about the implications of battery degra",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Buyer; event: Fails to thoroughly review condition reports; observe: Misunderstands the implications of battery degradation. 2. Actor: Buyer; event: Does not understand the implications of battery degradation; observe: Experiences unexpected battery performance issues. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Experiences unexpected battery performance issues\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Experiences unexpected battery performance issues\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-12fa07f597a65a309cab",
+          "title": "Validate: Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.",
+          "question_to_validate": "Under the supplied scenario \"Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.\", how many of 10 completed controlled trials exhibit \"Buyer is not informed about potential issues\" when testing the assumption \"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\"?",
+          "associated_trajectory_id": "b50_34_used_electronics_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Buyer is not informed about potential issues\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-12fa07f597a65a309cab",
+            "target_assumption_id": "asm_b50_34_used_electronics_93bde089_h_2",
+            "title": "Proposed screening test: Buyers may not be aware of the potential for battery degradation over time, leading to unrealistic expectations.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Buyer; event: Has unrealistic expectations about battery performance; observe: Experiences disappointment and frustration. 2. Actor: Seller; event: Fails to provide clear information about battery degradation; observe: Buyer is not informed about potential issues. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Buyer is not informed about potential issues\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Buyer is not informed about potential issues\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_34_used_electronics_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_34_used_electronics_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_34_used_electronics_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_34_used_electronics_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_34_used_electronics_prism_trajectory_5",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_d7f827af32f062d08080ffad",
+        "source_url": "https://www.amazon.com/dp/B07956325Y",
+        "title": "Can't remotely tighten the ruler for its actual purpose, or it will never tighten again at all",
+        "exact_text": "This product seems like an excellent idea, but everything about it is supremely CHEAP.<br /><br />First time using mine and the rulers aren't straight, they have warped vertically or horizontally sitting on my shelf, at room temperature.<br /><br />The screws that are supposed to hold it place could not be flimsier.  Multiple completely failed the very first time I used it.  If you tighten them at all, like the lightest mid-level of tightness (where the rulers can still easily lose their angle), the flimsy putty like plastic threads shave off and now you can't even tighten it halfway.<br /><br />So... don't attempt to tighten the ruler to use it for its purpose, or it will no longer tighten at all.",
+        "content_hash": "8d4745ddbfb41c4efa521baba626dc4bb448e624927134757a73cd3bd64bc2d0",
+        "fetched_at": "2026-12-08T16:15:03.032340Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_9dd1bd4ac9c5319f",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "statements? 🤔 Did “Payment Escrow Inc.” pop up after this change? 👇 Drop a comment below, let’s make sure everyone in our network knows this is safe and official. View C2PA information 1 Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in More Relevant Posts Syed Mohammad Hussain Zaidi - Upwork 9mo Report this post Everyone is posting about the new update from Upwork regarding the removal of Specialized Profiles. But as freelancers, especially those who have there own profile not work as a bidder, it’s important not just to react to updates it’s important to understand the reason behind them. When you understand the why, you can adapt early and position your profile to shine accordingly. So after I saw the update, I spent some time reading multiple discussions and Articles perspectives in the Upwork Community. Based on that, here’s what I believe is really happening behind this change. Over the past few years, the hiring behavior on Upwork has clearly shifted. Many clients no longer prefer to post a job and go through dozens sometimes hundreds of proposals. Instead, they prefer to search for freelancers directly, review their profiles and portfolios, and then send invitations to the right expert. This approach is faster, simpler, and often more reliable for clients. Because of this shift, Upwork seems to be moving toward a simpler and more focused pro",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.875459Z",
+        "relevance_score": 0.38,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 320,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "catalog_16d61da37f9be7351dba68d8",
+        "source_url": "https://open.fda.gov/apis/device/event/2032227-2020-110278",
+        "title": "openFDA Device Event 2032227-2020-110278",
+        "exact_text": "(B)(4). CURRENTLY IT IS UNKNOWN WHETHER OR NOT THE DEVICE MAY HAVE CAUSED OR CONTRIBUTED TO THE EVENT AS NO PRODUCT HAS BEEN RETURNED. THE DEVICE WILL BE RETURNED FOR ANALYSIS AND FURTHER INFORMATION WILL FOLLOW ONCE THE ANALYSIS HAS BEEN COMPLETED. NO CONCLUSION CAN BE DRAWN AT THIS TIME. THE INSULIN PUMP INVOLVED IN THIS EVENT IS THE 640G INSULIN INFUSION PUMP, WHICH IS NOT MARKETED IN THE UNITED STATES. HOWEVER, THE DEVICE IS SIMILAR TO THE PARADIGM REAL-TIME INSULIN INFUSION PUMP, WHICH IS MARKETED IN THE UNITED STATES. INFORMATION RECEIVED BY MEDTRONIC INDICATED THAT THE RETAINER RING WAS BROKEN AND THE RESERVOIR WAS NOT ABLE TO LOCK IN PLACE WHEN INSERTED INTO THE INSULIN PUMP. THE CUSTOMER ALSO REPORTED THAT THE INSULIN PUMP WAS NOT WATERPROOF. NO HARM REQUIRING MEDICAL INTERVENTION WAS REPORTED. THE INSULIN PUMP WILL BE RETURNED FOR ANALYSIS. PUMP RECEIVED WITH MISSING RETAINER RING. UNABLE TO PERFORM DISPLACEMENT TEST OR LOCK A TEST P-CAP INTO THE RESERVOIR COMPARTMENT DUE TO MISSING RETAINER RING. THE FOLLOWING WERE NOTED DURING VISUAL INSPECTION: MISSING RETAINER, MISSING RESERVOIR TUBE O-RING, BROKEN RESERVOIR TUBE LIP, CRACKED CASE CORNER OF THE BELT CLIP RAILS NEAR THE BATTERY COMPARTMENT AND CRACKED SELECT BUTTON KEYPAD OVERLAY. UNIT DAMAGE WAS CONFIRMED FOR RETAINER RING. HOWEVER, OTHER COSMETIC DAMAGE WAS NOTED. MEDTRONIC, INC. (MEDTRONIC) IS SUBMITTING THIS REPORT TO COMPLY WITH 21 C.F.R. PART 803, THE MEDICAL DEVICE REPORTING REGULATION. THIS REPORT IS BASED UPON INFORMATION OBTAINED BY MEDTRONIC, WHICH THE COMPANY MAY NOT HAVE BEEN ABLE TO FULLY INVESTIGATE OR VERIFY PRIOR TO THE DATE THE REPORT WAS REQUIRED BY THE FDA. MEDTRONIC HAS MADE REASONABLE EFFORTS TO OBTAIN MORE COMPLETE INFORMATION IN THE TIME ALLOTTED AND HAS PROVIDED AS MUCH INFORMATION AS IS AVAILABLE TO THE COMPANY AS OF THE SUBMISSION DATE THIS REPORT. THIS REPORT DOES NOT CONSTITUTE AN ADMISSION OR A CONCLUSION BY FDA, MEDTRONIC, OR ITS EMPLOYEES THAT THE DEVICE, MEDTRONIC, OR ITS EMPLOYEES CAUSED OR CONTRIBUTED TO THE EVENT DESCRIBED IN THE REPORT. IN PARTICULAR, THIS REPORT DOES NOT CONSTITUTE AN ADMISSION BY ANYONE THAT THE PRODUCT DESCRIBED IN THIS REPORT HAS ANY \"DEFECTS\" OR HAS \"MALFUNCTIONED\". THESE WORDS ARE INCLUDED IN THE FDA 3500A FORM AND ARE FIXED ITEMS FOR SELECTION CREATED BY THE FDA, TO CATEGORIZE THE TYPE OF EVENT SOLELY FOR THE PURPOSE OF REPORTING PURSUANT TO PART 803. MEDTRONIC OBJECTS TO THE USE OF THESE WORDS AND OTHERS LIKE IT BECAUSE OF THE LACK OF DEFINITION AND THE CONNOTATIONS IMPLIED BY THESE TERMS. THIS STATEMENT SHOULD BE INCLUDED WITH ANY INFORMATION OR REPORT DISCLOSED TO THE PUBLIC UNDER THE FREEDOM OF INFORMATION ACT. INFORMATION HAS BEEN ADDED WHICH WAS MISSED IN THE INITIAL REPORT. THE INFORMATION HAS BEEN PROVIDED IN SECTION B5 OF THIS REPORT. INFORMATION PROVIDED IN THE INITIAL REPORT IN SECTION H6 UNDER MEDICAL DEVICE PROBLEM CODE 4001 (PATIENT DEVICE INTERACTION PROBLEM) WAS INCORRECT AND NOT REQUIRED. KINDLY IGNORE. MEDICAL DEVICE PROBLEM CODE 1069 HAS BEEN ADDED AND PROVIDED WITH THIS REPORT IN SECTION H6. IT WAS REPORTED THAT RETAINER RING DAMAGE. THIS REPORT IS PART OF A RETROSPECTIVE REVIEW AND REMEDIATION EFFORTS IN RESPONSE TO A WARNING LETTER. UPDATED H9: Z-0958-2020. MEDTRONIC, INC. (MEDTRONIC) IS SUBMITTING THIS REPORT TO COMPLY WITH 21 C.F.R. PART 803, THE MEDICAL DEVICE REPORTING REGULATION. THIS REPORT IS BASED UPON INFORMATION OBTAINED BY MEDTRONIC, WHICH THE COMPANY MAY NOT HAVE BEEN ABLE TO FULLY INVESTIGATE OR VERIFY PRIOR TO THE DATE THE REPORT WAS REQUIRED BY THE FDA. MEDTRONIC HAS MADE REASONABLE EFFORTS TO OBTAIN MORE COMPLETE INFORMATION IN THE TIME ALLOTTED AND HAS PROVIDED AS MUCH INFORMATION AS IS AVAILABLE TO THE COMPANY AS OF THE SUBMISSION DATE THIS REPORT. THIS REPORT DOES NOT CONSTITUTE AN ADMISSION OR A CONCLUSION BY FDA, MEDTRONIC, OR ITS EMPLOYEES THAT THE DEVICE, MEDTRONIC, OR ITS EMPLOYEES CAUSED OR CONTRIBUTED TO THE EVENT DESCRIBED IN THE REPORT. IN PARTICULAR, THIS REPORT DOES NOT CONSTITUTE AN ADMISSION BY ANYONE THAT THE PRODUCT DESCRIBED IN THIS REPORT HAS ANY \"DEFECTS\" OR HAS \"MALFUNCTIONED\". THESE WORDS ARE INCLUDED IN THE FDA 3500A FORM AND ARE FIXED ITEMS FOR SELECTION CREATED BY THE FDA, TO CATEGORIZE THE TYPE OF EVENT SOLELY FOR THE PURPOSE OF REPORTING PURSUANT TO PART 803. MEDTRONIC OBJECTS TO THE USE OF THESE WORDS AND OTHERS LIKE IT BECAUSE OF THE LACK OF DEFINITION AND THE CONNOTATIONS IMPLIED BY THESE TERMS. THIS STATEMENT SHOULD BE INCLUDED WITH ANY INFORMATION OR REPORT DISCLOSED TO THE PUBLIC UNDER THE FREEDOM OF INFORMATION ACT.",
+        "content_hash": "d1465584c4a9b72da4467702e808bc6f2e1560e797101953e301f2d1e45f6bf9",
+        "fetched_at": "2026-12-08T16:15:10.365984Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "open.fda.gov"
+      },
+      {
+        "passage_id": "catalog_99f2a7c7fa9efd12e8fb2a31",
+        "source_url": "https://www.amazon.com/dp/B00KA82ZFA",
+        "title": "but will have to weigh the reward or do I just repair it like we did today",
+        "exact_text": "Box came today, no damage to box, BUT inside one of the arms was bent, and it appeared before it was painted, the plastic cover by the wheel is damaged, STATED ON  box, it was shipped from Windsor VA, to Amazon logistics, Carlisle Pa.<br /><br />Quality Control in my opinion did not happen, or it would not have been shipped.<br /><br />I was planning on buying two more, but will have to weigh the reward or do I just repair it like we did today.<br /><br />Would not purchase another one, since the chairs only fit on the bottom rungs,  Given two stars only, have not heard from anyone",
+        "content_hash": "037da98d974ed7a7cfb8a11baa633853368f43123eb358086dd4dd6f51a9e61e",
+        "fetched_at": "2026-12-08T16:15:18.892211Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_3874be3a7b0c5db5c2ecb68e",
+        "source_url": "https://www.trustpilot.com/review/longevita.co.uk",
+        "title": "Trustpilot (longevita.co.uk): No wonder no negative reviews, £5000 fine in terms and conditions",
+        "exact_text": "No wonder no negative reviews, £5000 fine in terms and conditions Horrible company. I first engaged with Longevita on Monday 16th October, having received a quotation for treatment plan via email & then a quick phone call on the same day which they call a ‘consultation’.It’s not a consultation at all - the people at the end of the line are simply a bookings team & know nothing about the procedure itself, so can’t answer questions.Having told them that I’d been referred to them by someone who had undergone a procedure with them, they took the plaudits & failed to make clear that they themselves are not the service provider, and instead a middle man who will book you in with a surgeon/clinic whom you’ve been able to conduct no research whatsoever, let alone speak to.After my ‘consultation’ phone call, I was hurried into paying the deposit & within an hour of my call, whilst busy running my own business, they were messaging me hurrying me to make the payment to avoid losing the booking slot - so I did.At no point had they made me aware of their terms and conditions, so I simply saw this as a holding deposit of sorts. The next day I received their terms and conditions which I was requested to sign, at which point I saw numerous clauses which meant I would never go ahead with this company.Firstly they remove all liability for themselves, as they’re not the service provider, just a middle man. Secondly, they install a clause to ensure nonnegative reviews from customers, with a £5000 penalty for anyone who has mouths the company online or otherwise. Massive red flags.Within 24 hours of being rushed to make the deposit, I contacted them to ask for my deposit back, since they’d effectively breached their own agenda terms by not clearly providing me with the terms and conditions before paying the deposit.They refused my request, which seems utterly ridiculous given that no time/costs would've been incurred within the 24 hour period.I’ll now open a HM tribunal & courts case to get my deposit back from what seems to be a scam artist, meat factory like, business.",
+        "content_hash": "a8465cbe4ca7833d259a3323e9da710c2db3e8f16247365638180b453adb6559",
+        "fetched_at": "2026-12-08T16:15:29.097721Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_1cf448b65bd9f172",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "matching. On privacy: Your data is not used to train OpenAI's public models. Let's be real: Upwork is no longer a freelance marketplace. It's an AI-first, PPC-driven, fee-heavy platform that's pricing out good clients and pushing premium business to Lifted. The old Upwork is dead. The question is, are you going to keep playing a rigged game, or are you going to adapt your strategy? #Upwork #Uma #AI #OpenAI #PPC #UpworkFees #FreelanceEconomy #HiringTech #FutureOfWork #Connects #Lifted 21 1 Comment Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in Aamir Abbas 3mo Report this post Your Upwork account can be suspended—even if you’ve had it for years. Upwork has recently clarified its policy around bots, automation, and tools that generate automated activity. And there’s one part many freelancers may overlook: You don’t necessarily need to run a bot or script. A browser extension can be enough to create activity that raises concerns. The issue isn’t always your intention. Automated systems can detect patterns of activity and traffic that resemble scraping or unauthorized automation. Some examples include: 1. Job alert or monitoring tools that automatically search or scan jobs 2. Auto-refresh extensions that repeatedly reload pages 3. Page-monitoring tools that continuously check for changes 4. Macro/RPA tools that record and replay clicks or actions 5. Au",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.879269Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 329,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_dab8893d90a67e26",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "of reputation—are worth far more than an auto-refresh extension. 😉 Have you ever experienced a warning or suspension because of a browser extension or automation tool rather than a traditional bot? Share your experience below. #Upwork #UpworkFreelancer #Freelancing #FreelancerTips #UpworkTips #Automation #AIAndAutomation #BrowserExtensions #OnlineWork #RemoteWork #FreelanceTips #DigitalFreelancing #AccountSafety #FreelanceCommunity #WorkSmart #TechTips #API #ProductivityTools #Scraping #FreelanceCareer View C2PA information 1 Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in Shahzaib Naeem 4mo Report this post Upwork 2.0. 👇 🚨 Upwork just sent a beta invite to one of my client accounts. And what I read changed how I see the next 12 months on this platform. It's called Upwork 2.0. What Upwork 2.0 offers clients: ✅ 25% budget match on qualifying projects (Client posts $1,000 → Upwork makes it $1,250. No extra cost to the client.) ✅ Dedicated Concierge = Your new competition Upwork now sources, vets, interviews, and shortlists freelancers for clients themselves. ✅ Full project management by Upwork Scope. Job post. Screening. Deliverable review. All handled in-house. ✅ Free during beta. Paid tier once it officially launches. Now here's what this means for YOU as a freelancer: Most people will read this and think: \"Great, more clients with bigger budgets.",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.880733Z",
+        "relevance_score": 0.32,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 324,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_52974a31650beba5",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "precision starts with knowing exactly which projects to avoid. Here are the red flags I instantly disqualify when I’m screening projects for my clients 👇 1️⃣ Clients who don’t know what they want (and proudly admit it) 2️⃣ The “$20 Budget but Build Me Uber” Crowd Everyone has a budget. But when the budget shows $50 for a multi-module app, it’s not frugality, it’s delusion. 3️⃣ 0% Hire Rate + Many Open Jobs = 🚨 4️⃣ The Novel-Length Job Post with No Structure A long post isn’t bad. A long, rambling post with no structure, no priorities, and no clarity? That usually means the project is being defined as they type. Not during a discovery call. Not during planning. During the job post. Huge red flag. 5️⃣ Clients Who Are “In a Hurry” for No Reason If someone writes: “I need this done urgently” …but has no meeting schedule, no tech details, no assets ready… Run. Urgency + disorganization = your nightmare. 6️⃣ The “I’ve Worked With 12 Freelancers and Everyone Failed” Story If all 12 freelancers magically “failed”… …it’s not the freelancers. 7️⃣ Vibe Checks That Don’t Pass This one’s underrated. If the client is rude, short, dismissive, or overly demanding in the first message… imagine what happens once the contract starts. 8️⃣ No Long-Term Potential As an Upwork sales specialist, I don’t chase small, draining projects. I look for: · multi-phase opportunities · long-term product develo",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.884553Z",
+        "relevance_score": 0.31,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 352,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_49e35c36dfa5d7bf",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "Agree & Join LinkedIn By clicking Continue to join or sign in, you agree to LinkedIn’s User Agreement, Privacy Policy, and Cookie Policy. Skip to main content LinkedIn Top Content People Learning Jobs Games Sign in Join now Wasif Ahmed’s Post Wasif Ahmed 1y Report this post 🚨Upwork’s Escrow Name Changed to Payment Escrow Inc. 💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only, and doesn’t affect how payments or protections work. 🧾 Key Points You Shouldn’t Miss 💵 If you see “Payment Escrow Inc.” instead of “Upwork Escrow Inc.” on your bank statement or payment email, it’s normal. The change affects only the name, not the service. 💵 All pending and future payments remain protected the same way they always were, safe in escrow until release. 💵 Your withdrawal process, payment timeline, fees, and contract terms remain unchanged. 💵 There’s no action required from freelancers or clients. Your payments, invoices, and tax documents stay valid, just with a different name referenced. 💡 Why This Matters (Especially if You Use Upwork Frequently) 🔐 Peace of Mind: Escrow protection remains intact, so there’s no risk of disrupted payments or contract changes. ✅ Transparency Maintained: Even with the name change, Upwork confirms all legal protections and trust mechanisms remain active. 📄 Business & Accou",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.873898Z",
+        "relevance_score": 0.3,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 327,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_71f9d4bd8c20d9f5",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "’s no risk of disrupted payments or contract changes. ✅ Transparency Maintained: Even with the name change, Upwork confirms all legal protections and trust mechanisms remain active. 📄 Business & Accounting Continuity: Your billing, tax, and record-keeping stay valid; only the name on statements changes, no need to update contracts or payment history. 🔎 Clarity on legit payments: If you see “Payment Escrow Inc.” on your bank feed, you now know this is just Upwork’s escrow system, not a suspicious transaction. 🛠️ What You Should Do (or Not Do) ✅ Do nothing, your payment flow stays the same. ✅ Continue using Upwork’s escrow/protection as usual. 📌 Optionally: Save this update (or screenshot) to avoid confusion with payment statements. 🚫 Don’t panic, a different name doesn’t mean different rules. 🧩 For Freelancers, Clients & Agencies: What This Means 🪙 No disruption, deposits, releases, or withdrawals all work the same. 🪙 If you’re managing contracts or bookkeeping, just keep an eye out for the new name, but treat it as the same entity. 🪙 Your trust and payment security remain guaranteed under Upwork’s Escrow Protection program. 🤔 What update have you seen in your payment emails or bank statements? 🤔 Did “Payment Escrow Inc.” pop up after this change? 👇 Drop a comment below, let’s make sure everyone in our network knows this is safe and official. View C2PA information 1 Like Comment",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.874673Z",
+        "relevance_score": 0.3,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 333,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_c3522165ab4a090d",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "then send invitations to the right expert. This approach is faster, simpler, and often more reliable for clients. Because of this shift, Upwork seems to be moving toward a simpler and more focused profile structure one strong profile instead of multiple specialized ones ( For the ease of client to hire a right freelancer quickly). Their system can now highlight the most relevant skills, experience, and portfolio pieces depending on what the client is searching for. So the real takeaway from this update isn’t panic — it’s adaptation. Freelancers should now focus on strengthening their main profile by: • Clearly defining their niche • Showcasing strong and relevant portfolio work • Writing a profile that immediately communicates expertise and value In simple terms, the future of freelancing on Upwork will likely depend more on search visibility and direct invitations, rather than relying only on sending proposals. The freelancers who understand this shift early and optimize their profiles accordingly will be the ones who stand out the most. View C2PA information 43 22 Comments Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in Muhammad Asim 3mo Report this post Upwork Clients Can Now Find Talent Through AI, Are You Ready? Upwork is no longer just a marketplace where clients scroll through freelancers. Clients can now discover Upwork Talent through AI, w",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.876180Z",
+        "relevance_score": 0.29,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 310,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_c9ab097ed8c2f0bb",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "timelines and the expertise they actually need. Upwork is already using AI to help clients shortlist relevant talent and understand freelancer relevance. So freelancers who depend on vague positioning, unnecessary hours or inflated estimates will face more pressure. The future belongs to freelancers who can clearly explain: ✅ What problem they solve ✅ Who they solve it for ✅ How they solve it ✅ What result the client can expect Your Upwork profile is no longer just a profile. It is your digital sales page for both humans and AI. So ask yourself: If an AI had to recommend one freelancer for my niche, would my profile make the shortlist? If the answer is NO, fix your #positioning before wasting more Connects. Follow me for more Upwork insights and share this with a freelancer who needs to understand where Upwork is heading. If you're struggling on Upwork and wasting connects, comment “Upwork” and I'll guide you. #beingasim #upwork #freelancing #upworktips #AI #freelancertips 16 4 Comments Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in Bilal Ahmed 7mo Report this post Upwork just made a big move, Uma is now a selectable option right from the start. When you create a new job post on Upwork, you'll now see Uma as a job type option at the very beginning. AI-powered hiring isn't buried in the background anymore, it's front and center. And here's the rea",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.877599Z",
+        "relevance_score": 0.29,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 327,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_7b8eb38fc759fbaa",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "nt alone. These fees are becoming unbearable for clients. And the result? Upwork quietly shifted their giant, high-value clients to their new enterprise platform, Lifted. What's left on the main Upwork marketplace? Budget clients, low-quality jobs, and a race to the bottom. The premium clients are gone. The big contracts are gone. And freelancers are left fighting over scraps with inflated Connect costs while clients struggle to justify the fees. Meanwhile, Uma is doing this behind the scenes: It scans 2.2 million+ active freelancer profiles, reasons through job requirements using agentic AI, sends invites to the top 20 matches, and ranks all proposals to surface a Top 5 shortlist. The ranking is based on skill relevance, work history, Job Success Score, and alignment with must-have requirements, all powered by OpenAI's large language models, fine-tuned with Upwork's proprietary data. What Uma can do: → Draft job posts from just a few keywords → Explain why a freelancer is a strong match → Evaluate thousands of profiles in seconds → Deliver a ready-to-review shortlist automatically There's also a ChatGPT × Upwork integration, brainstorm in ChatGPT and hand it off to Uma for talent matching. On privacy: Your data is not used to train OpenAI's public models. Let's be real: Upwork is no longer a freelance marketplace. It's an AI-first, PPC-driven, fee-heavy platform that's pricing",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.878489Z",
+        "relevance_score": 0.29,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 331,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_608e5bd6f838ad40",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "e wrong metrics. They're asking: \"How many proposals should I send?\" Instead, they should be asking: \"Does my profile clearly tell clients why I'm the right person for this work?\" Because the future of freelancing isn't just about being skilled. It's about being understood. Clear positioning. Clear expertise. Clear results. Clear relevance. The freelancers who adapt to that shift early will benefit the most. The biggest opportunity on Upwork today isn't learning a new tactic. It's becoming impossible to misunderstand. The best freelancer doesn't always win. The clearest freelancer often does. #Upwork #Freelancing #UpworkTips #BusinessDevelopment #RemoteWork #PersonalBranding #CareerGrowth #FreelancerLife #DigitalMarketing #UpworkFreelancer 6 1 Comment Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in Sana A. 12mo Report this post 🚩 “The Red Flags I Avoid When Qualifying Upwork Projects for My Clients” When you manage Upwork sales for multiple tech startups, you quickly realize something: not all projects deserve your time… or your proposal. A lot of founders think winning on Upwork is about volume, more bids, more chances. Nope. It’s about precision. And precision starts with knowing exactly which projects to avoid. Here are the red flags I instantly disqualify when I’m screening projects for my clients 👇 1️⃣ Clients who don’t know what they want (an",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.883802Z",
+        "relevance_score": 0.29,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 326,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_190adbc03dbc7a80",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "t happens once the contract starts. 8️⃣ No Long-Term Potential As an Upwork sales specialist, I don’t chase small, draining projects. I look for: · multi-phase opportunities · long-term product development · clients who value relationships ✨ The Result? By filtering out red-flag projects early, my clients: · land higher-quality contracts · work with serious buyers · improve their Upwork reputation · scale consistently · avoid stressful clients that drain momentum Good Upwork strategy isn’t about finding more projects… It’s about finding the right ones. 1 Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in Sahib Madad 5mo Report this post Upwork has changed significantly over the last few years, and many freelancers are still applying outdated strategies that no longer produce consistent results. The platform today is more competitive, more data-driven, and more dependent on positioning than it was even two years ago. Two years ago, success on Upwork was largely driven by activity volume. Freelancers could win projects by submitting a high number of proposals, even with generic templates. Profiles with strong experience and reviews often received invitations without much optimization. A keyword strategy existed, but it was not the primary factor in visibility. In many cases, persistence and availability were enough to secure work. The current Upwork eco",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.885325Z",
+        "relevance_score": 0.29,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 316,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_b522bf64e56798c1",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "s without much optimization. A keyword strategy existed, but it was not the primary factor in visibility. In many cases, persistence and availability were enough to secure work. The current Upwork ecosystem operates differently. Competition has increased across almost every category, and clients are more selective in early decision-making. The platform’s matching system now prioritizes relevance, profile strength, and engagement signals. A profile that is not strategically optimized will struggle to appear in searches or convert views into invitations, even with strong experience. Proposal writing has also shifted. Generic proposals no longer perform well. Clients expect direct relevance to their job post, a clear understanding of their requirements, and evidence of specific experience. The first few lines of a proposal often determine whether it is read further or ignored. In this environment, freelancers need to focus on three key areas: Profile positioning A clear niche focus is more effective than a broad service description. Profiles should communicate a specific problem they solve rather than general skills. Keyword optimization Upwork functions as a search platform. Profiles must include relevant keywords that match client search behavior. Competitor analysis is essential to identify what top performers are ranking for. Proposal personalization Each proposal should be ta",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.886064Z",
+        "relevance_score": 0.26,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 301,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_d9beeef069e8de83",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "arch or scan jobs 2. Auto-refresh extensions that repeatedly reload pages 3. Page-monitoring tools that continuously check for changes 4. Macro/RPA tools that record and replay clicks or actions 5. Auto-pagination or infinite-scroll extensions that automatically load content 6. Background tools that continue sending requests while a tab is idle The important point is simple: A tool may be marketed as a “productivity extension,” but the automated activity it generates can still create compliance issues if it interacts with Upwork outside the platform’s permitted methods. And having an API key doesn’t automatically make every type of automation acceptable. Using session cookies, automating web pages instead of approved API endpoints, or continuously polling pages in the background can still fall outside the permitted scope. What should you do? Take a few minutes today to review your browser extensions. If an extension interacts with Upwork, disable it unless you are confident that its use complies with Upwork’s current policies. If you genuinely need automation, use Upwork’s approved API access and stay strictly within the permissions and scope provided. Your Upwork account—and years of reputation—are worth far more than an auto-refresh extension. 😉 Have you ever experienced a warning or suspension because of a browser extension or automation tool rather than a traditional bot? S",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.879982Z",
+        "relevance_score": 0.22,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 314,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_272c6a11ac22fffb",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "in-house. ✅ Free during beta. Paid tier once it officially launches. Now here's what this means for YOU as a freelancer: Most people will read this and think: \"Great, more clients with bigger budgets.\" Wrong lens. Here's the right one: Upwork is now the gatekeeper. The concierge doesn't browse 500 profiles. They pull from what the algorithm surfaces. That means if your profile isn't ranked, keyword-mapped, and positioned correctly right now, you don't exist in Upwork 2.0. What changes for freelancers: 🔴 Invites will become more competitive, not less. Upwork's concierge will shortlist 3 to 5 profiles per project. Only the best-ranked, best-positioned profiles make the cut. 🔴 JSS becomes non-negotiable. A concierge isn't going to recommend someone with 85% JSS when a 95%+ profile exists. Your score now affects client-level decisions, not just search ranking. 🔴 Niche positioning will decide everything. \"Full Stack Developer\" won't cut it. \"AI-powered SaaS Developer for B2B startups\" will. Upwork's matching engine rewards specificity. 🔴 Profile structure now feeds into AI-driven matching. Upwork 2.0 is clearly AI-assisted at its core. That means your title, overview, skills, and portfolio have to speak the language the algorithm reads. What you should do RIGHT NOW: 1. Audit your profile title and overview Is it keyword-mapped to your niche? Or is it just a list of skills? 2. Check",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.881470Z",
+        "relevance_score": 0.22,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 341,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_45feb10b3b65782d",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "thing else: 💰 Buying more Connects 🚀 Boosting proposals 📈 Paying more just to appear at the top Freelancers are no longer only investing time and expertise. They’re investing their savings just to compete for visibility. That’s a huge shift. 2️⃣ Competition Has Exploded It’s now common to see: • 200–300 freelancers applying to a single job • Clients reviewing proposals but never responding • Jobs that never result in a hire Freelancers spend hours crafting proposals and money on Connects… Only to realize the opportunity was never real. 3️⃣ The Silent Problem: Ghost Clients 👻 One of the biggest hidden issues freelancers face today is ghost clients. Clients: • Post jobs • Send invites • Receive dozens of proposals and then disappear. No reply. No interview. No hiring decision. Freelancers invest time, effort and money but the job simply goes silent. The result? ⚠️ Lost Connects ⚠️ Wasted effort ⚠️ Frustration across the freelancer community ⚠️ Possible impact on profile visibility 4️⃣ Rising Costs Everywhere Freelancers are also seeing: • Higher Connect requirements • Platform service fees • Proposal boosting costs • Pay-for-visibility mechanics It raises an uncomfortable question: Is the platform focused on successful hiring… Or on selling more Connects and visibility? 5️⃣ Platform Stability Issues Another growing concern is technical stability. Freelancers regularly experience:",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.889638Z",
+        "relevance_score": 0.22,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 317,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_36d069f3bdc85964",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "lio have to speak the language the algorithm reads. What you should do RIGHT NOW: 1. Audit your profile title and overview Is it keyword-mapped to your niche? Or is it just a list of skills? 2. Check your JSS and contract health Close any open contracts that are dragging your score. Pause bidding if needed. Fix the foundation first. 3. Lock your niche Pick one high-value segment. AI, ML, Automation, Blockchain, Web3. Go deep, not wide. 4. Stack invites NOW before the beta widens Once Upwork 2.0 goes live for all clients, competition for concierge-matched slots will spike. The window to rank is open right now. Upwork 2.0 is the biggest shift this platform has made in years. Don't let it pass you by. 📩 DM me if you want your profile ready before this goes mainstream. I already know what needs to change. View C2PA information 6 Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in Mujeeb U. 5mo Report this post Upwork isn't rebuilding because the marketplace is growing. It's rebuilding because growth is changing. Most freelancers are looking at the Spring 2026 update from the wrong angle. They see profile changes. They see new discovery systems. They see homepage updates. But they don't ask the most important question: Why is Upwork doing this in the first place? Follow the business. In Q1 2026: • Marketplace volume was largely flat • Upwork reduced its wor",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.882312Z",
+        "relevance_score": 0.2,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 335,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_6e7e128301048d12",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "must include relevant keywords that match client search behavior. Competitor analysis is essential to identify what top performers are ranking for. Proposal personalization Each proposal should be tailored to the job post. It should address the client’s need directly, demonstrate understanding of the task, and explain a clear approach. In addition, consistency matters more than intensity. Regular profile updates, ongoing testing of proposals, and continuous refinement of positioning are now necessary to stay competitive. Upwork is no longer just a bidding platform. It is a visibility-based marketplace where strategic positioning determines opportunity. Freelancers who adapt to this shift will continue to grow, while those relying on older methods will see declining results. #UpworkTips #RemoteWork #DigitalFreelancing #OnlineWork #FreelanceSuccess #ClientAcquisition #ProposalWriting #BusinessDevelopment #ProfileOptimization #FreelanceGrowth #UpworkFreelancers #CareerDevelopment View C2PA information 5 Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in Fawad Khan 3mo Report this post Upwork Funnel in 4 Easy Steps 🚀 Your Upwork profile shouldn’t just sit there waiting for clients. It should work as a lead generation funnel that takes the right client from discovering your profile to starting a conversation with you. Here are the 4 steps: 1. Optimize You",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.886817Z",
+        "relevance_score": 0.2,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 302,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_d0ae54bc294cc24b",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "post Upwork Clients Can Now Find Talent Through AI, Are You Ready? Upwork is no longer just a marketplace where clients scroll through freelancers. Clients can now discover Upwork Talent through AI, while Uma can help clients find relevant freelancers based on their project needs. That changes the game. Because when #AI is helping a client find talent, your profile cannot just “look good.” It has to be relevant. 🟢 Clear niche 🟢 Strong skill positioning 🟢 Relevant work history 🟢 Aligned portfolio 🟢 Specific keywords 🟢 Strong client feedback Upwork says AI can surface a curated list of freelancers based on relevance and quality signals, and only public profiles are eligible. This means generic profiles are becoming a bigger problem. ⚠️ “I am a professional freelancer” ⚠️ “I provide high quality services” ⚠️ “I can do everything” That doesn't tell AI or the client exactly where you fit. And generic proposals? They are not a strategy. If you keep sending copy paste proposals to every job, you're simply #wasting_connects instead of building a profile that can be discovered through relevance. There is another major shift coming. AI can help clients understand project requirements, scope, timelines and the expertise they actually need. Upwork is already using AI to help clients shortlist relevant talent and understand freelancer relevance. So freelancers who depend on vague positionin",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.876874Z",
+        "relevance_score": 0.19,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 316,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_38f6d6c54677718b",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "goal isn’t to send more proposals. The goal is to send better proposals to better opportunities. 3. Turn Proposals Into Conversations Your proposal is only the first step. Once a client shows interest, don’t let the conversation go cold. Respond as quickly as possible, ask relevant questions, understand the client’s actual problem, and guide the conversation toward the next step. If the project is a good fit, try to book a call. You can also use a short Loom video to explain your approach, highlight relevant experience, or show the client that you actually understand their problem. Don’t just try to win the job through a proposal. Try to start a real conversation. 4. Boost Strategically Boosting can help your proposal get additional visibility, but don’t waste Connects by boosting every job. First make sure the opportunity is highly relevant. Then look at the competition and decide whether the job is worth investing additional Connects in. If you’re going to boost, don’t just follow the average. Make a strategic decision based on the opportunity, competition, your profile strength, and the potential value of the project. The complete funnel looks like this: Profile Optimization → Right Job → Strong Proposal → Client Conversation → Call → Client That’s the difference between simply using Upwork and actually building an Upwork lead generation system. #Upwork #UpworkTips #UpworkP",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.888207Z",
+        "relevance_score": 0.19,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 321,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_3887b23ab1914170",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "Right Job → Strong Proposal → Client Conversation → Call → Client That’s the difference between simply using Upwork and actually building an Upwork lead generation system. #Upwork #UpworkTips #UpworkProfile #UpworkOptimization #UpworkProposals #UpworkJobs #UpworkFreelancer #UpworkSuccess #UpworkLeadGeneration #LeadGeneration #Freelancing #FreelancerTips #ClientAcquisition #UpworkBusinessDevelopment #ProposalStrategy …more 17 2 Comments Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in Aamna Syed 9mo Report this post 🚨 I just realized something shocking about Upwork… You can now spend $200+ on Connects…and still never get hired. Not because your skills are bad. Not because your proposal is weak. But because the system itself is changing. After spending years on the platform, it increasingly feels like Upwork is slowly turning into a PPC marketplace instead of a freelancing platform and many freelancers are quietly noticing it. Let’s talk about the reality 👇 1️⃣ Freelancing Is Slowly Becoming “Pay-to-Play” A few years ago, success on Upwork depended on: • Skills • Strong portfolio • Good client feedback • Consistency Today, visibility often depends on something else: 💰 Buying more Connects 🚀 Boosting proposals 📈 Paying more just to appear at the top Freelancers are no longer only investing time and expertise. They’re investing their savings just to com",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.888941Z",
+        "relevance_score": 0.17,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 312,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_42b073748cecebdf",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "you create a new job post on Upwork, you'll now see Uma as a job type option at the very beginning. AI-powered hiring isn't buried in the background anymore, it's front and center. And here's the real shift — Upwork is now a PPC + AI game. Freelancers who aren't adapting to this new reality are already falling behind. Visibility on Upwork is no longer just about having a great profile. It's about understanding how Pay-Per-Click (Connects) and AI-driven selection work together. Uma decides who gets shortlisted, and PPC determines who gets seen. If you're not optimizing for both, you're invisible. But here's the elephant in the room — why aren't clients hiring? It's the fees. Plain and simple. Before, client fees were around 5%. With VAT, card processing fees, and bank charges, clients were paying roughly 8-10% per job to Upwork. That was already painful but some manageable. Now? Client fees have doubled to 10% for business plan. Add VAT, credit card fees, state taxes, transaction charges, and contract initiation fees on top of that and clients are now paying nearly 15-18% of every job to Upwork. Let that sink in. For every $1,000 project, almost $180 goes to platform fees just client alone. These fees are becoming unbearable for clients. And the result? Upwork quietly shifted their giant, high-value clients to their new enterprise platform, Lifted. What's left on the main Upwor",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.877736Z",
+        "relevance_score": 0.1,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "unrelated_transactional_or_booking_content",
+        "matched_mechanism": null,
+        "token_count": 344,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_e6979afe384e31c3",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "s the platform focused on successful hiring… Or on selling more Connects and visibility? 5️⃣ Platform Stability Issues Another growing concern is technical stability. Freelancers regularly experience: • Platform crashes • Cloudflare errors • Random system updates • Slow loading during critical work hours Upwork has helped millions of freelancers build careers worldwide but platforms thrive when both freelancers and clients succeed together. This post isn’t about complaining. It’s about starting an honest conversation about the future of freelancing platforms. 💬 Freelancers, agencies and clients I’m curious: Have things improved for you recently or become more difficult? What changes would make freelancing platforms fairer for everyone? Share your experience below so others in the community can learn from it. And if you think this conversation matters for freelancers, feel free to repost it so more voices can be heard. #freelancing #upwork #freelancers #remotejobs #futureofwork #gigeconomy 10 Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in 855 followers 1,457 Posts View Profile Follow Explore related topics Latest Upwork Changes Impacting Business Collaboration Upwork Success Tips for Freelancers Upwork Freelancing Tips for Your First Month How to Find Clients on Upwork as an Accountant Explore content categories Career Productivity Finance Soft Ski",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.890391Z",
+        "relevance_score": 0.1,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 303,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_5a2ee85f5c44d147",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "ge updates. But they don't ask the most important question: Why is Upwork doing this in the first place? Follow the business. In Q1 2026: • Marketplace volume was largely flat • Upwork reduced its workforce by 24% • Business Plus became its fastest-growing product • AI-related work surpassed $300M in annualized volume • AI jobs accounted for 11% of job postings That's where the growth is. And platforms always move toward growth. The Spring 2026 update wasn't just a product update. It was a business strategy update. The goal is simple: Create a better experience for paying clients. Help clients find talent faster. Reduce the time spent searching through hundreds of profiles. Increase successful hires. From Upwork's perspective, that makes perfect sense. But for freelancers, it creates a new reality. For years, your job was to write better proposals. Today, your first job is becoming easier to discover. Think about it. If a client never sees your profile... Your portfolio doesn't matter. Your proposal doesn't matter. Your experience doesn't matter. Your reviews don't matter. Visibility comes first. Everything else comes second. That's why I believe many freelancers are focusing on the wrong metrics. They're asking: \"How many proposals should I send?\" Instead, they should be asking: \"Does my profile clearly tell clients why I'm the right person for this work?\" Because the future o",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.883066Z",
+        "relevance_score": 0.07,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 333,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_99a7c38b3c2bf969",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "ere waiting for clients. It should work as a lead generation funnel that takes the right client from discovering your profile to starting a conversation with you. Here are the 4 steps: 1. Optimize Your Upwork Profile Everything starts with your profile. Your title needs to clearly communicate what you do and should include relevant keywords your ideal clients are actually searching for. Your overview should position you around a specific service or niche instead of trying to offer everything to everyone. Your profile should quickly answer three questions: What do you do? Who do you help? Why should a client choose you? Your portfolio, work history, skills, and profile description should all support the same positioning. The goal is to make your profile relevant to the type of jobs you want to win. 2. Stop Chasing Every New Job One of the biggest mistakes freelancers make is applying to every job that appears in the feed, especially jobs that were just posted. Don’t rush. Instead, focus on the jobs where your profile, skills, experience, and previous work are a strong match. Pay attention to Upwork’s recommended jobs and look for opportunities that align closely with your niche. The goal isn’t to send more proposals. The goal is to send better proposals to better opportunities. 3. Turn Proposals Into Conversations Your proposal is only the first step. Once a client shows interes",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.887524Z",
+        "relevance_score": 0.07,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 319,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_68522eae680cc40b",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "boration Upwork Success Tips for Freelancers Upwork Freelancing Tips for Your First Month How to Find Clients on Upwork as an Accountant Explore content categories Career Productivity Finance Soft Skills & Emotional Intelligence Project Management Education Technology Leadership Ecommerce User Experience Show more Show less LinkedIn © 2026 About Accessibility User Agreement Privacy Policy Your California Privacy Choices Cookie Policy Copyright Policy Brand Policy Guest Controls Community Guidelines العربية (Arabic) বাংলা (Bangla) Čeština (Czech) Dansk (Danish) Deutsch (German) Ελληνικά (Greek) English (English) Español (Spanish) فارسی (Persian) Suomi (Finnish) Français (French) हिंदी (Hindi) Magyar (Hungarian) Bahasa Indonesia (Indonesian) Italiano (Italian) עברית (Hebrew) 日本語 (Japanese) 한국어 (Korean) मराठी (Marathi) Bahasa Malaysia (Malay) Nederlands (Dutch) Norsk (Norwegian) ਪੰਜਾਬੀ (Punjabi) Polski (Polish) Português (Portuguese) Română (Romanian) Русский (Russian) Svenska (Swedish) తెలుగు (Telugu) ภาษาไทย (Thai) Tagalog (Tagalog) Türkçe (Turkish) Українська (Ukrainian) Tiếng Việt (Vietnamese) 简体中文 (Chinese (Simplified)) 正體中文 (Chinese (Traditional)) Language Sign in to view more content Create your free account or sign in to continue your search Email or phone Password Show Forgot password? Sign in Sign in with Email or New to LinkedIn? Join now By clicking Continue to join or",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.891192Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 328,
+        "source_domain": "linkedin.com"
+      },
+      {
+        "passage_id": "psg_07a7331fa553e217",
+        "source_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "exact_text": "ontent Create your free account or sign in to continue your search Email or phone Password Show Forgot password? Sign in Sign in with Email or New to LinkedIn? Join now By clicking Continue to join or sign in, you agree to LinkedIn’s User Agreement, Privacy Policy, and Cookie Policy.",
+        "content_hash": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "fetched_at": "2026-12-08T16:14:55.891401Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 67,
+        "source_domain": "linkedin.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Fails to hold funds. Direct consequence: Buyer does not receive refund",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Does not receive payment. Direct consequence: Seller loses trust in platform",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fails to disclose device condition or repair history. Direct consequence: Buyer receives a device that does not match the description",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Initiates a dispute through the dispute flow feature. Direct consequence: The platform's dispute resolution process is triggered",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Fails to collect sufficient evidence or resolve the dispute efficiently. Direct consequence: Buyer experiences frustration and distrust in the platform",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_3",
+        "step_number": 3,
+        "claim": "Is not paid due to an unresolved dispute. Direct consequence: Experiences financial loss and decreased trust in the platform",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Fails to thoroughly review condition reports. Direct consequence: Misunderstands the implications of battery degradation",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Does not understand the implications of battery degradation. Direct consequence: Experiences unexpected battery performance issues",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Has unrealistic expectations about battery performance. Direct consequence: Experiences disappointment and frustration",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Fails to provide clear information about battery degradation. Direct consequence: Buyer is not informed about potential issues",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_34_used_electronics_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Receives a damaged device. Direct consequence: Initiates a dispute through the dispute flow",
+        "passage_id": "catalog_99f2a7c7fa9efd12e8fb2a31",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage describes a damaged device but does not explicitly mention initiating a dispute through the dispute flow."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 1,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Used Electronics Exchange The payment processor will reliably hold and release funds according to the platform's escrow rules.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Used Electronics Exchange Sellers will honestly disclose device conditions and repair histories.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Used Electronics Exchange The dispute flow will effectively handle edge cases, such as devices damaged during shipping or devices with unclear repair histories.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Used Electronics Exchange Buyers will thoroughly review condition reports and understand the implications of battery degradation over time.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_d7f827af32f062d08080ffad",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B07956325Y",
+        "title_or_context": "Can't remotely tighten the ruler for its actual purpose, or it will never tighten again at all",
+        "content": "This product seems like an excellent idea, but everything about it is supremely CHEAP.<br /><br />First time using mine and the rulers aren't straight, they have warped vertically or horizontally sitting on my shelf, at room temperature.<br /><br />The screws that are supposed to hold it place could not be flimsier.  Multiple completely failed the very first time I used it.  If you tighten them at all, like the lightest mid-level of tightness (where the rulers can still easily lose their angle), the flimsy putty like plastic threads shave off and now you can't even tighten it halfway.<br /><br />So... don't attempt to tighten the ruler to use it for its purpose, or it will no longer tighten at all.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "a14569f3b135a845",
+        "harvested_at": "2026-11-16T13:59:41.301063Z"
+      },
+      {
+        "id": "catalog_16d61da37f9be7351dba68d8",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://open.fda.gov/apis/device/event/2032227-2020-110278",
+        "title_or_context": "openFDA Device Event 2032227-2020-110278",
+        "content": "(B)(4). CURRENTLY IT IS UNKNOWN WHETHER OR NOT THE DEVICE MAY HAVE CAUSED OR CONTRIBUTED TO THE EVENT AS NO PRODUCT HAS BEEN RETURNED. THE DEVICE WILL BE RETURNED FOR ANALYSIS AND FURTHER INFORMATION WILL FOLLOW ONCE THE ANALYSIS HAS BEEN COMPLETED. NO CONCLUSION CAN BE DRAWN AT THIS TIME. THE INSULIN PUMP INVOLVED IN THIS EVENT IS THE 640G INSULIN INFUSION PUMP, WHICH IS NOT MARKETED IN THE UNITED STATES. HOWEVER, THE DEVICE IS SIMILAR TO THE PARADIGM REAL-TIME INSULIN INFUSION PUMP, WHICH IS MARKETED IN THE UNITED STATES. INFORMATION RECEIVED BY MEDTRONIC INDICATED THAT THE RETAINER RING WAS BROKEN AND THE RESERVOIR WAS NOT ABLE TO LOCK IN PLACE WHEN INSERTED INTO THE INSULIN PUMP. THE CUSTOMER ALSO REPORTED THAT THE INSULIN PUMP WAS NOT WATERPROOF. NO HARM REQUIRING MEDICAL INTERVENTION WAS REPORTED. THE INSULIN PUMP WILL BE RETURNED FOR ANALYSIS. PUMP RECEIVED WITH MISSING RETAINER RING. UNABLE TO PERFORM DISPLACEMENT TEST OR LOCK A TEST P-CAP INTO THE RESERVOIR COMPARTMENT DUE TO MISSING RETAINER RING. THE FOLLOWING WERE NOTED DURING VISUAL INSPECTION: MISSING RETAINER, MISSING RESERVOIR TUBE O-RING, BROKEN RESERVOIR TUBE LIP, CRACKED CASE CORNER OF THE BELT CLIP RAILS NEAR THE BATTERY COMPARTMENT AND CRACKED SELECT BUTTON KEYPAD OVERLAY. UNIT DAMAGE WAS CONFIRMED FOR RETAINER RING. HOWEVER, OTHER COSMETIC DAMAGE WAS NOTED. MEDTRONIC, INC. (MEDTRONIC) IS SUBMITTING THIS REPORT TO COMPLY WITH 21 C.F.R. PART 803, THE MEDICAL DEVICE REPORTING REGULATION. THIS REPORT IS BASED UPON INFORMATION OBTAINED BY MEDTRONIC, WHICH THE COMPANY MAY NOT HAVE BEEN ABLE TO FULLY INVESTIGATE OR VERIFY PRIOR TO THE DATE THE REPORT WAS REQUIRED BY THE FDA. MEDTRONIC HAS MADE REASONABLE EFFORTS TO OBTAIN MORE COMPLETE INFORMATION IN THE TIME ALLOTTED AND HAS PROVIDED AS MUCH INFORMATION AS IS AVAILABLE TO THE COMPANY AS OF THE SUBMISSION DATE THIS REPORT. THIS REPORT DOES NOT CONSTITUTE AN ADMISSION OR A CONCLUSION BY FDA, MEDTRONIC, OR ITS EMPLOYEES THAT THE DEVICE, MEDTRONIC, OR ITS EMPLOYEES CAUSED OR CONTRIBUTED TO THE EVENT DESCRIBED IN THE REPORT. IN PARTICULAR, THIS REPORT DOES NOT CONSTITUTE AN ADMISSION BY ANYONE THAT THE PRODUCT DESCRIBED IN THIS REPORT HAS ANY \"DEFECTS\" OR HAS \"MALFUNCTIONED\". THESE WORDS ARE INCLUDED IN THE FDA 3500A FORM AND ARE FIXED ITEMS FOR SELECTION CREATED BY THE FDA, TO CATEGORIZE THE TYPE OF EVENT SOLELY FOR THE PURPOSE OF REPORTING PURSUANT TO PART 803. MEDTRONIC OBJECTS TO THE USE OF THESE WORDS AND OTHERS LIKE IT BECAUSE OF THE LACK OF DEFINITION AND THE CONNOTATIONS IMPLIED BY THESE TERMS. THIS STATEMENT SHOULD BE INCLUDED WITH ANY INFORMATION OR REPORT DISCLOSED TO THE PUBLIC UNDER THE FREEDOM OF INFORMATION ACT. INFORMATION HAS BEEN ADDED WHICH WAS MISSED IN THE INITIAL REPORT. THE INFORMATION HAS BEEN PROVIDED IN SECTION B5 OF THIS REPORT. INFORMATION PROVIDED IN THE INITIAL REPORT IN SECTION H6 UNDER MEDICAL DEVICE PROBLEM CODE 4001 (PATIENT DEVICE INTERACTION PROBLEM) WAS INCORRECT AND NOT REQUIRED. KINDLY IGNORE. MEDICAL DEVICE PROBLEM CODE 1069 HAS BEEN ADDED AND PROVIDED WITH THIS REPORT IN SECTION H6. IT WAS REPORTED THAT RETAINER RING DAMAGE. THIS REPORT IS PART OF A RETROSPECTIVE REVIEW AND REMEDIATION EFFORTS IN RESPONSE TO A WARNING LETTER. UPDATED H9: Z-0958-2020. MEDTRONIC, INC. (MEDTRONIC) IS SUBMITTING THIS REPORT TO COMPLY WITH 21 C.F.R. PART 803, THE MEDICAL DEVICE REPORTING REGULATION. THIS REPORT IS BASED UPON INFORMATION OBTAINED BY MEDTRONIC, WHICH THE COMPANY MAY NOT HAVE BEEN ABLE TO FULLY INVESTIGATE OR VERIFY PRIOR TO THE DATE THE REPORT WAS REQUIRED BY THE FDA. MEDTRONIC HAS MADE REASONABLE EFFORTS TO OBTAIN MORE COMPLETE INFORMATION IN THE TIME ALLOTTED AND HAS PROVIDED AS MUCH INFORMATION AS IS AVAILABLE TO THE COMPANY AS OF THE SUBMISSION DATE THIS REPORT. THIS REPORT DOES NOT CONSTITUTE AN ADMISSION OR A CONCLUSION BY FDA, MEDTRONIC, OR ITS EMPLOYEES THAT THE DEVICE, MEDTRONIC, OR ITS EMPLOYEES CAUSED OR CONTRIBUTED TO THE EVENT DESCRIBED IN THE REPORT. IN PARTICULAR, THIS REPORT DOES NOT CONSTITUTE AN ADMISSION BY ANYONE THAT THE PRODUCT DESCRIBED IN THIS REPORT HAS ANY \"DEFECTS\" OR HAS \"MALFUNCTIONED\". THESE WORDS ARE INCLUDED IN THE FDA 3500A FORM AND ARE FIXED ITEMS FOR SELECTION CREATED BY THE FDA, TO CATEGORIZE THE TYPE OF EVENT SOLELY FOR THE PURPOSE OF REPORTING PURSUANT TO PART 803. MEDTRONIC OBJECTS TO THE USE OF THESE WORDS AND OTHERS LIKE IT BECAUSE OF THE LACK OF DEFINITION AND THE CONNOTATIONS IMPLIED BY THESE TERMS. THIS STATEMENT SHOULD BE INCLUDED WITH ANY INFORMATION OR REPORT DISCLOSED TO THE PUBLIC UNDER THE FREEDOM OF INFORMATION ACT.",
+        "domain": "WEARABLES_AND_DIGITAL_HEALTH",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "88092fbe5793153b",
+        "harvested_at": "2026-11-16T14:02:38.656527Z"
+      },
+      {
+        "id": "catalog_99f2a7c7fa9efd12e8fb2a31",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B00KA82ZFA",
+        "title_or_context": "but will have to weigh the reward or do I just repair it like we did today",
+        "content": "Box came today, no damage to box, BUT inside one of the arms was bent, and it appeared before it was painted, the plastic cover by the wheel is damaged, STATED ON  box, it was shipped from Windsor VA, to Amazon logistics, Carlisle Pa.<br /><br />Quality Control in my opinion did not happen, or it would not have been shipped.<br /><br />I was planning on buying two more, but will have to weigh the reward or do I just repair it like we did today.<br /><br />Would not purchase another one, since the chairs only fit on the bottom rungs,  Given two stars only, have not heard from anyone",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "cddceaff15072b92",
+        "harvested_at": "2026-11-16T13:59:41.328912Z"
+      },
+      {
+        "id": "catalog_3874be3a7b0c5db5c2ecb68e",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.trustpilot.com/review/longevita.co.uk",
+        "title_or_context": "Trustpilot (longevita.co.uk): No wonder no negative reviews, £5000 fine in terms and conditions",
+        "content": "No wonder no negative reviews, £5000 fine in terms and conditions Horrible company. I first engaged with Longevita on Monday 16th October, having received a quotation for treatment plan via email & then a quick phone call on the same day which they call a ‘consultation’.It’s not a consultation at all - the people at the end of the line are simply a bookings team & know nothing about the procedure itself, so can’t answer questions.Having told them that I’d been referred to them by someone who had undergone a procedure with them, they took the plaudits & failed to make clear that they themselves are not the service provider, and instead a middle man who will book you in with a surgeon/clinic whom you’ve been able to conduct no research whatsoever, let alone speak to.After my ‘consultation’ phone call, I was hurried into paying the deposit & within an hour of my call, whilst busy running my own business, they were messaging me hurrying me to make the payment to avoid losing the booking slot - so I did.At no point had they made me aware of their terms and conditions, so I simply saw this as a holding deposit of sorts. The next day I received their terms and conditions which I was requested to sign, at which point I saw numerous clauses which meant I would never go ahead with this company.Firstly they remove all liability for themselves, as they’re not the service provider, just a middle man. Secondly, they install a clause to ensure nonnegative reviews from customers, with a £5000 penalty for anyone who has mouths the company online or otherwise. Massive red flags.Within 24 hours of being rushed to make the deposit, I contacted them to ask for my deposit back, since they’d effectively breached their own agenda terms by not clearly providing me with the terms and conditions before paying the deposit.They refused my request, which seems utterly ridiculous given that no time/costs would've been incurred within the 24 hour period.I’ll now open a HM tribunal & courts case to get my deposit back from what seems to be a scam artist, meat factory like, business.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "ddcdcd02ee34601d",
+        "harvested_at": "2026-11-16T14:01:48.919279Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_9dd1bd4ac9c5319f",
+        "query": "escrow payment issues on eBay or Etsy or Upwork",
+        "requested_url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "url": "https://www.linkedin.com/posts/wasifahmed1991_upworks-escrow-name-changed-to-payment-activity-7399699362379014145-kQl0",
+        "title": "[Direct] 🚨Upwork’s Escrow Name Changed to Payment Escrow Inc.\n\n💰 Upwork quietly updated the name of its escrow-services subsidiary from Upwork Escrow Inc. to Payment Escrow Inc. This is a name change only… | Wasif Ahmed",
+        "excerpt": "statements? 🤔 Did “Payment Escrow Inc.” pop up after this change? 👇 Drop a comment below, let’s make sure everyone in our network knows this is safe and official. View C2PA information 1 Like Comment Share Copy LinkedIn Facebook X To view or add a comment, sign in More Relevant Posts Syed Mohammad Hussain Zaidi - Upwork 9mo Report this post Everyone is posting about the new update from Upwork regarding the removal of Specialized Profiles. But as freelancers, especially those who have there own profile not work as a bidder, it’s important not just to react to updates it’s important to understand the reason behind them. When you understand the why, you can adapt early and position your profile to shine accordingly. So after I saw the update, I spent some time reading multiple discussions and Articles perspectives in the Upwork Community. Based on that, here’s what I believe is really happening behind this change. Over the past few years, the hiring behavior on Upwork has clearly shifted. Many clients no longer prefer to post a job and go through dozens sometimes hundreds of proposals. Instead, they prefer to search for freelancers directly, review their profiles and portfolios, and then send invitations to the right expert. This approach is faster, simpler, and often more reliable for clients. Because of this shift, Upwork seems to be moving toward a simpler and more focused pro",
+        "fetched_at": "2026-12-08T16:14:55.875459+00:00",
+        "text_sha256": "e99b462c81826a57d6ef78112d58d1d62e11dba1f5f7279ffae3e5fd2d72b0dd",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "escrow payment issues on eBay or Etsy or Upwork",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "escrow payment complaints on eBay, Etsy, or Upwork",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The payment processor will reliably hold and release funds according to the platform's escrow rules. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.facebook.com/fb-answers/how-does-upwork-s-escrow-payment-system-work/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

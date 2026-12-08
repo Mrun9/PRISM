@@ -1,0 +1,2097 @@
+{
+  "product_id": "b50_42_battery_backup",
+  "product_name": "Home Battery Outage App",
+  "started_at": "2026-12-08T16:25:11.592308+00:00",
+  "completed_at": "2026-12-08T16:26:58.192449+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "backend": "prism_research",
+    "model": "llama-3.3-70b-instruct",
+    "settings": {
+      "mode": "research-enabled",
+      "evidence_pool": true,
+      "web_search": true
+    },
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "budget": "RunBudget defaults",
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot of original evidence pool per product",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1"
+  },
+  "duration_seconds": 106.51010513305664,
+  "agent_execution_sequence": null,
+  "research_tool_calls": {
+    "web_search": [
+      {
+        "query": "Tesla Powerwall runtime estimation issues OR home energy management system load variation problems",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "home battery backup runtime estimation issues with heating or cooking appliances OR Powerwall load variation problems",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "evidence_pool": [
+      {
+        "query": "Home Battery Outage App The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App Users will trust the estimated runtime provided by the app and plan accordingly.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App The reserve setting can handle edge cases such as simultaneous usage of multiple high-power appliances.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App Users will regularly update their reserve levels based on changing household loads and appliance usage.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App The app's algorithms can scale to accommodate changing household loads and appliance usage patterns over time.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App Users can easily understand and navigate the reserve setting and runtime estimate features.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ]
+  },
+  "search_queries": [
+    {
+      "query": "Tesla Powerwall runtime estimation issues OR home energy management system load variation problems",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "home battery backup runtime estimation issues with heating or cooking appliances OR Powerwall load variation problems",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "retrieved_source_urls": [
+    "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+    "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+    "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/"
+  ],
+  "evidence_retrieval_counts": {
+    "web_sources": 3,
+    "pool_sources": 5
+  },
+  "token_usage": {
+    "prompt_tokens": 19359,
+    "completion_tokens": 18000,
+    "total_tokens": 37359,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_42_battery_backup\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The app fails to accurately estimate runtime due to sharp variations in household loads.\",\n      \"trigger\": \"Validate: The app fails to accurately estimate runtime due to sharp variations in household loads.\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app fails to accurately estimate runtime due to sharp variations in household loads.\\\", how many of 10 completed controlled trials exhibit \\\"Overreliance on the app's estimates\\\" when testing the assumption \\\"The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app fails to accurately estimate runtime due to sharp variations in household loads.\\\", how many of 10 completed controlled trials exhibit \\\"Overreliance on the app's estimates\\\" when testing the assumption \\\"The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Household appliances; event: Sharp variations in power consumption; observe: Inaccurate runtime estimates. 2. Actor: App algorithm; event: Failure to account for surge requirements; observe: Inaccurate peak power calculations. 3. Actor: User; event: Unrealistic expectations of backup duration; observe: Overreliance on the app's estimates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Overreliance on the app's estimates\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outage\",\n      \"trigger\": \"Validate: Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outage\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outage\\\", how many of 10 completed controlled trials exhibit \\\"User loses trust in the app's estimates\\\" when testing the assumption \\\"Users will trust the estimated runtime provided by the app and plan accordingly.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outage\\\", how many of 10 completed controlled trials exhibit \\\"User loses trust in the app's estimates\\\" when testing the assumption \\\"Users will trust the estimated runtime provided by the app and plan accordingly.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will trust the estimated runtime provided by the app and plan accordingly.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: Sees estimated runtime provided by the app; observe: User questions the accuracy of the estimate. 2. Actor: User; event: Experiences a power outage that lasts longer than the estimated runtime; observe: User loses trust in the app's estimates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"User loses trust in the app's estimates\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to\",\n      \"trigger\": \"Validate: The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to\",\n      \"mechanism\": \"Under the supplied scenario \\\"The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to\\\", how many of 10 completed controlled trials exhibit \\\"Inaccurate reserve levels and backup duration estimates\\\" when testing the assumption \\\"The reserve setting can handle edge cases such as simultaneous usage of multiple high-power appliances.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to\\\", how many of 10 completed controlled trials exhibit \\\"Inaccurate reserve levels and backup duration estimates\\\" when testing the assumption \\\"The reserve setting can handle edge cases such as simultaneous usage of multiple high-power appliances.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The reserve setting can handle edge cases such as simultaneous usage of multiple high-power appliances.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Simultaneous usage of multiple high-power appliances during an outage; observe: Insufficient backup power due to inadequate reserve setting. 2. Actor: Home Battery Outage App; event: Failure to accurately estimate runtime due to variable household loads; observe: Inaccurate reserve levels and backup duration estimates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Inaccurate reserve levels and backup duration estimates\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to in\",\n      \"trigger\": \"Validate: Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to in\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to in\\\", how many of 10 completed controlled trials exhibit \\\"Users remain unaware of the need to update reserve levels\\\" when testing the assumption \\\"Users will regularly update their reserve levels based on changing household loads and appliance usage.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to in\\\", how many of 10 completed controlled trials exhibit \\\"Users remain unaware of the need to update reserve levels\\\" when testing the assumption \\\"Users will regularly update their reserve levels based on changing household loads and appliance usage.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will regularly update their reserve levels based on changing household loads and appliance usage.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Fails to update reserve levels; observe: Inadequate backup power during outages. 2. Actor: Home Battery Outage App; event: Does not prompt or remind users to update reserve levels; observe: Users remain unaware of the need to update reserve levels. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Users remain unaware of the need to update reserve levels\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate run\",\n      \"trigger\": \"Validate: The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate run\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate run\\\", how many of 10 completed controlled trials exhibit \\\"The app provides incorrect reserve level recommendations\\\" when testing the assumption \\\"The app's algorithms can scale to accommodate changing household loads and appliance usage patterns over time.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate run\\\", how many of 10 completed controlled trials exhibit \\\"The app provides incorrect reserve level recommendations\\\" when testing the assumption \\\"The app's algorithms can scale to accommodate changing household loads and appliance usage patterns over time.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The app's algorithms can scale to accommodate changing household loads and appliance usage patterns over time.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Household members; event: Usage patterns change over time due to seasonal variations or new appliance additions; observe: The app's algorithms struggle to adapt to the new usage patterns. 2. Actor: The app's algorithms; event: Fail to learn from historical data and adjust to new usage patterns; observe: The app provides incorrect reserve level recommendations. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"The app provides incorrect reserve level recommendations\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_42_battery_backup_7d45153b_s_1",
+        "product_id": "b50_42_battery_backup",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Runtime estimate"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_42_battery_backup_7d45153b_s_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_42_battery_backup_7d45153b_h_2",
+        "product_id": "b50_42_battery_backup",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Users will trust the estimated runtime provided by the app and plan accordingly.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_42_battery_backup_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_42_battery_backup_7d45153b_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_42_battery_backup_7d45153b_s_2",
+        "product_id": "b50_42_battery_backup",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "The reserve setting can handle edge cases such as simultaneous usage of multiple high-power appliances.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Reserve setting"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_42_battery_backup_7d45153b_s_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_42_battery_backup_7d45153b_h_1",
+        "product_id": "b50_42_battery_backup",
+        "category": "USER_BEHAVIOR",
+        "statement": "Users will regularly update their reserve levels based on changing household loads and appliance usage.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_42_battery_backup_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_42_battery_backup_7d45153b_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_42_battery_backup_7d45153b_s_3",
+        "product_id": "b50_42_battery_backup",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The app's algorithms can scale to accommodate changing household loads and appliance usage patterns over time.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Reserve setting",
+          "Runtime estimate"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_42_battery_backup_7d45153b_s_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_42_battery_backup_7d45153b_h_3",
+        "product_id": "b50_42_battery_backup",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Users can easily understand and navigate the reserve setting and runtime estimate features.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_42_battery_backup_feature_1",
+          "b50_42_battery_backup_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_42_battery_backup_7d45153b_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The app fails to accurately estimate runtime due to sharp variations in household loads.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Household appliances",
+            "event": "Sharp variations in power consumption",
+            "consequence": "Inaccurate runtime estimates",
+            "impact": "User dissatisfaction and potential safety issues",
+            "supporting_passage_ids": [
+              "psg_861648ad65c82189",
+              "psg_8e8a5db5c136a995"
+            ]
+          },
+          {
+            "actor": "App algorithm",
+            "event": "Failure to account for surge requirements",
+            "consequence": "Inaccurate peak power calculations",
+            "impact": "Inadequate battery capacity allocation",
+            "supporting_passage_ids": [
+              "psg_861648ad65c82189"
+            ]
+          },
+          {
+            "actor": "User",
+            "event": "Unrealistic expectations of backup duration",
+            "consequence": "Overreliance on the app's estimates",
+            "impact": "Increased risk of power outages and safety issues",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_964bfc8a0b63617e4716521a",
+          "psg_861648ad65c82189",
+          "psg_8e8a5db5c136a995"
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      },
+      {
+        "statement": "Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outages.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "User",
+            "event": "Sees estimated runtime provided by the app",
+            "consequence": "User questions the accuracy of the estimate",
+            "impact": "User does not plan accordingly, potentially leading to power outages",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "User",
+            "event": "Experiences a power outage that lasts longer than the estimated runtime",
+            "consequence": "User loses trust in the app's estimates",
+            "impact": "User is more likely to abandon the app or provide negative reviews",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_95909bd665963bab2a015dd8"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to insufficient backup power.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Homeowner",
+            "event": "Simultaneous usage of multiple high-power appliances during an outage",
+            "consequence": "Insufficient backup power due to inadequate reserve setting",
+            "impact": "Inability to maintain essential household functions",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Home Battery Outage App",
+            "event": "Failure to accurately estimate runtime due to variable household loads",
+            "consequence": "Inaccurate reserve levels and backup duration estimates",
+            "impact": "Increased risk of power outages and user dissatisfaction",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_99eb4945c8696072da11e5e1"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to inadequate backup power during outages.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Homeowner",
+            "event": "Fails to update reserve levels",
+            "consequence": "Inadequate backup power during outages",
+            "impact": "Increased risk of power outages affecting critical household systems",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Home Battery Outage App",
+            "event": "Does not prompt or remind users to update reserve levels",
+            "consequence": "Users remain unaware of the need to update reserve levels",
+            "impact": "Reduced effectiveness of the app in managing household battery backup settings",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate runtime estimates and inefficient battery usage.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Household members",
+            "event": "Usage patterns change over time due to seasonal variations or new appliance additions",
+            "consequence": "The app's algorithms struggle to adapt to the new usage patterns",
+            "impact": "Inaccurate runtime estimates and inefficient battery usage",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "The app's algorithms",
+            "event": "Fail to learn from historical data and adjust to new usage patterns",
+            "consequence": "The app provides incorrect reserve level recommendations",
+            "impact": "Household members experience power outages or insufficient backup power",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_99eb4945c8696072da11e5e1"
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "Users may struggle to understand and navigate the reserve setting and runtime estimate features, leading to frustration and potential disuse of the Home Battery Outage App.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Homeowner",
+            "event": "User attempts to set reserve level but finds the feature confusing",
+            "consequence": "User becomes frustrated with the app",
+            "impact": "Decreased user satisfaction and potential disuse of the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Homeowner",
+            "event": "User misinterprets runtime estimate due to unclear presentation",
+            "consequence": "User experiences unexpected power outages or insufficient backup power",
+            "impact": "Loss of trust in the app and potential safety risks",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_d344bf257d978cca536b1dcc"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app's features may not be intuitive for users without prior experience with smart home products, leading to difficulties in navigating the reserve setting and runtime estimate features.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Homeowner",
+            "event": "User lacks experience with smart home products and finds the app's features overwhelming",
+            "consequence": "User struggles to understand the app's functionality",
+            "impact": "Decreased user adoption and potential negative reviews",
+            "supporting_passage_ids": [
+              "catalog_d344bf257d978cca536b1dcc"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_d344bf257d978cca536b1dcc"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_42_battery_backup_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_s_1",
+        "title": "The app fails to accurately estimate runtime due to sharp variations in household loads.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Sharp variations in power consumption",
+            "actor": "Household appliances",
+            "direct_consequence": "Inaccurate runtime estimates",
+            "emotional_or_friction_impact": "User dissatisfaction and potential safety issues",
+            "supporting_passage_ids": [
+              "psg_861648ad65c82189",
+              "psg_8e8a5db5c136a995"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Failure to account for surge requirements",
+            "actor": "App algorithm",
+            "direct_consequence": "Inaccurate peak power calculations",
+            "emotional_or_friction_impact": "Inadequate battery capacity allocation",
+            "supporting_passage_ids": [
+              "psg_861648ad65c82189"
+            ]
+          },
+          {
+            "step_number": 3,
+            "event_description": "Unrealistic expectations of backup duration",
+            "actor": "User",
+            "direct_consequence": "Overreliance on the app's estimates",
+            "emotional_or_friction_impact": "Increased risk of power outages and safety issues",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.8360000000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_964bfc8a0b63617e4716521a",
+          "psg_861648ad65c82189",
+          "psg_8e8a5db5c136a995"
+        ]
+      },
+      {
+        "id": "b50_42_battery_backup_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_2",
+        "title": "Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outage",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Sees estimated runtime provided by the app",
+            "actor": "User",
+            "direct_consequence": "User questions the accuracy of the estimate",
+            "emotional_or_friction_impact": "User does not plan accordingly, potentially leading to power outages",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences a power outage that lasts longer than the estimated runtime",
+            "actor": "User",
+            "direct_consequence": "User loses trust in the app's estimates",
+            "emotional_or_friction_impact": "User is more likely to abandon the app or provide negative reviews",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8559999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_95909bd665963bab2a015dd8"
+        ]
+      },
+      {
+        "id": "b50_42_battery_backup_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_s_2",
+        "title": "The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Simultaneous usage of multiple high-power appliances during an outage",
+            "actor": "Homeowner",
+            "direct_consequence": "Insufficient backup power due to inadequate reserve setting",
+            "emotional_or_friction_impact": "Inability to maintain essential household functions",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Failure to accurately estimate runtime due to variable household loads",
+            "actor": "Home Battery Outage App",
+            "direct_consequence": "Inaccurate reserve levels and backup duration estimates",
+            "emotional_or_friction_impact": "Increased risk of power outages and user dissatisfaction",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7060000000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_99eb4945c8696072da11e5e1"
+        ]
+      },
+      {
+        "id": "b50_42_battery_backup_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_1",
+        "title": "Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to in",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to update reserve levels",
+            "actor": "Homeowner",
+            "direct_consequence": "Inadequate backup power during outages",
+            "emotional_or_friction_impact": "Increased risk of power outages affecting critical household systems",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Does not prompt or remind users to update reserve levels",
+            "actor": "Home Battery Outage App",
+            "direct_consequence": "Users remain unaware of the need to update reserve levels",
+            "emotional_or_friction_impact": "Reduced effectiveness of the app in managing household battery backup settings",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7060000000000001,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_42_battery_backup_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_s_3",
+        "title": "The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate run",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Usage patterns change over time due to seasonal variations or new appliance additions",
+            "actor": "Household members",
+            "direct_consequence": "The app's algorithms struggle to adapt to the new usage patterns",
+            "emotional_or_friction_impact": "Inaccurate runtime estimates and inefficient battery usage",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fail to learn from historical data and adjust to new usage patterns",
+            "actor": "The app's algorithms",
+            "direct_consequence": "The app provides incorrect reserve level recommendations",
+            "emotional_or_friction_impact": "Household members experience power outages or insufficient backup power",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.686,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_99eb4945c8696072da11e5e1"
+        ]
+      },
+      {
+        "id": "b50_42_battery_backup_prism_trajectory_6",
+        "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_3",
+        "title": "Users may struggle to understand and navigate the reserve setting and runtime estimate features, leading to frustration",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "User attempts to set reserve level but finds the feature confusing",
+            "actor": "Homeowner",
+            "direct_consequence": "User becomes frustrated with the app",
+            "emotional_or_friction_impact": "Decreased user satisfaction and potential disuse of the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "User misinterprets runtime estimate due to unclear presentation",
+            "actor": "Homeowner",
+            "direct_consequence": "User experiences unexpected power outages or insufficient backup power",
+            "emotional_or_friction_impact": "Loss of trust in the app and potential safety risks",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.662,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_d344bf257d978cca536b1dcc"
+        ]
+      },
+      {
+        "id": "b50_42_battery_backup_prism_trajectory_7",
+        "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_3",
+        "title": "The app's features may not be intuitive for users without prior experience with smart home products, leading to difficul",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "User lacks experience with smart home products and finds the app's features overwhelming",
+            "actor": "Homeowner",
+            "direct_consequence": "User struggles to understand the app's functionality",
+            "emotional_or_friction_impact": "Decreased user adoption and potential negative reviews",
+            "supporting_passage_ids": [
+              "catalog_d344bf257d978cca536b1dcc"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.656,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_d344bf257d978cca536b1dcc"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_42_battery_backup_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_964bfc8a0b63617e4716521a",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0058O9I38",
+              "title_or_context": "Another crappy phone from Motorola",
+              "content": "I should have learned from my last experience of a Motorola phone overheating so badly after five minutes of talk time that I couldn't hold it against my ear.  But the MB520 seemed like a good phone.  It got high marks in reviews, and the only thing I can say about that is that the reviewers probably used it for all of a day before they made up their minds.  It starts out well, but within a week it began to freeze up on me at least once a day.  I tried clearing out some of the bloatware, but no dice.  I'm stuck with probably half a dozen apps which I never use, but which update constantly draining the battery on me so that I now have to carry a portable charger when I go out.<br /><br />It slows down dramatically as the charge drops, and it frequently refuses to recognize the wireless network in my own home!  But the last straw was the other night when I was trying to use the navigator, and had to phone someone to ask a question about the route.  Everything froze.  It took me 10 minutes to pull out the battery, boot the phone back up and get the dialer to come up.  I could have been in Wisconsin by then!<br /><br />Nope, that's it.  Last Motorola phone I ever buy.  I gave it two stars because when it does work, it's a fun phone.  It's just so completely unreliable that the fun ceases to be a factor for me.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "0638cb9e7a3b0bbe",
+              "harvested_at": "2026-11-16T13:59:41.279407Z"
+            },
+            {
+              "id": "psg_861648ad65c82189",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+              "title_or_context": "[Direct] How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+              "content": "when first plugged in. If your appliances have a “surge” requirement, the battery’s peak power will need to be enough to cover that Continuous power is the maximum amount of power that the battery can supply on an ongoing basis, which tells you how many appliances you can keep running over time. For example, the 500 W fridge needs around 167 W (0.167 kW) to stay up and running. The screenshot below compares the peak and continuous power ratings of the three Tesla Powerwall models currently on the market. Screenshot from Tesla.com. The Tesla Powerwall 3 has a continuous power output of 11.5 kW, meaning the battery can continuously run appliances that draw less than 11.5 kW for as long as the battery has energy. That rating is more than double the Powerwall 2's, and well above most competing home batteries, which typically land in the 5 to 8 kW range. In plain terms: A single Powerwall 3 can run several appliances at the same time, while many other battery brands require multiple units to do the same. How long will the Tesla Powerwall provide power? To answer the “how long” question, you’ll compare the two factors: Usable storage capacity How long you're using each appliance The usable storage capacity for a single Tesla Powerwall is 13.5 kWh. Functionally, this means you can use either 13.5 kW for 1 hour, 1 kW for 13.5 hours, or something in between. (13.5 kWh / avg electricity",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.46,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "8bd986f4d41cd3b3",
+              "harvested_at": "2026-12-08T16:25:37.908253Z"
+            },
+            {
+              "id": "psg_8e8a5db5c136a995",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+              "title_or_context": "[Direct] How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+              "content": "electricity used (1 hour) kWh of electricity used (12 hours) Air source heat pump 3,400 W 3.4 kWh 40.8 kWh TV 100 W 0.1 kWh 1.2 kWh Refrigerator* 500 W (167 W) 0.167 kWh 2.0 kWh LED lightbulbs (5) 50 W 0.05 kWh 0.6 kWh Phone charger 10 W 0.01 kWh 0.12 kWh Wi-Fi router 6 W 0.006 kWh 0.07 kWh All of the above 3,733 W 3.73 kWh 44.8 kWh •Most appliances cycle on and off, so their real draw is usually lower than their listed wattage. For example, a 500 W refrigerator actually uses closer to 167 W. You can divide your refrigerator’s wattage by 3 to estimate its real energy use. With the exception of refrigerators, we used each device's listed wattage for our calculations for simplicity. But your devices will generally use a bit less electricity in practice, meaning your Powerwall will likely last a little longer than the numbers suggest. To calculate how much power the Powerwall provides All Powerwall models have a 13.5 kWh energy capacity, but this isn’t the only number we need to pay attention to. Home batteries have two other key metrics: peak power and continuous power. Peak (instantaneous) power is what it takes to start an appliance: For example, your fridge may need 500 W (0.5 kW) when first plugged in. If your appliances have a “surge” requirement, the battery’s peak power will need to be enough to cover that Continuous power is the maximum amount of power that the battery ca",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.43,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "8bd986f4d41cd3b3",
+              "harvested_at": "2026-12-08T16:25:37.908330Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_964bfc8a0b63617e4716521a",
+          "psg_861648ad65c82189",
+          "psg_8e8a5db5c136a995"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+            "detail": "Unknown: Unrealistic expectations of backup duration. Direct consequence: Overreliance on the app's estimates; Cited passage not supplied or step uncited",
+            "step_number": 3
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+            "detail": "Unknown: Sharp variations in power consumption. Direct consequence: Inaccurate runtime estimates; The passage discusses power consumption and runtime estimates, but does not explicitly mention sharp variations in power consumption or their direct consequence on runtime estimates.",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+            "detail": "Unknown: Sharp variations in power consumption. Direct consequence: Inaccurate runtime estimates; The passage provides examples of power consumption for various appliances, but does not discuss sharp variations in power consumption or their impact on runtime estimates.",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+            "detail": "Unknown: Failure to account for surge requirements. Direct consequence: Inaccurate peak power calculations; Supporting quote is absent from cited passage",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_42_battery_backup_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_95909bd665963bab2a015dd8",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/matthew-homes.com",
+              "title_or_context": "Trustpilot (Matthew Homes): I don't feel like a valued customer",
+              "content": "I don't feel like a valued customer Unhappy with my property I purchased in 2022 at Fleet Mill, which, in my opinion, didn't meet my expectations unfortunately due to numerous leaks, which resulted in wall and carpet damage (although Matthew Homes did eventually fix the wall and replace bedroom carpet once leak fixed, albeit after a lot of stress and inconvenience). Faulty windows, misaligned radiator brackets, slow remedial works and shockingly terrible after sales service. Their replies to reviews state they want every customer to feel satisfied with their purchase, yet in my opinion their extremely poor after sales seems to contradict this as I certainly don't feel like a valued customer, which results in a loss of confidence in my opinion. Matthew Homes really need to improve in this area in my opinion. Unfortunately, I am already planning to sell so that I can put this nightmare of an experience behind me. Buying a new home should be a joyous and exciting time but my experience has been anything but joyous, albeit more stressful, time consuming and inconvenient. Consequently, I will not be buying a property from this developer ever again, and I'm not surprised Matthew Homes are currently rated 'poor' with TrustPilot. Plot 42.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "6ea65771e2fa57b9",
+              "harvested_at": "2026-11-16T14:01:48.906522Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_95909bd665963bab2a015dd8"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_2",
+            "detail": "Unknown: Sees estimated runtime provided by the app. Direct consequence: User questions the accuracy of the estimate; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_2",
+            "detail": "Unknown: Experiences a power outage that lasts longer than the estimated runtime. Direct consequence: User loses trust in the app's estimates; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_42_battery_backup_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_99eb4945c8696072da11e5e1",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B077GG9D5D",
+              "title_or_context": "Short battery time, can't turn off the lights,no PC compatibility ( even on steam no Xinput)",
+              "content": "I can recommend this gamepad only for PlayStation 4 usage.<br /><br />It does not have full compatibility for PC, and its battery time is very short because it is not possible to turn off the lights of the effects.<br /><br />the grip is not the best because the edge of the gamepad is a little short for bigger hands.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "052315471c9c9977",
+              "harvested_at": "2026-11-16T13:59:41.373235Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_99eb4945c8696072da11e5e1"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_3",
+            "detail": "Unknown: Simultaneous usage of multiple high-power appliances during an outage. Direct consequence: Insufficient backup power due to inadequate reserve setting; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_3",
+            "detail": "Unknown: Failure to accurately estimate runtime due to variable household loads. Direct consequence: Inaccurate reserve levels and backup duration estimates; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_42_battery_backup_prism_trajectory_4",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_4",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_4",
+            "detail": "Unknown: Fails to update reserve levels. Direct consequence: Inadequate backup power during outages; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_4",
+            "detail": "Unknown: Does not prompt or remind users to update reserve levels. Direct consequence: Users remain unaware of the need to update reserve levels; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_42_battery_backup_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_99eb4945c8696072da11e5e1",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B077GG9D5D",
+              "title_or_context": "Short battery time, can't turn off the lights,no PC compatibility ( even on steam no Xinput)",
+              "content": "I can recommend this gamepad only for PlayStation 4 usage.<br /><br />It does not have full compatibility for PC, and its battery time is very short because it is not possible to turn off the lights of the effects.<br /><br />the grip is not the best because the edge of the gamepad is a little short for bigger hands.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "052315471c9c9977",
+              "harvested_at": "2026-11-16T13:59:41.373235Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_99eb4945c8696072da11e5e1"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_5",
+            "detail": "Unknown: Usage patterns change over time due to seasonal variations or new appliance additions. Direct consequence: The app's algorithms struggle to adapt to the new usage patterns; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_5",
+            "detail": "Unknown: Fail to learn from historical data and adjust to new usage patterns. Direct consequence: The app provides incorrect reserve level recommendations; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_6",
+        "assessment": {
+          "subject_id": "b50_42_battery_backup_prism_trajectory_6",
+          "evidence_items": [
+            {
+              "id": "catalog_d344bf257d978cca536b1dcc",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B087PCQ518",
+              "title_or_context": "HomeKit Door & Window Trigger with Poor Range",
+              "content": "I have been using and reviewing smart home products for almost five years now - it’s amazing how the product lines have evolved in such a short period of time.<br /><br />There are some things to know about this set by VOCOlinc prior to purchasing.<br /><br />* These ONLY work with Apple HomeKit which requires a hub.  For those of us who use this, we understand how it works but it is important to know these will not work without a HomeKit hub.<br />* These units operate using Bluetooth.  Based on performance I’m quite sure it is not Bluetooth 5.0 which would vastly improve the performance - or the low power usage severely limits the Bluetooth range.  Typically Bluetooth 5.0 easily reaches 35’ through obstacles.  The manufacturer claims these will work within 24’ line of sight from hub (no walls or other obstacles between).  In reality I found these are reliable from around 17’ with line of sight and reliability drops at any distance farther.<br />* While these are listed as door and window “alarms” they are not.  They will not emit any noise when trigged but instead will allow other actions to be triggered.  These actions are easily set but this is not the same as door and window alarms.<br />* The included double sided stickers are substandard and are not made to be removed and replaced even though the batteries will have to be replaced.  The double sided stickers even cover the battery compartment.  I advise switching these out for Command Strip Velcro strips.<br /><br />I have been working with SmartHome products for many years.  Apple HomeKit is a solid system but it requires an investment in the infrastructure.  I have tried several iterations of these hubs and they have improved over time.  An iPad can be used as a hub but I’ve found this type of setup is not as reliable as a standard Apple HomePod or AppleTV.  I have not tested the new Apple HomePod mini yet so I can not comment on that performance yet.<br /><br />While this listing shows these units being used all over the house, in reality, the only way that would be possible is if there was a hub within each room.  This is not practical or likely.<br /><br />I found these door and window triggers have severely limited range, which makes them far less practical than they could be.  Typically this is caused by the limited power consumption which is important for any battery powered device - since these are powered by CR2032 button batteries, their performance is not great - especially for SmartHome products.<br /><br />After fully assessing this set, while I had high hopes for these units, I would recommend passing on these and look for a set with better range.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "dcc1afde18636359",
+              "harvested_at": "2026-11-16T13:59:41.299295Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_d344bf257d978cca536b1dcc"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_6",
+            "detail": "Unknown: User attempts to set reserve level but finds the feature confusing. Direct consequence: User becomes frustrated with the app; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_6",
+            "detail": "Unknown: User misinterprets runtime estimate due to unclear presentation. Direct consequence: User experiences unexpected power outages or insufficient backup power; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_7",
+        "assessment": {
+          "subject_id": "b50_42_battery_backup_prism_trajectory_7",
+          "evidence_items": [
+            {
+              "id": "catalog_d344bf257d978cca536b1dcc",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B087PCQ518",
+              "title_or_context": "HomeKit Door & Window Trigger with Poor Range",
+              "content": "I have been using and reviewing smart home products for almost five years now - it’s amazing how the product lines have evolved in such a short period of time.<br /><br />There are some things to know about this set by VOCOlinc prior to purchasing.<br /><br />* These ONLY work with Apple HomeKit which requires a hub.  For those of us who use this, we understand how it works but it is important to know these will not work without a HomeKit hub.<br />* These units operate using Bluetooth.  Based on performance I’m quite sure it is not Bluetooth 5.0 which would vastly improve the performance - or the low power usage severely limits the Bluetooth range.  Typically Bluetooth 5.0 easily reaches 35’ through obstacles.  The manufacturer claims these will work within 24’ line of sight from hub (no walls or other obstacles between).  In reality I found these are reliable from around 17’ with line of sight and reliability drops at any distance farther.<br />* While these are listed as door and window “alarms” they are not.  They will not emit any noise when trigged but instead will allow other actions to be triggered.  These actions are easily set but this is not the same as door and window alarms.<br />* The included double sided stickers are substandard and are not made to be removed and replaced even though the batteries will have to be replaced.  The double sided stickers even cover the battery compartment.  I advise switching these out for Command Strip Velcro strips.<br /><br />I have been working with SmartHome products for many years.  Apple HomeKit is a solid system but it requires an investment in the infrastructure.  I have tried several iterations of these hubs and they have improved over time.  An iPad can be used as a hub but I’ve found this type of setup is not as reliable as a standard Apple HomePod or AppleTV.  I have not tested the new Apple HomePod mini yet so I can not comment on that performance yet.<br /><br />While this listing shows these units being used all over the house, in reality, the only way that would be possible is if there was a hub within each room.  This is not practical or likely.<br /><br />I found these door and window triggers have severely limited range, which makes them far less practical than they could be.  Typically this is caused by the limited power consumption which is important for any battery powered device - since these are powered by CR2032 button batteries, their performance is not great - especially for SmartHome products.<br /><br />After fully assessing this set, while I had high hopes for these units, I would recommend passing on these and look for a set with better range.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "dcc1afde18636359",
+              "harvested_at": "2026-11-16T13:59:41.299295Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_d344bf257d978cca536b1dcc"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_42_battery_backup_prism_trajectory_7",
+            "detail": "Unknown: User lacks experience with smart home products and finds the app's features overwhelming. Direct consequence: User struggles to understand the app's functionality; The passage does not mention a user lacking experience with smart home products or finding the app's features overwhelming. It appears to be a review from an experienced user, discussing the product's features and limitations.",
+            "step_number": 1
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 12,
+      "retry_attempts": 0,
+      "prompt_tokens": 19359,
+      "completion_tokens": 18000,
+      "evidence_tokens": 3870,
+      "cumulative_evidence_tokens": 3870,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 101.291,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_42_battery_backup",
+      "product_name": "Home Battery Outage App",
+      "generated_at": "2026-12-08T16:26:58.174841Z",
+      "executive_summary": "6 assumptions supplied; 7 unique scenario hypotheses from 7 explored branches. 0/7 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_42_battery_backup_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Unrealistic expectations of backup duration. Direct consequence: Overreliance on the app's estimates; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Sharp variations in power consumption. Direct consequence: Inaccurate runtime estimates; The passage discusses power consumption and runtime estimates, but does not explicitly mention sharp variations in power consumption or their direct consequence on runtime estimates.; UNSUPPORTED_CLAIM: Unknown: Sharp variations in power consumption. Direct consequence: Inaccurate runtime estimates; The passage provides examples of power consumption for various appliances, but does not discuss sharp variations in power consumption or their impact on runtime estimates.; UNSUPPORTED_CLAIM: Unknown: Failure to account for surge requirements. Direct consequence: Inaccurate peak power calculations; Supporting quote is absent from cited passage\nb50_42_battery_backup_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Sees estimated runtime provided by the app. Direct consequence: User questions the accuracy of the estimate; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences a power outage that lasts longer than the estimated runtime. Direct consequence: User loses trust in the app's estimates; Cited passage not supplied or step uncited\nb50_42_battery_backup_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Simultaneous usage of multiple high-power appliances during an outage. Direct consequence: Insufficient backup power due to inadequate reserve setting; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Failure to accurately estimate runtime due to variable household loads. Direct consequence: Inaccurate reserve levels and backup duration estimates; Cited passage not supplied or step uncited\nb50_42_battery_backup_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fails to update reserve levels. Direct consequence: Inadequate backup power during outages; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Does not prompt or remind users to update reserve levels. Direct consequence: Users remain unaware of the need to update reserve levels; Cited passage not supplied or step uncited\nb50_42_battery_backup_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Usage patterns change over time due to seasonal variations or new appliance additions. Direct consequence: The app's algorithms struggle to adapt to the new usage patterns; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fail to learn from historical data and adjust to new usage patterns. Direct consequence: The app provides incorrect reserve level recommendations; Cited passage not supplied or step uncited\nb50_42_battery_backup_prism_trajectory_6: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: User attempts to set reserve level but finds the feature confusing. Direct consequence: User becomes frustrated with the app; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: User misinterprets runtime estimate due to unclear presentation. Direct consequence: User experiences unexpected power outages or insufficient backup power; Cited passage not supplied or step uncited\nb50_42_battery_backup_prism_trajectory_7: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: User lacks experience with smart home products and finds the app's features overwhelming. Direct consequence: User struggles to understand the app's functionality; The passage does not mention a user lacking experience with smart home products or finding the app's features overwhelming. It appears to be a review from an experienced user, discussing the product's features and limitations.\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_42_battery_backup_7d45153b_s_1",
+          "product_id": "b50_42_battery_backup",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Runtime estimate"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_42_battery_backup_7d45153b_s_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_42_battery_backup_7d45153b_h_2",
+          "product_id": "b50_42_battery_backup",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Users will trust the estimated runtime provided by the app and plan accordingly.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_42_battery_backup_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_42_battery_backup_7d45153b_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_42_battery_backup_7d45153b_s_2",
+          "product_id": "b50_42_battery_backup",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "The reserve setting can handle edge cases such as simultaneous usage of multiple high-power appliances.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Reserve setting"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_42_battery_backup_7d45153b_s_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_42_battery_backup_7d45153b_h_1",
+          "product_id": "b50_42_battery_backup",
+          "category": "USER_BEHAVIOR",
+          "statement": "Users will regularly update their reserve levels based on changing household loads and appliance usage.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_42_battery_backup_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_42_battery_backup_7d45153b_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_42_battery_backup_7d45153b_s_3",
+          "product_id": "b50_42_battery_backup",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The app's algorithms can scale to accommodate changing household loads and appliance usage patterns over time.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Reserve setting",
+            "Runtime estimate"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_42_battery_backup_7d45153b_s_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_42_battery_backup_7d45153b_h_3",
+          "product_id": "b50_42_battery_backup",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Users can easily understand and navigate the reserve setting and runtime estimate features.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_42_battery_backup_feature_1",
+            "b50_42_battery_backup_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_42_battery_backup_7d45153b_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_99eb4945c8696072da11e5e1",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B077GG9D5D",
+          "title_or_context": "Short battery time, can't turn off the lights,no PC compatibility ( even on steam no Xinput)",
+          "content": "I can recommend this gamepad only for PlayStation 4 usage.<br /><br />It does not have full compatibility for PC, and its battery time is very short because it is not possible to turn off the lights of the effects.<br /><br />the grip is not the best because the edge of the gamepad is a little short for bigger hands.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "052315471c9c9977",
+          "harvested_at": "2026-11-16T13:59:41.373235Z"
+        },
+        {
+          "id": "psg_8e8a5db5c136a995",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+          "title_or_context": "[Direct] How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+          "content": "electricity used (1 hour) kWh of electricity used (12 hours) Air source heat pump 3,400 W 3.4 kWh 40.8 kWh TV 100 W 0.1 kWh 1.2 kWh Refrigerator* 500 W (167 W) 0.167 kWh 2.0 kWh LED lightbulbs (5) 50 W 0.05 kWh 0.6 kWh Phone charger 10 W 0.01 kWh 0.12 kWh Wi-Fi router 6 W 0.006 kWh 0.07 kWh All of the above 3,733 W 3.73 kWh 44.8 kWh •Most appliances cycle on and off, so their real draw is usually lower than their listed wattage. For example, a 500 W refrigerator actually uses closer to 167 W. You can divide your refrigerator’s wattage by 3 to estimate its real energy use. With the exception of refrigerators, we used each device's listed wattage for our calculations for simplicity. But your devices will generally use a bit less electricity in practice, meaning your Powerwall will likely last a little longer than the numbers suggest. To calculate how much power the Powerwall provides All Powerwall models have a 13.5 kWh energy capacity, but this isn’t the only number we need to pay attention to. Home batteries have two other key metrics: peak power and continuous power. Peak (instantaneous) power is what it takes to start an appliance: For example, your fridge may need 500 W (0.5 kW) when first plugged in. If your appliances have a “surge” requirement, the battery’s peak power will need to be enough to cover that Continuous power is the maximum amount of power that the battery ca",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.43,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "8bd986f4d41cd3b3",
+          "harvested_at": "2026-12-08T16:25:37.908330Z"
+        },
+        {
+          "id": "catalog_d344bf257d978cca536b1dcc",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B087PCQ518",
+          "title_or_context": "HomeKit Door & Window Trigger with Poor Range",
+          "content": "I have been using and reviewing smart home products for almost five years now - it’s amazing how the product lines have evolved in such a short period of time.<br /><br />There are some things to know about this set by VOCOlinc prior to purchasing.<br /><br />* These ONLY work with Apple HomeKit which requires a hub.  For those of us who use this, we understand how it works but it is important to know these will not work without a HomeKit hub.<br />* These units operate using Bluetooth.  Based on performance I’m quite sure it is not Bluetooth 5.0 which would vastly improve the performance - or the low power usage severely limits the Bluetooth range.  Typically Bluetooth 5.0 easily reaches 35’ through obstacles.  The manufacturer claims these will work within 24’ line of sight from hub (no walls or other obstacles between).  In reality I found these are reliable from around 17’ with line of sight and reliability drops at any distance farther.<br />* While these are listed as door and window “alarms” they are not.  They will not emit any noise when trigged but instead will allow other actions to be triggered.  These actions are easily set but this is not the same as door and window alarms.<br />* The included double sided stickers are substandard and are not made to be removed and replaced even though the batteries will have to be replaced.  The double sided stickers even cover the battery compartment.  I advise switching these out for Command Strip Velcro strips.<br /><br />I have been working with SmartHome products for many years.  Apple HomeKit is a solid system but it requires an investment in the infrastructure.  I have tried several iterations of these hubs and they have improved over time.  An iPad can be used as a hub but I’ve found this type of setup is not as reliable as a standard Apple HomePod or AppleTV.  I have not tested the new Apple HomePod mini yet so I can not comment on that performance yet.<br /><br />While this listing shows these units being used all over the house, in reality, the only way that would be possible is if there was a hub within each room.  This is not practical or likely.<br /><br />I found these door and window triggers have severely limited range, which makes them far less practical than they could be.  Typically this is caused by the limited power consumption which is important for any battery powered device - since these are powered by CR2032 button batteries, their performance is not great - especially for SmartHome products.<br /><br />After fully assessing this set, while I had high hopes for these units, I would recommend passing on these and look for a set with better range.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "dcc1afde18636359",
+          "harvested_at": "2026-11-16T13:59:41.299295Z"
+        },
+        {
+          "id": "catalog_964bfc8a0b63617e4716521a",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0058O9I38",
+          "title_or_context": "Another crappy phone from Motorola",
+          "content": "I should have learned from my last experience of a Motorola phone overheating so badly after five minutes of talk time that I couldn't hold it against my ear.  But the MB520 seemed like a good phone.  It got high marks in reviews, and the only thing I can say about that is that the reviewers probably used it for all of a day before they made up their minds.  It starts out well, but within a week it began to freeze up on me at least once a day.  I tried clearing out some of the bloatware, but no dice.  I'm stuck with probably half a dozen apps which I never use, but which update constantly draining the battery on me so that I now have to carry a portable charger when I go out.<br /><br />It slows down dramatically as the charge drops, and it frequently refuses to recognize the wireless network in my own home!  But the last straw was the other night when I was trying to use the navigator, and had to phone someone to ask a question about the route.  Everything froze.  It took me 10 minutes to pull out the battery, boot the phone back up and get the dialer to come up.  I could have been in Wisconsin by then!<br /><br />Nope, that's it.  Last Motorola phone I ever buy.  I gave it two stars because when it does work, it's a fun phone.  It's just so completely unreliable that the fun ceases to be a factor for me.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "0638cb9e7a3b0bbe",
+          "harvested_at": "2026-11-16T13:59:41.279407Z"
+        },
+        {
+          "id": "catalog_95909bd665963bab2a015dd8",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/matthew-homes.com",
+          "title_or_context": "Trustpilot (Matthew Homes): I don't feel like a valued customer",
+          "content": "I don't feel like a valued customer Unhappy with my property I purchased in 2022 at Fleet Mill, which, in my opinion, didn't meet my expectations unfortunately due to numerous leaks, which resulted in wall and carpet damage (although Matthew Homes did eventually fix the wall and replace bedroom carpet once leak fixed, albeit after a lot of stress and inconvenience). Faulty windows, misaligned radiator brackets, slow remedial works and shockingly terrible after sales service. Their replies to reviews state they want every customer to feel satisfied with their purchase, yet in my opinion their extremely poor after sales seems to contradict this as I certainly don't feel like a valued customer, which results in a loss of confidence in my opinion. Matthew Homes really need to improve in this area in my opinion. Unfortunately, I am already planning to sell so that I can put this nightmare of an experience behind me. Buying a new home should be a joyous and exciting time but my experience has been anything but joyous, albeit more stressful, time consuming and inconvenient. Consequently, I will not be buying a property from this developer ever again, and I'm not surprised Matthew Homes are currently rated 'poor' with TrustPilot. Plot 42.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "6ea65771e2fa57b9",
+          "harvested_at": "2026-11-16T14:01:48.906522Z"
+        },
+        {
+          "id": "psg_861648ad65c82189",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+          "title_or_context": "[Direct] How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+          "content": "when first plugged in. If your appliances have a “surge” requirement, the battery’s peak power will need to be enough to cover that Continuous power is the maximum amount of power that the battery can supply on an ongoing basis, which tells you how many appliances you can keep running over time. For example, the 500 W fridge needs around 167 W (0.167 kW) to stay up and running. The screenshot below compares the peak and continuous power ratings of the three Tesla Powerwall models currently on the market. Screenshot from Tesla.com. The Tesla Powerwall 3 has a continuous power output of 11.5 kW, meaning the battery can continuously run appliances that draw less than 11.5 kW for as long as the battery has energy. That rating is more than double the Powerwall 2's, and well above most competing home batteries, which typically land in the 5 to 8 kW range. In plain terms: A single Powerwall 3 can run several appliances at the same time, while many other battery brands require multiple units to do the same. How long will the Tesla Powerwall provide power? To answer the “how long” question, you’ll compare the two factors: Usable storage capacity How long you're using each appliance The usable storage capacity for a single Tesla Powerwall is 13.5 kWh. Functionally, this means you can use either 13.5 kW for 1 hour, 1 kW for 13.5 hours, or something in between. (13.5 kWh / avg electricity",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.46,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "8bd986f4d41cd3b3",
+          "harvested_at": "2026-12-08T16:25:37.908253Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_42_battery_backup_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_s_1",
+          "title": "The app fails to accurately estimate runtime due to sharp variations in household loads.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Sharp variations in power consumption",
+              "actor": "Household appliances",
+              "direct_consequence": "Inaccurate runtime estimates",
+              "emotional_or_friction_impact": "User dissatisfaction and potential safety issues",
+              "supporting_passage_ids": [
+                "psg_861648ad65c82189",
+                "psg_8e8a5db5c136a995"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Failure to account for surge requirements",
+              "actor": "App algorithm",
+              "direct_consequence": "Inaccurate peak power calculations",
+              "emotional_or_friction_impact": "Inadequate battery capacity allocation",
+              "supporting_passage_ids": [
+                "psg_861648ad65c82189"
+              ]
+            },
+            {
+              "step_number": 3,
+              "event_description": "Unrealistic expectations of backup duration",
+              "actor": "User",
+              "direct_consequence": "Overreliance on the app's estimates",
+              "emotional_or_friction_impact": "Increased risk of power outages and safety issues",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.8360000000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_964bfc8a0b63617e4716521a",
+            "psg_861648ad65c82189",
+            "psg_8e8a5db5c136a995"
+          ]
+        },
+        {
+          "id": "b50_42_battery_backup_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_2",
+          "title": "Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outage",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Sees estimated runtime provided by the app",
+              "actor": "User",
+              "direct_consequence": "User questions the accuracy of the estimate",
+              "emotional_or_friction_impact": "User does not plan accordingly, potentially leading to power outages",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences a power outage that lasts longer than the estimated runtime",
+              "actor": "User",
+              "direct_consequence": "User loses trust in the app's estimates",
+              "emotional_or_friction_impact": "User is more likely to abandon the app or provide negative reviews",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8559999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_95909bd665963bab2a015dd8"
+          ]
+        },
+        {
+          "id": "b50_42_battery_backup_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_s_2",
+          "title": "The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Simultaneous usage of multiple high-power appliances during an outage",
+              "actor": "Homeowner",
+              "direct_consequence": "Insufficient backup power due to inadequate reserve setting",
+              "emotional_or_friction_impact": "Inability to maintain essential household functions",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Failure to accurately estimate runtime due to variable household loads",
+              "actor": "Home Battery Outage App",
+              "direct_consequence": "Inaccurate reserve levels and backup duration estimates",
+              "emotional_or_friction_impact": "Increased risk of power outages and user dissatisfaction",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7060000000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_99eb4945c8696072da11e5e1"
+          ]
+        },
+        {
+          "id": "b50_42_battery_backup_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_1",
+          "title": "Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to in",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to update reserve levels",
+              "actor": "Homeowner",
+              "direct_consequence": "Inadequate backup power during outages",
+              "emotional_or_friction_impact": "Increased risk of power outages affecting critical household systems",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Does not prompt or remind users to update reserve levels",
+              "actor": "Home Battery Outage App",
+              "direct_consequence": "Users remain unaware of the need to update reserve levels",
+              "emotional_or_friction_impact": "Reduced effectiveness of the app in managing household battery backup settings",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7060000000000001,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_42_battery_backup_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_s_3",
+          "title": "The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate run",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Usage patterns change over time due to seasonal variations or new appliance additions",
+              "actor": "Household members",
+              "direct_consequence": "The app's algorithms struggle to adapt to the new usage patterns",
+              "emotional_or_friction_impact": "Inaccurate runtime estimates and inefficient battery usage",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fail to learn from historical data and adjust to new usage patterns",
+              "actor": "The app's algorithms",
+              "direct_consequence": "The app provides incorrect reserve level recommendations",
+              "emotional_or_friction_impact": "Household members experience power outages or insufficient backup power",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.686,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_99eb4945c8696072da11e5e1"
+          ]
+        },
+        {
+          "id": "b50_42_battery_backup_prism_trajectory_6",
+          "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_3",
+          "title": "Users may struggle to understand and navigate the reserve setting and runtime estimate features, leading to frustration",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "User attempts to set reserve level but finds the feature confusing",
+              "actor": "Homeowner",
+              "direct_consequence": "User becomes frustrated with the app",
+              "emotional_or_friction_impact": "Decreased user satisfaction and potential disuse of the app",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "User misinterprets runtime estimate due to unclear presentation",
+              "actor": "Homeowner",
+              "direct_consequence": "User experiences unexpected power outages or insufficient backup power",
+              "emotional_or_friction_impact": "Loss of trust in the app and potential safety risks",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.662,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_d344bf257d978cca536b1dcc"
+          ]
+        },
+        {
+          "id": "b50_42_battery_backup_prism_trajectory_7",
+          "trigger_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_3",
+          "title": "The app's features may not be intuitive for users without prior experience with smart home products, leading to difficul",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "User lacks experience with smart home products and finds the app's features overwhelming",
+              "actor": "Homeowner",
+              "direct_consequence": "User struggles to understand the app's functionality",
+              "emotional_or_friction_impact": "Decreased user adoption and potential negative reviews",
+              "supporting_passage_ids": [
+                "catalog_d344bf257d978cca536b1dcc"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.656,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_d344bf257d978cca536b1dcc"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-deafffee7bf083fa2d76",
+          "title": "Validate: The app fails to accurately estimate runtime due to sharp variations in household loads.",
+          "question_to_validate": "Under the supplied scenario \"The app fails to accurately estimate runtime due to sharp variations in household loads.\", how many of 10 completed controlled trials exhibit \"Overreliance on the app's estimates\" when testing the assumption \"The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances.\"?",
+          "associated_trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Overreliance on the app's estimates\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-deafffee7bf083fa2d76",
+            "target_assumption_id": "asm_b50_42_battery_backup_7d45153b_s_1",
+            "title": "Proposed screening test: The app fails to accurately estimate runtime due to sharp variations in household loads.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Household appliances; event: Sharp variations in power consumption; observe: Inaccurate runtime estimates. 2. Actor: App algorithm; event: Failure to account for surge requirements; observe: Inaccurate peak power calculations. 3. Actor: User; event: Unrealistic expectations of backup duration; observe: Overreliance on the app's estimates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Overreliance on the app's estimates\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Overreliance on the app's estimates\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-30aab1daaa0d8b729962",
+          "title": "Validate: Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outage",
+          "question_to_validate": "Under the supplied scenario \"Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outage\", how many of 10 completed controlled trials exhibit \"User loses trust in the app's estimates\" when testing the assumption \"Users will trust the estimated runtime provided by the app and plan accordingly.\"?",
+          "associated_trajectory_id": "b50_42_battery_backup_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"User loses trust in the app's estimates\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-30aab1daaa0d8b729962",
+            "target_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_2",
+            "title": "Proposed screening test: Users may not trust the estimated runtime provided by the app, leading to inadequate planning and potential power outage",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will trust the estimated runtime provided by the app and plan accordingly.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: Sees estimated runtime provided by the app; observe: User questions the accuracy of the estimate. 2. Actor: User; event: Experiences a power outage that lasts longer than the estimated runtime; observe: User loses trust in the app's estimates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"User loses trust in the app's estimates\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"User loses trust in the app's estimates\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-d4bd11edb1bb8770e52d",
+          "title": "Validate: The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to",
+          "question_to_validate": "Under the supplied scenario \"The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to\", how many of 10 completed controlled trials exhibit \"Inaccurate reserve levels and backup duration estimates\" when testing the assumption \"The reserve setting can handle edge cases such as simultaneous usage of multiple high-power appliances.\"?",
+          "associated_trajectory_id": "b50_42_battery_backup_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Inaccurate reserve levels and backup duration estimates\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-d4bd11edb1bb8770e52d",
+            "target_assumption_id": "asm_b50_42_battery_backup_7d45153b_s_2",
+            "title": "Proposed screening test: The reserve setting fails to handle edge cases such as simultaneous usage of multiple high-power appliances, leading to",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The reserve setting can handle edge cases such as simultaneous usage of multiple high-power appliances.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Simultaneous usage of multiple high-power appliances during an outage; observe: Insufficient backup power due to inadequate reserve setting. 2. Actor: Home Battery Outage App; event: Failure to accurately estimate runtime due to variable household loads; observe: Inaccurate reserve levels and backup duration estimates. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Inaccurate reserve levels and backup duration estimates\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Inaccurate reserve levels and backup duration estimates\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-b0591726c6d2e33a4845",
+          "title": "Validate: Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to in",
+          "question_to_validate": "Under the supplied scenario \"Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to in\", how many of 10 completed controlled trials exhibit \"Users remain unaware of the need to update reserve levels\" when testing the assumption \"Users will regularly update their reserve levels based on changing household loads and appliance usage.\"?",
+          "associated_trajectory_id": "b50_42_battery_backup_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Users remain unaware of the need to update reserve levels\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-b0591726c6d2e33a4845",
+            "target_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_1",
+            "title": "Proposed screening test: Users fail to regularly update their reserve levels based on changing household loads and appliance usage, leading to in",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will regularly update their reserve levels based on changing household loads and appliance usage.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: Fails to update reserve levels; observe: Inadequate backup power during outages. 2. Actor: Home Battery Outage App; event: Does not prompt or remind users to update reserve levels; observe: Users remain unaware of the need to update reserve levels. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Users remain unaware of the need to update reserve levels\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Users remain unaware of the need to update reserve levels\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-3814f59dab2f9f942397",
+          "title": "Validate: The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate run",
+          "question_to_validate": "Under the supplied scenario \"The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate run\", how many of 10 completed controlled trials exhibit \"The app provides incorrect reserve level recommendations\" when testing the assumption \"The app's algorithms can scale to accommodate changing household loads and appliance usage patterns over time.\"?",
+          "associated_trajectory_id": "b50_42_battery_backup_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"The app provides incorrect reserve level recommendations\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-3814f59dab2f9f942397",
+            "target_assumption_id": "asm_b50_42_battery_backup_7d45153b_s_3",
+            "title": "Proposed screening test: The app's algorithms fail to scale with changing household loads and appliance usage patterns, leading to inaccurate run",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The app's algorithms can scale to accommodate changing household loads and appliance usage patterns over time.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Household members; event: Usage patterns change over time due to seasonal variations or new appliance additions; observe: The app's algorithms struggle to adapt to the new usage patterns. 2. Actor: The app's algorithms; event: Fail to learn from historical data and adjust to new usage patterns; observe: The app provides incorrect reserve level recommendations. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"The app provides incorrect reserve level recommendations\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"The app provides incorrect reserve level recommendations\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-92180749f7978e6ad92b",
+          "title": "Validate: Users may struggle to understand and navigate the reserve setting and runtime estimate features, leading to frustration",
+          "question_to_validate": "Under the supplied scenario \"Users may struggle to understand and navigate the reserve setting and runtime estimate features, leading to frustration\", how many of 10 completed controlled trials exhibit \"User experiences unexpected power outages or insufficient backup power\" when testing the assumption \"Users can easily understand and navigate the reserve setting and runtime estimate features.\"?",
+          "associated_trajectory_id": "b50_42_battery_backup_prism_trajectory_6",
+          "critical_metric": "Trials exhibiting \"User experiences unexpected power outages or insufficient backup power\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-92180749f7978e6ad92b",
+            "target_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_3",
+            "title": "Proposed screening test: Users may struggle to understand and navigate the reserve setting and runtime estimate features, leading to frustration",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users can easily understand and navigate the reserve setting and runtime estimate features.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: User attempts to set reserve level but finds the feature confusing; observe: User becomes frustrated with the app. 2. Actor: Homeowner; event: User misinterprets runtime estimate due to unclear presentation; observe: User experiences unexpected power outages or insufficient backup power. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"User experiences unexpected power outages or insufficient backup power\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"User experiences unexpected power outages or insufficient backup power\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-a8c916b671b75669eb02",
+          "title": "Validate: The app's features may not be intuitive for users without prior experience with smart home products, leading to difficul",
+          "question_to_validate": "Under the supplied scenario \"The app's features may not be intuitive for users without prior experience with smart home products, leading to difficul\", how many of 10 completed controlled trials exhibit \"User struggles to understand the app's functionality\" when testing the assumption \"Users can easily understand and navigate the reserve setting and runtime estimate features.\"?",
+          "associated_trajectory_id": "b50_42_battery_backup_prism_trajectory_7",
+          "critical_metric": "Trials exhibiting \"User struggles to understand the app's functionality\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-a8c916b671b75669eb02",
+            "target_assumption_id": "asm_b50_42_battery_backup_7d45153b_h_3",
+            "title": "Proposed screening test: The app's features may not be intuitive for users without prior experience with smart home products, leading to difficul",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users can easily understand and navigate the reserve setting and runtime estimate features.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Homeowner; event: User lacks experience with smart home products and finds the app's features overwhelming; observe: User struggles to understand the app's functionality. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"User struggles to understand the app's functionality\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"User struggles to understand the app's functionality\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_42_battery_backup_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_42_battery_backup_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_42_battery_backup_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_42_battery_backup_prism_trajectory_5",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_42_battery_backup_prism_trajectory_6",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_42_battery_backup_prism_trajectory_7",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_964bfc8a0b63617e4716521a",
+        "source_url": "https://www.amazon.com/dp/B0058O9I38",
+        "title": "Another crappy phone from Motorola",
+        "exact_text": "I should have learned from my last experience of a Motorola phone overheating so badly after five minutes of talk time that I couldn't hold it against my ear.  But the MB520 seemed like a good phone.  It got high marks in reviews, and the only thing I can say about that is that the reviewers probably used it for all of a day before they made up their minds.  It starts out well, but within a week it began to freeze up on me at least once a day.  I tried clearing out some of the bloatware, but no dice.  I'm stuck with probably half a dozen apps which I never use, but which update constantly draining the battery on me so that I now have to carry a portable charger when I go out.<br /><br />It slows down dramatically as the charge drops, and it frequently refuses to recognize the wireless network in my own home!  But the last straw was the other night when I was trying to use the navigator, and had to phone someone to ask a question about the route.  Everything froze.  It took me 10 minutes to pull out the battery, boot the phone back up and get the dialer to come up.  I could have been in Wisconsin by then!<br /><br />Nope, that's it.  Last Motorola phone I ever buy.  I gave it two stars because when it does work, it's a fun phone.  It's just so completely unreliable that the fun ceases to be a factor for me.",
+        "content_hash": "1e1089d44041ab0690c804204f31d3fb42905547e4368db36a7670fb1b3fea61",
+        "fetched_at": "2026-12-08T16:25:45.139967Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_861648ad65c82189",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "when first plugged in. If your appliances have a “surge” requirement, the battery’s peak power will need to be enough to cover that Continuous power is the maximum amount of power that the battery can supply on an ongoing basis, which tells you how many appliances you can keep running over time. For example, the 500 W fridge needs around 167 W (0.167 kW) to stay up and running. The screenshot below compares the peak and continuous power ratings of the three Tesla Powerwall models currently on the market. Screenshot from Tesla.com. The Tesla Powerwall 3 has a continuous power output of 11.5 kW, meaning the battery can continuously run appliances that draw less than 11.5 kW for as long as the battery has energy. That rating is more than double the Powerwall 2's, and well above most competing home batteries, which typically land in the 5 to 8 kW range. In plain terms: A single Powerwall 3 can run several appliances at the same time, while many other battery brands require multiple units to do the same. How long will the Tesla Powerwall provide power? To answer the “how long” question, you’ll compare the two factors: Usable storage capacity How long you're using each appliance The usable storage capacity for a single Tesla Powerwall is 13.5 kWh. Functionally, this means you can use either 13.5 kW for 1 hour, 1 kW for 13.5 hours, or something in between. (13.5 kWh / avg electricity",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.905239Z",
+        "relevance_score": 0.46,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "battery, ble",
+        "token_count": 334,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_8e8a5db5c136a995",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "electricity used (1 hour) kWh of electricity used (12 hours) Air source heat pump 3,400 W 3.4 kWh 40.8 kWh TV 100 W 0.1 kWh 1.2 kWh Refrigerator* 500 W (167 W) 0.167 kWh 2.0 kWh LED lightbulbs (5) 50 W 0.05 kWh 0.6 kWh Phone charger 10 W 0.01 kWh 0.12 kWh Wi-Fi router 6 W 0.006 kWh 0.07 kWh All of the above 3,733 W 3.73 kWh 44.8 kWh •Most appliances cycle on and off, so their real draw is usually lower than their listed wattage. For example, a 500 W refrigerator actually uses closer to 167 W. You can divide your refrigerator’s wattage by 3 to estimate its real energy use. With the exception of refrigerators, we used each device's listed wattage for our calculations for simplicity. But your devices will generally use a bit less electricity in practice, meaning your Powerwall will likely last a little longer than the numbers suggest. To calculate how much power the Powerwall provides All Powerwall models have a 13.5 kWh energy capacity, but this isn’t the only number we need to pay attention to. Home batteries have two other key metrics: peak power and continuous power. Peak (instantaneous) power is what it takes to start an appliance: For example, your fridge may need 500 W (0.5 kW) when first plugged in. If your appliances have a “surge” requirement, the battery’s peak power will need to be enough to cover that Continuous power is the maximum amount of power that the battery ca",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.904349Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "battery",
+        "token_count": 350,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_173b05201c8b9434",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "ng, and your refrigerator hums along like nothing happened. That's the promise of the Tesla Powerwall, but how long can this battery backup actually keep your life running normally? The short answer is just under 11.5 hours for the average home. But if you're strategic about what you power, that same Tesla Powerwall could last roughly two days. The key is understanding exactly how much energy your devices use and how the Tesla Powerwall 3 stacks up against your needs. Find out what solar + batteries cost in your area in 2026 ZIP code * See local prices 100% free to use, 100% online Access the lowest prices from installers near you Unbiased Energy Advisors ready to help Key takeaways A Tesla Powerwall can power an entire home for roughly 11 hours and 25 minutes, assuming the average U.S. daily energy usage of 28.4 kilowatt-hours. To calculate roughly how long your Powerwall can power your entire home, figure out how much energy your devices use in kWh, divide 13.5 by that number, and then multiply by 24. If you use the Powerwall 3 only for essential devices (Wi-Fi, phone charger, refrigerator, five lights), it can last about 58 hours on one charge. Pairing your Powerwall with solar panels allows you to recharge it indefinitely when the sun is out, even during power outages. The quick answer, based on average electricity use We figured out the Tesla Powerwall 3 can power the aver",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.901243Z",
+        "relevance_score": 0.42,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "battery, power outage",
+        "token_count": 328,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "catalog_95909bd665963bab2a015dd8",
+        "source_url": "https://uk.trustpilot.com/review/matthew-homes.com",
+        "title": "Trustpilot (Matthew Homes): I don't feel like a valued customer",
+        "exact_text": "I don't feel like a valued customer Unhappy with my property I purchased in 2022 at Fleet Mill, which, in my opinion, didn't meet my expectations unfortunately due to numerous leaks, which resulted in wall and carpet damage (although Matthew Homes did eventually fix the wall and replace bedroom carpet once leak fixed, albeit after a lot of stress and inconvenience). Faulty windows, misaligned radiator brackets, slow remedial works and shockingly terrible after sales service. Their replies to reviews state they want every customer to feel satisfied with their purchase, yet in my opinion their extremely poor after sales seems to contradict this as I certainly don't feel like a valued customer, which results in a loss of confidence in my opinion. Matthew Homes really need to improve in this area in my opinion. Unfortunately, I am already planning to sell so that I can put this nightmare of an experience behind me. Buying a new home should be a joyous and exciting time but my experience has been anything but joyous, albeit more stressful, time consuming and inconvenient. Consequently, I will not be buying a property from this developer ever again, and I'm not surprised Matthew Homes are currently rated 'poor' with TrustPilot. Plot 42.",
+        "content_hash": "0111852fddff2d3afb27ae6789f8064011d2869a6435e5f15003a47dbcc99a82",
+        "fetched_at": "2026-12-08T16:25:56.611758Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_99eb4945c8696072da11e5e1",
+        "source_url": "https://www.amazon.com/dp/B077GG9D5D",
+        "title": "Short battery time, can't turn off the lights,no PC compatibility ( even on steam no Xinput)",
+        "exact_text": "I can recommend this gamepad only for PlayStation 4 usage.<br /><br />It does not have full compatibility for PC, and its battery time is very short because it is not possible to turn off the lights of the effects.<br /><br />the grip is not the best because the edge of the gamepad is a little short for bigger hands.",
+        "content_hash": "cdb3603f9db2ccc32610fb2eca9cd9e6df7e1ce14597c878872bc1eb2a5b7f4c",
+        "fetched_at": "2026-12-08T16:26:05.149583Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_4bb18a8a1aea29cbf1150967",
+        "source_url": "https://www.amazon.com/dp/B07D3QKRW1",
+        "title": "very usable large-screen value-priced smartphone, mediocre camera, no security updates so far",
+        "exact_text": "Top-of-the-line smartphones go for $1000 and up these days. This phone costs 1/4 of that and has many of the same features. How much worse is it, really?<br /><br />I have been using Android phones for many years, including some of the top-of-the-line phones. In recent years, the prices on the expensive phones have gotten way out of hand. Fortunately, the performance of the low-to-mid-range phones has gotten really good lately. I was pleasantly surprised by the performance of this phone. The huge screen and built-in stylus give it the look-and-feel of the Samsung Note phones (which cost $1000+). There are obvious differences, however. Here is my summary:<br /><br />Plusses of the LG Stylo:<br />1. cheap price for a carrier-unlocked phone<br />2. large screen is somewhat bright and sharp<br />3. still has a headphone jack<br />4. still has a SD card slot<br />5. camera is not awful<br />6. most CPU-intensive Android apps work fine<br />7. fingerprint reader works well<br />8. LG software is not as bloated as Samsung<br />9. phone is sometimes sluggish, but no real obvious bugs or glitches<br />10. decent battery life (not noticeably worse than other smartphones)<br />11. USB-C quick charging charges the phone quickly<br />12. no notch at the top of the display<br />13. Android 8.1 is only one release older than the latest version<br /><br />Minusses of the LG Stylo:<br />1. plastic back to the phone looks cheap<br />2. plastic back is extremely slippery and attracts fingerprints (hint: buy a case)<br />3. screen is not as sharp as the QHD displays found on modern high-end phones (Samsung is 1440 x 2960 pixels)<br />4. built-in speakers are mediocre at best<br />5. camera is just OK (noticeably less sharp and colorful compared to high-end smartphones)<br />6. camera sharpness degrades quickly when you zoom in or when light gets dim (compared to better phones)<br />7. slower CPU makes some Android apps a little sluggish<br />8. LG software has some quirks compared to &#34;pure Android&#34;, but some can be fixed in the settings (eg, there is an &#34;app drawer&#34; feature buried in the home screen settings)<br />9. if this is  your first USB-C phone, you have to get new charging cables (but 1 is included in the box)<br />10. pre-installed Amazon software takes up a lot of storage space (several GB of Amazon and Facebook apps that cannot be uninstalled), but at least it comes with 32GB by default instead of an unusable 16GB<br />11. SD-card external memory space is slower and not as reliable as internal memory.<br />12. The product description says it supports up SD-cards up to 2TB in size, but that does not exist in real life. The biggest name-brand micro-SD cards that I see on Amazon are 400GB and those cost $200 and up.<br />13. Software support is iffy. This is a huge problem with lower priced smartphones. Google releases security patches for Android every month, but low-to-mid-range phones often don't get the patches. My phone is currently 4 months out-of-date on security updates, which is a little scary. I don't know when or if it a security update will be delivered. I checked and nothing is currently available. On the plus side, you do get Android 8.1 out-of-the-box, which is only 1 release behind (though Amazon and LG may never release Android 9 for this device).<br /><br />In summary, get a case, even though that makes the phone much bulkier. The slippery back makes the phone unusable without a case. For casual-to-average smartphone users who don't care too much about photo quality, this is very usable phone for the price. I did not notice any obvious bugs or system crashes. Heavy users will notice sluggishness from time to time, but casual users won't use the phone enough to care. Photography buffs will be disappointed by this camera; it is OK for occasional Instagram posts you may not want to enlarge them to be your laptop's wallpaper image. If you're used to Android on other phones (especially Nexus or Pixel phones), the default settings on this phone are a little odd, but some can be tweaked to be more normal. This phone still has a headphone jack, so you don't have to deal with Bluetooth headphones if you don't want to (or if your car doesn't have Bluetooth).<br /><br />If you're going to use the phone to store and play audio and video files, store all of those on a reasonably-priced name-brand 128GB memory card. Use the 32GB of internal store for apps and system memory where performance is more important.<br /><br />The pre-installed Amazon software is not really obnoxious (like the pre-installed software on Amazon Fire tablets or Samsung phones can be), but I do not like the amount of storage space that they waste. For example, there is no Amazon ad on the lockscreen and the Amazon widget on the home screen can be removed (drag it to the trash can).<br /><br />The lack of software updates is troubling, though not unusual for low-priced Android phones. The high end phones get their security patches and feature updates frequently or at least regularly. Low-end phones may never get them. If you've been following the news, serious security flaws do happen, both to Apple and Android phones. Security and the camera are the two main reasons that I would be willing to pay more to get a better smartphone than this. Some inexpensive Android phones do get regular security updates, e.g. the Nokia 6.1 that Amazon sells for $200.",
+        "content_hash": "5479ab7b18ddbc39872cc418a886c6f49e780df2e2ca29d57c02cdcb1992ab4e",
+        "fetched_at": "2026-12-08T16:26:12.861807Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_99eb4945c8696072da11e5e1",
+        "source_url": "https://www.amazon.com/dp/B077GG9D5D",
+        "title": "Short battery time, can't turn off the lights,no PC compatibility ( even on steam no Xinput)",
+        "exact_text": "I can recommend this gamepad only for PlayStation 4 usage.<br /><br />It does not have full compatibility for PC, and its battery time is very short because it is not possible to turn off the lights of the effects.<br /><br />the grip is not the best because the edge of the gamepad is a little short for bigger hands.",
+        "content_hash": "cdb3603f9db2ccc32610fb2eca9cd9e6df7e1ce14597c878872bc1eb2a5b7f4c",
+        "fetched_at": "2026-12-08T16:26:20.071056Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_d344bf257d978cca536b1dcc",
+        "source_url": "https://www.amazon.com/dp/B087PCQ518",
+        "title": "HomeKit Door & Window Trigger with Poor Range",
+        "exact_text": "I have been using and reviewing smart home products for almost five years now - it’s amazing how the product lines have evolved in such a short period of time.<br /><br />There are some things to know about this set by VOCOlinc prior to purchasing.<br /><br />* These ONLY work with Apple HomeKit which requires a hub.  For those of us who use this, we understand how it works but it is important to know these will not work without a HomeKit hub.<br />* These units operate using Bluetooth.  Based on performance I’m quite sure it is not Bluetooth 5.0 which would vastly improve the performance - or the low power usage severely limits the Bluetooth range.  Typically Bluetooth 5.0 easily reaches 35’ through obstacles.  The manufacturer claims these will work within 24’ line of sight from hub (no walls or other obstacles between).  In reality I found these are reliable from around 17’ with line of sight and reliability drops at any distance farther.<br />* While these are listed as door and window “alarms” they are not.  They will not emit any noise when trigged but instead will allow other actions to be triggered.  These actions are easily set but this is not the same as door and window alarms.<br />* The included double sided stickers are substandard and are not made to be removed and replaced even though the batteries will have to be replaced.  The double sided stickers even cover the battery compartment.  I advise switching these out for Command Strip Velcro strips.<br /><br />I have been working with SmartHome products for many years.  Apple HomeKit is a solid system but it requires an investment in the infrastructure.  I have tried several iterations of these hubs and they have improved over time.  An iPad can be used as a hub but I’ve found this type of setup is not as reliable as a standard Apple HomePod or AppleTV.  I have not tested the new Apple HomePod mini yet so I can not comment on that performance yet.<br /><br />While this listing shows these units being used all over the house, in reality, the only way that would be possible is if there was a hub within each room.  This is not practical or likely.<br /><br />I found these door and window triggers have severely limited range, which makes them far less practical than they could be.  Typically this is caused by the limited power consumption which is important for any battery powered device - since these are powered by CR2032 button batteries, their performance is not great - especially for SmartHome products.<br /><br />After fully assessing this set, while I had high hopes for these units, I would recommend passing on these and look for a set with better range.",
+        "content_hash": "29784ece587981191df6b308797241f9eae83d7e12ff3be238e805158b9a951a",
+        "fetched_at": "2026-12-08T16:26:28.127056Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_ca3d7379c09efa04",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "EV charger with solar Do you need an electrical panel upgrade? About us Our company About us Our Energy Advisors Press Careers Our editorial team Editorial guidelines Resources Market intel News Testimonials Newsletter Plugged In YouTube show Work with us Solar & HVAC installers Corporate partners Community programs Utility programs EnergySage Releases 23rd Home Electrification Marketplace Report Open navigation menu Home solar Home batteries More projects About us Sign in Home / Backup power / How long can you run your h... How long can you run your house on a Tesla Powerwall? A single Powerwall can power a lot, but how long it lasts depends entirely on what you're running. Share to LinkedIn Share to Facebook Share to Threads Share to Bluesky Copy linkMore information Written by: Tobin Gedstad Kristina Zagame Edited by: Emily Walker Updated Aug 14, 2026 8 min read Why trust EnergySage? Table of contents The quick answer, based on average electricity use How much power do you need at once? How long will the Tesla Powerwall provide power? Are you pairing your Powerwall with solar? Picture this: The lights go out during a winter storm, but your home stays warm, your Wi-Fi keeps running, and your refrigerator hums along like nothing happened. That's the promise of the Tesla Powerwall, but how long can this battery backup actually keep your life running normally? The short answer i",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.900251Z",
+        "relevance_score": 0.42,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "battery, ble",
+        "token_count": 314,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_bbbbe9d9754758cb",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "ge. Appliances Avg. electricity use Approx. hours it will run on Powerwall Refrigerator, LED lightbulbs (5), phone charger, Wi-Fi router 0.233 kWh 2 days and 10 hours Are you pairing your Powerwall with solar? Up until this point, we’ve calculated how long a standalone Tesla Powerwall 3 lasts on a single charge. But if you pair it with solar panels, you can charge your battery almost indefinitely—even during a major outage—as long as the sun is out. If one Powerwall 3 isn't enough, Tesla's Powerwall 3 expansion adds another 13.5 kWh without the cost of installing a full second unit. But most homeowners who add storage tend to install at least two batteries to meet their energy needs. Talk with one of EnergySage's free Energy Advisors to figure out how many batteries you'd need. Check out our complete guide to solar batteries Is the Tesla Powerwall even right for you? Check out our review Find out what solar + batteries cost in your area in 2026 ZIP code * See local prices 100% free to use, 100% online Access the lowest prices from installers near you Unbiased Energy Advisors ready to help Back to the top Share on social: Share to LinkedIn Share to Facebook Share to Threads Share to Bluesky Copy linkMore information Related articles Tesla Powerwall 3 review in 2026: A game changer at a solid price Written by Alix Langone May 15, 2026 4 min read Best solar batteries for your home",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.906998Z",
+        "relevance_score": 0.4,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "battery",
+        "token_count": 329,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_0c10220925859c23",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "panels allows you to recharge it indefinitely when the sun is out, even during power outages. The quick answer, based on average electricity use We figured out the Tesla Powerwall 3 can power the average home for about 11 hours and 25 minutes using this simple equation: (13.5 kWh / Avg daily home electricity use) x 24 = # of hours your Powerwall will run For this calculation, we used the U.S. average daily household electricity use of 28.4 kilowatt-hours (kWh), based on the U.S. Energy Information Administration (EIA)'s most recently published report. Because the Tesla Powerwall stores 13.5 kWh of energy, we divide 13.5 by 28.4, which gives us 0.475 days. Multiply that by 24 hours in a day to get 11.42 hours—or roughly 11 hours and 25 minutes. (13.5 kWh / 28.4 kWh) x 24 = 11.42 hours You can swap out the 28.4 with your home's average daily electricity use for a more personalized answer. To find yours, look at your utility bill. If it doesn’t outline your daily consumption, divide your monthly usage by the number of days in that billing period. For a closer estimate, we’ve calculated how long the Powerwall would run the average home by region, using monthly (EIA) data. How long the Tesla Powerwall 3 will run your house, by region Region Avg. energy used per day Est. Tesla Powerwall run time New England 20 kWh 16 hours Middle Atlantic 22 kWh 15 hours East North Central 24 kWh 13.",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.902239Z",
+        "relevance_score": 0.36,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "power outage",
+        "token_count": 345,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_52b8f0f4b745ae1c",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "Tesla Powerwall 3 will run your house, by region Region Avg. energy used per day Est. Tesla Powerwall run time New England 20 kWh 16 hours Middle Atlantic 22 kWh 15 hours East North Central 24 kWh 13.5 hours West North Central 30 kWh 11 hours South Atlantic 34 kWh 9.5 hours East South Central 36 kWh 9 hours West South Central 38 kWh 8.5 hours Mountain 28 kWh 11.5 hours Pacific Contiguous 21 kWh 15.5 hours Alaska, Hawaii 18 kWh 18 hours Not sure which region your state is in? Check out the chart. Note: The average energy used per day is estimated based on annual averages, but energy use fluctuates by season, which will affect how long your Powerwall will last. How much power do you need at once? If you want a more accurate answer for how long your house can run on a Powerwall, you need to know two things: How much power you need for your devices How that compares to how much power the battery can provide Battery capacity is measured in kilowatts (kW), while most of our appliances are measured in watts (W). Luckily, it’s easy to convert; just divide the watts by 1,000. For example, a 100 W television uses 0.1 kW. Energy (kWh) = Power (kW) × # of hours Appliance Device wattage kWh of electricity used (1 hour) kWh of electricity used (12 hours) Air source heat pump 3,400 W 3.4 kWh 40.8 kWh TV 100 W 0.1 kWh 1.2 kWh Refrigerator* 500 W (167 W) 0.167 kWh 2.0 kWh LED lightbulbs (5) 50",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.903290Z",
+        "relevance_score": 0.27,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 350,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_904f841af05310bc",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "Skip to main content Home solar Get solar quotes from trusted installers Getting started Solar calculator Your guide to home solar How much do solar panels cost? Is solar right for you? How much does solar save you? Compare your options Best solar panels Compare solar panels Best inverters Compare inverters Compare installers Paying for solar Financing options Buying vs. leasing Prepaid leases and PPAs Zero-down solar Incentives Home batteries Get a quote for solar + batteries Getting started Your guide to batteries Is a battery right for me? How much do batteries cost? How much backup power do you need? Already have solar panels? Compare your options Best batteries Compare batteries Compare installers Do you need whole home backup? Batteries vs. generators Paying for batteries Financing options Incentives Virtual power plants (VPPs) More projects Whole home electrification Your guide to home electrification Is energy efficiency worth it? Your guide to heat pumps Electricity plans Your guide to retail energy Should you switch electric providers? Home electrical services Find an electrician Your guide to EV charging How much does it cost to install an EV charger at home? Pairing an EV charger with solar Do you need an electrical panel upgrade? About us Our company About us Our Energy Advisors Press Careers Our editorial team Editorial guidelines Resources Market intel News Testi",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.899194Z",
+        "relevance_score": 0.24,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 305,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_772393bf3a314e44",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "ble storage capacity for a single Tesla Powerwall is 13.5 kWh. Functionally, this means you can use either 13.5 kW for 1 hour, 1 kW for 13.5 hours, or something in between. (13.5 kWh / avg electricity use) = # of hours your Powerwall will run it Appliance Avg. electricity use Approx. hours it will run on one Powerwall Air source heat pump 3.4 kWh 4 hours TV 0.1 kWh 5 days and 15 hours Refrigerator 0.167 kWh 3 days and 9 hours LED lightbulbs (5) 0.05 kWh 11 days and 6 hours Phone charger 0.01 kWh 56 days and 6 hours Wi-Fi router 0.006 kWh 93 days and 18 hours All of the above 3.73 kWh 3 hours and 37 minutes The big thing to remember here is that you'll probably be running a few of these at any given time, which changes the number of hours the Powerwall will last. For example, if you're running the refrigerator and you want to turn on the TV, this will eat into the amount of time you'll be able to run the refrigerator. If the power went out and you couldn’t recharge your Powerwall, you’d probably scale back to the essentials. A Powerwall 3 running only your refrigerator, phone charger, Wi-Fi router, and five LED lights would last you roughly 58 hours—just over two days—on a full charge. Appliances Avg. electricity use Approx. hours it will run on Powerwall Refrigerator, LED lightbulbs (5), phone charger, Wi-Fi router 0.233 kWh 2 days and 10 hours Are you pairing your Powerwall wi",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.906060Z",
+        "relevance_score": 0.21,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 351,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_fa8188399511fc25",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "Bluesky Copy linkMore information Related articles Tesla Powerwall 3 review in 2026: A game changer at a solid price Written by Alix Langone May 15, 2026 4 min read Best solar batteries for your home in 2026 Written by Emily Walker Apr 29, 2026 8 min read Are home batteries right for you? Written by Casey McDevitt May 6, 2026 4 min read Discover whole-home electrification Home solar Create your own clean energy with solar panels. Learn about home solar Market Intel Home energy data: costs, trends, and shopper insights. Market intel Home batteries Avoid peak rates and keep your essentials running, even when your street loses power. Learn about home batteries Our offerings Home solar Home batteries Find an electrician Resources Market intel News Testimonials Newsletter Plugged In show About us About us Our Energy Advisors Press Careers Contact us Our editorial team Work with us Solar & HVAC installers Corporate partners Community programs Utility programs EnergySage FacebookLinkedInInstagramYouTubeThreadsBluesky ENERGYSAGE is a registered trademark and the EnergySage logo is a trademark of EnergySage, Inc. Other trademarks are the property of either EnergySage, Inc. or our licensors and are used with permission. © Copyright 2009-2026 EnergySage, Inc. All rights reserved. Terms of use Privacy policy Messaging terms and conditions Non-discrimination policy Your privacy choices Lea",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.907824Z",
+        "relevance_score": 0.09,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 305,
+        "source_domain": "energysage.com"
+      },
+      {
+        "passage_id": "psg_4929937e66c259f4",
+        "source_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "exact_text": "and are used with permission. © Copyright 2009-2026 EnergySage, Inc. All rights reserved. Terms of use Privacy policy Messaging terms and conditions Non-discrimination policy Your privacy choices Learn more about our success working with the U.S. Department of Energy.",
+        "content_hash": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "fetched_at": "2026-12-08T16:25:37.908099Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 61,
+        "source_domain": "energysage.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+        "step_number": 3,
+        "claim": "Unrealistic expectations of backup duration. Direct consequence: Overreliance on the app's estimates",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Sees estimated runtime provided by the app. Direct consequence: User questions the accuracy of the estimate",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Experiences a power outage that lasts longer than the estimated runtime. Direct consequence: User loses trust in the app's estimates",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Simultaneous usage of multiple high-power appliances during an outage. Direct consequence: Insufficient backup power due to inadequate reserve setting",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Failure to accurately estimate runtime due to variable household loads. Direct consequence: Inaccurate reserve levels and backup duration estimates",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Fails to update reserve levels. Direct consequence: Inadequate backup power during outages",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Does not prompt or remind users to update reserve levels. Direct consequence: Users remain unaware of the need to update reserve levels",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Usage patterns change over time due to seasonal variations or new appliance additions. Direct consequence: The app's algorithms struggle to adapt to the new usage patterns",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Fail to learn from historical data and adjust to new usage patterns. Direct consequence: The app provides incorrect reserve level recommendations",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_6",
+        "step_number": 1,
+        "claim": "User attempts to set reserve level but finds the feature confusing. Direct consequence: User becomes frustrated with the app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_6",
+        "step_number": 2,
+        "claim": "User misinterprets runtime estimate due to unclear presentation. Direct consequence: User experiences unexpected power outages or insufficient backup power",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Sharp variations in power consumption. Direct consequence: Inaccurate runtime estimates",
+        "passage_id": "psg_861648ad65c82189",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses power consumption and runtime estimates, but does not explicitly mention sharp variations in power consumption or their direct consequence on runtime estimates."
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Sharp variations in power consumption. Direct consequence: Inaccurate runtime estimates",
+        "passage_id": "psg_8e8a5db5c136a995",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage provides examples of power consumption for various appliances, but does not discuss sharp variations in power consumption or their impact on runtime estimates."
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Failure to account for surge requirements. Direct consequence: Inaccurate peak power calculations",
+        "passage_id": "psg_861648ad65c82189",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Supporting quote is absent from cited passage"
+      },
+      {
+        "trajectory_id": "b50_42_battery_backup_prism_trajectory_7",
+        "step_number": 1,
+        "claim": "User lacks experience with smart home products and finds the app's features overwhelming. Direct consequence: User struggles to understand the app's functionality",
+        "passage_id": "catalog_d344bf257d978cca536b1dcc",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention a user lacking experience with smart home products or finding the app's features overwhelming. It appears to be a review from an experienced user, discussing the product's features and limitations."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 3,
+    "analogous_evidence_count": 6,
+    "pool_queries": [
+      {
+        "query": "Home Battery Outage App The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App Users will trust the estimated runtime provided by the app and plan accordingly.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App The reserve setting can handle edge cases such as simultaneous usage of multiple high-power appliances.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App Users will regularly update their reserve levels based on changing household loads and appliance usage.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App The app's algorithms can scale to accommodate changing household loads and appliance usage patterns over time.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Battery Outage App Users can easily understand and navigate the reserve setting and runtime estimate features.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_964bfc8a0b63617e4716521a",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0058O9I38",
+        "title_or_context": "Another crappy phone from Motorola",
+        "content": "I should have learned from my last experience of a Motorola phone overheating so badly after five minutes of talk time that I couldn't hold it against my ear.  But the MB520 seemed like a good phone.  It got high marks in reviews, and the only thing I can say about that is that the reviewers probably used it for all of a day before they made up their minds.  It starts out well, but within a week it began to freeze up on me at least once a day.  I tried clearing out some of the bloatware, but no dice.  I'm stuck with probably half a dozen apps which I never use, but which update constantly draining the battery on me so that I now have to carry a portable charger when I go out.<br /><br />It slows down dramatically as the charge drops, and it frequently refuses to recognize the wireless network in my own home!  But the last straw was the other night when I was trying to use the navigator, and had to phone someone to ask a question about the route.  Everything froze.  It took me 10 minutes to pull out the battery, boot the phone back up and get the dialer to come up.  I could have been in Wisconsin by then!<br /><br />Nope, that's it.  Last Motorola phone I ever buy.  I gave it two stars because when it does work, it's a fun phone.  It's just so completely unreliable that the fun ceases to be a factor for me.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "0638cb9e7a3b0bbe",
+        "harvested_at": "2026-11-16T13:59:41.279407Z"
+      },
+      {
+        "id": "catalog_95909bd665963bab2a015dd8",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/matthew-homes.com",
+        "title_or_context": "Trustpilot (Matthew Homes): I don't feel like a valued customer",
+        "content": "I don't feel like a valued customer Unhappy with my property I purchased in 2022 at Fleet Mill, which, in my opinion, didn't meet my expectations unfortunately due to numerous leaks, which resulted in wall and carpet damage (although Matthew Homes did eventually fix the wall and replace bedroom carpet once leak fixed, albeit after a lot of stress and inconvenience). Faulty windows, misaligned radiator brackets, slow remedial works and shockingly terrible after sales service. Their replies to reviews state they want every customer to feel satisfied with their purchase, yet in my opinion their extremely poor after sales seems to contradict this as I certainly don't feel like a valued customer, which results in a loss of confidence in my opinion. Matthew Homes really need to improve in this area in my opinion. Unfortunately, I am already planning to sell so that I can put this nightmare of an experience behind me. Buying a new home should be a joyous and exciting time but my experience has been anything but joyous, albeit more stressful, time consuming and inconvenient. Consequently, I will not be buying a property from this developer ever again, and I'm not surprised Matthew Homes are currently rated 'poor' with TrustPilot. Plot 42.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "6ea65771e2fa57b9",
+        "harvested_at": "2026-11-16T14:01:48.906522Z"
+      },
+      {
+        "id": "catalog_99eb4945c8696072da11e5e1",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B077GG9D5D",
+        "title_or_context": "Short battery time, can't turn off the lights,no PC compatibility ( even on steam no Xinput)",
+        "content": "I can recommend this gamepad only for PlayStation 4 usage.<br /><br />It does not have full compatibility for PC, and its battery time is very short because it is not possible to turn off the lights of the effects.<br /><br />the grip is not the best because the edge of the gamepad is a little short for bigger hands.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "052315471c9c9977",
+        "harvested_at": "2026-11-16T13:59:41.373235Z"
+      },
+      {
+        "id": "catalog_4bb18a8a1aea29cbf1150967",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B07D3QKRW1",
+        "title_or_context": "very usable large-screen value-priced smartphone, mediocre camera, no security updates so far",
+        "content": "Top-of-the-line smartphones go for $1000 and up these days. This phone costs 1/4 of that and has many of the same features. How much worse is it, really?<br /><br />I have been using Android phones for many years, including some of the top-of-the-line phones. In recent years, the prices on the expensive phones have gotten way out of hand. Fortunately, the performance of the low-to-mid-range phones has gotten really good lately. I was pleasantly surprised by the performance of this phone. The huge screen and built-in stylus give it the look-and-feel of the Samsung Note phones (which cost $1000+). There are obvious differences, however. Here is my summary:<br /><br />Plusses of the LG Stylo:<br />1. cheap price for a carrier-unlocked phone<br />2. large screen is somewhat bright and sharp<br />3. still has a headphone jack<br />4. still has a SD card slot<br />5. camera is not awful<br />6. most CPU-intensive Android apps work fine<br />7. fingerprint reader works well<br />8. LG software is not as bloated as Samsung<br />9. phone is sometimes sluggish, but no real obvious bugs or glitches<br />10. decent battery life (not noticeably worse than other smartphones)<br />11. USB-C quick charging charges the phone quickly<br />12. no notch at the top of the display<br />13. Android 8.1 is only one release older than the latest version<br /><br />Minusses of the LG Stylo:<br />1. plastic back to the phone looks cheap<br />2. plastic back is extremely slippery and attracts fingerprints (hint: buy a case)<br />3. screen is not as sharp as the QHD displays found on modern high-end phones (Samsung is 1440 x 2960 pixels)<br />4. built-in speakers are mediocre at best<br />5. camera is just OK (noticeably less sharp and colorful compared to high-end smartphones)<br />6. camera sharpness degrades quickly when you zoom in or when light gets dim (compared to better phones)<br />7. slower CPU makes some Android apps a little sluggish<br />8. LG software has some quirks compared to &#34;pure Android&#34;, but some can be fixed in the settings (eg, there is an &#34;app drawer&#34; feature buried in the home screen settings)<br />9. if this is  your first USB-C phone, you have to get new charging cables (but 1 is included in the box)<br />10. pre-installed Amazon software takes up a lot of storage space (several GB of Amazon and Facebook apps that cannot be uninstalled), but at least it comes with 32GB by default instead of an unusable 16GB<br />11. SD-card external memory space is slower and not as reliable as internal memory.<br />12. The product description says it supports up SD-cards up to 2TB in size, but that does not exist in real life. The biggest name-brand micro-SD cards that I see on Amazon are 400GB and those cost $200 and up.<br />13. Software support is iffy. This is a huge problem with lower priced smartphones. Google releases security patches for Android every month, but low-to-mid-range phones often don't get the patches. My phone is currently 4 months out-of-date on security updates, which is a little scary. I don't know when or if it a security update will be delivered. I checked and nothing is currently available. On the plus side, you do get Android 8.1 out-of-the-box, which is only 1 release behind (though Amazon and LG may never release Android 9 for this device).<br /><br />In summary, get a case, even though that makes the phone much bulkier. The slippery back makes the phone unusable without a case. For casual-to-average smartphone users who don't care too much about photo quality, this is very usable phone for the price. I did not notice any obvious bugs or system crashes. Heavy users will notice sluggishness from time to time, but casual users won't use the phone enough to care. Photography buffs will be disappointed by this camera; it is OK for occasional Instagram posts you may not want to enlarge them to be your laptop's wallpaper image. If you're used to Android on other phones (especially Nexus or Pixel phones), the default settings on this phone are a little odd, but some can be tweaked to be more normal. This phone still has a headphone jack, so you don't have to deal with Bluetooth headphones if you don't want to (or if your car doesn't have Bluetooth).<br /><br />If you're going to use the phone to store and play audio and video files, store all of those on a reasonably-priced name-brand 128GB memory card. Use the 32GB of internal store for apps and system memory where performance is more important.<br /><br />The pre-installed Amazon software is not really obnoxious (like the pre-installed software on Amazon Fire tablets or Samsung phones can be), but I do not like the amount of storage space that they waste. For example, there is no Amazon ad on the lockscreen and the Amazon widget on the home screen can be removed (drag it to the trash can).<br /><br />The lack of software updates is troubling, though not unusual for low-priced Android phones. The high end phones get their security patches and feature updates frequently or at least regularly. Low-end phones may never get them. If you've been following the news, serious security flaws do happen, both to Apple and Android phones. Security and the camera are the two main reasons that I would be willing to pay more to get a better smartphone than this. Some inexpensive Android phones do get regular security updates, e.g. the Nokia 6.1 that Amazon sells for $200.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "7c1d50ccb76f343b",
+        "harvested_at": "2026-11-16T13:59:41.278798Z"
+      },
+      {
+        "id": "catalog_d344bf257d978cca536b1dcc",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B087PCQ518",
+        "title_or_context": "HomeKit Door & Window Trigger with Poor Range",
+        "content": "I have been using and reviewing smart home products for almost five years now - it’s amazing how the product lines have evolved in such a short period of time.<br /><br />There are some things to know about this set by VOCOlinc prior to purchasing.<br /><br />* These ONLY work with Apple HomeKit which requires a hub.  For those of us who use this, we understand how it works but it is important to know these will not work without a HomeKit hub.<br />* These units operate using Bluetooth.  Based on performance I’m quite sure it is not Bluetooth 5.0 which would vastly improve the performance - or the low power usage severely limits the Bluetooth range.  Typically Bluetooth 5.0 easily reaches 35’ through obstacles.  The manufacturer claims these will work within 24’ line of sight from hub (no walls or other obstacles between).  In reality I found these are reliable from around 17’ with line of sight and reliability drops at any distance farther.<br />* While these are listed as door and window “alarms” they are not.  They will not emit any noise when trigged but instead will allow other actions to be triggered.  These actions are easily set but this is not the same as door and window alarms.<br />* The included double sided stickers are substandard and are not made to be removed and replaced even though the batteries will have to be replaced.  The double sided stickers even cover the battery compartment.  I advise switching these out for Command Strip Velcro strips.<br /><br />I have been working with SmartHome products for many years.  Apple HomeKit is a solid system but it requires an investment in the infrastructure.  I have tried several iterations of these hubs and they have improved over time.  An iPad can be used as a hub but I’ve found this type of setup is not as reliable as a standard Apple HomePod or AppleTV.  I have not tested the new Apple HomePod mini yet so I can not comment on that performance yet.<br /><br />While this listing shows these units being used all over the house, in reality, the only way that would be possible is if there was a hub within each room.  This is not practical or likely.<br /><br />I found these door and window triggers have severely limited range, which makes them far less practical than they could be.  Typically this is caused by the limited power consumption which is important for any battery powered device - since these are powered by CR2032 button batteries, their performance is not great - especially for SmartHome products.<br /><br />After fully assessing this set, while I had high hopes for these units, I would recommend passing on these and look for a set with better range.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "dcc1afde18636359",
+        "harvested_at": "2026-11-16T13:59:41.299295Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_861648ad65c82189",
+        "query": "Tesla Powerwall runtime estimation issues OR home energy management system load variation problems",
+        "requested_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "[Direct] How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "excerpt": "when first plugged in. If your appliances have a “surge” requirement, the battery’s peak power will need to be enough to cover that Continuous power is the maximum amount of power that the battery can supply on an ongoing basis, which tells you how many appliances you can keep running over time. For example, the 500 W fridge needs around 167 W (0.167 kW) to stay up and running. The screenshot below compares the peak and continuous power ratings of the three Tesla Powerwall models currently on the market. Screenshot from Tesla.com. The Tesla Powerwall 3 has a continuous power output of 11.5 kW, meaning the battery can continuously run appliances that draw less than 11.5 kW for as long as the battery has energy. That rating is more than double the Powerwall 2's, and well above most competing home batteries, which typically land in the 5 to 8 kW range. In plain terms: A single Powerwall 3 can run several appliances at the same time, while many other battery brands require multiple units to do the same. How long will the Tesla Powerwall provide power? To answer the “how long” question, you’ll compare the two factors: Usable storage capacity How long you're using each appliance The usable storage capacity for a single Tesla Powerwall is 13.5 kWh. Functionally, this means you can use either 13.5 kW for 1 hour, 1 kW for 13.5 hours, or something in between. (13.5 kWh / avg electricity",
+        "fetched_at": "2026-12-08T16:25:37.905239+00:00",
+        "text_sha256": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_8e8a5db5c136a995",
+        "query": "Tesla Powerwall runtime estimation issues OR home energy management system load variation problems",
+        "requested_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "[Direct] How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "excerpt": "electricity used (1 hour) kWh of electricity used (12 hours) Air source heat pump 3,400 W 3.4 kWh 40.8 kWh TV 100 W 0.1 kWh 1.2 kWh Refrigerator* 500 W (167 W) 0.167 kWh 2.0 kWh LED lightbulbs (5) 50 W 0.05 kWh 0.6 kWh Phone charger 10 W 0.01 kWh 0.12 kWh Wi-Fi router 6 W 0.006 kWh 0.07 kWh All of the above 3,733 W 3.73 kWh 44.8 kWh •Most appliances cycle on and off, so their real draw is usually lower than their listed wattage. For example, a 500 W refrigerator actually uses closer to 167 W. You can divide your refrigerator’s wattage by 3 to estimate its real energy use. With the exception of refrigerators, we used each device's listed wattage for our calculations for simplicity. But your devices will generally use a bit less electricity in practice, meaning your Powerwall will likely last a little longer than the numbers suggest. To calculate how much power the Powerwall provides All Powerwall models have a 13.5 kWh energy capacity, but this isn’t the only number we need to pay attention to. Home batteries have two other key metrics: peak power and continuous power. Peak (instantaneous) power is what it takes to start an appliance: For example, your fridge may need 500 W (0.5 kW) when first plugged in. If your appliances have a “surge” requirement, the battery’s peak power will need to be enough to cover that Continuous power is the maximum amount of power that the battery ca",
+        "fetched_at": "2026-12-08T16:25:37.904349+00:00",
+        "text_sha256": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_173b05201c8b9434",
+        "query": "Tesla Powerwall runtime estimation issues OR home energy management system load variation problems",
+        "requested_url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "url": "https://www.energysage.com/energy-storage/tesla-powerwall-how-much-home-can-you-run-on-it-for-how-long/",
+        "title": "[Direct] How Long Can You Run Your House on a Tesla Powerwall? | EnergySage EnergySage EnergySage",
+        "excerpt": "ng, and your refrigerator hums along like nothing happened. That's the promise of the Tesla Powerwall, but how long can this battery backup actually keep your life running normally? The short answer is just under 11.5 hours for the average home. But if you're strategic about what you power, that same Tesla Powerwall could last roughly two days. The key is understanding exactly how much energy your devices use and how the Tesla Powerwall 3 stacks up against your needs. Find out what solar + batteries cost in your area in 2026 ZIP code * See local prices 100% free to use, 100% online Access the lowest prices from installers near you Unbiased Energy Advisors ready to help Key takeaways A Tesla Powerwall can power an entire home for roughly 11 hours and 25 minutes, assuming the average U.S. daily energy usage of 28.4 kilowatt-hours. To calculate roughly how long your Powerwall can power your entire home, figure out how much energy your devices use in kWh, divide 13.5 by that number, and then multiply by 24. If you use the Powerwall 3 only for essential devices (Wi-Fi, phone charger, refrigerator, five lights), it can last about 58 hours on one charge. Pairing your Powerwall with solar panels allows you to recharge it indefinitely when the sun is out, even during power outages. The quick answer, based on average electricity use We figured out the Tesla Powerwall 3 can power the aver",
+        "fetched_at": "2026-12-08T16:25:37.901243+00:00",
+        "text_sha256": "5b21b4bb18ee9ba280456e85a483023d8dd9ffdda02f42b1794d4bc239e97b00",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "Tesla Powerwall runtime estimation issues OR home energy management system load variation problems",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "home battery backup runtime estimation issues with heating or cooking appliances OR Powerwall load variation problems",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The app can accurately estimate runtime despite sharp variations in household loads due to heating or cooking appliances. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.facebook.com/groups/TeslaEnergyPowerwallPowerpack/posts/25815603598087321/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

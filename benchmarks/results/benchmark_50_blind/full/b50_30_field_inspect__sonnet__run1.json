@@ -1,0 +1,118 @@
+{
+  "product_id": "b50_30_field_inspect",
+  "product_name": "Field Inspection App",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_30_field_inspect\", \"risks\": [{\"rank\": 1, \"title\": \"Sync Conflict Overwrites Valid Inspection Data\", \"trigger\": \"Two inspectors edit the same report on separate tablets while offline, then both devices reconnect and attempt to sync\", \"mechanism\": \"The background sync feature lists 'conflict resolution' as a critical dependency; the operational context notes that inspectors share tablets across shifts and that reports can be edited before sync; without a defined merge strategy, the last-write-wins approach silently discards one inspector's changes, or the system surfaces a conflict that neither inspector nor supervisor knows how to resolve\", \"user_or_operator_consequence\": \"Completed inspection findings are lost or corrupted; supervisors dispatch follow-up jobs based on incomplete data, or safety-relevant defects documented by one inspector are overwritten and go unrepaired\", \"assumptions\": [\"Conflict resolution strategy is unspecified; last-write-wins is assumed as the default absent evidence of a merge or versioning mechanism\"], \"validation_test\": \"Create a single report on two tablets offline; have each tablet record different findings for the same checklist item, then reconnect both simultaneously; verify whether the final synced report preserves both inputs, discards one silently, or alerts the supervisor to a conflict\"}, {\"rank\": 2, \"title\": \"Photo-to-Item Mapping Errors During Offline Use\", \"trigger\": \"An inspector attaches photos in a building with no connectivity, working through multiple checklist items in rapid succession\", \"mechanism\": \"Photo evidence depends on 'correct item mapping' as a critical dependency; without real-time server validation, the local device must correctly associate each photo with its checklist item; rapid tapping, accidental navigation, or app crashes during offline use can cause photos to be linked to the wrong item or become unassociated\", \"user_or_operator_consequence\": \"Supervisors reviewing the synced report see photos attached to the wrong defect, undermining the evidentiary value; repair crews address the wrong locations; disputes arise over whether defects were actually documented\", \"assumptions\": [\"The local mapping is maintained in device memory or storage without a server-side confirmation step during offline mode\"], \"validation_test\": \"Complete an offline inspection attaching photos to ten consecutive items, then force-close and reopen the app mid-session before syncing; verify whether all photos remain correctly mapped to their intended checklist items in the synced report\"}, {\"rank\": 3, \"title\": \"Shared Tablet Session Contamination\", \"trigger\": \"Inspector B picks up a tablet mid-shift that Inspector A used but did not log out of or submit\", \"trigger_detail\": \"The operational context explicitly notes that inspectors share tablets across shifts\", \"mechanism\": \"If session management does not enforce logout on shift handover or time-out idle sessions, Inspector B may continue editing an unsubmitted report under Inspector A's identity, or begin a new inspection that is accidentally appended to Inspector A's open session\", \"user_or_operator_consequence\": \"Reports are attributed to the wrong inspector, creating accountability gaps and compliance problems; supervisors cannot determine who performed which inspection; in regulated environments, audit integrity is compromised\", \"assumptions\": [\"No automatic session timeout, shift-change prompt, or mandatory logout workflow is described; assumed absent\"], \"validation_test\": \"Leave a test session active and idle on a shared tablet for 30 minutes without logging out; verify whether the app automatically locks, prompts re-authentication, or allows a second user to continue working under the first user's identity\"}, {\"rank\": 4, \"title\": \"Large Photo Payloads Blocking or Failing Sync\", \"trigger\": \"An inspector completes a full day of inspections across many properties, accumulating dozens of high-resolution photos before reconnecting\", \"mechanism\": \"Background sync must upload the accumulated local payload when connectivity returns; in buildings with weak reception (noted in the operational context), a large photo queue may time out, partially upload, or exhaust device storage before sync completes, leaving some photos unuploaded while the report appears submitted\", \"user_or_operator_consequence\": \"Reports reach the supervisor with missing photo evidence for specific checklist items; defects that were photographed on-site appear undocumented, potentially invalidating the inspection or requiring a costly re-visit\", \"assumptions\": [\"No photo compression, chunked upload with resume, or partial-sync failure notification is described; assumed absent\"], \"validation_test\": \"Complete an offline session attaching 50 high-resolution photos, then reconnect on a throttled network connection (e.g., simulated 2G speed) and monitor whether all photos successfully upload, the app reports any failure, and the report status correctly reflects partial vs. complete sync\"}, {\"rank\": 5, \"title\": \"Checklist Version Mismatch After Template Update\", \"trigger\": \"A supervisor updates the inspection checklist template on the server while inspectors are offline with the previous version cached on their tablets\", \"mechanism\": \"The offline checklist stores responses locally against a local template version; when the inspector syncs, the submitted responses may reference fields that no longer exist in the updated template, or the new template may contain required fields that were never presented to the inspector\", \"user_or_operator_consequence\": \"Synced reports are structurally mismatched with the current template; supervisors see incomplete or malformed reports; compliance audits find gaps in required fields; re-inspections are needed\", \"assumptions\": [\"No template versioning, offline version lock, or mismatch detection on sync is described; assumed absent\"], \"validation_test\": \"Cache a checklist template on a tablet, update the server-side template to add two required fields and remove one existing field, then complete and sync an offline inspection; verify whether the system rejects, flags, or silently accepts the structurally mismatched submission\"}]}",
+  "parsed_json": {
+    "product_id": "b50_30_field_inspect",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Sync Conflict Overwrites Valid Inspection Data",
+        "trigger": "Two inspectors edit the same report on separate tablets while offline, then both devices reconnect and attempt to sync",
+        "mechanism": "The background sync feature lists 'conflict resolution' as a critical dependency; the operational context notes that inspectors share tablets across shifts and that reports can be edited before sync; without a defined merge strategy, the last-write-wins approach silently discards one inspector's changes, or the system surfaces a conflict that neither inspector nor supervisor knows how to resolve",
+        "user_or_operator_consequence": "Completed inspection findings are lost or corrupted; supervisors dispatch follow-up jobs based on incomplete data, or safety-relevant defects documented by one inspector are overwritten and go unrepaired",
+        "assumptions": [
+          "Conflict resolution strategy is unspecified; last-write-wins is assumed as the default absent evidence of a merge or versioning mechanism"
+        ],
+        "validation_test": "Create a single report on two tablets offline; have each tablet record different findings for the same checklist item, then reconnect both simultaneously; verify whether the final synced report preserves both inputs, discards one silently, or alerts the supervisor to a conflict"
+      },
+      {
+        "rank": 2,
+        "title": "Photo-to-Item Mapping Errors During Offline Use",
+        "trigger": "An inspector attaches photos in a building with no connectivity, working through multiple checklist items in rapid succession",
+        "mechanism": "Photo evidence depends on 'correct item mapping' as a critical dependency; without real-time server validation, the local device must correctly associate each photo with its checklist item; rapid tapping, accidental navigation, or app crashes during offline use can cause photos to be linked to the wrong item or become unassociated",
+        "user_or_operator_consequence": "Supervisors reviewing the synced report see photos attached to the wrong defect, undermining the evidentiary value; repair crews address the wrong locations; disputes arise over whether defects were actually documented",
+        "assumptions": [
+          "The local mapping is maintained in device memory or storage without a server-side confirmation step during offline mode"
+        ],
+        "validation_test": "Complete an offline inspection attaching photos to ten consecutive items, then force-close and reopen the app mid-session before syncing; verify whether all photos remain correctly mapped to their intended checklist items in the synced report"
+      },
+      {
+        "rank": 3,
+        "title": "Shared Tablet Session Contamination",
+        "trigger": "Inspector B picks up a tablet mid-shift that Inspector A used but did not log out of or submit",
+        "trigger_detail": "The operational context explicitly notes that inspectors share tablets across shifts",
+        "mechanism": "If session management does not enforce logout on shift handover or time-out idle sessions, Inspector B may continue editing an unsubmitted report under Inspector A's identity, or begin a new inspection that is accidentally appended to Inspector A's open session",
+        "user_or_operator_consequence": "Reports are attributed to the wrong inspector, creating accountability gaps and compliance problems; supervisors cannot determine who performed which inspection; in regulated environments, audit integrity is compromised",
+        "assumptions": [
+          "No automatic session timeout, shift-change prompt, or mandatory logout workflow is described; assumed absent"
+        ],
+        "validation_test": "Leave a test session active and idle on a shared tablet for 30 minutes without logging out; verify whether the app automatically locks, prompts re-authentication, or allows a second user to continue working under the first user's identity"
+      },
+      {
+        "rank": 4,
+        "title": "Large Photo Payloads Blocking or Failing Sync",
+        "trigger": "An inspector completes a full day of inspections across many properties, accumulating dozens of high-resolution photos before reconnecting",
+        "mechanism": "Background sync must upload the accumulated local payload when connectivity returns; in buildings with weak reception (noted in the operational context), a large photo queue may time out, partially upload, or exhaust device storage before sync completes, leaving some photos unuploaded while the report appears submitted",
+        "user_or_operator_consequence": "Reports reach the supervisor with missing photo evidence for specific checklist items; defects that were photographed on-site appear undocumented, potentially invalidating the inspection or requiring a costly re-visit",
+        "assumptions": [
+          "No photo compression, chunked upload with resume, or partial-sync failure notification is described; assumed absent"
+        ],
+        "validation_test": "Complete an offline session attaching 50 high-resolution photos, then reconnect on a throttled network connection (e.g., simulated 2G speed) and monitor whether all photos successfully upload, the app reports any failure, and the report status correctly reflects partial vs. complete sync"
+      },
+      {
+        "rank": 5,
+        "title": "Checklist Version Mismatch After Template Update",
+        "trigger": "A supervisor updates the inspection checklist template on the server while inspectors are offline with the previous version cached on their tablets",
+        "mechanism": "The offline checklist stores responses locally against a local template version; when the inspector syncs, the submitted responses may reference fields that no longer exist in the updated template, or the new template may contain required fields that were never presented to the inspector",
+        "user_or_operator_consequence": "Synced reports are structurally mismatched with the current template; supervisors see incomplete or malformed reports; compliance audits find gaps in required fields; re-inspections are needed",
+        "assumptions": [
+          "No template versioning, offline version lock, or mismatch detection on sync is described; assumed absent"
+        ],
+        "validation_test": "Cache a checklist template on a tablet, update the server-side template to add two required fields and remove one existing field, then complete and sync an offline inspection; verify whether the system rejects, flags, or silently accepts the structurally mismatched submission"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_26_30",
+    "batch_product_ids": [
+      "b50_26_shift_swap",
+      "b50_27_meeting_actions",
+      "b50_28_access_request",
+      "b50_29_qa_triage",
+      "b50_30_field_inspect"
+    ],
+    "source_name": "Pasted text(20261208-151942).txt",
+    "library_file_id": "libfile_409ffb0487bc8191b3cb37daddf26b4c",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_26_30.json",
+    "source_snapshot_sha256": "1f15a53fa26f4d221f7b424d9ffe51dbb4724ea6dbf24a2133f176fb6875d1c0",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [
+    {
+      "path": "risks[2]",
+      "rank": 3,
+      "extra_fields": [
+        "trigger_detail"
+      ]
+    }
+  ],
+  "strict_schema_valid": false
+}

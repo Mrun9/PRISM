@@ -1,0 +1,114 @@
+{
+  "product_id": "b50_36_soil_probe",
+  "product_name": "Wireless Soil Probe",
+  "model_key": "sonnet",
+  "exact_model_name": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6 (manual batch; thinking unknown)",
+  "settings": null,
+  "run_number": 1,
+  "timestamp": null,
+  "elapsed_seconds": null,
+  "status": "success",
+  "format_valid": true,
+  "validation_errors": [],
+  "token_usage": null,
+  "cost_usd": null,
+  "raw_response": "{\"product_id\": \"b50_36_soil_probe\", \"risks\": [{\"rank\": 1, \"title\": \"Sensor Drift Over Time\", \"trigger\": \"Prolonged soil contact causes electrode corrosion or mineral buildup on the sensor surface\", \"mechanism\": \"Capacitive or resistive moisture sensors degrade when embedded in soil; mineral deposits and oxidation shift calibration, causing readings to diverge from true moisture levels without any visible failure indication\", \"user_or_operator_consequence\": \"Grower receives systematically incorrect moisture readings—either over- or under-watering crops—without realizing the data is unreliable, potentially damaging yield\", \"assumptions\": [\"Sensor uses electrochemical contact-based measurement rather than time-domain reflectometry\", \"No self-calibration or drift-detection mechanism is built in\"], \"validation_test\": \"Deploy probes in a controlled soil bed, record readings daily for 60 days, then extract and measure true volumetric moisture with a gravimetric method; compare sensor output to ground truth across the period to quantify drift rate\"}, {\"rank\": 2, \"title\": \"Wireless Connectivity Dead Zones\", \"trigger\": \"Probe is installed in a low-lying field area, greenhouse with metal cladding, or location distant from the receiver gateway\", \"mechanism\": \"Radio signal from the buried or surface-mounted probe cannot reliably reach the phone or gateway; readings are dropped or delayed without the grower being notified of the gap\", \"user_or_operator_consequence\": \"Dashboard shows stale data as if it were current; grower makes irrigation decisions based on hours-old readings during a critical dry period\", \"assumptions\": [\"The probe communicates via a short-range radio protocol such as Bluetooth or LoRa rather than cellular\", \"No explicit last-updated timestamp is prominently displayed on the dashboard\"], \"validation_test\": \"Install a probe at the maximum intended field distance from the receiver, log transmission success rates over 72 hours including night periods, and verify whether the app visibly flags missed readings versus silently displaying last known values\"}, {\"rank\": 3, \"title\": \"Battery Depletion Without Alert\", \"trigger\": \"Battery charge depletes to zero while the probe is in a remote field location between grower visits\", \"mechanism\": \"Probe stops transmitting; dashboard either shows no data or continues displaying the last received reading with no low-battery warning sent before shutdown\", \"user_or_operator_consequence\": \"Grower is unaware the probe has failed; irrigation decisions are made without valid data until the grower physically inspects the probe\", \"assumptions\": [\"The probe runs on a replaceable or rechargeable battery with a limited lifespan\", \"No explicit low-battery alert is described in the brief\"], \"validation_test\": \"Drain a probe battery to near-empty in a lab setting and observe whether the app sends a low-battery alert with enough charge remaining to allow field access, or whether it simply goes silent\"}, {\"rank\": 4, \"title\": \"Single-Point Measurement Misrepresents Field Variability\", \"trigger\": \"Grower installs one probe per field or zone that has heterogeneous soil composition\", \"mechanism\": \"A single probe reading is used to represent moisture across a large area; sandy pockets or clay-heavy subzones have significantly different moisture retention, so the probe location may be atypically wet or dry relative to the rest of the field\", \"user_or_operator_consequence\": \"Grower under- or over-irrigates the majority of the field while the probe location appears to be at the correct moisture level; crop stress or root rot occurs in areas not represented by the probe\", \"assumptions\": [\"The brief does not indicate multi-depth or multi-point probe arrays are required\", \"Growers are likely to use minimal probes to reduce cost\"], \"validation_test\": \"In a test plot with known soil variability, compare readings from a single probe against five manually sampled locations across the same zone to quantify the representational error at peak dry and peak wet conditions\"}, {\"rank\": 5, \"title\": \"Incorrect Probe Insertion Depth or Orientation\", \"trigger\": \"Grower installs the probe at the wrong depth or at an angle that places sensors in an unrepresentative soil layer\", \"mechanism\": \"Without guided installation tooling or depth markings, probes may be inserted too shallowly (measuring surface evaporation zone) or too deeply (missing root zone moisture); readings do not reflect the moisture available to the crop root system\", \"user_or_operator_consequence\": \"Moisture data appears valid but consistently misrepresents root-zone conditions; irrigation scheduling is miscalibrated for the entire growing season\", \"assumptions\": [\"The brief mentions no installation guidance, depth markings, or required accessories\", \"Growers will install probes without agronomist supervision\"], \"validation_test\": \"Have ten growers install probes without written instructions and measure the actual insertion depth afterward; compare the distribution of depths against the agronomically intended range for the target crop\"}]}",
+  "parsed_json": {
+    "product_id": "b50_36_soil_probe",
+    "risks": [
+      {
+        "rank": 1,
+        "title": "Sensor Drift Over Time",
+        "trigger": "Prolonged soil contact causes electrode corrosion or mineral buildup on the sensor surface",
+        "mechanism": "Capacitive or resistive moisture sensors degrade when embedded in soil; mineral deposits and oxidation shift calibration, causing readings to diverge from true moisture levels without any visible failure indication",
+        "user_or_operator_consequence": "Grower receives systematically incorrect moisture readings—either over- or under-watering crops—without realizing the data is unreliable, potentially damaging yield",
+        "assumptions": [
+          "Sensor uses electrochemical contact-based measurement rather than time-domain reflectometry",
+          "No self-calibration or drift-detection mechanism is built in"
+        ],
+        "validation_test": "Deploy probes in a controlled soil bed, record readings daily for 60 days, then extract and measure true volumetric moisture with a gravimetric method; compare sensor output to ground truth across the period to quantify drift rate"
+      },
+      {
+        "rank": 2,
+        "title": "Wireless Connectivity Dead Zones",
+        "trigger": "Probe is installed in a low-lying field area, greenhouse with metal cladding, or location distant from the receiver gateway",
+        "mechanism": "Radio signal from the buried or surface-mounted probe cannot reliably reach the phone or gateway; readings are dropped or delayed without the grower being notified of the gap",
+        "user_or_operator_consequence": "Dashboard shows stale data as if it were current; grower makes irrigation decisions based on hours-old readings during a critical dry period",
+        "assumptions": [
+          "The probe communicates via a short-range radio protocol such as Bluetooth or LoRa rather than cellular",
+          "No explicit last-updated timestamp is prominently displayed on the dashboard"
+        ],
+        "validation_test": "Install a probe at the maximum intended field distance from the receiver, log transmission success rates over 72 hours including night periods, and verify whether the app visibly flags missed readings versus silently displaying last known values"
+      },
+      {
+        "rank": 3,
+        "title": "Battery Depletion Without Alert",
+        "trigger": "Battery charge depletes to zero while the probe is in a remote field location between grower visits",
+        "mechanism": "Probe stops transmitting; dashboard either shows no data or continues displaying the last received reading with no low-battery warning sent before shutdown",
+        "user_or_operator_consequence": "Grower is unaware the probe has failed; irrigation decisions are made without valid data until the grower physically inspects the probe",
+        "assumptions": [
+          "The probe runs on a replaceable or rechargeable battery with a limited lifespan",
+          "No explicit low-battery alert is described in the brief"
+        ],
+        "validation_test": "Drain a probe battery to near-empty in a lab setting and observe whether the app sends a low-battery alert with enough charge remaining to allow field access, or whether it simply goes silent"
+      },
+      {
+        "rank": 4,
+        "title": "Single-Point Measurement Misrepresents Field Variability",
+        "trigger": "Grower installs one probe per field or zone that has heterogeneous soil composition",
+        "mechanism": "A single probe reading is used to represent moisture across a large area; sandy pockets or clay-heavy subzones have significantly different moisture retention, so the probe location may be atypically wet or dry relative to the rest of the field",
+        "user_or_operator_consequence": "Grower under- or over-irrigates the majority of the field while the probe location appears to be at the correct moisture level; crop stress or root rot occurs in areas not represented by the probe",
+        "assumptions": [
+          "The brief does not indicate multi-depth or multi-point probe arrays are required",
+          "Growers are likely to use minimal probes to reduce cost"
+        ],
+        "validation_test": "In a test plot with known soil variability, compare readings from a single probe against five manually sampled locations across the same zone to quantify the representational error at peak dry and peak wet conditions"
+      },
+      {
+        "rank": 5,
+        "title": "Incorrect Probe Insertion Depth or Orientation",
+        "trigger": "Grower installs the probe at the wrong depth or at an angle that places sensors in an unrepresentative soil layer",
+        "mechanism": "Without guided installation tooling or depth markings, probes may be inserted too shallowly (measuring surface evaporation zone) or too deeply (missing root zone moisture); readings do not reflect the moisture available to the crop root system",
+        "user_or_operator_consequence": "Moisture data appears valid but consistently misrepresents root-zone conditions; irrigation scheduling is miscalibrated for the entire growing season",
+        "assumptions": [
+          "The brief mentions no installation guidance, depth markings, or required accessories",
+          "Growers will install probes without agronomist supervision"
+        ],
+        "validation_test": "Have ten growers install probes without written instructions and measure the actual insertion depth afterward; compare the distribution of depths against the agronomically intended range for the target crop"
+      }
+    ]
+  },
+  "cached": false,
+  "collection_metadata": {
+    "protocol": "manual_five_product_batch",
+    "batch_size": 5,
+    "batch_id": "batch_36_40",
+    "batch_product_ids": [
+      "b50_36_soil_probe",
+      "b50_37_crop_camera",
+      "b50_38_cold_room",
+      "b50_39_irrigation_plan",
+      "b50_40_livestock_collar"
+    ],
+    "source_name": "Pasted text(20261208-152306).txt",
+    "library_file_id": "libfile_4ab9709317f8819188865008cecdde06",
+    "source_snapshot": "benchmarks/sonnet_manual_sources/batch_36_40.json",
+    "source_snapshot_sha256": "0f39ef7f41b3a2c1c8f255b87ba572a22609a63018643fae7057433792ba184f",
+    "source_representation": "complete Library text read; raw byte download failed DNS",
+    "transformations": [
+      "Removed introductory prose / surrounding Markdown fences where present"
+    ],
+    "model_identity_provenance": "user supplied Sonnet 4.6 attribution; not API verified",
+    "prompt_and_context_independence": "not independently verified",
+    "generation_timestamp": null,
+    "unknown_fields": [
+      "elapsed_seconds",
+      "token_usage",
+      "settings",
+      "cost_usd"
+    ]
+  },
+  "schema_deviations": [],
+  "strict_schema_valid": true
+}
