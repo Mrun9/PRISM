@@ -1,5 +1,7 @@
 # PRISM Experimental Methodology, Protocol Disclosures & Construct-Validity Audit
 
+> **December 2026 update:** The sections below document the preserved historical six-system export study. A separate native-trace audit now covers all 50 PRISM briefs: P01–P15 were rerun as run 2 with Serper and an in-memory evidence snapshot; P16–P50 use their saved run-1 traces. See `data/prism_native_trace_50.json` and `scripts/analyze_prism_traces_50.py`. The new report uses native trajectories and omits the damaged five-risk PRISM export score. The two studies use different response units and run provenance; their percentages should not be combined into a single paired comparison. Original run-1 responses remain unchanged.
+
 This document specifies the reproducible experimental methodology underlying the PRISM evaluation package (`evaluation_package/`). All metrics, hypothesis tests, and trace reconstructions are generated non-destructively from immutable, checksummed repository artifacts via [`build_evaluation_package.py`](file:///Volumes/Projects/PRISM/evaluation_package/scripts/build_evaluation_package.py).
 
 ---

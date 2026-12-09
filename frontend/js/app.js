@@ -140,9 +140,9 @@ function home() {
               <span>Try PRISM</span>
               ${icon('arrow', 16)}
             </a>
-            <button class="hero-btn-demo" data-demo>
+            <button class="hero-btn-demo" type="button" data-demo aria-haspopup="dialog">
               <span class="demo-play-icon">${icon('play', 14)}</span>
-              <span>Watch demo (24s)</span>
+              <span>Watch demo (1:17)</span>
             </button>
           </div>
         </div>
@@ -1755,7 +1755,7 @@ app.addEventListener('click', async (e) => {
 
   if (b.hasAttribute('data-demo')) {
     e.preventDefault();
-    openDemo(api);
+    openDemo();
   }
   if (b.hasAttribute('data-mobile-menu')) {
     const nav = document.querySelector('.mobile-nav-drawer');

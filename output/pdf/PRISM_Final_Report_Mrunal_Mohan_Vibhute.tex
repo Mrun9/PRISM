@@ -1,0 +1,124 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[margin=0.60in,headheight=0pt,footskip=0.27in]{geometry}
+\usepackage{graphicx,multicol,xcolor,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black}
+\definecolor{ink}{HTML}{17243A}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{muted}{HTML}{475569}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.7pt}
+\setlength{\columnsep}{0.24in}
+\raggedbottom
+\newcommand{\sect}[1]{\vspace{3pt}{\color{accent}\bfseries\fontsize{10.8}{12.2}\selectfont #1}\par\vspace{1pt}}
+\newcommand{\captext}[1]{{\color{muted}\fontsize{7.4}{8.5}\selectfont #1}\par}
+\newcommand{\bodyfont}{\fontsize{9.0}{10.7}\selectfont}
+\newcommand{\pagehead}[2]{{\color{accent}\fontsize{8}{9}\selectfont PRISM / CGN 6905 FINAL PROJECT REPORT}\hfill{\color{muted}\fontsize{8}{9}\selectfont #1}\par\vspace{3pt}{\color{ink}\Large\bfseries #2}\par\vspace{6pt}\hrule\vspace{7pt}}
+\begin{document}
+\color{ink}
+\bodyfont
+
+% PAGE 1
+{\color{accent}\fontsize{8}{9}\selectfont CGN 6905 -- Agentic AI for Civil Engineers\hfill December 2026}\par
+\vspace{6pt}
+{\fontsize{17}{19}\selectfont\bfseries PRISM: Evidence-Grounded Agentic Stress Testing\\for Pre-Launch Product Risk}\par
+\vspace{4pt}
+{\fontsize{9}{10}\selectfont Mrunal Mohan Vibhute}\par
+\vspace{6pt}
+\noindent\colorbox{blue!4}{\parbox{\dimexpr\linewidth-2\fboxsep}{\fontsize{8.1}{9.5}\selectfont\textbf{Abstract.} PRISM decomposes product briefs into assumptions, retrieves analog and live evidence, explores multi-step failure trajectories, audits citations, and proposes validation tests. Across 50 blind briefs and six systems (300 responses), the exported PRISM risks show 68.0\% multi-step cascades by a syntax heuristic versus 24.8\% for a single-shot model with the same Llama 3.3 70B backbone. Intact traces for products 16--50 yield 91.4\% multi-step trajectories after correcting an exporter lookup defect. Research reduces runner-inserted padding from 32/250 to 14/250 slots, but citation grounding remains weak. We report both gains and measurement limits rather than treating generated risks as confirmed failures.}}\par
+\vspace{6pt}
+\includegraphics[width=\linewidth]{../../evaluation_package/figures/fig1_system_architecture.pdf}\par
+\captext{Figure 1. Five-stage PRISM workflow and evidence memory. The diagram describes the system; the benchmark uses a bounded configuration detailed on page 2.}
+\vspace{3pt}
+\begin{multicols}{2}
+\sect{1. Motivation and agentic rationale}
+Civil and socio-technical products can fail through linked events: sensor error, operator response, network loss, and changed user behavior. A single risk label may miss the transition that turns a local fault into a safety or trust outcome. PRISM therefore treats product ideas as hypotheses to stress-test, not forecasts of launch success. The agentic design combines iterative retrieval (ReAct), tree-structured exploration (LATS), and explicit critique (Reflexion) \cite{react,lats,reflexion}. In the controlled same-backbone comparison, PRISM's exported cascade proxy exceeds the single-shot Llama baseline by 43.2 percentage points (68.0\% versus 24.8\%; Holm-adjusted $p=2.84\times10^{-6}$). This measures output structure, not real-world failure prediction.
+
+\sect{2. Agents, tools, memory, coordination}
+An assumption extractor identifies uncertain claims across six risk domains. A budgeted ReAct investigator queries SQLite FTS5 analog memory and live web search, then filters passages by relevance and mechanism. LATS and a persona simulator construct actor-event-consequence chains; a critic audits step citations and verifies exact supporting quotes; a synthesizer returns ranked risks and low-cost tests. Typed Pydantic contracts carry state between stages, while a shared budget caps calls and evidence tokens. Human review can pause the local workspace before execution. The 21,720-row evidence store supplies analog leads; none of its rows are flagged source-verified. Figure 1 maps the flow and safety controls.
+\end{multicols}
+\clearpage
+
+% PAGE 2
+\pagehead{2 / 4}{Study design and six-system comparison}
+\includegraphics[width=\linewidth]{../../evaluation_package/figures/fig2_model_comparison_tradeoff.pdf}\par
+\captext{Figure 2. Six-cohort comparison. The 91.4\% trace result uses only products 16--50; all other plotted cohort rates use 50 exported responses. Sonnet latency and cost use 15 single-product runs.}
+\vspace{5pt}
+\begin{center}
+\fontsize{7.5}{8.7}\selectfont
+\begin{tabular}{lrrrr}
+\toprule
+System ($N=50$ each) & Cascade$^{a}$ & Padding & Brief terms/risk & Valid$^{b}$ \\
+\midrule
+PRISM + research & 68.0\% & 14/250 & 5.14 & 50/50 \\
+PRISM no help & 63.2\% & 32/250 & 4.93 & 50/50 \\
+Llama 3.3 70B & 24.8\% & 0/250 & 2.58 & 50/50 \\
+Gemini 3.8 Flash & 27.6\% & 0/250 & 3.92 & 50/50 \\
+GPT-OSS 120B & 20.8\% & 0/250 & 2.56 & 50/50 \\
+Claude Sonnet 4.6 & 10.4\% & 0/250 & 6.14 & 49/50 \\
+\bottomrule
+\end{tabular}\par
+\captext{$^{a}$ Regex multi-step proxy on exported five-risk JSON. $^{b}$ Required schema valid; Sonnet has one mismatched internal product ID. Claude Opus is excluded.}
+\end{center}
+\vspace{2pt}
+\begin{multicols}{2}
+\sect{3. Experimental protocol}
+Study 1 uses 50 blind briefs across 10 domains (10 sparse, 20 medium, 20 detailed). Each system produces five ranked risks, yielding 300 responses and 1,500 slots. PRISM, its retrieval-disabled ``No Help'' ablation, and the single-shot Llama baseline use Llama 3.3 70B through UF NaviGator. The other cohorts are Gemini 3.8 Flash High, GPT-OSS 120B, and Claude Sonnet 4.6. Claude Opus is excluded because only 15 historical results exist. PRISM's first 15 research runs used DuckDuckGo; products 16--50 used Serper plus a fresh in-memory evidence-store snapshot per product. Sonnet's later 35 responses came from manual five-product batches, with latency and cost unavailable. These protocol differences constrain direct speed and quality claims.
+
+We checked JSON schemas and source-file hashes, and used paired Wilcoxon signed-rank tests with 5,000 paired bootstrap resamples and Holm/BH correction over prespecified comparison families. The headline cascade and specificity scores are syntax or keyword heuristics, not expert judgments. The blind dataset has no failure answer key, so Recall@5 and Precision@5 cannot be computed for Study 1. Study 2 separately compares PRISM with a baseline on three held-out products and seven documented failures; one baseline run was unavailable after shared-budget exhaustion, so its 0/7 recall is not a clean three-product head-to-head result.
+
+\sect{4. Comparative results}
+PRISM's exported cascade proxy is 68.0\% (170/250) versus 24.8\% for same-backbone zero-shot Llama, 27.6\% for Gemini, 20.8\% for GPT-OSS, and 10.4\% for Sonnet. The paired PRISM--Llama difference is $+0.432$ (95\% bootstrap CI $[0.324,0.540]$; Holm-adjusted $p=2.84\times10^{-6}$). PRISM also increases brief-specific terms from 2.58 to 5.14 per risk. Sonnet writes the most brief terms (6.14) and scores highest on the heuristic falsifiability measure (60.8/100 versus PRISM's 54.6), cautioning against a blanket quality claim. Native PRISM category coverage on intact traces is 4.14 of six domains; keyword-derived cross-model category scores are a different measure.
+\end{multicols}
+\clearpage
+
+% PAGE 3
+\pagehead{3 / 4}{Retrieval ablation and evidence audit}
+\includegraphics[width=\linewidth]{../../evaluation_package/figures/fig3_ablation_and_retrieval_funnel.pdf}\par
+\captext{Figure 3. Retrieval improves sparse-brief coverage and reduces fallback padding. The right panel reports observed retrieval and audit throughput for 35 intact research traces.}
+\vspace{6pt}
+\begin{multicols}{2}
+\sect{5. What research adds}
+Against the identical agentic pipeline with retrieval disabled, research cuts runner-inserted ``Residual Risk'' padding from 32/250 to 14/250 slots, a 56.3\% relative reduction (paired mean $-0.36$ slots/product, 95\% CI $[-0.54,-0.18]$, Holm-adjusted $p=0.00478$). Sparse briefs benefit most: padding falls from 11/50 to 3/50 slots and the exported cascade proxy rises from 50\% to 66\%. Across all 50 briefs, however, the cascade difference is only $+4.8$ percentage points (68.0\% versus 63.2\%; Holm-adjusted $p=0.394$). Thus the strongest supported ablation claim is less fallback padding, not a statistically established overall cascade lift.
+
+\sect{6. Trace reconstruction and source quality}
+A benchmark exporter looked up \texttt{trajectories} although the report stores \texttt{failure\_trajectories}. All 50 exported PRISM outputs therefore used template fallbacks for non-padded risk details. The 68.0\% figure is a regex measure on those saved outputs. Intact pipeline traces exist only for products 16--50; correcting the lookup in a separate reconstruction yields 160/175 (91.4\%) true multi-step five-slot risks, or 160/166 (96.4\%) after excluding padding. These are different samples and methods; the 91.4\% figure cannot replace an N=50 estimate without rerunning products 1--15. Historical result files were preserved.
+
+Across the 35 traces, PRISM retrieved 136 analog leads and 58 web pages; 11 products fetched no web page. Passage selection kept 210/579 candidates (36.3\%). Only 79/376 trajectory steps carried passage IDs. A batched claim audit judged 30/386 claim-passage pairs ``Supported'' after an exact-quote gate and 356 ``Unknown.'' Mean audited grounding was 2.0\%. The search tool recorded 37 fetch errors; 28 runs recovered with a \texttt{partial} trace status while all 35 produced valid benchmark JSON. Source access and citation coverage remain bottlenecks.
+
+\sect{7. Civil and infrastructure cases}
+On 16 civil, mobility, energy, and water-related briefs, PRISM's exported cascade proxy is 61.3\% versus 20.0\% for zero-shot Llama, but its six padding slots and exporter defect still apply. In the heat-pump case, an intact PRISM trace linked resident overrides and equipment safety, while Gemini and Sonnet identified a cold-snap capacity mechanism that PRISM missed after web retrieval failures. In flood-alert and water-quality cases, PRISM modeled institutional response and trust cascades, yet irrelevant consumer-review pool hits and neutral web-evidence labels limited grounding. These examples show useful causal framing alongside domain-specific misses; they are qualitative inspections, not blinded engineer ratings.
+\end{multicols}
+\clearpage
+
+% PAGE 4
+\pagehead{4 / 4}{Trustworthiness, limitations, and next steps}
+\includegraphics[width=\linewidth]{../../evaluation_package/figures/fig4_civil_case_study_and_trust.pdf}\par
+\captext{Figure 4. Flood-alert persona sensitivity and measurement divergence. The plotted trust curves are simulator behavior, not observed human outcomes.}
+\vspace{6pt}
+\begin{multicols}{2}
+\sect{8. Safety and reliability audit}
+We organize the audit with NIST AI RMF 1.0's Govern, Map, Measure, and Manage functions \cite{nist}. Governance controls include typed contracts and a hard call/token budget. Mapping uses a six-category assumption taxonomy and a separate civil-infrastructure subset. Measurement combines step-level citations, quote-gated claim verification, and a reflexive critic. Management includes a public-IP SSRF guard, untrusted-source boundaries, and graceful partial recovery. The codebase passed 412 tests in the packaged verification, but this does not establish that generated risks are accurate or safe for operational deployment.
+
+Six concrete defects bound trustworthiness. (1) The exporter key mismatch degrades all saved PRISM and No-Help responses. (2) Verified web quotes remain \texttt{NEUTRAL} rather than support-labeled, depressing audited grounding. (3) The evidence pool is 44.1\% connected-hardware/IoT, and keyword FTS5 retrieves unrelated consumer reviews for civic briefs. (4) The persona simulator truncates 51/178 multi-step rollouts at step 1 for low friction tolerance. (5) One-iteration LATS can admit temporally reversed steps, observed in the live disaster-evacuation case. (6) Regex scoring rewards some phrasings and misses others; the held-out runner also shared a budget between tracks. Figure 4 illustrates why trace-level and metric audits matter.
+
+\sect{9. Interpretation and future work}
+PRISM demonstrates that structured agent coordination can make an open 70B backbone produce more explicit failure chains and fewer fallback risks than a zero-shot prompt. It does not yet demonstrate superior real-world prediction. The blind 50-brief set lacks an answer key; there was one run per brief, no blinded external LLM or licensed-engineer grading, and no inter-rater agreement. Sonnet's mixed execution protocol and missing later telemetry further limit cost and latency comparison. The low 2.0\% audited grounding rate is a warning against treating retrieved text as verified evidence.
+
+Next work should repair the exporter and recompute metrics without overwriting historical files; promote evidence direction only after verified claim support; add domain-aware filtering and civil incident corpora; calibrate persona sensitivity; run multi-iteration LATS with temporal precondition checks; and commission blinded expert scoring with repeated samples. For safety-critical civil use, PRISM should serve as a hypothesis generator with human review and field validation gates, not as an autonomous approval system.
+\end{multicols}
+\clearpage
+
+% REFERENCES (excluded from four-page main-text limit)
+\pagehead{References}{Sources and reproducibility}
+\fontsize{8.6}{10.2}\selectfont
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{prism} PRISM Contributors. \emph{PRISM: Product Risk Identification and Simulation for Markets}. Repository and 50-product evaluation package, 2026. \url{https://github.com/Mrun9/PRISM}. Primary numerical source: \texttt{evaluation\_package/data/verified\_evaluation\_summary.json}; methodology and figures in the same package.
+\bibitem{react} S. Yao et al. ``ReAct: Synergizing Reasoning and Acting in Language Models.'' \emph{International Conference on Learning Representations}, 2023. \url{https://arxiv.org/abs/2210.03629}.
+\bibitem{lats} A. Zhou et al. ``Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models.'' \emph{Proceedings of the 41st International Conference on Machine Learning}, 2024. \url{https://proceedings.mlr.press/v235/zhou24r.html}.
+\bibitem{reflexion} N. Shinn et al. ``Reflexion: Language Agents with Verbal Reinforcement Learning.'' \emph{Advances in Neural Information Processing Systems}, 2023. \url{https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html}.
+\bibitem{nist} National Institute of Standards and Technology. \emph{Artificial Intelligence Risk Management Framework (AI RMF 1.0)}. NIST AI 100-1, 2023. \url{https://doi.org/10.6028/NIST.AI.100-1}.
+\end{thebibliography}
+\vspace{10pt}
+\textbf{Reproducibility.} The source data, checksum manifests, scripts, full six-cohort inputs, and all 35 intact research traces are bundled in \texttt{PRISM\_final\_report\_package.zip}. Build the evaluation summary with \texttt{evaluation\_package/scripts/build\_evaluation\_package.py}. Figure assets are reproduced by \texttt{evaluation\_package/scripts/generate\_figures.py}. Historical raw benchmark responses were not changed to produce this report.
+\end{document}

@@ -420,7 +420,13 @@ class Handler(BaseHTTPRequestHandler):
     def workspace(self) -> Workspace:
         return self.server.workspace
 
-    def headers_for(self, status: int, content_type: str, length: int) -> None:
+    def headers_for(
+        self,
+        status: int,
+        content_type: str,
+        length: int,
+        extra_headers: dict[str, str] | None = None,
+    ) -> None:
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(length))
@@ -431,6 +437,8 @@ class Handler(BaseHTTPRequestHandler):
             "Content-Security-Policy",
             "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
         )
+        for name, value in (extra_headers or {}).items():
+            self.send_header(name, value)
         self.end_headers()
 
     def respond(self, value: Any, status: int = 200) -> None:
@@ -557,8 +565,11 @@ class Handler(BaseHTTPRequestHandler):
         if not target.is_file():
             self.respond({"error": "Not found"}, 404)
             return
-        body = target.read_bytes()
         mime = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+        if mime.startswith("video/"):
+            self.serve_video(target, mime)
+            return
+        body = target.read_bytes()
         if mime.startswith(("text/", "application/json", "application/javascript", "image/svg")):
             mime += "; charset=utf-8"
         self.headers_for(
@@ -567,6 +578,44 @@ class Handler(BaseHTTPRequestHandler):
             len(body),
         )
         self.wfile.write(body)
+
+    def serve_video(self, target: Path, mime: str) -> None:
+        with target.open("rb") as video:
+            size = os.fstat(video.fileno()).st_size
+            start, end = 0, size - 1
+            status = 200
+            headers = {"Accept-Ranges": "bytes"}
+            requested = re.fullmatch(
+                r"bytes=([0-9]{0,19})-([0-9]{0,19})", self.headers.get("Range", "")
+            )
+            if requested and any(requested.groups()) and self.command == "GET":
+                first, last = requested.groups()
+                if first:
+                    start = int(first)
+                    end = min(end, int(last)) if last else end
+                else:
+                    start = max(0, size - int(last))
+                if start > end:
+                    headers["Content-Range"] = f"bytes */{size}"
+                    self.headers_for(416, mime, 0, headers)
+                    return
+                status = 206
+                headers["Content-Range"] = f"bytes {start}-{end}/{size}"
+            remaining = end - start + 1
+            self.headers_for(status, mime, remaining, headers)
+            if self.command == "HEAD":
+                return
+            video.seek(start)
+            try:
+                while remaining:
+                    chunk = video.read(min(64 * 1024, remaining))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
+            except ConnectionError:
+                # Browsers can cancel an in-flight read when the viewer seeks.
+                return
 
     def log_message(self, fmt: str, *args: Any) -> None:
         logger.debug(fmt, *args)

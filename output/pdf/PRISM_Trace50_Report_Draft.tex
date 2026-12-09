@@ -1,0 +1,86 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,urlcolor=black,citecolor=black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\newcommand{\heading}[1]{\vspace{6pt}{\large\bfseries #1}\par}
+\begin{document}
+{\small CGN 6905 -- Agentic AI for Civil Engineers \hfill December 2026}\par\hrule\vspace{18pt}
+{\LARGE\bfseries PRISM: tracing how product ideas can fail}\par\vspace{5pt}
+{\large Mrunal Mohan Vibhute}\par\vspace{14pt}
+
+\textbf{In brief.} I built PRISM to turn a product description into failure scenarios that a team can inspect and test. It identifies an assumption, develops a sequence of events that could break it, searches for relevant evidence, and records what that evidence supports. I evaluated its native reports on 50 blind product briefs. The system usually produced linked scenarios, but its evidence audit showed weak grounding.
+
+\heading{1. Why use an agentic workflow?}
+A flood-warning app can fail because a sensor is wrong. It can also fail when a network outage during a storm goes unnoticed and residents interpret silence as an all-clear. A short risk label captures only part of that sequence. PRISM asks what happens first, what follows, who is affected, and how the weak assumption could be tested.
+
+The design draws on ReAct's alternation of reasoning and information gathering, LATS's exploration of possible continuations, and Reflexion's review of intermediate work \cite{react,lats,reflexion}. PRISM applies those ideas in a bounded product-risk workflow. Its scenarios are hypotheses, not forecasts.
+
+\heading{2. What happens in a run}
+PRISM extracts assumptions about users, operations, trust, features, pricing, and accessibility. It searches a local SQLite/FTS5 evidence pool and, in research-enabled mode, the web. It selects passages, proposes actor-event-consequence sequences, and runs a simple persona simulation. A critic checks citations and requires a verbatim quote before calling a claim supported. The report retains the scenarios, audit, and suggested tests.
+
+Typed records and a run budget constrain the stages. Web retrieval blocks private network targets. These controls make a run inspectable; they cannot establish whether a risk is physically plausible.
+
+\heading{3. The evaluation set}
+The blind dataset contains 50 product briefs across 10 domains, including civic services, mobility, energy, healthcare, and connected devices. A historical six-system benchmark saved 300 response records from PRISM, PRISM without retrieval, single-shot Llama 3.3 70B, Gemini 3.8 Flash, GPT-OSS 120B, and Claude Sonnet 4.6. Claude Opus had only 15 early responses and was excluded. Those historical files remain available.
+
+Full PRISM traces already existed for products 16--50. I reran products 1--15 with the same Serper search limits and a fresh in-memory snapshot of the local evidence pool. This report combines those new run-2 traces with the saved run-1 traces for products 16--50. The original first-15 results and source database were preserved and checked against their prior hashes.
+\clearpage
+
+{\small CGN 6905 \hfill Mrunal Mohan Vibhute}\par\hrule\vspace{10pt}
+{\Large\bfseries What the traces show}\par
+
+\heading{4. A direct audit of 50 PRISM reports}
+I counted events directly in the saved \texttt{failure\_trajectories}. A multi-step trajectory has at least two events. This measures structure, not causal correctness. A passage ID and an audited Supported verdict are separate evidence measures.
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.25in}r@{}}\toprule
+Observed property & Result \\
+\midrule
+Briefs with valid full traces & 50/50 \\
+Native failure trajectories & 265 \\
+Trajectories with at least two steps & 251/265 (94.7\%) \\
+Scenario steps carrying a passage ID & 133/536 (24.8\%) \\
+Claim-passage checks marked Supported & 51/550 (9.3\%) \\
+Mean audited grounding rate across briefs & 1.8\% \\
+Runs marked partial by the pipeline & 41/50 \\
+Briefs with no fetched web page & 17/50 \\
+\bottomrule\end{tabular}\par
+{\footnotesize Source: \texttt{evaluation\_package/data/prism\_native\_trace\_50.json}. P01--P15 are run 2; P16--P50 are run 1.}\end{center}
+
+Across the 50 runs, PRISM retrieved 186 local analog leads and 81 web pages, selected 298 passages, and logged 55 web fetch errors. The critic marked 499 claim-passage checks Unknown. The 1.8\% grounding rate is the pipeline's internal audit measure, not an independent expert score. Linked events were common, but most claims did not acquire strong cited support.
+
+\heading{5. Why the old comparison number is gone}
+The benchmark exporter looked up \texttt{trajectories}, while the native report stores \texttt{failure\_trajectories}. The saved five-risk PRISM responses therefore contain fallback wording instead of the native scenarios. Their syntax-based score measures a damaged export. I have removed that score and its PRISM-versus-baseline significance claims from this report while retaining the files for audit.
+
+The 50 native traces count trajectories; other systems' saved outputs contain five risk slots per brief. These are different units. The trace result cannot establish that PRISM outperforms the baselines. A fair comparison requires the same response unit and a blinded assessment of causal plausibility, source fit, and test quality.
+
+\heading{6. Two engineering examples}
+For a heat-pump savings controller, PRISM linked resident overrides to trust and equipment risk, but inspection of other saved answers exposed a cold-snap capacity mechanism it missed. For a public water-quality dashboard, PRISM linked delayed lab uploads to resident distrust while its local search also returned unrelated consumer products. These examples were inspected qualitatively; no licensed engineer scored the full set blindly.
+\clearpage
+
+{\small CGN 6905 \hfill Mrunal Mohan Vibhute}\par\hrule\vspace{10pt}
+{\Large\bfseries Limits and next steps}\par
+
+\heading{7. What the controls do and do not prove}
+I used NIST AI RMF 1.0's Govern, Map, Measure, and Manage functions to organize the safety review \cite{nist}. Typed records, budgets, a public-IP check, and a verbatim-quote gate preserve an audit trail. Forty-one runs were marked partial yet returned valid traces. This shows resilience to some retrieval and model errors, not correctness of the risk judgments.
+
+The first implementation fix is the exporter field lookup. A corrected export should be saved separately, with the original benchmark responses retained. Retrieval also needs better domain matching; the local pool's connected-hardware emphasis can send civic and software briefs toward poor analogs. The scenario engine would benefit from more search iterations and explicit checks that causes occur before their effects.
+
+The 50 blind briefs have no ground-truth failure key, so this study cannot measure real-world prediction accuracy. A separate three-product check matched two of seven documented failures for PRISM and none for a single-shot baseline, but one baseline run was unavailable after a shared budget was exhausted. That small check is suggestive, not a clean paired result. No external LLM judge or blinded civil-engineer panel has scored all 50 products.
+
+\heading{8. Conclusion}
+PRISM is a structured way to ask better pre-launch questions. Its saved traces show that it can produce linked failure scenarios and retain the evidence trail needed to inspect them. The weak grounding argues for engineering review and targeted tests before relying on any suggestion, especially in safety-critical settings. The next study should compare all six systems on equivalent response units with repeated runs and independent domain review.
+
+\heading{Reproduction}
+The new P01--P15 results are in \texttt{full/reruns/prism/}, with traces in \texttt{full/traces/prism/rerun2/}; P16--P50 run-1 traces remain in \texttt{full/traces/prism/}. Run \texttt{evaluation\_package/scripts/analyze\_prism\_traces\_50.py} to verify the first-15 original hashes and regenerate the numerical summary. The historical six-cohort package remains separate.
+
+{\footnotesize
+\begin{thebibliography}{9}
+\bibitem{react} S. Yao et al. ``ReAct: Synergizing Reasoning and Acting in Language Models.'' \emph{ICLR}, 2023. \url{https://arxiv.org/abs/2210.03629}.
+\bibitem{lats} A. Zhou et al. ``Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models.'' \emph{ICML}, 2024. \url{https://proceedings.mlr.press/v235/zhou24r.html}.
+\bibitem{reflexion} N. Shinn et al. ``Reflexion: Language Agents with Verbal Reinforcement Learning.'' \emph{NeurIPS}, 2023. \url{https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html}.
+\bibitem{nist} National Institute of Standards and Technology. \emph{AI Risk Management Framework (AI RMF 1.0)}. NIST AI 100-1, 2023. \url{https://doi.org/10.6028/NIST.AI.100-1}.
+\end{thebibliography}}
+\end{document}

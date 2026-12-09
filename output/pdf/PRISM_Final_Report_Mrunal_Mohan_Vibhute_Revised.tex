@@ -1,0 +1,117 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[margin=0.72in,footskip=0.30in]{geometry}
+\usepackage{booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,urlcolor=black,citecolor=black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\raggedbottom
+\newcommand{\sectionline}[1]{\vspace{5pt}{\large\bfseries #1}\par\vspace{1pt}}
+\newcommand{\pageheader}[1]{{\small CGN 6905 \hfill Mrunal Mohan Vibhute}\par\vspace{2pt}\hrule\vspace{9pt}{\Large\bfseries #1}\par\vspace{4pt}}
+\newcommand{\stage}[2]{\fbox{\parbox[c][0.70in][c]{1.00in}{\centering\textbf{#1}\\[3pt]{\footnotesize #2}}}}
+\begin{document}
+
+% PAGE 1
+{\small CGN 6905 -- Agentic AI for Civil Engineers \hfill December 2026}\par
+\vspace{2pt}\hrule\vspace{16pt}
+{\LARGE\bfseries PRISM: tracing how product ideas can fail}\par
+\vspace{5pt}{\large Mrunal Mohan Vibhute}\par
+\vspace{12pt}
+\textbf{In brief.} I built PRISM to turn a product description into concrete failure paths and tests that a team could run before launch. The system asks what must go wrong first, what happens next, and what evidence supports each step. This report evaluates that approach on 50 blind product briefs and examines where the method still falls short.
+
+\sectionline{1. Why use an agentic system?}
+A flood-warning app can fail because a sensor is wrong. It can also fail because the network goes down during the storm, an administrator does not know that messages stopped, and residents treat the silence as an all-clear. A one-sentence risk label usually captures only one part of that chain. I wanted PRISM to work through the linked events and suggest an observation or pilot that could test the weak assumption.
+
+The design draws on three ideas from agent research: alternating reasoning with information gathering (ReAct), exploring possible continuations (LATS), and reviewing the result before accepting it (Reflexion) \cite{react,lats,reflexion}. PRISM is a product-risk tool rather than a general autonomous agent. Its outputs are hypotheses. A risk appearing in a report does not mean that it will occur, and an absent risk does not establish safety.
+
+\sectionline{2. What PRISM does}
+\begin{center}
+\stage{Brief}{product, users, context}\hspace{4pt}$\rightarrow$\hspace{4pt}
+\stage{Assumptions}{claims to test}\hspace{4pt}$\rightarrow$\hspace{4pt}
+\stage{Research}{web + local pool}\hspace{4pt}$\rightarrow$\hspace{4pt}
+\stage{Scenarios}{linked events}\hspace{4pt}$\rightarrow$\hspace{4pt}
+\stage{Review}{citations + tests}
+\end{center}
+{\footnotesize\emph{Figure 1.} The benchmark workflow. A shared budget and typed records constrain every stage. The research stage can return incomplete evidence; the review stage must label that uncertainty.}\par
+
+The assumption extractor turns the brief into claims about users, operations, trust, features, pricing, and accessibility. The investigator searches a local SQLite/FTS5 evidence pool and, in the research-enabled version, the web. It selects short passages instead of feeding whole pages into the model. The scenario stage proposes actor-event-consequence sequences and runs a simple persona simulation. Finally, the critic checks step-level citations and asks whether a quoted passage actually supports a claim. The synthesizer converts the audited paths into five ranked risks with suggested validation tests.
+
+There is coordination, but it is deliberately bounded. Pydantic contracts keep the stages' records structured; a run budget limits model calls and evidence size; a local workspace can pause for human review. The benchmark used the same Llama 3.3 70B backbone for PRISM, PRISM without retrieval, and a single-shot baseline. This comparison helps isolate the value of the workflow from the choice of language model.
+\clearpage
+
+% PAGE 2
+\pageheader{How I evaluated it}
+\sectionline{3. The comparison}
+The primary study contains 50 product briefs across 10 domains. Each of six systems produced five ranked risks, for 300 responses and 1,500 risk slots. Besides the three Llama-backed conditions, the comparison includes Gemini 3.8 Flash, GPT-OSS 120B, and Claude Sonnet 4.6. Claude Opus was left out because only 15 historical responses existed. All systems received the same product brief; PRISM used its agentic pipeline while the baselines used their recorded benchmark protocols.
+
+I checked the required JSON fields, counted explicit multi-step risks with the existing benchmark heuristic, measured brief-specific wording, and identified ``Residual Risk'' entries inserted when a pipeline returned fewer than five risks. Paired Wilcoxon tests, paired bootstrap confidence intervals, and Holm correction were applied to the focal comparisons. These are measurements of saved text and traces. The 50 briefs do not include a ground-truth list of future failures, so this study cannot measure real-world risk-prediction accuracy.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+System & Responses & Multi-step$^{a}$ & Padded slots & Brief terms/risk \\
+\midrule
+PRISM, research-enabled & 50 & 68.0\% & 14/250 & 5.14 \\
+PRISM, no retrieval & 50 & 63.2\% & 32/250 & 4.93 \\
+Llama 3.3 70B, single-shot & 50 & 24.8\% & 0/250 & 2.58 \\
+Gemini 3.8 Flash & 50 & 27.6\% & 0/250 & 3.92 \\
+GPT-OSS 120B & 50 & 20.8\% & 0/250 & 2.56 \\
+Claude Sonnet 4.6 & 50 & 10.4\% & 0/250 & 6.14 \\
+\bottomrule
+\end{tabular}\par
+{\footnotesize $^{a}$Syntax-based estimate from the five saved risks per brief. It is affected by the exporter defect discussed on page 3. Source: verified six-cohort benchmark summary.}\par
+\end{center}
+
+\sectionline{4. What the first result says, and what it does not}
+The saved PRISM answers contain more explicitly linked failure steps than the single-shot Llama answers: 68.0\% versus 24.8\% of risk slots by the benchmark's syntax test. The paired difference is 43.2 percentage points (95\% bootstrap interval 32.4 to 54.0; Holm-adjusted $p=2.84\times10^{-6}$). PRISM also uses about twice as many brief-specific terms per risk (5.14 versus 2.58). This is evidence that the workflow changed the shape and specificity of the answers. It is not evidence that those answers identify more failures that would actually happen.
+
+The table also prevents an easy ``PRISM wins'' conclusion. Sonnet used the most brief-specific wording (6.14 terms/risk), and it scored higher than PRISM on the report's heuristic falsifiability measure (60.8 versus 54.6 out of 100). Those measures favor some writing styles and are not expert judgments. One Sonnet response had an internal product-ID mismatch. Its first 15 answers were single-product runs; the later 35 were supplied in five-product batches without comparable latency or cost logs. I therefore do not draw a six-system speed or price ranking from this study.
+
+The project also has a small held-out check: on three products with seven documented failures, PRISM matched two and the single-shot baseline matched none. One baseline run became unavailable after a shared budget was exhausted, however, so the 2/7 versus 0/7 number is suggestive rather than a clean paired result.
+\clearpage
+
+% PAGE 3
+\pageheader{What research changed}
+\sectionline{5. Retrieval helped most when the brief was thin}
+The cleanest ablation is PRISM with research versus the same pipeline without it. Both use Llama 3.3 70B. Research reduced inserted fallback slots from 32/250 to 14/250, a 56.3\% relative reduction. The paired reduction was 0.36 slots per product (95\% bootstrap interval 0.18 to 0.54; Holm-adjusted $p=0.00478$). In the ten sparse briefs, padding fell from 11/50 to 3/50 and the saved multi-step estimate rose from 50\% to 66\%.
+
+Across all 50 briefs, the multi-step difference between PRISM with and without research was only 4.8 percentage points (68.0\% versus 63.2\%; Holm-adjusted $p=0.394$). I would describe the evidence as ``research helped fill gaps,'' especially on sparse inputs. I would not claim that retrieval significantly increased multi-step reasoning overall.
+
+\sectionline{6. Looking inside the 35 runs with full traces}
+There is an important measurement problem. The benchmark exporter looked for a field named \texttt{trajectories}; the report contract uses \texttt{failure\_trajectories}. As a result, the exported five-risk JSONs for all 50 PRISM products used fallback wording in their non-padded fields. The 68.0\% result above measures that saved, degraded output with a regex. Full pipeline traces exist only for products 16--50. Reconstructing those outputs with the correct key gives 160/175 genuinely multi-step five-risk slots, or 91.4\%. The two percentages have different samples and different measurement methods. Neither should be silently substituted for the other; products 1--15 cannot be reconstructed without rerunning them.
+
+The traces also show how uneven research quality was. Across 35 products, the system retrieved 136 local analog leads and 58 web pages, while 11 products fetched no page at all. It kept 210 of 579 candidate passages. Only 79 of 376 scenario steps had a passage ID. The exact-quote check marked 30 of 386 claim-passage pairs as supported and 356 as unknown. Audited grounding averaged 2.0\%. There were 37 fetch errors; 28 runs were marked partial but still returned valid five-risk responses. These counts are useful because they distinguish a completed JSON response from a well-supported one.
+
+\sectionline{7. Two civil-infrastructure examples}
+For a heat-pump savings controller, PRISM's trace connected resident overrides with trust and equipment safety. Gemini and Sonnet, however, identified a cold-snap capacity mechanism that PRISM missed when its web retrieval failed. For a public water-quality dashboard, PRISM modeled delayed lab uploads and resident distrust, but the local evidence search also surfaced unrelated consumer products. The system can find plausible institutional chains and still miss the most relevant physical mechanism or retrieve poor analogs. These cases were inspected qualitatively; no licensed engineer scored the full set blindly.
+\clearpage
+
+% PAGE 4
+\pageheader{Trustworthiness and next steps}
+\sectionline{8. Controls that worked}
+I used NIST AI RMF 1.0's Govern, Map, Measure, and Manage functions to structure a safety review \cite{nist}. PRISM has typed records, a hard call/token budget, a public-IP check that blocks private network targets, and clear boundaries around web text so source pages are treated as data. Its critic requires a verbatim quote before labeling a claim supported. The 35 saved research traces survived the 37 fetch errors without replacing missing pages with invented sources. The packaged codebase passed 412 tests. These controls make the run inspectable and more resilient; they do not make its risk judgments correct by themselves.
+
+\sectionline{9. Where I would change the implementation}
+The first priority is the exporter key bug. It changes what users and the benchmark see even when the underlying scenario trace is better. I would fix the lookup, regenerate a separate corrected export, and retain the historical files for comparison. The second priority is evidence handling. A verified web quote can remain labeled \texttt{NEUTRAL}, so the audit does not count it as support; meanwhile, 44.1\% of the local evidence pool comes from connected hardware and IoT products. Keyword search consequently returns irrelevant consumer reviews for civic and software briefs. The fix needs both careful direction labeling after claim verification and domain-aware retrieval before passage selection.
+
+The scenario engine also needs calibration. In 51 of 178 multi-step rollouts, the persona simulator stopped at the first step for low friction-tolerance settings. The benchmark's LATS configuration used one iteration, which gives little opportunity to test whether event order makes sense. In the live disaster-evacuation case, one sequence placed loss of power before a failure to charge the device beforehand. More search iterations and explicit temporal precondition checks would make that failure easier to catch.
+
+\sectionline{10. Conclusion}
+PRISM is useful as a structured way to ask better pre-launch questions. It produced more explicit chains than a same-backbone single prompt and needed fewer padded risks when retrieval was enabled. The evidence is strongest for those observable properties of the saved outputs. The evaluation does not show that PRISM predicts real failures better, and the low grounding rate argues against using its report as an approval decision for safety-critical infrastructure.
+
+My next evaluation would use a blinded civil-engineer panel and an independent judge to rate causal plausibility, source fit, and test quality on all six cohorts, with repeated runs per brief. I would also build a small answer-key set of documented product failures for recall testing. Until then, PRISM should remain a hypothesis generator whose suggestions are reviewed, tested, and revised by people close to the system being built.
+\clearpage
+
+% REFERENCES
+\pageheader{References and reproducibility}
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{prism} PRISM Contributors. \emph{PRISM: Product Risk Identification and Simulation for Markets}. Repository and 50-product evaluation package, 2026. \url{https://github.com/Mrun9/PRISM}. Numerical source: \texttt{evaluation\_package/data/verified\_evaluation\_summary.json}.
+\bibitem{react} S. Yao et al. ``ReAct: Synergizing Reasoning and Acting in Language Models.'' \emph{ICLR}, 2023. \url{https://arxiv.org/abs/2210.03629}.
+\bibitem{lats} A. Zhou et al. ``Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models.'' \emph{ICML}, 2024. \url{https://proceedings.mlr.press/v235/zhou24r.html}.
+\bibitem{reflexion} N. Shinn et al. ``Reflexion: Language Agents with Verbal Reinforcement Learning.'' \emph{NeurIPS}, 2023. \url{https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html}.
+\bibitem{nist} National Institute of Standards and Technology. \emph{Artificial Intelligence Risk Management Framework (AI RMF 1.0)}. NIST AI 100-1, 2023. \url{https://doi.org/10.6028/NIST.AI.100-1}.
+\end{thebibliography}
+
+\vspace{9pt}\textbf{Reproduction.} The project archive \texttt{PRISM\_final\_report\_package.zip} contains the 300 saved cohort responses, 35 intact research traces, benchmark inputs, evaluation scripts, and SHA-256 manifests. The report's tables are drawn from the verified evaluation summary; no benchmark response was regenerated for this revision.
+\end{document}
