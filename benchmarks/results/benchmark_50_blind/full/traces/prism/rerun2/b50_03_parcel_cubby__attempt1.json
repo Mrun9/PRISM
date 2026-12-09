@@ -1,0 +1,1288 @@
+{
+  "product_id": "b50_03_parcel_cubby",
+  "product_name": "Apartment Parcel Cubby",
+  "started_at": "2026-12-09T03:14:44.924541+00:00",
+  "completed_at": "2026-12-09T03:16:16.964413+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "pipeline": "benchmarks.run_benchmark_50.run_prism_research_run",
+    "model": "llama-3.3-70b-instruct",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1",
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot per product",
+    "run_budget": "RunBudget defaults"
+  },
+  "duration_seconds": 91.94720697402954,
+  "web_search_queries": [
+    {
+      "query": "Amazon Locker complaints about pickup timeframes OR UPS Access Point issues with package collection",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "package delivery issues in residential areas OR problems with package pickup services OR apartment package storage complaints",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "pool_queries": [
+    {
+      "query": "Apartment Parcel Cubby Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Apartment Parcel Cubby Couriers will consistently follow the correct procedure for placing parcels in available cubbies.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Apartment Parcel Cubby Residents will trust the security and reliability of the electronically locked cubbies.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Apartment Parcel Cubby Residents will be able to easily understand and use the pickup code system, including those with limited technical proficiency.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    }
+  ],
+  "web_source_urls": [],
+  "web_source_count": 0,
+  "token_usage": {
+    "prompt_tokens": 13548,
+    "completion_tokens": 12000,
+    "total_tokens": 25548,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_03_parcel_cubby\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.\",\n      \"trigger\": \"Validate: Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the parcel delivery system\\\" when testing the assumption \\\"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the parcel delivery system\\\" when testing the assumption \\\"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Courier; event: Fails to deliver parcel to the correct address; observe: Parcel is not received by the resident. 2. Actor: Resident; event: Experiences repeated issues with parcel delivery; observe: Loss of trust in the parcel delivery system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Loss of trust in the parcel delivery system\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.\",\n      \"trigger\": \"Validate: Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.\\\", how many of 10 completed controlled trials exhibit \\\"Resident is unable to collect parcel\\\" when testing the assumption \\\"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.\\\", how many of 10 completed controlled trials exhibit \\\"Resident is unable to collect parcel\\\" when testing the assumption \\\"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Apartment Parcel Cubby system; event: Fails to send notification to resident about parcel arrival; observe: Resident is unaware of parcel arrival. 2. Actor: Resident; event: Experiences difficulty in using the pickup code system; observe: Resident is unable to collect parcel. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Resident is unable to collect parcel\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery\",\n      \"trigger\": \"Validate: Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery\",\n      \"mechanism\": \"Under the supplied scenario \\\"Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery\\\", how many of 10 completed controlled trials exhibit \\\"Resident contacts the building management or courier company to report the issue\\\" when testing the assumption \\\"Couriers will consistently follow the correct procedure for placing parcels in available cubbies.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery\\\", how many of 10 completed controlled trials exhibit \\\"Resident contacts the building management or courier company to report the issue\\\" when testing the assumption \\\"Couriers will consistently follow the correct procedure for placing parcels in available cubbies.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Couriers will consistently follow the correct procedure for placing parcels in available cubbies.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Courier; event: Fails to follow the correct procedure for placing parcels in available cubbies; observe: Parcels are not delivered to the correct cubby or are lost. 2. Actor: Resident; event: Experiences issues with parcel delivery due to courier error; observe: Resident contacts the building management or courier company to report the issue. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Resident contacts the building management or courier company to report the issue\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with u\",\n      \"trigger\": \"Validate: Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with u\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with u\\\", how many of 10 completed controlled trials exhibit \\\"Become even more skeptical of the system's security and reliability\\\" when testing the assumption \\\"Residents will trust the security and reliability of the electronically locked cubbies.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with u\\\", how many of 10 completed controlled trials exhibit \\\"Become even more skeptical of the system's security and reliability\\\" when testing the assumption \\\"Residents will trust the security and reliability of the electronically locked cubbies.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will trust the security and reliability of the electronically locked cubbies.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Residents; event: Have a negative experience with a courier in the past; observe: Lose trust in the delivery process. 2. Actor: Residents; event: Notice any issues with the cubbies, such as difficulty unlocking or signs of tampering; observe: Become even more skeptical of the system's security and reliability. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Become even more skeptical of the system's security and reliability\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frust\",\n      \"trigger\": \"Validate: Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frust\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frust\\\", how many of 10 completed controlled trials exhibit \\\"Seeks assistance from building staff or support team\\\" when testing the assumption \\\"Residents will be able to easily understand and use the pickup code system, including those with limited technical proficiency.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frust\\\", how many of 10 completed controlled trials exhibit \\\"Seeks assistance from building staff or support team\\\" when testing the assumption \\\"Residents will be able to easily understand and use the pickup code system, including those with limited technical proficiency.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will be able to easily understand and use the pickup code system, including those with limited technical proficiency.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident with limited technical proficiency; event: Attempts to use the pickup code system; observe: Becomes frustrated due to difficulty in understanding the system. 2. Actor: Resident with limited technical proficiency; event: Experiences technical issues with the pickup code system; observe: Seeks assistance from building staff or support team. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Seeks assistance from building staff or support team\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_03_parcel_cubby_eb1dc259_h_1",
+        "product_id": "b50_03_parcel_cubby",
+        "category": "USER_BEHAVIOR",
+        "statement": "Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_03_parcel_cubby_feature_1",
+          "b50_03_parcel_cubby_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_03_parcel_cubby_eb1dc259_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_03_parcel_cubby_eb1dc259_h_4",
+        "product_id": "b50_03_parcel_cubby",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "Couriers will consistently follow the correct procedure for placing parcels in available cubbies.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_03_parcel_cubby_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_03_parcel_cubby_eb1dc259_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_03_parcel_cubby_eb1dc259_h_2",
+        "product_id": "b50_03_parcel_cubby",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Residents will trust the security and reliability of the electronically locked cubbies.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_03_parcel_cubby_feature_1",
+          "b50_03_parcel_cubby_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_03_parcel_cubby_eb1dc259_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_03_parcel_cubby_eb1dc259_h_3",
+        "product_id": "b50_03_parcel_cubby",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Residents will be able to easily understand and use the pickup code system, including those with limited technical proficiency.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_03_parcel_cubby_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_03_parcel_cubby_eb1dc259_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Courier",
+            "event": "Fails to deliver parcel to the correct address",
+            "consequence": "Parcel is not received by the resident",
+            "impact": "Resident is unable to collect parcel",
+            "supporting_passage_ids": [
+              "catalog_290ff2946040caab921be6c7"
+            ]
+          },
+          {
+            "actor": "Resident",
+            "event": "Experiences repeated issues with parcel delivery",
+            "consequence": "Loss of trust in the parcel delivery system",
+            "impact": "Resident is less likely to use the Apartment Parcel Cubby",
+            "supporting_passage_ids": [
+              "catalog_290ff2946040caab921be6c7"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_290ff2946040caab921be6c7"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Apartment Parcel Cubby system",
+            "event": "Fails to send notification to resident about parcel arrival",
+            "consequence": "Resident is unaware of parcel arrival",
+            "impact": "Resident does not collect parcel",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Resident",
+            "event": "Experiences difficulty in using the pickup code system",
+            "consequence": "Resident is unable to collect parcel",
+            "impact": "Resident is frustrated with the Apartment Parcel Cubby system",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery issues.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Courier",
+            "event": "Fails to follow the correct procedure for placing parcels in available cubbies",
+            "consequence": "Parcels are not delivered to the correct cubby or are lost",
+            "impact": "Residents do not receive their parcels, leading to frustration and potential churn",
+            "supporting_passage_ids": [
+              "catalog_0a928f6b8f41188ffc9377af"
+            ]
+          },
+          {
+            "actor": "Resident",
+            "event": "Experiences issues with parcel delivery due to courier error",
+            "consequence": "Resident contacts the building management or courier company to report the issue",
+            "impact": "Increased support requests and potential reputational damage to the building or courier company",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_0a928f6b8f41188ffc9377af"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with unreliable couriers.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Residents",
+            "event": "Have a negative experience with a courier in the past",
+            "consequence": "Lose trust in the delivery process",
+            "impact": "Are less likely to trust the security and reliability of the electronically locked cubbies",
+            "supporting_passage_ids": [
+              "catalog_290ff2946040caab921be6c7"
+            ]
+          },
+          {
+            "actor": "Residents",
+            "event": "Notice any issues with the cubbies, such as difficulty unlocking or signs of tampering",
+            "consequence": "Become even more skeptical of the system's security and reliability",
+            "impact": "May choose not to use the cubbies or may express their concerns to others",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_290ff2946040caab921be6c7"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frustration and potential abandonment of the system.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Resident with limited technical proficiency",
+            "event": "Attempts to use the pickup code system",
+            "consequence": "Becomes frustrated due to difficulty in understanding the system",
+            "impact": "Decreased user satisfaction and potential abandonment of the system",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Resident with limited technical proficiency",
+            "event": "Experiences technical issues with the pickup code system",
+            "consequence": "Seeks assistance from building staff or support team",
+            "impact": "Increased support requests and potential operational bottleneck",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_85e0e04786fca8826b402d24"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_03_parcel_cubby_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_1",
+        "title": "Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to deliver parcel to the correct address",
+            "actor": "Courier",
+            "direct_consequence": "Parcel is not received by the resident",
+            "emotional_or_friction_impact": "Resident is unable to collect parcel",
+            "supporting_passage_ids": [
+              "catalog_290ff2946040caab921be6c7"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences repeated issues with parcel delivery",
+            "actor": "Resident",
+            "direct_consequence": "Loss of trust in the parcel delivery system",
+            "emotional_or_friction_impact": "Resident is less likely to use the Apartment Parcel Cubby",
+            "supporting_passage_ids": [
+              "catalog_290ff2946040caab921be6c7"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7635000000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_290ff2946040caab921be6c7"
+        ]
+      },
+      {
+        "id": "b50_03_parcel_cubby_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_1",
+        "title": "Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to send notification to resident about parcel arrival",
+            "actor": "Apartment Parcel Cubby system",
+            "direct_consequence": "Resident is unaware of parcel arrival",
+            "emotional_or_friction_impact": "Resident does not collect parcel",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences difficulty in using the pickup code system",
+            "actor": "Resident",
+            "direct_consequence": "Resident is unable to collect parcel",
+            "emotional_or_friction_impact": "Resident is frustrated with the Apartment Parcel Cubby system",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6879642857142858,
+        "plausibility_score": 0.24046428571428574,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_03_parcel_cubby_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_4",
+        "title": "Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to follow the correct procedure for placing parcels in available cubbies",
+            "actor": "Courier",
+            "direct_consequence": "Parcels are not delivered to the correct cubby or are lost",
+            "emotional_or_friction_impact": "Residents do not receive their parcels, leading to frustration and potential churn",
+            "supporting_passage_ids": [
+              "catalog_0a928f6b8f41188ffc9377af"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences issues with parcel delivery due to courier error",
+            "actor": "Resident",
+            "direct_consequence": "Resident contacts the building management or courier company to report the issue",
+            "emotional_or_friction_impact": "Increased support requests and potential reputational damage to the building or courier company",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.721,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_0a928f6b8f41188ffc9377af"
+        ]
+      },
+      {
+        "id": "b50_03_parcel_cubby_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_2",
+        "title": "Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with u",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Have a negative experience with a courier in the past",
+            "actor": "Residents",
+            "direct_consequence": "Lose trust in the delivery process",
+            "emotional_or_friction_impact": "Are less likely to trust the security and reliability of the electronically locked cubbies",
+            "supporting_passage_ids": [
+              "catalog_290ff2946040caab921be6c7"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Notice any issues with the cubbies, such as difficulty unlocking or signs of tampering",
+            "actor": "Residents",
+            "direct_consequence": "Become even more skeptical of the system's security and reliability",
+            "emotional_or_friction_impact": "May choose not to use the cubbies or may express their concerns to others",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8135,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_290ff2946040caab921be6c7"
+        ]
+      },
+      {
+        "id": "b50_03_parcel_cubby_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_3",
+        "title": "Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frust",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to use the pickup code system",
+            "actor": "Resident with limited technical proficiency",
+            "direct_consequence": "Becomes frustrated due to difficulty in understanding the system",
+            "emotional_or_friction_impact": "Decreased user satisfaction and potential abandonment of the system",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences technical issues with the pickup code system",
+            "actor": "Resident with limited technical proficiency",
+            "direct_consequence": "Seeks assistance from building staff or support team",
+            "emotional_or_friction_impact": "Increased support requests and potential operational bottleneck",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6635,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_85e0e04786fca8826b402d24"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_03_parcel_cubby_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_290ff2946040caab921be6c7",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/moviefigures.co.uk",
+              "title_or_context": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+              "content": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "7d7b38d6bb542d28",
+              "harvested_at": "2026-11-16T14:01:48.920735Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_290ff2946040caab921be6c7"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": []
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_03_parcel_cubby_prism_trajectory_2",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_2",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_2",
+            "detail": "Unknown: Fails to send notification to resident about parcel arrival. Direct consequence: Resident is unaware of parcel arrival; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_2",
+            "detail": "Unknown: Experiences difficulty in using the pickup code system. Direct consequence: Resident is unable to collect parcel; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_03_parcel_cubby_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_0a928f6b8f41188ffc9377af",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/www.seescents.com",
+              "title_or_context": "Trustpilot (www.seescents.com): Got one perfume next day, the other one missing so collected a week later!",
+              "content": "Got one perfume next day, the other one missing so collected a week later! I ordered Two Perfumes (Xerjoff Decas) and (Nishane Wulong Cha), and expected to receive both of them the next day, 13th August Saturday... I got one only and the second one the driver decided not to deliver it saying he \"missed me\" which was rubbish!He messed up everything for me! That experience left me miserable the whole day and throughout the week!... On top of that to add further insult the driver delivered it at a drop off point almost 30min away from my home which was unacceptable!After putting a complain in, the back and forth emails regarding my perfume delivery was of no use which i expected anyway!... As a result i decided to collect the following Saturday 20th August rather than get it returned back to the supplier as indicated in their reply which will only make me wait even longer!.... Already one week delay for the second perfume.This is no fault of See Scents, they offer a first class service and sent it the next day as expected but unfortunately the driver of DPD must've thought it was \"funny\" delivering one parcel and \"holding on to the other one!\" ... I'm not really interested in any excuses for the mishap!This is the second time the DPD has done this, deciding not to deliver the parcel saying \"sorry we missed you\" but with a different supplier... The other time i didn't complain simply because he dropped it off at least at a drop off point 5min away, but this time 30min away!... I collected that second missing perfume a week later!In light of this overall experience though no fault of See Scents, i am unable to give them a praising mark/review which otherwise would have been positive!To their Credit The Team at See Scents have acted on my behalf to resolve the issue after checking out my complaint and have further extended their gratitude by letting me off another £20 on my next purchase due to this inconvenience and distress caused!",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "9178f3ddfa4aa121",
+              "harvested_at": "2026-11-16T14:01:48.914825Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_0a928f6b8f41188ffc9377af"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_3",
+            "detail": "Unknown: Experiences issues with parcel delivery due to courier error. Direct consequence: Resident contacts the building management or courier company to report the issue; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_3",
+            "detail": "Unknown: Fails to follow the correct procedure for placing parcels in available cubbies. Direct consequence: Parcels are not delivered to the correct cubby or are lost; The passage does not mention the correct procedure for placing parcels in available cubbies or the consequences of not following it.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_03_parcel_cubby_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_290ff2946040caab921be6c7",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/moviefigures.co.uk",
+              "title_or_context": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+              "content": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "7d7b38d6bb542d28",
+              "harvested_at": "2026-11-16T14:01:48.920735Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_290ff2946040caab921be6c7"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_4",
+            "detail": "Unknown: Notice any issues with the cubbies, such as difficulty unlocking or signs of tampering. Direct consequence: Become even more skeptical of the system's security and reliability; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_03_parcel_cubby_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_85e0e04786fca8826b402d24",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B002UUTCMU",
+              "title_or_context": "It will break and Logitech doesn't honor warranties",
+              "content": "In the beginning, you will love this remote. But it will break. Guaranteed. We had one stop working, and Logitech replaced it. We dropped the replacement once (just from coffee table to floor, but it's fragile!) and the screen cracked. We were upset that it broke so easily but knew it was damage not covered by warranty, so we didn't submit a claim. We figured we'd just had a freak accident/bad luck, and bought a third one. One day I picked that one up and the screen was whited out. Over the next few days, black started to seep across the screen from one edge. By the time I had to send a picture of the remote to Logitech for our warranty claim, you could see cracks at the edge. That remote was never dropped. My best guess it that I set it down on the side table as though it were a remote, not a Faberge egg. Logitech refuses to honor their warranty. It's like beating your head against a wall. Lots of \"I understand you must be frustrated,\" and no actual help. Not acceptable for a product that costs so much. Mine is not the only review that says this -- please believe it! Unless you have the money to buy a new one every 6 months (the longest that one of our three Harmony Ones has ever lasted), just don't do it.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c3dc842eab267c9e",
+              "harvested_at": "2026-11-16T13:59:41.262873Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_85e0e04786fca8826b402d24"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_5",
+            "detail": "Unknown: Attempts to use the pickup code system. Direct consequence: Becomes frustrated due to difficulty in understanding the system; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_5",
+            "detail": "Unknown: Experiences technical issues with the pickup code system. Direct consequence: Seeks assistance from building staff or support team; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 13548,
+      "completion_tokens": 12000,
+      "evidence_tokens": 3139,
+      "cumulative_evidence_tokens": 3139,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 74.042,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_03_parcel_cubby",
+      "product_name": "Apartment Parcel Cubby",
+      "generated_at": "2026-12-09T03:16:16.952692Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 1/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_03_parcel_cubby_prism_trajectory_1: citation-supported hypothesis; audit level ANECDOTAL. Citations resolve to relevant vulnerability evidence.\nb50_03_parcel_cubby_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fails to send notification to resident about parcel arrival. Direct consequence: Resident is unaware of parcel arrival; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences difficulty in using the pickup code system. Direct consequence: Resident is unable to collect parcel; Cited passage not supplied or step uncited\nb50_03_parcel_cubby_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Experiences issues with parcel delivery due to courier error. Direct consequence: Resident contacts the building management or courier company to report the issue; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fails to follow the correct procedure for placing parcels in available cubbies. Direct consequence: Parcels are not delivered to the correct cubby or are lost; The passage does not mention the correct procedure for placing parcels in available cubbies or the consequences of not following it.\nb50_03_parcel_cubby_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Notice any issues with the cubbies, such as difficulty unlocking or signs of tampering. Direct consequence: Become even more skeptical of the system's security and reliability; Cited passage not supplied or step uncited\nb50_03_parcel_cubby_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Attempts to use the pickup code system. Direct consequence: Becomes frustrated due to difficulty in understanding the system; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences technical issues with the pickup code system. Direct consequence: Seeks assistance from building staff or support team; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_03_parcel_cubby_eb1dc259_h_1",
+          "product_id": "b50_03_parcel_cubby",
+          "category": "USER_BEHAVIOR",
+          "statement": "Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_03_parcel_cubby_feature_1",
+            "b50_03_parcel_cubby_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_03_parcel_cubby_eb1dc259_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_03_parcel_cubby_eb1dc259_h_4",
+          "product_id": "b50_03_parcel_cubby",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "Couriers will consistently follow the correct procedure for placing parcels in available cubbies.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_03_parcel_cubby_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_03_parcel_cubby_eb1dc259_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_03_parcel_cubby_eb1dc259_h_2",
+          "product_id": "b50_03_parcel_cubby",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Residents will trust the security and reliability of the electronically locked cubbies.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_03_parcel_cubby_feature_1",
+            "b50_03_parcel_cubby_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_03_parcel_cubby_eb1dc259_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_03_parcel_cubby_eb1dc259_h_3",
+          "product_id": "b50_03_parcel_cubby",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Residents will be able to easily understand and use the pickup code system, including those with limited technical proficiency.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_03_parcel_cubby_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_03_parcel_cubby_eb1dc259_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_0a928f6b8f41188ffc9377af",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.trustpilot.com/review/www.seescents.com",
+          "title_or_context": "Trustpilot (www.seescents.com): Got one perfume next day, the other one missing so collected a week later!",
+          "content": "Got one perfume next day, the other one missing so collected a week later! I ordered Two Perfumes (Xerjoff Decas) and (Nishane Wulong Cha), and expected to receive both of them the next day, 13th August Saturday... I got one only and the second one the driver decided not to deliver it saying he \"missed me\" which was rubbish!He messed up everything for me! That experience left me miserable the whole day and throughout the week!... On top of that to add further insult the driver delivered it at a drop off point almost 30min away from my home which was unacceptable!After putting a complain in, the back and forth emails regarding my perfume delivery was of no use which i expected anyway!... As a result i decided to collect the following Saturday 20th August rather than get it returned back to the supplier as indicated in their reply which will only make me wait even longer!.... Already one week delay for the second perfume.This is no fault of See Scents, they offer a first class service and sent it the next day as expected but unfortunately the driver of DPD must've thought it was \"funny\" delivering one parcel and \"holding on to the other one!\" ... I'm not really interested in any excuses for the mishap!This is the second time the DPD has done this, deciding not to deliver the parcel saying \"sorry we missed you\" but with a different supplier... The other time i didn't complain simply because he dropped it off at least at a drop off point 5min away, but this time 30min away!... I collected that second missing perfume a week later!In light of this overall experience though no fault of See Scents, i am unable to give them a praising mark/review which otherwise would have been positive!To their Credit The Team at See Scents have acted on my behalf to resolve the issue after checking out my complaint and have further extended their gratitude by letting me off another £20 on my next purchase due to this inconvenience and distress caused!",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "9178f3ddfa4aa121",
+          "harvested_at": "2026-11-16T14:01:48.914825Z"
+        },
+        {
+          "id": "catalog_85e0e04786fca8826b402d24",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B002UUTCMU",
+          "title_or_context": "It will break and Logitech doesn't honor warranties",
+          "content": "In the beginning, you will love this remote. But it will break. Guaranteed. We had one stop working, and Logitech replaced it. We dropped the replacement once (just from coffee table to floor, but it's fragile!) and the screen cracked. We were upset that it broke so easily but knew it was damage not covered by warranty, so we didn't submit a claim. We figured we'd just had a freak accident/bad luck, and bought a third one. One day I picked that one up and the screen was whited out. Over the next few days, black started to seep across the screen from one edge. By the time I had to send a picture of the remote to Logitech for our warranty claim, you could see cracks at the edge. That remote was never dropped. My best guess it that I set it down on the side table as though it were a remote, not a Faberge egg. Logitech refuses to honor their warranty. It's like beating your head against a wall. Lots of \"I understand you must be frustrated,\" and no actual help. Not acceptable for a product that costs so much. Mine is not the only review that says this -- please believe it! Unless you have the money to buy a new one every 6 months (the longest that one of our three Harmony Ones has ever lasted), just don't do it.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c3dc842eab267c9e",
+          "harvested_at": "2026-11-16T13:59:41.262873Z"
+        },
+        {
+          "id": "catalog_290ff2946040caab921be6c7",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.trustpilot.com/review/moviefigures.co.uk",
+          "title_or_context": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+          "content": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "7d7b38d6bb542d28",
+          "harvested_at": "2026-11-16T14:01:48.920735Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_03_parcel_cubby_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_1",
+          "title": "Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to deliver parcel to the correct address",
+              "actor": "Courier",
+              "direct_consequence": "Parcel is not received by the resident",
+              "emotional_or_friction_impact": "Resident is unable to collect parcel",
+              "supporting_passage_ids": [
+                "catalog_290ff2946040caab921be6c7"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences repeated issues with parcel delivery",
+              "actor": "Resident",
+              "direct_consequence": "Loss of trust in the parcel delivery system",
+              "emotional_or_friction_impact": "Resident is less likely to use the Apartment Parcel Cubby",
+              "supporting_passage_ids": [
+                "catalog_290ff2946040caab921be6c7"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7635000000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_290ff2946040caab921be6c7"
+          ]
+        },
+        {
+          "id": "b50_03_parcel_cubby_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_1",
+          "title": "Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to send notification to resident about parcel arrival",
+              "actor": "Apartment Parcel Cubby system",
+              "direct_consequence": "Resident is unaware of parcel arrival",
+              "emotional_or_friction_impact": "Resident does not collect parcel",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences difficulty in using the pickup code system",
+              "actor": "Resident",
+              "direct_consequence": "Resident is unable to collect parcel",
+              "emotional_or_friction_impact": "Resident is frustrated with the Apartment Parcel Cubby system",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6879642857142858,
+          "plausibility_score": 0.24046428571428574,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_03_parcel_cubby_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_4",
+          "title": "Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to follow the correct procedure for placing parcels in available cubbies",
+              "actor": "Courier",
+              "direct_consequence": "Parcels are not delivered to the correct cubby or are lost",
+              "emotional_or_friction_impact": "Residents do not receive their parcels, leading to frustration and potential churn",
+              "supporting_passage_ids": [
+                "catalog_0a928f6b8f41188ffc9377af"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences issues with parcel delivery due to courier error",
+              "actor": "Resident",
+              "direct_consequence": "Resident contacts the building management or courier company to report the issue",
+              "emotional_or_friction_impact": "Increased support requests and potential reputational damage to the building or courier company",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.721,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_0a928f6b8f41188ffc9377af"
+          ]
+        },
+        {
+          "id": "b50_03_parcel_cubby_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_2",
+          "title": "Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with u",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Have a negative experience with a courier in the past",
+              "actor": "Residents",
+              "direct_consequence": "Lose trust in the delivery process",
+              "emotional_or_friction_impact": "Are less likely to trust the security and reliability of the electronically locked cubbies",
+              "supporting_passage_ids": [
+                "catalog_290ff2946040caab921be6c7"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Notice any issues with the cubbies, such as difficulty unlocking or signs of tampering",
+              "actor": "Residents",
+              "direct_consequence": "Become even more skeptical of the system's security and reliability",
+              "emotional_or_friction_impact": "May choose not to use the cubbies or may express their concerns to others",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8135,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_290ff2946040caab921be6c7"
+          ]
+        },
+        {
+          "id": "b50_03_parcel_cubby_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_3",
+          "title": "Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frust",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to use the pickup code system",
+              "actor": "Resident with limited technical proficiency",
+              "direct_consequence": "Becomes frustrated due to difficulty in understanding the system",
+              "emotional_or_friction_impact": "Decreased user satisfaction and potential abandonment of the system",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences technical issues with the pickup code system",
+              "actor": "Resident with limited technical proficiency",
+              "direct_consequence": "Seeks assistance from building staff or support team",
+              "emotional_or_friction_impact": "Increased support requests and potential operational bottleneck",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6635,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_85e0e04786fca8826b402d24"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-0648581de28da4320ae5",
+          "title": "Validate: Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.",
+          "question_to_validate": "Under the supplied scenario \"Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.\", how many of 10 completed controlled trials exhibit \"Loss of trust in the parcel delivery system\" when testing the assumption \"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\"?",
+          "associated_trajectory_id": "b50_03_parcel_cubby_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Loss of trust in the parcel delivery system\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-0648581de28da4320ae5",
+            "target_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_1",
+            "title": "Proposed screening test: Residents may not collect parcels within a reasonable timeframe due to unreliable courier services.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Courier; event: Fails to deliver parcel to the correct address; observe: Parcel is not received by the resident. 2. Actor: Resident; event: Experiences repeated issues with parcel delivery; observe: Loss of trust in the parcel delivery system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Loss of trust in the parcel delivery system\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Loss of trust in the parcel delivery system\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-0d6518f274dd31a20f4a",
+          "title": "Validate: Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.",
+          "question_to_validate": "Under the supplied scenario \"Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.\", how many of 10 completed controlled trials exhibit \"Resident is unable to collect parcel\" when testing the assumption \"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\"?",
+          "associated_trajectory_id": "b50_03_parcel_cubby_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Resident is unable to collect parcel\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-0d6518f274dd31a20f4a",
+            "target_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_1",
+            "title": "Proposed screening test: Residents may not check their pickup codes due to poor communication from the courier or Apartment Parcel Cubby system.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Apartment Parcel Cubby system; event: Fails to send notification to resident about parcel arrival; observe: Resident is unaware of parcel arrival. 2. Actor: Resident; event: Experiences difficulty in using the pickup code system; observe: Resident is unable to collect parcel. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Resident is unable to collect parcel\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Resident is unable to collect parcel\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-25ab6656fa88c2ce5128",
+          "title": "Validate: Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery",
+          "question_to_validate": "Under the supplied scenario \"Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery\", how many of 10 completed controlled trials exhibit \"Resident contacts the building management or courier company to report the issue\" when testing the assumption \"Couriers will consistently follow the correct procedure for placing parcels in available cubbies.\"?",
+          "associated_trajectory_id": "b50_03_parcel_cubby_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Resident contacts the building management or courier company to report the issue\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-25ab6656fa88c2ce5128",
+            "target_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_4",
+            "title": "Proposed screening test: Couriers may not consistently follow the correct procedure for placing parcels in available cubbies, leading to delivery",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Couriers will consistently follow the correct procedure for placing parcels in available cubbies.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Courier; event: Fails to follow the correct procedure for placing parcels in available cubbies; observe: Parcels are not delivered to the correct cubby or are lost. 2. Actor: Resident; event: Experiences issues with parcel delivery due to courier error; observe: Resident contacts the building management or courier company to report the issue. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Resident contacts the building management or courier company to report the issue\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Resident contacts the building management or courier company to report the issue\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-2f7f059f06fd005fb45d",
+          "title": "Validate: Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with u",
+          "question_to_validate": "Under the supplied scenario \"Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with u\", how many of 10 completed controlled trials exhibit \"Become even more skeptical of the system's security and reliability\" when testing the assumption \"Residents will trust the security and reliability of the electronically locked cubbies.\"?",
+          "associated_trajectory_id": "b50_03_parcel_cubby_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Become even more skeptical of the system's security and reliability\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-2f7f059f06fd005fb45d",
+            "target_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_2",
+            "title": "Proposed screening test: Residents may not trust the security and reliability of the electronically locked cubbies due to past experiences with u",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will trust the security and reliability of the electronically locked cubbies.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Residents; event: Have a negative experience with a courier in the past; observe: Lose trust in the delivery process. 2. Actor: Residents; event: Notice any issues with the cubbies, such as difficulty unlocking or signs of tampering; observe: Become even more skeptical of the system's security and reliability. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Become even more skeptical of the system's security and reliability\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Become even more skeptical of the system's security and reliability\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-d399c4f1c6ac8b50e5e3",
+          "title": "Validate: Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frust",
+          "question_to_validate": "Under the supplied scenario \"Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frust\", how many of 10 completed controlled trials exhibit \"Seeks assistance from building staff or support team\" when testing the assumption \"Residents will be able to easily understand and use the pickup code system, including those with limited technical proficiency.\"?",
+          "associated_trajectory_id": "b50_03_parcel_cubby_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Seeks assistance from building staff or support team\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-d399c4f1c6ac8b50e5e3",
+            "target_assumption_id": "asm_b50_03_parcel_cubby_eb1dc259_h_3",
+            "title": "Proposed screening test: Residents with limited technical proficiency may struggle to understand and use the pickup code system, leading to frust",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will be able to easily understand and use the pickup code system, including those with limited technical proficiency.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident with limited technical proficiency; event: Attempts to use the pickup code system; observe: Becomes frustrated due to difficulty in understanding the system. 2. Actor: Resident with limited technical proficiency; event: Experiences technical issues with the pickup code system; observe: Seeks assistance from building staff or support team. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Seeks assistance from building staff or support team\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Seeks assistance from building staff or support team\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_1",
+          "citation_supported": true
+        },
+        {
+          "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_5",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.2
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_290ff2946040caab921be6c7",
+        "source_url": "https://www.trustpilot.com/review/moviefigures.co.uk",
+        "title": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+        "exact_text": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+        "content_hash": "f592ce59208e6bc3541fa8dac00271cc0a819feb9aeeda057bf41891afd1edbf",
+        "fetched_at": "2026-12-09T03:15:14.942900Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_0a928f6b8f41188ffc9377af",
+        "source_url": "https://www.trustpilot.com/review/www.seescents.com",
+        "title": "Trustpilot (www.seescents.com): Got one perfume next day, the other one missing so collected a week later!",
+        "exact_text": "Got one perfume next day, the other one missing so collected a week later! I ordered Two Perfumes (Xerjoff Decas) and (Nishane Wulong Cha), and expected to receive both of them the next day, 13th August Saturday... I got one only and the second one the driver decided not to deliver it saying he \"missed me\" which was rubbish!He messed up everything for me! That experience left me miserable the whole day and throughout the week!... On top of that to add further insult the driver delivered it at a drop off point almost 30min away from my home which was unacceptable!After putting a complain in, the back and forth emails regarding my perfume delivery was of no use which i expected anyway!... As a result i decided to collect the following Saturday 20th August rather than get it returned back to the supplier as indicated in their reply which will only make me wait even longer!.... Already one week delay for the second perfume.This is no fault of See Scents, they offer a first class service and sent it the next day as expected but unfortunately the driver of DPD must've thought it was \"funny\" delivering one parcel and \"holding on to the other one!\" ... I'm not really interested in any excuses for the mishap!This is the second time the DPD has done this, deciding not to deliver the parcel saying \"sorry we missed you\" but with a different supplier... The other time i didn't complain simply because he dropped it off at least at a drop off point 5min away, but this time 30min away!... I collected that second missing perfume a week later!In light of this overall experience though no fault of See Scents, i am unable to give them a praising mark/review which otherwise would have been positive!To their Credit The Team at See Scents have acted on my behalf to resolve the issue after checking out my complaint and have further extended their gratitude by letting me off another £20 on my next purchase due to this inconvenience and distress caused!",
+        "content_hash": "8cf6c3c6a2d2e89480582242411ff2241048bb4e8f95d8c25e6959a297189434",
+        "fetched_at": "2026-12-09T03:15:29.071748Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_290ff2946040caab921be6c7",
+        "source_url": "https://www.trustpilot.com/review/moviefigures.co.uk",
+        "title": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+        "exact_text": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+        "content_hash": "f592ce59208e6bc3541fa8dac00271cc0a819feb9aeeda057bf41891afd1edbf",
+        "fetched_at": "2026-12-09T03:15:41.007606Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_85e0e04786fca8826b402d24",
+        "source_url": "https://www.amazon.com/dp/B002UUTCMU",
+        "title": "It will break and Logitech doesn't honor warranties",
+        "exact_text": "In the beginning, you will love this remote. But it will break. Guaranteed. We had one stop working, and Logitech replaced it. We dropped the replacement once (just from coffee table to floor, but it's fragile!) and the screen cracked. We were upset that it broke so easily but knew it was damage not covered by warranty, so we didn't submit a claim. We figured we'd just had a freak accident/bad luck, and bought a third one. One day I picked that one up and the screen was whited out. Over the next few days, black started to seep across the screen from one edge. By the time I had to send a picture of the remote to Logitech for our warranty claim, you could see cracks at the edge. That remote was never dropped. My best guess it that I set it down on the side table as though it were a remote, not a Faberge egg. Logitech refuses to honor their warranty. It's like beating your head against a wall. Lots of \"I understand you must be frustrated,\" and no actual help. Not acceptable for a product that costs so much. Mine is not the only review that says this -- please believe it! Unless you have the money to buy a new one every 6 months (the longest that one of our three Harmony Ones has ever lasted), just don't do it.",
+        "content_hash": "bf3263bc7242cc92db1d9f9bfc7960be90d8084be338d8692a04580099796b1c",
+        "fetched_at": "2026-12-09T03:15:50.875129Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fails to send notification to resident about parcel arrival. Direct consequence: Resident is unaware of parcel arrival",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Experiences difficulty in using the pickup code system. Direct consequence: Resident is unable to collect parcel",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Experiences issues with parcel delivery due to courier error. Direct consequence: Resident contacts the building management or courier company to report the issue",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Notice any issues with the cubbies, such as difficulty unlocking or signs of tampering. Direct consequence: Become even more skeptical of the system's security and reliability",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Attempts to use the pickup code system. Direct consequence: Becomes frustrated due to difficulty in understanding the system",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Experiences technical issues with the pickup code system. Direct consequence: Seeks assistance from building staff or support team",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Fails to deliver parcel to the correct address. Direct consequence: Parcel is not received by the resident",
+        "passage_id": "catalog_290ff2946040caab921be6c7",
+        "verdict": "Supported",
+        "supporting_quote": "Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.",
+        "rationale": "The passage explicitly states that Parcelforce does not deliver to the correct address, which supports the claim."
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Experiences repeated issues with parcel delivery. Direct consequence: Loss of trust in the parcel delivery system",
+        "passage_id": "catalog_290ff2946040caab921be6c7",
+        "verdict": "Supported",
+        "supporting_quote": "I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.",
+        "rationale": "The passage mentions repeated delivery issues, which supports the claim of experiencing repeated issues with parcel delivery."
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Fails to follow the correct procedure for placing parcels in available cubbies. Direct consequence: Parcels are not delivered to the correct cubby or are lost",
+        "passage_id": "catalog_0a928f6b8f41188ffc9377af",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention the correct procedure for placing parcels in available cubbies or the consequences of not following it."
+      },
+      {
+        "trajectory_id": "b50_03_parcel_cubby_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Have a negative experience with a courier in the past. Direct consequence: Lose trust in the delivery process",
+        "passage_id": "catalog_290ff2946040caab921be6c7",
+        "verdict": "Supported",
+        "supporting_quote": "I won’t use the company again and until the get a decent courier my advice would be to avoid them",
+        "rationale": "The passage mentions a negative experience with a courier and the consequence of losing trust in the delivery process."
+      }
+    ],
+    "claim_support_rate": 0.3,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Apartment Parcel Cubby Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Apartment Parcel Cubby Couriers will consistently follow the correct procedure for placing parcels in available cubbies.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Apartment Parcel Cubby Residents will trust the security and reliability of the electronically locked cubbies.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Apartment Parcel Cubby Residents will be able to easily understand and use the pickup code system, including those with limited technical proficiency.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_290ff2946040caab921be6c7",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.trustpilot.com/review/moviefigures.co.uk",
+        "title_or_context": "Trustpilot (moviefigures.co.uk): Really poor service, make excuses for their courier",
+        "content": "Really poor service, make excuses for their courier The seller is a very friendly person (hence the second star), sadly their let down every time by a dreadful courier, Parcelforce.I have over 200 figures, only bought 3 from Movie Figures and had delivery issues each time.Parcelforce don’t deliver to the delivery address, they’ll sneak up and slip a card through the letter box though.Once again, even given the lockdown, Parcelforce claimed to have left the package at a post office, Movie Figures claimed it was still on the driver’s van!After a week of being messed around I asked for a refund, never got one they insisted I wait for delivery. When it finally arrived Parcelforce had clearly been playing football with it and obviously it was damaged. Now Movie Figures want it return to refund, remember after they refused to issue one after a week of failed delivery.I won’t use the company again and until the get a decent courier my advice would be to avoid them, their more expensive than their competitors anyway.Dreadful service with a joke of a courier!Response to reply from seller.This is an accurate review and reflective of events. You were asked to provide a refund after failed delivery and refused, preferring to back your courier’s bad behaviour. During our phone call today you even stated no refund until return receipt, which I could not have satisfied as you hadn’t delivered it at that time.What reviews I post is my choice, check amazon where I have posted numerous positive reviews. If you wish to make this personal I will publish the entire affair; emails, PayPal responses into the public domain. Don’t cast defamatory comments about my character.Negative reviews, by their very nature are more likely to be posted as satisfied customers often don’t bother!You had a week to resolve poor service by a courier you selected. When the goods finally turned up they were damaged. You were paid a not insubstantial sum of money for an item for a collectible item, which final turned up in poor condition.  Those are the facts!And as a result of your attempt to cast me in such a bad light you have lost another star off my review. You know I’m a prolific collector, sourcing items from all over the globe. I run and belong to numerous groups, forums and blogs. I’d be happy to share this experience and your Trustpilot response there.Thank you for continuing to demonstrate how you conduct business, for vindicating me and justifying me feedback.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "7d7b38d6bb542d28",
+        "harvested_at": "2026-11-16T14:01:48.920735Z"
+      },
+      {
+        "id": "catalog_0a928f6b8f41188ffc9377af",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.trustpilot.com/review/www.seescents.com",
+        "title_or_context": "Trustpilot (www.seescents.com): Got one perfume next day, the other one missing so collected a week later!",
+        "content": "Got one perfume next day, the other one missing so collected a week later! I ordered Two Perfumes (Xerjoff Decas) and (Nishane Wulong Cha), and expected to receive both of them the next day, 13th August Saturday... I got one only and the second one the driver decided not to deliver it saying he \"missed me\" which was rubbish!He messed up everything for me! That experience left me miserable the whole day and throughout the week!... On top of that to add further insult the driver delivered it at a drop off point almost 30min away from my home which was unacceptable!After putting a complain in, the back and forth emails regarding my perfume delivery was of no use which i expected anyway!... As a result i decided to collect the following Saturday 20th August rather than get it returned back to the supplier as indicated in their reply which will only make me wait even longer!.... Already one week delay for the second perfume.This is no fault of See Scents, they offer a first class service and sent it the next day as expected but unfortunately the driver of DPD must've thought it was \"funny\" delivering one parcel and \"holding on to the other one!\" ... I'm not really interested in any excuses for the mishap!This is the second time the DPD has done this, deciding not to deliver the parcel saying \"sorry we missed you\" but with a different supplier... The other time i didn't complain simply because he dropped it off at least at a drop off point 5min away, but this time 30min away!... I collected that second missing perfume a week later!In light of this overall experience though no fault of See Scents, i am unable to give them a praising mark/review which otherwise would have been positive!To their Credit The Team at See Scents have acted on my behalf to resolve the issue after checking out my complaint and have further extended their gratitude by letting me off another £20 on my next purchase due to this inconvenience and distress caused!",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "9178f3ddfa4aa121",
+        "harvested_at": "2026-11-16T14:01:48.914825Z"
+      },
+      {
+        "id": "catalog_85e0e04786fca8826b402d24",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B002UUTCMU",
+        "title_or_context": "It will break and Logitech doesn't honor warranties",
+        "content": "In the beginning, you will love this remote. But it will break. Guaranteed. We had one stop working, and Logitech replaced it. We dropped the replacement once (just from coffee table to floor, but it's fragile!) and the screen cracked. We were upset that it broke so easily but knew it was damage not covered by warranty, so we didn't submit a claim. We figured we'd just had a freak accident/bad luck, and bought a third one. One day I picked that one up and the screen was whited out. Over the next few days, black started to seep across the screen from one edge. By the time I had to send a picture of the remote to Logitech for our warranty claim, you could see cracks at the edge. That remote was never dropped. My best guess it that I set it down on the side table as though it were a remote, not a Faberge egg. Logitech refuses to honor their warranty. It's like beating your head against a wall. Lots of \"I understand you must be frustrated,\" and no actual help. Not acceptable for a product that costs so much. Mine is not the only review that says this -- please believe it! Unless you have the money to buy a new one every 6 months (the longest that one of our three Harmony Ones has ever lasted), just don't do it.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c3dc842eab267c9e",
+        "harvested_at": "2026-11-16T13:59:41.262873Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "Amazon Locker complaints about pickup timeframes OR UPS Access Point issues with package collection",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Residents will consistently check their pickup codes and collect parcels within a reasonable timeframe. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "package delivery issues in residential areas OR problems with package pickup services OR apartment package storage complaints",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201910770",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      },
+      {
+        "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=TgZzjyXG90gjWBvZvp",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

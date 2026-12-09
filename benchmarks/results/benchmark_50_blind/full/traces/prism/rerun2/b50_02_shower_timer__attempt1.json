@@ -1,0 +1,1882 @@
+{
+  "product_id": "b50_02_shower_timer",
+  "product_name": "Shared Shower Timer",
+  "started_at": "2026-12-09T03:12:53.476847+00:00",
+  "completed_at": "2026-12-09T03:14:44.825073+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "pipeline": "benchmarks.run_benchmark_50.run_prism_research_run",
+    "model": "llama-3.3-70b-instruct",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1",
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot per product",
+    "run_budget": "RunBudget defaults"
+  },
+  "duration_seconds": 111.02401614189148,
+  "web_search_queries": [
+    {
+      "query": "apartment complex hot water shortage complaints OR dormitory low water pressure issues",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "apartment resident complaints about hot water supply OR dorm shower cold water issues",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "pool_queries": [
+    {
+      "query": "Shared Shower Timer The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Shared Shower Timer The central boiler can supply hot water at a consistent temperature and pressure to support the allocated shower times.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Shared Shower Timer Residents will adjust their shower duration based on the displayed countdown timer.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Shared Shower Timer The shower timer can handle concurrent showers without interfering with each other's countdowns or hot water allocations.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Shared Shower Timer Residents will trust the accuracy of the countdown display and the fairness of the allocated hot-water time.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Shared Shower Timer Residents will be able to easily understand and use the wall-mounted display without requiring extensive instructions or technical support.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    }
+  ],
+  "web_source_urls": [],
+  "web_source_count": 0,
+  "token_usage": {
+    "prompt_tokens": 20151,
+    "completion_tokens": 18000,
+    "total_tokens": 38151,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_02_shower_timer\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently\",\n      \"trigger\": \"Validate: The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently\",\n      \"mechanism\": \"Under the supplied scenario \\\"The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently\\\", how many of 10 completed controlled trials exhibit \\\"Management must investigate and address the issue\\\" when testing the assumption \\\"The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently\\\", how many of 10 completed controlled trials exhibit \\\"Management must investigate and address the issue\\\" when testing the assumption \\\"The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Apartment residents; event: Multiple residents take showers at the same time; observe: The hot water infrastructure is overwhelmed. 2. Actor: The building's plumbing system; event: The system fails to provide sufficient hot water; observe: Residents experience cold or lukewarm showers. 3. Actor: The building management; event: Complaints from residents about the shower temperature; observe: Management must investigate and address the issue. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Management must investigate and address the issue\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower ti\",\n      \"trigger\": \"Validate: The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower ti\",\n      \"mechanism\": \"Under the supplied scenario \\\"The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower ti\\\", how many of 10 completed controlled trials exhibit \\\"Frustration and dissatisfaction\\\" when testing the assumption \\\"The central boiler can supply hot water at a consistent temperature and pressure to support the allocated shower times.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower ti\\\", how many of 10 completed controlled trials exhibit \\\"Frustration and dissatisfaction\\\" when testing the assumption \\\"The central boiler can supply hot water at a consistent temperature and pressure to support the allocated shower times.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The central boiler can supply hot water at a consistent temperature and pressure to support the allocated shower times.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Central boiler; event: Fails to maintain consistent temperature and pressure; observe: Inconsistent hot water supply. 2. Actor: Apartment residents; event: Experience inconsistent shower times; observe: Frustration and dissatisfaction. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Frustration and dissatisfaction\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Residents may not adjust their shower duration based on the displayed countdown timer.\",\n      \"trigger\": \"Validate: Residents may not adjust their shower duration based on the displayed countdown timer.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Residents may not adjust their shower duration based on the displayed countdown timer.\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the product\\\" when testing the assumption \\\"Residents will adjust their shower duration based on the displayed countdown timer.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Residents may not adjust their shower duration based on the displayed countdown timer.\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the product\\\" when testing the assumption \\\"Residents will adjust their shower duration based on the displayed countdown timer.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will adjust their shower duration based on the displayed countdown timer.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Apartment resident; event: Ignores the countdown timer; observe: Continues to take long showers. 2. Actor: Apartment resident; event: Finds the timer annoying or intrusive; observe: Becomes frustrated with the product. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Becomes frustrated with the product\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: The countdown timer may not be effective in encouraging shorter showers.\",\n      \"trigger\": \"Validate: The countdown timer may not be effective in encouraging shorter showers.\",\n      \"mechanism\": \"Under the supplied scenario \\\"The countdown timer may not be effective in encouraging shorter showers.\\\", how many of 10 completed controlled trials exhibit \\\"Feels frustrated or embarrassed by the timer\\\" when testing the assumption \\\"Residents will adjust their shower duration based on the displayed countdown timer.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The countdown timer may not be effective in encouraging shorter showers.\\\", how many of 10 completed controlled trials exhibit \\\"Feels frustrated or embarrassed by the timer\\\" when testing the assumption \\\"Residents will adjust their shower duration based on the displayed countdown timer.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Residents will adjust their shower duration based on the displayed countdown timer.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Product designer; event: Designed a timer that does not account for individual showering habits; observe: Timer is not effective in reducing shower time. 2. Actor: Apartment resident; event: Has a medical condition that requires longer showers; observe: Feels frustrated or embarrassed by the timer. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Feels frustrated or embarrassed by the timer\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allo\",\n      \"trigger\": \"Validate: The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allo\",\n      \"mechanism\": \"Under the supplied scenario \\\"The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allo\\\", how many of 10 completed controlled trials exhibit \\\"The timer's display shows incorrect remaining hot-water time\\\" when testing the assumption \\\"The shower timer can handle concurrent showers without interfering with each other's countdowns or hot water allocations.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allo\\\", how many of 10 completed controlled trials exhibit \\\"The timer's display shows incorrect remaining hot-water time\\\" when testing the assumption \\\"The shower timer can handle concurrent showers without interfering with each other's countdowns or hot water allocations.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The shower timer can handle concurrent showers without interfering with each other's countdowns or hot water allocations.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Multiple apartment residents; event: Taking showers at the same time; observe: The shower timer's countdowns become desynchronized or inaccurate. 2. Actor: The shower timer's software; event: Failing to account for concurrent showers; observe: The timer's display shows incorrect remaining hot-water time. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"The timer's display shows incorrect remaining hot-water time\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_02_shower_timer_9a505687_s_3",
+        "product_id": "b50_02_shower_timer",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Building dashboard"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_02_shower_timer_9a505687_s_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_02_shower_timer_9a505687_s_1",
+        "product_id": "b50_02_shower_timer",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The central boiler can supply hot water at a consistent temperature and pressure to support the allocated shower times.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Building dashboard",
+          "Countdown display"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_02_shower_timer_9a505687_s_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_02_shower_timer_9a505687_h_1",
+        "product_id": "b50_02_shower_timer",
+        "category": "USER_BEHAVIOR",
+        "statement": "Residents will adjust their shower duration based on the displayed countdown timer.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_02_shower_timer_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_02_shower_timer_9a505687_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_02_shower_timer_9a505687_s_2",
+        "product_id": "b50_02_shower_timer",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "The shower timer can handle concurrent showers without interfering with each other's countdowns or hot water allocations.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Countdown display"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_02_shower_timer_9a505687_s_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_02_shower_timer_9a505687_h_2",
+        "product_id": "b50_02_shower_timer",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Residents will trust the accuracy of the countdown display and the fairness of the allocated hot-water time.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_02_shower_timer_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_02_shower_timer_9a505687_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_02_shower_timer_9a505687_h_3",
+        "product_id": "b50_02_shower_timer",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Residents will be able to easily understand and use the wall-mounted display without requiring extensive instructions or technical support.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_02_shower_timer_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_02_shower_timer_9a505687_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently with the allocated hot-water times.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Apartment residents",
+            "event": "Multiple residents take showers at the same time",
+            "consequence": "The hot water infrastructure is overwhelmed",
+            "impact": "Reduced water pressure and temperature",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "The building's plumbing system",
+            "event": "The system fails to provide sufficient hot water",
+            "consequence": "Residents experience cold or lukewarm showers",
+            "impact": "Decreased resident satisfaction",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "The building management",
+            "event": "Complaints from residents about the shower temperature",
+            "consequence": "Management must investigate and address the issue",
+            "impact": "Increased maintenance and repair costs",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_6a02f7411f843fb1554abca0"
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK"
+      },
+      {
+        "statement": "The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower times.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Central boiler",
+            "event": "Fails to maintain consistent temperature and pressure",
+            "consequence": "Inconsistent hot water supply",
+            "impact": "Affected shower times",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Apartment residents",
+            "event": "Experience inconsistent shower times",
+            "consequence": "Frustration and dissatisfaction",
+            "impact": "Negative impact on user experience",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_af8366360a2ac72f46a00c66"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Residents may not adjust their shower duration based on the displayed countdown timer.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Apartment resident",
+            "event": "Ignores the countdown timer",
+            "consequence": "Continues to take long showers",
+            "impact": "Hot water supply is depleted quickly",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Apartment resident",
+            "event": "Finds the timer annoying or intrusive",
+            "consequence": "Becomes frustrated with the product",
+            "impact": "Negative reviews and word-of-mouth",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_796dbc4d97c03528d19f20df"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The countdown timer may not be effective in encouraging shorter showers.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Product designer",
+            "event": "Designed a timer that does not account for individual showering habits",
+            "consequence": "Timer is not effective in reducing shower time",
+            "impact": "Product fails to achieve its intended purpose",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Apartment resident",
+            "event": "Has a medical condition that requires longer showers",
+            "consequence": "Feels frustrated or embarrassed by the timer",
+            "impact": "Negative experience with the product",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_796dbc4d97c03528d19f20df"
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      },
+      {
+        "statement": "The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allocations.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Multiple apartment residents",
+            "event": "Taking showers at the same time",
+            "consequence": "The shower timer's countdowns become desynchronized or inaccurate",
+            "impact": "Residents may not receive accurate feedback on their water usage, potentially leading to longer showers and increased water consumption",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "The shower timer's software",
+            "event": "Failing to account for concurrent showers",
+            "consequence": "The timer's display shows incorrect remaining hot-water time",
+            "impact": "Residents may be misled into taking longer or shorter showers than intended, affecting their trust in the product",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_3c67afbd7ea24d6c278b3fb9"
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      },
+      {
+        "statement": "Residents may not trust the accuracy of the countdown display and the fairness of the allocated hot-water time due to potential technical issues or perceived unfairness.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Resident",
+            "event": "Notices incorrect or inconsistent hot-water time allocation",
+            "consequence": "Loses trust in the Shared Shower Timer system",
+            "impact": "Decreased user satisfaction and potential resistance to using the system",
+            "supporting_passage_ids": [
+              "catalog_af70b8a7f285eb3bc5bb3c7f"
+            ]
+          },
+          {
+            "actor": "Resident",
+            "event": "Experiences technical issues with the countdown display, such as incorrect time or date",
+            "consequence": "Questions the reliability and accuracy of the system",
+            "impact": "Further erosion of trust and potential disuse of the system",
+            "supporting_passage_ids": [
+              "catalog_af70b8a7f285eb3bc5bb3c7f"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_af70b8a7f285eb3bc5bb3c7f"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Residents may struggle to understand and use the wall-mounted display, leading to frustration and decreased adoption.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Apartment resident",
+            "event": "Encounters the wall-mounted display for the first time",
+            "consequence": "May not understand how to use the display without instructions",
+            "impact": "Frustration and decreased adoption",
+            "supporting_passage_ids": [
+              "catalog_62f11f3051146d8a34bd537b"
+            ]
+          },
+          {
+            "actor": "Apartment resident",
+            "event": "Tries to use the display without instructions",
+            "consequence": "May not be able to navigate the features and settings",
+            "impact": "Increased frustration and potential abandonment of the product",
+            "supporting_passage_ids": [
+              "catalog_62f11f3051146d8a34bd537b"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_62f11f3051146d8a34bd537b"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_02_shower_timer_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_s_3",
+        "title": "The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Multiple residents take showers at the same time",
+            "actor": "Apartment residents",
+            "direct_consequence": "The hot water infrastructure is overwhelmed",
+            "emotional_or_friction_impact": "Reduced water pressure and temperature",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "The system fails to provide sufficient hot water",
+            "actor": "The building's plumbing system",
+            "direct_consequence": "Residents experience cold or lukewarm showers",
+            "emotional_or_friction_impact": "Decreased resident satisfaction",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "Complaints from residents about the shower temperature",
+            "actor": "The building management",
+            "direct_consequence": "Management must investigate and address the issue",
+            "emotional_or_friction_impact": "Increased maintenance and repair costs",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+        "severity": 0.76065,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_6a02f7411f843fb1554abca0"
+        ]
+      },
+      {
+        "id": "b50_02_shower_timer_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_s_1",
+        "title": "The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower ti",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to maintain consistent temperature and pressure",
+            "actor": "Central boiler",
+            "direct_consequence": "Inconsistent hot water supply",
+            "emotional_or_friction_impact": "Affected shower times",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experience inconsistent shower times",
+            "actor": "Apartment residents",
+            "direct_consequence": "Frustration and dissatisfaction",
+            "emotional_or_friction_impact": "Negative impact on user experience",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6765000000000001,
+        "plausibility_score": 0.42700000000000005,
+        "supporting_evidence_ids": [
+          "catalog_af8366360a2ac72f46a00c66"
+        ]
+      },
+      {
+        "id": "b50_02_shower_timer_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_h_1",
+        "title": "Residents may not adjust their shower duration based on the displayed countdown timer.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Ignores the countdown timer",
+            "actor": "Apartment resident",
+            "direct_consequence": "Continues to take long showers",
+            "emotional_or_friction_impact": "Hot water supply is depleted quickly",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Finds the timer annoying or intrusive",
+            "actor": "Apartment resident",
+            "direct_consequence": "Becomes frustrated with the product",
+            "emotional_or_friction_impact": "Negative reviews and word-of-mouth",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.64425,
+        "plausibility_score": 0.39475000000000005,
+        "supporting_evidence_ids": [
+          "catalog_796dbc4d97c03528d19f20df"
+        ]
+      },
+      {
+        "id": "b50_02_shower_timer_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_h_1",
+        "title": "The countdown timer may not be effective in encouraging shorter showers.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Designed a timer that does not account for individual showering habits",
+            "actor": "Product designer",
+            "direct_consequence": "Timer is not effective in reducing shower time",
+            "emotional_or_friction_impact": "Product fails to achieve its intended purpose",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Has a medical condition that requires longer showers",
+            "actor": "Apartment resident",
+            "direct_consequence": "Feels frustrated or embarrassed by the timer",
+            "emotional_or_friction_impact": "Negative experience with the product",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.7242500000000001,
+        "plausibility_score": 0.45276250000000007,
+        "supporting_evidence_ids": [
+          "catalog_796dbc4d97c03528d19f20df"
+        ]
+      },
+      {
+        "id": "b50_02_shower_timer_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_s_2",
+        "title": "The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allo",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Taking showers at the same time",
+            "actor": "Multiple apartment residents",
+            "direct_consequence": "The shower timer's countdowns become desynchronized or inaccurate",
+            "emotional_or_friction_impact": "Residents may not receive accurate feedback on their water usage, potentially leading to longer showers and increased water consumption",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Failing to account for concurrent showers",
+            "actor": "The shower timer's software",
+            "direct_consequence": "The timer's display shows incorrect remaining hot-water time",
+            "emotional_or_friction_impact": "Residents may be misled into taking longer or shorter showers than intended, affecting their trust in the product",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.67425,
+        "plausibility_score": 0.45276250000000007,
+        "supporting_evidence_ids": [
+          "catalog_3c67afbd7ea24d6c278b3fb9"
+        ]
+      },
+      {
+        "id": "b50_02_shower_timer_prism_trajectory_6",
+        "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_h_2",
+        "title": "Residents may not trust the accuracy of the countdown display and the fairness of the allocated hot-water time due to po",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Notices incorrect or inconsistent hot-water time allocation",
+            "actor": "Resident",
+            "direct_consequence": "Loses trust in the Shared Shower Timer system",
+            "emotional_or_friction_impact": "Decreased user satisfaction and potential resistance to using the system",
+            "supporting_passage_ids": [
+              "catalog_af70b8a7f285eb3bc5bb3c7f"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences technical issues with the countdown display, such as incorrect time or date",
+            "actor": "Resident",
+            "direct_consequence": "Questions the reliability and accuracy of the system",
+            "emotional_or_friction_impact": "Further erosion of trust and potential disuse of the system",
+            "supporting_passage_ids": [
+              "catalog_af70b8a7f285eb3bc5bb3c7f"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.72575,
+        "plausibility_score": 0.42625,
+        "supporting_evidence_ids": [
+          "catalog_af70b8a7f285eb3bc5bb3c7f"
+        ]
+      },
+      {
+        "id": "b50_02_shower_timer_prism_trajectory_7",
+        "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_h_3",
+        "title": "Residents may struggle to understand and use the wall-mounted display, leading to frustration and decreased adoption.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Encounters the wall-mounted display for the first time",
+            "actor": "Apartment resident",
+            "direct_consequence": "May not understand how to use the display without instructions",
+            "emotional_or_friction_impact": "Frustration and decreased adoption",
+            "supporting_passage_ids": [
+              "catalog_62f11f3051146d8a34bd537b"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to use the display without instructions",
+            "actor": "Apartment resident",
+            "direct_consequence": "May not be able to navigate the features and settings",
+            "emotional_or_friction_impact": "Increased frustration and potential abandonment of the product",
+            "supporting_passage_ids": [
+              "catalog_62f11f3051146d8a34bd537b"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.61625,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_62f11f3051146d8a34bd537b"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_02_shower_timer_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_6a02f7411f843fb1554abca0",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0B5TV12QP",
+              "title_or_context": "Did not work for my iPad, worked and then got VERY HOT and stopped",
+              "content": "It worked for a short time, got very hot and stopped!<br /><br />I ordered this set specifically for my iPad.  I keep it on the kitchen table sitting in a holder.  This holder bends my charging cord finally to the point of failure.  So when I saw this long cord with a magnetic 90-degree end on it, I was elated.  I put the little plug into the iPad, no problem.  Next, I put the magnetic cable end on the iPad and everything seemed OK.  The light was on, it was charging, all was good.  I came back later, the iPad was not charging.  Ok, I just assumed it got bumped off.  I wiggled it around with no luck.  It would not charge.  I went back to my old cable and it worked great.  A few hours later I tried this one again.  This time it worked.  I spent some time on the iPad and it quit charging before it was full again.  This is when I found out my factory Apple wall plug with the USB port was VERY HOT.  It had gotten so hot that it quit working.<br /><br />After seeing how hot this got on my iPad, I will not be using them at all.  I really wanted this to work.  It looked so nice in the ad.  Don't risk hurting your device, stick with factory items.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "13fb55a1ace95e22",
+              "harvested_at": "2026-11-16T13:59:41.274895Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_6a02f7411f843fb1554abca0"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_1",
+            "detail": "Unknown: Multiple residents take showers at the same time. Direct consequence: The hot water infrastructure is overwhelmed; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_1",
+            "detail": "Unknown: The system fails to provide sufficient hot water. Direct consequence: Residents experience cold or lukewarm showers; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_1",
+            "detail": "Unknown: Complaints from residents about the shower temperature. Direct consequence: Management must investigate and address the issue; Cited passage not supplied or step uncited",
+            "step_number": 3
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_02_shower_timer_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_af8366360a2ac72f46a00c66",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B01GRMAQ1W",
+              "title_or_context": "Double boiler for VERY SMALL jobs but leaves an air space between my smallest pot rim and the boiler",
+              "content": "I sometimes use a small double boiler to melt chocolate, sugar (for caramel), or butter. Previously I use to use a small yet heavy Pyrex bowl over one of my pots. What I like about his one is that it is light, has two pour spouts, and a long handle that stays cool to the touch. It makes it easier for me to carry and pour out the contents. It's also very sturdy and the handle stays cool to the touch.<br /><br />The only reason I rated this 3 stars is because I am unable to find a pot that fits this with a tight seal. Normally a double boiler requires that a tight seal be made between the water and the boiler; however, on every single pot I tried there is a 1/4&#34; to 1/2&#34; gap between the rim of the pot and this double boiler making it take longer for me to melt butter, sugar, and chocolate. If I could find a pot that this snugly fits the rim of, I would have rated this 5 stars.<br /><br />UPDATE - I purchased the [[ASIN:B003L0ZNVW Calphalon Tri-Ply Stainless Steel 1-Quart Open Sauce Pan]] from Home Goods for $19.99 plus tax. This double boiler comes close to creating a snug fit with this pot. I've tried many other pots and have taken some back and this is the best fit I can find. There's still about 1/8th&#34; of space around the rim so it's not a tight seal. See attached picture.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "ee5c4095bb144493",
+              "harvested_at": "2026-11-16T13:59:41.361427Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_af8366360a2ac72f46a00c66"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_2",
+            "detail": "Unknown: Fails to maintain consistent temperature and pressure. Direct consequence: Inconsistent hot water supply; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_2",
+            "detail": "Unknown: Experience inconsistent shower times. Direct consequence: Frustration and dissatisfaction; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_02_shower_timer_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_796dbc4d97c03528d19f20df",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B092QV2SL1",
+              "title_or_context": "A sleek desk lamp but timer feature doesn't work & instructions are poor",
+              "content": "This is a sleek desk lamp. Unfortunately, the instructions are terrible but the operation is almost self-explanatory.  It comes fully assembled. All one has to do is pull it out of the box, unfold it, and plug it in.  It comes with the USB charging cable and an A/C adapter for plugging it into the wall.<br /><br />There is an on/off power switch in the back. It can always be left in the \"on\" position unless one is afraid their cat will turn the lamp on with their paw. Also in the back is a USB outlet to charge another item off the lamp--no cable provided.<br /><br />OPERATION<br />- Ensure the unit is plugged in and the black on/off power switch in the back is in the \"on\" position.<br />- Touch the ON/OFF button on the front to turn the unit on.<br />- For the varying intensity level, slide a finger from the \"-\" to the \"+\" to increase the white color intensity of the light. Note that I was originally pressing these buttons but it has to be a slide of the finger to work.<br />- To turn on the reading mode, which is a bright light, press the reading mode button.<br />- There is a 30 minute timer button but it does not turn off the light when the time is up so this is non-functioning. I tested this several times.<br /><br />In summary, this desk lamp is sleek, simple, and the light can be angled where desired by bending the top at the hinges or the bottom. I just have a word of caution about this, however. My previous experience with bendable products is that the act of constantly changing positions can sometimes cause a light to fail. I am a set and forget it type person, meaning I prefer to position the light the way I want and keep it there. My testing does not test for longevity of the swivel feature. Nevertheless, this light is nice and the reading mode is a plus. I do wish the timer feature worked, however.<br /><br />The current price of $24.99 is competitive.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "ab50a06d284b5ee9",
+              "harvested_at": "2026-11-16T13:59:41.294153Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_796dbc4d97c03528d19f20df"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_3",
+            "detail": "Unknown: Ignores the countdown timer. Direct consequence: Continues to take long showers; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_3",
+            "detail": "Unknown: Finds the timer annoying or intrusive. Direct consequence: Becomes frustrated with the product; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_02_shower_timer_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_796dbc4d97c03528d19f20df",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B092QV2SL1",
+              "title_or_context": "A sleek desk lamp but timer feature doesn't work & instructions are poor",
+              "content": "This is a sleek desk lamp. Unfortunately, the instructions are terrible but the operation is almost self-explanatory.  It comes fully assembled. All one has to do is pull it out of the box, unfold it, and plug it in.  It comes with the USB charging cable and an A/C adapter for plugging it into the wall.<br /><br />There is an on/off power switch in the back. It can always be left in the \"on\" position unless one is afraid their cat will turn the lamp on with their paw. Also in the back is a USB outlet to charge another item off the lamp--no cable provided.<br /><br />OPERATION<br />- Ensure the unit is plugged in and the black on/off power switch in the back is in the \"on\" position.<br />- Touch the ON/OFF button on the front to turn the unit on.<br />- For the varying intensity level, slide a finger from the \"-\" to the \"+\" to increase the white color intensity of the light. Note that I was originally pressing these buttons but it has to be a slide of the finger to work.<br />- To turn on the reading mode, which is a bright light, press the reading mode button.<br />- There is a 30 minute timer button but it does not turn off the light when the time is up so this is non-functioning. I tested this several times.<br /><br />In summary, this desk lamp is sleek, simple, and the light can be angled where desired by bending the top at the hinges or the bottom. I just have a word of caution about this, however. My previous experience with bendable products is that the act of constantly changing positions can sometimes cause a light to fail. I am a set and forget it type person, meaning I prefer to position the light the way I want and keep it there. My testing does not test for longevity of the swivel feature. Nevertheless, this light is nice and the reading mode is a plus. I do wish the timer feature worked, however.<br /><br />The current price of $24.99 is competitive.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "ab50a06d284b5ee9",
+              "harvested_at": "2026-11-16T13:59:41.294153Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_796dbc4d97c03528d19f20df"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_4",
+            "detail": "Unknown: Designed a timer that does not account for individual showering habits. Direct consequence: Timer is not effective in reducing shower time; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_4",
+            "detail": "Unknown: Has a medical condition that requires longer showers. Direct consequence: Feels frustrated or embarrassed by the timer; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_02_shower_timer_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_3c67afbd7ea24d6c278b3fb9",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0B6J4LS2X",
+              "title_or_context": "The new version of the timer is significantly improved",
+              "content": "Updated (8/31/2017): The company is taking reviews seriously. They have sent me a replacement product free of charge.<br /><br />Old Review:<br />Unreliable and no customer support. The timer looks nice and is easy to install.<br />Nice buttons and easy to select turn off time. It was installed to control the bathroom fan.<br />The problem is that it will randomly turns on after about 20 min....<br />I will uninstall and return.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "a53dc978349854ad",
+              "harvested_at": "2026-11-16T13:59:41.302800Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_3c67afbd7ea24d6c278b3fb9"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_5",
+            "detail": "Unknown: Taking showers at the same time. Direct consequence: The shower timer's countdowns become desynchronized or inaccurate; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_5",
+            "detail": "Unknown: Failing to account for concurrent showers. Direct consequence: The timer's display shows incorrect remaining hot-water time; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_6",
+        "assessment": {
+          "subject_id": "b50_02_shower_timer_prism_trajectory_6",
+          "evidence_items": [
+            {
+              "id": "catalog_af70b8a7f285eb3bc5bb3c7f",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B099NFK7PF",
+              "title_or_context": "Worst firmware programming that I've *ever* seen. I wouldn't trust the accuracy of this at all.",
+              "content": "I got this and followed the instructions for charging it and leaving it outside for a while so it could acclimate to the baseline air around you. That seemed a little sketchy. Getting a baseline is something you do so you have something to compare to later, so if things start to diverge, then you'll notice. Seems unnecessary if your sensors are any good, but whatever.<br /><br />The device itself seems well made, and it's got a nice-looking screen. It has a built-in battery, so you don't need to worry about power-outages.<br /><br />The dealbreaker on this is when I went through the setup process and connected to the WiFi. The screen went through a firmware update and restarted.<br /><br />The display screen was colorful, had a pleasant dark background, large enough to see across the room. And it showed readings for carbon-dioxide, ozone, etc. It even displayed the month and day, and the day of the week.<br /><br />That's when things went south. The first thing I noticed was that the display data/time was set to the correct time, but the date was off by two months. Its was a nice spring day in April, and it displayed the correct day and weekday, except it showed *February* for the month.<br /><br />At first I thought maybe it was a return and I just needed to set the time. But when I first turned it on after charging, the time wasn't correct, but most things are like that and I didn't give it a thought. Once I was done with the setup, the time was set automatically, so it had to have pulled the time from an NTP server when it connected to the WiFi during setup. I know it pulled the date-time correctly, because it had the correct day of the week -- which for the same day in February would have been different for April. In other words, since the 4th of April was a Monday, then in no rational world is February 4th *also* a Monday if it's in the same year. Even if it's a leap-year!<br /><br />That's where I have the big issue with this device. Just based on how most things like this work, it's a fair guess that it's got a microcontroller (something like a Raspberry Pi) running some Linux variant, a WiFi module, a battery, and a few special purpose sensors/detectors to test the air quality. Maybe the display is custom and the design of the case as well, but inside it's just a little computer running code.<br /><br />Getting the month wrong is a *HUGE* red flag that the quality control of their firmware is a sign of enormous incompetence. I've been in development projects before, and I have never seen anything like it. There are so many places that this should have been checked along the way, it boggles the mind how it wasn't caught. Sure, there are bugs in software, but this is one that would be so visible and obvious that it boggles the mind.<br /><br />So, the first question I had was . . . if they can't even get the correct month from the NTP onto the display, then how trustworthy is the more complicated parts of their firmware coding -- the important stuff that does the real IP work by gathering data and calculating an AQI from the sensors?<br /><br />Getting the month data response from an NTP server is such an easy coding task that nobody even writes it from scratch, but just uses some standard library with the functions already coded. I started thinking of how they could get the month off by 2 and it just let to a thought exercise in futility.<br /><br />I have no idea how the firmware made it past the dozens of sets of eyes that have to look at this as it's being manufactured. It's possible that the problem is with the display, but even then, it shows truly awful quality control.<br /><br />Looking for a solution online proved fruitless and there is no way to set the time yourself from the phone app.<br /><br />I normally would do a thorough look through the functions and see if the AQI looked right and comment on how accurate it was, but I didn't bother doing much beyond noticing that the reading seemed fairly low and didn't change after I exhaled onto the unit several times. I was testing to see if the carbon dioxide from my breath would affect the reading -- and it definitely should have -- but it didn't.<br /><br />Overall, I'd avoid this particular brand and go with one of the more well-known names for an air quality detector.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "71914d9404686c15",
+              "harvested_at": "2026-11-16T13:59:41.321834Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_af70b8a7f285eb3bc5bb3c7f"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_6",
+            "detail": "Unknown: Notices incorrect or inconsistent hot-water time allocation. Direct consequence: Loses trust in the Shared Shower Timer system; The passage does not mention the Shared Shower Timer system or hot-water time allocation, so the claim cannot be verified.",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_6",
+            "detail": "Unknown: Experiences technical issues with the countdown display, such as incorrect time or date. Direct consequence: Questions the reliability and accuracy of the system; The passage mentions technical issues with the display, but it is related to an air quality detector, not a countdown display or shower timer system, so the claim cannot be verified.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_7",
+        "assessment": {
+          "subject_id": "b50_02_shower_timer_prism_trajectory_7",
+          "evidence_items": [
+            {
+              "id": "catalog_62f11f3051146d8a34bd537b",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B083M1XFQ1",
+              "title_or_context": "This product is disposable; cheaply made; will work but with difficulty & will not last",
+              "content": "There are seven items in this package - the projection lamp base, three tops (dinosaur plastic globe, car/truck plastic globe, & regular clear plastic globe), USB cable (no power adapter), instruction pamphlet, and some temporary tattoos thrown in for good measure.<br /><br />The light works well once it is set up; however, setting it up is a hassle and the caricature globes can break easily. In addition to the power switch, there are several light modes to choose from with the option to rotate the globe. There is a battery compartment to put 4 AAA batteries (not included). A Phillips head screwdriver will be needed and one should not operate with the batteries for more than 30 minutes (per the manual). Also, it says the batteries and the power cable should not be used at the same time, which means they will have to be removed from the base before plugging in the unit to a wall outlet. Below is what I like and dislike.<br /><br />LIKES<br />- The lights, rotation, and globe choices are good.<br /><br />- The light projection is good in a small room.<br /><br />DISLIKES<br />- The two caricature globes are cheap plastic and almost impossible to remove from the ring without creasing, cracking, or breaking in some way. I had to be very careful when I changed the globes.<br /><br />- It is difficult to remove the globe from the base to make the globe exchange. I had to work on that for about five minutes before I was successful. Reseating it is equally difficult.<br /><br />- The requirement that I remove the batteries before plugging in the unit to a power source is annoying because the compartment is closed via a Phillips head screw. Note that I did not use the battery compartment.<br /><br />- The instructions are terrible and written in broken English.<br /><br />In summary, this unit is disposable. It is not easy to change the globes but once it is done, the projection lamp rotates and lights up the ceiling per the setup (clear globe, dinosaur globe, or car/truck globe). The current price of $19.99 is a bit high for a product that is easily broken and, based on the feel of the unit, most likely will not last more than a couple of months.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "b998773b1e6f0006",
+              "harvested_at": "2026-11-16T13:59:41.294194Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_62f11f3051146d8a34bd537b"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_7",
+            "detail": "Unknown: Encounters the wall-mounted display for the first time. Direct consequence: May not understand how to use the display without instructions; The passage does not mention a wall-mounted display or any instructions related to its use.",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_02_shower_timer_prism_trajectory_7",
+            "detail": "Unknown: Tries to use the display without instructions. Direct consequence: May not be able to navigate the features and settings; The passage does not mention a display or any attempts to use it without instructions.",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 12,
+      "retry_attempts": 0,
+      "prompt_tokens": 20151,
+      "completion_tokens": 18000,
+      "evidence_tokens": 4675,
+      "cumulative_evidence_tokens": 4675,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 102.898,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_02_shower_timer",
+      "product_name": "Shared Shower Timer",
+      "generated_at": "2026-12-09T03:14:44.811455Z",
+      "executive_summary": "6 assumptions supplied; 7 unique scenario hypotheses from 7 explored branches. 0/7 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_02_shower_timer_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Multiple residents take showers at the same time. Direct consequence: The hot water infrastructure is overwhelmed; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: The system fails to provide sufficient hot water. Direct consequence: Residents experience cold or lukewarm showers; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Complaints from residents about the shower temperature. Direct consequence: Management must investigate and address the issue; Cited passage not supplied or step uncited\nb50_02_shower_timer_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to maintain consistent temperature and pressure. Direct consequence: Inconsistent hot water supply; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experience inconsistent shower times. Direct consequence: Frustration and dissatisfaction; Cited passage not supplied or step uncited\nb50_02_shower_timer_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Ignores the countdown timer. Direct consequence: Continues to take long showers; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Finds the timer annoying or intrusive. Direct consequence: Becomes frustrated with the product; Cited passage not supplied or step uncited\nb50_02_shower_timer_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Designed a timer that does not account for individual showering habits. Direct consequence: Timer is not effective in reducing shower time; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Has a medical condition that requires longer showers. Direct consequence: Feels frustrated or embarrassed by the timer; Cited passage not supplied or step uncited\nb50_02_shower_timer_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Taking showers at the same time. Direct consequence: The shower timer's countdowns become desynchronized or inaccurate; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Failing to account for concurrent showers. Direct consequence: The timer's display shows incorrect remaining hot-water time; Cited passage not supplied or step uncited\nb50_02_shower_timer_prism_trajectory_6: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Notices incorrect or inconsistent hot-water time allocation. Direct consequence: Loses trust in the Shared Shower Timer system; The passage does not mention the Shared Shower Timer system or hot-water time allocation, so the claim cannot be verified.; UNSUPPORTED_CLAIM: Unknown: Experiences technical issues with the countdown display, such as incorrect time or date. Direct consequence: Questions the reliability and accuracy of the system; The passage mentions technical issues with the display, but it is related to an air quality detector, not a countdown display or shower timer system, so the claim cannot be verified.\nb50_02_shower_timer_prism_trajectory_7: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Encounters the wall-mounted display for the first time. Direct consequence: May not understand how to use the display without instructions; The passage does not mention a wall-mounted display or any instructions related to its use.; UNSUPPORTED_CLAIM: Unknown: Tries to use the display without instructions. Direct consequence: May not be able to navigate the features and settings; The passage does not mention a display or any attempts to use it without instructions.\n\nExecution limitations:\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_02_shower_timer_9a505687_s_3",
+          "product_id": "b50_02_shower_timer",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Building dashboard"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_02_shower_timer_9a505687_s_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_02_shower_timer_9a505687_s_1",
+          "product_id": "b50_02_shower_timer",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The central boiler can supply hot water at a consistent temperature and pressure to support the allocated shower times.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Building dashboard",
+            "Countdown display"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_02_shower_timer_9a505687_s_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_02_shower_timer_9a505687_h_1",
+          "product_id": "b50_02_shower_timer",
+          "category": "USER_BEHAVIOR",
+          "statement": "Residents will adjust their shower duration based on the displayed countdown timer.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_02_shower_timer_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_02_shower_timer_9a505687_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_02_shower_timer_9a505687_s_2",
+          "product_id": "b50_02_shower_timer",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "The shower timer can handle concurrent showers without interfering with each other's countdowns or hot water allocations.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Countdown display"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_02_shower_timer_9a505687_s_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_02_shower_timer_9a505687_h_2",
+          "product_id": "b50_02_shower_timer",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Residents will trust the accuracy of the countdown display and the fairness of the allocated hot-water time.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_02_shower_timer_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_02_shower_timer_9a505687_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_02_shower_timer_9a505687_h_3",
+          "product_id": "b50_02_shower_timer",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Residents will be able to easily understand and use the wall-mounted display without requiring extensive instructions or technical support.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_02_shower_timer_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_02_shower_timer_9a505687_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_af70b8a7f285eb3bc5bb3c7f",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B099NFK7PF",
+          "title_or_context": "Worst firmware programming that I've *ever* seen. I wouldn't trust the accuracy of this at all.",
+          "content": "I got this and followed the instructions for charging it and leaving it outside for a while so it could acclimate to the baseline air around you. That seemed a little sketchy. Getting a baseline is something you do so you have something to compare to later, so if things start to diverge, then you'll notice. Seems unnecessary if your sensors are any good, but whatever.<br /><br />The device itself seems well made, and it's got a nice-looking screen. It has a built-in battery, so you don't need to worry about power-outages.<br /><br />The dealbreaker on this is when I went through the setup process and connected to the WiFi. The screen went through a firmware update and restarted.<br /><br />The display screen was colorful, had a pleasant dark background, large enough to see across the room. And it showed readings for carbon-dioxide, ozone, etc. It even displayed the month and day, and the day of the week.<br /><br />That's when things went south. The first thing I noticed was that the display data/time was set to the correct time, but the date was off by two months. Its was a nice spring day in April, and it displayed the correct day and weekday, except it showed *February* for the month.<br /><br />At first I thought maybe it was a return and I just needed to set the time. But when I first turned it on after charging, the time wasn't correct, but most things are like that and I didn't give it a thought. Once I was done with the setup, the time was set automatically, so it had to have pulled the time from an NTP server when it connected to the WiFi during setup. I know it pulled the date-time correctly, because it had the correct day of the week -- which for the same day in February would have been different for April. In other words, since the 4th of April was a Monday, then in no rational world is February 4th *also* a Monday if it's in the same year. Even if it's a leap-year!<br /><br />That's where I have the big issue with this device. Just based on how most things like this work, it's a fair guess that it's got a microcontroller (something like a Raspberry Pi) running some Linux variant, a WiFi module, a battery, and a few special purpose sensors/detectors to test the air quality. Maybe the display is custom and the design of the case as well, but inside it's just a little computer running code.<br /><br />Getting the month wrong is a *HUGE* red flag that the quality control of their firmware is a sign of enormous incompetence. I've been in development projects before, and I have never seen anything like it. There are so many places that this should have been checked along the way, it boggles the mind how it wasn't caught. Sure, there are bugs in software, but this is one that would be so visible and obvious that it boggles the mind.<br /><br />So, the first question I had was . . . if they can't even get the correct month from the NTP onto the display, then how trustworthy is the more complicated parts of their firmware coding -- the important stuff that does the real IP work by gathering data and calculating an AQI from the sensors?<br /><br />Getting the month data response from an NTP server is such an easy coding task that nobody even writes it from scratch, but just uses some standard library with the functions already coded. I started thinking of how they could get the month off by 2 and it just let to a thought exercise in futility.<br /><br />I have no idea how the firmware made it past the dozens of sets of eyes that have to look at this as it's being manufactured. It's possible that the problem is with the display, but even then, it shows truly awful quality control.<br /><br />Looking for a solution online proved fruitless and there is no way to set the time yourself from the phone app.<br /><br />I normally would do a thorough look through the functions and see if the AQI looked right and comment on how accurate it was, but I didn't bother doing much beyond noticing that the reading seemed fairly low and didn't change after I exhaled onto the unit several times. I was testing to see if the carbon dioxide from my breath would affect the reading -- and it definitely should have -- but it didn't.<br /><br />Overall, I'd avoid this particular brand and go with one of the more well-known names for an air quality detector.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "71914d9404686c15",
+          "harvested_at": "2026-11-16T13:59:41.321834Z"
+        },
+        {
+          "id": "catalog_af8366360a2ac72f46a00c66",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B01GRMAQ1W",
+          "title_or_context": "Double boiler for VERY SMALL jobs but leaves an air space between my smallest pot rim and the boiler",
+          "content": "I sometimes use a small double boiler to melt chocolate, sugar (for caramel), or butter. Previously I use to use a small yet heavy Pyrex bowl over one of my pots. What I like about his one is that it is light, has two pour spouts, and a long handle that stays cool to the touch. It makes it easier for me to carry and pour out the contents. It's also very sturdy and the handle stays cool to the touch.<br /><br />The only reason I rated this 3 stars is because I am unable to find a pot that fits this with a tight seal. Normally a double boiler requires that a tight seal be made between the water and the boiler; however, on every single pot I tried there is a 1/4&#34; to 1/2&#34; gap between the rim of the pot and this double boiler making it take longer for me to melt butter, sugar, and chocolate. If I could find a pot that this snugly fits the rim of, I would have rated this 5 stars.<br /><br />UPDATE - I purchased the [[ASIN:B003L0ZNVW Calphalon Tri-Ply Stainless Steel 1-Quart Open Sauce Pan]] from Home Goods for $19.99 plus tax. This double boiler comes close to creating a snug fit with this pot. I've tried many other pots and have taken some back and this is the best fit I can find. There's still about 1/8th&#34; of space around the rim so it's not a tight seal. See attached picture.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "ee5c4095bb144493",
+          "harvested_at": "2026-11-16T13:59:41.361427Z"
+        },
+        {
+          "id": "catalog_62f11f3051146d8a34bd537b",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B083M1XFQ1",
+          "title_or_context": "This product is disposable; cheaply made; will work but with difficulty & will not last",
+          "content": "There are seven items in this package - the projection lamp base, three tops (dinosaur plastic globe, car/truck plastic globe, & regular clear plastic globe), USB cable (no power adapter), instruction pamphlet, and some temporary tattoos thrown in for good measure.<br /><br />The light works well once it is set up; however, setting it up is a hassle and the caricature globes can break easily. In addition to the power switch, there are several light modes to choose from with the option to rotate the globe. There is a battery compartment to put 4 AAA batteries (not included). A Phillips head screwdriver will be needed and one should not operate with the batteries for more than 30 minutes (per the manual). Also, it says the batteries and the power cable should not be used at the same time, which means they will have to be removed from the base before plugging in the unit to a wall outlet. Below is what I like and dislike.<br /><br />LIKES<br />- The lights, rotation, and globe choices are good.<br /><br />- The light projection is good in a small room.<br /><br />DISLIKES<br />- The two caricature globes are cheap plastic and almost impossible to remove from the ring without creasing, cracking, or breaking in some way. I had to be very careful when I changed the globes.<br /><br />- It is difficult to remove the globe from the base to make the globe exchange. I had to work on that for about five minutes before I was successful. Reseating it is equally difficult.<br /><br />- The requirement that I remove the batteries before plugging in the unit to a power source is annoying because the compartment is closed via a Phillips head screw. Note that I did not use the battery compartment.<br /><br />- The instructions are terrible and written in broken English.<br /><br />In summary, this unit is disposable. It is not easy to change the globes but once it is done, the projection lamp rotates and lights up the ceiling per the setup (clear globe, dinosaur globe, or car/truck globe). The current price of $19.99 is a bit high for a product that is easily broken and, based on the feel of the unit, most likely will not last more than a couple of months.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "b998773b1e6f0006",
+          "harvested_at": "2026-11-16T13:59:41.294194Z"
+        },
+        {
+          "id": "catalog_796dbc4d97c03528d19f20df",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B092QV2SL1",
+          "title_or_context": "A sleek desk lamp but timer feature doesn't work & instructions are poor",
+          "content": "This is a sleek desk lamp. Unfortunately, the instructions are terrible but the operation is almost self-explanatory.  It comes fully assembled. All one has to do is pull it out of the box, unfold it, and plug it in.  It comes with the USB charging cable and an A/C adapter for plugging it into the wall.<br /><br />There is an on/off power switch in the back. It can always be left in the \"on\" position unless one is afraid their cat will turn the lamp on with their paw. Also in the back is a USB outlet to charge another item off the lamp--no cable provided.<br /><br />OPERATION<br />- Ensure the unit is plugged in and the black on/off power switch in the back is in the \"on\" position.<br />- Touch the ON/OFF button on the front to turn the unit on.<br />- For the varying intensity level, slide a finger from the \"-\" to the \"+\" to increase the white color intensity of the light. Note that I was originally pressing these buttons but it has to be a slide of the finger to work.<br />- To turn on the reading mode, which is a bright light, press the reading mode button.<br />- There is a 30 minute timer button but it does not turn off the light when the time is up so this is non-functioning. I tested this several times.<br /><br />In summary, this desk lamp is sleek, simple, and the light can be angled where desired by bending the top at the hinges or the bottom. I just have a word of caution about this, however. My previous experience with bendable products is that the act of constantly changing positions can sometimes cause a light to fail. I am a set and forget it type person, meaning I prefer to position the light the way I want and keep it there. My testing does not test for longevity of the swivel feature. Nevertheless, this light is nice and the reading mode is a plus. I do wish the timer feature worked, however.<br /><br />The current price of $24.99 is competitive.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "ab50a06d284b5ee9",
+          "harvested_at": "2026-11-16T13:59:41.294153Z"
+        },
+        {
+          "id": "catalog_3c67afbd7ea24d6c278b3fb9",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0B6J4LS2X",
+          "title_or_context": "The new version of the timer is significantly improved",
+          "content": "Updated (8/31/2017): The company is taking reviews seriously. They have sent me a replacement product free of charge.<br /><br />Old Review:<br />Unreliable and no customer support. The timer looks nice and is easy to install.<br />Nice buttons and easy to select turn off time. It was installed to control the bathroom fan.<br />The problem is that it will randomly turns on after about 20 min....<br />I will uninstall and return.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "a53dc978349854ad",
+          "harvested_at": "2026-11-16T13:59:41.302800Z"
+        },
+        {
+          "id": "catalog_6a02f7411f843fb1554abca0",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0B5TV12QP",
+          "title_or_context": "Did not work for my iPad, worked and then got VERY HOT and stopped",
+          "content": "It worked for a short time, got very hot and stopped!<br /><br />I ordered this set specifically for my iPad.  I keep it on the kitchen table sitting in a holder.  This holder bends my charging cord finally to the point of failure.  So when I saw this long cord with a magnetic 90-degree end on it, I was elated.  I put the little plug into the iPad, no problem.  Next, I put the magnetic cable end on the iPad and everything seemed OK.  The light was on, it was charging, all was good.  I came back later, the iPad was not charging.  Ok, I just assumed it got bumped off.  I wiggled it around with no luck.  It would not charge.  I went back to my old cable and it worked great.  A few hours later I tried this one again.  This time it worked.  I spent some time on the iPad and it quit charging before it was full again.  This is when I found out my factory Apple wall plug with the USB port was VERY HOT.  It had gotten so hot that it quit working.<br /><br />After seeing how hot this got on my iPad, I will not be using them at all.  I really wanted this to work.  It looked so nice in the ad.  Don't risk hurting your device, stick with factory items.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "13fb55a1ace95e22",
+          "harvested_at": "2026-11-16T13:59:41.274895Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_02_shower_timer_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_s_3",
+          "title": "The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Multiple residents take showers at the same time",
+              "actor": "Apartment residents",
+              "direct_consequence": "The hot water infrastructure is overwhelmed",
+              "emotional_or_friction_impact": "Reduced water pressure and temperature",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "The system fails to provide sufficient hot water",
+              "actor": "The building's plumbing system",
+              "direct_consequence": "Residents experience cold or lukewarm showers",
+              "emotional_or_friction_impact": "Decreased resident satisfaction",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "Complaints from residents about the shower temperature",
+              "actor": "The building management",
+              "direct_consequence": "Management must investigate and address the issue",
+              "emotional_or_friction_impact": "Increased maintenance and repair costs",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "OPERATIONAL_BOTTLENECK",
+          "severity": 0.76065,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_6a02f7411f843fb1554abca0"
+          ]
+        },
+        {
+          "id": "b50_02_shower_timer_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_s_1",
+          "title": "The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower ti",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to maintain consistent temperature and pressure",
+              "actor": "Central boiler",
+              "direct_consequence": "Inconsistent hot water supply",
+              "emotional_or_friction_impact": "Affected shower times",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experience inconsistent shower times",
+              "actor": "Apartment residents",
+              "direct_consequence": "Frustration and dissatisfaction",
+              "emotional_or_friction_impact": "Negative impact on user experience",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6765000000000001,
+          "plausibility_score": 0.42700000000000005,
+          "supporting_evidence_ids": [
+            "catalog_af8366360a2ac72f46a00c66"
+          ]
+        },
+        {
+          "id": "b50_02_shower_timer_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_h_1",
+          "title": "Residents may not adjust their shower duration based on the displayed countdown timer.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Ignores the countdown timer",
+              "actor": "Apartment resident",
+              "direct_consequence": "Continues to take long showers",
+              "emotional_or_friction_impact": "Hot water supply is depleted quickly",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Finds the timer annoying or intrusive",
+              "actor": "Apartment resident",
+              "direct_consequence": "Becomes frustrated with the product",
+              "emotional_or_friction_impact": "Negative reviews and word-of-mouth",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.64425,
+          "plausibility_score": 0.39475000000000005,
+          "supporting_evidence_ids": [
+            "catalog_796dbc4d97c03528d19f20df"
+          ]
+        },
+        {
+          "id": "b50_02_shower_timer_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_h_1",
+          "title": "The countdown timer may not be effective in encouraging shorter showers.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Designed a timer that does not account for individual showering habits",
+              "actor": "Product designer",
+              "direct_consequence": "Timer is not effective in reducing shower time",
+              "emotional_or_friction_impact": "Product fails to achieve its intended purpose",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Has a medical condition that requires longer showers",
+              "actor": "Apartment resident",
+              "direct_consequence": "Feels frustrated or embarrassed by the timer",
+              "emotional_or_friction_impact": "Negative experience with the product",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.7242500000000001,
+          "plausibility_score": 0.45276250000000007,
+          "supporting_evidence_ids": [
+            "catalog_796dbc4d97c03528d19f20df"
+          ]
+        },
+        {
+          "id": "b50_02_shower_timer_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_s_2",
+          "title": "The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allo",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Taking showers at the same time",
+              "actor": "Multiple apartment residents",
+              "direct_consequence": "The shower timer's countdowns become desynchronized or inaccurate",
+              "emotional_or_friction_impact": "Residents may not receive accurate feedback on their water usage, potentially leading to longer showers and increased water consumption",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Failing to account for concurrent showers",
+              "actor": "The shower timer's software",
+              "direct_consequence": "The timer's display shows incorrect remaining hot-water time",
+              "emotional_or_friction_impact": "Residents may be misled into taking longer or shorter showers than intended, affecting their trust in the product",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.67425,
+          "plausibility_score": 0.45276250000000007,
+          "supporting_evidence_ids": [
+            "catalog_3c67afbd7ea24d6c278b3fb9"
+          ]
+        },
+        {
+          "id": "b50_02_shower_timer_prism_trajectory_6",
+          "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_h_2",
+          "title": "Residents may not trust the accuracy of the countdown display and the fairness of the allocated hot-water time due to po",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Notices incorrect or inconsistent hot-water time allocation",
+              "actor": "Resident",
+              "direct_consequence": "Loses trust in the Shared Shower Timer system",
+              "emotional_or_friction_impact": "Decreased user satisfaction and potential resistance to using the system",
+              "supporting_passage_ids": [
+                "catalog_af70b8a7f285eb3bc5bb3c7f"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences technical issues with the countdown display, such as incorrect time or date",
+              "actor": "Resident",
+              "direct_consequence": "Questions the reliability and accuracy of the system",
+              "emotional_or_friction_impact": "Further erosion of trust and potential disuse of the system",
+              "supporting_passage_ids": [
+                "catalog_af70b8a7f285eb3bc5bb3c7f"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.72575,
+          "plausibility_score": 0.42625,
+          "supporting_evidence_ids": [
+            "catalog_af70b8a7f285eb3bc5bb3c7f"
+          ]
+        },
+        {
+          "id": "b50_02_shower_timer_prism_trajectory_7",
+          "trigger_assumption_id": "asm_b50_02_shower_timer_9a505687_h_3",
+          "title": "Residents may struggle to understand and use the wall-mounted display, leading to frustration and decreased adoption.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Encounters the wall-mounted display for the first time",
+              "actor": "Apartment resident",
+              "direct_consequence": "May not understand how to use the display without instructions",
+              "emotional_or_friction_impact": "Frustration and decreased adoption",
+              "supporting_passage_ids": [
+                "catalog_62f11f3051146d8a34bd537b"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to use the display without instructions",
+              "actor": "Apartment resident",
+              "direct_consequence": "May not be able to navigate the features and settings",
+              "emotional_or_friction_impact": "Increased frustration and potential abandonment of the product",
+              "supporting_passage_ids": [
+                "catalog_62f11f3051146d8a34bd537b"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.61625,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_62f11f3051146d8a34bd537b"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-31ad236e44aaa9a85730",
+          "title": "Validate: The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently",
+          "question_to_validate": "Under the supplied scenario \"The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently\", how many of 10 completed controlled trials exhibit \"Management must investigate and address the issue\" when testing the assumption \"The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times.\"?",
+          "associated_trajectory_id": "b50_02_shower_timer_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Management must investigate and address the issue\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-31ad236e44aaa9a85730",
+            "target_assumption_id": "asm_b50_02_shower_timer_9a505687_s_3",
+            "title": "Proposed screening test: The building's plumbing and hot water infrastructure cannot support the demands of multiple showers running concurrently",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Apartment residents; event: Multiple residents take showers at the same time; observe: The hot water infrastructure is overwhelmed. 2. Actor: The building's plumbing system; event: The system fails to provide sufficient hot water; observe: Residents experience cold or lukewarm showers. 3. Actor: The building management; event: Complaints from residents about the shower temperature; observe: Management must investigate and address the issue. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Management must investigate and address the issue\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Management must investigate and address the issue\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-2750acd168e0e34444d2",
+          "title": "Validate: The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower ti",
+          "question_to_validate": "Under the supplied scenario \"The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower ti\", how many of 10 completed controlled trials exhibit \"Frustration and dissatisfaction\" when testing the assumption \"The central boiler can supply hot water at a consistent temperature and pressure to support the allocated shower times.\"?",
+          "associated_trajectory_id": "b50_02_shower_timer_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Frustration and dissatisfaction\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-2750acd168e0e34444d2",
+            "target_assumption_id": "asm_b50_02_shower_timer_9a505687_s_1",
+            "title": "Proposed screening test: The central boiler fails to supply hot water at a consistent temperature and pressure, leading to inconsistent shower ti",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The central boiler can supply hot water at a consistent temperature and pressure to support the allocated shower times.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Central boiler; event: Fails to maintain consistent temperature and pressure; observe: Inconsistent hot water supply. 2. Actor: Apartment residents; event: Experience inconsistent shower times; observe: Frustration and dissatisfaction. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Frustration and dissatisfaction\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Frustration and dissatisfaction\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-055fcffab0327ee61ad7",
+          "title": "Validate: Residents may not adjust their shower duration based on the displayed countdown timer.",
+          "question_to_validate": "Under the supplied scenario \"Residents may not adjust their shower duration based on the displayed countdown timer.\", how many of 10 completed controlled trials exhibit \"Becomes frustrated with the product\" when testing the assumption \"Residents will adjust their shower duration based on the displayed countdown timer.\"?",
+          "associated_trajectory_id": "b50_02_shower_timer_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Becomes frustrated with the product\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-055fcffab0327ee61ad7",
+            "target_assumption_id": "asm_b50_02_shower_timer_9a505687_h_1",
+            "title": "Proposed screening test: Residents may not adjust their shower duration based on the displayed countdown timer.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will adjust their shower duration based on the displayed countdown timer.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Apartment resident; event: Ignores the countdown timer; observe: Continues to take long showers. 2. Actor: Apartment resident; event: Finds the timer annoying or intrusive; observe: Becomes frustrated with the product. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Becomes frustrated with the product\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Becomes frustrated with the product\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-9b9e17eb39a66f36e499",
+          "title": "Validate: The countdown timer may not be effective in encouraging shorter showers.",
+          "question_to_validate": "Under the supplied scenario \"The countdown timer may not be effective in encouraging shorter showers.\", how many of 10 completed controlled trials exhibit \"Feels frustrated or embarrassed by the timer\" when testing the assumption \"Residents will adjust their shower duration based on the displayed countdown timer.\"?",
+          "associated_trajectory_id": "b50_02_shower_timer_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Feels frustrated or embarrassed by the timer\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-9b9e17eb39a66f36e499",
+            "target_assumption_id": "asm_b50_02_shower_timer_9a505687_h_1",
+            "title": "Proposed screening test: The countdown timer may not be effective in encouraging shorter showers.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will adjust their shower duration based on the displayed countdown timer.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Product designer; event: Designed a timer that does not account for individual showering habits; observe: Timer is not effective in reducing shower time. 2. Actor: Apartment resident; event: Has a medical condition that requires longer showers; observe: Feels frustrated or embarrassed by the timer. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Feels frustrated or embarrassed by the timer\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Feels frustrated or embarrassed by the timer\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-62feb7e7bd081a9688d4",
+          "title": "Validate: The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allo",
+          "question_to_validate": "Under the supplied scenario \"The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allo\", how many of 10 completed controlled trials exhibit \"The timer's display shows incorrect remaining hot-water time\" when testing the assumption \"The shower timer can handle concurrent showers without interfering with each other's countdowns or hot water allocations.\"?",
+          "associated_trajectory_id": "b50_02_shower_timer_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"The timer's display shows incorrect remaining hot-water time\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-62feb7e7bd081a9688d4",
+            "target_assumption_id": "asm_b50_02_shower_timer_9a505687_s_2",
+            "title": "Proposed screening test: The shower timer fails to handle concurrent showers, causing interference with each other's countdowns or hot water allo",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The shower timer can handle concurrent showers without interfering with each other's countdowns or hot water allocations.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Multiple apartment residents; event: Taking showers at the same time; observe: The shower timer's countdowns become desynchronized or inaccurate. 2. Actor: The shower timer's software; event: Failing to account for concurrent showers; observe: The timer's display shows incorrect remaining hot-water time. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"The timer's display shows incorrect remaining hot-water time\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"The timer's display shows incorrect remaining hot-water time\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-59d4c2ad138ba47b05a0",
+          "title": "Validate: Residents may not trust the accuracy of the countdown display and the fairness of the allocated hot-water time due to po",
+          "question_to_validate": "Under the supplied scenario \"Residents may not trust the accuracy of the countdown display and the fairness of the allocated hot-water time due to po\", how many of 10 completed controlled trials exhibit \"Questions the reliability and accuracy of the system\" when testing the assumption \"Residents will trust the accuracy of the countdown display and the fairness of the allocated hot-water time.\"?",
+          "associated_trajectory_id": "b50_02_shower_timer_prism_trajectory_6",
+          "critical_metric": "Trials exhibiting \"Questions the reliability and accuracy of the system\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-59d4c2ad138ba47b05a0",
+            "target_assumption_id": "asm_b50_02_shower_timer_9a505687_h_2",
+            "title": "Proposed screening test: Residents may not trust the accuracy of the countdown display and the fairness of the allocated hot-water time due to po",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will trust the accuracy of the countdown display and the fairness of the allocated hot-water time.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Resident; event: Notices incorrect or inconsistent hot-water time allocation; observe: Loses trust in the Shared Shower Timer system. 2. Actor: Resident; event: Experiences technical issues with the countdown display, such as incorrect time or date; observe: Questions the reliability and accuracy of the system. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Questions the reliability and accuracy of the system\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Questions the reliability and accuracy of the system\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-950b3dcab4ce4500b6d9",
+          "title": "Validate: Residents may struggle to understand and use the wall-mounted display, leading to frustration and decreased adoption.",
+          "question_to_validate": "Under the supplied scenario \"Residents may struggle to understand and use the wall-mounted display, leading to frustration and decreased adoption.\", how many of 10 completed controlled trials exhibit \"May not be able to navigate the features and settings\" when testing the assumption \"Residents will be able to easily understand and use the wall-mounted display without requiring extensive instructions or technical support.\"?",
+          "associated_trajectory_id": "b50_02_shower_timer_prism_trajectory_7",
+          "critical_metric": "Trials exhibiting \"May not be able to navigate the features and settings\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-950b3dcab4ce4500b6d9",
+            "target_assumption_id": "asm_b50_02_shower_timer_9a505687_h_3",
+            "title": "Proposed screening test: Residents may struggle to understand and use the wall-mounted display, leading to frustration and decreased adoption.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Residents will be able to easily understand and use the wall-mounted display without requiring extensive instructions or technical support.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Apartment resident; event: Encounters the wall-mounted display for the first time; observe: May not understand how to use the display without instructions. 2. Actor: Apartment resident; event: Tries to use the display without instructions; observe: May not be able to navigate the features and settings. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"May not be able to navigate the features and settings\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"May not be able to navigate the features and settings\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_02_shower_timer_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_02_shower_timer_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_02_shower_timer_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_02_shower_timer_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_02_shower_timer_prism_trajectory_5",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_02_shower_timer_prism_trajectory_6",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_02_shower_timer_prism_trajectory_7",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_6a02f7411f843fb1554abca0",
+        "source_url": "https://www.amazon.com/dp/B0B5TV12QP",
+        "title": "Did not work for my iPad, worked and then got VERY HOT and stopped",
+        "exact_text": "It worked for a short time, got very hot and stopped!<br /><br />I ordered this set specifically for my iPad.  I keep it on the kitchen table sitting in a holder.  This holder bends my charging cord finally to the point of failure.  So when I saw this long cord with a magnetic 90-degree end on it, I was elated.  I put the little plug into the iPad, no problem.  Next, I put the magnetic cable end on the iPad and everything seemed OK.  The light was on, it was charging, all was good.  I came back later, the iPad was not charging.  Ok, I just assumed it got bumped off.  I wiggled it around with no luck.  It would not charge.  I went back to my old cable and it worked great.  A few hours later I tried this one again.  This time it worked.  I spent some time on the iPad and it quit charging before it was full again.  This is when I found out my factory Apple wall plug with the USB port was VERY HOT.  It had gotten so hot that it quit working.<br /><br />After seeing how hot this got on my iPad, I will not be using them at all.  I really wanted this to work.  It looked so nice in the ad.  Don't risk hurting your device, stick with factory items.",
+        "content_hash": "6f81f6d315be0f38f1904d9d933c1b5cfc80ee95a93cd058ae89676fb3bfcbe4",
+        "fetched_at": "2026-12-09T03:13:26.558244Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_af8366360a2ac72f46a00c66",
+        "source_url": "https://www.amazon.com/dp/B01GRMAQ1W",
+        "title": "Double boiler for VERY SMALL jobs but leaves an air space between my smallest pot rim and the boiler",
+        "exact_text": "I sometimes use a small double boiler to melt chocolate, sugar (for caramel), or butter. Previously I use to use a small yet heavy Pyrex bowl over one of my pots. What I like about his one is that it is light, has two pour spouts, and a long handle that stays cool to the touch. It makes it easier for me to carry and pour out the contents. It's also very sturdy and the handle stays cool to the touch.<br /><br />The only reason I rated this 3 stars is because I am unable to find a pot that fits this with a tight seal. Normally a double boiler requires that a tight seal be made between the water and the boiler; however, on every single pot I tried there is a 1/4&#34; to 1/2&#34; gap between the rim of the pot and this double boiler making it take longer for me to melt butter, sugar, and chocolate. If I could find a pot that this snugly fits the rim of, I would have rated this 5 stars.<br /><br />UPDATE - I purchased the [[ASIN:B003L0ZNVW Calphalon Tri-Ply Stainless Steel 1-Quart Open Sauce Pan]] from Home Goods for $19.99 plus tax. This double boiler comes close to creating a snug fit with this pot. I've tried many other pots and have taken some back and this is the best fit I can find. There's still about 1/8th&#34; of space around the rim so it's not a tight seal. See attached picture.",
+        "content_hash": "a36c7133d1ba71a85d17d946ec03208023140b512f02e423269ef77a4a4333c9",
+        "fetched_at": "2026-12-09T03:13:37.771855Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_796dbc4d97c03528d19f20df",
+        "source_url": "https://www.amazon.com/dp/B092QV2SL1",
+        "title": "A sleek desk lamp but timer feature doesn't work & instructions are poor",
+        "exact_text": "This is a sleek desk lamp. Unfortunately, the instructions are terrible but the operation is almost self-explanatory.  It comes fully assembled. All one has to do is pull it out of the box, unfold it, and plug it in.  It comes with the USB charging cable and an A/C adapter for plugging it into the wall.<br /><br />There is an on/off power switch in the back. It can always be left in the \"on\" position unless one is afraid their cat will turn the lamp on with their paw. Also in the back is a USB outlet to charge another item off the lamp--no cable provided.<br /><br />OPERATION<br />- Ensure the unit is plugged in and the black on/off power switch in the back is in the \"on\" position.<br />- Touch the ON/OFF button on the front to turn the unit on.<br />- For the varying intensity level, slide a finger from the \"-\" to the \"+\" to increase the white color intensity of the light. Note that I was originally pressing these buttons but it has to be a slide of the finger to work.<br />- To turn on the reading mode, which is a bright light, press the reading mode button.<br />- There is a 30 minute timer button but it does not turn off the light when the time is up so this is non-functioning. I tested this several times.<br /><br />In summary, this desk lamp is sleek, simple, and the light can be angled where desired by bending the top at the hinges or the bottom. I just have a word of caution about this, however. My previous experience with bendable products is that the act of constantly changing positions can sometimes cause a light to fail. I am a set and forget it type person, meaning I prefer to position the light the way I want and keep it there. My testing does not test for longevity of the swivel feature. Nevertheless, this light is nice and the reading mode is a plus. I do wish the timer feature worked, however.<br /><br />The current price of $24.99 is competitive.",
+        "content_hash": "a3b58109d785831dddaa3f74a1414af4c824f99afb6e2b74d0535ac87d64a421",
+        "fetched_at": "2026-12-09T03:13:45.018807Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_3c67afbd7ea24d6c278b3fb9",
+        "source_url": "https://www.amazon.com/dp/B0B6J4LS2X",
+        "title": "The new version of the timer is significantly improved",
+        "exact_text": "Updated (8/31/2017): The company is taking reviews seriously. They have sent me a replacement product free of charge.<br /><br />Old Review:<br />Unreliable and no customer support. The timer looks nice and is easy to install.<br />Nice buttons and easy to select turn off time. It was installed to control the bathroom fan.<br />The problem is that it will randomly turns on after about 20 min....<br />I will uninstall and return.",
+        "content_hash": "390a3f816a92f5a156940d2e993fdbf925bf3cd9177e7b9eb65bec9e1c7a4b5f",
+        "fetched_at": "2026-12-09T03:13:58.705093Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_af70b8a7f285eb3bc5bb3c7f",
+        "source_url": "https://www.amazon.com/dp/B099NFK7PF",
+        "title": "Worst firmware programming that I've *ever* seen. I wouldn't trust the accuracy of this at all.",
+        "exact_text": "I got this and followed the instructions for charging it and leaving it outside for a while so it could acclimate to the baseline air around you. That seemed a little sketchy. Getting a baseline is something you do so you have something to compare to later, so if things start to diverge, then you'll notice. Seems unnecessary if your sensors are any good, but whatever.<br /><br />The device itself seems well made, and it's got a nice-looking screen. It has a built-in battery, so you don't need to worry about power-outages.<br /><br />The dealbreaker on this is when I went through the setup process and connected to the WiFi. The screen went through a firmware update and restarted.<br /><br />The display screen was colorful, had a pleasant dark background, large enough to see across the room. And it showed readings for carbon-dioxide, ozone, etc. It even displayed the month and day, and the day of the week.<br /><br />That's when things went south. The first thing I noticed was that the display data/time was set to the correct time, but the date was off by two months. Its was a nice spring day in April, and it displayed the correct day and weekday, except it showed *February* for the month.<br /><br />At first I thought maybe it was a return and I just needed to set the time. But when I first turned it on after charging, the time wasn't correct, but most things are like that and I didn't give it a thought. Once I was done with the setup, the time was set automatically, so it had to have pulled the time from an NTP server when it connected to the WiFi during setup. I know it pulled the date-time correctly, because it had the correct day of the week -- which for the same day in February would have been different for April. In other words, since the 4th of April was a Monday, then in no rational world is February 4th *also* a Monday if it's in the same year. Even if it's a leap-year!<br /><br />That's where I have the big issue with this device. Just based on how most things like this work, it's a fair guess that it's got a microcontroller (something like a Raspberry Pi) running some Linux variant, a WiFi module, a battery, and a few special purpose sensors/detectors to test the air quality. Maybe the display is custom and the design of the case as well, but inside it's just a little computer running code.<br /><br />Getting the month wrong is a *HUGE* red flag that the quality control of their firmware is a sign of enormous incompetence. I've been in development projects before, and I have never seen anything like it. There are so many places that this should have been checked along the way, it boggles the mind how it wasn't caught. Sure, there are bugs in software, but this is one that would be so visible and obvious that it boggles the mind.<br /><br />So, the first question I had was . . . if they can't even get the correct month from the NTP onto the display, then how trustworthy is the more complicated parts of their firmware coding -- the important stuff that does the real IP work by gathering data and calculating an AQI from the sensors?<br /><br />Getting the month data response from an NTP server is such an easy coding task that nobody even writes it from scratch, but just uses some standard library with the functions already coded. I started thinking of how they could get the month off by 2 and it just let to a thought exercise in futility.<br /><br />I have no idea how the firmware made it past the dozens of sets of eyes that have to look at this as it's being manufactured. It's possible that the problem is with the display, but even then, it shows truly awful quality control.<br /><br />Looking for a solution online proved fruitless and there is no way to set the time yourself from the phone app.<br /><br />I normally would do a thorough look through the functions and see if the AQI looked right and comment on how accurate it was, but I didn't bother doing much beyond noticing that the reading seemed fairly low and didn't change after I exhaled onto the unit several times. I was testing to see if the carbon dioxide from my breath would affect the reading -- and it definitely should have -- but it didn't.<br /><br />Overall, I'd avoid this particular brand and go with one of the more well-known names for an air quality detector.",
+        "content_hash": "878e9e9e04c78a0daf2448fe5883f221b4cb1dfd31ac4c14dc7b1fd2ea8ce824",
+        "fetched_at": "2026-12-09T03:14:07.127440Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_62f11f3051146d8a34bd537b",
+        "source_url": "https://www.amazon.com/dp/B083M1XFQ1",
+        "title": "This product is disposable; cheaply made; will work but with difficulty & will not last",
+        "exact_text": "There are seven items in this package - the projection lamp base, three tops (dinosaur plastic globe, car/truck plastic globe, & regular clear plastic globe), USB cable (no power adapter), instruction pamphlet, and some temporary tattoos thrown in for good measure.<br /><br />The light works well once it is set up; however, setting it up is a hassle and the caricature globes can break easily. In addition to the power switch, there are several light modes to choose from with the option to rotate the globe. There is a battery compartment to put 4 AAA batteries (not included). A Phillips head screwdriver will be needed and one should not operate with the batteries for more than 30 minutes (per the manual). Also, it says the batteries and the power cable should not be used at the same time, which means they will have to be removed from the base before plugging in the unit to a wall outlet. Below is what I like and dislike.<br /><br />LIKES<br />- The lights, rotation, and globe choices are good.<br /><br />- The light projection is good in a small room.<br /><br />DISLIKES<br />- The two caricature globes are cheap plastic and almost impossible to remove from the ring without creasing, cracking, or breaking in some way. I had to be very careful when I changed the globes.<br /><br />- It is difficult to remove the globe from the base to make the globe exchange. I had to work on that for about five minutes before I was successful. Reseating it is equally difficult.<br /><br />- The requirement that I remove the batteries before plugging in the unit to a power source is annoying because the compartment is closed via a Phillips head screw. Note that I did not use the battery compartment.<br /><br />- The instructions are terrible and written in broken English.<br /><br />In summary, this unit is disposable. It is not easy to change the globes but once it is done, the projection lamp rotates and lights up the ceiling per the setup (clear globe, dinosaur globe, or car/truck globe). The current price of $19.99 is a bit high for a product that is easily broken and, based on the feel of the unit, most likely will not last more than a couple of months.",
+        "content_hash": "86217da987083b18f2859e08980af585acf29983480b16595255d72246c40efa",
+        "fetched_at": "2026-12-09T03:14:17.293316Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Multiple residents take showers at the same time. Direct consequence: The hot water infrastructure is overwhelmed",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "The system fails to provide sufficient hot water. Direct consequence: Residents experience cold or lukewarm showers",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_1",
+        "step_number": 3,
+        "claim": "Complaints from residents about the shower temperature. Direct consequence: Management must investigate and address the issue",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fails to maintain consistent temperature and pressure. Direct consequence: Inconsistent hot water supply",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Experience inconsistent shower times. Direct consequence: Frustration and dissatisfaction",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Ignores the countdown timer. Direct consequence: Continues to take long showers",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Finds the timer annoying or intrusive. Direct consequence: Becomes frustrated with the product",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Designed a timer that does not account for individual showering habits. Direct consequence: Timer is not effective in reducing shower time",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Has a medical condition that requires longer showers. Direct consequence: Feels frustrated or embarrassed by the timer",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Taking showers at the same time. Direct consequence: The shower timer's countdowns become desynchronized or inaccurate",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Failing to account for concurrent showers. Direct consequence: The timer's display shows incorrect remaining hot-water time",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_6",
+        "step_number": 1,
+        "claim": "Notices incorrect or inconsistent hot-water time allocation. Direct consequence: Loses trust in the Shared Shower Timer system",
+        "passage_id": "catalog_af70b8a7f285eb3bc5bb3c7f",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention the Shared Shower Timer system or hot-water time allocation, so the claim cannot be verified."
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_6",
+        "step_number": 2,
+        "claim": "Experiences technical issues with the countdown display, such as incorrect time or date. Direct consequence: Questions the reliability and accuracy of the system",
+        "passage_id": "catalog_af70b8a7f285eb3bc5bb3c7f",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions technical issues with the display, but it is related to an air quality detector, not a countdown display or shower timer system, so the claim cannot be verified."
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_7",
+        "step_number": 1,
+        "claim": "Encounters the wall-mounted display for the first time. Direct consequence: May not understand how to use the display without instructions",
+        "passage_id": "catalog_62f11f3051146d8a34bd537b",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention a wall-mounted display or any instructions related to its use."
+      },
+      {
+        "trajectory_id": "b50_02_shower_timer_prism_trajectory_7",
+        "step_number": 2,
+        "claim": "Tries to use the display without instructions. Direct consequence: May not be able to navigate the features and settings",
+        "passage_id": "catalog_62f11f3051146d8a34bd537b",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention a display or any attempts to use it without instructions."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 6,
+    "pool_queries": [
+      {
+        "query": "Shared Shower Timer The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Shower Timer The central boiler can supply hot water at a consistent temperature and pressure to support the allocated shower times.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Shower Timer Residents will adjust their shower duration based on the displayed countdown timer.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Shower Timer The shower timer can handle concurrent showers without interfering with each other's countdowns or hot water allocations.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Shower Timer Residents will trust the accuracy of the countdown display and the fairness of the allocated hot-water time.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Shared Shower Timer Residents will be able to easily understand and use the wall-mounted display without requiring extensive instructions or technical support.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_6a02f7411f843fb1554abca0",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0B5TV12QP",
+        "title_or_context": "Did not work for my iPad, worked and then got VERY HOT and stopped",
+        "content": "It worked for a short time, got very hot and stopped!<br /><br />I ordered this set specifically for my iPad.  I keep it on the kitchen table sitting in a holder.  This holder bends my charging cord finally to the point of failure.  So when I saw this long cord with a magnetic 90-degree end on it, I was elated.  I put the little plug into the iPad, no problem.  Next, I put the magnetic cable end on the iPad and everything seemed OK.  The light was on, it was charging, all was good.  I came back later, the iPad was not charging.  Ok, I just assumed it got bumped off.  I wiggled it around with no luck.  It would not charge.  I went back to my old cable and it worked great.  A few hours later I tried this one again.  This time it worked.  I spent some time on the iPad and it quit charging before it was full again.  This is when I found out my factory Apple wall plug with the USB port was VERY HOT.  It had gotten so hot that it quit working.<br /><br />After seeing how hot this got on my iPad, I will not be using them at all.  I really wanted this to work.  It looked so nice in the ad.  Don't risk hurting your device, stick with factory items.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "13fb55a1ace95e22",
+        "harvested_at": "2026-11-16T13:59:41.274895Z"
+      },
+      {
+        "id": "catalog_af8366360a2ac72f46a00c66",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B01GRMAQ1W",
+        "title_or_context": "Double boiler for VERY SMALL jobs but leaves an air space between my smallest pot rim and the boiler",
+        "content": "I sometimes use a small double boiler to melt chocolate, sugar (for caramel), or butter. Previously I use to use a small yet heavy Pyrex bowl over one of my pots. What I like about his one is that it is light, has two pour spouts, and a long handle that stays cool to the touch. It makes it easier for me to carry and pour out the contents. It's also very sturdy and the handle stays cool to the touch.<br /><br />The only reason I rated this 3 stars is because I am unable to find a pot that fits this with a tight seal. Normally a double boiler requires that a tight seal be made between the water and the boiler; however, on every single pot I tried there is a 1/4&#34; to 1/2&#34; gap between the rim of the pot and this double boiler making it take longer for me to melt butter, sugar, and chocolate. If I could find a pot that this snugly fits the rim of, I would have rated this 5 stars.<br /><br />UPDATE - I purchased the [[ASIN:B003L0ZNVW Calphalon Tri-Ply Stainless Steel 1-Quart Open Sauce Pan]] from Home Goods for $19.99 plus tax. This double boiler comes close to creating a snug fit with this pot. I've tried many other pots and have taken some back and this is the best fit I can find. There's still about 1/8th&#34; of space around the rim so it's not a tight seal. See attached picture.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "ee5c4095bb144493",
+        "harvested_at": "2026-11-16T13:59:41.361427Z"
+      },
+      {
+        "id": "catalog_796dbc4d97c03528d19f20df",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B092QV2SL1",
+        "title_or_context": "A sleek desk lamp but timer feature doesn't work & instructions are poor",
+        "content": "This is a sleek desk lamp. Unfortunately, the instructions are terrible but the operation is almost self-explanatory.  It comes fully assembled. All one has to do is pull it out of the box, unfold it, and plug it in.  It comes with the USB charging cable and an A/C adapter for plugging it into the wall.<br /><br />There is an on/off power switch in the back. It can always be left in the \"on\" position unless one is afraid their cat will turn the lamp on with their paw. Also in the back is a USB outlet to charge another item off the lamp--no cable provided.<br /><br />OPERATION<br />- Ensure the unit is plugged in and the black on/off power switch in the back is in the \"on\" position.<br />- Touch the ON/OFF button on the front to turn the unit on.<br />- For the varying intensity level, slide a finger from the \"-\" to the \"+\" to increase the white color intensity of the light. Note that I was originally pressing these buttons but it has to be a slide of the finger to work.<br />- To turn on the reading mode, which is a bright light, press the reading mode button.<br />- There is a 30 minute timer button but it does not turn off the light when the time is up so this is non-functioning. I tested this several times.<br /><br />In summary, this desk lamp is sleek, simple, and the light can be angled where desired by bending the top at the hinges or the bottom. I just have a word of caution about this, however. My previous experience with bendable products is that the act of constantly changing positions can sometimes cause a light to fail. I am a set and forget it type person, meaning I prefer to position the light the way I want and keep it there. My testing does not test for longevity of the swivel feature. Nevertheless, this light is nice and the reading mode is a plus. I do wish the timer feature worked, however.<br /><br />The current price of $24.99 is competitive.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "ab50a06d284b5ee9",
+        "harvested_at": "2026-11-16T13:59:41.294153Z"
+      },
+      {
+        "id": "catalog_3c67afbd7ea24d6c278b3fb9",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0B6J4LS2X",
+        "title_or_context": "The new version of the timer is significantly improved",
+        "content": "Updated (8/31/2017): The company is taking reviews seriously. They have sent me a replacement product free of charge.<br /><br />Old Review:<br />Unreliable and no customer support. The timer looks nice and is easy to install.<br />Nice buttons and easy to select turn off time. It was installed to control the bathroom fan.<br />The problem is that it will randomly turns on after about 20 min....<br />I will uninstall and return.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "a53dc978349854ad",
+        "harvested_at": "2026-11-16T13:59:41.302800Z"
+      },
+      {
+        "id": "catalog_af70b8a7f285eb3bc5bb3c7f",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B099NFK7PF",
+        "title_or_context": "Worst firmware programming that I've *ever* seen. I wouldn't trust the accuracy of this at all.",
+        "content": "I got this and followed the instructions for charging it and leaving it outside for a while so it could acclimate to the baseline air around you. That seemed a little sketchy. Getting a baseline is something you do so you have something to compare to later, so if things start to diverge, then you'll notice. Seems unnecessary if your sensors are any good, but whatever.<br /><br />The device itself seems well made, and it's got a nice-looking screen. It has a built-in battery, so you don't need to worry about power-outages.<br /><br />The dealbreaker on this is when I went through the setup process and connected to the WiFi. The screen went through a firmware update and restarted.<br /><br />The display screen was colorful, had a pleasant dark background, large enough to see across the room. And it showed readings for carbon-dioxide, ozone, etc. It even displayed the month and day, and the day of the week.<br /><br />That's when things went south. The first thing I noticed was that the display data/time was set to the correct time, but the date was off by two months. Its was a nice spring day in April, and it displayed the correct day and weekday, except it showed *February* for the month.<br /><br />At first I thought maybe it was a return and I just needed to set the time. But when I first turned it on after charging, the time wasn't correct, but most things are like that and I didn't give it a thought. Once I was done with the setup, the time was set automatically, so it had to have pulled the time from an NTP server when it connected to the WiFi during setup. I know it pulled the date-time correctly, because it had the correct day of the week -- which for the same day in February would have been different for April. In other words, since the 4th of April was a Monday, then in no rational world is February 4th *also* a Monday if it's in the same year. Even if it's a leap-year!<br /><br />That's where I have the big issue with this device. Just based on how most things like this work, it's a fair guess that it's got a microcontroller (something like a Raspberry Pi) running some Linux variant, a WiFi module, a battery, and a few special purpose sensors/detectors to test the air quality. Maybe the display is custom and the design of the case as well, but inside it's just a little computer running code.<br /><br />Getting the month wrong is a *HUGE* red flag that the quality control of their firmware is a sign of enormous incompetence. I've been in development projects before, and I have never seen anything like it. There are so many places that this should have been checked along the way, it boggles the mind how it wasn't caught. Sure, there are bugs in software, but this is one that would be so visible and obvious that it boggles the mind.<br /><br />So, the first question I had was . . . if they can't even get the correct month from the NTP onto the display, then how trustworthy is the more complicated parts of their firmware coding -- the important stuff that does the real IP work by gathering data and calculating an AQI from the sensors?<br /><br />Getting the month data response from an NTP server is such an easy coding task that nobody even writes it from scratch, but just uses some standard library with the functions already coded. I started thinking of how they could get the month off by 2 and it just let to a thought exercise in futility.<br /><br />I have no idea how the firmware made it past the dozens of sets of eyes that have to look at this as it's being manufactured. It's possible that the problem is with the display, but even then, it shows truly awful quality control.<br /><br />Looking for a solution online proved fruitless and there is no way to set the time yourself from the phone app.<br /><br />I normally would do a thorough look through the functions and see if the AQI looked right and comment on how accurate it was, but I didn't bother doing much beyond noticing that the reading seemed fairly low and didn't change after I exhaled onto the unit several times. I was testing to see if the carbon dioxide from my breath would affect the reading -- and it definitely should have -- but it didn't.<br /><br />Overall, I'd avoid this particular brand and go with one of the more well-known names for an air quality detector.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "71914d9404686c15",
+        "harvested_at": "2026-11-16T13:59:41.321834Z"
+      },
+      {
+        "id": "catalog_62f11f3051146d8a34bd537b",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B083M1XFQ1",
+        "title_or_context": "This product is disposable; cheaply made; will work but with difficulty & will not last",
+        "content": "There are seven items in this package - the projection lamp base, three tops (dinosaur plastic globe, car/truck plastic globe, & regular clear plastic globe), USB cable (no power adapter), instruction pamphlet, and some temporary tattoos thrown in for good measure.<br /><br />The light works well once it is set up; however, setting it up is a hassle and the caricature globes can break easily. In addition to the power switch, there are several light modes to choose from with the option to rotate the globe. There is a battery compartment to put 4 AAA batteries (not included). A Phillips head screwdriver will be needed and one should not operate with the batteries for more than 30 minutes (per the manual). Also, it says the batteries and the power cable should not be used at the same time, which means they will have to be removed from the base before plugging in the unit to a wall outlet. Below is what I like and dislike.<br /><br />LIKES<br />- The lights, rotation, and globe choices are good.<br /><br />- The light projection is good in a small room.<br /><br />DISLIKES<br />- The two caricature globes are cheap plastic and almost impossible to remove from the ring without creasing, cracking, or breaking in some way. I had to be very careful when I changed the globes.<br /><br />- It is difficult to remove the globe from the base to make the globe exchange. I had to work on that for about five minutes before I was successful. Reseating it is equally difficult.<br /><br />- The requirement that I remove the batteries before plugging in the unit to a power source is annoying because the compartment is closed via a Phillips head screw. Note that I did not use the battery compartment.<br /><br />- The instructions are terrible and written in broken English.<br /><br />In summary, this unit is disposable. It is not easy to change the globes but once it is done, the projection lamp rotates and lights up the ceiling per the setup (clear globe, dinosaur globe, or car/truck globe). The current price of $19.99 is a bit high for a product that is easily broken and, based on the feel of the unit, most likely will not last more than a couple of months.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "b998773b1e6f0006",
+        "harvested_at": "2026-11-16T13:59:41.294194Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "apartment complex hot water shortage complaints OR dormitory low water pressure issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The building's plumbing and hot water infrastructure can support the demands of multiple showers running concurrently with the allocated hot-water times. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "apartment resident complaints about hot water supply OR dorm shower cold water issues",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.quora.com/I-have-had-no-hot-water-for-five-days-now-Is-there-someone-I-can-report-to-about-my-apartment",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      },
+      {
+        "url": "https://www.justanswer.com/plumbing/qpryh-i-m-working-apartment-complex-hot-water.html",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

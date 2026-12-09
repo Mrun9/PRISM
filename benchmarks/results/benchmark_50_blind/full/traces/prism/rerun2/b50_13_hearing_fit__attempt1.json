@@ -1,0 +1,1721 @@
+{
+  "product_id": "b50_13_hearing_fit",
+  "product_name": "Hearing Aid Settings App",
+  "started_at": "2026-12-09T03:33:57.270710+00:00",
+  "completed_at": "2026-12-09T03:35:46.896912+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "pipeline": "benchmarks.run_benchmark_50.run_prism_research_run",
+    "model": "llama-3.3-70b-instruct",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1",
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot per product",
+    "run_budget": "RunBudget defaults"
+  },
+  "duration_seconds": 109.54110074043274,
+  "web_search_queries": [
+    {
+      "query": "Bluetooth connectivity issues with multiple devices smart home health monitoring",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The app can handle a large number of concurrent Bluetooth connections without significant performance degradation. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "Bluetooth connectivity issues with multiple devices fitness tracking smartwatches",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "pool_queries": [
+    {
+      "query": "Hearing Aid Settings App The app can handle a large number of concurrent Bluetooth connections without significant performance degradation.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Hearing Aid Settings App Users trust the app to accurately adjust their hearing aid settings without causing discomfort or distortion.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Hearing Aid Settings App Users will consistently remember to pair their new phone with the hearing aid app after switching devices.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Hearing Aid Settings App Users with hearing aids will be able to easily navigate the app's mode selection interface without significant cognitive friction.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Hearing Aid Settings App The app will function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Hearing Aid Settings App The app's data storage and synchronization mechanisms can handle changes in user phone devices or hearing aid configurations.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    }
+  ],
+  "web_source_urls": [],
+  "web_source_count": 0,
+  "token_usage": {
+    "prompt_tokens": 17767,
+    "completion_tokens": 16500,
+    "total_tokens": 34267,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_13_hearing_fit\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degrad\",\n      \"trigger\": \"Validate: The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degrad\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degrad\\\", how many of 10 completed controlled trials exhibit \\\"Dropping or refusing new connections\\\" when testing the assumption \\\"The app can handle a large number of concurrent Bluetooth connections without significant performance degradation.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degrad\\\", how many of 10 completed controlled trials exhibit \\\"Dropping or refusing new connections\\\" when testing the assumption \\\"The app can handle a large number of concurrent Bluetooth connections without significant performance degradation.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The app can handle a large number of concurrent Bluetooth connections without significant performance degradation.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Multiple users; event: Connecting to the app via Bluetooth; observe: Overwhelming the app's capacity to handle concurrent connections. 2. Actor: The app; event: Failing to efficiently manage Bluetooth connections; observe: Dropping or refusing new connections. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Dropping or refusing new connections\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.\",\n      \"trigger\": \"Validate: Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.\\\", how many of 10 completed controlled trials exhibit \\\"Seeks alternative solutions or abandons the app\\\" when testing the assumption \\\"Users trust the app to accurately adjust their hearing aid settings without causing discomfort or distortion.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.\\\", how many of 10 completed controlled trials exhibit \\\"Seeks alternative solutions or abandons the app\\\" when testing the assumption \\\"Users trust the app to accurately adjust their hearing aid settings without causing discomfort or distortion.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users trust the app to accurately adjust their hearing aid settings without causing discomfort or distortion.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: Downloads and installs the Hearing Aid Settings App; observe: Experiences difficulty with Bluetooth pairing or mode selection. 2. Actor: User; event: Tries to adjust hearing aid settings using the app; observe: Encounters quirks or bugs in the app, similar to the OD Cam app. 3. Actor: User; event: Experiences discomfort or distortion due to incorrect hearing aid settings; observe: Seeks alternative solutions or abandons the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Seeks alternative solutions or abandons the app\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to\",\n      \"trigger\": \"Validate: Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to\\\", how many of 10 completed controlled trials exhibit \\\"Fails to connect to the hearing aids\\\" when testing the assumption \\\"Users will consistently remember to pair their new phone with the hearing aid app after switching devices.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to\\\", how many of 10 completed controlled trials exhibit \\\"Fails to connect to the hearing aids\\\" when testing the assumption \\\"Users will consistently remember to pair their new phone with the hearing aid app after switching devices.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will consistently remember to pair their new phone with the hearing aid app after switching devices.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: Switches to a new phone; observe: Forgets to pair the new phone with the hearing aid app. 2. Actor: User; event: Tries to use the hearing aid app on the new phone without pairing; observe: Fails to connect to the hearing aids. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Fails to connect to the hearing aids\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.\",\n      \"trigger\": \"Validate: Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.\\\", how many of 10 completed controlled trials exhibit \\\"User selects an incorrect mode, leading to suboptimal hearing aid performance\\\" when testing the assumption \\\"Users with hearing aids will be able to easily navigate the app's mode selection interface without significant cognitive friction.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.\\\", how many of 10 completed controlled trials exhibit \\\"User selects an incorrect mode, leading to suboptimal hearing aid performance\\\" when testing the assumption \\\"Users with hearing aids will be able to easily navigate the app's mode selection interface without significant cognitive friction.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users with hearing aids will be able to easily navigate the app's mode selection interface without significant cognitive friction.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Hearing aid wearer; event: User attempts to change listening modes using the app; observe: User becomes frustrated with the interface. 2. Actor: Hearing aid wearer; event: User struggles to understand the mode selection options; observe: User selects an incorrect mode, leading to suboptimal hearing aid performance. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"User selects an incorrect mode, leading to suboptimal hearing aid performance\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: The app fails to function correctly when a user switches between different hearing aids or uses the app with only one he\",\n      \"trigger\": \"Validate: The app fails to function correctly when a user switches between different hearing aids or uses the app with only one he\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app fails to function correctly when a user switches between different hearing aids or uses the app with only one he\\\", how many of 10 completed controlled trials exhibit \\\"App crashes or becomes unresponsive\\\" when testing the assumption \\\"The app will function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app fails to function correctly when a user switches between different hearing aids or uses the app with only one he\\\", how many of 10 completed controlled trials exhibit \\\"App crashes or becomes unresponsive\\\" when testing the assumption \\\"The app will function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The app will function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: Switches between different hearing aids or uses the app with only one hearing aid; observe: App fails to adjust settings or connect to the hearing aid. 2. Actor: App; event: Fails to recognize or connect to the new hearing aid; observe: App crashes or becomes unresponsive. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"App crashes or becomes unresponsive\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_13_hearing_fit_c5f0bd7b_s_1",
+        "product_id": "b50_13_hearing_fit",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The app can handle a large number of concurrent Bluetooth connections without significant performance degradation.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Bluetooth pairing"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_13_hearing_fit_c5f0bd7b_s_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_13_hearing_fit_c5f0bd7b_h_3",
+        "product_id": "b50_13_hearing_fit",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Users trust the app to accurately adjust their hearing aid settings without causing discomfort or distortion.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_13_hearing_fit_feature_1",
+          "b50_13_hearing_fit_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_13_hearing_fit_c5f0bd7b_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_13_hearing_fit_c5f0bd7b_h_1",
+        "product_id": "b50_13_hearing_fit",
+        "category": "USER_BEHAVIOR",
+        "statement": "Users will consistently remember to pair their new phone with the hearing aid app after switching devices.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_13_hearing_fit_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_13_hearing_fit_c5f0bd7b_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_13_hearing_fit_c5f0bd7b_h_2",
+        "product_id": "b50_13_hearing_fit",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Users with hearing aids will be able to easily navigate the app's mode selection interface without significant cognitive friction.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_13_hearing_fit_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_13_hearing_fit_c5f0bd7b_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_13_hearing_fit_c5f0bd7b_s_2",
+        "product_id": "b50_13_hearing_fit",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "The app will function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Mode selection"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_13_hearing_fit_c5f0bd7b_s_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_13_hearing_fit_c5f0bd7b_s_3",
+        "product_id": "b50_13_hearing_fit",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The app's data storage and synchronization mechanisms can handle changes in user phone devices or hearing aid configurations.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "Bluetooth pairing",
+          "Mode selection"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_13_hearing_fit_c5f0bd7b_s_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degradation.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Multiple users",
+            "event": "Connecting to the app via Bluetooth",
+            "consequence": "Overwhelming the app's capacity to handle concurrent connections",
+            "impact": "Performance degradation",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "The app",
+            "event": "Failing to efficiently manage Bluetooth connections",
+            "consequence": "Dropping or refusing new connections",
+            "impact": "User frustration and potential loss of functionality",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_de18780bf1b20bf213a33dd8"
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      },
+      {
+        "statement": "Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "User",
+            "event": "Downloads and installs the Hearing Aid Settings App",
+            "consequence": "Experiences difficulty with Bluetooth pairing or mode selection",
+            "impact": "Frustration and mistrust of the app",
+            "supporting_passage_ids": [
+              "catalog_2c822e9cb413270df61ef3cf"
+            ]
+          },
+          {
+            "actor": "User",
+            "event": "Tries to adjust hearing aid settings using the app",
+            "consequence": "Encounters quirks or bugs in the app, similar to the OD Cam app",
+            "impact": "Loss of trust in the app's ability to accurately adjust settings",
+            "supporting_passage_ids": [
+              "catalog_2c822e9cb413270df61ef3cf"
+            ]
+          },
+          {
+            "actor": "User",
+            "event": "Experiences discomfort or distortion due to incorrect hearing aid settings",
+            "consequence": "Seeks alternative solutions or abandons the app",
+            "impact": "Negative review or word-of-mouth, leading to reputational damage",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_2c822e9cb413270df61ef3cf"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to app disuse.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "User",
+            "event": "Switches to a new phone",
+            "consequence": "Forgets to pair the new phone with the hearing aid app",
+            "impact": "App becomes unusable due to lack of pairing",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "User",
+            "event": "Tries to use the hearing aid app on the new phone without pairing",
+            "consequence": "Fails to connect to the hearing aids",
+            "impact": "Becomes frustrated with the app and stops using it",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_e2cf3be00712c534"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Hearing aid wearer",
+            "event": "User attempts to change listening modes using the app",
+            "consequence": "User becomes frustrated with the interface",
+            "impact": "Decreased user satisfaction and potential abandonment of the app",
+            "supporting_passage_ids": [
+              "catalog_5f9621323651be5c2fbc8710"
+            ]
+          },
+          {
+            "actor": "Hearing aid wearer",
+            "event": "User struggles to understand the mode selection options",
+            "consequence": "User selects an incorrect mode, leading to suboptimal hearing aid performance",
+            "impact": "Negative impact on user's daily life and potential safety risks",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_5f9621323651be5c2fbc8710"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app fails to function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "User",
+            "event": "Switches between different hearing aids or uses the app with only one hearing aid",
+            "consequence": "App fails to adjust settings or connect to the hearing aid",
+            "impact": "User experiences difficulty or frustration with the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "App",
+            "event": "Fails to recognize or connect to the new hearing aid",
+            "consequence": "App crashes or becomes unresponsive",
+            "impact": "User is unable to use the app to control their hearing aid",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_b653fac11e79414ffef836d6"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The app's data storage and synchronization mechanisms fail to handle changes in user phone devices or hearing aid configurations, leading to data loss or inconsistencies.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "User",
+            "event": "Changes phone device or hearing aid configuration",
+            "consequence": "App's data storage and synchronization mechanisms are unable to adapt",
+            "impact": "Data loss or inconsistencies occur",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "App's data storage and synchronization mechanisms",
+            "event": "Fail to update or sync data correctly",
+            "consequence": "User experiences errors or inconsistencies in their hearing aid settings",
+            "impact": "User trust and satisfaction are negatively impacted",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_bac82726d925623c01d63eda"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_13_hearing_fit_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_s_1",
+        "title": "The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degrad",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Connecting to the app via Bluetooth",
+            "actor": "Multiple users",
+            "direct_consequence": "Overwhelming the app's capacity to handle concurrent connections",
+            "emotional_or_friction_impact": "Performance degradation",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Failing to efficiently manage Bluetooth connections",
+            "actor": "The app",
+            "direct_consequence": "Dropping or refusing new connections",
+            "emotional_or_friction_impact": "User frustration and potential loss of functionality",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.8360000000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_de18780bf1b20bf213a33dd8"
+        ]
+      },
+      {
+        "id": "b50_13_hearing_fit_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_h_3",
+        "title": "Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Downloads and installs the Hearing Aid Settings App",
+            "actor": "User",
+            "direct_consequence": "Experiences difficulty with Bluetooth pairing or mode selection",
+            "emotional_or_friction_impact": "Frustration and mistrust of the app",
+            "supporting_passage_ids": [
+              "catalog_2c822e9cb413270df61ef3cf"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to adjust hearing aid settings using the app",
+            "actor": "User",
+            "direct_consequence": "Encounters quirks or bugs in the app, similar to the OD Cam app",
+            "emotional_or_friction_impact": "Loss of trust in the app's ability to accurately adjust settings",
+            "supporting_passage_ids": [
+              "catalog_2c822e9cb413270df61ef3cf"
+            ]
+          },
+          {
+            "step_number": 3,
+            "event_description": "Experiences discomfort or distortion due to incorrect hearing aid settings",
+            "actor": "User",
+            "direct_consequence": "Seeks alternative solutions or abandons the app",
+            "emotional_or_friction_impact": "Negative review or word-of-mouth, leading to reputational damage",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8559999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_2c822e9cb413270df61ef3cf"
+        ]
+      },
+      {
+        "id": "b50_13_hearing_fit_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_h_1",
+        "title": "Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Switches to a new phone",
+            "actor": "User",
+            "direct_consequence": "Forgets to pair the new phone with the hearing aid app",
+            "emotional_or_friction_impact": "App becomes unusable due to lack of pairing",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to use the hearing aid app on the new phone without pairing",
+            "actor": "User",
+            "direct_consequence": "Fails to connect to the hearing aids",
+            "emotional_or_friction_impact": "Becomes frustrated with the app and stops using it",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.756,
+        "plausibility_score": 0.390625,
+        "supporting_evidence_ids": [
+          "psg_e2cf3be00712c534"
+        ]
+      },
+      {
+        "id": "b50_13_hearing_fit_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_h_2",
+        "title": "Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "User attempts to change listening modes using the app",
+            "actor": "Hearing aid wearer",
+            "direct_consequence": "User becomes frustrated with the interface",
+            "emotional_or_friction_impact": "Decreased user satisfaction and potential abandonment of the app",
+            "supporting_passage_ids": [
+              "catalog_5f9621323651be5c2fbc8710"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "User struggles to understand the mode selection options",
+            "actor": "Hearing aid wearer",
+            "direct_consequence": "User selects an incorrect mode, leading to suboptimal hearing aid performance",
+            "emotional_or_friction_impact": "Negative impact on user's daily life and potential safety risks",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7060000000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_5f9621323651be5c2fbc8710"
+        ]
+      },
+      {
+        "id": "b50_13_hearing_fit_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_s_2",
+        "title": "The app fails to function correctly when a user switches between different hearing aids or uses the app with only one he",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Switches between different hearing aids or uses the app with only one hearing aid",
+            "actor": "User",
+            "direct_consequence": "App fails to adjust settings or connect to the hearing aid",
+            "emotional_or_friction_impact": "User experiences difficulty or frustration with the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fails to recognize or connect to the new hearing aid",
+            "actor": "App",
+            "direct_consequence": "App crashes or becomes unresponsive",
+            "emotional_or_friction_impact": "User is unable to use the app to control their hearing aid",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7060000000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_b653fac11e79414ffef836d6"
+        ]
+      },
+      {
+        "id": "b50_13_hearing_fit_prism_trajectory_6",
+        "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_s_3",
+        "title": "The app's data storage and synchronization mechanisms fail to handle changes in user phone devices or hearing aid config",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Changes phone device or hearing aid configuration",
+            "actor": "User",
+            "direct_consequence": "App's data storage and synchronization mechanisms are unable to adapt",
+            "emotional_or_friction_impact": "Data loss or inconsistencies occur",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fail to update or sync data correctly",
+            "actor": "App's data storage and synchronization mechanisms",
+            "direct_consequence": "User experiences errors or inconsistencies in their hearing aid settings",
+            "emotional_or_friction_impact": "User trust and satisfaction are negatively impacted",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.656,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_bac82726d925623c01d63eda"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_13_hearing_fit_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_de18780bf1b20bf213a33dd8",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0BRKQZ18X",
+              "title_or_context": "Decent set of x2 universal keys.. but note: these CANNOT attach to key ring!",
+              "content": "I appreciate set includes x2 universal keys for price and with the quality and limited carry option- it seems you should receive x2-3 for price point. Having x2 individual keys allows you to use in separate locations, x1 stationary and x1 on the go.. Or, keep the extra for backup if lost or misplaced.<br /><br />Set also includes x2 larger jump rings made to attach to a keyring. **However, the handcuff key itself is missing any possible way to connect this ring- making jump ring use 100% obsolete. I mention to be sure no one makes same mistake I did- seeing included rings I felt safe to assume option was possible.. NoPe! Unfortunately, without this the set cannot meet our needs.<br /><br />Key itself is metal with a plastic cover/casing.. unsure if metal is a solid piece in length bc it’s covered- and so, I cant guarantee its strength. End point seems very robust and able to perform with merit. Tbh, our set will go into a drawer on a chance it proves useful in some slim scenario. But, without needed option- Im just not sure that will happen.<br /><br />Key is equipped with a “pen clip” that can be connected like that of a ballpoint pen to a pocket or something similar. Easy to lose or become loose- this method isn’t for me! But I mention for any who may prefer.<br /><br />Overall, key may be functional to do job its intended but it’s limited and a bit deceiving with extra rings included. Hoping info can help your decision- stay safe everyone.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "857604bd3c200420",
+              "harvested_at": "2026-11-16T13:59:41.346242Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_de18780bf1b20bf213a33dd8"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_1",
+            "detail": "Unknown: Connecting to the app via Bluetooth. Direct consequence: Overwhelming the app's capacity to handle concurrent connections; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_1",
+            "detail": "Unknown: Failing to efficiently manage Bluetooth connections. Direct consequence: Dropping or refusing new connections; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_13_hearing_fit_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_2c822e9cb413270df61ef3cf",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B00Q58WS4W",
+              "title_or_context": "Cool idea, but the app didn't work for me...",
+              "content": "Time stamp for this camera is incorrect, so I downloaded the OD Cam hoping to be able to set the time. After the camera has been powered up, you single click the power button to activate wi-fi. You will hear a voice say wi-fi on and you'll see a blue led light blink along next to the solid green light.<br /><br />But it would never connect to the camera. The app is pretty quirky, half-baked. Once you turn on the app, it's immediately working, it will say \"Connecting device...\" But what is it doing? I haven't even selected their wi-fi SSID yet. Well, even after selecting the \"EP7_XXXX\" id, the password of 12345678 doesn't work. It keeps saying \"check wi-fi and try again,\" then you'll hear the lady voice saying, \"Wi-fi off.\" So it automatically turns off the wi-fi once you can't connect.<br /><br />So I've been using this without the app, and without proper time stamp. There is a learning curve to understanding the camera angles when you're wearing it on your head. The camera can swivel, so you can record your funky toes, or point it up and record your water stained ceilings. LOL!  Once you're happy with your recording, you can take it to your pc to view your files. There is no need to remove the micro sd card. When you plug it into your pc, the lady voice will prompt you to press the video button for removable storage mode, or the photo button for webcam mode.<br /><br />Video quality is not that great, so I'm subtracting 1 star for that. I'm also subtracting another star for the half-baked app and connection process.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c5d1bcf032adc7b3",
+              "harvested_at": "2026-11-16T13:59:41.267160Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_2c822e9cb413270df61ef3cf"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_2",
+            "detail": "Unknown: Experiences discomfort or distortion due to incorrect hearing aid settings. Direct consequence: Seeks alternative solutions or abandons the app; Cited passage not supplied or step uncited",
+            "step_number": 3
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_2",
+            "detail": "Unknown: Downloads and installs the Hearing Aid Settings App. Direct consequence: Experiences difficulty with Bluetooth pairing or mode selection; The passage does not mention the Hearing Aid Settings App or any issues with Bluetooth pairing or mode selection.",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_2",
+            "detail": "Unknown: Tries to adjust hearing aid settings using the app. Direct consequence: Encounters quirks or bugs in the app, similar to the OD Cam app; The passage mentions the OD Cam app being 'pretty quirky, half-baked', but it does not specifically discuss hearing aid settings or an app for adjusting them.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_13_hearing_fit_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "psg_e2cf3be00712c534",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.patienttalker.com/blog/medication-reminder-app",
+              "title_or_context": "[Direct] Medication Reminder App: Your Guide to Never Missing a Dose | Patient Talker Blog | Patient Talker",
+              "content": "nder apps work without internet?Many effective apps are designed so core reminders can still work offline by storing medication information on the device and using the phone’s built-in notification system. Cloud sync may still require internet for backup or sharing.Can I manage medications for a parent or spouse in one app?Some apps allow caregiver support or shared visibility, but the experience varies a lot. Before choosing one, check whether it supports multiple profiles, shared updates, or caregiver alerts in a way that matches your household.What is the difference between a free app and a paid app?Free versions often cover basic reminders and logging. Paid versions may add more advanced scheduling, refill support, caregiver tools, interaction checks, export features, or accessibility options. The right choice depends on how complex your medication routine is. A final point matters here. The best app is not always the one with the most features. It is the one you can set up correctly, use consistently, and trust when medication instructions change. Patient Talker LLC helps patients and caregivers turn medical visits into usable next steps. The app lets users prepare for appointments, record clinician conversations, and receive plain-language summaries that highlight diagnoses, medications, follow-up tasks, and important dates. That makes it easier to remember what changed,",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.65,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "154911c3558a1f71",
+              "harvested_at": "2026-11-20T12:27:23.544415Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_e2cf3be00712c534"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_3",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_3",
+            "detail": "Unknown: Switches to a new phone. Direct consequence: Forgets to pair the new phone with the hearing aid app; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_3",
+            "detail": "Unknown: Tries to use the hearing aid app on the new phone without pairing. Direct consequence: Fails to connect to the hearing aids; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_13_hearing_fit_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_5f9621323651be5c2fbc8710",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B009GETGF6",
+              "title_or_context": "DO NOT BUY -- Double oven with quirks, and too loud - Kitchen Aid KEBS207BSS",
+              "content": "KitchenAid 30\" Architect Series II True Convection Stainless Steel 5.0 Cu.Ft. Double Oven:  The ovens are beautiful with large viewing windows.  The electronic control panel is a bit confusing; not too intuitive.  Since we installed it a couple of months ago, we have baked cookies (came out well) but not used it yet for any major cooking.<br /><br />The most annoying feature is the noise level.  Compared to our old electric oven (which was not a convection oven), this one has a fan running pretty much all the time.  The noise from this fan is quite annoying since it starts as soon as you turn the oven on and it stays on during cooling (after you turned the oven off) - this means for any cooking, you will be listening to the fan for cooking time plus at least 30 minutes....<br /><br />The second annoying feature is the preheating time - this is a large oven and takes a while to preheat.  Be aware.  Most cooking temperatures take 15-20 minutes to reach.  Sometimes longer.  This requires a lot of planning.  We haven't used any advanced features such as preheat on demand at a preset time.<br /><br />The third bad feature is that you can't start cooking correctly until the oven reaches your target temperature.  If you are in a hurry and put stuff in too soon, the oven will be at a very high and will cook the the product incorrectly (soft in the middle with hard crust) (maybe this oven must go through a high temperature peak as it preheats to get there faster).<br /><br />For a pretty high-end oven, these features mean I can't recommend it to my friends.<br /><br />==============<br />UPDATE After >6 months of use -- the preheating time is too long, terrible.  The fan stays on for too long after cooking - very annoying.  The main problem is you CANNOT CHANGE THE TEMPERATURE WITHOUT TURNING OFF THE OVEN!!  How bizarre is that?  I have been arguing with KitchenAid \"Customer Un-support\" people and they told me that the \"feature\" is to \"change temperature, you must turn off the oven\".  The technician that visited me told me that every house he goes to reports the same issues (too long to heat up, fan stays on for too long, can't change temperature without turning off the oven) -- all with these nice ovens with the blue interior.  Very pretty but non-functional.  Stay away from this appliance.  KitchenAid claims the oven is doing all this (\"bad stuff\") \"by design\".  They won't offer a fix or another model.  I guess they have decided to cover their eyes and ears about this model...  DO NOT BUY THIS FAULTY PRODUCT...... I am going to small claims - the only route left...",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "fa82d25c7d116dc9",
+              "harvested_at": "2026-11-16T13:59:41.260790Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_5f9621323651be5c2fbc8710"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_4",
+            "detail": "Unknown: User struggles to understand the mode selection options. Direct consequence: User selects an incorrect mode, leading to suboptimal hearing aid performance; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_4",
+            "detail": "Unknown: User attempts to change listening modes using the app. Direct consequence: User becomes frustrated with the interface; The passage discusses issues with a KitchenAid oven, including a confusing electronic control panel, but it does not mention an app for changing listening modes or user frustration with such an interface.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_13_hearing_fit_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_b653fac11e79414ffef836d6",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+              "title_or_context": "Support Ticket #7205: Printer Not Functioning Correctly (high)",
+              "content": "Printer Not Functioning Correctly I am encountering difficulties with my printer. It is not functioning properly due to ink or software issues. Despite restarting and updating the drivers, the problem continues.",
+              "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c255860b74a9e76d",
+              "harvested_at": "2026-11-16T14:03:29.604055Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_b653fac11e79414ffef836d6"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_5",
+            "detail": "Unknown: Switches between different hearing aids or uses the app with only one hearing aid. Direct consequence: App fails to adjust settings or connect to the hearing aid; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_5",
+            "detail": "Unknown: Fails to recognize or connect to the new hearing aid. Direct consequence: App crashes or becomes unresponsive; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_6",
+        "assessment": {
+          "subject_id": "b50_13_hearing_fit_prism_trajectory_6",
+          "evidence_items": [
+            {
+              "id": "catalog_bac82726d925623c01d63eda",
+              "source_type": "COMPLAINT_DATASET",
+              "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+              "title_or_context": "Support Ticket #933: Secure Medical Data Storage and Access Controls (low)",
+              "content": "Secure Medical Data Storage and Access Controls Dear Customer Support, I am hoping to obtain detailed information about the secure storage and stringent access controls for medical data in our hospital's IT systems and associated devices. Given the sensitive nature of medical data, it is imperative that the highest level of security is maintained to prevent unauthorized access. Could you provide specifics about the measures in place to ensure the confidentiality, integrity, and availability of this data? Specifically, are encryption methods utilized to safeguard the data? Are there access restrictions in place to ensure only authorized personnel can access it? Additionally, I would appreciate information on the backup and recovery procedures that are implemented in case of a disaster or system failure. Furthermore, could you detail the staff training programs for handling medical data and the protocols for reporting and responding to security incidents? It is crucial to have robust security measures in place to protect this confidential information and avoid any breaches. I look forward to receiving the information you have. Thank you for your assistance.",
+              "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c255860b74a9e76d",
+              "harvested_at": "2026-11-16T14:03:29.587158Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_bac82726d925623c01d63eda"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_6",
+            "detail": "Unknown: Changes phone device or hearing aid configuration. Direct consequence: App's data storage and synchronization mechanisms are unable to adapt; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_13_hearing_fit_prism_trajectory_6",
+            "detail": "Unknown: Fail to update or sync data correctly. Direct consequence: User experiences errors or inconsistencies in their hearing aid settings; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 11,
+      "retry_attempts": 0,
+      "prompt_tokens": 17767,
+      "completion_tokens": 16500,
+      "evidence_tokens": 3311,
+      "cumulative_evidence_tokens": 3311,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 96.654,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_13_hearing_fit",
+      "product_name": "Hearing Aid Settings App",
+      "generated_at": "2026-12-09T03:35:46.884750Z",
+      "executive_summary": "6 assumptions supplied; 6 unique scenario hypotheses from 6 explored branches. 0/6 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_13_hearing_fit_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Connecting to the app via Bluetooth. Direct consequence: Overwhelming the app's capacity to handle concurrent connections; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Failing to efficiently manage Bluetooth connections. Direct consequence: Dropping or refusing new connections; Cited passage not supplied or step uncited\nb50_13_hearing_fit_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Experiences discomfort or distortion due to incorrect hearing aid settings. Direct consequence: Seeks alternative solutions or abandons the app; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Downloads and installs the Hearing Aid Settings App. Direct consequence: Experiences difficulty with Bluetooth pairing or mode selection; The passage does not mention the Hearing Aid Settings App or any issues with Bluetooth pairing or mode selection.; UNSUPPORTED_CLAIM: Unknown: Tries to adjust hearing aid settings using the app. Direct consequence: Encounters quirks or bugs in the app, similar to the OD Cam app; The passage mentions the OD Cam app being 'pretty quirky, half-baked', but it does not specifically discuss hearing aid settings or an app for adjusting them.\nb50_13_hearing_fit_prism_trajectory_3: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Switches to a new phone. Direct consequence: Forgets to pair the new phone with the hearing aid app; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Tries to use the hearing aid app on the new phone without pairing. Direct consequence: Fails to connect to the hearing aids; Cited passage not supplied or step uncited\nb50_13_hearing_fit_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: User struggles to understand the mode selection options. Direct consequence: User selects an incorrect mode, leading to suboptimal hearing aid performance; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: User attempts to change listening modes using the app. Direct consequence: User becomes frustrated with the interface; The passage discusses issues with a KitchenAid oven, including a confusing electronic control panel, but it does not mention an app for changing listening modes or user frustration with such an interface.\nb50_13_hearing_fit_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Switches between different hearing aids or uses the app with only one hearing aid. Direct consequence: App fails to adjust settings or connect to the hearing aid; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fails to recognize or connect to the new hearing aid. Direct consequence: App crashes or becomes unresponsive; Cited passage not supplied or step uncited\nb50_13_hearing_fit_prism_trajectory_6: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Changes phone device or hearing aid configuration. Direct consequence: App's data storage and synchronization mechanisms are unable to adapt; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fail to update or sync data correctly. Direct consequence: User experiences errors or inconsistencies in their hearing aid settings; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_13_hearing_fit_c5f0bd7b_s_1",
+          "product_id": "b50_13_hearing_fit",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The app can handle a large number of concurrent Bluetooth connections without significant performance degradation.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Bluetooth pairing"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_13_hearing_fit_c5f0bd7b_s_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_13_hearing_fit_c5f0bd7b_h_3",
+          "product_id": "b50_13_hearing_fit",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Users trust the app to accurately adjust their hearing aid settings without causing discomfort or distortion.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_13_hearing_fit_feature_1",
+            "b50_13_hearing_fit_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_13_hearing_fit_c5f0bd7b_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_13_hearing_fit_c5f0bd7b_h_1",
+          "product_id": "b50_13_hearing_fit",
+          "category": "USER_BEHAVIOR",
+          "statement": "Users will consistently remember to pair their new phone with the hearing aid app after switching devices.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_13_hearing_fit_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_13_hearing_fit_c5f0bd7b_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_13_hearing_fit_c5f0bd7b_h_2",
+          "product_id": "b50_13_hearing_fit",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Users with hearing aids will be able to easily navigate the app's mode selection interface without significant cognitive friction.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_13_hearing_fit_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_13_hearing_fit_c5f0bd7b_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_13_hearing_fit_c5f0bd7b_s_2",
+          "product_id": "b50_13_hearing_fit",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "The app will function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Mode selection"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_13_hearing_fit_c5f0bd7b_s_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_13_hearing_fit_c5f0bd7b_s_3",
+          "product_id": "b50_13_hearing_fit",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The app's data storage and synchronization mechanisms can handle changes in user phone devices or hearing aid configurations.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "Bluetooth pairing",
+            "Mode selection"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_13_hearing_fit_c5f0bd7b_s_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_b653fac11e79414ffef836d6",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+          "title_or_context": "Support Ticket #7205: Printer Not Functioning Correctly (high)",
+          "content": "Printer Not Functioning Correctly I am encountering difficulties with my printer. It is not functioning properly due to ink or software issues. Despite restarting and updating the drivers, the problem continues.",
+          "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c255860b74a9e76d",
+          "harvested_at": "2026-11-16T14:03:29.604055Z"
+        },
+        {
+          "id": "catalog_de18780bf1b20bf213a33dd8",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0BRKQZ18X",
+          "title_or_context": "Decent set of x2 universal keys.. but note: these CANNOT attach to key ring!",
+          "content": "I appreciate set includes x2 universal keys for price and with the quality and limited carry option- it seems you should receive x2-3 for price point. Having x2 individual keys allows you to use in separate locations, x1 stationary and x1 on the go.. Or, keep the extra for backup if lost or misplaced.<br /><br />Set also includes x2 larger jump rings made to attach to a keyring. **However, the handcuff key itself is missing any possible way to connect this ring- making jump ring use 100% obsolete. I mention to be sure no one makes same mistake I did- seeing included rings I felt safe to assume option was possible.. NoPe! Unfortunately, without this the set cannot meet our needs.<br /><br />Key itself is metal with a plastic cover/casing.. unsure if metal is a solid piece in length bc it’s covered- and so, I cant guarantee its strength. End point seems very robust and able to perform with merit. Tbh, our set will go into a drawer on a chance it proves useful in some slim scenario. But, without needed option- Im just not sure that will happen.<br /><br />Key is equipped with a “pen clip” that can be connected like that of a ballpoint pen to a pocket or something similar. Easy to lose or become loose- this method isn’t for me! But I mention for any who may prefer.<br /><br />Overall, key may be functional to do job its intended but it’s limited and a bit deceiving with extra rings included. Hoping info can help your decision- stay safe everyone.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "857604bd3c200420",
+          "harvested_at": "2026-11-16T13:59:41.346242Z"
+        },
+        {
+          "id": "psg_e2cf3be00712c534",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.patienttalker.com/blog/medication-reminder-app",
+          "title_or_context": "[Direct] Medication Reminder App: Your Guide to Never Missing a Dose | Patient Talker Blog | Patient Talker",
+          "content": "nder apps work without internet?Many effective apps are designed so core reminders can still work offline by storing medication information on the device and using the phone’s built-in notification system. Cloud sync may still require internet for backup or sharing.Can I manage medications for a parent or spouse in one app?Some apps allow caregiver support or shared visibility, but the experience varies a lot. Before choosing one, check whether it supports multiple profiles, shared updates, or caregiver alerts in a way that matches your household.What is the difference between a free app and a paid app?Free versions often cover basic reminders and logging. Paid versions may add more advanced scheduling, refill support, caregiver tools, interaction checks, export features, or accessibility options. The right choice depends on how complex your medication routine is. A final point matters here. The best app is not always the one with the most features. It is the one you can set up correctly, use consistently, and trust when medication instructions change. Patient Talker LLC helps patients and caregivers turn medical visits into usable next steps. The app lets users prepare for appointments, record clinician conversations, and receive plain-language summaries that highlight diagnoses, medications, follow-up tasks, and important dates. That makes it easier to remember what changed,",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.65,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "154911c3558a1f71",
+          "harvested_at": "2026-11-20T12:27:23.544415Z"
+        },
+        {
+          "id": "catalog_5f9621323651be5c2fbc8710",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B009GETGF6",
+          "title_or_context": "DO NOT BUY -- Double oven with quirks, and too loud - Kitchen Aid KEBS207BSS",
+          "content": "KitchenAid 30\" Architect Series II True Convection Stainless Steel 5.0 Cu.Ft. Double Oven:  The ovens are beautiful with large viewing windows.  The electronic control panel is a bit confusing; not too intuitive.  Since we installed it a couple of months ago, we have baked cookies (came out well) but not used it yet for any major cooking.<br /><br />The most annoying feature is the noise level.  Compared to our old electric oven (which was not a convection oven), this one has a fan running pretty much all the time.  The noise from this fan is quite annoying since it starts as soon as you turn the oven on and it stays on during cooling (after you turned the oven off) - this means for any cooking, you will be listening to the fan for cooking time plus at least 30 minutes....<br /><br />The second annoying feature is the preheating time - this is a large oven and takes a while to preheat.  Be aware.  Most cooking temperatures take 15-20 minutes to reach.  Sometimes longer.  This requires a lot of planning.  We haven't used any advanced features such as preheat on demand at a preset time.<br /><br />The third bad feature is that you can't start cooking correctly until the oven reaches your target temperature.  If you are in a hurry and put stuff in too soon, the oven will be at a very high and will cook the the product incorrectly (soft in the middle with hard crust) (maybe this oven must go through a high temperature peak as it preheats to get there faster).<br /><br />For a pretty high-end oven, these features mean I can't recommend it to my friends.<br /><br />==============<br />UPDATE After >6 months of use -- the preheating time is too long, terrible.  The fan stays on for too long after cooking - very annoying.  The main problem is you CANNOT CHANGE THE TEMPERATURE WITHOUT TURNING OFF THE OVEN!!  How bizarre is that?  I have been arguing with KitchenAid \"Customer Un-support\" people and they told me that the \"feature\" is to \"change temperature, you must turn off the oven\".  The technician that visited me told me that every house he goes to reports the same issues (too long to heat up, fan stays on for too long, can't change temperature without turning off the oven) -- all with these nice ovens with the blue interior.  Very pretty but non-functional.  Stay away from this appliance.  KitchenAid claims the oven is doing all this (\"bad stuff\") \"by design\".  They won't offer a fix or another model.  I guess they have decided to cover their eyes and ears about this model...  DO NOT BUY THIS FAULTY PRODUCT...... I am going to small claims - the only route left...",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "fa82d25c7d116dc9",
+          "harvested_at": "2026-11-16T13:59:41.260790Z"
+        },
+        {
+          "id": "catalog_bac82726d925623c01d63eda",
+          "source_type": "COMPLAINT_DATASET",
+          "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+          "title_or_context": "Support Ticket #933: Secure Medical Data Storage and Access Controls (low)",
+          "content": "Secure Medical Data Storage and Access Controls Dear Customer Support, I am hoping to obtain detailed information about the secure storage and stringent access controls for medical data in our hospital's IT systems and associated devices. Given the sensitive nature of medical data, it is imperative that the highest level of security is maintained to prevent unauthorized access. Could you provide specifics about the measures in place to ensure the confidentiality, integrity, and availability of this data? Specifically, are encryption methods utilized to safeguard the data? Are there access restrictions in place to ensure only authorized personnel can access it? Additionally, I would appreciate information on the backup and recovery procedures that are implemented in case of a disaster or system failure. Furthermore, could you detail the staff training programs for handling medical data and the protocols for reporting and responding to security incidents? It is crucial to have robust security measures in place to protect this confidential information and avoid any breaches. I look forward to receiving the information you have. Thank you for your assistance.",
+          "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c255860b74a9e76d",
+          "harvested_at": "2026-11-16T14:03:29.587158Z"
+        },
+        {
+          "id": "catalog_2c822e9cb413270df61ef3cf",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B00Q58WS4W",
+          "title_or_context": "Cool idea, but the app didn't work for me...",
+          "content": "Time stamp for this camera is incorrect, so I downloaded the OD Cam hoping to be able to set the time. After the camera has been powered up, you single click the power button to activate wi-fi. You will hear a voice say wi-fi on and you'll see a blue led light blink along next to the solid green light.<br /><br />But it would never connect to the camera. The app is pretty quirky, half-baked. Once you turn on the app, it's immediately working, it will say \"Connecting device...\" But what is it doing? I haven't even selected their wi-fi SSID yet. Well, even after selecting the \"EP7_XXXX\" id, the password of 12345678 doesn't work. It keeps saying \"check wi-fi and try again,\" then you'll hear the lady voice saying, \"Wi-fi off.\" So it automatically turns off the wi-fi once you can't connect.<br /><br />So I've been using this without the app, and without proper time stamp. There is a learning curve to understanding the camera angles when you're wearing it on your head. The camera can swivel, so you can record your funky toes, or point it up and record your water stained ceilings. LOL!  Once you're happy with your recording, you can take it to your pc to view your files. There is no need to remove the micro sd card. When you plug it into your pc, the lady voice will prompt you to press the video button for removable storage mode, or the photo button for webcam mode.<br /><br />Video quality is not that great, so I'm subtracting 1 star for that. I'm also subtracting another star for the half-baked app and connection process.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c5d1bcf032adc7b3",
+          "harvested_at": "2026-11-16T13:59:41.267160Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_13_hearing_fit_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_s_1",
+          "title": "The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degrad",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Connecting to the app via Bluetooth",
+              "actor": "Multiple users",
+              "direct_consequence": "Overwhelming the app's capacity to handle concurrent connections",
+              "emotional_or_friction_impact": "Performance degradation",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Failing to efficiently manage Bluetooth connections",
+              "actor": "The app",
+              "direct_consequence": "Dropping or refusing new connections",
+              "emotional_or_friction_impact": "User frustration and potential loss of functionality",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.8360000000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_de18780bf1b20bf213a33dd8"
+          ]
+        },
+        {
+          "id": "b50_13_hearing_fit_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_h_3",
+          "title": "Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Downloads and installs the Hearing Aid Settings App",
+              "actor": "User",
+              "direct_consequence": "Experiences difficulty with Bluetooth pairing or mode selection",
+              "emotional_or_friction_impact": "Frustration and mistrust of the app",
+              "supporting_passage_ids": [
+                "catalog_2c822e9cb413270df61ef3cf"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to adjust hearing aid settings using the app",
+              "actor": "User",
+              "direct_consequence": "Encounters quirks or bugs in the app, similar to the OD Cam app",
+              "emotional_or_friction_impact": "Loss of trust in the app's ability to accurately adjust settings",
+              "supporting_passage_ids": [
+                "catalog_2c822e9cb413270df61ef3cf"
+              ]
+            },
+            {
+              "step_number": 3,
+              "event_description": "Experiences discomfort or distortion due to incorrect hearing aid settings",
+              "actor": "User",
+              "direct_consequence": "Seeks alternative solutions or abandons the app",
+              "emotional_or_friction_impact": "Negative review or word-of-mouth, leading to reputational damage",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8559999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_2c822e9cb413270df61ef3cf"
+          ]
+        },
+        {
+          "id": "b50_13_hearing_fit_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_h_1",
+          "title": "Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Switches to a new phone",
+              "actor": "User",
+              "direct_consequence": "Forgets to pair the new phone with the hearing aid app",
+              "emotional_or_friction_impact": "App becomes unusable due to lack of pairing",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to use the hearing aid app on the new phone without pairing",
+              "actor": "User",
+              "direct_consequence": "Fails to connect to the hearing aids",
+              "emotional_or_friction_impact": "Becomes frustrated with the app and stops using it",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.756,
+          "plausibility_score": 0.390625,
+          "supporting_evidence_ids": [
+            "psg_e2cf3be00712c534"
+          ]
+        },
+        {
+          "id": "b50_13_hearing_fit_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_h_2",
+          "title": "Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "User attempts to change listening modes using the app",
+              "actor": "Hearing aid wearer",
+              "direct_consequence": "User becomes frustrated with the interface",
+              "emotional_or_friction_impact": "Decreased user satisfaction and potential abandonment of the app",
+              "supporting_passage_ids": [
+                "catalog_5f9621323651be5c2fbc8710"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "User struggles to understand the mode selection options",
+              "actor": "Hearing aid wearer",
+              "direct_consequence": "User selects an incorrect mode, leading to suboptimal hearing aid performance",
+              "emotional_or_friction_impact": "Negative impact on user's daily life and potential safety risks",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7060000000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_5f9621323651be5c2fbc8710"
+          ]
+        },
+        {
+          "id": "b50_13_hearing_fit_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_s_2",
+          "title": "The app fails to function correctly when a user switches between different hearing aids or uses the app with only one he",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Switches between different hearing aids or uses the app with only one hearing aid",
+              "actor": "User",
+              "direct_consequence": "App fails to adjust settings or connect to the hearing aid",
+              "emotional_or_friction_impact": "User experiences difficulty or frustration with the app",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fails to recognize or connect to the new hearing aid",
+              "actor": "App",
+              "direct_consequence": "App crashes or becomes unresponsive",
+              "emotional_or_friction_impact": "User is unable to use the app to control their hearing aid",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7060000000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_b653fac11e79414ffef836d6"
+          ]
+        },
+        {
+          "id": "b50_13_hearing_fit_prism_trajectory_6",
+          "trigger_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_s_3",
+          "title": "The app's data storage and synchronization mechanisms fail to handle changes in user phone devices or hearing aid config",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Changes phone device or hearing aid configuration",
+              "actor": "User",
+              "direct_consequence": "App's data storage and synchronization mechanisms are unable to adapt",
+              "emotional_or_friction_impact": "Data loss or inconsistencies occur",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fail to update or sync data correctly",
+              "actor": "App's data storage and synchronization mechanisms",
+              "direct_consequence": "User experiences errors or inconsistencies in their hearing aid settings",
+              "emotional_or_friction_impact": "User trust and satisfaction are negatively impacted",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.656,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_bac82726d925623c01d63eda"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-83d01e33877602bd7a2e",
+          "title": "Validate: The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degrad",
+          "question_to_validate": "Under the supplied scenario \"The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degrad\", how many of 10 completed controlled trials exhibit \"Dropping or refusing new connections\" when testing the assumption \"The app can handle a large number of concurrent Bluetooth connections without significant performance degradation.\"?",
+          "associated_trajectory_id": "b50_13_hearing_fit_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Dropping or refusing new connections\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-83d01e33877602bd7a2e",
+            "target_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_s_1",
+            "title": "Proposed screening test: The app's inability to handle a large number of concurrent Bluetooth connections leads to significant performance degrad",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The app can handle a large number of concurrent Bluetooth connections without significant performance degradation.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Multiple users; event: Connecting to the app via Bluetooth; observe: Overwhelming the app's capacity to handle concurrent connections. 2. Actor: The app; event: Failing to efficiently manage Bluetooth connections; observe: Dropping or refusing new connections. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Dropping or refusing new connections\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Dropping or refusing new connections\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-f37d5b4f73992e6ef7de",
+          "title": "Validate: Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.",
+          "question_to_validate": "Under the supplied scenario \"Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.\", how many of 10 completed controlled trials exhibit \"Seeks alternative solutions or abandons the app\" when testing the assumption \"Users trust the app to accurately adjust their hearing aid settings without causing discomfort or distortion.\"?",
+          "associated_trajectory_id": "b50_13_hearing_fit_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Seeks alternative solutions or abandons the app\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-f37d5b4f73992e6ef7de",
+            "target_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_h_3",
+            "title": "Proposed screening test: Users may not trust the app to accurately adjust their hearing aid settings, leading to discomfort or distortion.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users trust the app to accurately adjust their hearing aid settings without causing discomfort or distortion.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: Downloads and installs the Hearing Aid Settings App; observe: Experiences difficulty with Bluetooth pairing or mode selection. 2. Actor: User; event: Tries to adjust hearing aid settings using the app; observe: Encounters quirks or bugs in the app, similar to the OD Cam app. 3. Actor: User; event: Experiences discomfort or distortion due to incorrect hearing aid settings; observe: Seeks alternative solutions or abandons the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Seeks alternative solutions or abandons the app\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Seeks alternative solutions or abandons the app\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-6a3bf44cae9a8955c832",
+          "title": "Validate: Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to",
+          "question_to_validate": "Under the supplied scenario \"Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to\", how many of 10 completed controlled trials exhibit \"Fails to connect to the hearing aids\" when testing the assumption \"Users will consistently remember to pair their new phone with the hearing aid app after switching devices.\"?",
+          "associated_trajectory_id": "b50_13_hearing_fit_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Fails to connect to the hearing aids\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-6a3bf44cae9a8955c832",
+            "target_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_h_1",
+            "title": "Proposed screening test: Users may not consistently remember to pair their new phone with the hearing aid app after switching devices, leading to",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will consistently remember to pair their new phone with the hearing aid app after switching devices.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: Switches to a new phone; observe: Forgets to pair the new phone with the hearing aid app. 2. Actor: User; event: Tries to use the hearing aid app on the new phone without pairing; observe: Fails to connect to the hearing aids. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Fails to connect to the hearing aids\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Fails to connect to the hearing aids\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-2b0ec178b9fad78689df",
+          "title": "Validate: Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.",
+          "question_to_validate": "Under the supplied scenario \"Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.\", how many of 10 completed controlled trials exhibit \"User selects an incorrect mode, leading to suboptimal hearing aid performance\" when testing the assumption \"Users with hearing aids will be able to easily navigate the app's mode selection interface without significant cognitive friction.\"?",
+          "associated_trajectory_id": "b50_13_hearing_fit_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"User selects an incorrect mode, leading to suboptimal hearing aid performance\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-2b0ec178b9fad78689df",
+            "target_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_h_2",
+            "title": "Proposed screening test: Users may experience difficulty navigating the app's mode selection interface due to cognitive friction.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users with hearing aids will be able to easily navigate the app's mode selection interface without significant cognitive friction.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Hearing aid wearer; event: User attempts to change listening modes using the app; observe: User becomes frustrated with the interface. 2. Actor: Hearing aid wearer; event: User struggles to understand the mode selection options; observe: User selects an incorrect mode, leading to suboptimal hearing aid performance. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"User selects an incorrect mode, leading to suboptimal hearing aid performance\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"User selects an incorrect mode, leading to suboptimal hearing aid performance\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-3d739e56c15b2f42b4a1",
+          "title": "Validate: The app fails to function correctly when a user switches between different hearing aids or uses the app with only one he",
+          "question_to_validate": "Under the supplied scenario \"The app fails to function correctly when a user switches between different hearing aids or uses the app with only one he\", how many of 10 completed controlled trials exhibit \"App crashes or becomes unresponsive\" when testing the assumption \"The app will function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.\"?",
+          "associated_trajectory_id": "b50_13_hearing_fit_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"App crashes or becomes unresponsive\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-3d739e56c15b2f42b4a1",
+            "target_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_s_2",
+            "title": "Proposed screening test: The app fails to function correctly when a user switches between different hearing aids or uses the app with only one he",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The app will function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: Switches between different hearing aids or uses the app with only one hearing aid; observe: App fails to adjust settings or connect to the hearing aid. 2. Actor: App; event: Fails to recognize or connect to the new hearing aid; observe: App crashes or becomes unresponsive. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"App crashes or becomes unresponsive\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"App crashes or becomes unresponsive\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-5186649a48e56f93f94b",
+          "title": "Validate: The app's data storage and synchronization mechanisms fail to handle changes in user phone devices or hearing aid config",
+          "question_to_validate": "Under the supplied scenario \"The app's data storage and synchronization mechanisms fail to handle changes in user phone devices or hearing aid config\", how many of 10 completed controlled trials exhibit \"User experiences errors or inconsistencies in their hearing aid settings\" when testing the assumption \"The app's data storage and synchronization mechanisms can handle changes in user phone devices or hearing aid configurations.\"?",
+          "associated_trajectory_id": "b50_13_hearing_fit_prism_trajectory_6",
+          "critical_metric": "Trials exhibiting \"User experiences errors or inconsistencies in their hearing aid settings\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-5186649a48e56f93f94b",
+            "target_assumption_id": "asm_b50_13_hearing_fit_c5f0bd7b_s_3",
+            "title": "Proposed screening test: The app's data storage and synchronization mechanisms fail to handle changes in user phone devices or hearing aid config",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The app's data storage and synchronization mechanisms can handle changes in user phone devices or hearing aid configurations.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User; event: Changes phone device or hearing aid configuration; observe: App's data storage and synchronization mechanisms are unable to adapt. 2. Actor: App's data storage and synchronization mechanisms; event: Fail to update or sync data correctly; observe: User experiences errors or inconsistencies in their hearing aid settings. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"User experiences errors or inconsistencies in their hearing aid settings\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"User experiences errors or inconsistencies in their hearing aid settings\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_13_hearing_fit_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_13_hearing_fit_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_13_hearing_fit_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_13_hearing_fit_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_13_hearing_fit_prism_trajectory_5",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_13_hearing_fit_prism_trajectory_6",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_de18780bf1b20bf213a33dd8",
+        "source_url": "https://www.amazon.com/dp/B0BRKQZ18X",
+        "title": "Decent set of x2 universal keys.. but note: these CANNOT attach to key ring!",
+        "exact_text": "I appreciate set includes x2 universal keys for price and with the quality and limited carry option- it seems you should receive x2-3 for price point. Having x2 individual keys allows you to use in separate locations, x1 stationary and x1 on the go.. Or, keep the extra for backup if lost or misplaced.<br /><br />Set also includes x2 larger jump rings made to attach to a keyring. **However, the handcuff key itself is missing any possible way to connect this ring- making jump ring use 100% obsolete. I mention to be sure no one makes same mistake I did- seeing included rings I felt safe to assume option was possible.. NoPe! Unfortunately, without this the set cannot meet our needs.<br /><br />Key itself is metal with a plastic cover/casing.. unsure if metal is a solid piece in length bc it’s covered- and so, I cant guarantee its strength. End point seems very robust and able to perform with merit. Tbh, our set will go into a drawer on a chance it proves useful in some slim scenario. But, without needed option- Im just not sure that will happen.<br /><br />Key is equipped with a “pen clip” that can be connected like that of a ballpoint pen to a pocket or something similar. Easy to lose or become loose- this method isn’t for me! But I mention for any who may prefer.<br /><br />Overall, key may be functional to do job its intended but it’s limited and a bit deceiving with extra rings included. Hoping info can help your decision- stay safe everyone.",
+        "content_hash": "156d877821f5be5250bdf37b27214615628d3dc6233e973a6565d76863ec65d5",
+        "fetched_at": "2026-12-09T03:34:31.254328Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_2c822e9cb413270df61ef3cf",
+        "source_url": "https://www.amazon.com/dp/B00Q58WS4W",
+        "title": "Cool idea, but the app didn't work for me...",
+        "exact_text": "Time stamp for this camera is incorrect, so I downloaded the OD Cam hoping to be able to set the time. After the camera has been powered up, you single click the power button to activate wi-fi. You will hear a voice say wi-fi on and you'll see a blue led light blink along next to the solid green light.<br /><br />But it would never connect to the camera. The app is pretty quirky, half-baked. Once you turn on the app, it's immediately working, it will say \"Connecting device...\" But what is it doing? I haven't even selected their wi-fi SSID yet. Well, even after selecting the \"EP7_XXXX\" id, the password of 12345678 doesn't work. It keeps saying \"check wi-fi and try again,\" then you'll hear the lady voice saying, \"Wi-fi off.\" So it automatically turns off the wi-fi once you can't connect.<br /><br />So I've been using this without the app, and without proper time stamp. There is a learning curve to understanding the camera angles when you're wearing it on your head. The camera can swivel, so you can record your funky toes, or point it up and record your water stained ceilings. LOL!  Once you're happy with your recording, you can take it to your pc to view your files. There is no need to remove the micro sd card. When you plug it into your pc, the lady voice will prompt you to press the video button for removable storage mode, or the photo button for webcam mode.<br /><br />Video quality is not that great, so I'm subtracting 1 star for that. I'm also subtracting another star for the half-baked app and connection process.",
+        "content_hash": "e5048e55f2d97500fab27f1b11a78645f79f68b885e14ae510e61fd2f4a6f66e",
+        "fetched_at": "2026-12-09T03:34:38.799155Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_e2cf3be00712c534",
+        "source_url": "https://www.patienttalker.com/blog/medication-reminder-app",
+        "title": "[Direct] Medication Reminder App: Your Guide to Never Missing a Dose | Patient Talker Blog | Patient Talker",
+        "exact_text": "nder apps work without internet?Many effective apps are designed so core reminders can still work offline by storing medication information on the device and using the phone’s built-in notification system. Cloud sync may still require internet for backup or sharing.Can I manage medications for a parent or spouse in one app?Some apps allow caregiver support or shared visibility, but the experience varies a lot. Before choosing one, check whether it supports multiple profiles, shared updates, or caregiver alerts in a way that matches your household.What is the difference between a free app and a paid app?Free versions often cover basic reminders and logging. Paid versions may add more advanced scheduling, refill support, caregiver tools, interaction checks, export features, or accessibility options. The right choice depends on how complex your medication routine is. A final point matters here. The best app is not always the one with the most features. It is the one you can set up correctly, use consistently, and trust when medication instructions change. Patient Talker LLC helps patients and caregivers turn medical visits into usable next steps. The app lets users prepare for appointments, record clinician conversations, and receive plain-language summaries that highlight diagnoses, medications, follow-up tasks, and important dates. That makes it easier to remember what changed,",
+        "content_hash": "5053bd5c392a5f2e41aa2dcf10d79d3f99d1cd12964a68f9c2998e09223c6fb6",
+        "fetched_at": "2026-12-09T03:34:50.022280Z",
+        "relevance_score": 0.65,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "patienttalker.com"
+      },
+      {
+        "passage_id": "catalog_5f9621323651be5c2fbc8710",
+        "source_url": "https://www.amazon.com/dp/B009GETGF6",
+        "title": "DO NOT BUY -- Double oven with quirks, and too loud - Kitchen Aid KEBS207BSS",
+        "exact_text": "KitchenAid 30\" Architect Series II True Convection Stainless Steel 5.0 Cu.Ft. Double Oven:  The ovens are beautiful with large viewing windows.  The electronic control panel is a bit confusing; not too intuitive.  Since we installed it a couple of months ago, we have baked cookies (came out well) but not used it yet for any major cooking.<br /><br />The most annoying feature is the noise level.  Compared to our old electric oven (which was not a convection oven), this one has a fan running pretty much all the time.  The noise from this fan is quite annoying since it starts as soon as you turn the oven on and it stays on during cooling (after you turned the oven off) - this means for any cooking, you will be listening to the fan for cooking time plus at least 30 minutes....<br /><br />The second annoying feature is the preheating time - this is a large oven and takes a while to preheat.  Be aware.  Most cooking temperatures take 15-20 minutes to reach.  Sometimes longer.  This requires a lot of planning.  We haven't used any advanced features such as preheat on demand at a preset time.<br /><br />The third bad feature is that you can't start cooking correctly until the oven reaches your target temperature.  If you are in a hurry and put stuff in too soon, the oven will be at a very high and will cook the the product incorrectly (soft in the middle with hard crust) (maybe this oven must go through a high temperature peak as it preheats to get there faster).<br /><br />For a pretty high-end oven, these features mean I can't recommend it to my friends.<br /><br />==============<br />UPDATE After >6 months of use -- the preheating time is too long, terrible.  The fan stays on for too long after cooking - very annoying.  The main problem is you CANNOT CHANGE THE TEMPERATURE WITHOUT TURNING OFF THE OVEN!!  How bizarre is that?  I have been arguing with KitchenAid \"Customer Un-support\" people and they told me that the \"feature\" is to \"change temperature, you must turn off the oven\".  The technician that visited me told me that every house he goes to reports the same issues (too long to heat up, fan stays on for too long, can't change temperature without turning off the oven) -- all with these nice ovens with the blue interior.  Very pretty but non-functional.  Stay away from this appliance.  KitchenAid claims the oven is doing all this (\"bad stuff\") \"by design\".  They won't offer a fix or another model.  I guess they have decided to cover their eyes and ears about this model...  DO NOT BUY THIS FAULTY PRODUCT...... I am going to small claims - the only route left...",
+        "content_hash": "bd474ab2eb8a09a54f0e85218e174d4da71f88d3af04e3641811bf195db2a181",
+        "fetched_at": "2026-12-09T03:35:06.789827Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_b653fac11e79414ffef836d6",
+        "source_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title": "Support Ticket #7205: Printer Not Functioning Correctly (high)",
+        "exact_text": "Printer Not Functioning Correctly I am encountering difficulties with my printer. It is not functioning properly due to ink or software issues. Despite restarting and updating the drivers, the problem continues.",
+        "content_hash": "35b79f595530ee414566a69918112f04a320653303e11aeaad85d1a2358b22d9",
+        "fetched_at": "2026-12-09T03:35:16.283229Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "huggingface.co"
+      },
+      {
+        "passage_id": "catalog_bac82726d925623c01d63eda",
+        "source_url": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title": "Support Ticket #933: Secure Medical Data Storage and Access Controls (low)",
+        "exact_text": "Secure Medical Data Storage and Access Controls Dear Customer Support, I am hoping to obtain detailed information about the secure storage and stringent access controls for medical data in our hospital's IT systems and associated devices. Given the sensitive nature of medical data, it is imperative that the highest level of security is maintained to prevent unauthorized access. Could you provide specifics about the measures in place to ensure the confidentiality, integrity, and availability of this data? Specifically, are encryption methods utilized to safeguard the data? Are there access restrictions in place to ensure only authorized personnel can access it? Additionally, I would appreciate information on the backup and recovery procedures that are implemented in case of a disaster or system failure. Furthermore, could you detail the staff training programs for handling medical data and the protocols for reporting and responding to security incidents? It is crucial to have robust security measures in place to protect this confidential information and avoid any breaches. I look forward to receiving the information you have. Thank you for your assistance.",
+        "content_hash": "73986e1ea50f11d89dab2f31208fbac84e115feb9538186eb44735494e888e0b",
+        "fetched_at": "2026-12-09T03:35:24.350618Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "huggingface.co"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Connecting to the app via Bluetooth. Direct consequence: Overwhelming the app's capacity to handle concurrent connections",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Failing to efficiently manage Bluetooth connections. Direct consequence: Dropping or refusing new connections",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_2",
+        "step_number": 3,
+        "claim": "Experiences discomfort or distortion due to incorrect hearing aid settings. Direct consequence: Seeks alternative solutions or abandons the app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Switches to a new phone. Direct consequence: Forgets to pair the new phone with the hearing aid app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Tries to use the hearing aid app on the new phone without pairing. Direct consequence: Fails to connect to the hearing aids",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "User struggles to understand the mode selection options. Direct consequence: User selects an incorrect mode, leading to suboptimal hearing aid performance",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Switches between different hearing aids or uses the app with only one hearing aid. Direct consequence: App fails to adjust settings or connect to the hearing aid",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Fails to recognize or connect to the new hearing aid. Direct consequence: App crashes or becomes unresponsive",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_6",
+        "step_number": 1,
+        "claim": "Changes phone device or hearing aid configuration. Direct consequence: App's data storage and synchronization mechanisms are unable to adapt",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_6",
+        "step_number": 2,
+        "claim": "Fail to update or sync data correctly. Direct consequence: User experiences errors or inconsistencies in their hearing aid settings",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Downloads and installs the Hearing Aid Settings App. Direct consequence: Experiences difficulty with Bluetooth pairing or mode selection",
+        "passage_id": "catalog_2c822e9cb413270df61ef3cf",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not mention the Hearing Aid Settings App or any issues with Bluetooth pairing or mode selection."
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Tries to adjust hearing aid settings using the app. Direct consequence: Encounters quirks or bugs in the app, similar to the OD Cam app",
+        "passage_id": "catalog_2c822e9cb413270df61ef3cf",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions the OD Cam app being 'pretty quirky, half-baked', but it does not specifically discuss hearing aid settings or an app for adjusting them."
+      },
+      {
+        "trajectory_id": "b50_13_hearing_fit_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "User attempts to change listening modes using the app. Direct consequence: User becomes frustrated with the interface",
+        "passage_id": "catalog_5f9621323651be5c2fbc8710",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses issues with a KitchenAid oven, including a confusing electronic control panel, but it does not mention an app for changing listening modes or user frustration with such an interface."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 6,
+    "pool_queries": [
+      {
+        "query": "Hearing Aid Settings App The app can handle a large number of concurrent Bluetooth connections without significant performance degradation.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Hearing Aid Settings App Users trust the app to accurately adjust their hearing aid settings without causing discomfort or distortion.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Hearing Aid Settings App Users will consistently remember to pair their new phone with the hearing aid app after switching devices.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Hearing Aid Settings App Users with hearing aids will be able to easily navigate the app's mode selection interface without significant cognitive friction.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Hearing Aid Settings App The app will function correctly when a user switches between different hearing aids or uses the app with only one hearing aid.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Hearing Aid Settings App The app's data storage and synchronization mechanisms can handle changes in user phone devices or hearing aid configurations.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_de18780bf1b20bf213a33dd8",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0BRKQZ18X",
+        "title_or_context": "Decent set of x2 universal keys.. but note: these CANNOT attach to key ring!",
+        "content": "I appreciate set includes x2 universal keys for price and with the quality and limited carry option- it seems you should receive x2-3 for price point. Having x2 individual keys allows you to use in separate locations, x1 stationary and x1 on the go.. Or, keep the extra for backup if lost or misplaced.<br /><br />Set also includes x2 larger jump rings made to attach to a keyring. **However, the handcuff key itself is missing any possible way to connect this ring- making jump ring use 100% obsolete. I mention to be sure no one makes same mistake I did- seeing included rings I felt safe to assume option was possible.. NoPe! Unfortunately, without this the set cannot meet our needs.<br /><br />Key itself is metal with a plastic cover/casing.. unsure if metal is a solid piece in length bc it’s covered- and so, I cant guarantee its strength. End point seems very robust and able to perform with merit. Tbh, our set will go into a drawer on a chance it proves useful in some slim scenario. But, without needed option- Im just not sure that will happen.<br /><br />Key is equipped with a “pen clip” that can be connected like that of a ballpoint pen to a pocket or something similar. Easy to lose or become loose- this method isn’t for me! But I mention for any who may prefer.<br /><br />Overall, key may be functional to do job its intended but it’s limited and a bit deceiving with extra rings included. Hoping info can help your decision- stay safe everyone.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "857604bd3c200420",
+        "harvested_at": "2026-11-16T13:59:41.346242Z"
+      },
+      {
+        "id": "catalog_2c822e9cb413270df61ef3cf",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B00Q58WS4W",
+        "title_or_context": "Cool idea, but the app didn't work for me...",
+        "content": "Time stamp for this camera is incorrect, so I downloaded the OD Cam hoping to be able to set the time. After the camera has been powered up, you single click the power button to activate wi-fi. You will hear a voice say wi-fi on and you'll see a blue led light blink along next to the solid green light.<br /><br />But it would never connect to the camera. The app is pretty quirky, half-baked. Once you turn on the app, it's immediately working, it will say \"Connecting device...\" But what is it doing? I haven't even selected their wi-fi SSID yet. Well, even after selecting the \"EP7_XXXX\" id, the password of 12345678 doesn't work. It keeps saying \"check wi-fi and try again,\" then you'll hear the lady voice saying, \"Wi-fi off.\" So it automatically turns off the wi-fi once you can't connect.<br /><br />So I've been using this without the app, and without proper time stamp. There is a learning curve to understanding the camera angles when you're wearing it on your head. The camera can swivel, so you can record your funky toes, or point it up and record your water stained ceilings. LOL!  Once you're happy with your recording, you can take it to your pc to view your files. There is no need to remove the micro sd card. When you plug it into your pc, the lady voice will prompt you to press the video button for removable storage mode, or the photo button for webcam mode.<br /><br />Video quality is not that great, so I'm subtracting 1 star for that. I'm also subtracting another star for the half-baked app and connection process.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c5d1bcf032adc7b3",
+        "harvested_at": "2026-11-16T13:59:41.267160Z"
+      },
+      {
+        "id": "psg_e2cf3be00712c534",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://www.patienttalker.com/blog/medication-reminder-app",
+        "title_or_context": "[Direct] Medication Reminder App: Your Guide to Never Missing a Dose | Patient Talker Blog | Patient Talker",
+        "content": "nder apps work without internet?Many effective apps are designed so core reminders can still work offline by storing medication information on the device and using the phone’s built-in notification system. Cloud sync may still require internet for backup or sharing.Can I manage medications for a parent or spouse in one app?Some apps allow caregiver support or shared visibility, but the experience varies a lot. Before choosing one, check whether it supports multiple profiles, shared updates, or caregiver alerts in a way that matches your household.What is the difference between a free app and a paid app?Free versions often cover basic reminders and logging. Paid versions may add more advanced scheduling, refill support, caregiver tools, interaction checks, export features, or accessibility options. The right choice depends on how complex your medication routine is. A final point matters here. The best app is not always the one with the most features. It is the one you can set up correctly, use consistently, and trust when medication instructions change. Patient Talker LLC helps patients and caregivers turn medical visits into usable next steps. The app lets users prepare for appointments, record clinician conversations, and receive plain-language summaries that highlight diagnoses, medications, follow-up tasks, and important dates. That makes it easier to remember what changed,",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.65,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "154911c3558a1f71",
+        "harvested_at": "2026-11-20T12:27:23.544415Z"
+      },
+      {
+        "id": "catalog_5f9621323651be5c2fbc8710",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B009GETGF6",
+        "title_or_context": "DO NOT BUY -- Double oven with quirks, and too loud - Kitchen Aid KEBS207BSS",
+        "content": "KitchenAid 30\" Architect Series II True Convection Stainless Steel 5.0 Cu.Ft. Double Oven:  The ovens are beautiful with large viewing windows.  The electronic control panel is a bit confusing; not too intuitive.  Since we installed it a couple of months ago, we have baked cookies (came out well) but not used it yet for any major cooking.<br /><br />The most annoying feature is the noise level.  Compared to our old electric oven (which was not a convection oven), this one has a fan running pretty much all the time.  The noise from this fan is quite annoying since it starts as soon as you turn the oven on and it stays on during cooling (after you turned the oven off) - this means for any cooking, you will be listening to the fan for cooking time plus at least 30 minutes....<br /><br />The second annoying feature is the preheating time - this is a large oven and takes a while to preheat.  Be aware.  Most cooking temperatures take 15-20 minutes to reach.  Sometimes longer.  This requires a lot of planning.  We haven't used any advanced features such as preheat on demand at a preset time.<br /><br />The third bad feature is that you can't start cooking correctly until the oven reaches your target temperature.  If you are in a hurry and put stuff in too soon, the oven will be at a very high and will cook the the product incorrectly (soft in the middle with hard crust) (maybe this oven must go through a high temperature peak as it preheats to get there faster).<br /><br />For a pretty high-end oven, these features mean I can't recommend it to my friends.<br /><br />==============<br />UPDATE After >6 months of use -- the preheating time is too long, terrible.  The fan stays on for too long after cooking - very annoying.  The main problem is you CANNOT CHANGE THE TEMPERATURE WITHOUT TURNING OFF THE OVEN!!  How bizarre is that?  I have been arguing with KitchenAid \"Customer Un-support\" people and they told me that the \"feature\" is to \"change temperature, you must turn off the oven\".  The technician that visited me told me that every house he goes to reports the same issues (too long to heat up, fan stays on for too long, can't change temperature without turning off the oven) -- all with these nice ovens with the blue interior.  Very pretty but non-functional.  Stay away from this appliance.  KitchenAid claims the oven is doing all this (\"bad stuff\") \"by design\".  They won't offer a fix or another model.  I guess they have decided to cover their eyes and ears about this model...  DO NOT BUY THIS FAULTY PRODUCT...... I am going to small claims - the only route left...",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "fa82d25c7d116dc9",
+        "harvested_at": "2026-11-16T13:59:41.260790Z"
+      },
+      {
+        "id": "catalog_b653fac11e79414ffef836d6",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title_or_context": "Support Ticket #7205: Printer Not Functioning Correctly (high)",
+        "content": "Printer Not Functioning Correctly I am encountering difficulties with my printer. It is not functioning properly due to ink or software issues. Despite restarting and updating the drivers, the problem continues.",
+        "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c255860b74a9e76d",
+        "harvested_at": "2026-11-16T14:03:29.604055Z"
+      },
+      {
+        "id": "catalog_bac82726d925623c01d63eda",
+        "source_type": "COMPLAINT_DATASET",
+        "source_reference": "https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets",
+        "title_or_context": "Support Ticket #933: Secure Medical Data Storage and Access Controls (low)",
+        "content": "Secure Medical Data Storage and Access Controls Dear Customer Support, I am hoping to obtain detailed information about the secure storage and stringent access controls for medical data in our hospital's IT systems and associated devices. Given the sensitive nature of medical data, it is imperative that the highest level of security is maintained to prevent unauthorized access. Could you provide specifics about the measures in place to ensure the confidentiality, integrity, and availability of this data? Specifically, are encryption methods utilized to safeguard the data? Are there access restrictions in place to ensure only authorized personnel can access it? Additionally, I would appreciate information on the backup and recovery procedures that are implemented in case of a disaster or system failure. Furthermore, could you detail the staff training programs for handling medical data and the protocols for reporting and responding to security incidents? It is crucial to have robust security measures in place to protect this confidential information and avoid any breaches. I look forward to receiving the information you have. Thank you for your assistance.",
+        "domain": "SERVICE_OPERATIONS_AND_CUSTOMER_FRICTION",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c255860b74a9e76d",
+        "harvested_at": "2026-11-16T14:03:29.587158Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "Bluetooth connectivity issues with multiple devices smart home health monitoring",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The app can handle a large number of concurrent Bluetooth connections without significant performance degradation. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "Bluetooth connectivity issues with multiple devices fitness tracking smartwatches",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.justanswer.com/tv-repair/e9h1h-bluetooth-isn-t-working-can-t-connect-via-app-don-t.html",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      },
+      {
+        "url": "https://www.reddit.com/r/AskEngineers/comments/a8okly/why_cant_a_bluetooth_device_connect_to_many/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

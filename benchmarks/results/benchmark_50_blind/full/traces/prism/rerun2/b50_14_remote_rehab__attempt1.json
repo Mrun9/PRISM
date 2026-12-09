@@ -1,0 +1,1323 @@
+{
+  "product_id": "b50_14_remote_rehab",
+  "product_name": "Remote Rehab Coach",
+  "started_at": "2026-12-09T03:35:47.010770+00:00",
+  "completed_at": "2026-12-09T03:37:01.896386+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "pipeline": "benchmarks.run_benchmark_50.run_prism_research_run",
+    "model": "llama-3.3-70b-instruct",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1",
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot per product",
+    "run_budget": "RunBudget defaults"
+  },
+  "duration_seconds": 74.79629492759705,
+  "web_search_queries": [
+    {
+      "query": "mobile fitness app complaints about data entry accuracy OR medication adherence app reviews of user engagement",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Patients will consistently and accurately record their exercise repetitions and pain levels. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "telehealth platform reviews patient engagement accuracy OR mobile health app complaints data entry reliability",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "pool_queries": [
+    {
+      "query": "Remote Rehab Coach Patients will consistently and accurately record their exercise repetitions and pain levels.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Remote Rehab Coach Patients will not skip exercises due to pain or discomfort, even if it means temporarily deviating from the prescribed plan.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Remote Rehab Coach Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Remote Rehab Coach Patients with varied mobility and living space can easily use the phone camera to record their exercises.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    }
+  ],
+  "web_source_urls": [],
+  "web_source_count": 0,
+  "token_usage": {
+    "prompt_tokens": 13247,
+    "completion_tokens": 12000,
+    "total_tokens": 25247,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_14_remote_rehab\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective r\",\n      \"trigger\": \"Validate: Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective r\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective r\\\", how many of 10 completed controlled trials exhibit \\\"Delayed or inappropriate interventions\\\" when testing the assumption \\\"Patients will consistently and accurately record their exercise repetitions and pain levels.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective r\\\", how many of 10 completed controlled trials exhibit \\\"Delayed or inappropriate interventions\\\" when testing the assumption \\\"Patients will consistently and accurately record their exercise repetitions and pain levels.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patients will consistently and accurately record their exercise repetitions and pain levels.\\\". Run a tabletop replay with synthetic inputs and a domain reviewer; do not expose participants to the hypothesized hazard. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Recovering patient; event: Fails to record exercise repetitions and pain levels accurately; observe: Inaccurate progress tracking. 2. Actor: Physiotherapist; event: Reviews inaccurate patient summaries; observe: Delayed or inappropriate interventions. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Delayed or inappropriate interventions\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.\",\n      \"trigger\": \"Validate: Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.\\\", how many of 10 completed controlled trials exhibit \\\"Develops bad habits that can cause damage to joints over time\\\" when testing the assumption \\\"Patients will not skip exercises due to pain or discomfort, even if it means temporarily deviating from the prescribed plan.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.\\\", how many of 10 completed controlled trials exhibit \\\"Develops bad habits that can cause damage to joints over time\\\" when testing the assumption \\\"Patients will not skip exercises due to pain or discomfort, even if it means temporarily deviating from the prescribed plan.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patients will not skip exercises due to pain or discomfort, even if it means temporarily deviating from the prescribed plan.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Recovering patient; event: Experiences pain or discomfort during an exercise; observe: Skips the exercise to avoid further pain. 2. Actor: Recovering patient; event: Lacks proper guidance on exercise form and injury prevention; observe: Develops bad habits that can cause damage to joints over time. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Develops bad habits that can cause damage to joints over time\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.\",\n      \"trigger\": \"Validate: Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.\\\", how many of 10 completed controlled trials exhibit \\\"Frustration and decreased motivation\\\" when testing the assumption \\\"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.\\\", how many of 10 completed controlled trials exhibit \\\"Frustration and decreased motivation\\\" when testing the assumption \\\"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Recovering patient; event: Lack of continuous clinician supervision; observe: Decreased trust in the phone-guided exercise plan. 2. Actor: Recovering patient; event: Technical issues or difficulties with the phone-guided exercise plan; observe: Frustration and decreased motivation. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Frustration and decreased motivation\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided\",\n      \"trigger\": \"Validate: Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided\\\", how many of 10 completed controlled trials exhibit \\\"Difficulty performing exercises as prescribed\\\" when testing the assumption \\\"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided\\\", how many of 10 completed controlled trials exhibit \\\"Difficulty performing exercises as prescribed\\\" when testing the assumption \\\"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Recovering patient; event: Limited mobility or living space; observe: Difficulty performing exercises as prescribed. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Difficulty performing exercises as prescribed\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading t\",\n      \"trigger\": \"Validate: Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading t\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading t\\\", how many of 10 completed controlled trials exhibit \\\"Difficulty holding phone or positioning camera\\\" when testing the assumption \\\"Patients with varied mobility and living space can easily use the phone camera to record their exercises.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading t\\\", how many of 10 completed controlled trials exhibit \\\"Difficulty holding phone or positioning camera\\\" when testing the assumption \\\"Patients with varied mobility and living space can easily use the phone camera to record their exercises.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patients with varied mobility and living space can easily use the phone camera to record their exercises.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Tries to record exercise using phone camera; observe: Difficulty positioning camera due to mobility or living space constraints. 2. Actor: Patient; event: Experiences poor lighting conditions; observe: Camera struggles to capture clear video. 3. Actor: Patient; event: Has limited dexterity or strength; observe: Difficulty holding phone or positioning camera. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Difficulty holding phone or positioning camera\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_14_remote_rehab_a08e3cd4_h_1",
+        "product_id": "b50_14_remote_rehab",
+        "category": "USER_BEHAVIOR",
+        "statement": "Patients will consistently and accurately record their exercise repetitions and pain levels.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_14_remote_rehab_feature_1",
+          "b50_14_remote_rehab_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_14_remote_rehab_a08e3cd4_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_14_remote_rehab_a08e3cd4_h_4",
+        "product_id": "b50_14_remote_rehab",
+        "category": "USER_BEHAVIOR",
+        "statement": "Patients will not skip exercises due to pain or discomfort, even if it means temporarily deviating from the prescribed plan.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_14_remote_rehab_feature_1",
+          "b50_14_remote_rehab_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_14_remote_rehab_a08e3cd4_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_14_remote_rehab_a08e3cd4_h_2",
+        "product_id": "b50_14_remote_rehab",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_14_remote_rehab_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_14_remote_rehab_a08e3cd4_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_14_remote_rehab_a08e3cd4_h_3",
+        "product_id": "b50_14_remote_rehab",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Patients with varied mobility and living space can easily use the phone camera to record their exercises.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_14_remote_rehab_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_14_remote_rehab_a08e3cd4_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective rehabilitation and potential harm.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Recovering patient",
+            "event": "Fails to record exercise repetitions and pain levels accurately",
+            "consequence": "Inaccurate progress tracking",
+            "impact": "Ineffective rehabilitation",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Physiotherapist",
+            "event": "Reviews inaccurate patient summaries",
+            "consequence": "Delayed or inappropriate interventions",
+            "impact": "Potential harm to the patient",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_82a18be65ec1eaec"
+        ],
+        "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT"
+      },
+      {
+        "statement": "Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Recovering patient",
+            "event": "Experiences pain or discomfort during an exercise",
+            "consequence": "Skips the exercise to avoid further pain",
+            "impact": "Deviation from the prescribed plan, potentially leading to incomplete recovery or further injury",
+            "supporting_passage_ids": [
+              "catalog_129682443699c2f9a12791a4"
+            ]
+          },
+          {
+            "actor": "Recovering patient",
+            "event": "Lacks proper guidance on exercise form and injury prevention",
+            "consequence": "Develops bad habits that can cause damage to joints over time",
+            "impact": "Increased risk of injury or long-term damage, leading to decreased trust in the Remote Rehab Coach",
+            "supporting_passage_ids": [
+              "catalog_129682443699c2f9a12791a4"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_129682443699c2f9a12791a4"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Recovering patient",
+            "event": "Lack of continuous clinician supervision",
+            "consequence": "Decreased trust in the phone-guided exercise plan",
+            "impact": "Reduced adherence to the exercise plan",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Recovering patient",
+            "event": "Technical issues or difficulties with the phone-guided exercise plan",
+            "consequence": "Frustration and decreased motivation",
+            "impact": "Increased likelihood of abandoning the exercise plan",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_f6064d62846608a466dc08b8"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided exercise plan.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Recovering patient",
+            "event": "Limited mobility or living space",
+            "consequence": "Difficulty performing exercises as prescribed",
+            "impact": "Reduced effectiveness of the exercise plan",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading to inaccurate tracking or frustration.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Patient",
+            "event": "Tries to record exercise using phone camera",
+            "consequence": "Difficulty positioning camera due to mobility or living space constraints",
+            "impact": "Inaccurate tracking or frustration",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Patient",
+            "event": "Experiences poor lighting conditions",
+            "consequence": "Camera struggles to capture clear video",
+            "impact": "Inaccurate tracking or frustration",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Patient",
+            "event": "Has limited dexterity or strength",
+            "consequence": "Difficulty holding phone or positioning camera",
+            "impact": "Inaccurate tracking or frustration",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_a830f5e01f57255cd7d318a7"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_14_remote_rehab_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_1",
+        "title": "Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective r",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to record exercise repetitions and pain levels accurately",
+            "actor": "Recovering patient",
+            "direct_consequence": "Inaccurate progress tracking",
+            "emotional_or_friction_impact": "Ineffective rehabilitation",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Reviews inaccurate patient summaries",
+            "actor": "Physiotherapist",
+            "direct_consequence": "Delayed or inappropriate interventions",
+            "emotional_or_friction_impact": "Potential harm to the patient",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT",
+        "severity": 0.9355,
+        "plausibility_score": 0.395125,
+        "supporting_evidence_ids": [
+          "psg_82a18be65ec1eaec"
+        ]
+      },
+      {
+        "id": "b50_14_remote_rehab_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_4",
+        "title": "Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Experiences pain or discomfort during an exercise",
+            "actor": "Recovering patient",
+            "direct_consequence": "Skips the exercise to avoid further pain",
+            "emotional_or_friction_impact": "Deviation from the prescribed plan, potentially leading to incomplete recovery or further injury",
+            "supporting_passage_ids": [
+              "catalog_129682443699c2f9a12791a4"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Lacks proper guidance on exercise form and injury prevention",
+            "actor": "Recovering patient",
+            "direct_consequence": "Develops bad habits that can cause damage to joints over time",
+            "emotional_or_friction_impact": "Increased risk of injury or long-term damage, leading to decreased trust in the Remote Rehab Coach",
+            "supporting_passage_ids": [
+              "catalog_129682443699c2f9a12791a4"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6955,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_129682443699c2f9a12791a4"
+        ]
+      },
+      {
+        "id": "b50_14_remote_rehab_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_2",
+        "title": "Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Lack of continuous clinician supervision",
+            "actor": "Recovering patient",
+            "direct_consequence": "Decreased trust in the phone-guided exercise plan",
+            "emotional_or_friction_impact": "Reduced adherence to the exercise plan",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Technical issues or difficulties with the phone-guided exercise plan",
+            "actor": "Recovering patient",
+            "direct_consequence": "Frustration and decreased motivation",
+            "emotional_or_friction_impact": "Increased likelihood of abandoning the exercise plan",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6955,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_f6064d62846608a466dc08b8"
+        ]
+      },
+      {
+        "id": "b50_14_remote_rehab_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_2",
+        "title": "Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Limited mobility or living space",
+            "actor": "Recovering patient",
+            "direct_consequence": "Difficulty performing exercises as prescribed",
+            "emotional_or_friction_impact": "Reduced effectiveness of the exercise plan",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.5695,
+        "plausibility_score": 0.172,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_14_remote_rehab_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_3",
+        "title": "Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading t",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Tries to record exercise using phone camera",
+            "actor": "Patient",
+            "direct_consequence": "Difficulty positioning camera due to mobility or living space constraints",
+            "emotional_or_friction_impact": "Inaccurate tracking or frustration",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences poor lighting conditions",
+            "actor": "Patient",
+            "direct_consequence": "Camera struggles to capture clear video",
+            "emotional_or_friction_impact": "Inaccurate tracking or frustration",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "Has limited dexterity or strength",
+            "actor": "Patient",
+            "direct_consequence": "Difficulty holding phone or positioning camera",
+            "emotional_or_friction_impact": "Inaccurate tracking or frustration",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6455,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_a830f5e01f57255cd7d318a7"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_14_remote_rehab_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "psg_82a18be65ec1eaec",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.abw-innovations.com/post/remote-freezer-alarm-review-that-looks-past-price",
+              "title_or_context": "[Direct] Remote Freezer Alarm Review That Looks Past Price",
+              "content": "top of page Home Products Why We Are Best About Blog Videos & Data / Support Support Email Cone-Genie Store More Use tab to navigate through the menu items. Our Idea's Work For You Makers of the Shop-Sentry® & Home-Sentry® Systems PORTAL LOG-IN All Posts Search Remote Freezer Alarm Review That Looks Past Price Dan Blessing Jul 30 6 min read A freezer can fail quietly for hours while the store is closed, the kitchen is busy, or the facility manager is off-site. By the time someone notices soft product, rising cabinet temperatures, or a flashing compressor fault, the loss may already be measured in thousands of dollars. This remote freezer alarm review looks past attractive price tags and app screenshots to focus on the question that matters: will the system warn the right people early enough to prevent a loss? For commercial operators, a remote freezer alarm is not a convenience device. It is part of loss prevention. Ice cream shops, restaurants, laboratories, pharmacies, warehouses, and retailers need monitoring that remains dependable when Wi-Fi is weak, staff are unavailable, and conditions change fast. What a Remote Freezer Alarm Must Actually Do A credible freezer alarm does more than display a temperature on a phone. It has to measure accurately, communicate consistently, recognize a developing problem before inventory is ruined, and escalate the alert until a responsible",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.69,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "209d8e4907421cfa",
+              "harvested_at": "2026-11-20T12:19:28.704624Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_82a18be65ec1eaec"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_1",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_1",
+            "detail": "Unknown: Fails to record exercise repetitions and pain levels accurately. Direct consequence: Inaccurate progress tracking; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_1",
+            "detail": "Unknown: Reviews inaccurate patient summaries. Direct consequence: Delayed or inappropriate interventions; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_14_remote_rehab_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_129682443699c2f9a12791a4",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B083QP2TFF",
+              "title_or_context": "Nothing on form, no warmup, no explanations, not for beginners",
+              "content": "Overall, I can’t recommend this for beginners, not only because there’s no meaningful explanation or emphasis on correct form or injury prevention. Without the ability to give feedback, these videos can be risky if you don’t have a good knowledge of anatomy and physiology, which is most people, and while some videos do emphasize correct form and injury prevention (like Jillian Michaels for example) others like these do not, which can be a serious issue for those who have always self-trained or used similar videos. It is very easy to develop bad habits that can cause damage to your joints overtime, and as a dance and fitness instructor myself, there is not enough emphasis on this in general. For that reason, I don’t recommend this at all. Not only was there a lack of information that could help prevent injuries, but the order was completely off. The first chapter looked more like the type of stretching you do at the end of a work out, not the beginning when your muscles aren’t warm yet. Speaking of which, there was no warm-up, which is a terrible way to start any work out or exercise activity. Furthermore, with some of the exercises, she didn’t switch sides, which means certain muscles were getting exercised or stretched, while others never were. I am kind of surprised the instructor did this. It seems like a very beginner type mistake. I’ve been a dance and fitness instructor for over a decade, and I have to say, this DVD wasn’t good, and I would never recommend something like this to my students or anyone.<br />A few details below:<br />-improper formatting causes titles and other aspects to be cropped out of frame<br />-countdown timer isn’t visible because of formatting issue<br />-not enough audio cues for when people are looking down during exercises<br />-first chapter should actually be last chapter. Light or moderate stretching is better to do in the middle or at the end when your muscles are warm, which makes it less likely to injure yourself and more likely to go deeper<br />-few explanations of alignment and form, which would prevent injury<br />-no modifications for people with injuries or mobility issues<br />-many exercises that are beyond rough on your wrists. I definitely had to skip quite a few.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "fc92f6c0eaa03511",
+              "harvested_at": "2026-11-16T13:59:41.354565Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_129682443699c2f9a12791a4"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_2",
+            "detail": "Unknown: Experiences pain or discomfort during an exercise. Direct consequence: Skips the exercise to avoid further pain; The passage discusses the lack of proper guidance on exercise form and injury prevention, as well as the potential for developing bad habits, but it does not explicitly mention experiencing pain or discomfort during an exercise or skipping exercises to avoid further pain.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_14_remote_rehab_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_f6064d62846608a466dc08b8",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B071ZB6V8B",
+              "title_or_context": "if you drop your phone and it lands face down then I suspect that the screen will crack easily. if you drop your phone and it lands ...",
+              "content": "the phone case was expensive.  it did not provide any protection to the screen.  most phone cases have a raised front lip but this case did not.  if you drop your phone and it lands face down then I suspect that the screen will crack easily.<br />if you drop your phone and it lands on a corner then this case would more likely provide protection",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "e8dfc5594fdc42ba",
+              "harvested_at": "2026-11-16T13:59:41.272716Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_f6064d62846608a466dc08b8"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_3",
+            "detail": "Unknown: Lack of continuous clinician supervision. Direct consequence: Decreased trust in the phone-guided exercise plan; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_3",
+            "detail": "Unknown: Technical issues or difficulties with the phone-guided exercise plan. Direct consequence: Frustration and decreased motivation; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_14_remote_rehab_prism_trajectory_4",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_4",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_4",
+            "detail": "Unknown: Limited mobility or living space. Direct consequence: Difficulty performing exercises as prescribed; Cited passage not supplied or step uncited",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_14_remote_rehab_prism_trajectory_5",
+          "evidence_items": [
+            {
+              "id": "catalog_a830f5e01f57255cd7d318a7",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B003VOW5WI",
+              "title_or_context": "T-Mobile-specific review.  Signal boosting...  if you're standing within 10 feet of it.",
+              "content": "This review will be specific to T-Mobile customers.<br /><br />The big question for anyone interested in this product is whether it does what it says.  The quick answer is No.  But we need to  break down exactly what is claimed:<br /><br />My test conditions:<br /> - T-Mobile provider<br /> - MyTouch 4g and BLU Studio 5 II<br /> - Suburbs of Cleveland, Ohio<br /><br />As a comparison, I have a cel-fi provided by T-Mobile for free but needed another signal booster for my parents who are also under my phone plan.<br /><br />Setup:<br /> The setup for the zBoost is fairly simple.  An external antenna is connected by a coax cable to the booster itself and the booster is plugged in to the wall socket for power.  The next challenge is to find the right position for the external antenna.<br /><br />Tip:<br />As other reviews have noted, the separation between external antenna and the booster unit is important, but the manual suggests that it’s the VERTICAL distance that’s important.  It suggests a 10ft VERTICAL separation between the external antenna and the booster unit.<br /><br />Claims:<br /> - Dual Band (800/1900):  Searching Google shows that T-Mobile deployed the 1900 frequency between 2012 - 2013.  This means that phones older than 2012 will not work with this signal booster for 3G.  The MyTouch 4g did NOT work with this signal booster at all.  Not even for Edge.  The BLU Studio worked.<br /> - Up To 2,500 sq ft. coverage:  The zBoost fails here.  It’s a separate issue from whether you’ve found the optimal position for the external antenna.  Holding the BLU Studio, I get 5 bars at 5 feet from the booster unit, but walk away to 25 feet and the signal falls to about 2 bars.  Walk to the next room and the signal disconnects and calls are no longer possible.<br /><br />Conclusion:<br />First thing to note about this unit is how old your phone is.  T-Mobile started providing the 1900 frequency to attract iPhone customers away from ATT and coverage for that frequency is spottier than their already poor coverage (popular opinion, not mine).<br />Compared to the T-Mobile Cel-Fi, the T-Mo unit stays connected at 40 feet at 2 bars.  So while both units have very short broadcast distances, the zBoost is inexcusable.  Exclusive of whether it is possible to find an optimal location for the external antenna at your location, the lack of coverage from the booster unit negates the usefulness of this device -- especially for the price they charge for it.  I’d like to say that you should give the T-Mo units a try but the ones on Amazon are sold by individuals so you may not be able to return them if they don’t work out.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "775f6d16756a18a0",
+              "harvested_at": "2026-11-16T13:59:41.274065Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_a830f5e01f57255cd7d318a7"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_5",
+            "detail": "Unknown: Tries to record exercise using phone camera. Direct consequence: Difficulty positioning camera due to mobility or living space constraints; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_5",
+            "detail": "Unknown: Experiences poor lighting conditions. Direct consequence: Camera struggles to capture clear video; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_14_remote_rehab_prism_trajectory_5",
+            "detail": "Unknown: Has limited dexterity or strength. Direct consequence: Difficulty holding phone or positioning camera; Cited passage not supplied or step uncited",
+            "step_number": 3
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 13247,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2296,
+      "cumulative_evidence_tokens": 2296,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 63.71,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_14_remote_rehab",
+      "product_name": "Remote Rehab Coach",
+      "generated_at": "2026-12-09T03:37:01.882435Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 0/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_14_remote_rehab_prism_trajectory_1: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fails to record exercise repetitions and pain levels accurately. Direct consequence: Inaccurate progress tracking; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Reviews inaccurate patient summaries. Direct consequence: Delayed or inappropriate interventions; Cited passage not supplied or step uncited\nb50_14_remote_rehab_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Experiences pain or discomfort during an exercise. Direct consequence: Skips the exercise to avoid further pain; The passage discusses the lack of proper guidance on exercise form and injury prevention, as well as the potential for developing bad habits, but it does not explicitly mention experiencing pain or discomfort during an exercise or skipping exercises to avoid further pain.\nb50_14_remote_rehab_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Lack of continuous clinician supervision. Direct consequence: Decreased trust in the phone-guided exercise plan; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Technical issues or difficulties with the phone-guided exercise plan. Direct consequence: Frustration and decreased motivation; Cited passage not supplied or step uncited\nb50_14_remote_rehab_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Limited mobility or living space. Direct consequence: Difficulty performing exercises as prescribed; Cited passage not supplied or step uncited\nb50_14_remote_rehab_prism_trajectory_5: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Tries to record exercise using phone camera. Direct consequence: Difficulty positioning camera due to mobility or living space constraints; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences poor lighting conditions. Direct consequence: Camera struggles to capture clear video; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Has limited dexterity or strength. Direct consequence: Difficulty holding phone or positioning camera; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_14_remote_rehab_a08e3cd4_h_1",
+          "product_id": "b50_14_remote_rehab",
+          "category": "USER_BEHAVIOR",
+          "statement": "Patients will consistently and accurately record their exercise repetitions and pain levels.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_14_remote_rehab_feature_1",
+            "b50_14_remote_rehab_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_14_remote_rehab_a08e3cd4_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_14_remote_rehab_a08e3cd4_h_4",
+          "product_id": "b50_14_remote_rehab",
+          "category": "USER_BEHAVIOR",
+          "statement": "Patients will not skip exercises due to pain or discomfort, even if it means temporarily deviating from the prescribed plan.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_14_remote_rehab_feature_1",
+            "b50_14_remote_rehab_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_14_remote_rehab_a08e3cd4_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_14_remote_rehab_a08e3cd4_h_2",
+          "product_id": "b50_14_remote_rehab",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_14_remote_rehab_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_14_remote_rehab_a08e3cd4_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_14_remote_rehab_a08e3cd4_h_3",
+          "product_id": "b50_14_remote_rehab",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Patients with varied mobility and living space can easily use the phone camera to record their exercises.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_14_remote_rehab_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_14_remote_rehab_a08e3cd4_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_a830f5e01f57255cd7d318a7",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B003VOW5WI",
+          "title_or_context": "T-Mobile-specific review.  Signal boosting...  if you're standing within 10 feet of it.",
+          "content": "This review will be specific to T-Mobile customers.<br /><br />The big question for anyone interested in this product is whether it does what it says.  The quick answer is No.  But we need to  break down exactly what is claimed:<br /><br />My test conditions:<br /> - T-Mobile provider<br /> - MyTouch 4g and BLU Studio 5 II<br /> - Suburbs of Cleveland, Ohio<br /><br />As a comparison, I have a cel-fi provided by T-Mobile for free but needed another signal booster for my parents who are also under my phone plan.<br /><br />Setup:<br /> The setup for the zBoost is fairly simple.  An external antenna is connected by a coax cable to the booster itself and the booster is plugged in to the wall socket for power.  The next challenge is to find the right position for the external antenna.<br /><br />Tip:<br />As other reviews have noted, the separation between external antenna and the booster unit is important, but the manual suggests that it’s the VERTICAL distance that’s important.  It suggests a 10ft VERTICAL separation between the external antenna and the booster unit.<br /><br />Claims:<br /> - Dual Band (800/1900):  Searching Google shows that T-Mobile deployed the 1900 frequency between 2012 - 2013.  This means that phones older than 2012 will not work with this signal booster for 3G.  The MyTouch 4g did NOT work with this signal booster at all.  Not even for Edge.  The BLU Studio worked.<br /> - Up To 2,500 sq ft. coverage:  The zBoost fails here.  It’s a separate issue from whether you’ve found the optimal position for the external antenna.  Holding the BLU Studio, I get 5 bars at 5 feet from the booster unit, but walk away to 25 feet and the signal falls to about 2 bars.  Walk to the next room and the signal disconnects and calls are no longer possible.<br /><br />Conclusion:<br />First thing to note about this unit is how old your phone is.  T-Mobile started providing the 1900 frequency to attract iPhone customers away from ATT and coverage for that frequency is spottier than their already poor coverage (popular opinion, not mine).<br />Compared to the T-Mobile Cel-Fi, the T-Mo unit stays connected at 40 feet at 2 bars.  So while both units have very short broadcast distances, the zBoost is inexcusable.  Exclusive of whether it is possible to find an optimal location for the external antenna at your location, the lack of coverage from the booster unit negates the usefulness of this device -- especially for the price they charge for it.  I’d like to say that you should give the T-Mo units a try but the ones on Amazon are sold by individuals so you may not be able to return them if they don’t work out.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "775f6d16756a18a0",
+          "harvested_at": "2026-11-16T13:59:41.274065Z"
+        },
+        {
+          "id": "psg_82a18be65ec1eaec",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.abw-innovations.com/post/remote-freezer-alarm-review-that-looks-past-price",
+          "title_or_context": "[Direct] Remote Freezer Alarm Review That Looks Past Price",
+          "content": "top of page Home Products Why We Are Best About Blog Videos & Data / Support Support Email Cone-Genie Store More Use tab to navigate through the menu items. Our Idea's Work For You Makers of the Shop-Sentry® & Home-Sentry® Systems PORTAL LOG-IN All Posts Search Remote Freezer Alarm Review That Looks Past Price Dan Blessing Jul 30 6 min read A freezer can fail quietly for hours while the store is closed, the kitchen is busy, or the facility manager is off-site. By the time someone notices soft product, rising cabinet temperatures, or a flashing compressor fault, the loss may already be measured in thousands of dollars. This remote freezer alarm review looks past attractive price tags and app screenshots to focus on the question that matters: will the system warn the right people early enough to prevent a loss? For commercial operators, a remote freezer alarm is not a convenience device. It is part of loss prevention. Ice cream shops, restaurants, laboratories, pharmacies, warehouses, and retailers need monitoring that remains dependable when Wi-Fi is weak, staff are unavailable, and conditions change fast. What a Remote Freezer Alarm Must Actually Do A credible freezer alarm does more than display a temperature on a phone. It has to measure accurately, communicate consistently, recognize a developing problem before inventory is ruined, and escalate the alert until a responsible",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.69,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "209d8e4907421cfa",
+          "harvested_at": "2026-11-20T12:19:28.704624Z"
+        },
+        {
+          "id": "catalog_129682443699c2f9a12791a4",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B083QP2TFF",
+          "title_or_context": "Nothing on form, no warmup, no explanations, not for beginners",
+          "content": "Overall, I can’t recommend this for beginners, not only because there’s no meaningful explanation or emphasis on correct form or injury prevention. Without the ability to give feedback, these videos can be risky if you don’t have a good knowledge of anatomy and physiology, which is most people, and while some videos do emphasize correct form and injury prevention (like Jillian Michaels for example) others like these do not, which can be a serious issue for those who have always self-trained or used similar videos. It is very easy to develop bad habits that can cause damage to your joints overtime, and as a dance and fitness instructor myself, there is not enough emphasis on this in general. For that reason, I don’t recommend this at all. Not only was there a lack of information that could help prevent injuries, but the order was completely off. The first chapter looked more like the type of stretching you do at the end of a work out, not the beginning when your muscles aren’t warm yet. Speaking of which, there was no warm-up, which is a terrible way to start any work out or exercise activity. Furthermore, with some of the exercises, she didn’t switch sides, which means certain muscles were getting exercised or stretched, while others never were. I am kind of surprised the instructor did this. It seems like a very beginner type mistake. I’ve been a dance and fitness instructor for over a decade, and I have to say, this DVD wasn’t good, and I would never recommend something like this to my students or anyone.<br />A few details below:<br />-improper formatting causes titles and other aspects to be cropped out of frame<br />-countdown timer isn’t visible because of formatting issue<br />-not enough audio cues for when people are looking down during exercises<br />-first chapter should actually be last chapter. Light or moderate stretching is better to do in the middle or at the end when your muscles are warm, which makes it less likely to injure yourself and more likely to go deeper<br />-few explanations of alignment and form, which would prevent injury<br />-no modifications for people with injuries or mobility issues<br />-many exercises that are beyond rough on your wrists. I definitely had to skip quite a few.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "fc92f6c0eaa03511",
+          "harvested_at": "2026-11-16T13:59:41.354565Z"
+        },
+        {
+          "id": "catalog_f6064d62846608a466dc08b8",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B071ZB6V8B",
+          "title_or_context": "if you drop your phone and it lands face down then I suspect that the screen will crack easily. if you drop your phone and it lands ...",
+          "content": "the phone case was expensive.  it did not provide any protection to the screen.  most phone cases have a raised front lip but this case did not.  if you drop your phone and it lands face down then I suspect that the screen will crack easily.<br />if you drop your phone and it lands on a corner then this case would more likely provide protection",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "e8dfc5594fdc42ba",
+          "harvested_at": "2026-11-16T13:59:41.272716Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_14_remote_rehab_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_1",
+          "title": "Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective r",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to record exercise repetitions and pain levels accurately",
+              "actor": "Recovering patient",
+              "direct_consequence": "Inaccurate progress tracking",
+              "emotional_or_friction_impact": "Ineffective rehabilitation",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Reviews inaccurate patient summaries",
+              "actor": "Physiotherapist",
+              "direct_consequence": "Delayed or inappropriate interventions",
+              "emotional_or_friction_impact": "Potential harm to the patient",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "SAFETY_OR_COMPLIANCE_INCIDENT",
+          "severity": 0.9355,
+          "plausibility_score": 0.395125,
+          "supporting_evidence_ids": [
+            "psg_82a18be65ec1eaec"
+          ]
+        },
+        {
+          "id": "b50_14_remote_rehab_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_4",
+          "title": "Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Experiences pain or discomfort during an exercise",
+              "actor": "Recovering patient",
+              "direct_consequence": "Skips the exercise to avoid further pain",
+              "emotional_or_friction_impact": "Deviation from the prescribed plan, potentially leading to incomplete recovery or further injury",
+              "supporting_passage_ids": [
+                "catalog_129682443699c2f9a12791a4"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Lacks proper guidance on exercise form and injury prevention",
+              "actor": "Recovering patient",
+              "direct_consequence": "Develops bad habits that can cause damage to joints over time",
+              "emotional_or_friction_impact": "Increased risk of injury or long-term damage, leading to decreased trust in the Remote Rehab Coach",
+              "supporting_passage_ids": [
+                "catalog_129682443699c2f9a12791a4"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6955,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_129682443699c2f9a12791a4"
+          ]
+        },
+        {
+          "id": "b50_14_remote_rehab_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_2",
+          "title": "Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Lack of continuous clinician supervision",
+              "actor": "Recovering patient",
+              "direct_consequence": "Decreased trust in the phone-guided exercise plan",
+              "emotional_or_friction_impact": "Reduced adherence to the exercise plan",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Technical issues or difficulties with the phone-guided exercise plan",
+              "actor": "Recovering patient",
+              "direct_consequence": "Frustration and decreased motivation",
+              "emotional_or_friction_impact": "Increased likelihood of abandoning the exercise plan",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6955,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_f6064d62846608a466dc08b8"
+          ]
+        },
+        {
+          "id": "b50_14_remote_rehab_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_2",
+          "title": "Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Limited mobility or living space",
+              "actor": "Recovering patient",
+              "direct_consequence": "Difficulty performing exercises as prescribed",
+              "emotional_or_friction_impact": "Reduced effectiveness of the exercise plan",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.5695,
+          "plausibility_score": 0.172,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_14_remote_rehab_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_3",
+          "title": "Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading t",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Tries to record exercise using phone camera",
+              "actor": "Patient",
+              "direct_consequence": "Difficulty positioning camera due to mobility or living space constraints",
+              "emotional_or_friction_impact": "Inaccurate tracking or frustration",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences poor lighting conditions",
+              "actor": "Patient",
+              "direct_consequence": "Camera struggles to capture clear video",
+              "emotional_or_friction_impact": "Inaccurate tracking or frustration",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "Has limited dexterity or strength",
+              "actor": "Patient",
+              "direct_consequence": "Difficulty holding phone or positioning camera",
+              "emotional_or_friction_impact": "Inaccurate tracking or frustration",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6455,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_a830f5e01f57255cd7d318a7"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-b501f6f6aa3eaee0f1ca",
+          "title": "Validate: Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective r",
+          "question_to_validate": "Under the supplied scenario \"Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective r\", how many of 10 completed controlled trials exhibit \"Delayed or inappropriate interventions\" when testing the assumption \"Patients will consistently and accurately record their exercise repetitions and pain levels.\"?",
+          "associated_trajectory_id": "b50_14_remote_rehab_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Delayed or inappropriate interventions\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-b501f6f6aa3eaee0f1ca",
+            "target_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_1",
+            "title": "Proposed screening test: Patients may not consistently and accurately record their exercise repetitions and pain levels, leading to ineffective r",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"Patients will consistently and accurately record their exercise repetitions and pain levels.\". Run a tabletop replay with synthetic inputs and a domain reviewer; do not expose participants to the hypothesized hazard. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Recovering patient; event: Fails to record exercise repetitions and pain levels accurately; observe: Inaccurate progress tracking. 2. Actor: Physiotherapist; event: Reviews inaccurate patient summaries; observe: Delayed or inappropriate interventions. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Delayed or inappropriate interventions\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 1,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Delayed or inappropriate interventions\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-1a3b0c51f275817081ad",
+          "title": "Validate: Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.",
+          "question_to_validate": "Under the supplied scenario \"Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.\", how many of 10 completed controlled trials exhibit \"Develops bad habits that can cause damage to joints over time\" when testing the assumption \"Patients will not skip exercises due to pain or discomfort, even if it means temporarily deviating from the prescribed plan.\"?",
+          "associated_trajectory_id": "b50_14_remote_rehab_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Develops bad habits that can cause damage to joints over time\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-1a3b0c51f275817081ad",
+            "target_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_4",
+            "title": "Proposed screening test: Patients may skip exercises due to pain or discomfort, deviating from the prescribed plan.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patients will not skip exercises due to pain or discomfort, even if it means temporarily deviating from the prescribed plan.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Recovering patient; event: Experiences pain or discomfort during an exercise; observe: Skips the exercise to avoid further pain. 2. Actor: Recovering patient; event: Lacks proper guidance on exercise form and injury prevention; observe: Develops bad habits that can cause damage to joints over time. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Develops bad habits that can cause damage to joints over time\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Develops bad habits that can cause damage to joints over time\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-82e236ff930a01b77a87",
+          "title": "Validate: Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.",
+          "question_to_validate": "Under the supplied scenario \"Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.\", how many of 10 completed controlled trials exhibit \"Frustration and decreased motivation\" when testing the assumption \"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\"?",
+          "associated_trajectory_id": "b50_14_remote_rehab_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Frustration and decreased motivation\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-82e236ff930a01b77a87",
+            "target_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_2",
+            "title": "Proposed screening test: Patients may not trust the phone-guided exercise plan and fail to adhere to it without continuous clinician supervision.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Recovering patient; event: Lack of continuous clinician supervision; observe: Decreased trust in the phone-guided exercise plan. 2. Actor: Recovering patient; event: Technical issues or difficulties with the phone-guided exercise plan; observe: Frustration and decreased motivation. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Frustration and decreased motivation\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Frustration and decreased motivation\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-d6e98b25983122fbb1ea",
+          "title": "Validate: Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided",
+          "question_to_validate": "Under the supplied scenario \"Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided\", how many of 10 completed controlled trials exhibit \"Difficulty performing exercises as prescribed\" when testing the assumption \"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\"?",
+          "associated_trajectory_id": "b50_14_remote_rehab_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Difficulty performing exercises as prescribed\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-d6e98b25983122fbb1ea",
+            "target_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_2",
+            "title": "Proposed screening test: Patients may experience varying levels of mobility and living space, affecting their ability to follow the phone-guided",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Recovering patient; event: Limited mobility or living space; observe: Difficulty performing exercises as prescribed. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Difficulty performing exercises as prescribed\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Difficulty performing exercises as prescribed\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-3add054511ec90b1b7f5",
+          "title": "Validate: Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading t",
+          "question_to_validate": "Under the supplied scenario \"Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading t\", how many of 10 completed controlled trials exhibit \"Difficulty holding phone or positioning camera\" when testing the assumption \"Patients with varied mobility and living space can easily use the phone camera to record their exercises.\"?",
+          "associated_trajectory_id": "b50_14_remote_rehab_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Difficulty holding phone or positioning camera\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-3add054511ec90b1b7f5",
+            "target_assumption_id": "asm_b50_14_remote_rehab_a08e3cd4_h_3",
+            "title": "Proposed screening test: Patients with varied mobility and living space may struggle to use the phone camera to record their exercises, leading t",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patients with varied mobility and living space can easily use the phone camera to record their exercises.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Tries to record exercise using phone camera; observe: Difficulty positioning camera due to mobility or living space constraints. 2. Actor: Patient; event: Experiences poor lighting conditions; observe: Camera struggles to capture clear video. 3. Actor: Patient; event: Has limited dexterity or strength; observe: Difficulty holding phone or positioning camera. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Difficulty holding phone or positioning camera\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Difficulty holding phone or positioning camera\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_14_remote_rehab_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_14_remote_rehab_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_14_remote_rehab_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_14_remote_rehab_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_14_remote_rehab_prism_trajectory_5",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "psg_82a18be65ec1eaec",
+        "source_url": "https://www.abw-innovations.com/post/remote-freezer-alarm-review-that-looks-past-price",
+        "title": "[Direct] Remote Freezer Alarm Review That Looks Past Price",
+        "exact_text": "top of page Home Products Why We Are Best About Blog Videos & Data / Support Support Email Cone-Genie Store More Use tab to navigate through the menu items. Our Idea's Work For You Makers of the Shop-Sentry® & Home-Sentry® Systems PORTAL LOG-IN All Posts Search Remote Freezer Alarm Review That Looks Past Price Dan Blessing Jul 30 6 min read A freezer can fail quietly for hours while the store is closed, the kitchen is busy, or the facility manager is off-site. By the time someone notices soft product, rising cabinet temperatures, or a flashing compressor fault, the loss may already be measured in thousands of dollars. This remote freezer alarm review looks past attractive price tags and app screenshots to focus on the question that matters: will the system warn the right people early enough to prevent a loss? For commercial operators, a remote freezer alarm is not a convenience device. It is part of loss prevention. Ice cream shops, restaurants, laboratories, pharmacies, warehouses, and retailers need monitoring that remains dependable when Wi-Fi is weak, staff are unavailable, and conditions change fast. What a Remote Freezer Alarm Must Actually Do A credible freezer alarm does more than display a temperature on a phone. It has to measure accurately, communicate consistently, recognize a developing problem before inventory is ruined, and escalate the alert until a responsible",
+        "content_hash": "d7d8dbe302875818e08ba12b934d0cb22d0bec328d636b96cfee0ba45924929c",
+        "fetched_at": "2026-12-09T03:36:13.616273Z",
+        "relevance_score": 0.69,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "abw-innovations.com"
+      },
+      {
+        "passage_id": "catalog_129682443699c2f9a12791a4",
+        "source_url": "https://www.amazon.com/dp/B083QP2TFF",
+        "title": "Nothing on form, no warmup, no explanations, not for beginners",
+        "exact_text": "Overall, I can’t recommend this for beginners, not only because there’s no meaningful explanation or emphasis on correct form or injury prevention. Without the ability to give feedback, these videos can be risky if you don’t have a good knowledge of anatomy and physiology, which is most people, and while some videos do emphasize correct form and injury prevention (like Jillian Michaels for example) others like these do not, which can be a serious issue for those who have always self-trained or used similar videos. It is very easy to develop bad habits that can cause damage to your joints overtime, and as a dance and fitness instructor myself, there is not enough emphasis on this in general. For that reason, I don’t recommend this at all. Not only was there a lack of information that could help prevent injuries, but the order was completely off. The first chapter looked more like the type of stretching you do at the end of a work out, not the beginning when your muscles aren’t warm yet. Speaking of which, there was no warm-up, which is a terrible way to start any work out or exercise activity. Furthermore, with some of the exercises, she didn’t switch sides, which means certain muscles were getting exercised or stretched, while others never were. I am kind of surprised the instructor did this. It seems like a very beginner type mistake. I’ve been a dance and fitness instructor for over a decade, and I have to say, this DVD wasn’t good, and I would never recommend something like this to my students or anyone.<br />A few details below:<br />-improper formatting causes titles and other aspects to be cropped out of frame<br />-countdown timer isn’t visible because of formatting issue<br />-not enough audio cues for when people are looking down during exercises<br />-first chapter should actually be last chapter. Light or moderate stretching is better to do in the middle or at the end when your muscles are warm, which makes it less likely to injure yourself and more likely to go deeper<br />-few explanations of alignment and form, which would prevent injury<br />-no modifications for people with injuries or mobility issues<br />-many exercises that are beyond rough on your wrists. I definitely had to skip quite a few.",
+        "content_hash": "dc0a620f97e759f9e347dcea77e16e971f4124376d63ea36e88787ef90484685",
+        "fetched_at": "2026-12-09T03:36:20.811699Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_f6064d62846608a466dc08b8",
+        "source_url": "https://www.amazon.com/dp/B071ZB6V8B",
+        "title": "if you drop your phone and it lands face down then I suspect that the screen will crack easily. if you drop your phone and it lands ...",
+        "exact_text": "the phone case was expensive.  it did not provide any protection to the screen.  most phone cases have a raised front lip but this case did not.  if you drop your phone and it lands face down then I suspect that the screen will crack easily.<br />if you drop your phone and it lands on a corner then this case would more likely provide protection",
+        "content_hash": "34e0b306934c6ab55b4564999a0b28a601aedd2b127cf772ead10d2eafbe3c82",
+        "fetched_at": "2026-12-09T03:36:30.268977Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_a830f5e01f57255cd7d318a7",
+        "source_url": "https://www.amazon.com/dp/B003VOW5WI",
+        "title": "T-Mobile-specific review.  Signal boosting...  if you're standing within 10 feet of it.",
+        "exact_text": "This review will be specific to T-Mobile customers.<br /><br />The big question for anyone interested in this product is whether it does what it says.  The quick answer is No.  But we need to  break down exactly what is claimed:<br /><br />My test conditions:<br /> - T-Mobile provider<br /> - MyTouch 4g and BLU Studio 5 II<br /> - Suburbs of Cleveland, Ohio<br /><br />As a comparison, I have a cel-fi provided by T-Mobile for free but needed another signal booster for my parents who are also under my phone plan.<br /><br />Setup:<br /> The setup for the zBoost is fairly simple.  An external antenna is connected by a coax cable to the booster itself and the booster is plugged in to the wall socket for power.  The next challenge is to find the right position for the external antenna.<br /><br />Tip:<br />As other reviews have noted, the separation between external antenna and the booster unit is important, but the manual suggests that it’s the VERTICAL distance that’s important.  It suggests a 10ft VERTICAL separation between the external antenna and the booster unit.<br /><br />Claims:<br /> - Dual Band (800/1900):  Searching Google shows that T-Mobile deployed the 1900 frequency between 2012 - 2013.  This means that phones older than 2012 will not work with this signal booster for 3G.  The MyTouch 4g did NOT work with this signal booster at all.  Not even for Edge.  The BLU Studio worked.<br /> - Up To 2,500 sq ft. coverage:  The zBoost fails here.  It’s a separate issue from whether you’ve found the optimal position for the external antenna.  Holding the BLU Studio, I get 5 bars at 5 feet from the booster unit, but walk away to 25 feet and the signal falls to about 2 bars.  Walk to the next room and the signal disconnects and calls are no longer possible.<br /><br />Conclusion:<br />First thing to note about this unit is how old your phone is.  T-Mobile started providing the 1900 frequency to attract iPhone customers away from ATT and coverage for that frequency is spottier than their already poor coverage (popular opinion, not mine).<br />Compared to the T-Mobile Cel-Fi, the T-Mo unit stays connected at 40 feet at 2 bars.  So while both units have very short broadcast distances, the zBoost is inexcusable.  Exclusive of whether it is possible to find an optimal location for the external antenna at your location, the lack of coverage from the booster unit negates the usefulness of this device -- especially for the price they charge for it.  I’d like to say that you should give the T-Mo units a try but the ones on Amazon are sold by individuals so you may not be able to return them if they don’t work out.",
+        "content_hash": "47909488df94fb96c510ed3e4c62272ee23ad881bfb1be9ae574538465f4670c",
+        "fetched_at": "2026-12-09T03:36:41.816943Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Fails to record exercise repetitions and pain levels accurately. Direct consequence: Inaccurate progress tracking",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Reviews inaccurate patient summaries. Direct consequence: Delayed or inappropriate interventions",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Lack of continuous clinician supervision. Direct consequence: Decreased trust in the phone-guided exercise plan",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Technical issues or difficulties with the phone-guided exercise plan. Direct consequence: Frustration and decreased motivation",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Limited mobility or living space. Direct consequence: Difficulty performing exercises as prescribed",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Tries to record exercise using phone camera. Direct consequence: Difficulty positioning camera due to mobility or living space constraints",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Experiences poor lighting conditions. Direct consequence: Camera struggles to capture clear video",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_5",
+        "step_number": 3,
+        "claim": "Has limited dexterity or strength. Direct consequence: Difficulty holding phone or positioning camera",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Experiences pain or discomfort during an exercise. Direct consequence: Skips the exercise to avoid further pain",
+        "passage_id": "catalog_129682443699c2f9a12791a4",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses the lack of proper guidance on exercise form and injury prevention, as well as the potential for developing bad habits, but it does not explicitly mention experiencing pain or discomfort during an exercise or skipping exercises to avoid further pain."
+      },
+      {
+        "trajectory_id": "b50_14_remote_rehab_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Lacks proper guidance on exercise form and injury prevention. Direct consequence: Develops bad habits that can cause damage to joints over time",
+        "passage_id": "catalog_129682443699c2f9a12791a4",
+        "verdict": "Supported",
+        "supporting_quote": "It is very easy to develop bad habits that can cause damage to your joints overtime",
+        "rationale": "The passage explicitly states that without proper guidance on exercise form and injury prevention, it is easy to develop bad habits that can cause damage to joints over time, which directly supports the claim."
+      }
+    ],
+    "claim_support_rate": 0.1,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Remote Rehab Coach Patients will consistently and accurately record their exercise repetitions and pain levels.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Rehab Coach Patients will not skip exercises due to pain or discomfort, even if it means temporarily deviating from the prescribed plan.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Rehab Coach Patients will trust the phone-guided exercise plan and adhere to it without continuous clinician supervision.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Remote Rehab Coach Patients with varied mobility and living space can easily use the phone camera to record their exercises.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "psg_82a18be65ec1eaec",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://www.abw-innovations.com/post/remote-freezer-alarm-review-that-looks-past-price",
+        "title_or_context": "[Direct] Remote Freezer Alarm Review That Looks Past Price",
+        "content": "top of page Home Products Why We Are Best About Blog Videos & Data / Support Support Email Cone-Genie Store More Use tab to navigate through the menu items. Our Idea's Work For You Makers of the Shop-Sentry® & Home-Sentry® Systems PORTAL LOG-IN All Posts Search Remote Freezer Alarm Review That Looks Past Price Dan Blessing Jul 30 6 min read A freezer can fail quietly for hours while the store is closed, the kitchen is busy, or the facility manager is off-site. By the time someone notices soft product, rising cabinet temperatures, or a flashing compressor fault, the loss may already be measured in thousands of dollars. This remote freezer alarm review looks past attractive price tags and app screenshots to focus on the question that matters: will the system warn the right people early enough to prevent a loss? For commercial operators, a remote freezer alarm is not a convenience device. It is part of loss prevention. Ice cream shops, restaurants, laboratories, pharmacies, warehouses, and retailers need monitoring that remains dependable when Wi-Fi is weak, staff are unavailable, and conditions change fast. What a Remote Freezer Alarm Must Actually Do A credible freezer alarm does more than display a temperature on a phone. It has to measure accurately, communicate consistently, recognize a developing problem before inventory is ruined, and escalate the alert until a responsible",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.69,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "209d8e4907421cfa",
+        "harvested_at": "2026-11-20T12:19:28.704624Z"
+      },
+      {
+        "id": "catalog_129682443699c2f9a12791a4",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B083QP2TFF",
+        "title_or_context": "Nothing on form, no warmup, no explanations, not for beginners",
+        "content": "Overall, I can’t recommend this for beginners, not only because there’s no meaningful explanation or emphasis on correct form or injury prevention. Without the ability to give feedback, these videos can be risky if you don’t have a good knowledge of anatomy and physiology, which is most people, and while some videos do emphasize correct form and injury prevention (like Jillian Michaels for example) others like these do not, which can be a serious issue for those who have always self-trained or used similar videos. It is very easy to develop bad habits that can cause damage to your joints overtime, and as a dance and fitness instructor myself, there is not enough emphasis on this in general. For that reason, I don’t recommend this at all. Not only was there a lack of information that could help prevent injuries, but the order was completely off. The first chapter looked more like the type of stretching you do at the end of a work out, not the beginning when your muscles aren’t warm yet. Speaking of which, there was no warm-up, which is a terrible way to start any work out or exercise activity. Furthermore, with some of the exercises, she didn’t switch sides, which means certain muscles were getting exercised or stretched, while others never were. I am kind of surprised the instructor did this. It seems like a very beginner type mistake. I’ve been a dance and fitness instructor for over a decade, and I have to say, this DVD wasn’t good, and I would never recommend something like this to my students or anyone.<br />A few details below:<br />-improper formatting causes titles and other aspects to be cropped out of frame<br />-countdown timer isn’t visible because of formatting issue<br />-not enough audio cues for when people are looking down during exercises<br />-first chapter should actually be last chapter. Light or moderate stretching is better to do in the middle or at the end when your muscles are warm, which makes it less likely to injure yourself and more likely to go deeper<br />-few explanations of alignment and form, which would prevent injury<br />-no modifications for people with injuries or mobility issues<br />-many exercises that are beyond rough on your wrists. I definitely had to skip quite a few.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "fc92f6c0eaa03511",
+        "harvested_at": "2026-11-16T13:59:41.354565Z"
+      },
+      {
+        "id": "catalog_f6064d62846608a466dc08b8",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B071ZB6V8B",
+        "title_or_context": "if you drop your phone and it lands face down then I suspect that the screen will crack easily. if you drop your phone and it lands ...",
+        "content": "the phone case was expensive.  it did not provide any protection to the screen.  most phone cases have a raised front lip but this case did not.  if you drop your phone and it lands face down then I suspect that the screen will crack easily.<br />if you drop your phone and it lands on a corner then this case would more likely provide protection",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "e8dfc5594fdc42ba",
+        "harvested_at": "2026-11-16T13:59:41.272716Z"
+      },
+      {
+        "id": "catalog_a830f5e01f57255cd7d318a7",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B003VOW5WI",
+        "title_or_context": "T-Mobile-specific review.  Signal boosting...  if you're standing within 10 feet of it.",
+        "content": "This review will be specific to T-Mobile customers.<br /><br />The big question for anyone interested in this product is whether it does what it says.  The quick answer is No.  But we need to  break down exactly what is claimed:<br /><br />My test conditions:<br /> - T-Mobile provider<br /> - MyTouch 4g and BLU Studio 5 II<br /> - Suburbs of Cleveland, Ohio<br /><br />As a comparison, I have a cel-fi provided by T-Mobile for free but needed another signal booster for my parents who are also under my phone plan.<br /><br />Setup:<br /> The setup for the zBoost is fairly simple.  An external antenna is connected by a coax cable to the booster itself and the booster is plugged in to the wall socket for power.  The next challenge is to find the right position for the external antenna.<br /><br />Tip:<br />As other reviews have noted, the separation between external antenna and the booster unit is important, but the manual suggests that it’s the VERTICAL distance that’s important.  It suggests a 10ft VERTICAL separation between the external antenna and the booster unit.<br /><br />Claims:<br /> - Dual Band (800/1900):  Searching Google shows that T-Mobile deployed the 1900 frequency between 2012 - 2013.  This means that phones older than 2012 will not work with this signal booster for 3G.  The MyTouch 4g did NOT work with this signal booster at all.  Not even for Edge.  The BLU Studio worked.<br /> - Up To 2,500 sq ft. coverage:  The zBoost fails here.  It’s a separate issue from whether you’ve found the optimal position for the external antenna.  Holding the BLU Studio, I get 5 bars at 5 feet from the booster unit, but walk away to 25 feet and the signal falls to about 2 bars.  Walk to the next room and the signal disconnects and calls are no longer possible.<br /><br />Conclusion:<br />First thing to note about this unit is how old your phone is.  T-Mobile started providing the 1900 frequency to attract iPhone customers away from ATT and coverage for that frequency is spottier than their already poor coverage (popular opinion, not mine).<br />Compared to the T-Mobile Cel-Fi, the T-Mo unit stays connected at 40 feet at 2 bars.  So while both units have very short broadcast distances, the zBoost is inexcusable.  Exclusive of whether it is possible to find an optimal location for the external antenna at your location, the lack of coverage from the booster unit negates the usefulness of this device -- especially for the price they charge for it.  I’d like to say that you should give the T-Mo units a try but the ones on Amazon are sold by individuals so you may not be able to return them if they don’t work out.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "775f6d16756a18a0",
+        "harvested_at": "2026-11-16T13:59:41.274065Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "mobile fitness app complaints about data entry accuracy OR medication adherence app reviews of user engagement",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Patients will consistently and accurately record their exercise repetitions and pain levels. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "telehealth platform reviews patient engagement accuracy OR mobile health app complaints data entry reliability",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://soar.usa.edu/context/phjpt/article/1011/viewcontent/Obra_et_al_2023_Exercise_App_for_Adherence_and_Endurance_of_Football_Players_VOR.pdf",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      },
+      {
+        "url": "https://digitalcommons.unomaha.edu/cgi/viewcontent.cgi?article=1010&context=managementfacpub",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

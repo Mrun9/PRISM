@@ -1,0 +1,1765 @@
+{
+  "product_id": "b50_05_air_monitor",
+  "product_name": "Nursery Air Quality Monitor",
+  "started_at": "2026-12-09T03:17:51.149276+00:00",
+  "completed_at": "2026-12-09T03:19:20.110638+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "pipeline": "benchmarks.run_benchmark_50.run_prism_research_run",
+    "model": "llama-3.3-70b-instruct",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1",
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot per product",
+    "run_budget": "RunBudget defaults"
+  },
+  "duration_seconds": 88.64592099189758,
+  "web_search_queries": [
+    {
+      "query": "baby monitor false alarms complaints OR smart nursery monitor unnecessary wake-ups reviews",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "nursery air quality monitor alert fatigue reviews OR air quality sensor false alarms complaints",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "pool_queries": [
+    {
+      "query": "Nursery Air Quality Monitor Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Nursery Air Quality Monitor The device will function correctly when the nursery door is closed overnight, and the humidifier is in use, without generating false alerts.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Nursery Air Quality Monitor Users will trust the accuracy of the air quality readings and ventilation suggestions provided by the device.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Nursery Air Quality Monitor Caregivers, who do not have access to the parent app, will be able to effectively use the device and respond to air quality issues.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    }
+  ],
+  "web_source_urls": [
+    "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+    "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+    "https://www.babygearlab.com/topics/health-safety/best-baby-monitor"
+  ],
+  "web_source_count": 3,
+  "token_usage": {
+    "prompt_tokens": 14058,
+    "completion_tokens": 12000,
+    "total_tokens": 26058,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_05_air_monitor\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child\",\n      \"trigger\": \"Validate: Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child\",\n      \"mechanism\": \"Under the supplied scenario \\\"Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child\\\", how many of 10 completed controlled trials exhibit \\\"May not take necessary actions to improve air quality\\\" when testing the assumption \\\"Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child\\\", how many of 10 completed controlled trials exhibit \\\"May not take necessary actions to improve air quality\\\" when testing the assumption \\\"Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Receives an alert from the Nursery Air Quality Monitor; observe: May wake the child to check on them. 2. Actor: Parent; event: Fails to respond to an alert due to sleeping or being distracted; observe: May not take necessary actions to improve air quality. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"May not take necessary actions to improve air quality\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is i\",\n      \"trigger\": \"Validate: The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is i\",\n      \"mechanism\": \"Under the supplied scenario \\\"The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is i\\\", how many of 10 completed controlled trials exhibit \\\"The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.\\\" when testing the assumption \\\"The device will function correctly when the nursery door is closed overnight, and the humidifier is in use, without generating false alerts.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is i\\\", how many of 10 completed controlled trials exhibit \\\"The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.\\\" when testing the assumption \\\"The device will function correctly when the nursery door is closed overnight, and the humidifier is in use, without generating false alerts.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The device will function correctly when the nursery door is closed overnight, and the humidifier is in use, without generating false alerts.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Nursery Air Quality Monitor; event: The device measures indoor air quality every minute while the nursery door is closed and the humidifier is on.; observe: The device may detect incorrect levels of particulate matter, CO2, or temperature due to the closed door and humidifier use.. 2. Actor: Parent; event: The parent receives a false alert on their app.; observe: The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\",\n      \"trigger\": \"Validate: Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the device\\\" when testing the assumption \\\"Users will trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the device\\\" when testing the assumption \\\"Users will trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Receives inaccurate or inconsistent air quality readings; observe: Loses trust in the device's accuracy. 2. Actor: Parent; event: Experiences false alarms or incorrect ventilation suggestions; observe: Becomes frustrated with the device. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Becomes frustrated with the device\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.\",\n      \"trigger\": \"Validate: Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.\\\", how many of 10 completed controlled trials exhibit \\\"May not understand how to interpret sensor readings or respond to alerts\\\" when testing the assumption \\\"Caregivers, who do not have access to the parent app, will be able to effectively use the device and respond to air quality issues.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.\\\", how many of 10 completed controlled trials exhibit \\\"May not understand how to interpret sensor readings or respond to alerts\\\" when testing the assumption \\\"Caregivers, who do not have access to the parent app, will be able to effectively use the device and respond to air quality issues.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Caregivers, who do not have access to the parent app, will be able to effectively use the device and respond to air quality issues.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Caregiver; event: Lacks access to the parent app; observe: Cannot receive push alerts or ventilation advice. 2. Actor: Caregiver; event: Tries to use the device without instructions; observe: May not understand how to interpret sensor readings or respond to alerts. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"May not understand how to interpret sensor readings or respond to alerts\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Residual Risk 5\",\n      \"trigger\": \"Unexpected boundary condition\",\n      \"mechanism\": \"System experiences unhandled operating state\",\n      \"user_or_operator_consequence\": \"Operational degradation\",\n      \"assumptions\": [\n        \"Normal operating assumptions may be violated\"\n      ],\n      \"validation_test\": \"Boundary stress test\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_05_air_monitor_a63ecdc0_h_1",
+        "product_id": "b50_05_air_monitor",
+        "category": "USER_BEHAVIOR",
+        "statement": "Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_05_air_monitor_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_05_air_monitor_a63ecdc0_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_05_air_monitor_a63ecdc0_h_4",
+        "product_id": "b50_05_air_monitor",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "The device will function correctly when the nursery door is closed overnight, and the humidifier is in use, without generating false alerts.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_05_air_monitor_feature_1",
+          "b50_05_air_monitor_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_05_air_monitor_a63ecdc0_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_05_air_monitor_a63ecdc0_h_2",
+        "product_id": "b50_05_air_monitor",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Users will trust the accuracy of the air quality readings and ventilation suggestions provided by the device.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_05_air_monitor_feature_1",
+          "b50_05_air_monitor_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_05_air_monitor_a63ecdc0_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_05_air_monitor_a63ecdc0_h_3",
+        "product_id": "b50_05_air_monitor",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Caregivers, who do not have access to the parent app, will be able to effectively use the device and respond to air quality issues.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_05_air_monitor_feature_1",
+          "b50_05_air_monitor_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_05_air_monitor_a63ecdc0_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Parent",
+            "event": "Receives an alert from the Nursery Air Quality Monitor",
+            "consequence": "May wake the child to check on them",
+            "impact": "Disrupts the child's sleep and potentially causes unnecessary stress",
+            "supporting_passage_ids": [
+              "psg_83afe66d99f31ccc"
+            ]
+          },
+          {
+            "actor": "Parent",
+            "event": "Fails to respond to an alert due to sleeping or being distracted",
+            "consequence": "May not take necessary actions to improve air quality",
+            "impact": "Puts the child's health at risk due to poor air quality",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_f2dc159a91aa363e6ba1946a",
+          "psg_18d4eca32d0af1b8",
+          "psg_83afe66d99f31ccc"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is in use, startling the baby and waking them unnecessarily.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Nursery Air Quality Monitor",
+            "event": "The device measures indoor air quality every minute while the nursery door is closed and the humidifier is on.",
+            "consequence": "The device may detect incorrect levels of particulate matter, CO2, or temperature due to the closed door and humidifier use.",
+            "impact": "The device generates a false alert, which is sent to the parent's app.",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Parent",
+            "event": "The parent receives a false alert on their app.",
+            "consequence": "The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.",
+            "impact": "The baby is startled awake and may have difficulty falling back asleep.",
+            "supporting_passage_ids": [
+              "psg_83afe66d99f31ccc"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "psg_83afe66d99f31ccc"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Parent",
+            "event": "Receives inaccurate or inconsistent air quality readings",
+            "consequence": "Loses trust in the device's accuracy",
+            "impact": "Fails to take necessary actions to improve air quality",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Parent",
+            "event": "Experiences false alarms or incorrect ventilation suggestions",
+            "consequence": "Becomes frustrated with the device",
+            "impact": "Discontinues use of the device",
+            "supporting_passage_ids": [
+              "psg_0b9b808ccce683e3"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "psg_0b9b808ccce683e3"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Caregiver",
+            "event": "Lacks access to the parent app",
+            "consequence": "Cannot receive push alerts or ventilation advice",
+            "impact": "May not respond to air quality issues in a timely manner",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Caregiver",
+            "event": "Tries to use the device without instructions",
+            "consequence": "May not understand how to interpret sensor readings or respond to alerts",
+            "impact": "May lead to ineffective or inappropriate responses to air quality issues",
+            "supporting_passage_ids": [
+              "catalog_acd6b508c4fdae45461c9c0d"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_acd6b508c4fdae45461c9c0d"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_05_air_monitor_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_1",
+        "title": "Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Receives an alert from the Nursery Air Quality Monitor",
+            "actor": "Parent",
+            "direct_consequence": "May wake the child to check on them",
+            "emotional_or_friction_impact": "Disrupts the child's sleep and potentially causes unnecessary stress",
+            "supporting_passage_ids": [
+              "psg_83afe66d99f31ccc"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fails to respond to an alert due to sleeping or being distracted",
+            "actor": "Parent",
+            "direct_consequence": "May not take necessary actions to improve air quality",
+            "emotional_or_friction_impact": "Puts the child's health at risk due to poor air quality",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7635000000000001,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_f2dc159a91aa363e6ba1946a",
+          "psg_18d4eca32d0af1b8",
+          "psg_83afe66d99f31ccc"
+        ]
+      },
+      {
+        "id": "b50_05_air_monitor_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_4",
+        "title": "The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is i",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "The device measures indoor air quality every minute while the nursery door is closed and the humidifier is on.",
+            "actor": "Nursery Air Quality Monitor",
+            "direct_consequence": "The device may detect incorrect levels of particulate matter, CO2, or temperature due to the closed door and humidifier use.",
+            "emotional_or_friction_impact": "The device generates a false alert, which is sent to the parent's app.",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "The parent receives a false alert on their app.",
+            "actor": "Parent",
+            "direct_consequence": "The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.",
+            "emotional_or_friction_impact": "The baby is startled awake and may have difficulty falling back asleep.",
+            "supporting_passage_ids": [
+              "psg_83afe66d99f31ccc"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.59425,
+        "plausibility_score": 0.26875,
+        "supporting_evidence_ids": [
+          "psg_83afe66d99f31ccc"
+        ]
+      },
+      {
+        "id": "b50_05_air_monitor_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_2",
+        "title": "Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Receives inaccurate or inconsistent air quality readings",
+            "actor": "Parent",
+            "direct_consequence": "Loses trust in the device's accuracy",
+            "emotional_or_friction_impact": "Fails to take necessary actions to improve air quality",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences false alarms or incorrect ventilation suggestions",
+            "actor": "Parent",
+            "direct_consequence": "Becomes frustrated with the device",
+            "emotional_or_friction_impact": "Discontinues use of the device",
+            "supporting_passage_ids": [
+              "psg_0b9b808ccce683e3"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8195,
+        "plausibility_score": 0.43,
+        "supporting_evidence_ids": [
+          "psg_0b9b808ccce683e3"
+        ]
+      },
+      {
+        "id": "b50_05_air_monitor_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_3",
+        "title": "Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Lacks access to the parent app",
+            "actor": "Caregiver",
+            "direct_consequence": "Cannot receive push alerts or ventilation advice",
+            "emotional_or_friction_impact": "May not respond to air quality issues in a timely manner",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to use the device without instructions",
+            "actor": "Caregiver",
+            "direct_consequence": "May not understand how to interpret sensor readings or respond to alerts",
+            "emotional_or_friction_impact": "May lead to ineffective or inappropriate responses to air quality issues",
+            "supporting_passage_ids": [
+              "catalog_acd6b508c4fdae45461c9c0d"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.62525,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_acd6b508c4fdae45461c9c0d"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_05_air_monitor_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_f2dc159a91aa363e6ba1946a",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B00CJZ7OXU",
+              "title_or_context": "Tested with AQI monitor against old, dirty Filtrete",
+              "content": "8 hours after installing this filter with the fan constantly on, the AQI (Air Quality Index) outside was 66 and the AQI inside was 33.  This is terrible.  Normally, using a MERV 13 or 14 filtrete filter we would expect an 80-90% improvement over outside air.  This filter only gave us a 50% improvement.  I then replaced the FilterBuy filter with the old, dirty filtrete filter and after only an hour, the AQI inside was 8!.  I checked the outside air and it was slightly higher at 68.<br /><br />My conclusion:  These things are utter junk.  My wife has asthma and we live in smoke filled California.  For us, using these filters would be a health hazard.  I don't know if we can return our pack of 4, as one is now used.  But I'm going to try.  If not, the land fill will have 4 new filters installed as garbage.<br /><br />My recommendation:  Don't use.  Stay away.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "fe06eb982a9cf860",
+              "harvested_at": "2026-11-16T13:59:41.297379Z"
+            },
+            {
+              "id": "psg_18d4eca32d0af1b8",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+              "title_or_context": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+              "content": "ing so much that you can't sleep from anxiety. Why we love it: This monitor is straightforward once it is set up. It requires no wearable, which means parents don't have to remember much before the baby falls asleep. It has an in-nursery alert that transmits to the parent unit via the camera, so parents can see and hear every detail from the nursery. We love no wearables and think this makes the product more foolproof, but when movement monitoring is over, the camera is one of the few with remote control rather than a fixed view, and we think that is a feature to covet. Should you buy it? If you want to monitor more than just video and sound, we think this is the most straightforward approach with the least daily effort. So yes, we think most parents will find it is the perfect solution for all monitoring desires that saves you money and gets the job done without providing details that can be hard to decipher or that erroneously cause increased anxiety. It offers a lot of value for breathing motion tracking and for long-term viewing, in a way that those with stationary cameras cannot. Read more: Babysense True Sleep review Previous Next Best Budget Video-only Monitor Momcozy 1080p HD List Price: $140 Check price at Amazon (on sale!) Deal Alert: on sale for 30% off at Amazon See Deal REASONS TO BUY Budget-friendly Screen wake Easy to use Sound activation REASONS TO AVOID Meh aud",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.65,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "1816388c18f10a4b",
+              "harvested_at": "2026-12-09T03:18:14.710192Z"
+            },
+            {
+              "id": "psg_83afe66d99f31ccc",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+              "title_or_context": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+              "content": "d audible alarm in the nursery (model-dependent). The problem with this kind of monitor is that it will wake your baby if the alarm goes off. While it startles infants that have perhaps stopped breathing (which is good), a false alarm will wake a peacefully sleeping baby (who is breathing fine) for no reason. It is also a dying breed of monitor, with only one left in our review. The Sense-U sock allows for vital-sign tracking, but it is best to put it on before a baby falls asleep, which can be difficult to remember when tired. Credit: Matt Lighthart Wearable A wearable movement baby monitor attaches to your baby's diaper, clothing, or as a sock (depending on the model). Most wearable baby monitors alert inside the room with only a few options relaying to a parent device (smartphone or other device). In our experience, many wearables have frequent false alarms or high Electromagnetic Field (EMF) Levels (which we try to avoid), though in fairness, these numbers are dropping every year. The Snuza Hero SE is a cost-effective wearable with a unique vibration feature and very low EMF levels, making it an exception to this general rule. If your bedroom is far from the nursery and you may not hear an in-nursery alarm, you should seriously consider buying a sound or video monitor to relay the alarm directly to your room. Otherwise, your little one could be startled awake and unable to",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.64,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "1816388c18f10a4b",
+              "harvested_at": "2026-12-09T03:18:14.710242Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_f2dc159a91aa363e6ba1946a",
+          "psg_18d4eca32d0af1b8",
+          "psg_83afe66d99f31ccc"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_05_air_monitor_prism_trajectory_1",
+            "detail": "Unknown: Fails to respond to an alert due to sleeping or being distracted. Direct consequence: May not take necessary actions to improve air quality; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_05_air_monitor_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "psg_83afe66d99f31ccc",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+              "title_or_context": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+              "content": "d audible alarm in the nursery (model-dependent). The problem with this kind of monitor is that it will wake your baby if the alarm goes off. While it startles infants that have perhaps stopped breathing (which is good), a false alarm will wake a peacefully sleeping baby (who is breathing fine) for no reason. It is also a dying breed of monitor, with only one left in our review. The Sense-U sock allows for vital-sign tracking, but it is best to put it on before a baby falls asleep, which can be difficult to remember when tired. Credit: Matt Lighthart Wearable A wearable movement baby monitor attaches to your baby's diaper, clothing, or as a sock (depending on the model). Most wearable baby monitors alert inside the room with only a few options relaying to a parent device (smartphone or other device). In our experience, many wearables have frequent false alarms or high Electromagnetic Field (EMF) Levels (which we try to avoid), though in fairness, these numbers are dropping every year. The Snuza Hero SE is a cost-effective wearable with a unique vibration feature and very low EMF levels, making it an exception to this general rule. If your bedroom is far from the nursery and you may not hear an in-nursery alarm, you should seriously consider buying a sound or video monitor to relay the alarm directly to your room. Otherwise, your little one could be startled awake and unable to",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.64,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "1816388c18f10a4b",
+              "harvested_at": "2026-12-09T03:18:14.710242Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_83afe66d99f31ccc"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_05_air_monitor_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_05_air_monitor_prism_trajectory_2",
+            "detail": "Unknown: The device measures indoor air quality every minute while the nursery door is closed and the humidifier is on.. Direct consequence: The device may detect incorrect levels of particulate matter, CO2, or temperature due to the closed door and humidifier use.; Cited passage not supplied or step uncited",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_05_air_monitor_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "psg_0b9b808ccce683e3",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+              "title_or_context": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+              "content": "liver poor audio, and many movement monitors lack high-quality video. Some video monitors have movement features that trigger more false alarms than you'd want, or track vitals in ways that may be inaccurate. We recommend buying from a retailer with an easy and free return policy if your monitor dream isn't up to snuff. See more below. Our favorite one-and-done solution is the Nanit, which, while not perfect, is a high-quality option that performs well in most tests. If you prefer the best camera because video monitoring lasts longer than vital signs or motion tracking, then the Eufy E21 is the answer. Pairing it with the Snuza Hero provides tracking of breathing-related motion, giving you the best of both worlds without sacrificing much. Type of Monitors There are three basic types of monitors, plus a handful of cool options that try to do it all. Depending on your needs and monitoring goals, you can use a simple sound monitor, but if you want all the bells and whistles and the full details, a movement monitor that includes video is probably more your bag. We test each video monitor for video quality, considering clarity, color, crispness, detail, and how closely it resembles the nursery. Credit: Natalie Kafader Video Monitors The most addictive, popular, and fun way to monitor your baby is a video baby monitor. What was traditionally considered a luxury is now commonplace, bu",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.6,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "1816388c18f10a4b",
+              "harvested_at": "2026-12-09T03:18:14.710272Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_0b9b808ccce683e3"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_05_air_monitor_prism_trajectory_3",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_05_air_monitor_prism_trajectory_3",
+            "detail": "Unknown: Receives inaccurate or inconsistent air quality readings. Direct consequence: Loses trust in the device's accuracy; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_05_air_monitor_prism_trajectory_3",
+            "detail": "Unknown: Experiences false alarms or incorrect ventilation suggestions. Direct consequence: Becomes frustrated with the device; The passage does not explicitly mention the consequence of becoming frustrated with the device due to false alarms or incorrect ventilation suggestions.",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_05_air_monitor_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_acd6b508c4fdae45461c9c0d",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B072HC3QH4",
+              "title_or_context": "does the company have any quality control?",
+              "content": "This is yet another item where quality control has failed in its mission to send out products to customers that are the base for their money. This comes with zero instructions, so you just have to wing it and figure out how much air to put in it and how to hang it. Most men will get this set up correctly. And I would suppose, that they will blow it up to a reasonable size, but not one where it will explode. After they get it set up, it should be good to hit.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "5d67444354df130e",
+              "harvested_at": "2026-11-16T13:59:41.351006Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_acd6b508c4fdae45461c9c0d"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_05_air_monitor_prism_trajectory_4",
+            "detail": "Unknown: Lacks access to the parent app. Direct consequence: Cannot receive push alerts or ventilation advice; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_05_air_monitor_prism_trajectory_4",
+            "detail": "Unknown: Tries to use the device without instructions. Direct consequence: May not understand how to interpret sensor readings or respond to alerts; The passage mentions that the product comes with zero instructions, but it does not explicitly state the consequence of not understanding how to interpret sensor readings or respond to alerts.",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 14058,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2763,
+      "cumulative_evidence_tokens": 2763,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 65.632,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_05_air_monitor",
+      "product_name": "Nursery Air Quality Monitor",
+      "generated_at": "2026-12-09T03:19:20.095811Z",
+      "executive_summary": "4 assumptions supplied; 4 unique scenario hypotheses from 4 explored branches. 0/4 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_05_air_monitor_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to respond to an alert due to sleeping or being distracted. Direct consequence: May not take necessary actions to improve air quality; Cited passage not supplied or step uncited\nb50_05_air_monitor_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: The device measures indoor air quality every minute while the nursery door is closed and the humidifier is on.. Direct consequence: The device may detect incorrect levels of particulate matter, CO2, or temperature due to the closed door and humidifier use.; Cited passage not supplied or step uncited\nb50_05_air_monitor_prism_trajectory_3: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Receives inaccurate or inconsistent air quality readings. Direct consequence: Loses trust in the device's accuracy; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences false alarms or incorrect ventilation suggestions. Direct consequence: Becomes frustrated with the device; The passage does not explicitly mention the consequence of becoming frustrated with the device due to false alarms or incorrect ventilation suggestions.\nb50_05_air_monitor_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Lacks access to the parent app. Direct consequence: Cannot receive push alerts or ventilation advice; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Tries to use the device without instructions. Direct consequence: May not understand how to interpret sensor readings or respond to alerts; The passage mentions that the product comes with zero instructions, but it does not explicitly state the consequence of not understanding how to interpret sensor readings or respond to alerts.\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_05_air_monitor_a63ecdc0_h_1",
+          "product_id": "b50_05_air_monitor",
+          "category": "USER_BEHAVIOR",
+          "statement": "Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_05_air_monitor_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_05_air_monitor_a63ecdc0_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_05_air_monitor_a63ecdc0_h_4",
+          "product_id": "b50_05_air_monitor",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "The device will function correctly when the nursery door is closed overnight, and the humidifier is in use, without generating false alerts.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_05_air_monitor_feature_1",
+            "b50_05_air_monitor_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_05_air_monitor_a63ecdc0_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_05_air_monitor_a63ecdc0_h_2",
+          "product_id": "b50_05_air_monitor",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Users will trust the accuracy of the air quality readings and ventilation suggestions provided by the device.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_05_air_monitor_feature_1",
+            "b50_05_air_monitor_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_05_air_monitor_a63ecdc0_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_05_air_monitor_a63ecdc0_h_3",
+          "product_id": "b50_05_air_monitor",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Caregivers, who do not have access to the parent app, will be able to effectively use the device and respond to air quality issues.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_05_air_monitor_feature_1",
+            "b50_05_air_monitor_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_05_air_monitor_a63ecdc0_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "psg_18d4eca32d0af1b8",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+          "title_or_context": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+          "content": "ing so much that you can't sleep from anxiety. Why we love it: This monitor is straightforward once it is set up. It requires no wearable, which means parents don't have to remember much before the baby falls asleep. It has an in-nursery alert that transmits to the parent unit via the camera, so parents can see and hear every detail from the nursery. We love no wearables and think this makes the product more foolproof, but when movement monitoring is over, the camera is one of the few with remote control rather than a fixed view, and we think that is a feature to covet. Should you buy it? If you want to monitor more than just video and sound, we think this is the most straightforward approach with the least daily effort. So yes, we think most parents will find it is the perfect solution for all monitoring desires that saves you money and gets the job done without providing details that can be hard to decipher or that erroneously cause increased anxiety. It offers a lot of value for breathing motion tracking and for long-term viewing, in a way that those with stationary cameras cannot. Read more: Babysense True Sleep review Previous Next Best Budget Video-only Monitor Momcozy 1080p HD List Price: $140 Check price at Amazon (on sale!) Deal Alert: on sale for 30% off at Amazon See Deal REASONS TO BUY Budget-friendly Screen wake Easy to use Sound activation REASONS TO AVOID Meh aud",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.65,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "1816388c18f10a4b",
+          "harvested_at": "2026-12-09T03:18:14.710192Z"
+        },
+        {
+          "id": "psg_0b9b808ccce683e3",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+          "title_or_context": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+          "content": "liver poor audio, and many movement monitors lack high-quality video. Some video monitors have movement features that trigger more false alarms than you'd want, or track vitals in ways that may be inaccurate. We recommend buying from a retailer with an easy and free return policy if your monitor dream isn't up to snuff. See more below. Our favorite one-and-done solution is the Nanit, which, while not perfect, is a high-quality option that performs well in most tests. If you prefer the best camera because video monitoring lasts longer than vital signs or motion tracking, then the Eufy E21 is the answer. Pairing it with the Snuza Hero provides tracking of breathing-related motion, giving you the best of both worlds without sacrificing much. Type of Monitors There are three basic types of monitors, plus a handful of cool options that try to do it all. Depending on your needs and monitoring goals, you can use a simple sound monitor, but if you want all the bells and whistles and the full details, a movement monitor that includes video is probably more your bag. We test each video monitor for video quality, considering clarity, color, crispness, detail, and how closely it resembles the nursery. Credit: Natalie Kafader Video Monitors The most addictive, popular, and fun way to monitor your baby is a video baby monitor. What was traditionally considered a luxury is now commonplace, bu",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.6,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "1816388c18f10a4b",
+          "harvested_at": "2026-12-09T03:18:14.710272Z"
+        },
+        {
+          "id": "catalog_acd6b508c4fdae45461c9c0d",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B072HC3QH4",
+          "title_or_context": "does the company have any quality control?",
+          "content": "This is yet another item where quality control has failed in its mission to send out products to customers that are the base for their money. This comes with zero instructions, so you just have to wing it and figure out how much air to put in it and how to hang it. Most men will get this set up correctly. And I would suppose, that they will blow it up to a reasonable size, but not one where it will explode. After they get it set up, it should be good to hit.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "5d67444354df130e",
+          "harvested_at": "2026-11-16T13:59:41.351006Z"
+        },
+        {
+          "id": "psg_83afe66d99f31ccc",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+          "title_or_context": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+          "content": "d audible alarm in the nursery (model-dependent). The problem with this kind of monitor is that it will wake your baby if the alarm goes off. While it startles infants that have perhaps stopped breathing (which is good), a false alarm will wake a peacefully sleeping baby (who is breathing fine) for no reason. It is also a dying breed of monitor, with only one left in our review. The Sense-U sock allows for vital-sign tracking, but it is best to put it on before a baby falls asleep, which can be difficult to remember when tired. Credit: Matt Lighthart Wearable A wearable movement baby monitor attaches to your baby's diaper, clothing, or as a sock (depending on the model). Most wearable baby monitors alert inside the room with only a few options relaying to a parent device (smartphone or other device). In our experience, many wearables have frequent false alarms or high Electromagnetic Field (EMF) Levels (which we try to avoid), though in fairness, these numbers are dropping every year. The Snuza Hero SE is a cost-effective wearable with a unique vibration feature and very low EMF levels, making it an exception to this general rule. If your bedroom is far from the nursery and you may not hear an in-nursery alarm, you should seriously consider buying a sound or video monitor to relay the alarm directly to your room. Otherwise, your little one could be startled awake and unable to",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.64,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "1816388c18f10a4b",
+          "harvested_at": "2026-12-09T03:18:14.710242Z"
+        },
+        {
+          "id": "catalog_f2dc159a91aa363e6ba1946a",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B00CJZ7OXU",
+          "title_or_context": "Tested with AQI monitor against old, dirty Filtrete",
+          "content": "8 hours after installing this filter with the fan constantly on, the AQI (Air Quality Index) outside was 66 and the AQI inside was 33.  This is terrible.  Normally, using a MERV 13 or 14 filtrete filter we would expect an 80-90% improvement over outside air.  This filter only gave us a 50% improvement.  I then replaced the FilterBuy filter with the old, dirty filtrete filter and after only an hour, the AQI inside was 8!.  I checked the outside air and it was slightly higher at 68.<br /><br />My conclusion:  These things are utter junk.  My wife has asthma and we live in smoke filled California.  For us, using these filters would be a health hazard.  I don't know if we can return our pack of 4, as one is now used.  But I'm going to try.  If not, the land fill will have 4 new filters installed as garbage.<br /><br />My recommendation:  Don't use.  Stay away.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "fe06eb982a9cf860",
+          "harvested_at": "2026-11-16T13:59:41.297379Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_05_air_monitor_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_1",
+          "title": "Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Receives an alert from the Nursery Air Quality Monitor",
+              "actor": "Parent",
+              "direct_consequence": "May wake the child to check on them",
+              "emotional_or_friction_impact": "Disrupts the child's sleep and potentially causes unnecessary stress",
+              "supporting_passage_ids": [
+                "psg_83afe66d99f31ccc"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fails to respond to an alert due to sleeping or being distracted",
+              "actor": "Parent",
+              "direct_consequence": "May not take necessary actions to improve air quality",
+              "emotional_or_friction_impact": "Puts the child's health at risk due to poor air quality",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7635000000000001,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_f2dc159a91aa363e6ba1946a",
+            "psg_18d4eca32d0af1b8",
+            "psg_83afe66d99f31ccc"
+          ]
+        },
+        {
+          "id": "b50_05_air_monitor_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_4",
+          "title": "The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is i",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "The device measures indoor air quality every minute while the nursery door is closed and the humidifier is on.",
+              "actor": "Nursery Air Quality Monitor",
+              "direct_consequence": "The device may detect incorrect levels of particulate matter, CO2, or temperature due to the closed door and humidifier use.",
+              "emotional_or_friction_impact": "The device generates a false alert, which is sent to the parent's app.",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "The parent receives a false alert on their app.",
+              "actor": "Parent",
+              "direct_consequence": "The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.",
+              "emotional_or_friction_impact": "The baby is startled awake and may have difficulty falling back asleep.",
+              "supporting_passage_ids": [
+                "psg_83afe66d99f31ccc"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.59425,
+          "plausibility_score": 0.26875,
+          "supporting_evidence_ids": [
+            "psg_83afe66d99f31ccc"
+          ]
+        },
+        {
+          "id": "b50_05_air_monitor_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_2",
+          "title": "Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Receives inaccurate or inconsistent air quality readings",
+              "actor": "Parent",
+              "direct_consequence": "Loses trust in the device's accuracy",
+              "emotional_or_friction_impact": "Fails to take necessary actions to improve air quality",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences false alarms or incorrect ventilation suggestions",
+              "actor": "Parent",
+              "direct_consequence": "Becomes frustrated with the device",
+              "emotional_or_friction_impact": "Discontinues use of the device",
+              "supporting_passage_ids": [
+                "psg_0b9b808ccce683e3"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8195,
+          "plausibility_score": 0.43,
+          "supporting_evidence_ids": [
+            "psg_0b9b808ccce683e3"
+          ]
+        },
+        {
+          "id": "b50_05_air_monitor_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_3",
+          "title": "Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Lacks access to the parent app",
+              "actor": "Caregiver",
+              "direct_consequence": "Cannot receive push alerts or ventilation advice",
+              "emotional_or_friction_impact": "May not respond to air quality issues in a timely manner",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to use the device without instructions",
+              "actor": "Caregiver",
+              "direct_consequence": "May not understand how to interpret sensor readings or respond to alerts",
+              "emotional_or_friction_impact": "May lead to ineffective or inappropriate responses to air quality issues",
+              "supporting_passage_ids": [
+                "catalog_acd6b508c4fdae45461c9c0d"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.62525,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_acd6b508c4fdae45461c9c0d"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-708ee4e82b0e99e0788c",
+          "title": "Validate: Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child",
+          "question_to_validate": "Under the supplied scenario \"Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child\", how many of 10 completed controlled trials exhibit \"May not take necessary actions to improve air quality\" when testing the assumption \"Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.\"?",
+          "associated_trajectory_id": "b50_05_air_monitor_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"May not take necessary actions to improve air quality\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-708ee4e82b0e99e0788c",
+            "target_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_1",
+            "title": "Proposed screening test: Parents may not consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Receives an alert from the Nursery Air Quality Monitor; observe: May wake the child to check on them. 2. Actor: Parent; event: Fails to respond to an alert due to sleeping or being distracted; observe: May not take necessary actions to improve air quality. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"May not take necessary actions to improve air quality\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"May not take necessary actions to improve air quality\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-821c4c3bedb074e9a20d",
+          "title": "Validate: The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is i",
+          "question_to_validate": "Under the supplied scenario \"The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is i\", how many of 10 completed controlled trials exhibit \"The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.\" when testing the assumption \"The device will function correctly when the nursery door is closed overnight, and the humidifier is in use, without generating false alerts.\"?",
+          "associated_trajectory_id": "b50_05_air_monitor_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-821c4c3bedb074e9a20d",
+            "target_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_4",
+            "title": "Proposed screening test: The Nursery Air Quality Monitor generates false alerts when the nursery door is closed overnight and the humidifier is i",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The device will function correctly when the nursery door is closed overnight, and the humidifier is in use, without generating false alerts.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Nursery Air Quality Monitor; event: The device measures indoor air quality every minute while the nursery door is closed and the humidifier is on.; observe: The device may detect incorrect levels of particulate matter, CO2, or temperature due to the closed door and humidifier use.. 2. Actor: Parent; event: The parent receives a false alert on their app.; observe: The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-e13ee571ff1a68ba8325",
+          "title": "Validate: Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.",
+          "question_to_validate": "Under the supplied scenario \"Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\", how many of 10 completed controlled trials exhibit \"Becomes frustrated with the device\" when testing the assumption \"Users will trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\"?",
+          "associated_trajectory_id": "b50_05_air_monitor_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Becomes frustrated with the device\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-e13ee571ff1a68ba8325",
+            "target_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_2",
+            "title": "Proposed screening test: Users may not trust the accuracy of the air quality readings and ventilation suggestions provided by the device.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will trust the accuracy of the air quality readings and ventilation suggestions provided by the device.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Receives inaccurate or inconsistent air quality readings; observe: Loses trust in the device's accuracy. 2. Actor: Parent; event: Experiences false alarms or incorrect ventilation suggestions; observe: Becomes frustrated with the device. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Becomes frustrated with the device\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Becomes frustrated with the device\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-016673952f3f146423ff",
+          "title": "Validate: Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.",
+          "question_to_validate": "Under the supplied scenario \"Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.\", how many of 10 completed controlled trials exhibit \"May not understand how to interpret sensor readings or respond to alerts\" when testing the assumption \"Caregivers, who do not have access to the parent app, will be able to effectively use the device and respond to air quality issues.\"?",
+          "associated_trajectory_id": "b50_05_air_monitor_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"May not understand how to interpret sensor readings or respond to alerts\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-016673952f3f146423ff",
+            "target_assumption_id": "asm_b50_05_air_monitor_a63ecdc0_h_3",
+            "title": "Proposed screening test: Caregivers without access to the parent app may not effectively use the device and respond to air quality issues.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Caregivers, who do not have access to the parent app, will be able to effectively use the device and respond to air quality issues.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Caregiver; event: Lacks access to the parent app; observe: Cannot receive push alerts or ventilation advice. 2. Actor: Caregiver; event: Tries to use the device without instructions; observe: May not understand how to interpret sensor readings or respond to alerts. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"May not understand how to interpret sensor readings or respond to alerts\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"May not understand how to interpret sensor readings or respond to alerts\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_05_air_monitor_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_05_air_monitor_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_05_air_monitor_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_05_air_monitor_prism_trajectory_4",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_f2dc159a91aa363e6ba1946a",
+        "source_url": "https://www.amazon.com/dp/B00CJZ7OXU",
+        "title": "Tested with AQI monitor against old, dirty Filtrete",
+        "exact_text": "8 hours after installing this filter with the fan constantly on, the AQI (Air Quality Index) outside was 66 and the AQI inside was 33.  This is terrible.  Normally, using a MERV 13 or 14 filtrete filter we would expect an 80-90% improvement over outside air.  This filter only gave us a 50% improvement.  I then replaced the FilterBuy filter with the old, dirty filtrete filter and after only an hour, the AQI inside was 8!.  I checked the outside air and it was slightly higher at 68.<br /><br />My conclusion:  These things are utter junk.  My wife has asthma and we live in smoke filled California.  For us, using these filters would be a health hazard.  I don't know if we can return our pack of 4, as one is now used.  But I'm going to try.  If not, the land fill will have 4 new filters installed as garbage.<br /><br />My recommendation:  Don't use.  Stay away.",
+        "content_hash": "544a898b6cf389e73a7e5115bb2ee70e9e02451af707abfd51a551364ab2749a",
+        "fetched_at": "2026-12-09T03:18:21.727260Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_18d4eca32d0af1b8",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "ing so much that you can't sleep from anxiety. Why we love it: This monitor is straightforward once it is set up. It requires no wearable, which means parents don't have to remember much before the baby falls asleep. It has an in-nursery alert that transmits to the parent unit via the camera, so parents can see and hear every detail from the nursery. We love no wearables and think this makes the product more foolproof, but when movement monitoring is over, the camera is one of the few with remote control rather than a fixed view, and we think that is a feature to covet. Should you buy it? If you want to monitor more than just video and sound, we think this is the most straightforward approach with the least daily effort. So yes, we think most parents will find it is the perfect solution for all monitoring desires that saves you money and gets the job done without providing details that can be hard to decipher or that erroneously cause increased anxiety. It offers a lot of value for breathing motion tracking and for long-term viewing, in a way that those with stationary cameras cannot. Read more: Babysense True Sleep review Previous Next Best Budget Video-only Monitor Momcozy 1080p HD List Price: $140 Check price at Amazon (on sale!) Deal Alert: on sale for 30% off at Amazon See Deal REASONS TO BUY Budget-friendly Screen wake Easy to use Sound activation REASONS TO AVOID Meh aud",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.689446Z",
+        "relevance_score": 0.65,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, wear",
+        "token_count": 328,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_83afe66d99f31ccc",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "d audible alarm in the nursery (model-dependent). The problem with this kind of monitor is that it will wake your baby if the alarm goes off. While it startles infants that have perhaps stopped breathing (which is good), a false alarm will wake a peacefully sleeping baby (who is breathing fine) for no reason. It is also a dying breed of monitor, with only one left in our review. The Sense-U sock allows for vital-sign tracking, but it is best to put it on before a baby falls asleep, which can be difficult to remember when tired. Credit: Matt Lighthart Wearable A wearable movement baby monitor attaches to your baby's diaper, clothing, or as a sock (depending on the model). Most wearable baby monitors alert inside the room with only a few options relaying to a parent device (smartphone or other device). In our experience, many wearables have frequent false alarms or high Electromagnetic Field (EMF) Levels (which we try to avoid), though in fairness, these numbers are dropping every year. The Snuza Hero SE is a cost-effective wearable with a unique vibration feature and very low EMF levels, making it an exception to this general rule. If your bedroom is far from the nursery and you may not hear an in-nursery alarm, you should seriously consider buying a sound or video monitor to relay the alarm directly to your room. Otherwise, your little one could be startled awake and unable to",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.703641Z",
+        "relevance_score": 0.64,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, false alarm, wear",
+        "token_count": 330,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_0b9b808ccce683e3",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "liver poor audio, and many movement monitors lack high-quality video. Some video monitors have movement features that trigger more false alarms than you'd want, or track vitals in ways that may be inaccurate. We recommend buying from a retailer with an easy and free return policy if your monitor dream isn't up to snuff. See more below. Our favorite one-and-done solution is the Nanit, which, while not perfect, is a high-quality option that performs well in most tests. If you prefer the best camera because video monitoring lasts longer than vital signs or motion tracking, then the Eufy E21 is the answer. Pairing it with the Snuza Hero provides tracking of breathing-related motion, giving you the best of both worlds without sacrificing much. Type of Monitors There are three basic types of monitors, plus a handful of cool options that try to do it all. Depending on your needs and monitoring goals, you can use a simple sound monitor, but if you want all the bells and whistles and the full details, a movement monitor that includes video is probably more your bag. We test each video monitor for video quality, considering clarity, color, crispness, detail, and how closely it resembles the nursery. Credit: Natalie Kafader Video Monitors The most addictive, popular, and fun way to monitor your baby is a video baby monitor. What was traditionally considered a luxury is now commonplace, bu",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.697722Z",
+        "relevance_score": 0.6,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, false alarm",
+        "token_count": 324,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_83afe66d99f31ccc",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "d audible alarm in the nursery (model-dependent). The problem with this kind of monitor is that it will wake your baby if the alarm goes off. While it startles infants that have perhaps stopped breathing (which is good), a false alarm will wake a peacefully sleeping baby (who is breathing fine) for no reason. It is also a dying breed of monitor, with only one left in our review. The Sense-U sock allows for vital-sign tracking, but it is best to put it on before a baby falls asleep, which can be difficult to remember when tired. Credit: Matt Lighthart Wearable A wearable movement baby monitor attaches to your baby's diaper, clothing, or as a sock (depending on the model). Most wearable baby monitors alert inside the room with only a few options relaying to a parent device (smartphone or other device). In our experience, many wearables have frequent false alarms or high Electromagnetic Field (EMF) Levels (which we try to avoid), though in fairness, these numbers are dropping every year. The Snuza Hero SE is a cost-effective wearable with a unique vibration feature and very low EMF levels, making it an exception to this general rule. If your bedroom is far from the nursery and you may not hear an in-nursery alarm, you should seriously consider buying a sound or video monitor to relay the alarm directly to your room. Otherwise, your little one could be startled awake and unable to",
+        "content_hash": "baef752f86472bc9e21ef0190fbdb5796a5ff48cc8b6ea7685baafae9a81751c",
+        "fetched_at": "2026-12-09T03:18:31.313079Z",
+        "relevance_score": 0.64,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_0b9b808ccce683e3",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "liver poor audio, and many movement monitors lack high-quality video. Some video monitors have movement features that trigger more false alarms than you'd want, or track vitals in ways that may be inaccurate. We recommend buying from a retailer with an easy and free return policy if your monitor dream isn't up to snuff. See more below. Our favorite one-and-done solution is the Nanit, which, while not perfect, is a high-quality option that performs well in most tests. If you prefer the best camera because video monitoring lasts longer than vital signs or motion tracking, then the Eufy E21 is the answer. Pairing it with the Snuza Hero provides tracking of breathing-related motion, giving you the best of both worlds without sacrificing much. Type of Monitors There are three basic types of monitors, plus a handful of cool options that try to do it all. Depending on your needs and monitoring goals, you can use a simple sound monitor, but if you want all the bells and whistles and the full details, a movement monitor that includes video is probably more your bag. We test each video monitor for video quality, considering clarity, color, crispness, detail, and how closely it resembles the nursery. Credit: Natalie Kafader Video Monitors The most addictive, popular, and fun way to monitor your baby is a video baby monitor. What was traditionally considered a luxury is now commonplace, bu",
+        "content_hash": "9fa8287f9e35930f7d90b62f27a3c00f1152029504354237d563bca44025ccb0",
+        "fetched_at": "2026-12-09T03:18:41.088034Z",
+        "relevance_score": 0.6,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "catalog_acd6b508c4fdae45461c9c0d",
+        "source_url": "https://www.amazon.com/dp/B072HC3QH4",
+        "title": "does the company have any quality control?",
+        "exact_text": "This is yet another item where quality control has failed in its mission to send out products to customers that are the base for their money. This comes with zero instructions, so you just have to wing it and figure out how much air to put in it and how to hang it. Most men will get this set up correctly. And I would suppose, that they will blow it up to a reasonable size, but not one where it will explode. After they get it set up, it should be good to hit.",
+        "content_hash": "e9d3c51635cdfc1adf3cf105a6f7158abb3f894011316f364272e6b358007039",
+        "fetched_at": "2026-12-09T03:18:48.842769Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_2e61c39cc6c98277",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": ": Owlet Dream Duo Monitoring System (Gen 3) review Previous Next Owlet Safety Concern Owlet hs released a statement and replacement kit for this monitor to help prevent potential strangulation from loose or accessible cords. It is imperative that you submit for a kit and use it when you set up your monitor. Best Wearable Movement Baby Monitor Snuza Hero SE List Price: $120 Check price at Amazon REASONS TO BUY Economical Vibration rousing Easy to use REASONS TO AVOID Potential false alarms In-nursery alarm / no parent unit Potentially uncomfortable Who this is best for: The Snuza Hero SE is a movement monitor that is perfect for those who want to monitor movement indicative of breathing and might not want the anxiety of having more information than necessary. It is a fairly budget-friendly choice, significantly cheaper than the vital-tracking options, and perfect for travel or for pairing with a video monitor of your choice. Why we love it:The Snuza Hero SE is a simple wearable that is easy to use, portable, and has few false alarms. While it is not a replacement for safe sleep practices, it could provide some parents with increased peace of mind for a better night's sleep without breaking the bank. Should you buy it? The Snuza Hero SE is a wearable movement baby monitor that clips to your baby's diaper. While it is only accurate until your baby can roll over and is kind of bulk",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.693448Z",
+        "relevance_score": 0.62,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, false alarm, wear",
+        "token_count": 321,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_cd9e19edd8f25ce3",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": ". At that point, they become unreliable with an uptick of false alarms (in our experience), even if the manufacturer claims otherwise. We considered various movement options, including mattress sensors, wearable products, and oxygen saturation/pulse monitors, and our favorites are included in this review. The Owlet tracks some vitals and relays alerts and alarms based on preset thresholds and user-set thresholds. Credit: Matt Lighthart Those that track other vitals, like heart rate and oxygen saturation, can often work for significantly longer past the rollover stage. Which option is best for you will depend on your situation and how you plan to use it. A video or mattress option isn't as good for travel as the diaper clip, but the diaper clip might not provide the alerts or in-depth information you want. It is important to remember that you can forgo this kind of monitor altogether if having all this information will cause stress or reduce sleep for you or your baby. Always, Always Practice Safe Sleep Movement monitors do not claim to prevent SIDS, but they can potentially provide parents with peace of mind, leading to better quality sleep for parents. To reduce the likelihood of SIDS, you should practice safe sleep guidelines for EVERY sleep (with or without a movement device). No baby monitor should replace safe sleep practices, and no baby monitor has been proven effective",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.702013Z",
+        "relevance_score": 0.62,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, false alarm, wear",
+        "token_count": 317,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_aad80aadb887cdac",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "baby blink. It is as close to perfection as we've ever seen. Should you buy it? Yes. We think this is the best monitor for most people. While it lacks movement monitoring or vital-sign tracking, we think it is the best solution for long-term use that promotes restorative sleep without causing undue anxiety from too much information. This monitor does everything well, and if you need more, pairing it with the Snuza can bring even greater peace of mind, while still saving you money over high-end movement monitors. Read more: Eufy E 21 review Previous Next Best All-in-One Budget Monitor Babysense True Sleep List Price: $200 Check price at Amazon (on sale!) Deal Alert: on sale for 30% off at Amazon See Deal REASONS TO BUY Sensor pad motion monitoring Dedicated parent unit Sound activation Remote camera REASONS TO AVOID Specific setup required Video isn't spectacular Who this is best for: The Babysense True Sleep is the perfect video monitor for those seeking a more cautious approach without facing information about vitals that is hard for the layperson to parse. It provides the perfect balance, in our minds, of knowing enough to better determine when your baby needs help, without knowing so much that you can't sleep from anxiety. Why we love it: This monitor is straightforward once it is set up. It requires no wearable, which means parents don't have to remember much before the ba",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.688618Z",
+        "relevance_score": 0.6,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, wear",
+        "token_count": 326,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_c121f8c824283deb",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "not hear an in-nursery alarm, you should seriously consider buying a sound or video monitor to relay the alarm directly to your room. Otherwise, your little one could be startled awake and unable to self-soothe without your assistance, and you'll be unaware, or they may need your help, and you won't know. We tested both WiFi and dedicated monitors from several different popular brands for our comprehensive video monitor review, so you have all the information you need to make the best decision for your family. Credit: Abriah Wofford Can One Product Do it All? Yes and no, it depends on what you want the device to do and what levels of EMF or subpar metric results you will accept. If you are looking for video and sound, you're in luck; all of the video monitors have both. If you'd like sound and movement monitoring, none of the current movement products come with sound alone, only video and sound. Suppose you want movement (or vitals), audio, and video in a single product (package). In that case, you have more options than ever before, including wearable vital monitoring socks and a wearable band that is “read” by a camera, but it will cost you, as many of these are pretty darn expensive. Because movement monitors only work for about 6 to 12 months (though some sock options now last longer), can trigger false alarms, and can't replace safe sleep practices or reduce the occurrenc",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.704389Z",
+        "relevance_score": 0.6,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, false alarm, wear",
+        "token_count": 332,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_73e3b566f96f3209",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "SIDS, you should practice safe sleep guidelines for EVERY sleep (with or without a movement device). No baby monitor should replace safe sleep practices, and no baby monitor has been proven effective at reducing the occurrence of SIDS. Always put your baby on their back to sleep Baby should have their own firm sleep space with a tightly fitted sheet Do not use a crib bumper, blanket, or toys in the crib (we know they are cute, but don't do it) Reading How to Protect your Infant from SIDS and Other Causes of Sleep-related Deaths can provide more information about best sleep practices and setting up a healthy sleep environment for your baby. Sensor pads, like those found on the Babysense, can provide useful information about a baby's breathing-related motion without overwhelming parents with too much data. Credit: Abriah Wofford Mattress Pad Sensors Typically, the most reliable movement-sensing product is arguably the mattress pad design. This type of product goes under the mattress (typically on a hard surface) and is compatible only with certain types of mattresses. These products relay messages to a nursery-located device, which then alerts parents on a parent device or with a loud audible alarm in the nursery (model-dependent). The problem with this kind of monitor is that it will wake your baby if the alarm goes off. While it startles infants that have perhaps stopped breath",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.702910Z",
+        "relevance_score": 0.56,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 320,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_b2d724ed7fe7a45b",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "Abriah Wofford First, Pick Your Type After some consideration, many parents determine that an audio-only monitor will meet their needs. These parents know they will respond to the baby's nursery each and every time their little one cries. They don't require viewing capabilities, and using a sound option is the least expensive way to find a quality baby monitor with high functionality. It is cost-effective and relatively portable. However, if you need or hope to view your little one from your bed or another location, a video monitor is the only way to go. Buying a WiFi-enabled monitor means fewer range limitations. You can see your baby away from home, typically with 720-1080p quality images. WiFi also offers the potential for future use as a security or nanny cam; this adds value you might not have considered (but maybe should). Alternatively, monitoring your infant's movements is a luxury that most parents don't “need,” even if they may want it or feel peace using it. It can also supply a potentially false sense of safety, which concerns us. If you're worried about SIDS, studies indicate that placing your baby to sleep in their own bed in your room (using safe sleep practices) can go a long way in preventing SIDS and is potentially more effective than video monitoring. This plan also has the advantage of being nearby for nighttime feedings and the breathing checks many new par",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.706589Z",
+        "relevance_score": 0.56,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 326,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_d86173937c068745",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "iod (typically 20 seconds) in a way indicative of breathing. This lack of movement could potentially indicate that they are not breathing. While this may seem like a no-brainer for parents worried about SIDS, these devices aren't foolproof and do NOT protect against SIDS. They have not been approved by the FDA as medical devices and are known to have false alarms, where the baby is fine and is suddenly awakened by a loud (in the nursery) alarm. Movement Monitor Key Performance Ratings Expected Reliability Setup Ease of Use Monitoring Capability Snuza Hero SE 7.2 9.3 8.6 4.8 Owlet Dream Duo Moni... 7.0 7.2 7.1 7.8 Nanit Smart System w... 7.3 7.3 6.3 7.1 Babysense True Sleep... 8.4 5.8 7.7 5.9 Sense-U Smart Baby S... 7.7 5.2 5.8 7.5 iBaby i20 Smart 4.9 6.4 6.1 7.5 Momcozy Smart BM08 3.8 5.7 4.5 5.7 0 10 20 30 While this baby monitor type is intriguing, we caution parents that it is not a substitute for safe sleeping practices and doesn't prevent SIDS. However, if you are willing to accept potential false alarms, it can provide another layer of monitoring that helps some parents achieve greater peace of mind. Be forewarned; movement sensing is only useful until your baby can roll over. At that point, they become unreliable with an uptick of false alarms (in our experience), even if the manufacturer claims otherwise. We considered various movement options, including mattress sensor",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.701065Z",
+        "relevance_score": 0.55,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, false alarm",
+        "token_count": 354,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_bee6ff6a5b4c6f8c",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "ice About BabyGearLab We buy all the products we test — no freebies from companies. If you purchase through our links, we may earn a commission, which helps support our testing. Nursery Baby Monitor Reviews The 10 Best Baby Monitors We've tested the best baby monitors on the market, including video monitors and movement monitors from Nanit, Owlet, Babysense, HelloBaby and more Credit: Matt Lighthart By Wendy Schmitz ⋅ Senior Review Editor ⋅ Updated October 24, 2026 Contributions From: Juliet Spurrier, MD Finding a great monitor for keeping a close eye or ear on your baby through the night can help you get better sleep and bring peace of mind. The best overall baby monitor is the Eufy E21. This option has a 360 field of view, a remote-controlled camera with perfect video, sound activation, and hybrid viewing. It's perfect. No notes. It doesn't have motion detection, but pairing it with the Snuza can provide alerts for the decrease of motion indicative of breathing. If you want something that also tracks breathing motion or vitals, the Nanit and Owlet are standouts. Both are wearable and cost a pretty penny, but the Nanit is a great bundle for tracking breathing-related motion, and the Owlet tracks O2 and pulse. The best budget solution that can meet most needs without a fuss or a wearable is the Babysense True Sleep. While the video isn't fantastic, it is good enough, and the pr",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.686433Z",
+        "relevance_score": 0.54,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, wear",
+        "token_count": 325,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_87f837b9eb17f095",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "go a long way in preventing SIDS and is potentially more effective than video monitoring. This plan also has the advantage of being nearby for nighttime feedings and the breathing checks many new parents conduct. Choosing a bassinet may be a better solution for SIDS paranoia than a movement-based product or other types of baby monitors, at least in the early months of infancy. However, if your heart demands a movement monitor to feel at peace, we encourage you to pair it with a sound or video device to ensure you hear the alarm, which often only goes off in the nursery itself. The Nanit basically does it all with WiFi connectivity it has a range only limited by your internet capabilities. Credit: Abriah Wofford Second, Determine Your Range A baby monitor's range can be the determining factor in whether it will work in your home. Depending on the distance from your room to the nursery and your home type or interfering appliances, you may be limited in which products can work. If your house is large or has more than a handful of walls (typically between 4-5) between the two rooms, you'll likely be stuck using a WiFi option (assuming you have the Internet). If your home is smaller or has fewer walls, then a wider variety of products will be possible. Many wearable movement monitors operate in the baby's room and do not require communication with a parent's device. However, if you",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.707284Z",
+        "relevance_score": 0.54,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, wear",
+        "token_count": 325,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_cffbf1d92801063e",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "he Owlet tracks O2 and pulse. The best budget solution that can meet most needs without a fuss or a wearable is the Babysense True Sleep. While the video isn't fantastic, it is good enough, and the price is right. We've tested over 110 of the best baby monitors in side-by-side tests to evaluate metrics such as range, ease of use, audio, video quality, tracking, and more. We combined in-house testing with real-world use to determine which option helps provide more restorative sleep. For more details on monitors, check out our individual monitor categories for video monitors and movement monitors that track indicators of breathing and comfort. Editor's Note: This baby monitor review was updated in October 2026, with all new monitors and award winners. Our Top Picks Best Monitor for Most Eufy E21 $260 List Check Price at Amazon Jump to Details ↓ Best All-in-One Budget Monitor Babysense True Sleep $200 List Check Amazon (on sale!) Jump to Details ↓ Best Budget Video-only Monitor Momcozy 1080p HD $140 List Check Amazon (on sale!) Jump to Details ↓ Best One and Done Monitor Nanit Smart System with Floor Stand $400 List Check Amazon (on sale!) Jump to Details ↓ Best Vitals Tracking Monitor Owlet Dream Duo Monitoring System (Gen 3) $380 List Check Price at Amazon Jump to Details ↓ Best Wearable Movement Baby Monitor Snuza Hero SE $120 List Check Price at Amazon Jump to Details ↓ Best O",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.687141Z",
+        "relevance_score": 0.52,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, wear",
+        "token_count": 332,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_48059886d5dd1bff",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "reaking the bank. Should you buy it? The Snuza Hero SE is a wearable movement baby monitor that clips to your baby's diaper. While it is only accurate until your baby can roll over and is kind of bulky, we think it is an economical solution for movement monitoring that is easy to use, highly portable, and more affordable than other movement monitors. Read more: Snuza Hero SE review The Snuza is a straightforward, highly portable wearable movement monitor. Credit: Matt Lighthart The Snuza is easy to clip onto a diaper and can be tucked inside some clothing. Credit: Matt Lighthart Previous Next Best Overall Sound Baby Monitor VTech DM1211 List Price: $77 Check price at Amazon (on sale!) REASONS TO BUY Additional parent unit Clear audio Sound activation Great range REASONS TO AVOID Limited power source Who this is best for: The VTech DM1211 offers an impressive range, making it suitable for those with larger homes or several walls between the nursery and parent unit. Unless you plan to move to WiFi video monitoring, this option has the best range. This monitor is also a great choice for those who plan to head to the nursery with every cry. Why we love it: The VTech is a straightforward sound monitor with impressive performance in our tests. It includes a nursery component and two parent units. It's easy to use, and its features increase the overall usability, with functions like s",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.694112Z",
+        "relevance_score": 0.49,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, wear",
+        "token_count": 322,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_90814285b743cbb9",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "r Owlet Dream Duo Monitoring System (Gen 3) $380 List Check Price at Amazon Jump to Details ↓ Best Wearable Movement Baby Monitor Snuza Hero SE $120 List Check Price at Amazon Jump to Details ↓ Best Overall Sound Baby Monitor VTech DM1211 $77 List Check Amazon (on sale!) Jump to Details ↓ Best Baby Monitors Best Monitor for Most Eufy E21 List Price: $260 Check price at Amazon REASONS TO BUY Impeccable images Swirly camera fun Dual parent device options REASONS TO AVOID No movement monitoring No VOX on phone Requires an account Who this is best for: If you love seeing crystal clear video of your baby, even at night, then the Eufy E21 is the right monitor for you. This video monitor is perfect for those seeking the best in video and audio monitoring, with a silent design and an easy-to-use interface that make monitoring straightforward and enjoyable. Why we love it: We love that it does everything you really need without getting bogged down in the fluff most parents forget about. It has superior sound activation that includes waking the screen on the parent unit. The camera is remotely controlled, so your field of view is almost limitless, and zooming in practically lets you see your baby blink. It is as close to perfection as we've ever seen. Should you buy it? Yes. We think this is the best monitor for most people. While it lacks movement monitoring or vital-sign tracking, we t",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.687854Z",
+        "relevance_score": 0.48,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, wear",
+        "token_count": 326,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_68e6e78d0ceef99c",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "has fewer walls, then a wider variety of products will be possible. Many wearable movement monitors operate in the baby's room and do not require communication with a parent's device. However, if your room is out of earshot, you'll never hear the alarm, making the unit practically useless without pairing it with a sound monitor. If you think range might be an issue in your home, we recommend choosing your product carefully and purchasing from retailers like Amazon, which typically offer a generous, straightforward return policy. Also, don't let the baby monitor sit in the box; you'll want to try it right away and return it immediately if it doesn't work well where you plan to use it. Do not believe the manufacturer's range claim! Our test shows that most manufacturers' claims are wildly inaccurate. Sound activation that also wakes the viewing screen can be particularly helpful in getting a good nights sleep and quickly seeing what is happening without fumbling in the dark. Credit: Matt Lighthart Third, Prioritize Your Features Once you figure out the kind of baby monitor you need and have estimated your indoor range (with wall count), you can review the potential competitors and their features. Budget-friendly options typically lack loads of features but are still highly functional. The Babysense True Sleep has a nightlight built into the camera. Credit: Matt Lighthart If you",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.708003Z",
+        "relevance_score": 0.48,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, wear",
+        "token_count": 320,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_0ccd119d80ddba51",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "rformance, range, ease of use, and features. To help you find the best baby monitor for your home and little one, we purchase every monitor, accepting no manufacturer freebies to ensure unbiased, independent, hands-on testing results. For our range tests, we document the distance and the number of walls through which each monitor successfully transmits its signal. Credit: Abriah Wofford Our baby monitor testing generally consists of multiple rating metrics (style dependent): Range Ease of Use Sound Quality (if applicable) Video Quality (if applicable) Expected Reliability (if applicable) Battery Life Features EMF (informational only) Movement monitors also include testing and investigation concerning reliability and portability. Each baby monitor is also tested for the EMF levels it emits. Each rating metric contributes to the overall score by a specific weighting based on the baby monitor category. Weighting is based on how important we believe the metric is and how much it might influence most families' decision-making. Weighting varies by category; for example, sound quality is more important for audio monitors, and image quality is more important for video monitors. Our extensive monitor testing and rating process means we are uniquely positioned to help you find the best monitor for your needs. We measured EMF levels for all the sound monitors. In this video, you can see t",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.695447Z",
+        "relevance_score": 0.46,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "battery, ble",
+        "token_count": 312,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_7d703ea1d0bb1ce3",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "ds and budget. —Wendy Schmitz & Juliet Spurrier, MD Table of Contents Best Baby Monitors Best Monitor for Most Best All-in-One Budget Monitor Best Budget Video-only Monitor Best One and Done Monitor Best Vitals Tracking Monitor Best Wearable Movement Baby Monitor Best Overall Sound Baby Monitor How We Tested Why Trust GearLab How to Pick the Best Baby Monitor Type of Monitors Video Monitors Sound Monitors Movement Monitors Can One Product Do it All? How Long Will You Use It? Making a Choice First, Pick Your Type Second, Determine Your Range Third, Prioritize Your Features Conclusion Recommended Baby Monitors Video Monitors Movement Monitors Eufy E21 $260 List Check Price at Amazon Momcozy 1080p HD $140 List Check Amazon (on sale!) Lollipop $170 List Check Amazon (on sale!) Owlet Dream Duo 2 $400 List Check Price at Amazon Babysense True Sleep $200 List Check Amazon (on sale!) Sense-U Smart $300 List Check Price at Amazon Eufy S340 $280 List Babysense MaxView $160 List iBaby M8 2K $220 List Owlet Dream Duo Monitoring System (Gen 3) $380 List Check Price at Amazon Owlet Dream Duo 2 Smart $400 List Nanit Smart System with Floor Stand $400 List Check Amazon (on sale!) Snuza Hero SE $120 List Check Price at Amazon Levana Oma $100 List Check Amazon (on sale!) Babysense True Sleep Movement $200 List Check Amazon (on sale!) Eufy Smart Sock S340 $280 List See the review: Best Video Moni",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.709364Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, wear",
+        "token_count": 330,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_115a01d2639eebfb",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "isn't the right fit as your main monitor, it could be a great backup for travel, grandma's house, or use with a caregiver who doesn't want to download an app just for your date night. Read more: Momcozy 1080p HD review Previous Next Best One and Done Monitor Nanit Smart System with Floor Stand List Price: $400 Check price at Amazon (on sale!) Deal Alert: on sale for 20% off at Amazon See Deal REASONS TO BUY Included parent device Reliable tracking Useful floorstand REASONS TO AVOID Breathing band required Stationary camera Super limited field of view Who this is best for: The Nanit Smart System is a high-end monitor perfect for parents who want to know but don't need the nitty-gritty details found in popular vitals-tracking monitors. The Nanit tracks breathing-related motion and alerts when certain thresholds are met. It gives a bird's eye view of the crib with enough detail to assess the situation from afar. Why we love it: We love that it doesn't give so much information that it can cause anxiety, but it provides peace of mind in an easy-to-set-up package with a dedicated parent unit and app connection with a smartphone. We ordered the bundle with the floor stand, which made it easier to get the best camera angle. We appreciate that it is easy to use and does most things well. Should you buy it? Maybe. Look, we aren't convinced that all parents need movement monitors or track",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.691250Z",
+        "relevance_score": 0.42,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 334,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_c19c4825c470c6f4",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "asier to get the best camera angle. We appreciate that it is easy to use and does most things well. Should you buy it? Maybe. Look, we aren't convinced that all parents need movement monitors or tracking at this level of detail. The camera is stationary, leaving you with limited use once the movement-monitoring period ends. It is also expensive, so after a year, all you have is an expensive video monitor that lacks some functionality we think is really useful. So in the end, it is the perfect option for those who are really worried about what is happening in the crib, don't mind a few flaws, and have a much bigger budget. But, it isn't a good match if you want superior video quality and versatility for the long haul. Read more: Nanit Smart System with Floor Stand review The Nanit has a lot of parts making it less than ideal for travel. You can buy a travel case, but we still wouldn't want to be hassled with it. Credit: Rachael Lamore Previous Next Best Vitals Tracking Monitor Owlet Dream Duo Monitoring System (Gen 3) List Price: $380 Check price at Amazon REASONS TO BUY Tracks O2 and pulse Easy-to-wear sock Useful alerts Seemingly accurate readings REASONS TO AVOID Must remember sock Manual move camera No sound activation Who this is best for: The Owlet Dream Duo Monitoring System (Gen 3) is the best monitor for those who thrive on knowledge and need every detail to feel at pea",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.692019Z",
+        "relevance_score": 0.42,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "wear",
+        "token_count": 332,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_c67000151706dbf9",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "ed to find a more experienced group of experts than this team. In a separate space, we set up the baby unit with music playing at a standard volume, then we take the maximum sound DB levels emitted from the parent unit from a room next door. Credit: Abriah Wofford Previous Next How to Pick the Best Baby Monitor If you want to monitor your baby while catching some Zzzs, there are a few types of monitors to consider, depending on your goals and the information you hope to receive. Traditional baby monitoring informed parents when their baby was crying or needed assistance. Over time, monitoring has evolved into watching your baby or knowing when they stop moving predictably. Knowing which products do what can help you determine what kind of product is the best choice for your family. One and Done Some products offer a “one and done” solution that includes sound, video, and movement monitoring (or vital tracking). These products tend to perform well across the board but don't do any one thing spectacularly well. While we understand the desire to make a single purchase, we advise proceeding with caution, as some features might be subpar. Our tests found that video monitors sometimes deliver poor audio, and many movement monitors lack high-quality video. Some video monitors have movement features that trigger more false alarms than you'd want, or track vitals in ways that may be ina",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.696959Z",
+        "relevance_score": 0.42,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "false alarm",
+        "token_count": 320,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_442df8e107a9c48d",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "nsive. Because movement monitors only work for about 6 to 12 months (though some sock options now last longer), can trigger false alarms, and can't replace safe sleep practices or reduce the occurrence of SIDS, we think parents should choose a video product and forgo movement if their budget is tight. You might also consider a WiFi video baby monitor with a sound monitor backup. The sound monitor doesn't need the Internet to work, so you won't miss a monitoring minute even if your Internet goes down. They typically offer better sound quality and features like sound activation for a quiet baby monitor. This setup would allow you to hear your little one through a high-quality audio device and then peek in on them via your video option if need be. The Eufy camera can be remotely controlled for an almost full 360-degree view of the room. Credit: Matt Lighthart How Long Will You Use It? The lifespan of your potential device depends on your needs and the type of device you choose. Movement products have the shortest lifespan, with efficacy for only 6-12 months old, or when your baby starts rolling and moving. On the other hand, sound and video products can often work for years, well past toddlerhood. Video products arguably have the longest lifespan because they can help keep tabs on older children as they nap and play. WiFi cameras have an extended lifespan, as some of them can be u",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.705127Z",
+        "relevance_score": 0.42,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "false alarm",
+        "token_count": 325,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_4cdc45d7933c45ff",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "In Depth Baby Product Reviews Led by a Pediatrician Home Strollers All Strollers & Carriers Best Strollers Full-size Strollers Jogging Strollers Travel Strollers Double Strollers Baby Backpacks Carriers & Slings Bike Trailers Car Seats Car Seat Reviews Infant Car Seats Convertible Car Seats Booster Seats Nursery All Nursery & Furniture Cribs Crib Mattresses Bassinets Travel Cribs Baby Humidifiers Baby Gates Baby Proofing Kits Night Lights Tot Clocks Health All Health & Safety Bath & Skincare Baby Monitors Video Monitors Movement Monitors Baby & Kids Thermometer Baby Toothbrush Baby Proofing Kits Feeding All Feeding & Nursing Breast Pumps Nursing Pillows Nursing Bras Baby Bottles Bottle Warmers High Chair Portable High Chair Sippy Cup Food Storage Containers Diaper All Diapering & Potty Best Diapers Overview Disposable Diapers Cloth Diapers Overnight Diapers Baby Wipes Cloth Wipes Diaper Cream Diaper Pail Diaper Bags Baby Detergent Potty Chair Soothe All Activity & Soothing Baby Swings Baby Rockers Baby Bouncers Jumpers Baby Gym Baby Walkers Swaddling & Sleep Sacks Pacifiers Teething Toys More Best Baby Gifts Best Baby Products Kids Pregnancy Essentials Baby Essentials Parenting Advice About BabyGearLab We buy all the products we test — no freebies from companies. If you purchase through our links, we may earn a commission, which helps support our testing. Nursery Baby Monitor R",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.685619Z",
+        "relevance_score": 0.41,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 295,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_63d9dfe2dcc54f5b",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "HD List Price: $140 Check price at Amazon (on sale!) Deal Alert: on sale for 30% off at Amazon See Deal REASONS TO BUY Budget-friendly Screen wake Easy to use Sound activation REASONS TO AVOID Meh audio Tracks nothing Who this is best for: The Momcozy 1080p HD is the perfect solution for those looking for the basics and don't want to mess with a learning curve. If you want to hear your baby cry, see them in their crib, and not tie up your smartphone with another app and continuous monitoring, the Momcozy 1080p is the best bet for you. Why we love it: We love that this Momcozy has a reasonable price and kicks it old school with just the essentials for adequate monitoring. You can hear, you can see, it has good sound activation, and even the screen wakes up when your baby cries. It is hard to argue with a product doing what it should without it being your next full-time job to decipher. Should you buy it? Yes. If your goal is basic monitoring and you want to do it on a budget, no more, no less, then this is the best solution. While it doesn't offer vitals tracking or motion detection indicative of breathing, not every parent needs these things to get a good night's sleep. Even if it isn't the right fit as your main monitor, it could be a great backup for travel, grandma's house, or use with a caregiver who doesn't want to download an app just for your date night. Read more: Momco",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.690336Z",
+        "relevance_score": 0.4,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 341,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_b21cf825fb3292b6",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "device (smartphone/tablet). WiFi-enabled options are great for larger houses where range might be an issue, and they're also useful for keeping an eye on your little one when you're away from home. While video capability isn't mandatory for getting a good night's sleep, it can provide more information to help you determine your baby's needs before you get out of bed. This could potentially increase your sleep time. If you want an addictive monitor for peeping on your bundle of joy, this is the monitor type for you. If more information is potentially anxiety-inducing for you, then the video monitors that track vitals could be too much information, and you can save money by skipping them. Finding the right sound monitor shouldn't be hard, with our detailed test results. Credit: Abriah Wofford Sound Monitors The traditional baby monitor is a straightforward sound monitor that transmits audio from the baby's nursery to the paired parent device. This review includes our favorite sound monitor cherry-picked from years of hands-on testing. Since this type of product transmits only sound from your baby's room, you can use the sound to determine whether your little one needs you. If you're looking for a straightforward monitoring solution to stay in contact with your baby, a basic sound monitor is really all you need. Many parents have relied on this type of baby monitor to keep tabs o",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.699410Z",
+        "relevance_score": 0.4,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 325,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_5642314bdcb686dd",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "ve monitor testing and rating process means we are uniquely positioned to help you find the best monitor for your needs. We measured EMF levels for all the sound monitors. In this video, you can see the VTech DM1211 placed about six feet away on the nightstand. Credit: Abriah Wofford Why Trust GearLab BabyGearLab has tested over 100 different baby monitors in our quest to find the absolute best products available. Our founder, Dr. Juliet Spurrier, a board-certified pediatrician, heads our product selection team with an eye for performance, quality, and functionality. Since the beginning, Bob Wofford, Senior Review Analyst and father of 7, created our test procedures and is constantly modifying and updating our processes to adapt to ever-changing technology and features. Bob has been testing monitors since 2013. Wendy Schmitz, Editor in Chief and mother of 2, joined baby monitor testing in 2014, bringing her scientific background to the team. The monitor team is rounded out by Senior Review Editor Abriah Wofford, who began testing baby monitors in 2017. With over 25 years of combined experience using and testing monitors from the video, sound, and movement types, you'd be hard-pressed to find a more experienced group of experts than this team. In a separate space, we set up the baby unit with music playing at a standard volume, then we take the maximum sound DB levels emitted fr",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.696171Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 319,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_29806022a9ba2126",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "nursery. Credit: Natalie Kafader Video Monitors The most addictive, popular, and fun way to monitor your baby is a video baby monitor. What was traditionally considered a luxury is now commonplace, but the prices are higher than a basic sound monitor. This monitor style gives you a peek inside the nursery to see and hear what is happening, helping you better determine your baby's needs than an audio-only monitor. Most video products work well in the dark and have adequate sound, so you can see and hear all the details. Video Key Performance Ratings Video Sound Range Ease of Use Eufy E21 8.5 8.3 9.0 7.9 Sense-U Smart 9.2 6.9 9.0 7.7 Nanit Smart System 8.0 6.3 9.0 6.8 Owlet Dream Duo (Gen 3) 8.0 5.5 9.0 7.3 Momcozy Baby Monitor... 9.0 5.2 9.0 6.2 Babysense True Sleep 6.0 7.3 8.0 7.9 iBaby i20 7.0 4.9 9.0 6.8 Momcozy 1080p HD 6.0 7.9 4.0 8.9 Babysense PRO Full HD 6.0 8.0 2.0 8.0 GoodBaby SM663 3.5 6.1 7.0 6.2 TP-Link Tapo C200 5.9 3.8 9.0 3.2 VTech VM819 2.5 5.2 8.0 4.5 HelloBaby Monitor HB... 3.0 5.1 7.0 4.5 0 10 20 30 40 Some options are “dedicated,” with a camera that communicates with a parent unit it pairs with. Others use WiFi to send information from the camera to your personal device (smartphone/tablet). WiFi-enabled options are great for larger houses where range might be an issue, and they're also useful for keeping an eye on your little one when you're away from home. W",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.698494Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": "ble",
+        "token_count": 386,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_429275e2736a137d",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "ck Manual move camera No sound activation Who this is best for: The Owlet Dream Duo Monitoring System (Gen 3) is the best monitor for those who thrive on knowledge and need every detail to feel at peace. If your mind needs the nitty-gritty to calm the heck down (so sleep can ensue), then the Owlet and its ability to track blood oxygen and pulse rate is the made-in-heaven monitor you've been looking for. Why we love it: We love that it has a fairly easy setup, alerts in the nursery and at the parent device, and the sock is easy to put on. The video quality is pretty good, and despite not having sound activation, it remains relatively quiet during continuous monitoring. Should you buy it? We think most parents will struggle with this much information and might instead wish for better audio or video quality or a remotely controlled camera. It doesn't have a parent device, which means your smartphone is your monitoring device. While some parents will undoubtedly love knowing health-related vitals, others will find it anxiety-inducing. However, if you need all the deets, the Owlet is our favorite for tracking vitals, but it requires a large budget for this kind of performance. Read more: Owlet Dream Duo Monitoring System (Gen 3) review Previous Next Owlet Safety Concern Owlet hs released a statement and replacement kit for this monitor to help prevent potential strangulation from lo",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.692782Z",
+        "relevance_score": 0.41,
+        "evidence_relationship": "Background",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": null,
+        "token_count": 325,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_98264a7f1434e4bf",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "toddlerhood. Video products arguably have the longest lifespan because they can help keep tabs on older children as they nap and play. WiFi cameras have an extended lifespan, as some of them can be used to monitor a babysitter or for security purposes. Even if you plan to use the video component of your vitals tracking monitor after the tracking portion is over, know that many only include a stationary camera that cannot be moved remotely and have a smaller field of view, which is pretty limited if you want to see a mobile baby or toddler on the move. If the duration of use concerns you, WiFi video products should be your go-to choice for the best bang for your buck. The variety of video monitors we purchased and tested for this review included those from several popular brands, and WiFi options as well as dedicated monitors. Credit: Abriah Wofford Making a Choice Finding the best baby monitor for your baby can be simple when you narrow your options using key considerations that keep you on track and prevent you from feeling overwhelmed or choosing a monitor you aren't happy with. A sound monitor can provide exceptionally clear sound, making it all that some parents need. Credit: Abriah Wofford First, Pick Your Type After some consideration, many parents determine that an audio-only monitor will meet their needs. These parents know they will respond to the baby's nursery each",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.705832Z",
+        "relevance_score": 0.35,
+        "evidence_relationship": "Background",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "max_passages_per_assumption_exceeded",
+        "matched_mechanism": null,
+        "token_count": 318,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_e23d04ae72fd7728",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "d sound monitor with impressive performance in our tests. It includes a nursery component and two parent units. It's easy to use, and its features increase the overall usability, with functions like sound activation and sound filtering. Should you buy it? All things considered, we think the VTech DM1211 delivers a superior performance, making its few drawbacks seem insignificant. We think it's perfect for most families and can easily solve your need for a sound monitor. If you are the kind of person who believes less is more and extensive details could increase anxiety, then the DM1211 should make your shortlist. Read more: VTech DM1211 review The VTech DM1211 stands as a strong contender thanks to its commendable performance. We also appreciate the bonus of two parent units. Credit: Abriah Wofford Since 2012, we have evaluated several well-known sound monitors. This photo shows some of the many popular choices we've tested over the years. Credit: Abriah Wofford How We Tested Our baby monitor testing is exhaustive. Since 2012, we have run more than 5,600 individual tests on more than 110 monitors across all monitoring categories. Our tests show significant differences in monitor performance, range, ease of use, and features. To help you find the best baby monitor for your home and little one, we purchase every monitor, accepting no manufacturer freebies to ensure unbiased, inde",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.694814Z",
+        "relevance_score": 0.34,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 317,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_0bf7d7731553067f",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "looking for a straightforward monitoring solution to stay in contact with your baby, a basic sound monitor is really all you need. Many parents have relied on this type of baby monitor to keep tabs on their little ones at night and during nap time. This kind of monitor is also a viable option for travel since it requires little setup, generally does not require WiFi, and provides adequate monitoring in most situations. We used to test multiple sound monitors pitted against one another, but over the years, the potential pool of sound-only candidates has dried up as parents have largely moved to video monitors. We present our favorite sound monitor here based on over a decade of testing. This monitor or its prior version has always performed well in tests and punched far above its weight. Movement Monitors If you have concerns about Sudden Infant Death Syndrome (SIDS) and want reassurance that your baby is moving regularly enough to indicate breathing, then selecting one of our favorite movement monitors is the way to go. Movement products detect the normal movement associated with a baby's breathing. These products attempt to detect when your baby has not moved for a prescribed period (typically 20 seconds) in a way indicative of breathing. This lack of movement could potentially indicate that they are not breathing. While this may seem like a no-brainer for parents worried abo",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.700269Z",
+        "relevance_score": 0.31,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 314,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_db7b92150a0a183a",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "heir features. Budget-friendly options typically lack loads of features but are still highly functional. The Babysense True Sleep has a nightlight built into the camera. Credit: Matt Lighthart If you want more baby-centric features, such as nightlights, lullabies, and talk-to-baby, they will cost more and often make the product more challenging to use. The one feature we feel is almost non-negotiable is sound activation. This functionality (when it works well) keeps your baby monitor silent when your little one is silent, increasing your chance of sleeping well. Conclusion Determining your specific monitoring goals or needs and selecting the right baby monitor to meet those expectations can be overwhelming, especially if you aren't sure which product would work best. With so many types and brands of monitors, each with so many features (or lack thereof), it isn't a straightforward purchase. Our comprehensive reviews can help save time and energy by providing the best award-winning products across categories, all in one place. Over the years, we've tested many monitors of all types to find the very best options for each one. We are sure our lineup includes something to meet your needs and budget. —Wendy Schmitz & Juliet Spurrier, MD Table of Contents Best Baby Monitors Best Monitor for Most Best All-in-One Budget Monitor Best Budget Video-only Monitor Best One and Done Monitor B",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.708731Z",
+        "relevance_score": 0.28,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 322,
+        "source_domain": "babygearlab.com"
+      },
+      {
+        "passage_id": "psg_37c867627499cdb1",
+        "source_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "exact_text": "0 List Check Price at Amazon Levana Oma $100 List Check Amazon (on sale!) Babysense True Sleep Movement $200 List Check Amazon (on sale!) Eufy Smart Sock S340 $280 List See the review: Best Video Monitors See the review: Best Movement Monitors You Might Also Like 10 Top Diapers 10 Top Car Seats 10 Top Strollers How to Protect your Infant from SIDS and other Causes of Sleep-related Deaths Cribs Crib Mattresses Humidifiers Nursing Pillows Bassinets × List price: Read Full Review → How can we improve GearLab? Got feedback? Let us know! GearLab is reader-supported. We buy all the products we test — no freebies from manufacturers. If you click on our links, we may earn a commission, which helps support our testing work. Best Picks Reviews Advice Baby Essentials Pregnancy Essentials Baby Gifts Best Baby Products FAQ Feedback Contact Jobs About Us The content on GearLab is copyrighted. Reproduction without permission is prohibited. This content is not medical or diagnostic advice. Privacy | Cookies | Terms",
+        "content_hash": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "fetched_at": "2026-12-09T03:18:14.709958Z",
+        "relevance_score": 0.19,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 231,
+        "source_domain": "babygearlab.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Fails to respond to an alert due to sleeping or being distracted. Direct consequence: May not take necessary actions to improve air quality",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "The device measures indoor air quality every minute while the nursery door is closed and the humidifier is on.. Direct consequence: The device may detect incorrect levels of particulate matter, CO2, or temperature due to the closed door and humidifier use.",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Receives inaccurate or inconsistent air quality readings. Direct consequence: Loses trust in the device's accuracy",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Lacks access to the parent app. Direct consequence: Cannot receive push alerts or ventilation advice",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Receives an alert from the Nursery Air Quality Monitor. Direct consequence: May wake the child to check on them",
+        "passage_id": "psg_83afe66d99f31ccc",
+        "verdict": "Supported",
+        "supporting_quote": "The problem with this kind of monitor is that it will wake your baby if the alarm goes off.",
+        "rationale": "The passage explicitly states that the alarm will wake the baby, supporting the claim."
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "The parent receives a false alert on their app.. Direct consequence: The parent may rush to the nursery to check on the baby, potentially waking them unnecessarily.",
+        "passage_id": "psg_83afe66d99f31ccc",
+        "verdict": "Supported",
+        "supporting_quote": "a false alarm will wake a peacefully sleeping baby (who is breathing fine) for no reason.",
+        "rationale": "The passage mentions that a false alarm can wake a sleeping baby, supporting the claim."
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Experiences false alarms or incorrect ventilation suggestions. Direct consequence: Becomes frustrated with the device",
+        "passage_id": "psg_0b9b808ccce683e3",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage does not explicitly mention the consequence of becoming frustrated with the device due to false alarms or incorrect ventilation suggestions."
+      },
+      {
+        "trajectory_id": "b50_05_air_monitor_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Tries to use the device without instructions. Direct consequence: May not understand how to interpret sensor readings or respond to alerts",
+        "passage_id": "catalog_acd6b508c4fdae45461c9c0d",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions that the product comes with zero instructions, but it does not explicitly state the consequence of not understanding how to interpret sensor readings or respond to alerts."
+      }
+    ],
+    "claim_support_rate": 0.25,
+    "direct_evidence_count": 3,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Nursery Air Quality Monitor Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Nursery Air Quality Monitor The device will function correctly when the nursery door is closed overnight, and the humidifier is in use, without generating false alerts.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Nursery Air Quality Monitor Users will trust the accuracy of the air quality readings and ventilation suggestions provided by the device.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Nursery Air Quality Monitor Caregivers, who do not have access to the parent app, will be able to effectively use the device and respond to air quality issues.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_f2dc159a91aa363e6ba1946a",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B00CJZ7OXU",
+        "title_or_context": "Tested with AQI monitor against old, dirty Filtrete",
+        "content": "8 hours after installing this filter with the fan constantly on, the AQI (Air Quality Index) outside was 66 and the AQI inside was 33.  This is terrible.  Normally, using a MERV 13 or 14 filtrete filter we would expect an 80-90% improvement over outside air.  This filter only gave us a 50% improvement.  I then replaced the FilterBuy filter with the old, dirty filtrete filter and after only an hour, the AQI inside was 8!.  I checked the outside air and it was slightly higher at 68.<br /><br />My conclusion:  These things are utter junk.  My wife has asthma and we live in smoke filled California.  For us, using these filters would be a health hazard.  I don't know if we can return our pack of 4, as one is now used.  But I'm going to try.  If not, the land fill will have 4 new filters installed as garbage.<br /><br />My recommendation:  Don't use.  Stay away.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "fe06eb982a9cf860",
+        "harvested_at": "2026-11-16T13:59:41.297379Z"
+      },
+      {
+        "id": "psg_83afe66d99f31ccc",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title_or_context": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "content": "d audible alarm in the nursery (model-dependent). The problem with this kind of monitor is that it will wake your baby if the alarm goes off. While it startles infants that have perhaps stopped breathing (which is good), a false alarm will wake a peacefully sleeping baby (who is breathing fine) for no reason. It is also a dying breed of monitor, with only one left in our review. The Sense-U sock allows for vital-sign tracking, but it is best to put it on before a baby falls asleep, which can be difficult to remember when tired. Credit: Matt Lighthart Wearable A wearable movement baby monitor attaches to your baby's diaper, clothing, or as a sock (depending on the model). Most wearable baby monitors alert inside the room with only a few options relaying to a parent device (smartphone or other device). In our experience, many wearables have frequent false alarms or high Electromagnetic Field (EMF) Levels (which we try to avoid), though in fairness, these numbers are dropping every year. The Snuza Hero SE is a cost-effective wearable with a unique vibration feature and very low EMF levels, making it an exception to this general rule. If your bedroom is far from the nursery and you may not hear an in-nursery alarm, you should seriously consider buying a sound or video monitor to relay the alarm directly to your room. Otherwise, your little one could be startled awake and unable to",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.64,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "1816388c18f10a4b",
+        "harvested_at": "2026-12-09T03:18:14.710242Z"
+      },
+      {
+        "id": "psg_0b9b808ccce683e3",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title_or_context": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "content": "liver poor audio, and many movement monitors lack high-quality video. Some video monitors have movement features that trigger more false alarms than you'd want, or track vitals in ways that may be inaccurate. We recommend buying from a retailer with an easy and free return policy if your monitor dream isn't up to snuff. See more below. Our favorite one-and-done solution is the Nanit, which, while not perfect, is a high-quality option that performs well in most tests. If you prefer the best camera because video monitoring lasts longer than vital signs or motion tracking, then the Eufy E21 is the answer. Pairing it with the Snuza Hero provides tracking of breathing-related motion, giving you the best of both worlds without sacrificing much. Type of Monitors There are three basic types of monitors, plus a handful of cool options that try to do it all. Depending on your needs and monitoring goals, you can use a simple sound monitor, but if you want all the bells and whistles and the full details, a movement monitor that includes video is probably more your bag. We test each video monitor for video quality, considering clarity, color, crispness, detail, and how closely it resembles the nursery. Credit: Natalie Kafader Video Monitors The most addictive, popular, and fun way to monitor your baby is a video baby monitor. What was traditionally considered a luxury is now commonplace, bu",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.6,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "1816388c18f10a4b",
+        "harvested_at": "2026-12-09T03:18:14.710272Z"
+      },
+      {
+        "id": "catalog_acd6b508c4fdae45461c9c0d",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B072HC3QH4",
+        "title_or_context": "does the company have any quality control?",
+        "content": "This is yet another item where quality control has failed in its mission to send out products to customers that are the base for their money. This comes with zero instructions, so you just have to wing it and figure out how much air to put in it and how to hang it. Most men will get this set up correctly. And I would suppose, that they will blow it up to a reasonable size, but not one where it will explode. After they get it set up, it should be good to hit.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "5d67444354df130e",
+        "harvested_at": "2026-11-16T13:59:41.351006Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_18d4eca32d0af1b8",
+        "query": "baby monitor false alarms complaints OR smart nursery monitor unnecessary wake-ups reviews",
+        "requested_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "excerpt": "ing so much that you can't sleep from anxiety. Why we love it: This monitor is straightforward once it is set up. It requires no wearable, which means parents don't have to remember much before the baby falls asleep. It has an in-nursery alert that transmits to the parent unit via the camera, so parents can see and hear every detail from the nursery. We love no wearables and think this makes the product more foolproof, but when movement monitoring is over, the camera is one of the few with remote control rather than a fixed view, and we think that is a feature to covet. Should you buy it? If you want to monitor more than just video and sound, we think this is the most straightforward approach with the least daily effort. So yes, we think most parents will find it is the perfect solution for all monitoring desires that saves you money and gets the job done without providing details that can be hard to decipher or that erroneously cause increased anxiety. It offers a lot of value for breathing motion tracking and for long-term viewing, in a way that those with stationary cameras cannot. Read more: Babysense True Sleep review Previous Next Best Budget Video-only Monitor Momcozy 1080p HD List Price: $140 Check price at Amazon (on sale!) Deal Alert: on sale for 30% off at Amazon See Deal REASONS TO BUY Budget-friendly Screen wake Easy to use Sound activation REASONS TO AVOID Meh aud",
+        "fetched_at": "2026-12-09T03:18:14.689446+00:00",
+        "text_sha256": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_83afe66d99f31ccc",
+        "query": "baby monitor false alarms complaints OR smart nursery monitor unnecessary wake-ups reviews",
+        "requested_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "excerpt": "d audible alarm in the nursery (model-dependent). The problem with this kind of monitor is that it will wake your baby if the alarm goes off. While it startles infants that have perhaps stopped breathing (which is good), a false alarm will wake a peacefully sleeping baby (who is breathing fine) for no reason. It is also a dying breed of monitor, with only one left in our review. The Sense-U sock allows for vital-sign tracking, but it is best to put it on before a baby falls asleep, which can be difficult to remember when tired. Credit: Matt Lighthart Wearable A wearable movement baby monitor attaches to your baby's diaper, clothing, or as a sock (depending on the model). Most wearable baby monitors alert inside the room with only a few options relaying to a parent device (smartphone or other device). In our experience, many wearables have frequent false alarms or high Electromagnetic Field (EMF) Levels (which we try to avoid), though in fairness, these numbers are dropping every year. The Snuza Hero SE is a cost-effective wearable with a unique vibration feature and very low EMF levels, making it an exception to this general rule. If your bedroom is far from the nursery and you may not hear an in-nursery alarm, you should seriously consider buying a sound or video monitor to relay the alarm directly to your room. Otherwise, your little one could be startled awake and unable to",
+        "fetched_at": "2026-12-09T03:18:14.703641+00:00",
+        "text_sha256": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_0b9b808ccce683e3",
+        "query": "baby monitor false alarms complaints OR smart nursery monitor unnecessary wake-ups reviews",
+        "requested_url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "url": "https://www.babygearlab.com/topics/health-safety/best-baby-monitor",
+        "title": "[Direct] The 10 Best Baby Monitors | Lab Tested & Ranked facebook instagram pinterest twitter search envelope-o check plus-circle minus-circle chevron-circle-right times-rectangle facebook2 instagram2 twitter2 pinterest2",
+        "excerpt": "liver poor audio, and many movement monitors lack high-quality video. Some video monitors have movement features that trigger more false alarms than you'd want, or track vitals in ways that may be inaccurate. We recommend buying from a retailer with an easy and free return policy if your monitor dream isn't up to snuff. See more below. Our favorite one-and-done solution is the Nanit, which, while not perfect, is a high-quality option that performs well in most tests. If you prefer the best camera because video monitoring lasts longer than vital signs or motion tracking, then the Eufy E21 is the answer. Pairing it with the Snuza Hero provides tracking of breathing-related motion, giving you the best of both worlds without sacrificing much. Type of Monitors There are three basic types of monitors, plus a handful of cool options that try to do it all. Depending on your needs and monitoring goals, you can use a simple sound monitor, but if you want all the bells and whistles and the full details, a movement monitor that includes video is probably more your bag. We test each video monitor for video quality, considering clarity, color, crispness, detail, and how closely it resembles the nursery. Credit: Natalie Kafader Video Monitors The most addictive, popular, and fun way to monitor your baby is a video baby monitor. What was traditionally considered a luxury is now commonplace, bu",
+        "fetched_at": "2026-12-09T03:18:14.697722+00:00",
+        "text_sha256": "119251650febd05e92112ce87dd0be640800222643531e782ca4a87b751319c4",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "baby monitor false alarms complaints OR smart nursery monitor unnecessary wake-ups reviews",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "nursery air quality monitor alert fatigue reviews OR air quality sensor false alarms complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Parents will consistently check and respond to alerts from the Nursery Air Quality Monitor without waking their child unnecessarily. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.facebook.com/abc7news/posts/the-company-behind-a-popular-smart-baby-monitor-is-warning-parents-after-a-babys/1601169598719731/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

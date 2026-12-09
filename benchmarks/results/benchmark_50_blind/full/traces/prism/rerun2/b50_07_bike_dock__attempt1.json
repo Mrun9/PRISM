@@ -1,0 +1,1253 @@
+{
+  "product_id": "b50_07_bike_dock",
+  "product_name": "Bike-Share Dock Map",
+  "started_at": "2026-12-09T03:21:00.215334+00:00",
+  "completed_at": "2026-12-09T03:22:09.334217+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "pipeline": "benchmarks.run_benchmark_50.run_prism_research_run",
+    "model": "llama-3.3-70b-instruct",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1",
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot per product",
+    "run_budget": "RunBudget defaults"
+  },
+  "duration_seconds": 68.80000400543213,
+  "web_search_queries": [
+    {
+      "query": "public transit app complaints real-time updates failures",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "The cellular gateway will consistently provide real-time updates of station status. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "bike-share system real-time update failures cellular gateway issues",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "pool_queries": [
+    {
+      "query": "Bike-Share Dock Map The cellular gateway will consistently provide real-time updates of station status.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Bike-Share Dock Map Commuters will consistently check the app before walking to a station.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Bike-Share Dock Map Commuters will be able to easily navigate the app and understand the station status information.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Bike-Share Dock Map Commuters will trust the live updates of bike and dock availability.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    }
+  ],
+  "web_source_urls": [],
+  "web_source_count": 0,
+  "token_usage": {
+    "prompt_tokens": 10721,
+    "completion_tokens": 10500,
+    "total_tokens": 21221,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_07_bike_dock\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike\",\n      \"trigger\": \"Validate: The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike\",\n      \"mechanism\": \"Under the supplied scenario \\\"The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike\\\", how many of 10 completed controlled trials exhibit \\\"Wasted time and effort due to incorrect station status\\\" when testing the assumption \\\"The cellular gateway will consistently provide real-time updates of station status.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike\\\", how many of 10 completed controlled trials exhibit \\\"Wasted time and effort due to incorrect station status\\\" when testing the assumption \\\"The cellular gateway will consistently provide real-time updates of station status.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The cellular gateway will consistently provide real-time updates of station status.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Cellular gateway; event: Failure to update station status in real-time; observe: Inaccurate information on the Bike-Share Dock Map app. 2. Actor: Commuters; event: Relying on inaccurate information from the app; observe: Wasted time and effort due to incorrect station status. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Wasted time and effort due to incorrect station status\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.\",\n      \"trigger\": \"Validate: Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the app's reliability\\\" when testing the assumption \\\"Commuters will consistently check the app before walking to a station.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the app's reliability\\\" when testing the assumption \\\"Commuters will consistently check the app before walking to a station.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Commuters will consistently check the app before walking to a station.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Commuter; event: Fails to check the app before walking to a station; observe: Arrives at a station with no available bikes or docks. 2. Actor: Commuter; event: Experiences repeated instances of unavailable bikes or docks; observe: Loss of trust in the app's reliability. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Loss of trust in the app's reliability\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.\",\n      \"trigger\": \"Validate: Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.\\\", how many of 10 completed controlled trials exhibit \\\"Commuter encounters difficulties in navigating the app or understanding the information presented\\\" when testing the assumption \\\"Commuters will be able to easily navigate the app and understand the station status information.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.\\\", how many of 10 completed controlled trials exhibit \\\"Commuter encounters difficulties in navigating the app or understanding the information presented\\\" when testing the assumption \\\"Commuters will be able to easily navigate the app and understand the station status information.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Commuters will be able to easily navigate the app and understand the station status information.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Commuter; event: Commuter opens the app and is presented with unfamiliar or complex information; observe: Commuter becomes confused or overwhelmed. 2. Actor: Commuter; event: Commuter attempts to use the app to find station status information; observe: Commuter encounters difficulties in navigating the app or understanding the information presented. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Commuter encounters difficulties in navigating the app or understanding the information presented\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in update\",\n      \"trigger\": \"Validate: Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in update\",\n      \"mechanism\": \"Under the supplied scenario \\\"Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in update\\\", how many of 10 completed controlled trials exhibit \\\"Decides to use alternative methods for checking bike and dock availability\\\" when testing the assumption \\\"Commuters will trust the live updates of bike and dock availability.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in update\\\", how many of 10 completed controlled trials exhibit \\\"Decides to use alternative methods for checking bike and dock availability\\\" when testing the assumption \\\"Commuters will trust the live updates of bike and dock availability.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Commuters will trust the live updates of bike and dock availability.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Commuter; event: Checks the Bike-Share Dock Map app for live updates; observe: Finds inaccurate or outdated information. 2. Actor: Commuter; event: Experiences repeated instances of inaccurate or outdated information; observe: Decides to use alternative methods for checking bike and dock availability. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Decides to use alternative methods for checking bike and dock availability\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Validate: Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrus\",\n      \"trigger\": \"Validate: Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrus\",\n      \"mechanism\": \"Under the supplied scenario \\\"Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrus\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the app\\\" when testing the assumption \\\"Commuters will trust the live updates of bike and dock availability.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrus\\\", how many of 10 completed controlled trials exhibit \\\"Loss of trust in the app\\\" when testing the assumption \\\"Commuters will trust the live updates of bike and dock availability.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Commuters will trust the live updates of bike and dock availability.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Cellular gateway; event: Experiences technical difficulties or outages; observe: Delays or inaccuracies in live updates. 2. Actor: Commuter; event: Experiences repeated instances of delayed or inaccurate updates; observe: Loss of trust in the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Loss of trust in the app\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_07_bike_dock_e4f7e269_h_3",
+        "product_id": "b50_07_bike_dock",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The cellular gateway will consistently provide real-time updates of station status.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_07_bike_dock_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_07_bike_dock_e4f7e269_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_07_bike_dock_e4f7e269_h_1",
+        "product_id": "b50_07_bike_dock",
+        "category": "USER_BEHAVIOR",
+        "statement": "Commuters will consistently check the app before walking to a station.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_07_bike_dock_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_07_bike_dock_e4f7e269_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_07_bike_dock_e4f7e269_h_4",
+        "product_id": "b50_07_bike_dock",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Commuters will be able to easily navigate the app and understand the station status information.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_07_bike_dock_feature_1",
+          "b50_07_bike_dock_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_07_bike_dock_e4f7e269_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_07_bike_dock_e4f7e269_h_2",
+        "product_id": "b50_07_bike_dock",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Commuters will trust the live updates of bike and dock availability.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_07_bike_dock_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_07_bike_dock_e4f7e269_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike-Share Dock Map app.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Cellular gateway",
+            "event": "Failure to update station status in real-time",
+            "consequence": "Inaccurate information on the Bike-Share Dock Map app",
+            "impact": "Commuters may arrive at a station to find no available bikes or docks, leading to frustration and potential churn.",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Commuters",
+            "event": "Relying on inaccurate information from the app",
+            "consequence": "Wasted time and effort due to incorrect station status",
+            "impact": "Decreased trust in the app and potential loss of users.",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_bc38edd30e8ee9ad7b305c0c"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Commuter",
+            "event": "Fails to check the app before walking to a station",
+            "consequence": "Arrives at a station with no available bikes or docks",
+            "impact": "Frustration and potential disuse of the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Commuter",
+            "event": "Experiences repeated instances of unavailable bikes or docks",
+            "consequence": "Loss of trust in the app's reliability",
+            "impact": "Decreased usage and potential abandonment of the app",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_bc38edd30e8ee9ad7b305c0c"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Commuter",
+            "event": "Commuter opens the app and is presented with unfamiliar or complex information",
+            "consequence": "Commuter becomes confused or overwhelmed",
+            "impact": "Commuter is less likely to use the app effectively",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Commuter",
+            "event": "Commuter attempts to use the app to find station status information",
+            "consequence": "Commuter encounters difficulties in navigating the app or understanding the information presented",
+            "impact": "Commuter experiences frustration and disappointment",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_bc38edd30e8ee9ad7b305c0c"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in updates.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Commuter",
+            "event": "Checks the Bike-Share Dock Map app for live updates",
+            "consequence": "Finds inaccurate or outdated information",
+            "impact": "Loss of trust in the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Commuter",
+            "event": "Experiences repeated instances of inaccurate or outdated information",
+            "consequence": "Decides to use alternative methods for checking bike and dock availability",
+            "impact": "Decreased usage of the app",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_6293829b034d70175ab8a6fe"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrust.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Cellular gateway",
+            "event": "Experiences technical difficulties or outages",
+            "consequence": "Delays or inaccuracies in live updates",
+            "impact": "Commuter distrust and decreased app usage",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Commuter",
+            "event": "Experiences repeated instances of delayed or inaccurate updates",
+            "consequence": "Loss of trust in the app",
+            "impact": "Decreased usage of the app",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "TRUST_EROSION"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_07_bike_dock_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_3",
+        "title": "The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Failure to update station status in real-time",
+            "actor": "Cellular gateway",
+            "direct_consequence": "Inaccurate information on the Bike-Share Dock Map app",
+            "emotional_or_friction_impact": "Commuters may arrive at a station to find no available bikes or docks, leading to frustration and potential churn.",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Relying on inaccurate information from the app",
+            "actor": "Commuters",
+            "direct_consequence": "Wasted time and effort due to incorrect station status",
+            "emotional_or_friction_impact": "Decreased trust in the app and potential loss of users.",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7455,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_bc38edd30e8ee9ad7b305c0c"
+        ]
+      },
+      {
+        "id": "b50_07_bike_dock_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_1",
+        "title": "Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to check the app before walking to a station",
+            "actor": "Commuter",
+            "direct_consequence": "Arrives at a station with no available bikes or docks",
+            "emotional_or_friction_impact": "Frustration and potential disuse of the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences repeated instances of unavailable bikes or docks",
+            "actor": "Commuter",
+            "direct_consequence": "Loss of trust in the app's reliability",
+            "emotional_or_friction_impact": "Decreased usage and potential abandonment of the app",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.756,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_bc38edd30e8ee9ad7b305c0c"
+        ]
+      },
+      {
+        "id": "b50_07_bike_dock_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_4",
+        "title": "Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Commuter opens the app and is presented with unfamiliar or complex information",
+            "actor": "Commuter",
+            "direct_consequence": "Commuter becomes confused or overwhelmed",
+            "emotional_or_friction_impact": "Commuter is less likely to use the app effectively",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Commuter attempts to use the app to find station status information",
+            "actor": "Commuter",
+            "direct_consequence": "Commuter encounters difficulties in navigating the app or understanding the information presented",
+            "emotional_or_friction_impact": "Commuter experiences frustration and disappointment",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7195,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_bc38edd30e8ee9ad7b305c0c"
+        ]
+      },
+      {
+        "id": "b50_07_bike_dock_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_2",
+        "title": "Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in update",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Checks the Bike-Share Dock Map app for live updates",
+            "actor": "Commuter",
+            "direct_consequence": "Finds inaccurate or outdated information",
+            "emotional_or_friction_impact": "Loss of trust in the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences repeated instances of inaccurate or outdated information",
+            "actor": "Commuter",
+            "direct_consequence": "Decides to use alternative methods for checking bike and dock availability",
+            "emotional_or_friction_impact": "Decreased usage of the app",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.7955,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_6293829b034d70175ab8a6fe"
+        ]
+      },
+      {
+        "id": "b50_07_bike_dock_prism_trajectory_5",
+        "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_2",
+        "title": "Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrus",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Experiences technical difficulties or outages",
+            "actor": "Cellular gateway",
+            "direct_consequence": "Delays or inaccuracies in live updates",
+            "emotional_or_friction_impact": "Commuter distrust and decreased app usage",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences repeated instances of delayed or inaccurate updates",
+            "actor": "Commuter",
+            "direct_consequence": "Loss of trust in the app",
+            "emotional_or_friction_impact": "Decreased usage of the app",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.7955,
+        "plausibility_score": 0.3625,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_07_bike_dock_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_bc38edd30e8ee9ad7b305c0c",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B00LL6B30I",
+              "title_or_context": "Will not look like new for long, and was difficult to dock, even with bottom piece removed.",
+              "content": "I loved this case for the first day I had it.  Then I noticed that it easily picks up dirt and color from everything.  It also scratches VERY easily revealing the white behind the paint.  If you drop it, it will leave a knick, since the material is very malleable.  I have a tempered screen glass protector on my phone, and the &#34;lip&#34; is not raised enough to prevent the glass from surfaces when using face down.  I dropped my phone twice and both times the tempered glass cracked.  I am disappointed because the case is very aesthetically appealing to the eye, with it's sleek design and fun color palette, but not after using it for more than one day.  Also, I recently purchased a Belkin charging dock, and it would not charge on the dock with the case on, which should have been no problem, with the removable bottom piece.  Except for when I took that off, there is the soft inner liner that also prevented the connection, so I had to take that off too.  Too much trouble to do every time I want to dock it.  I hope to see a future product with a liner built into each piece of the case, for easy docking, as well as a tougher outer casing so every bump doesn't damage the case and take the paint off.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "22b32b449aeef343",
+              "harvested_at": "2026-11-16T13:59:41.278047Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_bc38edd30e8ee9ad7b305c0c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_1",
+            "detail": "Unknown: Failure to update station status in real-time. Direct consequence: Inaccurate information on the Bike-Share Dock Map app; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_1",
+            "detail": "Unknown: Relying on inaccurate information from the app. Direct consequence: Wasted time and effort due to incorrect station status; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_07_bike_dock_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_bc38edd30e8ee9ad7b305c0c",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B00LL6B30I",
+              "title_or_context": "Will not look like new for long, and was difficult to dock, even with bottom piece removed.",
+              "content": "I loved this case for the first day I had it.  Then I noticed that it easily picks up dirt and color from everything.  It also scratches VERY easily revealing the white behind the paint.  If you drop it, it will leave a knick, since the material is very malleable.  I have a tempered screen glass protector on my phone, and the &#34;lip&#34; is not raised enough to prevent the glass from surfaces when using face down.  I dropped my phone twice and both times the tempered glass cracked.  I am disappointed because the case is very aesthetically appealing to the eye, with it's sleek design and fun color palette, but not after using it for more than one day.  Also, I recently purchased a Belkin charging dock, and it would not charge on the dock with the case on, which should have been no problem, with the removable bottom piece.  Except for when I took that off, there is the soft inner liner that also prevented the connection, so I had to take that off too.  Too much trouble to do every time I want to dock it.  I hope to see a future product with a liner built into each piece of the case, for easy docking, as well as a tougher outer casing so every bump doesn't damage the case and take the paint off.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "22b32b449aeef343",
+              "harvested_at": "2026-11-16T13:59:41.278047Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_bc38edd30e8ee9ad7b305c0c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_2",
+            "detail": "Unknown: Fails to check the app before walking to a station. Direct consequence: Arrives at a station with no available bikes or docks; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_2",
+            "detail": "Unknown: Experiences repeated instances of unavailable bikes or docks. Direct consequence: Loss of trust in the app's reliability; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_07_bike_dock_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_bc38edd30e8ee9ad7b305c0c",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B00LL6B30I",
+              "title_or_context": "Will not look like new for long, and was difficult to dock, even with bottom piece removed.",
+              "content": "I loved this case for the first day I had it.  Then I noticed that it easily picks up dirt and color from everything.  It also scratches VERY easily revealing the white behind the paint.  If you drop it, it will leave a knick, since the material is very malleable.  I have a tempered screen glass protector on my phone, and the &#34;lip&#34; is not raised enough to prevent the glass from surfaces when using face down.  I dropped my phone twice and both times the tempered glass cracked.  I am disappointed because the case is very aesthetically appealing to the eye, with it's sleek design and fun color palette, but not after using it for more than one day.  Also, I recently purchased a Belkin charging dock, and it would not charge on the dock with the case on, which should have been no problem, with the removable bottom piece.  Except for when I took that off, there is the soft inner liner that also prevented the connection, so I had to take that off too.  Too much trouble to do every time I want to dock it.  I hope to see a future product with a liner built into each piece of the case, for easy docking, as well as a tougher outer casing so every bump doesn't damage the case and take the paint off.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "22b32b449aeef343",
+              "harvested_at": "2026-11-16T13:59:41.278047Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_bc38edd30e8ee9ad7b305c0c"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_3",
+            "detail": "Unknown: Commuter opens the app and is presented with unfamiliar or complex information. Direct consequence: Commuter becomes confused or overwhelmed; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_3",
+            "detail": "Unknown: Commuter attempts to use the app to find station status information. Direct consequence: Commuter encounters difficulties in navigating the app or understanding the information presented; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_07_bike_dock_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_6293829b034d70175ab8a6fe",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/rwgmobile.wales",
+              "title_or_context": "Trustpilot (RWG Mobile): One of the precious few MVNO's left offering true PAYG without a monthly outlay!",
+              "content": "One of the precious few MVNO's left offering true PAYG without a monthly outlay! Update 07 Jun 2023 - Sim has been operating fuss free so far. Still hoping for some news soon that RWG SIMs will handle VOWiFi.  Keep me posted guys at RWG. I am seeing many complaints of inadequate customer service availability of late. Is it possible that the company isn't growing its team as fast as its customer base?The offer I accepted is no longer available. However there are plenty others starting at just £20/year for low users.Update 27 Oct - I will concede to RWG support's claim that my update processed fairly, as I cannot prove that there wasn't a network signal or device issue (something that has always worked seamlessly with a new SIM from Lebara...followed up by a reassuring Txt Msg ). One good point worth a star-boost; RWG support were polite communicative and without delay. I shall continue to assess and edit as I gain my experiences with this very niche set-up. Update 23.00 26 Oct 2022 - A second star docked due to a less than impressive 12 hour-and-counting delay. Unable to use SIM yet. Update noon 26 Oct 2022 - I have docked one star for their rather slow response to online top-ups. Hope they get faster as they mature as a service provider.RWG appears to offer some excellent value for money packages as of Oct 2022 and I have obtained one of their SIMs (with a rolling free 50mins/txt) to use in a back-up basic non-smartphone which I keep for emergencies or in case I can't get a signal on my smart phone (Vodafone MVNO).I would like a second RWG SIM for my dual-SIM smartphone but have very poor signal around home and require WIFI calling. RWG don't offer this at present. I read somewhere that they were planning to introduce this later this year, and when it becomes available I will review and decide.Update 03 Dec 2023 - I note that RWG had boasted they were \"...first to deliver an all-Wales mobile network with WiFi calling..\" on one of their still-viewable web pages (search for: RWG WiFi)I find no evidence today that WiFi calls are available with their current SIM cards. Please prove me wrong RWG and I might shine praise where it is due, rather than continue to challenge you to step up!",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "5b03580a1f629767",
+              "harvested_at": "2026-11-16T14:01:48.905770Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_6293829b034d70175ab8a6fe"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_4",
+            "detail": "Unknown: Checks the Bike-Share Dock Map app for live updates. Direct consequence: Finds inaccurate or outdated information; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_4",
+            "detail": "Unknown: Experiences repeated instances of inaccurate or outdated information. Direct consequence: Decides to use alternative methods for checking bike and dock availability; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_5",
+        "assessment": {
+          "subject_id": "b50_07_bike_dock_prism_trajectory_5",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_5",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_5",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_5",
+            "detail": "Unknown: Experiences technical difficulties or outages. Direct consequence: Delays or inaccuracies in live updates; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_07_bike_dock_prism_trajectory_5",
+            "detail": "Unknown: Experiences repeated instances of delayed or inaccurate updates. Direct consequence: Loss of trust in the app; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "HTTPStatusError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      },
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 7,
+      "retry_attempts": 0,
+      "prompt_tokens": 10721,
+      "completion_tokens": 10500,
+      "evidence_tokens": 1545,
+      "cumulative_evidence_tokens": 1545,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 55.62,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_07_bike_dock",
+      "product_name": "Bike-Share Dock Map",
+      "generated_at": "2026-12-09T03:22:09.321979Z",
+      "executive_summary": "4 assumptions supplied; 5 unique scenario hypotheses from 5 explored branches. 0/5 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_07_bike_dock_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Failure to update station status in real-time. Direct consequence: Inaccurate information on the Bike-Share Dock Map app; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Relying on inaccurate information from the app. Direct consequence: Wasted time and effort due to incorrect station status; Cited passage not supplied or step uncited\nb50_07_bike_dock_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to check the app before walking to a station. Direct consequence: Arrives at a station with no available bikes or docks; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences repeated instances of unavailable bikes or docks. Direct consequence: Loss of trust in the app's reliability; Cited passage not supplied or step uncited\nb50_07_bike_dock_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Commuter opens the app and is presented with unfamiliar or complex information. Direct consequence: Commuter becomes confused or overwhelmed; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Commuter attempts to use the app to find station status information. Direct consequence: Commuter encounters difficulties in navigating the app or understanding the information presented; Cited passage not supplied or step uncited\nb50_07_bike_dock_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Checks the Bike-Share Dock Map app for live updates. Direct consequence: Finds inaccurate or outdated information; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences repeated instances of inaccurate or outdated information. Direct consequence: Decides to use alternative methods for checking bike and dock availability; Cited passage not supplied or step uncited\nb50_07_bike_dock_prism_trajectory_5: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Experiences technical difficulties or outages. Direct consequence: Delays or inaccuracies in live updates; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences repeated instances of delayed or inaccurate updates. Direct consequence: Loss of trust in the app; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: A source or service rejected the request. Skipped unavailable evidence; no citation or verification was fabricated.\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_07_bike_dock_e4f7e269_h_3",
+          "product_id": "b50_07_bike_dock",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The cellular gateway will consistently provide real-time updates of station status.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_07_bike_dock_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_07_bike_dock_e4f7e269_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_07_bike_dock_e4f7e269_h_1",
+          "product_id": "b50_07_bike_dock",
+          "category": "USER_BEHAVIOR",
+          "statement": "Commuters will consistently check the app before walking to a station.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_07_bike_dock_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_07_bike_dock_e4f7e269_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_07_bike_dock_e4f7e269_h_4",
+          "product_id": "b50_07_bike_dock",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Commuters will be able to easily navigate the app and understand the station status information.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_07_bike_dock_feature_1",
+            "b50_07_bike_dock_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_07_bike_dock_e4f7e269_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_07_bike_dock_e4f7e269_h_2",
+          "product_id": "b50_07_bike_dock",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Commuters will trust the live updates of bike and dock availability.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_07_bike_dock_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_07_bike_dock_e4f7e269_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_6293829b034d70175ab8a6fe",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/rwgmobile.wales",
+          "title_or_context": "Trustpilot (RWG Mobile): One of the precious few MVNO's left offering true PAYG without a monthly outlay!",
+          "content": "One of the precious few MVNO's left offering true PAYG without a monthly outlay! Update 07 Jun 2023 - Sim has been operating fuss free so far. Still hoping for some news soon that RWG SIMs will handle VOWiFi.  Keep me posted guys at RWG. I am seeing many complaints of inadequate customer service availability of late. Is it possible that the company isn't growing its team as fast as its customer base?The offer I accepted is no longer available. However there are plenty others starting at just £20/year for low users.Update 27 Oct - I will concede to RWG support's claim that my update processed fairly, as I cannot prove that there wasn't a network signal or device issue (something that has always worked seamlessly with a new SIM from Lebara...followed up by a reassuring Txt Msg ). One good point worth a star-boost; RWG support were polite communicative and without delay. I shall continue to assess and edit as I gain my experiences with this very niche set-up. Update 23.00 26 Oct 2022 - A second star docked due to a less than impressive 12 hour-and-counting delay. Unable to use SIM yet. Update noon 26 Oct 2022 - I have docked one star for their rather slow response to online top-ups. Hope they get faster as they mature as a service provider.RWG appears to offer some excellent value for money packages as of Oct 2022 and I have obtained one of their SIMs (with a rolling free 50mins/txt) to use in a back-up basic non-smartphone which I keep for emergencies or in case I can't get a signal on my smart phone (Vodafone MVNO).I would like a second RWG SIM for my dual-SIM smartphone but have very poor signal around home and require WIFI calling. RWG don't offer this at present. I read somewhere that they were planning to introduce this later this year, and when it becomes available I will review and decide.Update 03 Dec 2023 - I note that RWG had boasted they were \"...first to deliver an all-Wales mobile network with WiFi calling..\" on one of their still-viewable web pages (search for: RWG WiFi)I find no evidence today that WiFi calls are available with their current SIM cards. Please prove me wrong RWG and I might shine praise where it is due, rather than continue to challenge you to step up!",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "5b03580a1f629767",
+          "harvested_at": "2026-11-16T14:01:48.905770Z"
+        },
+        {
+          "id": "catalog_bc38edd30e8ee9ad7b305c0c",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B00LL6B30I",
+          "title_or_context": "Will not look like new for long, and was difficult to dock, even with bottom piece removed.",
+          "content": "I loved this case for the first day I had it.  Then I noticed that it easily picks up dirt and color from everything.  It also scratches VERY easily revealing the white behind the paint.  If you drop it, it will leave a knick, since the material is very malleable.  I have a tempered screen glass protector on my phone, and the &#34;lip&#34; is not raised enough to prevent the glass from surfaces when using face down.  I dropped my phone twice and both times the tempered glass cracked.  I am disappointed because the case is very aesthetically appealing to the eye, with it's sleek design and fun color palette, but not after using it for more than one day.  Also, I recently purchased a Belkin charging dock, and it would not charge on the dock with the case on, which should have been no problem, with the removable bottom piece.  Except for when I took that off, there is the soft inner liner that also prevented the connection, so I had to take that off too.  Too much trouble to do every time I want to dock it.  I hope to see a future product with a liner built into each piece of the case, for easy docking, as well as a tougher outer casing so every bump doesn't damage the case and take the paint off.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "22b32b449aeef343",
+          "harvested_at": "2026-11-16T13:59:41.278047Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_07_bike_dock_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_3",
+          "title": "The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Failure to update station status in real-time",
+              "actor": "Cellular gateway",
+              "direct_consequence": "Inaccurate information on the Bike-Share Dock Map app",
+              "emotional_or_friction_impact": "Commuters may arrive at a station to find no available bikes or docks, leading to frustration and potential churn.",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Relying on inaccurate information from the app",
+              "actor": "Commuters",
+              "direct_consequence": "Wasted time and effort due to incorrect station status",
+              "emotional_or_friction_impact": "Decreased trust in the app and potential loss of users.",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7455,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_bc38edd30e8ee9ad7b305c0c"
+          ]
+        },
+        {
+          "id": "b50_07_bike_dock_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_1",
+          "title": "Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to check the app before walking to a station",
+              "actor": "Commuter",
+              "direct_consequence": "Arrives at a station with no available bikes or docks",
+              "emotional_or_friction_impact": "Frustration and potential disuse of the app",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences repeated instances of unavailable bikes or docks",
+              "actor": "Commuter",
+              "direct_consequence": "Loss of trust in the app's reliability",
+              "emotional_or_friction_impact": "Decreased usage and potential abandonment of the app",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.756,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_bc38edd30e8ee9ad7b305c0c"
+          ]
+        },
+        {
+          "id": "b50_07_bike_dock_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_4",
+          "title": "Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Commuter opens the app and is presented with unfamiliar or complex information",
+              "actor": "Commuter",
+              "direct_consequence": "Commuter becomes confused or overwhelmed",
+              "emotional_or_friction_impact": "Commuter is less likely to use the app effectively",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Commuter attempts to use the app to find station status information",
+              "actor": "Commuter",
+              "direct_consequence": "Commuter encounters difficulties in navigating the app or understanding the information presented",
+              "emotional_or_friction_impact": "Commuter experiences frustration and disappointment",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7195,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_bc38edd30e8ee9ad7b305c0c"
+          ]
+        },
+        {
+          "id": "b50_07_bike_dock_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_2",
+          "title": "Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in update",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Checks the Bike-Share Dock Map app for live updates",
+              "actor": "Commuter",
+              "direct_consequence": "Finds inaccurate or outdated information",
+              "emotional_or_friction_impact": "Loss of trust in the app",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences repeated instances of inaccurate or outdated information",
+              "actor": "Commuter",
+              "direct_consequence": "Decides to use alternative methods for checking bike and dock availability",
+              "emotional_or_friction_impact": "Decreased usage of the app",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.7955,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_6293829b034d70175ab8a6fe"
+          ]
+        },
+        {
+          "id": "b50_07_bike_dock_prism_trajectory_5",
+          "trigger_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_2",
+          "title": "Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrus",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Experiences technical difficulties or outages",
+              "actor": "Cellular gateway",
+              "direct_consequence": "Delays or inaccuracies in live updates",
+              "emotional_or_friction_impact": "Commuter distrust and decreased app usage",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences repeated instances of delayed or inaccurate updates",
+              "actor": "Commuter",
+              "direct_consequence": "Loss of trust in the app",
+              "emotional_or_friction_impact": "Decreased usage of the app",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.7955,
+          "plausibility_score": 0.3625,
+          "supporting_evidence_ids": []
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-b9cc4a2a9b613f73573e",
+          "title": "Validate: The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike",
+          "question_to_validate": "Under the supplied scenario \"The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike\", how many of 10 completed controlled trials exhibit \"Wasted time and effort due to incorrect station status\" when testing the assumption \"The cellular gateway will consistently provide real-time updates of station status.\"?",
+          "associated_trajectory_id": "b50_07_bike_dock_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Wasted time and effort due to incorrect station status\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-b9cc4a2a9b613f73573e",
+            "target_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_3",
+            "title": "Proposed screening test: The cellular gateway fails to provide real-time updates of station status, leading to inaccurate information on the Bike",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The cellular gateway will consistently provide real-time updates of station status.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Cellular gateway; event: Failure to update station status in real-time; observe: Inaccurate information on the Bike-Share Dock Map app. 2. Actor: Commuters; event: Relying on inaccurate information from the app; observe: Wasted time and effort due to incorrect station status. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Wasted time and effort due to incorrect station status\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Wasted time and effort due to incorrect station status\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-b4032fed3bb979f05767",
+          "title": "Validate: Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.",
+          "question_to_validate": "Under the supplied scenario \"Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.\", how many of 10 completed controlled trials exhibit \"Loss of trust in the app's reliability\" when testing the assumption \"Commuters will consistently check the app before walking to a station.\"?",
+          "associated_trajectory_id": "b50_07_bike_dock_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Loss of trust in the app's reliability\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-b4032fed3bb979f05767",
+            "target_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_1",
+            "title": "Proposed screening test: Commuters may not consistently check the app before walking to a station, leading to potential frustration and disuse.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Commuters will consistently check the app before walking to a station.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Commuter; event: Fails to check the app before walking to a station; observe: Arrives at a station with no available bikes or docks. 2. Actor: Commuter; event: Experiences repeated instances of unavailable bikes or docks; observe: Loss of trust in the app's reliability. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Loss of trust in the app's reliability\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Loss of trust in the app's reliability\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-31a1d9b4b87e0cd38050",
+          "title": "Validate: Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.",
+          "question_to_validate": "Under the supplied scenario \"Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.\", how many of 10 completed controlled trials exhibit \"Commuter encounters difficulties in navigating the app or understanding the information presented\" when testing the assumption \"Commuters will be able to easily navigate the app and understand the station status information.\"?",
+          "associated_trajectory_id": "b50_07_bike_dock_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Commuter encounters difficulties in navigating the app or understanding the information presented\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-31a1d9b4b87e0cd38050",
+            "target_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_4",
+            "title": "Proposed screening test: Commuters may struggle to navigate the app and understand station status information, leading to frustration and disuse.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Commuters will be able to easily navigate the app and understand the station status information.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Commuter; event: Commuter opens the app and is presented with unfamiliar or complex information; observe: Commuter becomes confused or overwhelmed. 2. Actor: Commuter; event: Commuter attempts to use the app to find station status information; observe: Commuter encounters difficulties in navigating the app or understanding the information presented. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Commuter encounters difficulties in navigating the app or understanding the information presented\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Commuter encounters difficulties in navigating the app or understanding the information presented\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-df6319febe3d80de25a2",
+          "title": "Validate: Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in update",
+          "question_to_validate": "Under the supplied scenario \"Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in update\", how many of 10 completed controlled trials exhibit \"Decides to use alternative methods for checking bike and dock availability\" when testing the assumption \"Commuters will trust the live updates of bike and dock availability.\"?",
+          "associated_trajectory_id": "b50_07_bike_dock_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Decides to use alternative methods for checking bike and dock availability\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-df6319febe3d80de25a2",
+            "target_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_2",
+            "title": "Proposed screening test: Commuters may not trust the live updates of bike and dock availability due to potential inaccuracies or delays in update",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Commuters will trust the live updates of bike and dock availability.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Commuter; event: Checks the Bike-Share Dock Map app for live updates; observe: Finds inaccurate or outdated information. 2. Actor: Commuter; event: Experiences repeated instances of inaccurate or outdated information; observe: Decides to use alternative methods for checking bike and dock availability. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Decides to use alternative methods for checking bike and dock availability\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Decides to use alternative methods for checking bike and dock availability\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-47aeaf15e07aa4c51b51",
+          "title": "Validate: Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrus",
+          "question_to_validate": "Under the supplied scenario \"Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrus\", how many of 10 completed controlled trials exhibit \"Loss of trust in the app\" when testing the assumption \"Commuters will trust the live updates of bike and dock availability.\"?",
+          "associated_trajectory_id": "b50_07_bike_dock_prism_trajectory_5",
+          "critical_metric": "Trials exhibiting \"Loss of trust in the app\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-47aeaf15e07aa4c51b51",
+            "target_assumption_id": "asm_b50_07_bike_dock_e4f7e269_h_2",
+            "title": "Proposed screening test: Technical issues with the cellular gateway may cause delays or inaccuracies in live updates, leading to commuter distrus",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Commuters will trust the live updates of bike and dock availability.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Cellular gateway; event: Experiences technical difficulties or outages; observe: Delays or inaccuracies in live updates. 2. Actor: Commuter; event: Experiences repeated instances of delayed or inaccurate updates; observe: Loss of trust in the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Loss of trust in the app\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Loss of trust in the app\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_07_bike_dock_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_07_bike_dock_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_07_bike_dock_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_07_bike_dock_prism_trajectory_4",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_07_bike_dock_prism_trajectory_5",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_bc38edd30e8ee9ad7b305c0c",
+        "source_url": "https://www.amazon.com/dp/B00LL6B30I",
+        "title": "Will not look like new for long, and was difficult to dock, even with bottom piece removed.",
+        "exact_text": "I loved this case for the first day I had it.  Then I noticed that it easily picks up dirt and color from everything.  It also scratches VERY easily revealing the white behind the paint.  If you drop it, it will leave a knick, since the material is very malleable.  I have a tempered screen glass protector on my phone, and the &#34;lip&#34; is not raised enough to prevent the glass from surfaces when using face down.  I dropped my phone twice and both times the tempered glass cracked.  I am disappointed because the case is very aesthetically appealing to the eye, with it's sleek design and fun color palette, but not after using it for more than one day.  Also, I recently purchased a Belkin charging dock, and it would not charge on the dock with the case on, which should have been no problem, with the removable bottom piece.  Except for when I took that off, there is the soft inner liner that also prevented the connection, so I had to take that off too.  Too much trouble to do every time I want to dock it.  I hope to see a future product with a liner built into each piece of the case, for easy docking, as well as a tougher outer casing so every bump doesn't damage the case and take the paint off.",
+        "content_hash": "b64fd94e92d0edf5495f5594f061b7012c25ea2b092f68da3efebcd359d3bb43",
+        "fetched_at": "2026-12-09T03:21:31.069772Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_bc38edd30e8ee9ad7b305c0c",
+        "source_url": "https://www.amazon.com/dp/B00LL6B30I",
+        "title": "Will not look like new for long, and was difficult to dock, even with bottom piece removed.",
+        "exact_text": "I loved this case for the first day I had it.  Then I noticed that it easily picks up dirt and color from everything.  It also scratches VERY easily revealing the white behind the paint.  If you drop it, it will leave a knick, since the material is very malleable.  I have a tempered screen glass protector on my phone, and the &#34;lip&#34; is not raised enough to prevent the glass from surfaces when using face down.  I dropped my phone twice and both times the tempered glass cracked.  I am disappointed because the case is very aesthetically appealing to the eye, with it's sleek design and fun color palette, but not after using it for more than one day.  Also, I recently purchased a Belkin charging dock, and it would not charge on the dock with the case on, which should have been no problem, with the removable bottom piece.  Except for when I took that off, there is the soft inner liner that also prevented the connection, so I had to take that off too.  Too much trouble to do every time I want to dock it.  I hope to see a future product with a liner built into each piece of the case, for easy docking, as well as a tougher outer casing so every bump doesn't damage the case and take the paint off.",
+        "content_hash": "b64fd94e92d0edf5495f5594f061b7012c25ea2b092f68da3efebcd359d3bb43",
+        "fetched_at": "2026-12-09T03:21:39.572548Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_bc38edd30e8ee9ad7b305c0c",
+        "source_url": "https://www.amazon.com/dp/B00LL6B30I",
+        "title": "Will not look like new for long, and was difficult to dock, even with bottom piece removed.",
+        "exact_text": "I loved this case for the first day I had it.  Then I noticed that it easily picks up dirt and color from everything.  It also scratches VERY easily revealing the white behind the paint.  If you drop it, it will leave a knick, since the material is very malleable.  I have a tempered screen glass protector on my phone, and the &#34;lip&#34; is not raised enough to prevent the glass from surfaces when using face down.  I dropped my phone twice and both times the tempered glass cracked.  I am disappointed because the case is very aesthetically appealing to the eye, with it's sleek design and fun color palette, but not after using it for more than one day.  Also, I recently purchased a Belkin charging dock, and it would not charge on the dock with the case on, which should have been no problem, with the removable bottom piece.  Except for when I took that off, there is the soft inner liner that also prevented the connection, so I had to take that off too.  Too much trouble to do every time I want to dock it.  I hope to see a future product with a liner built into each piece of the case, for easy docking, as well as a tougher outer casing so every bump doesn't damage the case and take the paint off.",
+        "content_hash": "b64fd94e92d0edf5495f5594f061b7012c25ea2b092f68da3efebcd359d3bb43",
+        "fetched_at": "2026-12-09T03:21:47.363447Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_6293829b034d70175ab8a6fe",
+        "source_url": "https://uk.trustpilot.com/review/rwgmobile.wales",
+        "title": "Trustpilot (RWG Mobile): One of the precious few MVNO's left offering true PAYG without a monthly outlay!",
+        "exact_text": "One of the precious few MVNO's left offering true PAYG without a monthly outlay! Update 07 Jun 2023 - Sim has been operating fuss free so far. Still hoping for some news soon that RWG SIMs will handle VOWiFi.  Keep me posted guys at RWG. I am seeing many complaints of inadequate customer service availability of late. Is it possible that the company isn't growing its team as fast as its customer base?The offer I accepted is no longer available. However there are plenty others starting at just £20/year for low users.Update 27 Oct - I will concede to RWG support's claim that my update processed fairly, as I cannot prove that there wasn't a network signal or device issue (something that has always worked seamlessly with a new SIM from Lebara...followed up by a reassuring Txt Msg ). One good point worth a star-boost; RWG support were polite communicative and without delay. I shall continue to assess and edit as I gain my experiences with this very niche set-up. Update 23.00 26 Oct 2022 - A second star docked due to a less than impressive 12 hour-and-counting delay. Unable to use SIM yet. Update noon 26 Oct 2022 - I have docked one star for their rather slow response to online top-ups. Hope they get faster as they mature as a service provider.RWG appears to offer some excellent value for money packages as of Oct 2022 and I have obtained one of their SIMs (with a rolling free 50mins/txt) to use in a back-up basic non-smartphone which I keep for emergencies or in case I can't get a signal on my smart phone (Vodafone MVNO).I would like a second RWG SIM for my dual-SIM smartphone but have very poor signal around home and require WIFI calling. RWG don't offer this at present. I read somewhere that they were planning to introduce this later this year, and when it becomes available I will review and decide.Update 03 Dec 2023 - I note that RWG had boasted they were \"...first to deliver an all-Wales mobile network with WiFi calling..\" on one of their still-viewable web pages (search for: RWG WiFi)I find no evidence today that WiFi calls are available with their current SIM cards. Please prove me wrong RWG and I might shine praise where it is due, rather than continue to challenge you to step up!",
+        "content_hash": "5fc27337bbb912959195ca2133c9a12ed690e1c785e0e8e65f97b1754c2ce8ea",
+        "fetched_at": "2026-12-09T03:21:56.132948Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      }
+    ],
+    "rejected_passages": [],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Failure to update station status in real-time. Direct consequence: Inaccurate information on the Bike-Share Dock Map app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Relying on inaccurate information from the app. Direct consequence: Wasted time and effort due to incorrect station status",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Fails to check the app before walking to a station. Direct consequence: Arrives at a station with no available bikes or docks",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Experiences repeated instances of unavailable bikes or docks. Direct consequence: Loss of trust in the app's reliability",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Commuter opens the app and is presented with unfamiliar or complex information. Direct consequence: Commuter becomes confused or overwhelmed",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Commuter attempts to use the app to find station status information. Direct consequence: Commuter encounters difficulties in navigating the app or understanding the information presented",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Checks the Bike-Share Dock Map app for live updates. Direct consequence: Finds inaccurate or outdated information",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Experiences repeated instances of inaccurate or outdated information. Direct consequence: Decides to use alternative methods for checking bike and dock availability",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_5",
+        "step_number": 1,
+        "claim": "Experiences technical difficulties or outages. Direct consequence: Delays or inaccuracies in live updates",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_07_bike_dock_prism_trajectory_5",
+        "step_number": 2,
+        "claim": "Experiences repeated instances of delayed or inaccurate updates. Direct consequence: Loss of trust in the app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Bike-Share Dock Map The cellular gateway will consistently provide real-time updates of station status.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Bike-Share Dock Map Commuters will consistently check the app before walking to a station.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Bike-Share Dock Map Commuters will be able to easily navigate the app and understand the station status information.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Bike-Share Dock Map Commuters will trust the live updates of bike and dock availability.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_bc38edd30e8ee9ad7b305c0c",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B00LL6B30I",
+        "title_or_context": "Will not look like new for long, and was difficult to dock, even with bottom piece removed.",
+        "content": "I loved this case for the first day I had it.  Then I noticed that it easily picks up dirt and color from everything.  It also scratches VERY easily revealing the white behind the paint.  If you drop it, it will leave a knick, since the material is very malleable.  I have a tempered screen glass protector on my phone, and the &#34;lip&#34; is not raised enough to prevent the glass from surfaces when using face down.  I dropped my phone twice and both times the tempered glass cracked.  I am disappointed because the case is very aesthetically appealing to the eye, with it's sleek design and fun color palette, but not after using it for more than one day.  Also, I recently purchased a Belkin charging dock, and it would not charge on the dock with the case on, which should have been no problem, with the removable bottom piece.  Except for when I took that off, there is the soft inner liner that also prevented the connection, so I had to take that off too.  Too much trouble to do every time I want to dock it.  I hope to see a future product with a liner built into each piece of the case, for easy docking, as well as a tougher outer casing so every bump doesn't damage the case and take the paint off.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "22b32b449aeef343",
+        "harvested_at": "2026-11-16T13:59:41.278047Z"
+      },
+      {
+        "id": "catalog_6293829b034d70175ab8a6fe",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/rwgmobile.wales",
+        "title_or_context": "Trustpilot (RWG Mobile): One of the precious few MVNO's left offering true PAYG without a monthly outlay!",
+        "content": "One of the precious few MVNO's left offering true PAYG without a monthly outlay! Update 07 Jun 2023 - Sim has been operating fuss free so far. Still hoping for some news soon that RWG SIMs will handle VOWiFi.  Keep me posted guys at RWG. I am seeing many complaints of inadequate customer service availability of late. Is it possible that the company isn't growing its team as fast as its customer base?The offer I accepted is no longer available. However there are plenty others starting at just £20/year for low users.Update 27 Oct - I will concede to RWG support's claim that my update processed fairly, as I cannot prove that there wasn't a network signal or device issue (something that has always worked seamlessly with a new SIM from Lebara...followed up by a reassuring Txt Msg ). One good point worth a star-boost; RWG support were polite communicative and without delay. I shall continue to assess and edit as I gain my experiences with this very niche set-up. Update 23.00 26 Oct 2022 - A second star docked due to a less than impressive 12 hour-and-counting delay. Unable to use SIM yet. Update noon 26 Oct 2022 - I have docked one star for their rather slow response to online top-ups. Hope they get faster as they mature as a service provider.RWG appears to offer some excellent value for money packages as of Oct 2022 and I have obtained one of their SIMs (with a rolling free 50mins/txt) to use in a back-up basic non-smartphone which I keep for emergencies or in case I can't get a signal on my smart phone (Vodafone MVNO).I would like a second RWG SIM for my dual-SIM smartphone but have very poor signal around home and require WIFI calling. RWG don't offer this at present. I read somewhere that they were planning to introduce this later this year, and when it becomes available I will review and decide.Update 03 Dec 2023 - I note that RWG had boasted they were \"...first to deliver an all-Wales mobile network with WiFi calling..\" on one of their still-viewable web pages (search for: RWG WiFi)I find no evidence today that WiFi calls are available with their current SIM cards. Please prove me wrong RWG and I might shine praise where it is due, rather than continue to challenge you to step up!",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "5b03580a1f629767",
+        "harvested_at": "2026-11-16T14:01:48.905770Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "public transit app complaints real-time updates failures",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "The cellular gateway will consistently provide real-time updates of station status. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "bike-share system real-time update failures cellular gateway issues",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://blog.transitapp.com/you-can-avoid-crowds-on-public-transit-with-new-real-time-crowding-info-b61e60f5502/",
+        "stage": "fetch",
+        "error": "HTTPStatusError"
+      },
+      {
+        "url": "https://www.reddit.com/r/transit/comments/1lgbltf/how_do_we_feel_about_the_transit_app/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

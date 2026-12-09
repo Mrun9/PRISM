@@ -1,0 +1,1136 @@
+{
+  "product_id": "b50_15_sleep_patch",
+  "product_name": "Home Sleep Breathing Patch",
+  "started_at": "2026-12-09T03:37:02.030398+00:00",
+  "completed_at": "2026-12-09T03:38:23.054859+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "pipeline": "benchmarks.run_benchmark_50.run_prism_research_run",
+    "model": "llama-3.3-70b-instruct",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1",
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot per product",
+    "run_budget": "RunBudget defaults"
+  },
+  "duration_seconds": 80.70546984672546,
+  "web_search_queries": [
+    {
+      "query": "Fitbit or Apple Watch accuracy complaints OR reliability issues OR trust in health tracking",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    },
+    {
+      "query": "(Pulse oximeter OR smartwatch health tracking) complaints OR accuracy issues OR trust in vital sign monitoring",
+      "num_results": 8,
+      "backend": "serper"
+    }
+  ],
+  "pool_queries": [
+    {
+      "query": "Home Sleep Breathing Patch Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Home Sleep Breathing Patch Patients will correctly apply and position the patch on their chest without assistance.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Home Sleep Breathing Patch Patients will have the necessary technical proficiency to sync the patch data with their smartphone app via Bluetooth.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Home Sleep Breathing Patch The patch's adhesive will maintain skin contact throughout the night, even with perspiration or side sleeping.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    }
+  ],
+  "web_source_urls": [],
+  "web_source_count": 0,
+  "token_usage": {
+    "prompt_tokens": 12044,
+    "completion_tokens": 12000,
+    "total_tokens": 24044,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_15_sleep_patch\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to c\",\n      \"trigger\": \"Validate: Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to c\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to c\\\", how many of 10 completed controlled trials exhibit \\\"Increased skepticism about the device's effectiveness\\\" when testing the assumption \\\"Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to c\\\", how many of 10 completed controlled trials exhibit \\\"Increased skepticism about the device's effectiveness\\\" when testing the assumption \\\"Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Experiences inconsistent or inaccurate data recordings; observe: Loss of trust in the device's accuracy. 2. Actor: Patient; event: Reads negative reviews or testimonials from other users; observe: Increased skepticism about the device's effectiveness. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Increased skepticism about the device's effectiveness\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate reading\",\n      \"trigger\": \"Validate: Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate reading\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate reading\\\", how many of 10 completed controlled trials exhibit \\\"Makes incorrect conclusions about patient's sleep patterns\\\" when testing the assumption \\\"Patients will correctly apply and position the patch on their chest without assistance.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate reading\\\", how many of 10 completed controlled trials exhibit \\\"Makes incorrect conclusions about patient's sleep patterns\\\" when testing the assumption \\\"Patients will correctly apply and position the patch on their chest without assistance.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patients will correctly apply and position the patch on their chest without assistance.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Incorrectly applies the patch; observe: Patch does not maintain skin contact or is not positioned correctly. 2. Actor: Sleep technician; event: Reviews inaccurate data; observe: Makes incorrect conclusions about patient's sleep patterns. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Makes incorrect conclusions about patient's sleep patterns\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical\",\n      \"trigger\": \"Validate: Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical\",\n      \"mechanism\": \"Under the supplied scenario \\\"Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical\\\", how many of 10 completed controlled trials exhibit \\\"Receives inadequate or unclear guidance\\\" when testing the assumption \\\"Patients will have the necessary technical proficiency to sync the patch data with their smartphone app via Bluetooth.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical\\\", how many of 10 completed controlled trials exhibit \\\"Receives inadequate or unclear guidance\\\" when testing the assumption \\\"Patients will have the necessary technical proficiency to sync the patch data with their smartphone app via Bluetooth.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Patients will have the necessary technical proficiency to sync the patch data with their smartphone app via Bluetooth.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Attempts to sync patch data with smartphone app; observe: Fails to successfully sync data due to technical difficulties. 2. Actor: Patient; event: Seeks assistance from customer support or online resources; observe: Receives inadequate or unclear guidance. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Receives inadequate or unclear guidance\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading t\",\n      \"trigger\": \"Validate: The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading t\",\n      \"mechanism\": \"Under the supplied scenario \\\"The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading t\\\", how many of 10 completed controlled trials exhibit \\\"Makes incorrect assessments or recommendations\\\" when testing the assumption \\\"The patch's adhesive will maintain skin contact throughout the night, even with perspiration or side sleeping.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading t\\\", how many of 10 completed controlled trials exhibit \\\"Makes incorrect assessments or recommendations\\\" when testing the assumption \\\"The patch's adhesive will maintain skin contact throughout the night, even with perspiration or side sleeping.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The patch's adhesive will maintain skin contact throughout the night, even with perspiration or side sleeping.\\\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Perspiration or side sleeping causes the patch's adhesive to detach; observe: The patch loses skin contact, compromising signal logging. 2. Actor: Sleep technician; event: Reviews inaccurate breathing pattern data; observe: Makes incorrect assessments or recommendations. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Makes incorrect assessments or recommendations\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Residual Risk 5\",\n      \"trigger\": \"Unexpected boundary condition\",\n      \"mechanism\": \"System experiences unhandled operating state\",\n      \"user_or_operator_consequence\": \"Operational degradation\",\n      \"assumptions\": [\n        \"Normal operating assumptions may be violated\"\n      ],\n      \"validation_test\": \"Boundary stress test\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_15_sleep_patch_9d14b19b_h_3",
+        "product_id": "b50_15_sleep_patch",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_15_sleep_patch_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_15_sleep_patch_9d14b19b_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_15_sleep_patch_9d14b19b_h_1",
+        "product_id": "b50_15_sleep_patch",
+        "category": "USER_BEHAVIOR",
+        "statement": "Patients will correctly apply and position the patch on their chest without assistance.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_15_sleep_patch_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_15_sleep_patch_9d14b19b_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_15_sleep_patch_9d14b19b_h_2",
+        "product_id": "b50_15_sleep_patch",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Patients will have the necessary technical proficiency to sync the patch data with their smartphone app via Bluetooth.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_15_sleep_patch_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_15_sleep_patch_9d14b19b_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_15_sleep_patch_9d14b19b_h_4",
+        "product_id": "b50_15_sleep_patch",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "statement": "The patch's adhesive will maintain skin contact throughout the night, even with perspiration or side sleeping.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_15_sleep_patch_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_15_sleep_patch_9d14b19b_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to concerns about the reliability of the device and the potential for errors in data transmission.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Patient",
+            "event": "Experiences inconsistent or inaccurate data recordings",
+            "consequence": "Loss of trust in the device's accuracy",
+            "impact": "Reduced adherence to treatment plans or recommendations based on the data",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Patient",
+            "event": "Reads negative reviews or testimonials from other users",
+            "consequence": "Increased skepticism about the device's effectiveness",
+            "impact": "Decreased likelihood of continued use or recommendation to others",
+            "supporting_passage_ids": [
+              "catalog_25e8a2b3b79bfe2eca62c01a"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_25e8a2b3b79bfe2eca62c01a"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate readings or device failure.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Patient",
+            "event": "Incorrectly applies the patch",
+            "consequence": "Patch does not maintain skin contact or is not positioned correctly",
+            "impact": "Inaccurate breathing pattern recordings",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Sleep technician",
+            "event": "Reviews inaccurate data",
+            "consequence": "Makes incorrect conclusions about patient's sleep patterns",
+            "impact": "Delayed or inappropriate treatment",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      },
+      {
+        "statement": "Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical proficiency.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Patient",
+            "event": "Attempts to sync patch data with smartphone app",
+            "consequence": "Fails to successfully sync data due to technical difficulties",
+            "impact": "Delayed or incomplete data review by sleep technician",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Patient",
+            "event": "Seeks assistance from customer support or online resources",
+            "consequence": "Receives inadequate or unclear guidance",
+            "impact": "Increased frustration and decreased satisfaction with the product",
+            "supporting_passage_ids": [
+              "catalog_0dbf16260d42041fc6f19038"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "catalog_0dbf16260d42041fc6f19038"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading to inaccurate breathing pattern recordings.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Patient",
+            "event": "Perspiration or side sleeping causes the patch's adhesive to detach",
+            "consequence": "The patch loses skin contact, compromising signal logging",
+            "impact": "Inaccurate breathing pattern recordings",
+            "supporting_passage_ids": [
+              "catalog_489d6f74d2520ccd517676ff"
+            ]
+          },
+          {
+            "actor": "Sleep technician",
+            "event": "Reviews inaccurate breathing pattern data",
+            "consequence": "Makes incorrect assessments or recommendations",
+            "impact": "Delayed or inappropriate treatment",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_489d6f74d2520ccd517676ff"
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_15_sleep_patch_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_3",
+        "title": "Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to c",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Experiences inconsistent or inaccurate data recordings",
+            "actor": "Patient",
+            "direct_consequence": "Loss of trust in the device's accuracy",
+            "emotional_or_friction_impact": "Reduced adherence to treatment plans or recommendations based on the data",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Reads negative reviews or testimonials from other users",
+            "actor": "Patient",
+            "direct_consequence": "Increased skepticism about the device's effectiveness",
+            "emotional_or_friction_impact": "Decreased likelihood of continued use or recommendation to others",
+            "supporting_passage_ids": [
+              "catalog_25e8a2b3b79bfe2eca62c01a"
+            ]
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8694999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "catalog_25e8a2b3b79bfe2eca62c01a"
+        ]
+      },
+      {
+        "id": "b50_15_sleep_patch_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_1",
+        "title": "Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate reading",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Incorrectly applies the patch",
+            "actor": "Patient",
+            "direct_consequence": "Patch does not maintain skin contact or is not positioned correctly",
+            "emotional_or_friction_impact": "Inaccurate breathing pattern recordings",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Reviews inaccurate data",
+            "actor": "Sleep technician",
+            "direct_consequence": "Makes incorrect conclusions about patient's sleep patterns",
+            "emotional_or_friction_impact": "Delayed or inappropriate treatment",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.8434999999999999,
+        "plausibility_score": 0.3175,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "b50_15_sleep_patch_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_2",
+        "title": "Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to sync patch data with smartphone app",
+            "actor": "Patient",
+            "direct_consequence": "Fails to successfully sync data due to technical difficulties",
+            "emotional_or_friction_impact": "Delayed or incomplete data review by sleep technician",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Seeks assistance from customer support or online resources",
+            "actor": "Patient",
+            "direct_consequence": "Receives inadequate or unclear guidance",
+            "emotional_or_friction_impact": "Increased frustration and decreased satisfaction with the product",
+            "supporting_passage_ids": [
+              "catalog_0dbf16260d42041fc6f19038"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.721,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_0dbf16260d42041fc6f19038"
+        ]
+      },
+      {
+        "id": "b50_15_sleep_patch_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_4",
+        "title": "The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading t",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Perspiration or side sleeping causes the patch's adhesive to detach",
+            "actor": "Patient",
+            "direct_consequence": "The patch loses skin contact, compromising signal logging",
+            "emotional_or_friction_impact": "Inaccurate breathing pattern recordings",
+            "supporting_passage_ids": [
+              "catalog_489d6f74d2520ccd517676ff"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Reviews inaccurate breathing pattern data",
+            "actor": "Sleep technician",
+            "direct_consequence": "Makes incorrect assessments or recommendations",
+            "emotional_or_friction_impact": "Delayed or inappropriate treatment",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "PRODUCT_BACKFIRE",
+        "severity": 0.7935,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_489d6f74d2520ccd517676ff"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_15_sleep_patch_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "catalog_25e8a2b3b79bfe2eca62c01a",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://uk.trustpilot.com/review/therainmakerchallenge.com",
+              "title_or_context": "Trustpilot (The Rainmaker Challenge by The Rainmaker Family): Those people brainwashed you",
+              "content": "Those people brainwashed you Those people brainwashed you. They may their home employed to write good reviews about them. They are completely scammers. I lost more the $4,000 dollars and they don’t want to return my money back. They blocked me every where. To not send more messages or emails. I was sending them for about 2 months to cancel my account and they still taking money. I only have one class I didn’t understand nothing. I sending massages and emails and nobody answers me till now that they not going to reimburse my money. I’m a single mom of 2 boys. I can’t sleep just thinking how stupid to trust them. Well to refresh your memory here is my information Rakel Fermin my phone number (203)223-3130. The only thing I want is my money back and then I don’t want to hearing from Rainmakers never again. I’m a single Mom supporting 2 little boys. That money was my savings.You people sells dreams that is not true.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "db38e5a04ed7dda1",
+              "harvested_at": "2026-11-16T14:01:48.907778Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_25e8a2b3b79bfe2eca62c01a"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_15_sleep_patch_prism_trajectory_1",
+            "detail": "Unknown: Experiences inconsistent or inaccurate data recordings. Direct consequence: Loss of trust in the device's accuracy; Cited passage not supplied or step uncited",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_15_sleep_patch_prism_trajectory_2",
+          "evidence_items": [],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No evidence IDs cited.; No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "MISSING_CITATION",
+            "trajectory_id": "b50_15_sleep_patch_prism_trajectory_2",
+            "detail": "No evidence IDs cited.",
+            "step_number": null
+          },
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_15_sleep_patch_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_15_sleep_patch_prism_trajectory_2",
+            "detail": "Unknown: Incorrectly applies the patch. Direct consequence: Patch does not maintain skin contact or is not positioned correctly; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_15_sleep_patch_prism_trajectory_2",
+            "detail": "Unknown: Reviews inaccurate data. Direct consequence: Makes incorrect conclusions about patient's sleep patterns; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_15_sleep_patch_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_0dbf16260d42041fc6f19038",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/www.supplementsolutions.co.uk",
+              "title_or_context": "Trustpilot (www.supplementsolutions.co.uk): NEVER USE THESE SCUM THEY HAVE NO INTEGRITY",
+              "content": "NEVER USE THESE SCUM THEY HAVE NO INTEGRITY Avoid these people they are insincere and have no idea about customer service whatsoever. They are extremely rude, ignorant, extremely obnoxious. They fail to deliver items and fail to give refunds so court action will be taken against them to recover the money they have effectively stolen. I will never use these thieves again. Beware they do not package your products properly with enough protection in transit as I have constantly had ripped and torn boxes from them in the past.",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c02f99f04a9306d7",
+              "harvested_at": "2026-11-16T14:01:48.910758Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_0dbf16260d42041fc6f19038"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_15_sleep_patch_prism_trajectory_3",
+            "detail": "Unknown: Attempts to sync patch data with smartphone app. Direct consequence: Fails to successfully sync data due to technical difficulties; Cited passage not supplied or step uncited",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_15_sleep_patch_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_489d6f74d2520ccd517676ff",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B082PR8K36",
+              "title_or_context": "The Velcro patch partially detached after one use.",
+              "content": "The Velcro patch partially detached after one use. I can reinforce that seam with hand stitches, but it’s a pain to have to do that. Otherwise, it’s a very decent basic dog jacket.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "355b63bd45b8f516",
+              "harvested_at": "2026-11-16T13:59:41.306892Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_489d6f74d2520ccd517676ff"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_15_sleep_patch_prism_trajectory_4",
+            "detail": "Unknown: Reviews inaccurate breathing pattern data. Direct consequence: Makes incorrect assessments or recommendations; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 12044,
+      "completion_tokens": 12000,
+      "evidence_tokens": 944,
+      "cumulative_evidence_tokens": 944,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 66.281,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_15_sleep_patch",
+      "product_name": "Home Sleep Breathing Patch",
+      "generated_at": "2026-12-09T03:38:23.044486Z",
+      "executive_summary": "4 assumptions supplied; 4 unique scenario hypotheses from 4 explored branches. 0/4 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_15_sleep_patch_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Experiences inconsistent or inaccurate data recordings. Direct consequence: Loss of trust in the device's accuracy; Cited passage not supplied or step uncited\nb50_15_sleep_patch_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. MISSING_CITATION: No evidence IDs cited.; WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Incorrectly applies the patch. Direct consequence: Patch does not maintain skin contact or is not positioned correctly; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Reviews inaccurate data. Direct consequence: Makes incorrect conclusions about patient's sleep patterns; Cited passage not supplied or step uncited\nb50_15_sleep_patch_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Attempts to sync patch data with smartphone app. Direct consequence: Fails to successfully sync data due to technical difficulties; Cited passage not supplied or step uncited\nb50_15_sleep_patch_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Reviews inaccurate breathing pattern data. Direct consequence: Makes incorrect assessments or recommendations; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_15_sleep_patch_9d14b19b_h_3",
+          "product_id": "b50_15_sleep_patch",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_15_sleep_patch_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_15_sleep_patch_9d14b19b_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_15_sleep_patch_9d14b19b_h_1",
+          "product_id": "b50_15_sleep_patch",
+          "category": "USER_BEHAVIOR",
+          "statement": "Patients will correctly apply and position the patch on their chest without assistance.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_15_sleep_patch_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_15_sleep_patch_9d14b19b_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_15_sleep_patch_9d14b19b_h_2",
+          "product_id": "b50_15_sleep_patch",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Patients will have the necessary technical proficiency to sync the patch data with their smartphone app via Bluetooth.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_15_sleep_patch_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_15_sleep_patch_9d14b19b_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_15_sleep_patch_9d14b19b_h_4",
+          "product_id": "b50_15_sleep_patch",
+          "category": "FUNCTIONALITY_EDGE_CASES",
+          "statement": "The patch's adhesive will maintain skin contact throughout the night, even with perspiration or side sleeping.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_15_sleep_patch_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_15_sleep_patch_9d14b19b_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_0dbf16260d42041fc6f19038",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.trustpilot.com/review/www.supplementsolutions.co.uk",
+          "title_or_context": "Trustpilot (www.supplementsolutions.co.uk): NEVER USE THESE SCUM THEY HAVE NO INTEGRITY",
+          "content": "NEVER USE THESE SCUM THEY HAVE NO INTEGRITY Avoid these people they are insincere and have no idea about customer service whatsoever. They are extremely rude, ignorant, extremely obnoxious. They fail to deliver items and fail to give refunds so court action will be taken against them to recover the money they have effectively stolen. I will never use these thieves again. Beware they do not package your products properly with enough protection in transit as I have constantly had ripped and torn boxes from them in the past.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c02f99f04a9306d7",
+          "harvested_at": "2026-11-16T14:01:48.910758Z"
+        },
+        {
+          "id": "catalog_489d6f74d2520ccd517676ff",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B082PR8K36",
+          "title_or_context": "The Velcro patch partially detached after one use.",
+          "content": "The Velcro patch partially detached after one use. I can reinforce that seam with hand stitches, but it’s a pain to have to do that. Otherwise, it’s a very decent basic dog jacket.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "355b63bd45b8f516",
+          "harvested_at": "2026-11-16T13:59:41.306892Z"
+        },
+        {
+          "id": "catalog_25e8a2b3b79bfe2eca62c01a",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://uk.trustpilot.com/review/therainmakerchallenge.com",
+          "title_or_context": "Trustpilot (The Rainmaker Challenge by The Rainmaker Family): Those people brainwashed you",
+          "content": "Those people brainwashed you Those people brainwashed you. They may their home employed to write good reviews about them. They are completely scammers. I lost more the $4,000 dollars and they don’t want to return my money back. They blocked me every where. To not send more messages or emails. I was sending them for about 2 months to cancel my account and they still taking money. I only have one class I didn’t understand nothing. I sending massages and emails and nobody answers me till now that they not going to reimburse my money. I’m a single mom of 2 boys. I can’t sleep just thinking how stupid to trust them. Well to refresh your memory here is my information Rakel Fermin my phone number (203)223-3130. The only thing I want is my money back and then I don’t want to hearing from Rainmakers never again. I’m a single Mom supporting 2 little boys. That money was my savings.You people sells dreams that is not true.",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "db38e5a04ed7dda1",
+          "harvested_at": "2026-11-16T14:01:48.907778Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_15_sleep_patch_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_3",
+          "title": "Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to c",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Experiences inconsistent or inaccurate data recordings",
+              "actor": "Patient",
+              "direct_consequence": "Loss of trust in the device's accuracy",
+              "emotional_or_friction_impact": "Reduced adherence to treatment plans or recommendations based on the data",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Reads negative reviews or testimonials from other users",
+              "actor": "Patient",
+              "direct_consequence": "Increased skepticism about the device's effectiveness",
+              "emotional_or_friction_impact": "Decreased likelihood of continued use or recommendation to others",
+              "supporting_passage_ids": [
+                "catalog_25e8a2b3b79bfe2eca62c01a"
+              ]
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8694999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "catalog_25e8a2b3b79bfe2eca62c01a"
+          ]
+        },
+        {
+          "id": "b50_15_sleep_patch_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_1",
+          "title": "Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate reading",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Incorrectly applies the patch",
+              "actor": "Patient",
+              "direct_consequence": "Patch does not maintain skin contact or is not positioned correctly",
+              "emotional_or_friction_impact": "Inaccurate breathing pattern recordings",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Reviews inaccurate data",
+              "actor": "Sleep technician",
+              "direct_consequence": "Makes incorrect conclusions about patient's sleep patterns",
+              "emotional_or_friction_impact": "Delayed or inappropriate treatment",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.8434999999999999,
+          "plausibility_score": 0.3175,
+          "supporting_evidence_ids": []
+        },
+        {
+          "id": "b50_15_sleep_patch_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_2",
+          "title": "Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to sync patch data with smartphone app",
+              "actor": "Patient",
+              "direct_consequence": "Fails to successfully sync data due to technical difficulties",
+              "emotional_or_friction_impact": "Delayed or incomplete data review by sleep technician",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Seeks assistance from customer support or online resources",
+              "actor": "Patient",
+              "direct_consequence": "Receives inadequate or unclear guidance",
+              "emotional_or_friction_impact": "Increased frustration and decreased satisfaction with the product",
+              "supporting_passage_ids": [
+                "catalog_0dbf16260d42041fc6f19038"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.721,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_0dbf16260d42041fc6f19038"
+          ]
+        },
+        {
+          "id": "b50_15_sleep_patch_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_4",
+          "title": "The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading t",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Perspiration or side sleeping causes the patch's adhesive to detach",
+              "actor": "Patient",
+              "direct_consequence": "The patch loses skin contact, compromising signal logging",
+              "emotional_or_friction_impact": "Inaccurate breathing pattern recordings",
+              "supporting_passage_ids": [
+                "catalog_489d6f74d2520ccd517676ff"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Reviews inaccurate breathing pattern data",
+              "actor": "Sleep technician",
+              "direct_consequence": "Makes incorrect assessments or recommendations",
+              "emotional_or_friction_impact": "Delayed or inappropriate treatment",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "PRODUCT_BACKFIRE",
+          "severity": 0.7935,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_489d6f74d2520ccd517676ff"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-a553dd5cfe22e79f3a62",
+          "title": "Validate: Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to c",
+          "question_to_validate": "Under the supplied scenario \"Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to c\", how many of 10 completed controlled trials exhibit \"Increased skepticism about the device's effectiveness\" when testing the assumption \"Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app.\"?",
+          "associated_trajectory_id": "b50_15_sleep_patch_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Increased skepticism about the device's effectiveness\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-a553dd5cfe22e79f3a62",
+            "target_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_3",
+            "title": "Proposed screening test: Patients may not trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app due to c",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Experiences inconsistent or inaccurate data recordings; observe: Loss of trust in the device's accuracy. 2. Actor: Patient; event: Reads negative reviews or testimonials from other users; observe: Increased skepticism about the device's effectiveness. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Increased skepticism about the device's effectiveness\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Increased skepticism about the device's effectiveness\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-5356e7ce348b3c3e2e7e",
+          "title": "Validate: Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate reading",
+          "question_to_validate": "Under the supplied scenario \"Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate reading\", how many of 10 completed controlled trials exhibit \"Makes incorrect conclusions about patient's sleep patterns\" when testing the assumption \"Patients will correctly apply and position the patch on their chest without assistance.\"?",
+          "associated_trajectory_id": "b50_15_sleep_patch_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Makes incorrect conclusions about patient's sleep patterns\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-5356e7ce348b3c3e2e7e",
+            "target_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_1",
+            "title": "Proposed screening test: Patients may not correctly apply and position the patch on their chest without assistance, leading to inaccurate reading",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patients will correctly apply and position the patch on their chest without assistance.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Incorrectly applies the patch; observe: Patch does not maintain skin contact or is not positioned correctly. 2. Actor: Sleep technician; event: Reviews inaccurate data; observe: Makes incorrect conclusions about patient's sleep patterns. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Makes incorrect conclusions about patient's sleep patterns\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Makes incorrect conclusions about patient's sleep patterns\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-228104a9ff70bbc2b34a",
+          "title": "Validate: Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical",
+          "question_to_validate": "Under the supplied scenario \"Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical\", how many of 10 completed controlled trials exhibit \"Receives inadequate or unclear guidance\" when testing the assumption \"Patients will have the necessary technical proficiency to sync the patch data with their smartphone app via Bluetooth.\"?",
+          "associated_trajectory_id": "b50_15_sleep_patch_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Receives inadequate or unclear guidance\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-228104a9ff70bbc2b34a",
+            "target_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_2",
+            "title": "Proposed screening test: Patients may struggle with syncing the patch data with their smartphone app via Bluetooth due to insufficient technical",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Patients will have the necessary technical proficiency to sync the patch data with their smartphone app via Bluetooth.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Attempts to sync patch data with smartphone app; observe: Fails to successfully sync data due to technical difficulties. 2. Actor: Patient; event: Seeks assistance from customer support or online resources; observe: Receives inadequate or unclear guidance. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Receives inadequate or unclear guidance\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Receives inadequate or unclear guidance\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-026312132f6bb96a72ed",
+          "title": "Validate: The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading t",
+          "question_to_validate": "Under the supplied scenario \"The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading t\", how many of 10 completed controlled trials exhibit \"Makes incorrect assessments or recommendations\" when testing the assumption \"The patch's adhesive will maintain skin contact throughout the night, even with perspiration or side sleeping.\"?",
+          "associated_trajectory_id": "b50_15_sleep_patch_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Makes incorrect assessments or recommendations\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-026312132f6bb96a72ed",
+            "target_assumption_id": "asm_b50_15_sleep_patch_9d14b19b_h_4",
+            "title": "Proposed screening test: The patch's adhesive fails to maintain skin contact throughout the night due to perspiration or side sleeping, leading t",
+            "experiment_type": "PILOT_PROTOTYPE",
+            "setup_description": "Assumption under test: \"The patch's adhesive will maintain skin contact throughout the night, even with perspiration or side sleeping.\". Build a paper or local mock prototype and replay 10 boundary cases; record expected and observed results side by side. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Patient; event: Perspiration or side sleeping causes the patch's adhesive to detach; observe: The patch loses skin contact, compromising signal logging. 2. Actor: Sleep technician; event: Reviews inaccurate breathing pattern data; observe: Makes incorrect assessments or recommendations. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Makes incorrect assessments or recommendations\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 3,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Makes incorrect assessments or recommendations\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_15_sleep_patch_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_15_sleep_patch_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_15_sleep_patch_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_15_sleep_patch_prism_trajectory_4",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_25e8a2b3b79bfe2eca62c01a",
+        "source_url": "https://uk.trustpilot.com/review/therainmakerchallenge.com",
+        "title": "Trustpilot (The Rainmaker Challenge by The Rainmaker Family): Those people brainwashed you",
+        "exact_text": "Those people brainwashed you Those people brainwashed you. They may their home employed to write good reviews about them. They are completely scammers. I lost more the $4,000 dollars and they don’t want to return my money back. They blocked me every where. To not send more messages or emails. I was sending them for about 2 months to cancel my account and they still taking money. I only have one class I didn’t understand nothing. I sending massages and emails and nobody answers me till now that they not going to reimburse my money. I’m a single mom of 2 boys. I can’t sleep just thinking how stupid to trust them. Well to refresh your memory here is my information Rakel Fermin my phone number (203)223-3130. The only thing I want is my money back and then I don’t want to hearing from Rainmakers never again. I’m a single Mom supporting 2 little boys. That money was my savings.You people sells dreams that is not true.",
+        "content_hash": "f258a6a7a80c98feb434b503412e5f940bd88e7aae27340d116409ccbdce8c26",
+        "fetched_at": "2026-12-09T03:37:34.507053Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "uk.trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_feec3d8f99eea2b6a40a5a4b",
+        "source_url": "https://www.amazon.com/dp/B003XZQQZM",
+        "title": "don't waste your time on this kit - you likely have half this stuff at home and the rest is cheaper at the craft store",
+        "exact_text": "trying to repair a small burn hole in a faux leather olive green/grey/brown (fatigue?) color moto jacket, and this was the best do-it-yourself repair kit on the market with the highest rating, and it claimed to work on faux leather, burn holes, comes with a great mix of colors, etc.  no biggie, i figured the jacket was pretty cheap and having it professionally repaired would cost more than i paid for it on clearance.  but there are SO MANY PROBLEMS with this kit, and i have gone above and beyond making sure i follow the instructions, to the point of using super strong magnets to hold the repair area flat on top of a cookie sheet.<br /><br />- let's start with the backing fabric.  it is terrible.  too silky to work with a polyester jacket lining, and the openness of the gauze doesn't want to retain any of the &quot;repair compound&quot; and keep it from seeping through.<br /><br />- the &quot;repair compound&quot;, as i've read from some other reviews, is the same consistency as elmer's white school glue.  i've gone through SIX ROUNDS of the stuff, occupying my kitchen island for days trying to fill this hole - and it's not a big hole, maybe 0.5cm wide?  it's supposed to shrink the hole and fill it up to be level with the rest of the jacket.  i've tried all sorts of tricks at this point to see if there is anything i can do to make this work.  initially i followed the instructions so there was no excess but that was a terrible idea.  i have a sinking feeling my jacket, when i finally finish this entire process, will be glued to the cookie sheet, with the repair compound seeping through the backing fabric as well as the polyester lining of the jacket.<br /><br />- it does not help that there are only 3 swatches for leather grains, none of which suit my particular piece.  every time i apply a grain swatch overnight on top of the repair compound (and add some weight) it glues itself to the swatch and not the jacket.<br /><br />- since my jacket color is way out there and not exactly one color even (it is supposed to look a bit faded in spots) i know i wasted a lot of paint - which i believe another reviewer said was latex, which would make sense unless we were actually working with real leather or pleather patches and dyes and bonding materials.  i was able to correctly color match the spot i plan on fixing as i tested on a tiny area of the jacket where nobody can see, three slightly different variations of color.  it should definitely be noted that it does dry darker than it looks in whatever container you decide to mix it in.  this, btw, is not provided, so there goes some tupperware.  on the bright side i am grateful i went to art school for so many years and worked in design for so long.  unless you're a creative or crafty type and understand your color wheel the color guidelines won't help you much.  also, only one pipette is included, a mini brush with a head far too large for a small repair such as mine, one sponge - for &quot;feathering&quot; and blending into the surrounding area.  if you have any brushes i suggest you break out the brushes.  and i wish i could have used less paint but mine was very liquidy even after hard shaking and trying to get a 'drop' of a color often resulted in far too much falling in and having to continue adding from there.<br /><br />- the sealant practically ruined all the hard work i had done up to that point building up layers of glue and paint and trying to add texture along the way.  it felt like nail polish remover on a hangnail and actually altered the original faded style dye job of my jacket itself, and aside from the big chunky glued spot seemed to thin it out so it ballooned around it.<br /><br />all in all, had i known what this kit really entailed and that it wasn't really going to work on my problem, i would have used better materials, some of which i already own, like a tighter weave impermeable backing cloth like microfiber, a much better filler/repair compound (maybe gorilla glue or loctite for vinyl/fabric/plastic flexible adhesive), picked up small quantities of latex paints and the right brushes in only the colors i needed, used some scrap leather or even an old ruined shoe to add grain, and used basic weatherproofing spray as a sealant.  total money i would have needed to spend had i used 20/20 hindsight is whatever the latex paints would have cost me.  another cheap way to do this would have been to fill the hole to size with scrap leather or leather-textured vinyl/polyurethane using an x-acto knife, use a flexible adhesive as mentioned above to secure it, and then paint it to match with latex paints and blend.  there are so many cheaper and easier ways to do this that would actually work.  had i known all of this sooner i never would have wasted so much time and effort and energy on a shoddy repair with a WAY overpriced kit.",
+        "content_hash": "f47cb5916c257394ce0d7e9a761090414081ff12a4661fa59ff627d927b45c3e",
+        "fetched_at": "2026-12-09T03:37:43.218774Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_0dbf16260d42041fc6f19038",
+        "source_url": "https://www.trustpilot.com/review/www.supplementsolutions.co.uk",
+        "title": "Trustpilot (www.supplementsolutions.co.uk): NEVER USE THESE SCUM THEY HAVE NO INTEGRITY",
+        "exact_text": "NEVER USE THESE SCUM THEY HAVE NO INTEGRITY Avoid these people they are insincere and have no idea about customer service whatsoever. They are extremely rude, ignorant, extremely obnoxious. They fail to deliver items and fail to give refunds so court action will be taken against them to recover the money they have effectively stolen. I will never use these thieves again. Beware they do not package your products properly with enough protection in transit as I have constantly had ripped and torn boxes from them in the past.",
+        "content_hash": "77a9124398cb372f607bbcf57fa3bd0426292946e4c28ede7596eb865b759357",
+        "fetched_at": "2026-12-09T03:37:50.084744Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      },
+      {
+        "passage_id": "catalog_489d6f74d2520ccd517676ff",
+        "source_url": "https://www.amazon.com/dp/B082PR8K36",
+        "title": "The Velcro patch partially detached after one use.",
+        "exact_text": "The Velcro patch partially detached after one use. I can reinforce that seam with hand stitches, but it’s a pain to have to do that. Otherwise, it’s a very decent basic dog jacket.",
+        "content_hash": "bc492c32348246cdece63e1e647272d99dbbd4a7fc005e5e1971f7a542aefafa",
+        "fetched_at": "2026-12-09T03:37:59.526221Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_9e860ae20f4045c2",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8153432/",
+        "title": "Checking your browser - reCAPTCHA",
+        "exact_text": "Checking your browser before accessing pmc.ncbi.nlm.nih.gov ... Click here if you are not automatically redirected after 5 seconds.",
+        "content_hash": "febad3f3fe620c1fa70fbdc5b5d462a0bb66ad2faf9e39bbd8dd6eaad086906d",
+        "fetched_at": "2026-12-09T03:37:23.348353Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 32,
+        "source_domain": "pmc.ncbi.nlm.nih.gov"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Experiences inconsistent or inaccurate data recordings. Direct consequence: Loss of trust in the device's accuracy",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Incorrectly applies the patch. Direct consequence: Patch does not maintain skin contact or is not positioned correctly",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Reviews inaccurate data. Direct consequence: Makes incorrect conclusions about patient's sleep patterns",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Attempts to sync patch data with smartphone app. Direct consequence: Fails to successfully sync data due to technical difficulties",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Reviews inaccurate breathing pattern data. Direct consequence: Makes incorrect assessments or recommendations",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Reads negative reviews or testimonials from other users. Direct consequence: Increased skepticism about the device's effectiveness",
+        "passage_id": "catalog_25e8a2b3b79bfe2eca62c01a",
+        "verdict": "Supported",
+        "supporting_quote": "They may their home employed to write good reviews about them. They are completely scammers.",
+        "rationale": "The passage contains a negative review from a user who claims to have been scammed, which supports the claim that reading negative reviews can increase skepticism about the device's effectiveness."
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Seeks assistance from customer support or online resources. Direct consequence: Receives inadequate or unclear guidance",
+        "passage_id": "catalog_0dbf16260d42041fc6f19038",
+        "verdict": "Supported",
+        "supporting_quote": "They are extremely rude, ignorant, extremely obnoxious. They fail to deliver items and fail to give refunds",
+        "rationale": "The passage describes a negative experience with customer service, which supports the claim that seeking assistance may result in inadequate or unclear guidance."
+      },
+      {
+        "trajectory_id": "b50_15_sleep_patch_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Perspiration or side sleeping causes the patch's adhesive to detach. Direct consequence: The patch loses skin contact, compromising signal logging",
+        "passage_id": "catalog_489d6f74d2520ccd517676ff",
+        "verdict": "Supported",
+        "supporting_quote": "The Velcro patch partially detached after one use.",
+        "rationale": "The passage mentions that the patch partially detached after one use, which supports the claim that the patch's adhesive can detach due to certain factors, potentially compromising signal logging."
+      }
+    ],
+    "claim_support_rate": 0.375,
+    "direct_evidence_count": 0,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Home Sleep Breathing Patch Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Sleep Breathing Patch Patients will correctly apply and position the patch on their chest without assistance.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Sleep Breathing Patch Patients will have the necessary technical proficiency to sync the patch data with their smartphone app via Bluetooth.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Home Sleep Breathing Patch The patch's adhesive will maintain skin contact throughout the night, even with perspiration or side sleeping.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_25e8a2b3b79bfe2eca62c01a",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://uk.trustpilot.com/review/therainmakerchallenge.com",
+        "title_or_context": "Trustpilot (The Rainmaker Challenge by The Rainmaker Family): Those people brainwashed you",
+        "content": "Those people brainwashed you Those people brainwashed you. They may their home employed to write good reviews about them. They are completely scammers. I lost more the $4,000 dollars and they don’t want to return my money back. They blocked me every where. To not send more messages or emails. I was sending them for about 2 months to cancel my account and they still taking money. I only have one class I didn’t understand nothing. I sending massages and emails and nobody answers me till now that they not going to reimburse my money. I’m a single mom of 2 boys. I can’t sleep just thinking how stupid to trust them. Well to refresh your memory here is my information Rakel Fermin my phone number (203)223-3130. The only thing I want is my money back and then I don’t want to hearing from Rainmakers never again. I’m a single Mom supporting 2 little boys. That money was my savings.You people sells dreams that is not true.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "db38e5a04ed7dda1",
+        "harvested_at": "2026-11-16T14:01:48.907778Z"
+      },
+      {
+        "id": "catalog_feec3d8f99eea2b6a40a5a4b",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B003XZQQZM",
+        "title_or_context": "don't waste your time on this kit - you likely have half this stuff at home and the rest is cheaper at the craft store",
+        "content": "trying to repair a small burn hole in a faux leather olive green/grey/brown (fatigue?) color moto jacket, and this was the best do-it-yourself repair kit on the market with the highest rating, and it claimed to work on faux leather, burn holes, comes with a great mix of colors, etc.  no biggie, i figured the jacket was pretty cheap and having it professionally repaired would cost more than i paid for it on clearance.  but there are SO MANY PROBLEMS with this kit, and i have gone above and beyond making sure i follow the instructions, to the point of using super strong magnets to hold the repair area flat on top of a cookie sheet.<br /><br />- let's start with the backing fabric.  it is terrible.  too silky to work with a polyester jacket lining, and the openness of the gauze doesn't want to retain any of the &quot;repair compound&quot; and keep it from seeping through.<br /><br />- the &quot;repair compound&quot;, as i've read from some other reviews, is the same consistency as elmer's white school glue.  i've gone through SIX ROUNDS of the stuff, occupying my kitchen island for days trying to fill this hole - and it's not a big hole, maybe 0.5cm wide?  it's supposed to shrink the hole and fill it up to be level with the rest of the jacket.  i've tried all sorts of tricks at this point to see if there is anything i can do to make this work.  initially i followed the instructions so there was no excess but that was a terrible idea.  i have a sinking feeling my jacket, when i finally finish this entire process, will be glued to the cookie sheet, with the repair compound seeping through the backing fabric as well as the polyester lining of the jacket.<br /><br />- it does not help that there are only 3 swatches for leather grains, none of which suit my particular piece.  every time i apply a grain swatch overnight on top of the repair compound (and add some weight) it glues itself to the swatch and not the jacket.<br /><br />- since my jacket color is way out there and not exactly one color even (it is supposed to look a bit faded in spots) i know i wasted a lot of paint - which i believe another reviewer said was latex, which would make sense unless we were actually working with real leather or pleather patches and dyes and bonding materials.  i was able to correctly color match the spot i plan on fixing as i tested on a tiny area of the jacket where nobody can see, three slightly different variations of color.  it should definitely be noted that it does dry darker than it looks in whatever container you decide to mix it in.  this, btw, is not provided, so there goes some tupperware.  on the bright side i am grateful i went to art school for so many years and worked in design for so long.  unless you're a creative or crafty type and understand your color wheel the color guidelines won't help you much.  also, only one pipette is included, a mini brush with a head far too large for a small repair such as mine, one sponge - for &quot;feathering&quot; and blending into the surrounding area.  if you have any brushes i suggest you break out the brushes.  and i wish i could have used less paint but mine was very liquidy even after hard shaking and trying to get a 'drop' of a color often resulted in far too much falling in and having to continue adding from there.<br /><br />- the sealant practically ruined all the hard work i had done up to that point building up layers of glue and paint and trying to add texture along the way.  it felt like nail polish remover on a hangnail and actually altered the original faded style dye job of my jacket itself, and aside from the big chunky glued spot seemed to thin it out so it ballooned around it.<br /><br />all in all, had i known what this kit really entailed and that it wasn't really going to work on my problem, i would have used better materials, some of which i already own, like a tighter weave impermeable backing cloth like microfiber, a much better filler/repair compound (maybe gorilla glue or loctite for vinyl/fabric/plastic flexible adhesive), picked up small quantities of latex paints and the right brushes in only the colors i needed, used some scrap leather or even an old ruined shoe to add grain, and used basic weatherproofing spray as a sealant.  total money i would have needed to spend had i used 20/20 hindsight is whatever the latex paints would have cost me.  another cheap way to do this would have been to fill the hole to size with scrap leather or leather-textured vinyl/polyurethane using an x-acto knife, use a flexible adhesive as mentioned above to secure it, and then paint it to match with latex paints and blend.  there are so many cheaper and easier ways to do this that would actually work.  had i known all of this sooner i never would have wasted so much time and effort and energy on a shoddy repair with a WAY overpriced kit.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "f398580997119f7c",
+        "harvested_at": "2026-11-16T13:59:41.289587Z"
+      },
+      {
+        "id": "catalog_0dbf16260d42041fc6f19038",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.trustpilot.com/review/www.supplementsolutions.co.uk",
+        "title_or_context": "Trustpilot (www.supplementsolutions.co.uk): NEVER USE THESE SCUM THEY HAVE NO INTEGRITY",
+        "content": "NEVER USE THESE SCUM THEY HAVE NO INTEGRITY Avoid these people they are insincere and have no idea about customer service whatsoever. They are extremely rude, ignorant, extremely obnoxious. They fail to deliver items and fail to give refunds so court action will be taken against them to recover the money they have effectively stolen. I will never use these thieves again. Beware they do not package your products properly with enough protection in transit as I have constantly had ripped and torn boxes from them in the past.",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c02f99f04a9306d7",
+        "harvested_at": "2026-11-16T14:01:48.910758Z"
+      },
+      {
+        "id": "catalog_489d6f74d2520ccd517676ff",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B082PR8K36",
+        "title_or_context": "The Velcro patch partially detached after one use.",
+        "content": "The Velcro patch partially detached after one use. I can reinforce that seam with hand stitches, but it’s a pain to have to do that. Otherwise, it’s a very decent basic dog jacket.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "355b63bd45b8f516",
+        "harvested_at": "2026-11-16T13:59:41.306892Z"
+      }
+    ],
+    "web_sources": [],
+    "web_search_queries": [
+      {
+        "query": "Fitbit or Apple Watch accuracy complaints OR reliability issues OR trust in health tracking",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Patients will trust the accuracy of the breathing pattern data recorded by the patch and uploaded to the app. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      },
+      {
+        "query": "(Pulse oximeter OR smartwatch health tracking) complaints OR accuracy issues OR trust in vital sign monitoring",
+        "num_results": 8,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.reddit.com/r/fitbit/comments/yjc9sv/my_thoughts_trying_an_apple_watch_after_being_a/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

@@ -1,0 +1,1446 @@
+{
+  "product_id": "b50_08_school_shuttle",
+  "product_name": "School Shuttle ETA",
+  "started_at": "2026-12-09T03:22:09.438307+00:00",
+  "completed_at": "2026-12-09T03:25:19.799875+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "pipeline": "benchmarks.run_benchmark_50.run_prism_research_run",
+    "model": "llama-3.3-70b-instruct",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1",
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot per product",
+    "run_budget": "RunBudget defaults"
+  },
+  "duration_seconds": 190.26689386367798,
+  "web_search_queries": [
+    {
+      "query": "public transit app complaints about ETA accuracy OR ride-sharing service reviews of delay alerts",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "school bus tracking app reviews OR complaints about public transit ETA accuracy OR ride-sharing delay alert issues",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "pool_queries": [
+    {
+      "query": "School Shuttle ETA Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "School Shuttle ETA The app will be able to maintain accurate and up-to-date ETA estimates despite variable cellular coverage in suburban areas.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "School Shuttle ETA Parents will consistently check the app for updates on shuttle ETAs.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "School Shuttle ETA Parents will be able to easily navigate and understand the app's interface, even with limited technical expertise.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    }
+  ],
+  "web_source_urls": [
+    "https://www.goswift.ly/blog/eta-completeness-benchmark"
+  ],
+  "web_source_count": 1,
+  "token_usage": {
+    "prompt_tokens": 15721,
+    "completion_tokens": 15000,
+    "total_tokens": 30721,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_08_school_shuttle\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.\",\n      \"trigger\": \"Validate: Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the app's performance\\\" when testing the assumption \\\"Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.\\\", how many of 10 completed controlled trials exhibit \\\"Becomes frustrated with the app's performance\\\" when testing the assumption \\\"Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Receives an inaccurate ETA estimate or delay alert; observe: Loses trust in the app's ability to provide accurate information. 2. Actor: Parent; event: Experiences repeated instances of inaccurate ETA estimates or delay alerts; observe: Becomes frustrated with the app's performance. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Becomes frustrated with the app's performance\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.\",\n      \"trigger\": \"Validate: The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.\",\n      \"mechanism\": \"Under the supplied scenario \\\"The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.\\\", how many of 10 completed controlled trials exhibit \\\"Decreased trust in the app\\\" when testing the assumption \\\"The app will be able to maintain accurate and up-to-date ETA estimates despite variable cellular coverage in suburban areas.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.\\\", how many of 10 completed controlled trials exhibit \\\"Decreased trust in the app\\\" when testing the assumption \\\"The app will be able to maintain accurate and up-to-date ETA estimates despite variable cellular coverage in suburban areas.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The app will be able to maintain accurate and up-to-date ETA estimates despite variable cellular coverage in suburban areas.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: School Shuttle ETA App; event: Loss of cellular signal in suburban areas; observe: Inability to update ETA estimates in real-time. 2. Actor: Parents and Students; event: Receipt of delayed or inaccurate ETA estimates; observe: Decreased trust in the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Decreased trust in the app\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.\",\n      \"trigger\": \"Validate: Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.\",\n      \"mechanism\": \"Under the supplied scenario \\\"Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.\\\", how many of 10 completed controlled trials exhibit \\\"Has difficulty accessing the app\\\" when testing the assumption \\\"Parents will consistently check the app for updates on shuttle ETAs.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.\\\", how many of 10 completed controlled trials exhibit \\\"Has difficulty accessing the app\\\" when testing the assumption \\\"Parents will consistently check the app for updates on shuttle ETAs.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Parents will consistently check the app for updates on shuttle ETAs.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Fails to check the app regularly; observe: Misses important updates on shuttle ETAs. 2. Actor: Parent; event: Experiences variable cellular coverage; observe: Has difficulty accessing the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Has difficulty accessing the app\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disu\",\n      \"trigger\": \"Validate: Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disu\",\n      \"mechanism\": \"Under the supplied scenario \\\"Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disu\\\", how many of 10 completed controlled trials exhibit \\\"Parent misses important updates about their child's shuttle\\\" when testing the assumption \\\"Parents will be able to easily navigate and understand the app's interface, even with limited technical expertise.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disu\\\", how many of 10 completed controlled trials exhibit \\\"Parent misses important updates about their child's shuttle\\\" when testing the assumption \\\"Parents will be able to easily navigate and understand the app's interface, even with limited technical expertise.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Parents will be able to easily navigate and understand the app's interface, even with limited technical expertise.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Parent attempts to use the app with limited technical expertise; observe: Parent becomes frustrated with the app's interface. 2. Actor: Parent; event: Parent experiences difficulty finding estimated pickup times or delay alerts; observe: Parent misses important updates about their child's shuttle. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Parent misses important updates about their child's shuttle\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Residual Risk 5\",\n      \"trigger\": \"Unexpected boundary condition\",\n      \"mechanism\": \"System experiences unhandled operating state\",\n      \"user_or_operator_consequence\": \"Operational degradation\",\n      \"assumptions\": [\n        \"Normal operating assumptions may be violated\"\n      ],\n      \"validation_test\": \"Boundary stress test\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_08_school_shuttle_e715540b_h_2",
+        "product_id": "b50_08_school_shuttle",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_08_school_shuttle_feature_1",
+          "b50_08_school_shuttle_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_08_school_shuttle_e715540b_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_08_school_shuttle_e715540b_h_3",
+        "product_id": "b50_08_school_shuttle",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The app will be able to maintain accurate and up-to-date ETA estimates despite variable cellular coverage in suburban areas.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_08_school_shuttle_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_08_school_shuttle_e715540b_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_08_school_shuttle_e715540b_h_1",
+        "product_id": "b50_08_school_shuttle",
+        "category": "USER_BEHAVIOR",
+        "statement": "Parents will consistently check the app for updates on shuttle ETAs.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_08_school_shuttle_feature_1",
+          "b50_08_school_shuttle_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_08_school_shuttle_e715540b_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_08_school_shuttle_e715540b_h_4",
+        "product_id": "b50_08_school_shuttle",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Parents will be able to easily navigate and understand the app's interface, even with limited technical expertise.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_08_school_shuttle_feature_1",
+          "b50_08_school_shuttle_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_08_school_shuttle_e715540b_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.",
+        "category": "TRUST_AND_PERCEPTION",
+        "steps": [
+          {
+            "actor": "Parent",
+            "event": "Receives an inaccurate ETA estimate or delay alert",
+            "consequence": "Loses trust in the app's ability to provide accurate information",
+            "impact": "Decreased reliance on the app for planning purposes",
+            "supporting_passage_ids": [
+              "psg_58b77c141d1680da"
+            ]
+          },
+          {
+            "actor": "Parent",
+            "event": "Experiences repeated instances of inaccurate ETA estimates or delay alerts",
+            "consequence": "Becomes frustrated with the app's performance",
+            "impact": "Considers alternative solutions for tracking school shuttle arrival times",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_58b77c141d1680da",
+          "catalog_890fbba54670b5f3135c5940"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "School Shuttle ETA App",
+            "event": "Loss of cellular signal in suburban areas",
+            "consequence": "Inability to update ETA estimates in real-time",
+            "impact": "Delayed or inaccurate ETA estimates",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Parents and Students",
+            "event": "Receipt of delayed or inaccurate ETA estimates",
+            "consequence": "Decreased trust in the app",
+            "impact": "Increased frustration and potential churn",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_83dbd58f5566d879052727e3"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Parent",
+            "event": "Fails to check the app regularly",
+            "consequence": "Misses important updates on shuttle ETAs",
+            "impact": "Decreased satisfaction with the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Parent",
+            "event": "Experiences variable cellular coverage",
+            "consequence": "Has difficulty accessing the app",
+            "impact": "Frustration with the app's reliability",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_f362ada3e2aebbebbf56a42a"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disuse.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "Parent",
+            "event": "Parent attempts to use the app with limited technical expertise",
+            "consequence": "Parent becomes frustrated with the app's interface",
+            "impact": "Parent is less likely to continue using the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Parent",
+            "event": "Parent experiences difficulty finding estimated pickup times or delay alerts",
+            "consequence": "Parent misses important updates about their child's shuttle",
+            "impact": "Parent loses trust in the app and seeks alternative solutions",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "catalog_6a9978190d2bc4d0c43be794"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_08_school_shuttle_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_2",
+        "title": "Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Receives an inaccurate ETA estimate or delay alert",
+            "actor": "Parent",
+            "direct_consequence": "Loses trust in the app's ability to provide accurate information",
+            "emotional_or_friction_impact": "Decreased reliance on the app for planning purposes",
+            "supporting_passage_ids": [
+              "psg_58b77c141d1680da"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences repeated instances of inaccurate ETA estimates or delay alerts",
+            "actor": "Parent",
+            "direct_consequence": "Becomes frustrated with the app's performance",
+            "emotional_or_friction_impact": "Considers alternative solutions for tracking school shuttle arrival times",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.8634999999999999,
+        "plausibility_score": 0.5605,
+        "supporting_evidence_ids": [
+          "psg_58b77c141d1680da",
+          "catalog_890fbba54670b5f3135c5940"
+        ]
+      },
+      {
+        "id": "b50_08_school_shuttle_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_3",
+        "title": "The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Loss of cellular signal in suburban areas",
+            "actor": "School Shuttle ETA App",
+            "direct_consequence": "Inability to update ETA estimates in real-time",
+            "emotional_or_friction_impact": "Delayed or inaccurate ETA estimates",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Receipt of delayed or inaccurate ETA estimates",
+            "actor": "Parents and Students",
+            "direct_consequence": "Decreased trust in the app",
+            "emotional_or_friction_impact": "Increased frustration and potential churn",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7135,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_83dbd58f5566d879052727e3"
+        ]
+      },
+      {
+        "id": "b50_08_school_shuttle_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_1",
+        "title": "Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fails to check the app regularly",
+            "actor": "Parent",
+            "direct_consequence": "Misses important updates on shuttle ETAs",
+            "emotional_or_friction_impact": "Decreased satisfaction with the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Experiences variable cellular coverage",
+            "actor": "Parent",
+            "direct_consequence": "Has difficulty accessing the app",
+            "emotional_or_friction_impact": "Frustration with the app's reliability",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.7135,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_f362ada3e2aebbebbf56a42a"
+        ]
+      },
+      {
+        "id": "b50_08_school_shuttle_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_4",
+        "title": "Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disu",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Parent attempts to use the app with limited technical expertise",
+            "actor": "Parent",
+            "direct_consequence": "Parent becomes frustrated with the app's interface",
+            "emotional_or_friction_impact": "Parent is less likely to continue using the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Parent experiences difficulty finding estimated pickup times or delay alerts",
+            "actor": "Parent",
+            "direct_consequence": "Parent misses important updates about their child's shuttle",
+            "emotional_or_friction_impact": "Parent loses trust in the app and seeks alternative solutions",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.6635,
+        "plausibility_score": 0.5155000000000001,
+        "supporting_evidence_ids": [
+          "catalog_6a9978190d2bc4d0c43be794"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_08_school_shuttle_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "psg_58b77c141d1680da",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+              "title_or_context": "[Direct] Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+              "content": "most harmful to the rider experience. Without any update, apps like Google Maps, Transit, and Apple Maps often default to showing scheduled times, even for trips that may not be coming. Trip-stops where riders received reliable information, whether a real-time prediction (category 1) or a communicated disruption (category 3), are considered “complete.” Trip-stops where real-time information went dark (categories 2 and 4) are considered “incomplete.” Taking the percentage of complete trip-stops as a share of all scheduled trip-stops yields an agency’s ETA completeness score. By tracking these signals across millions of trips, agencies can pinpoint exactly where information drops off and use that insight to strengthen trust in their real-time data. Improve your agency’s ETA completeness score What does “good” look like? Just as the ETA Accuracy Benchmark created a shared language around what constitutes an “accurate” prediction, the ETA Completeness Benchmark aims to establish clear thresholds for gauging how “good” an agency’s ETA completeness is. For context, it’s important to remember what’s at stake. Every bit of missing data represents a moment of broken trust. Every time a rider has a long wait, misses a connection, or scrambles to get to work on time, service issues that might be otherwise forgivable become much harder to forget. Capturing these stakes requires tight thres",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.43,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "5bdeca5afab107fe",
+              "harvested_at": "2026-12-09T03:23:34.116374Z"
+            },
+            {
+              "id": "catalog_890fbba54670b5f3135c5940",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B09JXTHJKK",
+              "title_or_context": "Trust a band director on this.",
+              "content": "Junk.<br />I'm an elementary band director and I've had several students show up with these instruments. Please trust me - I've probably had 20 kids with Mendinis and have a lot more experience than one parent who (at the time of a review) had a positive outlook. Band directors all cringe at the name of Mendini, or any other of the cheap Amazon instruments. They. Do. Not. Last.<br /><br />1. Really, they do not last. I've never had a student play on one for more than a year. They break all the time. Constantly. Weekly, sometimes. Because they are cheap, noname instruments, they can't be fixed by repair shops because replacement parts don't exist and/or don't work. Many repair shops refuse to even try to fix it because even if it could be fixed, the metal is so thin, cheap, and brittle that it will either break or bend right back. Kids get frustrated when their instrument is never working and then quit.<br /><br />2. The tone is horrible. Absolutely horrible. This is not me being a picky band director - the kids even notice it and point it out. Nobody wants their kid to be singled out because they are doing some poorly - and it's not even the kid's fault!<br /><br />3. The tuning is extremely off. This is noticeable by the kids as well. It's to the point where the instrument is playing a completely different note than the one that it is supposed to sound like. No amount of adjustment from the kid or teacher will fix this. Your child will stick out and be embarrassed.<br /><br />4. No resale value. The instrument will not last long enough to even have value after a few months, but even if it did, it will not hold value. Good instruments are atill valuable years after - people are still playing on instruments from the 40s. In a few months, you will be stuck with a perpetually broken instrument that either you will pour money in to trying to fix it, or that is so broken it can't be fixed and then you are flat out of that money.<br /><br />I understand; band is expensive. But you could take this money and find a used instrument - a good brand- and end up with something that will WORK! If that's not an option, talk to your school's band director to see if they have school instruments available.<br /><br />Trust me - this is NOT band director approved. We call Mendinis 'instrument shaped objects' because that is exactly all they are.<br /><br />If you ignore the rest of my advice, at least do your kid one favor - don't get them a weird color of this instrument. It will only help all the other kids identify whose sound is bad even faster.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "c82d2aeb4c512332",
+              "harvested_at": "2026-11-16T13:59:41.338920Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "psg_58b77c141d1680da",
+          "catalog_890fbba54670b5f3135c5940"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_08_school_shuttle_prism_trajectory_1",
+            "detail": "Unknown: Experiences repeated instances of inaccurate ETA estimates or delay alerts. Direct consequence: Becomes frustrated with the app's performance; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_08_school_shuttle_prism_trajectory_1",
+            "detail": "Unknown: Receives an inaccurate ETA estimate or delay alert. Direct consequence: Loses trust in the app's ability to provide accurate information; The passage discusses the importance of accurate ETA information and the consequences of missing data, but it does not explicitly support or contradict the claim that receiving an inaccurate ETA estimate or delay alert would lead to losing trust in the app's ability to provide accurate information.",
+            "step_number": 1
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_08_school_shuttle_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "catalog_83dbd58f5566d879052727e3",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B0817CGWJV",
+              "title_or_context": "Limited ethernet ports - will serve as extensions to existing router",
+              "content": "Overall, I've got mixed feelings about vfc this mesh system. I already had a decent router and was probably pushing the limits of my provider anyway, but I was hoping for increased coverage. The first challenge came when i realized there weren't enough ethernet ports for the extras in our home (a couple hubs for alexa enabled devises, etc.) So i bought an ethernet port expansion device to use with this system. I dont know if that somehow confused the system or what, but walking through the installation seemed to result in little glitches. I finally pulled the extension out of the setup to just get something working and in the end, the whole thing didnt really perform any better than my old router (and with fewer devices). So now I plan on using thg hem in bridge mode - using them for added coverage was my original intent and they seem to accomplish that just fine. Apparently my old modem was doing a better job than I was giving it credit for.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "6ed3f47c75ec4721",
+              "harvested_at": "2026-11-16T13:59:41.271520Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_83dbd58f5566d879052727e3"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_08_school_shuttle_prism_trajectory_2",
+            "detail": "Unknown: Loss of cellular signal in suburban areas. Direct consequence: Inability to update ETA estimates in real-time; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_08_school_shuttle_prism_trajectory_2",
+            "detail": "Unknown: Receipt of delayed or inaccurate ETA estimates. Direct consequence: Decreased trust in the app; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_08_school_shuttle_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "catalog_f362ada3e2aebbebbf56a42a",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.amazon.com/dp/B003LPTAYI",
+              "title_or_context": "The quality of sound in the headphones sounds great, but they ruin it with this old school ...",
+              "content": "I bought these and was impressed at first, but after 2 times of using them they started making cracking noises when I moved the cable near the headphone jack.  The quality of sound in the headphones sounds great, but they ruin it with this old school cheap cable.",
+              "domain": "CONNECTED_HARDWARE_IOT",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "016a14438735cb95",
+              "harvested_at": "2026-11-16T13:59:41.340766Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_f362ada3e2aebbebbf56a42a"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_08_school_shuttle_prism_trajectory_3",
+            "detail": "Unknown: Fails to check the app regularly. Direct consequence: Misses important updates on shuttle ETAs; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_08_school_shuttle_prism_trajectory_3",
+            "detail": "Unknown: Experiences variable cellular coverage. Direct consequence: Has difficulty accessing the app; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_08_school_shuttle_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "catalog_6a9978190d2bc4d0c43be794",
+              "source_type": "APP_REVIEWS",
+              "source_reference": "https://www.trustpilot.com/review/www.next.co.uk",
+              "title_or_context": "Trustpilot (www.next.co.uk): Delayed item with no ETA",
+              "content": "Delayed item with no ETA Delayed item with no ETA. Live chat function not available each time I tried. Emailed via online form yesterday but I don't know how long response will be. Better information and quicker support would be helpful for Xmas shopping. Also item descriptions online could be improved",
+              "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.8,
+              "direction": "SUPPORTS_VULNERABILITY",
+              "source_fingerprint": "54c0d5feb682d5a4",
+              "harvested_at": "2026-11-16T14:01:48.916546Z"
+            }
+          ],
+          "grounding_level": "ANECDOTAL",
+          "critique_notes": "Citations resolve to relevant vulnerability evidence."
+        },
+        "resolved_evidence_ids": [
+          "catalog_6a9978190d2bc4d0c43be794"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_08_school_shuttle_prism_trajectory_4",
+            "detail": "Unknown: Parent attempts to use the app with limited technical expertise. Direct consequence: Parent becomes frustrated with the app's interface; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_08_school_shuttle_prism_trajectory_4",
+            "detail": "Unknown: Parent experiences difficulty finding estimated pickup times or delay alerts. Direct consequence: Parent misses important updates about their child's shuttle; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 10,
+      "retry_attempts": 2,
+      "prompt_tokens": 15721,
+      "completion_tokens": 15000,
+      "evidence_tokens": 2910,
+      "cumulative_evidence_tokens": 2910,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 184.849,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_08_school_shuttle",
+      "product_name": "School Shuttle ETA",
+      "generated_at": "2026-12-09T03:25:19.784527Z",
+      "executive_summary": "4 assumptions supplied; 4 unique scenario hypotheses from 4 explored branches. 0/4 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_08_school_shuttle_prism_trajectory_1: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Experiences repeated instances of inaccurate ETA estimates or delay alerts. Direct consequence: Becomes frustrated with the app's performance; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Receives an inaccurate ETA estimate or delay alert. Direct consequence: Loses trust in the app's ability to provide accurate information; The passage discusses the importance of accurate ETA information and the consequences of missing data, but it does not explicitly support or contradict the claim that receiving an inaccurate ETA estimate or delay alert would lead to losing trust in the app's ability to provide accurate information.\nb50_08_school_shuttle_prism_trajectory_2: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Loss of cellular signal in suburban areas. Direct consequence: Inability to update ETA estimates in real-time; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Receipt of delayed or inaccurate ETA estimates. Direct consequence: Decreased trust in the app; Cited passage not supplied or step uncited\nb50_08_school_shuttle_prism_trajectory_3: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Fails to check the app regularly. Direct consequence: Misses important updates on shuttle ETAs; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Experiences variable cellular coverage. Direct consequence: Has difficulty accessing the app; Cited passage not supplied or step uncited\nb50_08_school_shuttle_prism_trajectory_4: unverified hypothesis; audit level ANECDOTAL. UNSUPPORTED_CLAIM: Unknown: Parent attempts to use the app with limited technical expertise. Direct consequence: Parent becomes frustrated with the app's interface; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Parent experiences difficulty finding estimated pickup times or delay alerts. Direct consequence: Parent misses important updates about their child's shuttle; Cited passage not supplied or step uncited\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_08_school_shuttle_e715540b_h_2",
+          "product_id": "b50_08_school_shuttle",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_08_school_shuttle_feature_1",
+            "b50_08_school_shuttle_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_08_school_shuttle_e715540b_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_08_school_shuttle_e715540b_h_3",
+          "product_id": "b50_08_school_shuttle",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The app will be able to maintain accurate and up-to-date ETA estimates despite variable cellular coverage in suburban areas.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_08_school_shuttle_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_08_school_shuttle_e715540b_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_08_school_shuttle_e715540b_h_1",
+          "product_id": "b50_08_school_shuttle",
+          "category": "USER_BEHAVIOR",
+          "statement": "Parents will consistently check the app for updates on shuttle ETAs.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_08_school_shuttle_feature_1",
+            "b50_08_school_shuttle_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_08_school_shuttle_e715540b_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_08_school_shuttle_e715540b_h_4",
+          "product_id": "b50_08_school_shuttle",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Parents will be able to easily navigate and understand the app's interface, even with limited technical expertise.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_08_school_shuttle_feature_1",
+            "b50_08_school_shuttle_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_08_school_shuttle_e715540b_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "catalog_f362ada3e2aebbebbf56a42a",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B003LPTAYI",
+          "title_or_context": "The quality of sound in the headphones sounds great, but they ruin it with this old school ...",
+          "content": "I bought these and was impressed at first, but after 2 times of using them they started making cracking noises when I moved the cable near the headphone jack.  The quality of sound in the headphones sounds great, but they ruin it with this old school cheap cable.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "016a14438735cb95",
+          "harvested_at": "2026-11-16T13:59:41.340766Z"
+        },
+        {
+          "id": "catalog_890fbba54670b5f3135c5940",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B09JXTHJKK",
+          "title_or_context": "Trust a band director on this.",
+          "content": "Junk.<br />I'm an elementary band director and I've had several students show up with these instruments. Please trust me - I've probably had 20 kids with Mendinis and have a lot more experience than one parent who (at the time of a review) had a positive outlook. Band directors all cringe at the name of Mendini, or any other of the cheap Amazon instruments. They. Do. Not. Last.<br /><br />1. Really, they do not last. I've never had a student play on one for more than a year. They break all the time. Constantly. Weekly, sometimes. Because they are cheap, noname instruments, they can't be fixed by repair shops because replacement parts don't exist and/or don't work. Many repair shops refuse to even try to fix it because even if it could be fixed, the metal is so thin, cheap, and brittle that it will either break or bend right back. Kids get frustrated when their instrument is never working and then quit.<br /><br />2. The tone is horrible. Absolutely horrible. This is not me being a picky band director - the kids even notice it and point it out. Nobody wants their kid to be singled out because they are doing some poorly - and it's not even the kid's fault!<br /><br />3. The tuning is extremely off. This is noticeable by the kids as well. It's to the point where the instrument is playing a completely different note than the one that it is supposed to sound like. No amount of adjustment from the kid or teacher will fix this. Your child will stick out and be embarrassed.<br /><br />4. No resale value. The instrument will not last long enough to even have value after a few months, but even if it did, it will not hold value. Good instruments are atill valuable years after - people are still playing on instruments from the 40s. In a few months, you will be stuck with a perpetually broken instrument that either you will pour money in to trying to fix it, or that is so broken it can't be fixed and then you are flat out of that money.<br /><br />I understand; band is expensive. But you could take this money and find a used instrument - a good brand- and end up with something that will WORK! If that's not an option, talk to your school's band director to see if they have school instruments available.<br /><br />Trust me - this is NOT band director approved. We call Mendinis 'instrument shaped objects' because that is exactly all they are.<br /><br />If you ignore the rest of my advice, at least do your kid one favor - don't get them a weird color of this instrument. It will only help all the other kids identify whose sound is bad even faster.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "c82d2aeb4c512332",
+          "harvested_at": "2026-11-16T13:59:41.338920Z"
+        },
+        {
+          "id": "catalog_6a9978190d2bc4d0c43be794",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.trustpilot.com/review/www.next.co.uk",
+          "title_or_context": "Trustpilot (www.next.co.uk): Delayed item with no ETA",
+          "content": "Delayed item with no ETA Delayed item with no ETA. Live chat function not available each time I tried. Emailed via online form yesterday but I don't know how long response will be. Better information and quicker support would be helpful for Xmas shopping. Also item descriptions online could be improved",
+          "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "54c0d5feb682d5a4",
+          "harvested_at": "2026-11-16T14:01:48.916546Z"
+        },
+        {
+          "id": "psg_58b77c141d1680da",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+          "title_or_context": "[Direct] Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+          "content": "most harmful to the rider experience. Without any update, apps like Google Maps, Transit, and Apple Maps often default to showing scheduled times, even for trips that may not be coming. Trip-stops where riders received reliable information, whether a real-time prediction (category 1) or a communicated disruption (category 3), are considered “complete.” Trip-stops where real-time information went dark (categories 2 and 4) are considered “incomplete.” Taking the percentage of complete trip-stops as a share of all scheduled trip-stops yields an agency’s ETA completeness score. By tracking these signals across millions of trips, agencies can pinpoint exactly where information drops off and use that insight to strengthen trust in their real-time data. Improve your agency’s ETA completeness score What does “good” look like? Just as the ETA Accuracy Benchmark created a shared language around what constitutes an “accurate” prediction, the ETA Completeness Benchmark aims to establish clear thresholds for gauging how “good” an agency’s ETA completeness is. For context, it’s important to remember what’s at stake. Every bit of missing data represents a moment of broken trust. Every time a rider has a long wait, misses a connection, or scrambles to get to work on time, service issues that might be otherwise forgivable become much harder to forget. Capturing these stakes requires tight thres",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.43,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "5bdeca5afab107fe",
+          "harvested_at": "2026-12-09T03:23:34.116374Z"
+        },
+        {
+          "id": "catalog_83dbd58f5566d879052727e3",
+          "source_type": "APP_REVIEWS",
+          "source_reference": "https://www.amazon.com/dp/B0817CGWJV",
+          "title_or_context": "Limited ethernet ports - will serve as extensions to existing router",
+          "content": "Overall, I've got mixed feelings about vfc this mesh system. I already had a decent router and was probably pushing the limits of my provider anyway, but I was hoping for increased coverage. The first challenge came when i realized there weren't enough ethernet ports for the extras in our home (a couple hubs for alexa enabled devises, etc.) So i bought an ethernet port expansion device to use with this system. I dont know if that somehow confused the system or what, but walking through the installation seemed to result in little glitches. I finally pulled the extension out of the setup to just get something working and in the end, the whole thing didnt really perform any better than my old router (and with fewer devices). So now I plan on using thg hem in bridge mode - using them for added coverage was my original intent and they seem to accomplish that just fine. Apparently my old modem was doing a better job than I was giving it credit for.",
+          "domain": "CONNECTED_HARDWARE_IOT",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.8,
+          "direction": "SUPPORTS_VULNERABILITY",
+          "source_fingerprint": "6ed3f47c75ec4721",
+          "harvested_at": "2026-11-16T13:59:41.271520Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_08_school_shuttle_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_2",
+          "title": "Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Receives an inaccurate ETA estimate or delay alert",
+              "actor": "Parent",
+              "direct_consequence": "Loses trust in the app's ability to provide accurate information",
+              "emotional_or_friction_impact": "Decreased reliance on the app for planning purposes",
+              "supporting_passage_ids": [
+                "psg_58b77c141d1680da"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences repeated instances of inaccurate ETA estimates or delay alerts",
+              "actor": "Parent",
+              "direct_consequence": "Becomes frustrated with the app's performance",
+              "emotional_or_friction_impact": "Considers alternative solutions for tracking school shuttle arrival times",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.8634999999999999,
+          "plausibility_score": 0.5605,
+          "supporting_evidence_ids": [
+            "psg_58b77c141d1680da",
+            "catalog_890fbba54670b5f3135c5940"
+          ]
+        },
+        {
+          "id": "b50_08_school_shuttle_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_3",
+          "title": "The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Loss of cellular signal in suburban areas",
+              "actor": "School Shuttle ETA App",
+              "direct_consequence": "Inability to update ETA estimates in real-time",
+              "emotional_or_friction_impact": "Delayed or inaccurate ETA estimates",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Receipt of delayed or inaccurate ETA estimates",
+              "actor": "Parents and Students",
+              "direct_consequence": "Decreased trust in the app",
+              "emotional_or_friction_impact": "Increased frustration and potential churn",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7135,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_83dbd58f5566d879052727e3"
+          ]
+        },
+        {
+          "id": "b50_08_school_shuttle_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_1",
+          "title": "Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fails to check the app regularly",
+              "actor": "Parent",
+              "direct_consequence": "Misses important updates on shuttle ETAs",
+              "emotional_or_friction_impact": "Decreased satisfaction with the app",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Experiences variable cellular coverage",
+              "actor": "Parent",
+              "direct_consequence": "Has difficulty accessing the app",
+              "emotional_or_friction_impact": "Frustration with the app's reliability",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.7135,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_f362ada3e2aebbebbf56a42a"
+          ]
+        },
+        {
+          "id": "b50_08_school_shuttle_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_4",
+          "title": "Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disu",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Parent attempts to use the app with limited technical expertise",
+              "actor": "Parent",
+              "direct_consequence": "Parent becomes frustrated with the app's interface",
+              "emotional_or_friction_impact": "Parent is less likely to continue using the app",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Parent experiences difficulty finding estimated pickup times or delay alerts",
+              "actor": "Parent",
+              "direct_consequence": "Parent misses important updates about their child's shuttle",
+              "emotional_or_friction_impact": "Parent loses trust in the app and seeks alternative solutions",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.6635,
+          "plausibility_score": 0.5155000000000001,
+          "supporting_evidence_ids": [
+            "catalog_6a9978190d2bc4d0c43be794"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-b12d485c01a8fdb0041d",
+          "title": "Validate: Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.",
+          "question_to_validate": "Under the supplied scenario \"Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.\", how many of 10 completed controlled trials exhibit \"Becomes frustrated with the app's performance\" when testing the assumption \"Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app.\"?",
+          "associated_trajectory_id": "b50_08_school_shuttle_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Becomes frustrated with the app's performance\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-b12d485c01a8fdb0041d",
+            "target_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_2",
+            "title": "Proposed screening test: Parents do not trust the accuracy of the ETA estimates and delay alerts provided by the app.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Receives an inaccurate ETA estimate or delay alert; observe: Loses trust in the app's ability to provide accurate information. 2. Actor: Parent; event: Experiences repeated instances of inaccurate ETA estimates or delay alerts; observe: Becomes frustrated with the app's performance. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Becomes frustrated with the app's performance\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Becomes frustrated with the app's performance\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-e510a0af3117942defe9",
+          "title": "Validate: The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.",
+          "question_to_validate": "Under the supplied scenario \"The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.\", how many of 10 completed controlled trials exhibit \"Decreased trust in the app\" when testing the assumption \"The app will be able to maintain accurate and up-to-date ETA estimates despite variable cellular coverage in suburban areas.\"?",
+          "associated_trajectory_id": "b50_08_school_shuttle_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"Decreased trust in the app\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-e510a0af3117942defe9",
+            "target_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_3",
+            "title": "Proposed screening test: The app fails to maintain accurate ETA estimates due to variable cellular coverage in suburban areas.",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The app will be able to maintain accurate and up-to-date ETA estimates despite variable cellular coverage in suburban areas.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: School Shuttle ETA App; event: Loss of cellular signal in suburban areas; observe: Inability to update ETA estimates in real-time. 2. Actor: Parents and Students; event: Receipt of delayed or inaccurate ETA estimates; observe: Decreased trust in the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Decreased trust in the app\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Decreased trust in the app\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-fb2b9f6416778b512a68",
+          "title": "Validate: Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.",
+          "question_to_validate": "Under the supplied scenario \"Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.\", how many of 10 completed controlled trials exhibit \"Has difficulty accessing the app\" when testing the assumption \"Parents will consistently check the app for updates on shuttle ETAs.\"?",
+          "associated_trajectory_id": "b50_08_school_shuttle_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Has difficulty accessing the app\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-fb2b9f6416778b512a68",
+            "target_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_1",
+            "title": "Proposed screening test: Parents may not consistently check the app for updates on shuttle ETAs, leading to decreased app effectiveness.",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Parents will consistently check the app for updates on shuttle ETAs.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Fails to check the app regularly; observe: Misses important updates on shuttle ETAs. 2. Actor: Parent; event: Experiences variable cellular coverage; observe: Has difficulty accessing the app. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Has difficulty accessing the app\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Has difficulty accessing the app\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-e1b4e963e9a2e28824b5",
+          "title": "Validate: Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disu",
+          "question_to_validate": "Under the supplied scenario \"Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disu\", how many of 10 completed controlled trials exhibit \"Parent misses important updates about their child's shuttle\" when testing the assumption \"Parents will be able to easily navigate and understand the app's interface, even with limited technical expertise.\"?",
+          "associated_trajectory_id": "b50_08_school_shuttle_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"Parent misses important updates about their child's shuttle\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-e1b4e963e9a2e28824b5",
+            "target_assumption_id": "asm_b50_08_school_shuttle_e715540b_h_4",
+            "title": "Proposed screening test: Parents may struggle to navigate the app's interface due to limited technical expertise, leading to frustration and disu",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Parents will be able to easily navigate and understand the app's interface, even with limited technical expertise.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Parent; event: Parent attempts to use the app with limited technical expertise; observe: Parent becomes frustrated with the app's interface. 2. Actor: Parent; event: Parent experiences difficulty finding estimated pickup times or delay alerts; observe: Parent misses important updates about their child's shuttle. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Parent misses important updates about their child's shuttle\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Parent misses important updates about their child's shuttle\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_08_school_shuttle_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_08_school_shuttle_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_08_school_shuttle_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_08_school_shuttle_prism_trajectory_4",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "catalog_890fbba54670b5f3135c5940",
+        "source_url": "https://www.amazon.com/dp/B09JXTHJKK",
+        "title": "Trust a band director on this.",
+        "exact_text": "Junk.<br />I'm an elementary band director and I've had several students show up with these instruments. Please trust me - I've probably had 20 kids with Mendinis and have a lot more experience than one parent who (at the time of a review) had a positive outlook. Band directors all cringe at the name of Mendini, or any other of the cheap Amazon instruments. They. Do. Not. Last.<br /><br />1. Really, they do not last. I've never had a student play on one for more than a year. They break all the time. Constantly. Weekly, sometimes. Because they are cheap, noname instruments, they can't be fixed by repair shops because replacement parts don't exist and/or don't work. Many repair shops refuse to even try to fix it because even if it could be fixed, the metal is so thin, cheap, and brittle that it will either break or bend right back. Kids get frustrated when their instrument is never working and then quit.<br /><br />2. The tone is horrible. Absolutely horrible. This is not me being a picky band director - the kids even notice it and point it out. Nobody wants their kid to be singled out because they are doing some poorly - and it's not even the kid's fault!<br /><br />3. The tuning is extremely off. This is noticeable by the kids as well. It's to the point where the instrument is playing a completely different note than the one that it is supposed to sound like. No amount of adjustment from the kid or teacher will fix this. Your child will stick out and be embarrassed.<br /><br />4. No resale value. The instrument will not last long enough to even have value after a few months, but even if it did, it will not hold value. Good instruments are atill valuable years after - people are still playing on instruments from the 40s. In a few months, you will be stuck with a perpetually broken instrument that either you will pour money in to trying to fix it, or that is so broken it can't be fixed and then you are flat out of that money.<br /><br />I understand; band is expensive. But you could take this money and find a used instrument - a good brand- and end up with something that will WORK! If that's not an option, talk to your school's band director to see if they have school instruments available.<br /><br />Trust me - this is NOT band director approved. We call Mendinis 'instrument shaped objects' because that is exactly all they are.<br /><br />If you ignore the rest of my advice, at least do your kid one favor - don't get them a weird color of this instrument. It will only help all the other kids identify whose sound is bad even faster.",
+        "content_hash": "56cf3959eedf22f701e51e42bd94e201f180bd970ef42b49b0d2ff2e6c1dca33",
+        "fetched_at": "2026-12-09T03:23:40.580038Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "psg_58b77c141d1680da",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "most harmful to the rider experience. Without any update, apps like Google Maps, Transit, and Apple Maps often default to showing scheduled times, even for trips that may not be coming. Trip-stops where riders received reliable information, whether a real-time prediction (category 1) or a communicated disruption (category 3), are considered “complete.” Trip-stops where real-time information went dark (categories 2 and 4) are considered “incomplete.” Taking the percentage of complete trip-stops as a share of all scheduled trip-stops yields an agency’s ETA completeness score. By tracking these signals across millions of trips, agencies can pinpoint exactly where information drops off and use that insight to strengthen trust in their real-time data. Improve your agency’s ETA completeness score What does “good” look like? Just as the ETA Accuracy Benchmark created a shared language around what constitutes an “accurate” prediction, the ETA Completeness Benchmark aims to establish clear thresholds for gauging how “good” an agency’s ETA completeness is. For context, it’s important to remember what’s at stake. Every bit of missing data represents a moment of broken trust. Every time a rider has a long wait, misses a connection, or scrambles to get to work on time, service issues that might be otherwise forgivable become much harder to forget. Capturing these stakes requires tight thres",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.109507Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 323,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "catalog_83dbd58f5566d879052727e3",
+        "source_url": "https://www.amazon.com/dp/B0817CGWJV",
+        "title": "Limited ethernet ports - will serve as extensions to existing router",
+        "exact_text": "Overall, I've got mixed feelings about vfc this mesh system. I already had a decent router and was probably pushing the limits of my provider anyway, but I was hoping for increased coverage. The first challenge came when i realized there weren't enough ethernet ports for the extras in our home (a couple hubs for alexa enabled devises, etc.) So i bought an ethernet port expansion device to use with this system. I dont know if that somehow confused the system or what, but walking through the installation seemed to result in little glitches. I finally pulled the extension out of the setup to just get something working and in the end, the whole thing didnt really perform any better than my old router (and with fewer devices). So now I plan on using thg hem in bridge mode - using them for added coverage was my original intent and they seem to accomplish that just fine. Apparently my old modem was doing a better job than I was giving it credit for.",
+        "content_hash": "c1494e276b3d1aa8d5a53b9824c37e865e178bec1f30357c97240a600b95a34f",
+        "fetched_at": "2026-12-09T03:24:51.102287Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_f362ada3e2aebbebbf56a42a",
+        "source_url": "https://www.amazon.com/dp/B003LPTAYI",
+        "title": "The quality of sound in the headphones sounds great, but they ruin it with this old school ...",
+        "exact_text": "I bought these and was impressed at first, but after 2 times of using them they started making cracking noises when I moved the cable near the headphone jack.  The quality of sound in the headphones sounds great, but they ruin it with this old school cheap cable.",
+        "content_hash": "21d9b746af6bf5ed622fe58381f1968d6adcc9e87ceeb0153e52668ff3e97a31",
+        "fetched_at": "2026-12-09T03:24:58.819426Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "amazon.com"
+      },
+      {
+        "passage_id": "catalog_6a9978190d2bc4d0c43be794",
+        "source_url": "https://www.trustpilot.com/review/www.next.co.uk",
+        "title": "Trustpilot (www.next.co.uk): Delayed item with no ETA",
+        "exact_text": "Delayed item with no ETA Delayed item with no ETA. Live chat function not available each time I tried. Emailed via online form yesterday but I don't know how long response will be. Better information and quicker support would be helpful for Xmas shopping. Also item descriptions online could be improved",
+        "content_hash": "16800cc10556c05e63bbb45c369815f1c2eeffcd7e7528d4624b07c368ce284f",
+        "fetched_at": "2026-12-09T03:25:05.836529Z",
+        "relevance_score": 0.8,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "SUPPORTS_VULNERABILITY",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "trustpilot.com"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_d60a62f541cfb9c3",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "agencies have the data to back that trust up, everyone wins. Ready to see where your agency stands? Get a personalized look at your agency’s ETA completeness and learn what it would take to close the gaps. Appendix: Benchmark definition The precise definition used in calculations is: The percentage of scheduled trip-stop combinations over a given time period that either (1) had an assigned vehicle and at least one prediction between 0-15 minutes out, or (2) had a “CANCELLED” designation for the trip ID or “SKIPPED” designation for the stop ID. (Note that what is not included in this analysis, but is also important, is the provision of service alerts and trip modifications data. Both are extremely valuable data sources for many passenger-facing tools and go beyond ETAs to provide other contextual information on service changes and detours. However, for simplicity, this benchmark is focused specifically on the completeness of ETA data in the trip updates feed.) Check out the technical documentation for the ETA Completeness Benchmark. CAD/AVL designed for real-world transit operations Get a real-time view of your fleet and improve on-time performance. CAD/AVL designed for real-world transit operations Get a real-time view of your fleet and improve on-time performance. Thank you for subscribing for our newsletter. Stay tuned for updates in your inbox. Transit insights You might als",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.115278Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 322,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_9249df9ba1657241",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "y About Swiftly Our mission and team Careers Culture, benefits, and open roles Partners Integrations and APIs Contact Get in touch now available CAD/AVL designed for real-world transit operations Get a real-time view of your fleet and improve on-time performance. now available CAD/AVL designed for real-world transit operations Get a real-time view of your fleet and improve on-time performance. Request a demo Request a demo Swiftly Login | Ridership Login Request a demo Request a demo Login Swiftly DashboardRidership Dashboard All posts Ghost buses are everywhere. Meet the benchmark haunting them back. Matt Fleck Senior Product Marketing Manager June 9, 2026 Copied Contents Heading 2 The bus didn’t come, but who’s counting? Most transit riders have experienced a ghost bus. The ETA counts down: 5 minutes to go… 3 minutes… 1 minute… 0. But no bus, no alert. Riders are left with the quiet frustration of not knowing whether to keep waiting or give up. These aren’t rare edge cases. A vast majority of riders experience ghost buses and similar gaps on a regular basis. Until now, there hasn’t been a standardized way to measure how often these types of gaps are actually happening. Initiatives like the ETA Accuracy Benchmark have gone a long way in quantifying how well agencies are providing real-time predictions worth trusting; but accuracy only describes predictions that are generated.",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.106686Z",
+        "relevance_score": 0.4,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 322,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_a933b867302d08c8",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "or cancellations happen, operational tools can automatically update rider-facing information to reflect temporary stops, cancellations, and detour paths. The benchmark highlights gaps in ETA completeness and also points to specific solutions. Some of the most effective strategies: improving vehicle-to-block assignment, ingesting multiple AVL sources, and feeding service adjustments directly into real-time systems. These types of tactics can have a real, tangible impact on the rider experience. KCATA in Kansas City, for example, has implemented all of these strategies in recent years. Most notably, the agency overhauled its disruption management workflows so that trip cancellations and detours automatically update rider apps. Riders know when a stop is skipped and a bus won’t be coming. Tyler Means, Chief Mobility and Strategy Officer, explains: “So what happens now is that dispatch can put a detour in and it automatically updates the rider. So a rider will know that the bus is no longer coming to them. We’re able to make sure that riders have the same information we do.” Stories like this illustrate a key point: improving ETA completeness is central to making better decisions, using resources more efficiently, and delivering more reliable rider experiences. What agencies and industry leaders are saying Cal-ITP (California Integrated Travel Project) “Our team at Cal-ITP is exci",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.111727Z",
+        "relevance_score": 0.4,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 314,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_e5103069bee3f11d",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "e it. In practice, ETA completeness is measured by analyzing all trip-stop combinations during a given service day, then categorizing each trip-stop into one of four categories: ✅ Delivered + communicated: Trips that ran as scheduled and were correctly displayed in real-time feeds. This is the domain of traditional prediction accuracy definitions, including the ETA Accuracy Benchmark.‍ ❌ Delivered + uncommunicated: Trips that ran as scheduled but weren’t reflected in real-time feeds. The bus showed up, but riders had no way to know it was coming. These are “zombie buses,” service that’s invisible to anyone checking an app or sign before heading to the stop.‍ ✅ Undelivered + communicated: Trips that didn’t run as scheduled, due to detours, skipped stops, or cancellations, but were correctly reflected in rider apps via proper designations (like CANCELLED or SKIPPED in GTFS-rt feeds). While not ideal, these cases still keep riders informed and are a vast improvement over providing riders with a false assumption of an incoming bus. ❌ Undelivered + uncommunicated: Trips that didn’t run as scheduled and had no real-time information available to riders at all. These “ghost buses” are the most harmful to the rider experience. Without any update, apps like Google Maps, Transit, and Apple Maps often default to showing scheduled times, even for trips that may not be coming. Trip-stops whe",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.108792Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 326,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_fe330625837987dd",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "idence in real-time bus arrival information.” —Jim Meduri, Senior Planner DCTA (Denton County, TX) “DCTA places a strong emphasis on delivering thorough and reliable information to our riders. This commitment is reflected in our day-to-day operations, our integration of multiple GPS data feeds with Swiftly, and our careful monitoring of service disruptions such as cancellations, closures, and detours. We’re pleased to support this ETA Completeness Benchmark standard and welcome continued industry alignment around improving data completeness.” —Kyler Hagler, Director of IT & Cybersecurity Transit “Real-time feeds that give riders on-again, off-again countdowns are a constant source of frustration. Too often, transit agencies have no idea how frequently they’re leaving riders in the dark. Swiftly and Cal-ITP are moving the industry in the right direction by developing the ETA Completeness Benchmark, and Transit’s app users will benefit on every trip they take.” —Guillaume Campagna, Chief Technology Officer Jarrett Walker + Associates “We think this metric can help agencies measure the performance of their real-time feeds in a way that is directly responsive to the experience of a rider.” —Evan Landman, Principal + Director of Research & Development Left Turn Right Turn (LTRT) “Ghost buses are one of the worst possible experiences for transit customers. Having a standardized way o",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.113162Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 318,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_e9241ee8785778f9",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "er.” —Evan Landman, Principal + Director of Research & Development Left Turn Right Turn (LTRT) “Ghost buses are one of the worst possible experiences for transit customers. Having a standardized way of measuring ETA completeness will allow us to evaluate how different solutions can address these data gaps, leading to improved public trust in transit.” —Yuval Grinspun, Principal Blinktag “Most transit agencies have no clear way to measure how accurate their GTFS-Realtime data really is. The ETA Completeness Benchmark gives them a simple, standardized metric to understand how well their real-time predictions work for riders and how the data quality is changing over time.” —Brendan Nee, Principal Jarvus Innovations “The ETA Completeness Benchmark is an intuitive metric that directly leverages the type of back-end data work we do to improve rider experience outcomes. It’s exciting to have shared, reproducible definitions for metrics like this that can scale across the industry and that keep building on the work we were proud to help implement at Cal-ITP.” —Chris Alfano, CEO Actionfigure “Real-time information sets expectations for travelers, and incomplete data breaks them. Whenever someone checks one of thousands of Actionfigure’s TransitScreen displays, sees a bus coming, and it never shows up, we all lose a little trust. Transit operators need trust to maintain healthy customer",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.113899Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 315,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_c4e4ca37b4010baf",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "meone checks one of thousands of Actionfigure’s TransitScreen displays, sees a bus coming, and it never shows up, we all lose a little trust. Transit operators need trust to maintain healthy customer relationships. Completeness has been the missing real-time data measurement for years, and we’re excited the industry now has a shared standard for it.” —Matt Caywood, CEO What’s next for data quality? ETA completeness is only one dimension of a three-part framework for evaluating real-time transit data quality. Accuracy measures whether predictions are correct. Completeness measures whether predictions exist at all. Accessibility, the third dimension, measures whether real-time information reaches riders consistently across all passenger-facing channels, from agency-owned apps to third-party platforms like Google Maps and Transit. Each dimension offers valuable insight on its own, but together they give agencies a complete picture of how riders actually experience real-time information. With shared benchmarks across all three, agencies can assess progress, set goals, and collaborate on raising the bar for reliability industry-wide. When riders know they can trust the system, and when agencies have the data to back that trust up, everyone wins. Ready to see where your agency stands? Get a personalized look at your agency’s ETA completeness and learn what it would take to close the",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.114586Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 316,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_6c2e2a2ff36edadd",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "ransit operations Get a real-time view of your fleet and improve on-time performance. Thank you for subscribing for our newsletter. Stay tuned for updates in your inbox. Transit insights You might also like Transit insights Banishing ghost and zombie buses Ghost and zombie buses leave riders frustrated and in the dark. Learn how to banish them with accurate and reliable real-time information. October 29, 2025 Transit insights Delivering best-in-class passenger information Learn how transit agencies can improve the rider experience with industry-leading passenger information. October 23, 2025 Transit insights How on-target is that ETA, really? Now there’s a way to know. We pop open the hood on a shared benchmark to measure the accuracy of public transit’s real-time countdowns April 11, 2024 Turn data into outcomes riders notice Book a demo to see how the Swiftly platform helps agencies run more reliable service with the industry’s most accurate, actionable data. Products Transit Data Platform CAD/AVL Passenger Information Proactive Operations Reporting & Insights Solutions Riders Operations Planning Scheduling Customer Service IT Safety Resources Blog Case Studies Events Cooperative Purchasing Company About Sitio en Español Partners Careers Contact Privacy Policy Terms of Use Security & Trust Do Not Sell My Data Report Security Issue © 2026 Swiftly, Inc. All rights reserved. It",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.115983Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 310,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_4d7f76dffb2c366f",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "appears often enough to meaningfully disrupt how riders plan and perceive their trips. Our analysis found significant gaps in ETA completeness, with about half of North America’s largest agencies scoring “Fair” or “Needs Improvement.” How agencies can improve ETA completeness The good news is that the ETA Completeness Benchmark highlights a problem but also points toward solutions. Some of the most effective strategies we’ve seen include: Improving vehicle-to-block assignment. Automated assignment tools can significantly reduce trips that fall through the cracks due to operator log-in errors, last-minute vehicle swaps, and other common sources of unassigned service. When a vehicle is assigned to an otherwise-unassigned trip in operational software, ETAs are generated and riders see real information rather than a static scheduled time. Leveraging multiple AVL sources. Redundant feeds ensure that if one system goes down, the data isn’t lost entirely. Over any given 90-day period, Swiftly found one in four agencies experienced at least one GPS outage, illustrating the potential for substantial gains.‍ Feeding service adjustments directly into real-time systems. When detours, closures, or cancellations happen, operational tools can automatically update rider-facing information to reflect temporary stops, cancellations, and detour paths. The benchmark highlights gaps in ETA complete",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.110995Z",
+        "relevance_score": 0.36,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 309,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_c210ef95d06b82e1",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "ng resources more efficiently, and delivering more reliable rider experiences. What agencies and industry leaders are saying Cal-ITP (California Integrated Travel Project) “Our team at Cal-ITP is excited to have contributed to the development of the ETA Completeness industry benchmark for GTFS-Realtime data quality. Ensuring that riders and other data consumers can access reliable information is critical for decision making. Too often, agencies and their vendors have fallen short in delivering reliable and complete real-time information, which makes life much harder for the traveling public. We hope this benchmark helps agencies and vendors deliver ever-better and more complete GTFS-Realtime data.” —Evan Siroky, Transit Data Quality Branch Manager WeGo Public Transit (Nashville, TN) “Riders depend on real-time information to make decisions, and agencies owe it to them to measure how consistently that information is getting through. The ETA Completeness Benchmark finally gives us a way to do that.” —Dan Freudberg, Deputy COO METRO (Akron, OH) “With faster vehicle polling rates alongside Swiftly Auto-Assigner, our agency improved ETA completeness to 96.5%, which gives our riders confidence in real-time bus arrival information.” —Jim Meduri, Senior Planner DCTA (Denton County, TX) “DCTA places a strong emphasis on delivering thorough and reliable information to our riders. This co",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.112425Z",
+        "relevance_score": 0.36,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble",
+        "token_count": 316,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_0647664be46fb6c4",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "r has a long wait, misses a connection, or scrambles to get to work on time, service issues that might be otherwise forgivable become much harder to forget. Capturing these stakes requires tight thresholds. A completeness score of 88%, for instance, might seem quite good, but it equates to one in eight trips that are missing real-time information entirely. For a daily commuter, that’s more than once a week waiting for a bus that never comes or arrives without notice. Not exactly a B+. Of course, nobody’s perfect, so where do we draw the line? To establish realistic goalposts, we analyzed transit data from hundreds of agencies and looked for natural patterns in completeness scores. From there, we defined “best in class” as a level of performance that was demonstrably achievable, then built remaining categories outward from that baseline. Agencies with completeness scores above 95% represent the top tier of performance; they rarely let trips slip through the cracks. At the 95% mark, gaps in real-time information start to crop up occasionally, but on the whole, ETAs reliably reach riders. At 90%, gaps become frequent enough to risk undermining consistency. And below 85%, missing data appears often enough to meaningfully disrupt how riders plan and perceive their trips. Our analysis found significant gaps in ETA completeness, with about half of North America’s largest agencies scor",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.110262Z",
+        "relevance_score": 0.29,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 322,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_cb4889d3f5960633",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "On-demand webinar: Meet the future of CAD/AVL and transit operations Skip to Main Content Products Transit Data Platform Built on a foundation of reliable data CAD/AVL Trusted, AI-powered CAD/AVL Proactive Operations Run more reliable, efficient service Passenger Information Build rider trust with real-time data Reporting & Insights Actionable historical insights now available CAD/AVL designed for real-world transit operations Get a real-time view of your fleet and improve on-time performance. Solutions Riders Transform the rider experience Customer Service Improve the rider experience Operations Shift from reactive to proactive IT Modernize your technology Planning Make data-informed decisions Safety Provide safer tools for operators and staff Scheduling Schedule without blindspots now available CAD/AVL designed for real-world transit operations Get a real-time view of your fleet and improve on-time performance. Resources Blog Industry-leading transit insights and more Case Studies Real-world agency outcomes Events Upcoming events and webinars now available CAD/AVL designed for real-world transit operations Get a real-time view of your fleet and improve on-time performance. Company About Swiftly Our mission and team Careers Culture, benefits, and open roles Partners Integrations and APIs Contact Get in touch now available CAD/AVL designed for real-world transit operations Get",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.105777Z",
+        "relevance_score": 0.23,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 308,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_76828e514a6d8851",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "s like the ETA Accuracy Benchmark have gone a long way in quantifying how well agencies are providing real-time predictions worth trusting; but accuracy only describes predictions that are generated. It says nothing about the trips that silently disappear from real-time views entirely. That’s where ETA completeness comes in. In this piece, we’ll take a closer look at what ETA completeness is, why it matters, and a new benchmark to bring this hidden dimension of real-time data into full view. Want to learn more about your agency’s ETA completeness score? Request a meeting with a Swiftly transit data expert. Introducing the ETA Completeness Benchmark For years, Cal-ITP has quietly been measuring the prevalence of ghost buses by logging real-time data completeness in its statewide reporting program. Each month, they publish a report that shows the percentage of scheduled trips at each member agency without at least one prediction, along with other key pieces of the rider experience. This work has given California agencies a clear, neutral view of their ghost buses and how to fix them. What’s been missing, however, is a way to bring that level of visibility to the rest of the industry. Building on Cal-ITP’s existing real-time reporting framework, the ETA Completeness Benchmark establishes the first standardized, industry-wide measure of how often riders receive any real-time inform",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.107434Z",
+        "relevance_score": 0.21,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 320,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_c2500878ea68eabd",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "Building on Cal-ITP’s existing real-time reporting framework, the ETA Completeness Benchmark establishes the first standardized, industry-wide measure of how often riders receive any real-time information at all. Co-developed with Swiftly, the benchmark offers a neutral, transparent way for agencies to understand where their real-time systems succeed and where information silently disappears. To fully understand how riders actually experience real-time information, data quality needs to be evaluated in three dimensions: accuracy, completeness (the focus of this article), and accessibility. What is ETA completeness? ETA completeness fills in an overlooked but essential aspect of the rider experience, providing a critical puzzle piece for understanding the true reliability of real-time information. ETA completeness measures how fully a transit agency’s real-time data captures what’s happening on the ground. It captures not just how accurate predictions are, but whether riders receive any real-time information at all. ETA completeness tracks the gap between actual service and what’s shown in real-time feeds. It is designed to capture RTPI reliability the way riders actually experience it. In practice, ETA completeness is measured by analyzing all trip-stop combinations during a given service day, then categorizing each trip-stop into one of four categories: ✅ Delivered + communic",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.108101Z",
+        "relevance_score": 0.21,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 312,
+        "source_domain": "goswift.ly"
+      },
+      {
+        "passage_id": "psg_12df1242092f436e",
+        "source_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "exact_text": "Purchasing Company About Sitio en Español Partners Careers Contact Privacy Policy Terms of Use Security & Trust Do Not Sell My Data Report Security Issue © 2026 Swiftly, Inc. All rights reserved. It looks like you’re located in Spain. ¿Quieres visitar nuestro sitio web en español? Seguir al sitio español Seguir al sitio español Visit our English website Visit our English website",
+        "content_hash": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "fetched_at": "2026-12-09T03:23:34.116246Z",
+        "relevance_score": 0.05,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 86,
+        "source_domain": "goswift.ly"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Experiences repeated instances of inaccurate ETA estimates or delay alerts. Direct consequence: Becomes frustrated with the app's performance",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Loss of cellular signal in suburban areas. Direct consequence: Inability to update ETA estimates in real-time",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Receipt of delayed or inaccurate ETA estimates. Direct consequence: Decreased trust in the app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Fails to check the app regularly. Direct consequence: Misses important updates on shuttle ETAs",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Experiences variable cellular coverage. Direct consequence: Has difficulty accessing the app",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Parent attempts to use the app with limited technical expertise. Direct consequence: Parent becomes frustrated with the app's interface",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Parent experiences difficulty finding estimated pickup times or delay alerts. Direct consequence: Parent misses important updates about their child's shuttle",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_08_school_shuttle_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Receives an inaccurate ETA estimate or delay alert. Direct consequence: Loses trust in the app's ability to provide accurate information",
+        "passage_id": "psg_58b77c141d1680da",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses the importance of accurate ETA information and the consequences of missing data, but it does not explicitly support or contradict the claim that receiving an inaccurate ETA estimate or delay alert would lead to losing trust in the app's ability to provide accurate information."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 1,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "School Shuttle ETA Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "School Shuttle ETA The app will be able to maintain accurate and up-to-date ETA estimates despite variable cellular coverage in suburban areas.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "School Shuttle ETA Parents will consistently check the app for updates on shuttle ETAs.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "School Shuttle ETA Parents will be able to easily navigate and understand the app's interface, even with limited technical expertise.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "catalog_890fbba54670b5f3135c5940",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B09JXTHJKK",
+        "title_or_context": "Trust a band director on this.",
+        "content": "Junk.<br />I'm an elementary band director and I've had several students show up with these instruments. Please trust me - I've probably had 20 kids with Mendinis and have a lot more experience than one parent who (at the time of a review) had a positive outlook. Band directors all cringe at the name of Mendini, or any other of the cheap Amazon instruments. They. Do. Not. Last.<br /><br />1. Really, they do not last. I've never had a student play on one for more than a year. They break all the time. Constantly. Weekly, sometimes. Because they are cheap, noname instruments, they can't be fixed by repair shops because replacement parts don't exist and/or don't work. Many repair shops refuse to even try to fix it because even if it could be fixed, the metal is so thin, cheap, and brittle that it will either break or bend right back. Kids get frustrated when their instrument is never working and then quit.<br /><br />2. The tone is horrible. Absolutely horrible. This is not me being a picky band director - the kids even notice it and point it out. Nobody wants their kid to be singled out because they are doing some poorly - and it's not even the kid's fault!<br /><br />3. The tuning is extremely off. This is noticeable by the kids as well. It's to the point where the instrument is playing a completely different note than the one that it is supposed to sound like. No amount of adjustment from the kid or teacher will fix this. Your child will stick out and be embarrassed.<br /><br />4. No resale value. The instrument will not last long enough to even have value after a few months, but even if it did, it will not hold value. Good instruments are atill valuable years after - people are still playing on instruments from the 40s. In a few months, you will be stuck with a perpetually broken instrument that either you will pour money in to trying to fix it, or that is so broken it can't be fixed and then you are flat out of that money.<br /><br />I understand; band is expensive. But you could take this money and find a used instrument - a good brand- and end up with something that will WORK! If that's not an option, talk to your school's band director to see if they have school instruments available.<br /><br />Trust me - this is NOT band director approved. We call Mendinis 'instrument shaped objects' because that is exactly all they are.<br /><br />If you ignore the rest of my advice, at least do your kid one favor - don't get them a weird color of this instrument. It will only help all the other kids identify whose sound is bad even faster.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "c82d2aeb4c512332",
+        "harvested_at": "2026-11-16T13:59:41.338920Z"
+      },
+      {
+        "id": "catalog_83dbd58f5566d879052727e3",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B0817CGWJV",
+        "title_or_context": "Limited ethernet ports - will serve as extensions to existing router",
+        "content": "Overall, I've got mixed feelings about vfc this mesh system. I already had a decent router and was probably pushing the limits of my provider anyway, but I was hoping for increased coverage. The first challenge came when i realized there weren't enough ethernet ports for the extras in our home (a couple hubs for alexa enabled devises, etc.) So i bought an ethernet port expansion device to use with this system. I dont know if that somehow confused the system or what, but walking through the installation seemed to result in little glitches. I finally pulled the extension out of the setup to just get something working and in the end, the whole thing didnt really perform any better than my old router (and with fewer devices). So now I plan on using thg hem in bridge mode - using them for added coverage was my original intent and they seem to accomplish that just fine. Apparently my old modem was doing a better job than I was giving it credit for.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "6ed3f47c75ec4721",
+        "harvested_at": "2026-11-16T13:59:41.271520Z"
+      },
+      {
+        "id": "catalog_f362ada3e2aebbebbf56a42a",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.amazon.com/dp/B003LPTAYI",
+        "title_or_context": "The quality of sound in the headphones sounds great, but they ruin it with this old school ...",
+        "content": "I bought these and was impressed at first, but after 2 times of using them they started making cracking noises when I moved the cable near the headphone jack.  The quality of sound in the headphones sounds great, but they ruin it with this old school cheap cable.",
+        "domain": "CONNECTED_HARDWARE_IOT",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "016a14438735cb95",
+        "harvested_at": "2026-11-16T13:59:41.340766Z"
+      },
+      {
+        "id": "catalog_6a9978190d2bc4d0c43be794",
+        "source_type": "APP_REVIEWS",
+        "source_reference": "https://www.trustpilot.com/review/www.next.co.uk",
+        "title_or_context": "Trustpilot (www.next.co.uk): Delayed item with no ETA",
+        "content": "Delayed item with no ETA Delayed item with no ETA. Live chat function not available each time I tried. Emailed via online form yesterday but I don't know how long response will be. Better information and quicker support would be helpful for Xmas shopping. Also item descriptions online could be improved",
+        "domain": "CUSTOMER_SERVICE_AND_OPERATIONS",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.8,
+        "direction": "SUPPORTS_VULNERABILITY",
+        "source_fingerprint": "54c0d5feb682d5a4",
+        "harvested_at": "2026-11-16T14:01:48.916546Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_58b77c141d1680da",
+        "query": "public transit app complaints about ETA accuracy OR ride-sharing service reviews of delay alerts",
+        "requested_url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "url": "https://www.goswift.ly/blog/eta-completeness-benchmark",
+        "title": "[Direct] Ghost buses are everywhere. Meet the benchmark haunting them back. LinkedIn X",
+        "excerpt": "most harmful to the rider experience. Without any update, apps like Google Maps, Transit, and Apple Maps often default to showing scheduled times, even for trips that may not be coming. Trip-stops where riders received reliable information, whether a real-time prediction (category 1) or a communicated disruption (category 3), are considered “complete.” Trip-stops where real-time information went dark (categories 2 and 4) are considered “incomplete.” Taking the percentage of complete trip-stops as a share of all scheduled trip-stops yields an agency’s ETA completeness score. By tracking these signals across millions of trips, agencies can pinpoint exactly where information drops off and use that insight to strengthen trust in their real-time data. Improve your agency’s ETA completeness score What does “good” look like? Just as the ETA Accuracy Benchmark created a shared language around what constitutes an “accurate” prediction, the ETA Completeness Benchmark aims to establish clear thresholds for gauging how “good” an agency’s ETA completeness is. For context, it’s important to remember what’s at stake. Every bit of missing data represents a moment of broken trust. Every time a rider has a long wait, misses a connection, or scrambles to get to work on time, service issues that might be otherwise forgivable become much harder to forget. Capturing these stakes requires tight thres",
+        "fetched_at": "2026-12-09T03:23:34.109507+00:00",
+        "text_sha256": "1e8d0594e95d34b91baa198b77cd8043dc3ce9a90adae80eb21c38d208232eff",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "public transit app complaints about ETA accuracy OR ride-sharing service reviews of delay alerts",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "school bus tracking app reviews OR complaints about public transit ETA accuracy OR ride-sharing delay alert issues",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Parents will trust the accuracy of the ETA estimates and delay alerts provided by the app. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.facebook.com/LaneTransit/videos/the-difference-between-and-on-your-ride-detours-happen-checking-service-alerts-b/904148399078082/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}

@@ -1,0 +1,1446 @@
+{
+  "product_id": "b50_10_access_route",
+  "product_name": "Accessible Transit Route Planner",
+  "started_at": "2026-12-09T03:26:27.323216+00:00",
+  "completed_at": "2026-12-09T03:28:17.669375+00:00",
+  "model": "llama-3.3-70b-instruct",
+  "backend_configuration": {
+    "pipeline": "benchmarks.run_benchmark_50.run_prism_research_run",
+    "model": "llama-3.3-70b-instruct",
+    "model_endpoint": "https://api.navigator.ai.ufl.edu/v1",
+    "web_backend": "serper",
+    "web_max_queries": 3,
+    "web_max_pages": 2,
+    "evidence_pool": "data/prism_evidence.db",
+    "isolation": "fresh in-memory snapshot per product",
+    "run_budget": "RunBudget defaults"
+  },
+  "duration_seconds": 110.19458603858948,
+  "web_search_queries": [
+    {
+      "query": "accessible transit apps reviews complaints step-free routing",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "wheelchair user reviews of transit apps with step-free routing complaints",
+      "num_results": 8,
+      "backend": "serper"
+    },
+    {
+      "query": "Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations. failure friction",
+      "num_results": 4,
+      "backend": "serper"
+    }
+  ],
+  "pool_queries": [
+    {
+      "query": "Accessible Transit Route Planner Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Accessible Transit Route Planner Users will actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Accessible Transit Route Planner Transit dispatchers will consistently and timely update elevator outage status, ensuring that users receive accurate and reliable information.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    },
+    {
+      "query": "Accessible Transit Route Planner The app can handle incomplete sidewalk curb-ramp data in some neighborhoods without significantly impacting route planning accuracy or user experience.",
+      "num_results": 1,
+      "source_type": null,
+      "kwargs": {}
+    }
+  ],
+  "web_source_urls": [
+    "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+    "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+    "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit"
+  ],
+  "web_source_count": 3,
+  "token_usage": {
+    "prompt_tokens": 14182,
+    "completion_tokens": 12000,
+    "total_tokens": 26182,
+    "estimated": true
+  },
+  "api_cost_usd": null,
+  "raw_model_response": null,
+  "raw_benchmark_response": "{\n  \"product_id\": \"b50_10_access_route\",\n  \"risks\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Validate: Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or\",\n      \"trigger\": \"Validate: Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or\\\", how many of 10 completed controlled trials exhibit \\\"Fails to receive critical audio alerts or instructions\\\" when testing the assumption \\\"Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or\\\", how many of 10 completed controlled trials exhibit \\\"Fails to receive critical audio alerts or instructions\\\" when testing the assumption \\\"Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User with disabilities; event: Attempts to use the app's step-free routing feature; observe: Becomes confused or frustrated with the navigation process. 2. Actor: User with visual impairments; event: Tries to use the app's visual interface to plan a trip; observe: Experiences difficulty reading or understanding the route options. 3. Actor: User with hearing impairments; event: Relies on audio cues to navigate the app; observe: Fails to receive critical audio alerts or instructions. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Fails to receive critical audio alerts or instructions\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Validate: Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage o\",\n      \"trigger\": \"Validate: Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage o\",\n      \"mechanism\": \"Under the supplied scenario \\\"Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage o\\\", how many of 10 completed controlled trials exhibit \\\"User may not have the necessary skills or knowledge to effectively use the trip replanning feature\\\" when testing the assumption \\\"Users will actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage o\\\", how many of 10 completed controlled trials exhibit \\\"User may not have the necessary skills or knowledge to effectively use the trip replanning feature\\\" when testing the assumption \\\"Users will actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Users will actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Wheelchair user; event: Elevator outage occurs during a trip; observe: User is notified of the outage and provided with alternative routes. 2. Actor: Transit dispatcher; event: Dispatcher updates outage status during an incident; observe: The app may not receive timely updates, leading to outdated information and potential user dissatisfaction. 3. Actor: User; event: User is presented with alternative routes; observe: User may not have the necessary skills or knowledge to effectively use the trip replanning feature. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"User may not have the necessary skills or knowledge to effectively use the trip replanning feature\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Validate: Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for u\",\n      \"trigger\": \"Validate: Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for u\",\n      \"mechanism\": \"Under the supplied scenario \\\"Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for u\\\", how many of 10 completed controlled trials exhibit \\\"Users may be routed through inaccessible areas\\\" when testing the assumption \\\"Transit dispatchers will consistently and timely update elevator outage status, ensuring that users receive accurate and reliable information.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for u\\\", how many of 10 completed controlled trials exhibit \\\"Users may be routed through inaccessible areas\\\" when testing the assumption \\\"Transit dispatchers will consistently and timely update elevator outage status, ensuring that users receive accurate and reliable information.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"Transit dispatchers will consistently and timely update elevator outage status, ensuring that users receive accurate and reliable information.\\\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Transit dispatchers; event: Fail to update elevator outage status; observe: Elevator outage status becomes outdated. 2. Actor: Users; event: Receive inaccurate route planning information; observe: Users may be routed through inaccessible areas. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"Users may be routed through inaccessible areas\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Validate: Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experienc\",\n      \"trigger\": \"Validate: Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experienc\",\n      \"mechanism\": \"Under the supplied scenario \\\"Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experienc\\\", how many of 10 completed controlled trials exhibit \\\"App proposes routes that are not accessible to users with mobility impairments\\\" when testing the assumption \\\"The app can handle incomplete sidewalk curb-ramp data in some neighborhoods without significantly impacting route planning accuracy or user experience.\\\"?\",\n      \"user_or_operator_consequence\": \"Under the supplied scenario \\\"Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experienc\\\", how many of 10 completed controlled trials exhibit \\\"App proposes routes that are not accessible to users with mobility impairments\\\" when testing the assumption \\\"The app can handle incomplete sidewalk curb-ramp data in some neighborhoods without significantly impacting route planning accuracy or user experience.\\\"?\",\n      \"assumptions\": [],\n      \"validation_test\": \"Assumption under test: \\\"The app can handle incomplete sidewalk curb-ramp data in some neighborhoods without significantly impacting route planning accuracy or user experience.\\\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Wheelchair user; event: Encounters incomplete sidewalk curb-ramp data during route planning; observe: Route planner proposes an inaccessible route. 2. Actor: Transit dispatcher; event: Fails to update outage status in a timely manner; observe: Outage alert feature does not function correctly. 3. Actor: App developer; event: Fails to account for incomplete sidewalk curb-ramp data; observe: App proposes routes that are not accessible to users with mobility impairments. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \\\"App proposes routes that are not accessible to users with mobility impairments\\\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.\"\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Residual Risk 5\",\n      \"trigger\": \"Unexpected boundary condition\",\n      \"mechanism\": \"System experiences unhandled operating state\",\n      \"user_or_operator_consequence\": \"Operational degradation\",\n      \"assumptions\": [\n        \"Normal operating assumptions may be violated\"\n      ],\n      \"validation_test\": \"Boundary stress test\"\n    }\n  ]\n}",
+  "validation_status": "valid",
+  "validation_errors": [],
+  "error": null,
+  "retry_attempt": 1,
+  "pipeline_trace": {
+    "assumptions": [
+      {
+        "id": "asm_b50_10_access_route_dedc4992_h_4",
+        "product_id": "b50_10_access_route",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "statement": "Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_10_access_route_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_10_access_route_dedc4992_h_4"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_10_access_route_dedc4992_h_1",
+        "product_id": "b50_10_access_route",
+        "category": "USER_BEHAVIOR",
+        "statement": "Users will actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.",
+        "criticality": "CRITICAL",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_10_access_route_feature_3"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_10_access_route_dedc4992_h_1"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_10_access_route_dedc4992_h_2",
+        "product_id": "b50_10_access_route",
+        "category": "TRUST_AND_PERCEPTION",
+        "statement": "Transit dispatchers will consistently and timely update elevator outage status, ensuring that users receive accurate and reliable information.",
+        "criticality": "HIGH",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_10_access_route_feature_2"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_10_access_route_dedc4992_h_2"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      },
+      {
+        "id": "asm_b50_10_access_route_dedc4992_h_3",
+        "product_id": "b50_10_access_route",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "statement": "The app can handle incomplete sidewalk curb-ramp data in some neighborhoods without significantly impacting route planning accuracy or user experience.",
+        "criticality": "MEDIUM",
+        "status": "UNINVESTIGATED",
+        "related_features": [
+          "b50_10_access_route_feature_1"
+        ],
+        "source_assumption_ids": [
+          "asm_b50_10_access_route_dedc4992_h_3"
+        ],
+        "alternate_statements": [],
+        "confidence_score": null
+      }
+    ],
+    "risk_drafts": [
+      {
+        "statement": "Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or physical limitations.",
+        "category": "USABILITY_AND_ACCESSIBILITY",
+        "steps": [
+          {
+            "actor": "User with disabilities",
+            "event": "Attempts to use the app's step-free routing feature",
+            "consequence": "Becomes confused or frustrated with the navigation process",
+            "impact": "Decreased user satisfaction and potential abandonment of the app",
+            "supporting_passage_ids": [
+              "psg_3acd60911122ec12",
+              "psg_4f2cbffd9f87b72f"
+            ]
+          },
+          {
+            "actor": "User with visual impairments",
+            "event": "Tries to use the app's visual interface to plan a trip",
+            "consequence": "Experiences difficulty reading or understanding the route options",
+            "impact": "Increased risk of getting lost or missing a transfer",
+            "supporting_passage_ids": [
+              "psg_4f2cbffd9f87b72f"
+            ]
+          },
+          {
+            "actor": "User with hearing impairments",
+            "event": "Relies on audio cues to navigate the app",
+            "consequence": "Fails to receive critical audio alerts or instructions",
+            "impact": "Increased risk of missing important transit information",
+            "supporting_passage_ids": [
+              "psg_4f2cbffd9f87b72f"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "psg_3acd60911122ec12",
+          "psg_4f2cbffd9f87b72f",
+          "psg_01cb4e73ad978319"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.",
+        "category": "USER_BEHAVIOR",
+        "steps": [
+          {
+            "actor": "Wheelchair user",
+            "event": "Elevator outage occurs during a trip",
+            "consequence": "User is notified of the outage and provided with alternative routes",
+            "impact": "User may not trust or understand the alternative routes, leading to frustration and potential disuse of the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Transit dispatcher",
+            "event": "Dispatcher updates outage status during an incident",
+            "consequence": "The app may not receive timely updates, leading to outdated information and potential user dissatisfaction",
+            "impact": "User may lose trust in the app's ability to provide accurate and reliable information",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "User",
+            "event": "User is presented with alternative routes",
+            "consequence": "User may not have the necessary skills or knowledge to effectively use the trip replanning feature",
+            "impact": "User may become frustrated and abandon the app, leading to user churn or disuse",
+            "supporting_passage_ids": [
+              "psg_3acd60911122ec12"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "psg_3acd60911122ec12"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      },
+      {
+        "statement": "Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for users.",
+        "category": "OPERATIONS_AND_SCALABILITY",
+        "steps": [
+          {
+            "actor": "Transit dispatchers",
+            "event": "Fail to update elevator outage status",
+            "consequence": "Elevator outage status becomes outdated",
+            "impact": "Users receive inaccurate route planning information",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Users",
+            "event": "Receive inaccurate route planning information",
+            "consequence": "Users may be routed through inaccessible areas",
+            "impact": "Users experience frustration and decreased trust in the service",
+            "supporting_passage_ids": []
+          }
+        ],
+        "evidence_ids": [
+          "psg_3acd60911122ec12"
+        ],
+        "terminal_outcome": "TRUST_EROSION"
+      },
+      {
+        "statement": "Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experience.",
+        "category": "FUNCTIONALITY_EDGE_CASES",
+        "steps": [
+          {
+            "actor": "Wheelchair user",
+            "event": "Encounters incomplete sidewalk curb-ramp data during route planning",
+            "consequence": "Route planner proposes an inaccessible route",
+            "impact": "User experiences frustration and disappointment",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "Transit dispatcher",
+            "event": "Fails to update outage status in a timely manner",
+            "consequence": "Outage alert feature does not function correctly",
+            "impact": "Users are not warned about planned elevator failures",
+            "supporting_passage_ids": []
+          },
+          {
+            "actor": "App developer",
+            "event": "Fails to account for incomplete sidewalk curb-ramp data",
+            "consequence": "App proposes routes that are not accessible to users with mobility impairments",
+            "impact": "Users with mobility impairments experience difficulties or dangers while using the app",
+            "supporting_passage_ids": [
+              "psg_3acd60911122ec12"
+            ]
+          }
+        ],
+        "evidence_ids": [
+          "psg_3acd60911122ec12"
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE"
+      }
+    ],
+    "trajectories": [
+      {
+        "id": "b50_10_access_route_prism_trajectory_1",
+        "trigger_assumption_id": "asm_b50_10_access_route_dedc4992_h_4",
+        "title": "Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Attempts to use the app's step-free routing feature",
+            "actor": "User with disabilities",
+            "direct_consequence": "Becomes confused or frustrated with the navigation process",
+            "emotional_or_friction_impact": "Decreased user satisfaction and potential abandonment of the app",
+            "supporting_passage_ids": [
+              "psg_3acd60911122ec12",
+              "psg_4f2cbffd9f87b72f"
+            ]
+          },
+          {
+            "step_number": 2,
+            "event_description": "Tries to use the app's visual interface to plan a trip",
+            "actor": "User with visual impairments",
+            "direct_consequence": "Experiences difficulty reading or understanding the route options",
+            "emotional_or_friction_impact": "Increased risk of getting lost or missing a transfer",
+            "supporting_passage_ids": [
+              "psg_4f2cbffd9f87b72f"
+            ]
+          },
+          {
+            "step_number": 3,
+            "event_description": "Relies on audio cues to navigate the app",
+            "actor": "User with hearing impairments",
+            "direct_consequence": "Fails to receive critical audio alerts or instructions",
+            "emotional_or_friction_impact": "Increased risk of missing important transit information",
+            "supporting_passage_ids": [
+              "psg_4f2cbffd9f87b72f"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.762,
+        "plausibility_score": 0.3895,
+        "supporting_evidence_ids": [
+          "psg_3acd60911122ec12",
+          "psg_4f2cbffd9f87b72f",
+          "psg_01cb4e73ad978319"
+        ]
+      },
+      {
+        "id": "b50_10_access_route_prism_trajectory_2",
+        "trigger_assumption_id": "asm_b50_10_access_route_dedc4992_h_1",
+        "title": "Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage o",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Elevator outage occurs during a trip",
+            "actor": "Wheelchair user",
+            "direct_consequence": "User is notified of the outage and provided with alternative routes",
+            "emotional_or_friction_impact": "User may not trust or understand the alternative routes, leading to frustration and potential disuse of the app",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Dispatcher updates outage status during an incident",
+            "actor": "Transit dispatcher",
+            "direct_consequence": "The app may not receive timely updates, leading to outdated information and potential user dissatisfaction",
+            "emotional_or_friction_impact": "User may lose trust in the app's ability to provide accurate and reliable information",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "User is presented with alternative routes",
+            "actor": "User",
+            "direct_consequence": "User may not have the necessary skills or knowledge to effectively use the trip replanning feature",
+            "emotional_or_friction_impact": "User may become frustrated and abandon the app, leading to user churn or disuse",
+            "supporting_passage_ids": [
+              "psg_3acd60911122ec12"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.756,
+        "plausibility_score": 0.390625,
+        "supporting_evidence_ids": [
+          "psg_3acd60911122ec12"
+        ]
+      },
+      {
+        "id": "b50_10_access_route_prism_trajectory_3",
+        "trigger_assumption_id": "asm_b50_10_access_route_dedc4992_h_2",
+        "title": "Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for u",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Fail to update elevator outage status",
+            "actor": "Transit dispatchers",
+            "direct_consequence": "Elevator outage status becomes outdated",
+            "emotional_or_friction_impact": "Users receive inaccurate route planning information",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Receive inaccurate route planning information",
+            "actor": "Users",
+            "direct_consequence": "Users may be routed through inaccessible areas",
+            "emotional_or_friction_impact": "Users experience frustration and decreased trust in the service",
+            "supporting_passage_ids": []
+          }
+        ],
+        "terminal_outcome": "TRUST_EROSION",
+        "severity": 0.6942499999999999,
+        "plausibility_score": 0.269875,
+        "supporting_evidence_ids": [
+          "psg_3acd60911122ec12"
+        ]
+      },
+      {
+        "id": "b50_10_access_route_prism_trajectory_4",
+        "trigger_assumption_id": "asm_b50_10_access_route_dedc4992_h_3",
+        "title": "Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experienc",
+        "steps": [
+          {
+            "step_number": 1,
+            "event_description": "Encounters incomplete sidewalk curb-ramp data during route planning",
+            "actor": "Wheelchair user",
+            "direct_consequence": "Route planner proposes an inaccessible route",
+            "emotional_or_friction_impact": "User experiences frustration and disappointment",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 2,
+            "event_description": "Fails to update outage status in a timely manner",
+            "actor": "Transit dispatcher",
+            "direct_consequence": "Outage alert feature does not function correctly",
+            "emotional_or_friction_impact": "Users are not warned about planned elevator failures",
+            "supporting_passage_ids": []
+          },
+          {
+            "step_number": 3,
+            "event_description": "Fails to account for incomplete sidewalk curb-ramp data",
+            "actor": "App developer",
+            "direct_consequence": "App proposes routes that are not accessible to users with mobility impairments",
+            "emotional_or_friction_impact": "Users with mobility impairments experience difficulties or dangers while using the app",
+            "supporting_passage_ids": [
+              "psg_3acd60911122ec12"
+            ]
+          }
+        ],
+        "terminal_outcome": "USER_CHURN_OR_DISUSE",
+        "severity": 0.656,
+        "plausibility_score": 0.390625,
+        "supporting_evidence_ids": [
+          "psg_3acd60911122ec12"
+        ]
+      }
+    ],
+    "audit_findings": [
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+        "assessment": {
+          "subject_id": "b50_10_access_route_prism_trajectory_1",
+          "evidence_items": [
+            {
+              "id": "psg_3acd60911122ec12",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+              "title_or_context": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+              "content": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.65,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "1234926752269f21",
+              "harvested_at": "2026-11-20T12:27:01.804498Z"
+            },
+            {
+              "id": "psg_4f2cbffd9f87b72f",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+              "title_or_context": "[Direct] New app to help people with disabilities navigate public transit | Metro",
+              "content": ") and Ann Arbor Center for Independent Living (AACIL) are setting out to create supportive technology providing step-by-step assistance for people with disabilities in navigating transit. Using the state-of-the-art locational platform, what3words, Feonix is developing an app, called \"Connect,\" that will provide turn-by-turn audio and visual directions for passengers navigating public transportation, as well as nuanced information most helpful for people with disabilities. Ad Loading... RELATED: Database provides alternative ride info for seniors, ADA clientele \"New mobility tech like Feonix's Connect app are needed now more than ever,\" says Julia Roberts, TheRide Regional Planner. \"By helping customers to age in place with increasing rates of visual, hearing, and other cognitive impairments, TheRide can aid in improving each individual's transport experience, as well as the quality of life for their family, friends, and community.\" The aging population in the Ann Arbor area and across the country are growing at unprecedented rates, especially as baby boomers retire. Specifically, with regard to vision and hearing disabilities, the 2016 US Census indicated that: 7.5 million Americans identify as having \"significant vision loss,\" encompassing both near or total blindness, and \"trouble seeing, even when wearing glasses or contact lenses.\" 11.5 million individuals report significan",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.63,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "d0ccf0093f02542d",
+              "harvested_at": "2026-12-09T03:26:50.819914Z"
+            },
+            {
+              "id": "psg_01cb4e73ad978319",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+              "title_or_context": "[Direct] New app to help people with disabilities navigate public transit | Metro",
+              "content": "Cover FeatureNewsArticles Search Subscribe ▾ Metro Magazine Subscribe | Digital Edition Cover FeatureNewsArticles Bus Bus Disaster Response Disaster Response Management Management Motorcoach Motorcoach New Mobility New Mobility Paratransit Paratransit Rail Rail Security and Safety Security and Safety Technology Technology Zero Emissions Zero Emissions MagazineNewsBlogsVideosPhoto GalleriesPodcastsJobs WebinarsWhitepapersArticlesBuyer's Guide SubscriptionMeet the EditorsOur ReachMarketing Solutions Contribute Content Press ReleaseContact UsCookie Settings MENU SEARCH Subscribe▴ Home>New Mobility New app to help people with disabilities navigate public transit Using the \"Connect\" app enables users to gain three-meter accuracy to pick-up or drop off locations for fixed and paratransit service. Staff Writer・Editorial Read Staff's Posts March 13, 2019 Focus Group at the Ann Arbor Area Transportation Authority in Ann Arbor, Michigan. Photo: Feonix Mobility Rising 2 min to read Share Focus Group at the Ann Arbor Area Transportation Authority in Ann Arbor, Michigan. Photo: Feonix Mobility Rising Feonix - Mobility Rising and its partners, the Ann Arbor Area Transportation Authority (TheRide) and Ann Arbor Center for Independent Living (AACIL) are setting out to create supportive technology providing step-by-step assistance for people with disabilities in navigating transit. Using the st",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.43,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "d0ccf0093f02542d",
+              "harvested_at": "2026-12-09T03:26:50.820010Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_3acd60911122ec12",
+          "psg_4f2cbffd9f87b72f",
+          "psg_01cb4e73ad978319"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+            "detail": "Unknown: Attempts to use the app's step-free routing feature. Direct consequence: Becomes confused or frustrated with the navigation process; The passage provides instructions on how to select wheelchair-accessible trip plans, but it does not mention anything about the user becoming confused or frustrated with the navigation process.",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+            "detail": "Unknown: Attempts to use the app's step-free routing feature. Direct consequence: Becomes confused or frustrated with the navigation process; The passage discusses the development of an app to provide step-by-step assistance for people with disabilities, but it does not mention anything about the user becoming confused or frustrated with the navigation process.",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+            "detail": "Unknown: Tries to use the app's visual interface to plan a trip. Direct consequence: Experiences difficulty reading or understanding the route options; The passage mentions that the app will provide turn-by-turn audio and visual directions, but it does not mention anything about the user experiencing difficulty reading or understanding the route options.",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+            "detail": "Unknown: Relies on audio cues to navigate the app. Direct consequence: Fails to receive critical audio alerts or instructions; The passage mentions that the app will provide turn-by-turn audio directions, but it does not mention anything about the user failing to receive critical audio alerts or instructions.",
+            "step_number": 3
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_2",
+        "assessment": {
+          "subject_id": "b50_10_access_route_prism_trajectory_2",
+          "evidence_items": [
+            {
+              "id": "psg_3acd60911122ec12",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+              "title_or_context": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+              "content": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.65,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "1234926752269f21",
+              "harvested_at": "2026-11-20T12:27:01.804498Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_3acd60911122ec12"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_2",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_2",
+            "detail": "Unknown: Elevator outage occurs during a trip. Direct consequence: User is notified of the outage and provided with alternative routes; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_2",
+            "detail": "Unknown: Dispatcher updates outage status during an incident. Direct consequence: The app may not receive timely updates, leading to outdated information and potential user dissatisfaction; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_2",
+            "detail": "Unknown: User is presented with alternative routes. Direct consequence: User may not have the necessary skills or knowledge to effectively use the trip replanning feature; The passage provides instructions on how to select wheelchair-accessible trip plans, but it does not mention anything about the user being presented with alternative routes or not having the necessary skills to use the trip replanning feature.",
+            "step_number": 3
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_3",
+        "assessment": {
+          "subject_id": "b50_10_access_route_prism_trajectory_3",
+          "evidence_items": [
+            {
+              "id": "psg_3acd60911122ec12",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+              "title_or_context": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+              "content": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.65,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "1234926752269f21",
+              "harvested_at": "2026-11-20T12:27:01.804498Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_3acd60911122ec12"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_3",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_3",
+            "detail": "Unknown: Fail to update elevator outage status. Direct consequence: Elevator outage status becomes outdated; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_3",
+            "detail": "Unknown: Receive inaccurate route planning information. Direct consequence: Users may be routed through inaccessible areas; Cited passage not supplied or step uncited",
+            "step_number": 2
+          }
+        ]
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_4",
+        "assessment": {
+          "subject_id": "b50_10_access_route_prism_trajectory_4",
+          "evidence_items": [
+            {
+              "id": "psg_3acd60911122ec12",
+              "source_type": "WEB_SEARCH",
+              "source_reference": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+              "title_or_context": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+              "content": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+              "domain": "",
+              "taxonomy_category": "",
+              "verified": false,
+              "relevance_score": 0.65,
+              "direction": "NEUTRAL",
+              "source_fingerprint": "1234926752269f21",
+              "harvested_at": "2026-11-20T12:27:01.804498Z"
+            }
+          ],
+          "grounding_level": "NO_EVIDENCE_FOUND",
+          "critique_notes": "No relevant independent source supports this failure."
+        },
+        "resolved_evidence_ids": [
+          "psg_3acd60911122ec12"
+        ],
+        "unresolved_evidence_ids": [],
+        "findings": [
+          {
+            "code": "WEAK_EVIDENCE",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_4",
+            "detail": "No relevant independent source supports this failure.",
+            "step_number": null
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_4",
+            "detail": "Unknown: Encounters incomplete sidewalk curb-ramp data during route planning. Direct consequence: Route planner proposes an inaccessible route; Cited passage not supplied or step uncited",
+            "step_number": 1
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_4",
+            "detail": "Unknown: Fails to update outage status in a timely manner. Direct consequence: Outage alert feature does not function correctly; Cited passage not supplied or step uncited",
+            "step_number": 2
+          },
+          {
+            "code": "UNSUPPORTED_CLAIM",
+            "trajectory_id": "b50_10_access_route_prism_trajectory_4",
+            "detail": "Unknown: Fails to account for incomplete sidewalk curb-ramp data. Direct consequence: App proposes routes that are not accessible to users with mobility impairments; The passage provides instructions on how to select wheelchair-accessible trip plans, but it does not mention anything about the app failing to account for incomplete sidewalk curb-ramp data or proposing inaccessible routes.",
+            "step_number": 3
+          }
+        ]
+      }
+    ],
+    "verified_evidence_ids": [],
+    "status": "partial",
+    "recovery_issues": [
+      {
+        "stage": "retrieval",
+        "reason": "ValueError",
+        "action": "Skipped unavailable evidence; no citation or verification was fabricated."
+      }
+    ],
+    "budget_usage": {
+      "model_calls": 8,
+      "retry_attempts": 0,
+      "prompt_tokens": 14182,
+      "completion_tokens": 12000,
+      "evidence_tokens": 2830,
+      "cumulative_evidence_tokens": 2830,
+      "search_queries": 3,
+      "reformulated_queries": 1,
+      "page_fetches": 2,
+      "candidates_inspected": 20,
+      "elapsed_seconds": 78.257,
+      "estimated_cost_usd": 0.0,
+      "fallback_estimates_used": true
+    },
+    "audited_report": {
+      "product_id": "b50_10_access_route",
+      "product_name": "Accessible Transit Route Planner",
+      "generated_at": "2026-12-09T03:28:17.653202Z",
+      "executive_summary": "4 assumptions supplied; 4 unique scenario hypotheses from 4 explored branches. 0/4 trajectories pass citation audits against the supplied evidence. Grounding rate measures trajectory citation support, not market failure probability or semantic claim verification. Semantic support is not certified by this report. Scenarios remain hypotheses; experiment budgets, durations, sample sizes, and thresholds are proposals. Uncited evidence is retained as context and does not improve grounding.\n\nAudit details:\nb50_10_access_route_prism_trajectory_1: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Attempts to use the app's step-free routing feature. Direct consequence: Becomes confused or frustrated with the navigation process; The passage provides instructions on how to select wheelchair-accessible trip plans, but it does not mention anything about the user becoming confused or frustrated with the navigation process.; UNSUPPORTED_CLAIM: Unknown: Attempts to use the app's step-free routing feature. Direct consequence: Becomes confused or frustrated with the navigation process; The passage discusses the development of an app to provide step-by-step assistance for people with disabilities, but it does not mention anything about the user becoming confused or frustrated with the navigation process.; UNSUPPORTED_CLAIM: Unknown: Tries to use the app's visual interface to plan a trip. Direct consequence: Experiences difficulty reading or understanding the route options; The passage mentions that the app will provide turn-by-turn audio and visual directions, but it does not mention anything about the user experiencing difficulty reading or understanding the route options.; UNSUPPORTED_CLAIM: Unknown: Relies on audio cues to navigate the app. Direct consequence: Fails to receive critical audio alerts or instructions; The passage mentions that the app will provide turn-by-turn audio directions, but it does not mention anything about the user failing to receive critical audio alerts or instructions.\nb50_10_access_route_prism_trajectory_2: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Elevator outage occurs during a trip. Direct consequence: User is notified of the outage and provided with alternative routes; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Dispatcher updates outage status during an incident. Direct consequence: The app may not receive timely updates, leading to outdated information and potential user dissatisfaction; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: User is presented with alternative routes. Direct consequence: User may not have the necessary skills or knowledge to effectively use the trip replanning feature; The passage provides instructions on how to select wheelchair-accessible trip plans, but it does not mention anything about the user being presented with alternative routes or not having the necessary skills to use the trip replanning feature.\nb50_10_access_route_prism_trajectory_3: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Fail to update elevator outage status. Direct consequence: Elevator outage status becomes outdated; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Receive inaccurate route planning information. Direct consequence: Users may be routed through inaccessible areas; Cited passage not supplied or step uncited\nb50_10_access_route_prism_trajectory_4: unverified hypothesis; audit level NO_EVIDENCE_FOUND. WEAK_EVIDENCE: No relevant independent source supports this failure.; UNSUPPORTED_CLAIM: Unknown: Encounters incomplete sidewalk curb-ramp data during route planning. Direct consequence: Route planner proposes an inaccessible route; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fails to update outage status in a timely manner. Direct consequence: Outage alert feature does not function correctly; Cited passage not supplied or step uncited; UNSUPPORTED_CLAIM: Unknown: Fails to account for incomplete sidewalk curb-ramp data. Direct consequence: App proposes routes that are not accessible to users with mobility impairments; The passage provides instructions on how to select wheelchair-accessible trip plans, but it does not mention anything about the app failing to account for incomplete sidewalk curb-ramp data or proposing inaccessible routes.\n\nExecution limitations:\n- Source retrieval: ValueError. Skipped unavailable evidence; no citation or verification was fabricated.",
+      "assumptions_evaluated": [
+        {
+          "id": "asm_b50_10_access_route_dedc4992_h_4",
+          "product_id": "b50_10_access_route",
+          "category": "USABILITY_AND_ACCESSIBILITY",
+          "statement": "Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_10_access_route_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_10_access_route_dedc4992_h_4"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_10_access_route_dedc4992_h_1",
+          "product_id": "b50_10_access_route",
+          "category": "USER_BEHAVIOR",
+          "statement": "Users will actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.",
+          "criticality": "CRITICAL",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_10_access_route_feature_3"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_10_access_route_dedc4992_h_1"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_10_access_route_dedc4992_h_2",
+          "product_id": "b50_10_access_route",
+          "category": "TRUST_AND_PERCEPTION",
+          "statement": "Transit dispatchers will consistently and timely update elevator outage status, ensuring that users receive accurate and reliable information.",
+          "criticality": "HIGH",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_10_access_route_feature_2"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_10_access_route_dedc4992_h_2"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        },
+        {
+          "id": "asm_b50_10_access_route_dedc4992_h_3",
+          "product_id": "b50_10_access_route",
+          "category": "OPERATIONS_AND_SCALABILITY",
+          "statement": "The app can handle incomplete sidewalk curb-ramp data in some neighborhoods without significantly impacting route planning accuracy or user experience.",
+          "criticality": "MEDIUM",
+          "status": "UNINVESTIGATED",
+          "related_features": [
+            "b50_10_access_route_feature_1"
+          ],
+          "source_assumption_ids": [
+            "asm_b50_10_access_route_dedc4992_h_3"
+          ],
+          "alternate_statements": [],
+          "confidence_score": null
+        }
+      ],
+      "evidence_gathered": [
+        {
+          "id": "psg_3acd60911122ec12",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+          "title_or_context": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+          "content": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.65,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "1234926752269f21",
+          "harvested_at": "2026-11-20T12:27:01.804498Z"
+        },
+        {
+          "id": "psg_4f2cbffd9f87b72f",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+          "title_or_context": "[Direct] New app to help people with disabilities navigate public transit | Metro",
+          "content": ") and Ann Arbor Center for Independent Living (AACIL) are setting out to create supportive technology providing step-by-step assistance for people with disabilities in navigating transit. Using the state-of-the-art locational platform, what3words, Feonix is developing an app, called \"Connect,\" that will provide turn-by-turn audio and visual directions for passengers navigating public transportation, as well as nuanced information most helpful for people with disabilities. Ad Loading... RELATED: Database provides alternative ride info for seniors, ADA clientele \"New mobility tech like Feonix's Connect app are needed now more than ever,\" says Julia Roberts, TheRide Regional Planner. \"By helping customers to age in place with increasing rates of visual, hearing, and other cognitive impairments, TheRide can aid in improving each individual's transport experience, as well as the quality of life for their family, friends, and community.\" The aging population in the Ann Arbor area and across the country are growing at unprecedented rates, especially as baby boomers retire. Specifically, with regard to vision and hearing disabilities, the 2016 US Census indicated that: 7.5 million Americans identify as having \"significant vision loss,\" encompassing both near or total blindness, and \"trouble seeing, even when wearing glasses or contact lenses.\" 11.5 million individuals report significan",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.63,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "d0ccf0093f02542d",
+          "harvested_at": "2026-12-09T03:26:50.819914Z"
+        },
+        {
+          "id": "psg_01cb4e73ad978319",
+          "source_type": "WEB_SEARCH",
+          "source_reference": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+          "title_or_context": "[Direct] New app to help people with disabilities navigate public transit | Metro",
+          "content": "Cover FeatureNewsArticles Search Subscribe ▾ Metro Magazine Subscribe | Digital Edition Cover FeatureNewsArticles Bus Bus Disaster Response Disaster Response Management Management Motorcoach Motorcoach New Mobility New Mobility Paratransit Paratransit Rail Rail Security and Safety Security and Safety Technology Technology Zero Emissions Zero Emissions MagazineNewsBlogsVideosPhoto GalleriesPodcastsJobs WebinarsWhitepapersArticlesBuyer's Guide SubscriptionMeet the EditorsOur ReachMarketing Solutions Contribute Content Press ReleaseContact UsCookie Settings MENU SEARCH Subscribe▴ Home>New Mobility New app to help people with disabilities navigate public transit Using the \"Connect\" app enables users to gain three-meter accuracy to pick-up or drop off locations for fixed and paratransit service. Staff Writer・Editorial Read Staff's Posts March 13, 2019 Focus Group at the Ann Arbor Area Transportation Authority in Ann Arbor, Michigan. Photo: Feonix Mobility Rising 2 min to read Share Focus Group at the Ann Arbor Area Transportation Authority in Ann Arbor, Michigan. Photo: Feonix Mobility Rising Feonix - Mobility Rising and its partners, the Ann Arbor Area Transportation Authority (TheRide) and Ann Arbor Center for Independent Living (AACIL) are setting out to create supportive technology providing step-by-step assistance for people with disabilities in navigating transit. Using the st",
+          "domain": "",
+          "taxonomy_category": "",
+          "verified": false,
+          "relevance_score": 0.43,
+          "direction": "NEUTRAL",
+          "source_fingerprint": "d0ccf0093f02542d",
+          "harvested_at": "2026-12-09T03:26:50.820010Z"
+        }
+      ],
+      "failure_trajectories": [
+        {
+          "id": "b50_10_access_route_prism_trajectory_1",
+          "trigger_assumption_id": "asm_b50_10_access_route_dedc4992_h_4",
+          "title": "Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Attempts to use the app's step-free routing feature",
+              "actor": "User with disabilities",
+              "direct_consequence": "Becomes confused or frustrated with the navigation process",
+              "emotional_or_friction_impact": "Decreased user satisfaction and potential abandonment of the app",
+              "supporting_passage_ids": [
+                "psg_3acd60911122ec12",
+                "psg_4f2cbffd9f87b72f"
+              ]
+            },
+            {
+              "step_number": 2,
+              "event_description": "Tries to use the app's visual interface to plan a trip",
+              "actor": "User with visual impairments",
+              "direct_consequence": "Experiences difficulty reading or understanding the route options",
+              "emotional_or_friction_impact": "Increased risk of getting lost or missing a transfer",
+              "supporting_passage_ids": [
+                "psg_4f2cbffd9f87b72f"
+              ]
+            },
+            {
+              "step_number": 3,
+              "event_description": "Relies on audio cues to navigate the app",
+              "actor": "User with hearing impairments",
+              "direct_consequence": "Fails to receive critical audio alerts or instructions",
+              "emotional_or_friction_impact": "Increased risk of missing important transit information",
+              "supporting_passage_ids": [
+                "psg_4f2cbffd9f87b72f"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.762,
+          "plausibility_score": 0.3895,
+          "supporting_evidence_ids": [
+            "psg_3acd60911122ec12",
+            "psg_4f2cbffd9f87b72f",
+            "psg_01cb4e73ad978319"
+          ]
+        },
+        {
+          "id": "b50_10_access_route_prism_trajectory_2",
+          "trigger_assumption_id": "asm_b50_10_access_route_dedc4992_h_1",
+          "title": "Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage o",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Elevator outage occurs during a trip",
+              "actor": "Wheelchair user",
+              "direct_consequence": "User is notified of the outage and provided with alternative routes",
+              "emotional_or_friction_impact": "User may not trust or understand the alternative routes, leading to frustration and potential disuse of the app",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Dispatcher updates outage status during an incident",
+              "actor": "Transit dispatcher",
+              "direct_consequence": "The app may not receive timely updates, leading to outdated information and potential user dissatisfaction",
+              "emotional_or_friction_impact": "User may lose trust in the app's ability to provide accurate and reliable information",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "User is presented with alternative routes",
+              "actor": "User",
+              "direct_consequence": "User may not have the necessary skills or knowledge to effectively use the trip replanning feature",
+              "emotional_or_friction_impact": "User may become frustrated and abandon the app, leading to user churn or disuse",
+              "supporting_passage_ids": [
+                "psg_3acd60911122ec12"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.756,
+          "plausibility_score": 0.390625,
+          "supporting_evidence_ids": [
+            "psg_3acd60911122ec12"
+          ]
+        },
+        {
+          "id": "b50_10_access_route_prism_trajectory_3",
+          "trigger_assumption_id": "asm_b50_10_access_route_dedc4992_h_2",
+          "title": "Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for u",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Fail to update elevator outage status",
+              "actor": "Transit dispatchers",
+              "direct_consequence": "Elevator outage status becomes outdated",
+              "emotional_or_friction_impact": "Users receive inaccurate route planning information",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Receive inaccurate route planning information",
+              "actor": "Users",
+              "direct_consequence": "Users may be routed through inaccessible areas",
+              "emotional_or_friction_impact": "Users experience frustration and decreased trust in the service",
+              "supporting_passage_ids": []
+            }
+          ],
+          "terminal_outcome": "TRUST_EROSION",
+          "severity": 0.6942499999999999,
+          "plausibility_score": 0.269875,
+          "supporting_evidence_ids": [
+            "psg_3acd60911122ec12"
+          ]
+        },
+        {
+          "id": "b50_10_access_route_prism_trajectory_4",
+          "trigger_assumption_id": "asm_b50_10_access_route_dedc4992_h_3",
+          "title": "Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experienc",
+          "steps": [
+            {
+              "step_number": 1,
+              "event_description": "Encounters incomplete sidewalk curb-ramp data during route planning",
+              "actor": "Wheelchair user",
+              "direct_consequence": "Route planner proposes an inaccessible route",
+              "emotional_or_friction_impact": "User experiences frustration and disappointment",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 2,
+              "event_description": "Fails to update outage status in a timely manner",
+              "actor": "Transit dispatcher",
+              "direct_consequence": "Outage alert feature does not function correctly",
+              "emotional_or_friction_impact": "Users are not warned about planned elevator failures",
+              "supporting_passage_ids": []
+            },
+            {
+              "step_number": 3,
+              "event_description": "Fails to account for incomplete sidewalk curb-ramp data",
+              "actor": "App developer",
+              "direct_consequence": "App proposes routes that are not accessible to users with mobility impairments",
+              "emotional_or_friction_impact": "Users with mobility impairments experience difficulties or dangers while using the app",
+              "supporting_passage_ids": [
+                "psg_3acd60911122ec12"
+              ]
+            }
+          ],
+          "terminal_outcome": "USER_CHURN_OR_DISUSE",
+          "severity": 0.656,
+          "plausibility_score": 0.390625,
+          "supporting_evidence_ids": [
+            "psg_3acd60911122ec12"
+          ]
+        }
+      ],
+      "risks_to_validate": [
+        {
+          "id": "risk-7bb2ff8d23652406a53b",
+          "title": "Validate: Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or",
+          "question_to_validate": "Under the supplied scenario \"Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or\", how many of 10 completed controlled trials exhibit \"Fails to receive critical audio alerts or instructions\" when testing the assumption \"Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations.\"?",
+          "associated_trajectory_id": "b50_10_access_route_prism_trajectory_1",
+          "critical_metric": "Trials exhibiting \"Fails to receive critical audio alerts or instructions\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-7bb2ff8d23652406a53b",
+            "target_assumption_id": "asm_b50_10_access_route_dedc4992_h_4",
+            "title": "Proposed screening test: Users with disabilities may struggle to understand and navigate the app's step-free routing feature due to cognitive or",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: User with disabilities; event: Attempts to use the app's step-free routing feature; observe: Becomes confused or frustrated with the navigation process. 2. Actor: User with visual impairments; event: Tries to use the app's visual interface to plan a trip; observe: Experiences difficulty reading or understanding the route options. 3. Actor: User with hearing impairments; event: Relies on audio cues to navigate the app; observe: Fails to receive critical audio alerts or instructions. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Fails to receive critical audio alerts or instructions\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Fails to receive critical audio alerts or instructions\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-c6bd1888f07f606c1cf1",
+          "title": "Validate: Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage o",
+          "question_to_validate": "Under the supplied scenario \"Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage o\", how many of 10 completed controlled trials exhibit \"User may not have the necessary skills or knowledge to effectively use the trip replanning feature\" when testing the assumption \"Users will actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.\"?",
+          "associated_trajectory_id": "b50_10_access_route_prism_trajectory_2",
+          "critical_metric": "Trials exhibiting \"User may not have the necessary skills or knowledge to effectively use the trip replanning feature\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-c6bd1888f07f606c1cf1",
+            "target_assumption_id": "asm_b50_10_access_route_dedc4992_h_1",
+            "title": "Proposed screening test: Users may not actively seek and use alternative routes provided by the trip replanning feature when an elevator outage o",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Users will actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Wheelchair user; event: Elevator outage occurs during a trip; observe: User is notified of the outage and provided with alternative routes. 2. Actor: Transit dispatcher; event: Dispatcher updates outage status during an incident; observe: The app may not receive timely updates, leading to outdated information and potential user dissatisfaction. 3. Actor: User; event: User is presented with alternative routes; observe: User may not have the necessary skills or knowledge to effectively use the trip replanning feature. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"User may not have the necessary skills or knowledge to effectively use the trip replanning feature\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"User may not have the necessary skills or knowledge to effectively use the trip replanning feature\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-9468149850c4a950e650",
+          "title": "Validate: Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for u",
+          "question_to_validate": "Under the supplied scenario \"Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for u\", how many of 10 completed controlled trials exhibit \"Users may be routed through inaccessible areas\" when testing the assumption \"Transit dispatchers will consistently and timely update elevator outage status, ensuring that users receive accurate and reliable information.\"?",
+          "associated_trajectory_id": "b50_10_access_route_prism_trajectory_3",
+          "critical_metric": "Trials exhibiting \"Users may be routed through inaccessible areas\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-9468149850c4a950e650",
+            "target_assumption_id": "asm_b50_10_access_route_dedc4992_h_2",
+            "title": "Proposed screening test: Transit dispatchers fail to update elevator outage status in a timely manner, leading to inaccurate route planning for u",
+            "experiment_type": "WIZARD_OF_OZ",
+            "setup_description": "Assumption under test: \"Transit dispatchers will consistently and timely update elevator outage status, ensuring that users receive accurate and reliable information.\". Recruit 5 consenting target participants for 2 mock task rounds each; manually deliver the proposed interaction using paper screens or a clickable mock. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Transit dispatchers; event: Fail to update elevator outage status; observe: Elevator outage status becomes outdated. 2. Actor: Users; event: Receive inaccurate route planning information; observe: Users may be routed through inaccessible areas. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"Users may be routed through inaccessible areas\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 2,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"Users may be routed through inaccessible areas\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        },
+        {
+          "id": "risk-f3ddf8f922ebfbb2830b",
+          "title": "Validate: Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experienc",
+          "question_to_validate": "Under the supplied scenario \"Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experienc\", how many of 10 completed controlled trials exhibit \"App proposes routes that are not accessible to users with mobility impairments\" when testing the assumption \"The app can handle incomplete sidewalk curb-ramp data in some neighborhoods without significantly impacting route planning accuracy or user experience.\"?",
+          "associated_trajectory_id": "b50_10_access_route_prism_trajectory_4",
+          "critical_metric": "Trials exhibiting \"App proposes routes that are not accessible to users with mobility impairments\" / completed trials",
+          "recommended_experiment": {
+            "id": "experiment-f3ddf8f922ebfbb2830b",
+            "target_assumption_id": "asm_b50_10_access_route_dedc4992_h_3",
+            "title": "Proposed screening test: Incomplete sidewalk curb-ramp data in some neighborhoods significantly impacts route planning accuracy or user experienc",
+            "experiment_type": "SHADOW_RUN",
+            "setup_description": "Assumption under test: \"The app can handle incomplete sidewalk curb-ramp data in some neighborhoods without significantly impacting route planning accuracy or user experience.\". Replay 10 representative workflow cases in an isolated spreadsheet or staging copy; compare the proposed workflow with a manual reference log. Use this supplied scenario as a hypothesis, not an observed outcome: 1. Actor: Wheelchair user; event: Encounters incomplete sidewalk curb-ramp data during route planning; observe: Route planner proposes an inaccessible route. 2. Actor: Transit dispatcher; event: Fails to update outage status in a timely manner; observe: Outage alert feature does not function correctly. 3. Actor: App developer; event: Fails to account for incomplete sidewalk curb-ramp data; observe: App proposes routes that are not accessible to users with mobility impairments. Log each completed trial, whether the final consequence occurs, which earlier steps occurred, and participant feedback or reviewer notes. Measure: Trials exhibiting \"App proposes routes that are not accessible to users with mobility impairments\" / completed trials. Complete 10 trials; fewer are inconclusive. Agree on the decision rule before testing.",
+            "duration_days": 7,
+            "cost_estimate": "Proposed budget: <= $100 and <= 1 staff-day, excluding recruitment costs",
+            "success_threshold": "Proposed screening criterion (not evidence-derived): 0 of 10 completed trials exhibit the final consequence. Metric: Trials exhibiting \"App proposes routes that are not accessible to users with mobility impairments\" / completed trials. Any recurrence triggers revision and retesting; zero recurrences permits only a larger validation study, not launch or a claim of safety, compliance, or market success."
+          }
+        }
+      ],
+      "citation_audits": [
+        {
+          "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_10_access_route_prism_trajectory_2",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_10_access_route_prism_trajectory_3",
+          "citation_supported": false
+        },
+        {
+          "trajectory_id": "b50_10_access_route_prism_trajectory_4",
+          "citation_supported": false
+        }
+      ],
+      "grounding_rate": 0.0
+    },
+    "selected_passages": [
+      {
+        "passage_id": "psg_3acd60911122ec12",
+        "source_url": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+        "title": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+        "exact_text": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+        "content_hash": "4ddc7dfbc5d1aa0de2dc4842001a0e1312a0f6a2509465d08492a310ca85cfdb",
+        "fetched_at": "2026-12-09T03:26:59.321317Z",
+        "relevance_score": 0.65,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "metrostlouis.org"
+      },
+      {
+        "passage_id": "psg_4f2cbffd9f87b72f",
+        "source_url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "title": "New app to help people with disabilities navigate public transit | Metro",
+        "exact_text": ") and Ann Arbor Center for Independent Living (AACIL) are setting out to create supportive technology providing step-by-step assistance for people with disabilities in navigating transit. Using the state-of-the-art locational platform, what3words, Feonix is developing an app, called \"Connect,\" that will provide turn-by-turn audio and visual directions for passengers navigating public transportation, as well as nuanced information most helpful for people with disabilities. Ad Loading... RELATED: Database provides alternative ride info for seniors, ADA clientele \"New mobility tech like Feonix's Connect app are needed now more than ever,\" says Julia Roberts, TheRide Regional Planner. \"By helping customers to age in place with increasing rates of visual, hearing, and other cognitive impairments, TheRide can aid in improving each individual's transport experience, as well as the quality of life for their family, friends, and community.\" The aging population in the Ann Arbor area and across the country are growing at unprecedented rates, especially as baby boomers retire. Specifically, with regard to vision and hearing disabilities, the 2016 US Census indicated that: 7.5 million Americans identify as having \"significant vision loss,\" encompassing both near or total blindness, and \"trouble seeing, even when wearing glasses or contact lenses.\" 11.5 million individuals report significan",
+        "content_hash": "dc1b0b23ae7c7c877d2dfab5d63d0cf4ae25895b1491a5baaa7e4414e70ad749",
+        "fetched_at": "2026-12-09T03:26:50.815783Z",
+        "relevance_score": 0.63,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble, wear",
+        "token_count": 317,
+        "source_domain": "metro-magazine.com"
+      },
+      {
+        "passage_id": "psg_01cb4e73ad978319",
+        "source_url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "title": "New app to help people with disabilities navigate public transit | Metro",
+        "exact_text": "Cover FeatureNewsArticles Search Subscribe ▾ Metro Magazine Subscribe | Digital Edition Cover FeatureNewsArticles Bus Bus Disaster Response Disaster Response Management Management Motorcoach Motorcoach New Mobility New Mobility Paratransit Paratransit Rail Rail Security and Safety Security and Safety Technology Technology Zero Emissions Zero Emissions MagazineNewsBlogsVideosPhoto GalleriesPodcastsJobs WebinarsWhitepapersArticlesBuyer's Guide SubscriptionMeet the EditorsOur ReachMarketing Solutions Contribute Content Press ReleaseContact UsCookie Settings MENU SEARCH Subscribe▴ Home>New Mobility New app to help people with disabilities navigate public transit Using the \"Connect\" app enables users to gain three-meter accuracy to pick-up or drop off locations for fixed and paratransit service. Staff Writer・Editorial Read Staff's Posts March 13, 2019 Focus Group at the Ann Arbor Area Transportation Authority in Ann Arbor, Michigan. Photo: Feonix Mobility Rising 2 min to read Share Focus Group at the Ann Arbor Area Transportation Authority in Ann Arbor, Michigan. Photo: Feonix Mobility Rising Feonix - Mobility Rising and its partners, the Ann Arbor Area Transportation Authority (TheRide) and Ann Arbor Center for Independent Living (AACIL) are setting out to create supportive technology providing step-by-step assistance for people with disabilities in navigating transit. Using the st",
+        "content_hash": "dc1b0b23ae7c7c877d2dfab5d63d0cf4ae25895b1491a5baaa7e4414e70ad749",
+        "fetched_at": "2026-12-09T03:26:50.814397Z",
+        "relevance_score": 0.43,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "ble",
+        "token_count": 293,
+        "source_domain": "metro-magazine.com"
+      },
+      {
+        "passage_id": "psg_abab2098fcad2bff",
+        "source_url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "title": "New app to help people with disabilities navigate public transit | Metro",
+        "exact_text": "tion, digital twins and integrated transit operations to U.S. agencies, with Georgetown University as its first customer. Read More → New Mobility•November 9, 2026 Right-Sizing Rural Transit: Lessons from North Grenville’s On-Demand Model A small municipality shows how flexible service, rider needs, and public accountability can expand mobility with limited resources. Read More → New Mobility•by Staff and News Reports•October 5, 2026 ENC Unveils ZAVIR Medium-Duty Electric Shuttle The new ZAVIR brand targets shuttle and paratransit operations with battery-electric and range-extended electric vehicle options. Read More → Ad Loading... Management•by Alex Roman•September 29, 2026 Public Transit Conference Returning to GFX in 2027, Call for Papers Now Open The Call for Papers is now open, allowing transit agency professionals and industry experts to help shape the PTC educational program by submitting session ideas for consideration. Read More → Management•by Alex Roman•September 23, 2026 Everett Transit, Community Transit Outline Consolidation Agreement The proposed agreement calls for a 50% increase in bus service in Everett, a new microtransit zone, continued paratransit service, and the transfer of Everett Transit operations to Community Transit. Read More → New Mobility•by Elora Haynes•September 22, 2026 What Multimodal Data Can Tell Transit Agencies About Rider Demand See how",
+        "content_hash": "dc1b0b23ae7c7c877d2dfab5d63d0cf4ae25895b1491a5baaa7e4414e70ad749",
+        "fetched_at": "2026-12-09T03:26:50.817848Z",
+        "relevance_score": 0.37,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": "battery, ble",
+        "token_count": 314,
+        "source_domain": "metro-magazine.com"
+      },
+      {
+        "passage_id": "psg_3acd60911122ec12",
+        "source_url": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+        "title": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+        "exact_text": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+        "content_hash": "4ddc7dfbc5d1aa0de2dc4842001a0e1312a0f6a2509465d08492a310ca85cfdb",
+        "fetched_at": "2026-12-09T03:27:17.891880Z",
+        "relevance_score": 0.65,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "metrostlouis.org"
+      },
+      {
+        "passage_id": "psg_3acd60911122ec12",
+        "source_url": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+        "title": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+        "exact_text": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+        "content_hash": "4ddc7dfbc5d1aa0de2dc4842001a0e1312a0f6a2509465d08492a310ca85cfdb",
+        "fetched_at": "2026-12-09T03:27:28.601544Z",
+        "relevance_score": 0.65,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "metrostlouis.org"
+      },
+      {
+        "passage_id": "psg_3acd60911122ec12",
+        "source_url": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+        "title": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+        "exact_text": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+        "content_hash": "4ddc7dfbc5d1aa0de2dc4842001a0e1312a0f6a2509465d08492a310ca85cfdb",
+        "fetched_at": "2026-12-09T03:27:36.190638Z",
+        "relevance_score": 0.65,
+        "evidence_relationship": "Analogous",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": null,
+        "matched_mechanism": null,
+        "token_count": 0,
+        "source_domain": "metrostlouis.org"
+      }
+    ],
+    "rejected_passages": [
+      {
+        "passage_id": "psg_350d045eb60fa751",
+        "source_url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "title": "New app to help people with disabilities navigate public transit | Metro",
+        "exact_text": "s identify as having \"significant vision loss,\" encompassing both near or total blindness, and \"trouble seeing, even when wearing glasses or contact lenses.\" 11.5 million individuals report significant hearing difficulty. The what3words technology will be utilized with the \"Connect\" app, will enable users to gain three-meter accuracy to pick-up or drop off locations for fixed and paratransit service- providing a better experience and less stress for both passengers and drivers. Traditionally, addresses can cover an entire block or even several acres. With what3words, users can precisely schedule pickups and drop-offs at a specific entrance, landmark, or facility. The project is set to launch the prototype for demonstration this summer and is expected to be released in the app stores this fall. Feonix plans to bring this innovative technology to public transit agencies across the U.S. and around the world. Topics:accessibilitymobile appsmobilityBusManagementTechnologyNew Mobility More New Mobility Technology•by Alex Roman•November 25, 2026 ioki Enters U.S. Market With Transit Planning, On-Demand Mobility Technology European mobility technology company looks to bring network optimization, digital twins and integrated transit operations to U.S. agencies, with Georgetown University as its first customer. Read More → New Mobility•November 9, 2026 Right-Sizing Rural Transit: Lessons",
+        "content_hash": "dc1b0b23ae7c7c877d2dfab5d63d0cf4ae25895b1491a5baaa7e4414e70ad749",
+        "fetched_at": "2026-12-09T03:26:50.816868Z",
+        "relevance_score": 0.46,
+        "evidence_relationship": "Direct",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "duplicate_syndicated_mechanism",
+        "matched_mechanism": "ble, wear",
+        "token_count": 312,
+        "source_domain": "metro-magazine.com"
+      },
+      {
+        "passage_id": "psg_c7ee4136b7a32f22",
+        "source_url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "title": "New app to help people with disabilities navigate public transit | Metro",
+        "exact_text": "the transfer of Everett Transit operations to Community Transit. Read More → New Mobility•by Elora Haynes•September 22, 2026 What Multimodal Data Can Tell Transit Agencies About Rider Demand See how bike-on-bus data is giving transit agencies new insight into rider demand, capacity constraints, and gaps in first- and last-mile connections. Read More → Ad Loading... Technology•by Alex Roman•September 14, 2026 From Hardware to Digital Partner: Luminator Charts Its Next Chapter CEO Magnus Friberg discusses Luminator’s shift toward becoming a digital partner, the growing importance of software and interoperability, and how AI can help agencies improve operations and passenger experience. Read More → Technology•by Alex Roman•September 10, 2026 Biz Briefs: Alstom Lands Canadian Contract, LYT to Supply California TSP, and More In METRO's latest installment, we take a look at recent news from Complete Coach Works, Beep, FlixBus, and more partnerships making headlines across the transportation sector. Read More → Technology•by Alex Roman•August 28, 2026 CharterUP’s Armir Harris on Technology, AI, and the Future of Group Mobility In a recent episode of METROspectives, CharterUP Founder/CEO Armir Harris discussed the company’s evolution from an online charter bus marketplace into a technology platform supporting public- and private-sector mobility and much more. Read More → Ad Loading...",
+        "content_hash": "dc1b0b23ae7c7c877d2dfab5d63d0cf4ae25895b1491a5baaa7e4414e70ad749",
+        "fetched_at": "2026-12-09T03:26:50.818856Z",
+        "relevance_score": 0.11,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 319,
+        "source_domain": "metro-magazine.com"
+      },
+      {
+        "passage_id": "psg_a7a570b8e22592c7",
+        "source_url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "title": "New app to help people with disabilities navigate public transit | Metro",
+        "exact_text": "Armir Harris discussed the company’s evolution from an online charter bus marketplace into a technology platform supporting public- and private-sector mobility and much more. Read More → Ad Loading... Technology•by Alex Roman•August 17, 2026 Jacksonville’s NAVI Project Charts a New Course for Autonomous Public Transportation Through its NAVI program, JTA is showing how autonomous vehicles, intelligent infrastructure, and coordinated operations can work together to deliver everyday public transportation. Read More → View All → Connect with us Topic Bus Disaster Response Management Motorcoach New Mobility Paratransit Rail Security and Safety Technology Zero Emissions Quick Links Magazine News Blogs Videos Photo Galleries Podcasts Jobs Webinars Whitepapers Articles Buyer's Guide Services Subscription Meet the Editors Our Reach Marketing Solutions Contribute Content Press Release Contact Us Cookie Settings © 2026 Bobit Business Media Inc. All rights reserved. Privacy PolicyTerms of UseTerms of SaleDo Not Sell or Share My Personal Information",
+        "content_hash": "dc1b0b23ae7c7c877d2dfab5d63d0cf4ae25895b1491a5baaa7e4414e70ad749",
+        "fetched_at": "2026-12-09T03:26:50.819754Z",
+        "relevance_score": 0.07,
+        "evidence_relationship": "Irrelevant",
+        "evidence_direction": "NEUTRAL",
+        "rejection_reason": "below_relevance_threshold",
+        "matched_mechanism": null,
+        "token_count": 225,
+        "source_domain": "metro-magazine.com"
+      }
+    ],
+    "claim_verifications": [
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_2",
+        "step_number": 1,
+        "claim": "Elevator outage occurs during a trip. Direct consequence: User is notified of the outage and provided with alternative routes",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_2",
+        "step_number": 2,
+        "claim": "Dispatcher updates outage status during an incident. Direct consequence: The app may not receive timely updates, leading to outdated information and potential user dissatisfaction",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_3",
+        "step_number": 1,
+        "claim": "Fail to update elevator outage status. Direct consequence: Elevator outage status becomes outdated",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_3",
+        "step_number": 2,
+        "claim": "Receive inaccurate route planning information. Direct consequence: Users may be routed through inaccessible areas",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_4",
+        "step_number": 1,
+        "claim": "Encounters incomplete sidewalk curb-ramp data during route planning. Direct consequence: Route planner proposes an inaccessible route",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_4",
+        "step_number": 2,
+        "claim": "Fails to update outage status in a timely manner. Direct consequence: Outage alert feature does not function correctly",
+        "passage_id": "uncited",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "Cited passage not supplied or step uncited"
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Attempts to use the app's step-free routing feature. Direct consequence: Becomes confused or frustrated with the navigation process",
+        "passage_id": "psg_3acd60911122ec12",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage provides instructions on how to select wheelchair-accessible trip plans, but it does not mention anything about the user becoming confused or frustrated with the navigation process."
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+        "step_number": 1,
+        "claim": "Attempts to use the app's step-free routing feature. Direct consequence: Becomes confused or frustrated with the navigation process",
+        "passage_id": "psg_4f2cbffd9f87b72f",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage discusses the development of an app to provide step-by-step assistance for people with disabilities, but it does not mention anything about the user becoming confused or frustrated with the navigation process."
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+        "step_number": 2,
+        "claim": "Tries to use the app's visual interface to plan a trip. Direct consequence: Experiences difficulty reading or understanding the route options",
+        "passage_id": "psg_4f2cbffd9f87b72f",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions that the app will provide turn-by-turn audio and visual directions, but it does not mention anything about the user experiencing difficulty reading or understanding the route options."
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_1",
+        "step_number": 3,
+        "claim": "Relies on audio cues to navigate the app. Direct consequence: Fails to receive critical audio alerts or instructions",
+        "passage_id": "psg_4f2cbffd9f87b72f",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage mentions that the app will provide turn-by-turn audio directions, but it does not mention anything about the user failing to receive critical audio alerts or instructions."
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_2",
+        "step_number": 3,
+        "claim": "User is presented with alternative routes. Direct consequence: User may not have the necessary skills or knowledge to effectively use the trip replanning feature",
+        "passage_id": "psg_3acd60911122ec12",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage provides instructions on how to select wheelchair-accessible trip plans, but it does not mention anything about the user being presented with alternative routes or not having the necessary skills to use the trip replanning feature."
+      },
+      {
+        "trajectory_id": "b50_10_access_route_prism_trajectory_4",
+        "step_number": 3,
+        "claim": "Fails to account for incomplete sidewalk curb-ramp data. Direct consequence: App proposes routes that are not accessible to users with mobility impairments",
+        "passage_id": "psg_3acd60911122ec12",
+        "verdict": "Unknown",
+        "supporting_quote": "",
+        "rationale": "The passage provides instructions on how to select wheelchair-accessible trip plans, but it does not mention anything about the app failing to account for incomplete sidewalk curb-ramp data or proposing inaccessible routes."
+      }
+    ],
+    "claim_support_rate": 0.0,
+    "direct_evidence_count": 3,
+    "analogous_evidence_count": 4,
+    "pool_queries": [
+      {
+        "query": "Accessible Transit Route Planner Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Accessible Transit Route Planner Users will actively seek and use alternative routes provided by the trip replanning feature when an elevator outage occurs.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Accessible Transit Route Planner Transit dispatchers will consistently and timely update elevator outage status, ensuring that users receive accurate and reliable information.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      },
+      {
+        "query": "Accessible Transit Route Planner The app can handle incomplete sidewalk curb-ramp data in some neighborhoods without significantly impacting route planning accuracy or user experience.",
+        "num_results": 1,
+        "source_type": null,
+        "kwargs": {}
+      }
+    ],
+    "pool_sources": [
+      {
+        "id": "psg_3acd60911122ec12",
+        "source_type": "WEB_SEARCH",
+        "source_reference": "https://www.metrostlouis.org/planner/plan-an-accessible-trip/",
+        "title_or_context": "[Direct] Plan an Accessible Trip | Metro Transit – Saint Louis",
+        "content": "Alerts Infrastructure Projects Community Connect Destination Deals Customer Care search Trip Planner Schedules Rider Alerts Careers TOOLS Plan an Accessible Trip How to Select Wheelchair-Accessible Trip Plans Your trip plan may open in Google Maps in your web browser or in the Google Maps app, depending on whether you are using a desktop computer or a mobile device. The following directions will guide you through the process of selecting wheelchair accessible trip plans for your specific device. Metro Transit is committed to providing accessible transportation for all of our passengers. Learn more about accessibility on Metro Transit, and the amenities on the transit system that make it easy for everyone to enjoy a safe, comfortable and convenient ride. Desktop Click the back arrow in the upper left corner to access more route options. If there is no arrow, you are already on the correct page, proceed to the next step. Select Options ​in the lower right corner of the blue box. Choose Wheelchair accessible from the Route options list. Mobile Google Maps App: Select Options on the right side of the screen. Choose Wheelchair accessible from the Route options list. Mobile Browser: Select Options on the right side of the screen. Choose Wheelchair accessible from the Options list. About Us News History Leadership System Addresses System Profile Web Accessibility Civil Rights Connect",
+        "domain": "",
+        "taxonomy_category": "",
+        "verified": false,
+        "relevance_score": 0.65,
+        "direction": "NEUTRAL",
+        "source_fingerprint": "1234926752269f21",
+        "harvested_at": "2026-11-20T12:27:01.804498Z"
+      }
+    ],
+    "web_sources": [
+      {
+        "evidence_id": "psg_4f2cbffd9f87b72f",
+        "query": "accessible transit apps reviews complaints step-free routing",
+        "requested_url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "title": "[Direct] New app to help people with disabilities navigate public transit | Metro",
+        "excerpt": ") and Ann Arbor Center for Independent Living (AACIL) are setting out to create supportive technology providing step-by-step assistance for people with disabilities in navigating transit. Using the state-of-the-art locational platform, what3words, Feonix is developing an app, called \"Connect,\" that will provide turn-by-turn audio and visual directions for passengers navigating public transportation, as well as nuanced information most helpful for people with disabilities. Ad Loading... RELATED: Database provides alternative ride info for seniors, ADA clientele \"New mobility tech like Feonix's Connect app are needed now more than ever,\" says Julia Roberts, TheRide Regional Planner. \"By helping customers to age in place with increasing rates of visual, hearing, and other cognitive impairments, TheRide can aid in improving each individual's transport experience, as well as the quality of life for their family, friends, and community.\" The aging population in the Ann Arbor area and across the country are growing at unprecedented rates, especially as baby boomers retire. Specifically, with regard to vision and hearing disabilities, the 2016 US Census indicated that: 7.5 million Americans identify as having \"significant vision loss,\" encompassing both near or total blindness, and \"trouble seeing, even when wearing glasses or contact lenses.\" 11.5 million individuals report significan",
+        "fetched_at": "2026-12-09T03:26:50.815783+00:00",
+        "text_sha256": "dc1b0b23ae7c7c877d2dfab5d63d0cf4ae25895b1491a5baaa7e4414e70ad749",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_01cb4e73ad978319",
+        "query": "accessible transit apps reviews complaints step-free routing",
+        "requested_url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "title": "[Direct] New app to help people with disabilities navigate public transit | Metro",
+        "excerpt": "Cover FeatureNewsArticles Search Subscribe ▾ Metro Magazine Subscribe | Digital Edition Cover FeatureNewsArticles Bus Bus Disaster Response Disaster Response Management Management Motorcoach Motorcoach New Mobility New Mobility Paratransit Paratransit Rail Rail Security and Safety Security and Safety Technology Technology Zero Emissions Zero Emissions MagazineNewsBlogsVideosPhoto GalleriesPodcastsJobs WebinarsWhitepapersArticlesBuyer's Guide SubscriptionMeet the EditorsOur ReachMarketing Solutions Contribute Content Press ReleaseContact UsCookie Settings MENU SEARCH Subscribe▴ Home>New Mobility New app to help people with disabilities navigate public transit Using the \"Connect\" app enables users to gain three-meter accuracy to pick-up or drop off locations for fixed and paratransit service. Staff Writer・Editorial Read Staff's Posts March 13, 2019 Focus Group at the Ann Arbor Area Transportation Authority in Ann Arbor, Michigan. Photo: Feonix Mobility Rising 2 min to read Share Focus Group at the Ann Arbor Area Transportation Authority in Ann Arbor, Michigan. Photo: Feonix Mobility Rising Feonix - Mobility Rising and its partners, the Ann Arbor Area Transportation Authority (TheRide) and Ann Arbor Center for Independent Living (AACIL) are setting out to create supportive technology providing step-by-step assistance for people with disabilities in navigating transit. Using the st",
+        "fetched_at": "2026-12-09T03:26:50.814397+00:00",
+        "text_sha256": "dc1b0b23ae7c7c877d2dfab5d63d0cf4ae25895b1491a5baaa7e4414e70ad749",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      },
+      {
+        "evidence_id": "psg_abab2098fcad2bff",
+        "query": "accessible transit apps reviews complaints step-free routing",
+        "requested_url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "url": "https://www.metro-magazine.com/news/new-app-to-help-people-with-disabilities-navigate-public-transit",
+        "title": "[Direct] New app to help people with disabilities navigate public transit | Metro",
+        "excerpt": "tion, digital twins and integrated transit operations to U.S. agencies, with Georgetown University as its first customer. Read More → New Mobility•November 9, 2026 Right-Sizing Rural Transit: Lessons from North Grenville’s On-Demand Model A small municipality shows how flexible service, rider needs, and public accountability can expand mobility with limited resources. Read More → New Mobility•by Staff and News Reports•October 5, 2026 ENC Unveils ZAVIR Medium-Duty Electric Shuttle The new ZAVIR brand targets shuttle and paratransit operations with battery-electric and range-extended electric vehicle options. Read More → Ad Loading... Management•by Alex Roman•September 29, 2026 Public Transit Conference Returning to GFX in 2027, Call for Papers Now Open The Call for Papers is now open, allowing transit agency professionals and industry experts to help shape the PTC educational program by submitting session ideas for consideration. Read More → Management•by Alex Roman•September 23, 2026 Everett Transit, Community Transit Outline Consolidation Agreement The proposed agreement calls for a 50% increase in bus service in Everett, a new microtransit zone, continued paratransit service, and the transfer of Everett Transit operations to Community Transit. Read More → New Mobility•by Elora Haynes•September 22, 2026 What Multimodal Data Can Tell Transit Agencies About Rider Demand See how",
+        "fetched_at": "2026-12-09T03:26:50.817848+00:00",
+        "text_sha256": "dc1b0b23ae7c7c877d2dfab5d63d0cf4ae25895b1491a5baaa7e4414e70ad749",
+        "status": "fetched",
+        "claim_support": "unassessed",
+        "evidence_relationship": "Direct"
+      }
+    ],
+    "web_search_queries": [
+      {
+        "query": "accessible transit apps reviews complaints step-free routing",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "wheelchair user reviews of transit apps with step-free routing complaints",
+        "num_results": 8,
+        "backend": "serper"
+      },
+      {
+        "query": "Users with disabilities will be able to easily understand and navigate the app's step-free routing feature, even with potential cognitive or physical limitations. failure friction",
+        "num_results": 4,
+        "backend": "serper"
+      }
+    ],
+    "web_search_errors": [
+      {
+        "url": "https://www.wired.com/story/apps-to-help-people-with-disabilities-travel/",
+        "stage": "fetch",
+        "error": "ValueError"
+      }
+    ],
+    "web_search_budget": {
+      "max_queries": 3,
+      "max_pages": 2
+    }
+  }
+}
